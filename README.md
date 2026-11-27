@@ -2,7 +2,7 @@
 
 Ứng dụng lập kế hoạch ngày có chủ đích. Ứng dụng tham chiếu [Sunsama](https://www.sunsama.com): gom task và lịch về một chỗ, dẫn người dùng qua các ritual mỗi ngày và mỗi tuần, timebox task lên lịch, theo dõi thời gian tập trung, và có AI hỗ trợ lập kế hoạch.
 
-> **Trạng thái:** repo mới khởi tạo, chưa có code. Hiện có bảng thuật ngữ và tài liệu hướng dẫn cho agent. Hướng kỹ thuật cho bản 1.0: app Windows viết bằng Tauri + React + TypeScript, backend TypeScript chạy trên Linux.
+> **Trạng thái:** repo mới khởi tạo, chưa có code. Hiện có bảng thuật ngữ và tài liệu hướng dẫn cho agent. Hướng kỹ thuật cho bản 1.0: app Windows viết bằng Tauri + React + TypeScript.
 
 ## Sản phẩm làm gì
 

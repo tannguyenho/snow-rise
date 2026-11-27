@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Wakeup: app lập kế hoạch ngày, bản 1.0 là app Windows viết bằng Tauri + React + TypeScript, backend TypeScript trên Linux (ADR-0010). Tài liệu và trao đổi bằng tiếng Việt. Thuật ngữ ở `GLOSSARY.md`.
+SnowRise: app lập kế hoạch ngày, bản 1.0 là app Windows viết bằng Tauri + React + TypeScript, backend TypeScript trên Linux. Tài liệu và trao đổi bằng tiếng Việt. Thuật ngữ ở `GLOSSARY.md`.
 
 `README.md` viết cho người đọc. Chỉ dẫn cho agent nằm ở file này và các tài liệu file này trỏ tới.
 

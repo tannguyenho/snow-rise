@@ -1,51 +1,30 @@
 # CLAUDE.md
 
-SnowRise: app lập kế hoạch ngày, bản 1.0 là app Windows viết bằng Tauri + React + TypeScript. Tài liệu và trao đổi bằng tiếng Việt. Thuật ngữ ở `GLOSSARY.md`.
+Snow Rise: app lập kế hoạch ngày, bản 1.0 là app Windows viết bằng Tauri + React + TypeScript. Tài liệu và trao đổi bằng tiếng Việt.
+File này giữ rule chung cho cả dự án. Mỗi folder có `CLAUDE.md` riêng, chỉ nói về folder đó: đọc nó trước khi đọc hoặc sửa file trong folder.
 
-`README.md` viết cho người đọc. Chỉ dẫn cho agent nằm ở file này và các tài liệu file này trỏ tới.
+## Bản đồ folder
 
-## Cách làm việc
+| Folder | Chứa gì | Đọc `CLAUDE.md` của folder khi |
+|---|---|---|
+| [`context/`](context/CLAUDE.md) | Mô tả dự án và bảng thuật ngữ | Cần hiểu sản phẩm, suy nghĩ, brainstorm hoặc trao đổi về dự án; gọi tên một khái niệm domain |
+| [`design/`](design/CLAUDE.md) | Định hướng hình ảnh, design token, rule dựng component và page | Đề xuất màu hoặc token; tạo, sửa, review component hay page |
+| [`apps/`](apps/CLAUDE.md) | Source code của app và tài liệu kỹ thuật | Viết, sửa, review code |
+| [`docs/`](docs/CLAUDE.md) | Tài liệu và quyết định của cả dự án | Tra hoặc ghi một quyết định; dùng issue tracker, label triage |
+| [`planning/`](planning/CLAUDE.md) | Kế hoạch và milestone của cả dự án | Lập hoặc cập nhật kế hoạch; cần biết đang ở milestone nào |
+| [`scripts/`](scripts/CLAUDE.md) | Script chạy chung cho cả dự án | Thêm, sửa, chạy script |
+| [`soucre/`](soucre/CLAUDE.md) | Tài liệu tham khảo sưu tầm từ bên ngoài | Tra tài liệu tham khảo; lưu tài liệu vừa tìm được |
 
-Bốn nguyên tắc dưới đây nghiêng về cẩn trọng hơn tốc độ. Việc vặt (sửa typo, đổi một dòng) thì tự phán đoán.
+File ở gốc repo:
 
-### 1. Nghĩ trước khi code
+- `CHANGELOG.md`: milestone chính của dự án. Thêm một mục khi có commit lớn.
+- `README.md`: được viết chỉ cho người đọc, agent không đọc file này.
 
-- Nêu giả định thành lời trước khi làm.
-- Yêu cầu có nhiều cách hiểu thì trình bày các cách hiểu để user chọn.
-- Thấy cách đơn giản hơn thì nói ra; phản biện khi có lý do.
-- Gặp chỗ mơ hồ thì dừng, gọi tên chỗ mơ hồ và hỏi.
+## Giữ cấu trúc
 
-### 2. Đơn giản trước
-
-Viết lượng code tối thiểu giải quyết đúng yêu cầu: chỉ tính năng được yêu cầu, abstraction chỉ khi đã có hai chỗ dùng, cấu hình chỉ khi được yêu cầu, xử lý lỗi chỉ cho tình huống xảy ra được.
-
-Phép thử: một senior engineer có bảo chỗ này rườm rà không? Có thì viết lại cho ngắn.
-
-### 3. Sửa surgical
-
-Mỗi dòng trong diff truy được về yêu cầu của user.
-
-- Giữ nguyên code, comment và format lân cận; viết theo style sẵn có của file.
-- Dọn import, biến, hàm mà chính thay đổi của mình làm thừa.
-- Dead code có từ trước thì báo cho user và để nguyên.
-
-### 4. Làm theo mục tiêu kiểm chứng được
-
-Đổi việc thành mục tiêu kiểm chứng được, rồi lặp tới khi đạt:
-
-- "Thêm validation" → viết test cho input sai, rồi làm test pass.
-- "Sửa bug" → viết test tái hiện bug, rồi làm test pass.
-- "Refactor X" → test pass cả trước lẫn sau.
-
-Việc nhiều bước thì nêu kế hoạch ngắn trước khi làm, mỗi bước kèm cách kiểm: `1. [Bước] → kiểm: [cách kiểm]`.
-
-Xong khi: mọi bước trong kế hoạch đã qua bước kiểm của nó, và kết quả kiểm được báo lại cho user.
-
-
-## Subframe
-
-Quy tắc cho agent khi làm việc với Subframe nằm ở doc **Agent Rule** (doc được ghim) của project Subframe Wakeup. Quy tắc mới cho Subframe thì ghi vào đó.
-
+- Rule áp dụng cho cả dự án thì ghi vào file này. Rule chỉ thuộc một folder thì ghi vào `CLAUDE.md` của folder đó.
+- Tạo folder mới ở gốc thì tạo `CLAUDE.md` cho nó và thêm một dòng vào Bản đồ folder.
+- Thêm, đổi tên, xoá file tài liệu trong một folder thì sửa `CLAUDE.md` của folder đó trong cùng lượt.
 
 ## Agent skills
 
@@ -59,4 +38,4 @@ Dùng năm label chuẩn: `needs-triage`, `needs-info`, `ready-for-agent`, `read
 
 ### Domain docs
 
-Single-context: một `GLOSSARY.md` và `docs/adr/` ở gốc repo. Xem `docs/agents/domain.md`.
+Single-context: một `context/GLOSSARY.md` và `docs/adr/`. Xem `docs/agents/domain.md`.

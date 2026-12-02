@@ -3,8 +3,8 @@
 ## Thời gian
 
 **Ngày làm việc**:
-Khoảng thời gian từ mốc đầu ngày của một ngày tới mốc đầu ngày hôm sau, theo timezone của người dùng. Mọi khái niệm "hôm nay", "ngày mai", "ngày của task" đều chỉ ngày làm việc, không chỉ ngày lịch.
-_Avoid_: ngày lịch, ngày dương lịch (khi nói về task)
+Khoảng thời gian từ mốc đầu ngày của một ngày tới mốc đầu ngày hôm sau, theo timezone của người dùng. Mọi khái niệm "hôm nay", "ngày mai", "ngày của việc" đều chỉ ngày làm việc, không chỉ ngày lịch.
+_Avoid_: ngày lịch, ngày dương lịch (khi nói về việc)
 
 **Mốc đầu ngày**:
 Giờ mà một ngày làm việc bắt đầu; mặc định 04:00, người dùng chỉnh trong khoảng 00:00–06:00. Thay đổi có hiệu lực từ ngày làm việc kế tiếp.
@@ -15,19 +15,19 @@ Các ngày làm việc trong tuần và giờ làm của từng ngày do ngườ
 _Avoid_: work schedule, giờ hành chính
 
 **Bản ghi thời gian**:
-Một khoảng thời gian thực tế người dùng đã làm cho một task, từ chế độ tập trung hoặc nhập tay. Thuộc về ngày làm việc của thời điểm bắt đầu.
+Một khoảng thời gian thực tế người dùng đã làm cho một việc, từ chế độ tập trung hoặc nhập tay. Thuộc về ngày làm việc của thời điểm bắt đầu.
 _Avoid_: TimeEntry (trong văn bản nghiệp vụ), log giờ
 
 **Thời lượng dự kiến**:
-Số giờ người dùng định dành cho một task khi lập kế hoạch.
+Số giờ người dùng định dành cho một việc khi lập kế hoạch.
 _Avoid_: estimate, planned time (trong văn bản nghiệp vụ)
 
 **Thời gian thực tế**:
-Tổng các bản ghi thời gian của một task. Task chưa có bản ghi nào thì số liệu tổng kết lấy thời lượng dự kiến thay vào (chốt 02/12/2026).
+Tổng các bản ghi thời gian của một việc. Việc chưa có bản ghi nào thì số liệu tổng kết lấy thời lượng dự kiến thay vào (chốt 02/12/2026).
 _Avoid_: actual time (trong văn bản nghiệp vụ), thời gian hoàn thành
 
 **Chế độ tập trung**:
-Màn làm một task duy nhất; bật nó là chạy timer cho task đó, dừng thì tạo một bản ghi thời gian. Mỗi lúc chỉ một timer chạy.
+Màn làm một việc duy nhất; bật nó là chạy timer cho việc đó, dừng thì tạo một bản ghi thời gian. Mỗi lúc chỉ một timer chạy.
 _Avoid_: focus mode (trong văn bản nghiệp vụ), Pomodoro
 
 ## Nhịp
@@ -36,63 +36,84 @@ _Avoid_: focus mode (trong văn bản nghiệp vụ), Pomodoro
 Một khoảnh khắc có dẫn dắt để người dùng chậm lại, lập kế hoạch hoặc khép lại ngày hay tuần, ví dụ Morning Rise, Snow Path, Weekly Settle. Tên hiển thị trên giao diện chốt khi viết UX writing (chốt 02/12/2026).
 _Avoid_: nghi thức, ritual
 
-## Task
+**Let it snow**:
+Nút duyệt thẻ việc cần dời của Snow Path: áp dụng cùng lúc mọi lựa chọn dời ngày hoặc cho vào Drift, Hoàn tác được. Không tạo trạng thái "ngày đã khép"; việc bị bỏ qua trên thẻ hôm sau thành việc dở (chốt 02/12/2026, #7).
+_Avoid_: khép ngày, shutdown, end of day
 
-**Task**:
-Một việc người dùng cần làm, nằm ở đúng một trong năm trạng thái: Kế hoạch, Backlog, Hoàn thành, Lưu trữ, Đã xoá.
-_Avoid_: việc, item (item dùng cho dữ liệu nguồn tích hợp)
+## Việc
+
+**Việc**:
+Một điều người dùng cần làm, ở đúng một trong bốn trạng thái: **Đã xếp** (có ngày dự định), **Drift** (chưa xong, chưa có ngày dự định), **Hoàn thành**, **Đã xoá** (nằm trong thùng rác). Trong code gọi là `task` (chốt 02/12/2026, #7).
+_Avoid_: task (trong văn bản nghiệp vụ), item (item dùng cho dữ liệu nguồn tích hợp); Kế hoạch, Backlog, Lưu trữ (như tên trạng thái)
+
+**Hoàn thành**:
+Trạng thái của việc đã xong. Xong một việc thì ngày dự định của nó thành ngày làm việc lúc bấm xong, kể cả việc của ngày đã qua hay việc trong Drift; bỏ hoàn thành thì việc về lại Đã xếp ở ngày đó (chốt 02/12/2026, #7).
+_Avoid_: done, đã làm
+
+**Thùng rác**:
+Nơi giữ việc ở trạng thái Đã xoá trong 30 ngày, sau đó việc bị xoá vĩnh viễn khỏi giao diện. Khôi phục thì việc về đúng trạng thái trước khi xoá (chốt 02/12/2026, #7).
+_Avoid_: trash, recycle bin, Lưu trữ
 
 **Priority**:
-Mức ưu tiên của task: Gấp, Cao, Trung bình hoặc Thấp. Task có thể chưa có mức nào; task mới tạo chưa có mức (chốt 21/11/2026). Thuật ngữ "Priority" giữ tiếng Anh; tên bốn mức dùng tiếng Việt trên giao diện, trong code là `urgent`, `high`, `normal`, `low`, chưa có mức là `none` (tên mức tiếng Việt chốt 20/11/2026, thay quyết định O-16 ngày 10/11/2026; `high` thay `priority` chốt 21/11/2026).
+Mức ưu tiên của việc: Gấp, Cao, Trung bình hoặc Thấp. Việc có thể chưa có mức nào; việc mới tạo chưa có mức (chốt 21/11/2026). Thuật ngữ "Priority" giữ tiếng Anh; tên bốn mức dùng tiếng Việt trên giao diện, trong code là `urgent`, `high`, `normal`, `low`, chưa có mức là `none` (tên mức tiếng Việt chốt 20/11/2026, thay quyết định O-16 ngày 10/11/2026; `high` thay `priority` chốt 21/11/2026).
 Nhãn của trường này trên giao diện là "Ưu tiên" (chip chưa chọn, tiêu đề menu), mã vẫn là `priority` (chốt 23/11/2026, theo design Subframe).
 _Avoid_: độ ưu tiên; Urgent / Priority / Normal / Low, Khẩn cấp / Bình thường (tên mức trên giao diện)
 
 **Channel**:
-Một mảng trong đời người dùng mà task thuộc về, ví dụ "Công ty A", "Dự án cá nhân", "Gia đình". Danh sách phẳng, không có tầng trên; mỗi task thuộc đúng một channel. App tạo sẵn "Công việc" và "Cá nhân" (chốt 02/12/2026).
+Một mảng trong đời người dùng mà việc thuộc về, ví dụ "Công ty A", "Dự án cá nhân", "Gia đình". Danh sách phẳng, không có tầng trên; mỗi việc thuộc đúng một channel. App tạo sẵn "Công việc" và "Cá nhân" (chốt 02/12/2026).
 _Avoid_: context, folder, dự án
 
 **Việc làm / Việc đời sống**:
-Hai loại của channel. Loại quyết định màu của task (việc làm là Alpenglow, việc đời sống là Gold) và phía nào của cân bằng work/life mà task được tính vào.
+Hai loại của channel. Loại quyết định màu của việc (việc làm là Alpenglow, việc đời sống là Gold) và phía nào của cân bằng work/life mà việc được tính vào.
 _Avoid_: work / personal, công việc / cá nhân (khi nói về loại; đó là tên hai channel mặc định)
 
 **Mục tiêu**:
-Điều người dùng muốn đạt được, gom các task phục vụ nó; có thể kéo dài nhiều tuần. Một task gắn với không hoặc một mục tiêu, và người dùng luôn xem được danh sách task của một mục tiêu. Có ba trạng thái: Mới tạo, Đang thực hiện, Hoàn thành; không có trạng thái "Chưa đạt" (chốt 02/12/2026).
+Điều người dùng muốn đạt được, gom các việc phục vụ nó; có thể kéo dài nhiều tuần. Một việc gắn với không hoặc một mục tiêu, và người dùng luôn xem được danh sách việc của một mục tiêu. Có ba trạng thái: Mới tạo, Đang thực hiện, Hoàn thành; không có trạng thái "Chưa đạt" (chốt 02/12/2026).
 _Avoid_: objective, goal, mục tiêu tuần
 
 **Hạn chót**:
-Thời điểm (ngày và giờ) mà task cần xong. Khác ngày dự định: ngày dự định là ngày định làm, hạn chót là lúc phải xong.
+Thời điểm (ngày và giờ) mà việc cần xong. Khác ngày dự định: ngày dự định là ngày định làm, hạn chót là lúc phải xong. Việc chưa xong có hạn chót đã qua là **quá hạn**: không tự trôi vào Drift, nằm ở Cần xử lý cho tới khi người dùng xử lý (chốt 02/12/2026, #7).
 _Avoid_: due date, deadline (trong văn bản nghiệp vụ)
 
 **Nhật ký hoạt động**:
-Danh sách các thay đổi của một task mà người dùng đọc được, ví dụ "Dời sang Thứ Hai", "Đổi thời lượng 1 giờ → 2 giờ". Chỉ thêm, không sửa, và không dùng cho đồng bộ.
+Danh sách các thay đổi của một việc mà người dùng đọc được, ví dụ "Dời sang Thứ Hai", "Đổi thời lượng 1 giờ → 2 giờ". Chỉ thêm, không sửa, và không dùng cho đồng bộ.
 _Avoid_: lịch sử thay đổi, audit log, event log
 
 **Ngày dự định**:
-Ngày làm việc mà task đang được xếp vào. Không tự đổi khi người dùng đổi timezone.
+Ngày làm việc mà việc đang được xếp vào. Không tự đổi khi người dùng đổi timezone.
 _Avoid_: ngày bắt đầu, due date
 
 **Drift**:
-Danh sách chờ duy nhất cho những task chưa xếp vào ngày nào: việc người dùng không "bắt" hôm nay, việc ghi nhanh, và việc chưa xong bị hoãn liên tục 4 ngày tự trôi vào (cách đếm do #7 chốt). Không có nhãn đếm ngày bị hoãn. Trên giao diện gọi là "Lưu trữ" (chốt 02/12/2026).
-_Avoid_: backlog, inbox, someday
+Danh sách chờ duy nhất cho những việc chưa xếp vào ngày nào: việc người dùng không "bắt" hôm nay, việc ghi nhanh, và việc chưa xong bị hoãn liên tục 4 ngày tự trôi vào (cách đếm do #7 chốt). Không có nhãn đếm ngày bị hoãn. Drift không bao giờ tự xoá việc. Trên giao diện gọi là "Lưu trữ"; "Lưu trữ" chỉ là tên hiển thị, không phải một trạng thái riêng (chốt 02/12/2026, #7).
+_Avoid_: backlog, inbox, someday, Archive
 
-**Lưu trữ**:
-(Nghĩa cũ, #7 sẽ viết lại hoặc gỡ.) Trạng thái của task đã rời board ngày nhưng chưa bị xoá; luôn kèm lý do: bị hoãn quá lâu (stale) hoặc bị bỏ qua (instance lặp). Từ 02/12/2026, "Lưu trữ" là tên hiển thị của Drift trên giao diện.
-_Avoid_: Archive (trong văn bản nghiệp vụ), bị bỏ qua (như một trạng thái riêng)
+**Keep / Let go**:
+Hai lựa chọn cho từng việc trong Drift ở Weekly Settle. Keep giữ nguyên việc trong Drift; Let go chuyển việc vào thùng rác (chốt 02/12/2026, #7).
+_Avoid_: lưu trữ, bỏ qua
 
-**Rollover**:
-Việc hệ thống tự chuyển task chưa xong của ngày làm việc đã qua sang ngày làm việc hiện tại.
-_Avoid_: chuyển ngày tự động, carry-over
+**Việc dở**:
+Việc Đã xếp, chưa xong, có ngày dự định trước hôm nay. Không phải trạng thái riêng: hệ thống không tự đổi ngày dự định của nó, việc chỉ vào danh sách hôm nay khi người dùng xếp lại (chốt 02/12/2026, #7, thay Rollover).
+_Avoid_: Rollover, carry-over, việc trễ, việc quá hạn (quá hạn chỉ dùng cho hạn chót)
+
+**Cần xử lý**:
+Khu đầu màn Hôm nay gom những việc cần người dùng quyết trong hôm nay: việc dở, và việc chưa xong có hạn chót hôm nay hoặc đã qua mà chưa xếp vào hôm nay. Người dùng đưa từng việc hoặc tất cả vào hôm nay, dời sang ngày khác, hoặc cho vào Drift (chốt 02/12/2026, #7).
+_Avoid_: inbox, overdue, việc tồn
 
 **Số ngày bị hoãn**:
-Số ngày làm việc tính từ ngày dự định đầu tiên của task tới hôm nay, khi task liên tục bị đẩy sang ngày sau mà không được lên lịch lại có chủ đích. Chỉ dùng nội bộ để task tự trôi vào Drift; không hiện thành nhãn "Dời n ngày" (chốt 02/12/2026).
-_Avoid_: rolloverCount, số lần rollover
+Số ngày nằm trong lịch làm việc, tính cả ngày dự định, mà một việc dở đã trải qua tính tới hôm nay. Đếm lại từ đầu mỗi khi người dùng đổi ngày dự định; đếm theo ngày tháng, không phụ thuộc người dùng có mở app hay không. Chỉ dùng nội bộ, không hiện thành nhãn "Dời n ngày" (chốt 02/12/2026, #7).
+_Avoid_: rolloverCount, số lần rollover, ngày dự định đầu tiên
+
+**Trôi vào Drift**:
+Hệ thống tự chuyển một việc dở vào Drift khi hết ngày thứ 4 của số ngày bị hoãn; ví dụ việc xếp Thứ Hai, hết Thứ Năm chưa xong thì sáng Thứ Sáu đã nằm trong Drift. Không áp dụng cho việc có hạn chót đã qua và cho instance. Không có thông báo; nhật ký hoạt động ghi "Trôi vào Lưu trữ" (chốt 02/12/2026, #7).
+_Avoid_: tự lưu trữ, stale, archive
 
 **Series**:
-Quy tắc lặp của một task lặp lại, sinh ra các instance theo lịch.
-_Avoid_: task gốc, mẫu lặp
+Quy tắc lặp của một việc lặp lại, sinh ra các instance theo lịch.
+_Avoid_: việc gốc, mẫu lặp
 
 **Instance**:
 Một task cụ thể do series sinh ra cho một ngày làm việc. Ngày mà quy tắc lặp sinh ra nó gọi là **ngày gốc**; ngày gốc không đổi khi instance bị dời. Trên giao diện tiếng Việt gọi là **lần** ("lần kế tiếp", "Mở lần cuối", "Cập nhật mọi lần chưa xong theo task này"); "series" giữ nguyên trên giao diện (chốt 10/11/2026, O-17 brief G03).
+Instance được xếp thẳng vào ngày gốc. Instance chưa xong là việc dở cho tới khi lần kế tiếp của series tới ngày gốc; từ đó lần cũ là **lần bỏ lỡ**: nằm lại ở ngày của nó, không hiện ở Cần xử lý, không bao giờ vào Drift (chốt 02/12/2026, #7).
 _Avoid_: bản sao, occurrence, "instance" (trên giao diện)
 
 **Ngày ngoại lệ**:
@@ -102,7 +123,7 @@ _Avoid_: bia mộ, skip date
 ## Lịch
 
 **Timebox**:
-Khoảng giờ người dùng dành cho một task trên lịch; được lưu như một thời điểm tuyệt đối và có thể đồng bộ thành sự kiện trên lịch ngoài.
+Khoảng giờ người dùng dành cho một việc trên lịch; được lưu như một thời điểm tuyệt đối và có thể đồng bộ thành sự kiện trên lịch ngoài. Khi việc đổi ngày dự định hoặc trôi vào Drift, timebox chưa diễn ra bị gỡ (kèm sự kiện đã đồng bộ), timebox đã qua giữ lại làm dấu vết (chốt 02/12/2026, #7).
 _Avoid_: block (trong văn bản nghiệp vụ), lịch hẹn
 
 **Lập lịch cứng**:
@@ -110,7 +131,7 @@ Chế độ tự tạo timebox cho instance của series tại giờ cố địn
 _Avoid_: hard schedule
 
 **Timebox liên kết sự kiện**:
-Timebox gắn với một sự kiện có sẵn trên lịch ngoài (ví dụ cuộc họp được kéo vào thành task); đi theo sự kiện gốc và không bao giờ tạo sự kiện mới.
+Timebox gắn với một sự kiện có sẵn trên lịch ngoài (ví dụ cuộc họp được kéo vào thành việc); đi theo sự kiện gốc và không bao giờ tạo sự kiện mới.
 
 ## Hồ sơ & cài đặt
 
@@ -129,7 +150,7 @@ _Avoid_: cài đặt local, cài đặt hệ thống
 ## AI
 
 **Trợ lý AI**:
-Agent chạy trên máy người dùng mà app kết nối tới (bản 1.0 chỉ hỗ trợ Claude Code). Agent đọc dữ liệu và tạo task qua MCP local. Với kế hoạch ngày, agent chỉ đề xuất; người dùng duyệt rồi app mới áp dụng (chốt 02/12/2026).
+Agent chạy trên máy người dùng mà app kết nối tới (bản 1.0 chỉ hỗ trợ Claude Code). Agent đọc dữ liệu và tạo việc qua MCP local. Với kế hoạch ngày, agent chỉ đề xuất; người dùng duyệt rồi app mới áp dụng (chốt 02/12/2026).
 _Avoid_: Sunny (tên hiển thị, không dùng trong quy tắc), LLM của app, Planning Agent
 
 **MCP local**:

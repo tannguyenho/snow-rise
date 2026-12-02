@@ -18,7 +18,7 @@ Từ lúc cài tới lúc có việc đầu tiên, có và không có Claude Cod
 
 | | |
 |---|---|
-| Truy về | UPD-01, UPD-02, CLD-05, WIN-02, WIN-04. FR: chờ #12, #15, #20, #22 |
+| Truy về | UPD-01, UPD-02, CLD-05, WIN-02, WIN-04. FR: chờ #31, #15, #20, #22 |
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Thủ công |
@@ -183,7 +183,7 @@ Mọi dữ liệu tự sinh và quy tắc theo ngày phải đúng khi app khôn
 
 | | |
 |---|---|
-| Truy về | CLD-04, CLD-09, CLD-10, PERF-02. FR: chờ #12, #13, #15, #21 |
+| Truy về | CLD-04, CLD-09, CLD-10, PERF-02. FR: chờ #31, #13, #15, #21 |
 | Dạng | Biên |
 | Ưu tiên | P1 |
 | Cách chạy | Tích hợp (bước 1–6), Giao diện (bước 7) |
@@ -195,7 +195,7 @@ Mọi dữ liệu tự sinh và quy tắc theo ngày phải đúng khi app khôn
 | 1 | Đồng hồ tới T5 17/12/2026 09:00. Mở app | Hôm nay là 17/12 |
 | 2 | Xem A | A ở Drift. Nhật ký của A có đúng một dòng "Trôi vào Lưu trữ" (thời điểm ghi chờ #13) |
 | 3 | Xem B | B ở Cần xử lý, quá hạn, không trôi vào Drift |
-| 4 | Xem series C | Hôm nay có đúng một instance C. Mỗi ngày gốc có nhiều nhất một instance. Các lần cũ không ở Cần xử lý. Ngày gốc trong lúc app tắt có sinh instance hay không: chờ #12 |
+| 4 | Xem series C | Hôm nay có đúng một instance C. Mỗi ngày gốc có nhiều nhất một instance. Instance 08–16/12 đã được sinh trước lúc thoát (sinh trước 14 ngày) nên nằm lại ở ngày của chúng như lần bỏ lỡ, không ở Cần xử lý. Instance có tới hết 31/12; không ngày nào đã qua được sinh bù |
 | 5 | Xem thùng rác | E đã bị xoá hẳn (quá 30 ngày) |
 | 6 | Thoát hẳn, mở lại app | Không có gì đổi so với bước 1–5: không dòng nhật ký nào mới, không instance nào mới |
 | 7 | Theo dõi thông báo trong 1 phút đầu | Không có nhắc bù cho các ngày đã qua. Nhắc buổi sáng của hôm nay nhiều nhất một lần |
@@ -255,7 +255,7 @@ Ngày làm việc đứng yên, thời điểm tuyệt đối đổi giờ hiể
 
 | | |
 |---|---|
-| Truy về | CLD-02, CLD-03, CLD-09. FR: chờ #12, #16, #21, #22 |
+| Truy về | CLD-02, CLD-03, CLD-09. FR: chờ #31, #16, #21, #22 |
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện. Chạy thêm một lần Thủ công bằng cách đổi timezone của Windows |
@@ -306,13 +306,13 @@ Ghi chú: kết quả mong đợi là đề xuất của #10, #22 chốt.
 
 ## 7. Ghi nhanh từ ngoài app
 
-Ô ghi nhanh, khay và agent cùng ghi qua một tiến trình (CLD-07).
+Cửa sổ Thêm việc nhanh, khay và agent cùng ghi qua một tiến trình (CLD-07).
 
 #### TC-XN-14 · Ghi nhanh khi cửa sổ đang đóng
 
 | | |
 |---|---|
-| Truy về | WIN-03, WIN-05, PERF-04, CLD-07. FR: chờ #13, #20 |
+| Truy về | WIN-03, WIN-05, PERF-04, CLD-07. FR: chờ #31, #13, #20 |
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Thủ công |
@@ -320,8 +320,8 @@ Ghi chú: kết quả mong đợi là đề xuất của #10, #22 chốt.
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Bấm phím tắt toàn cục | Ô ghi nhanh hiện dưới 300 ms |
-| 2 | Nhập "Gửi hợp đồng cho anh Minh", Enter | Ô đóng. Việc mới nằm trong Drift |
+| 1 | Bấm phím tắt toàn cục | Cửa sổ Thêm việc nhanh hiện dưới 300 ms, chip Ngày là Drift |
+| 2 | Nhập "Gửi hợp đồng cho anh Minh", Enter | Cửa sổ đóng. Việc mới nằm trong Drift |
 | 3 | Ghi thêm một việc từ menu khay | Việc mới nằm trong Drift |
 | 4 | Mở cửa sổ app, mở tab Drift | Thấy cả hai việc |
 | 5 | Để cửa sổ mở, cho agent tạo một việc qua MCP local | Việc hiện trong Drift mà không cần tải lại |

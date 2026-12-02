@@ -1,6 +1,6 @@
 # Snow Rise 1.0: SRS
 
-Cập nhật: 02/12/2026 · Trạng thái: bản nháp, chờ duyệt (#9)
+Cập nhật: 03/12/2026 · Trạng thái: bản nháp, chờ duyệt (#9)
 
 Tài liệu này ghi các yêu cầu chung cho cả app: quy ước, mô hình dữ liệu khái niệm, ràng buộc sẵn sàng cloud, yêu cầu riêng cho Windows và yêu cầu phi chức năng. Vấn đề, tính năng và màn hình nằm ở [`PRD.md`](PRD.md). Flow, checklist nghiệm thu và FR của từng nhóm nằm ở `features/<nhóm>.md`. Thuật ngữ theo [`context/GLOSSARY.md`](../../context/GLOSSARY.md).
 
@@ -95,9 +95,9 @@ Mọi thực thể có `id` (UUIDv7), `created_at`, `updated_at`; thực thể x
 | **Hồ sơ** | Cài đặt của hồ sơ (mục 2.4) | Đúng một bản ghi mỗi máy |
 | **Channel** | tên, loại (việc làm / việc đời sống), thứ tự | App tạo sẵn "Công việc" (việc làm) và "Cá nhân" (việc đời sống) |
 | **Mục tiêu** | tiêu đề, trạng thái (Mới tạo / Đang thực hiện / Hoàn thành), thời điểm hoàn thành | Quy tắc chuyển trạng thái: #14 |
-| **Việc** | tiêu đề, ghi chú, channel (đúng một), mục tiêu (không hoặc một), thời lượng dự kiến, priority, hạn chót, trạng thái (Đã xếp / Drift / Hoàn thành / Đã xoá), ngày dự định (trống khi ở Drift), thứ tự trong danh sách, thời điểm hoàn thành, trạng thái trước khi xoá | Instance có thêm series và ngày gốc. Khôi phục từ thùng rác dùng "trạng thái trước khi xoá" |
-| **Subtask** | tiêu đề, đã xong, thứ tự | Một cấp. Subtask là việc con hay thực thể riêng: chờ #12 |
-| **Series** | quy tắc lặp, thuộc tính mẫu cho instance, giờ cố định (khi lập lịch cứng) | Chi tiết quy tắc lặp: #12 |
+| **Việc** | tiêu đề, ghi chú, channel (đúng một), mục tiêu (không hoặc một), thời lượng dự kiến, priority (luôn có, mặc định Trung bình), hạn chót (kèm cờ "không có giờ"), trạng thái (Đã xếp / Drift / Hoàn thành / Đã xoá), ngày dự định (trống khi ở Drift), thứ tự trong danh sách, thời điểm hoàn thành, trạng thái trước khi xoá | Instance có thêm series và ngày gốc; instance tách khỏi series thì bỏ liên kết series. Khôi phục từ thùng rác dùng "trạng thái trước khi xoá" |
+| **Subtask** | tiêu đề, đã xong, thứ tự | Thực thể riêng, không phải việc con: một cấp, tối đa 100 mỗi việc, không có ngày, thời lượng, channel hay timebox. Xoá subtask không vào thùng rác (#12) |
+| **Series** | quy tắc lặp (loại, mỗi N, các thứ, ngày hoặc thứ n trong tháng, ngày trong năm), mẫu (tiêu đề, ghi chú, channel, mục tiêu, thời lượng, priority, subtask), giờ cố định (tuỳ chọn, lập lịch cứng), đã dừng | Không có điều kiện kết thúc; đã dừng thì không bật lại. Instance được sinh thật từ hôm nay tới hết 14 ngày sau hôm nay; không sinh bù ngày đã qua (#12) |
 | **Ngày ngoại lệ** | series, ngày gốc | Series không bao giờ sinh lại instance cho ngày này |
 | **Timebox** | việc, bắt đầu, kết thúc, sự kiện đã ghi trên lịch Snow Rise (nguồn + ID ngoài, nếu có), cần đẩy lên Google | Ghi và nhận thay đổi từ Google: GC-11 đến GC-13 |
 | **Bản ghi thời gian** | việc, bắt đầu, kết thúc, nguồn (timer / nhập tay), ngày làm việc | Thuộc ngày làm việc của thời điểm bắt đầu. Ngày này lưu lúc tạo, không tính lại |
@@ -108,7 +108,7 @@ Mọi thực thể có `id` (UUIDv7), `created_at`, `updated_at`; thực thể x
 | **Kết nối lịch ngoài** | tài khoản Google, trạng thái (đã kết nối / lỗi kết nối), lịch Snow Rise, lịch được chọn | Một tài khoản (GC-01). Phần nào là cài đặt của máy, phần nào của hồ sơ: mục 2.4 |
 | **Sự kiện ngoài** | lịch, tiêu đề, bắt đầu, kết thúc (hoặc ngày, nếu là sự kiện cả ngày), màu, rảnh/bận, phản hồi của mình, loại sự kiện, nguồn + ID ngoài | Bản sao dẫn xuất, không phải dữ liệu nghiệp vụ: không xuất, xoá khi ngắt kết nối (GC-08) |
 
-Chờ ticket nhóm: lịch sử Hoàn tác có lưu qua lần mở app hay không (#12); phiên chat và thẻ đề xuất của agent có lưu hay không (#18).
+Lịch sử Hoàn tác chỉ nằm trong bộ nhớ, tối đa 20 thao tác, mất khi thoát hẳn app; không lưu xuống DB (#12). Chờ ticket nhóm: phiên chat và thẻ đề xuất của agent có lưu hay không (#18).
 
 ### 2.3 Thời gian
 
@@ -120,7 +120,7 @@ Ba kiểu lưu theo CLD-02:
 | Ngày làm việc | ngày dự định, ngày gốc, ngày ngoại lệ, bản ghi theo ngày, ngày làm việc của bản ghi thời gian | Ngày thuần `YYYY-MM-DD`, không đổi khi đổi timezone |
 | Giờ lặp trong ngày | mốc đầu ngày, giờ cố định của series, giờ nhắc | `HH:mm` địa phương, diễn giải theo timezone hiện tại |
 
-- **Hạn chót** là thời điểm tuyệt đối. Đổi timezone thì giờ hiển thị đổi theo, ví dụ 17:00 ở Hà Nội thành 19:00 ở Tokyo. Hạn chót có được bỏ trống giờ không thì #12 chốt.
+- **Hạn chót** là thời điểm tuyệt đối. Đổi timezone thì giờ hiển thị đổi theo, ví dụ 17:00 ở Hà Nội thành 19:00 ở Tokyo. Hạn chót có thể chỉ có ngày (#12): khi đó lưu thời điểm mốc đầu ngày của ngày làm việc kế tiếp, kèm cờ "không có giờ", và giao diện chỉ hiện ngày.
 - **Ngày làm việc của bản ghi thời gian** lưu lúc tạo. Sau đó đổi mốc đầu ngày hay timezone thì số liệu của ngày cũ vẫn đứng yên.
 - **Tuần** bắt đầu từ Thứ Hai theo ISO 8601. Khoá "duy nhất theo tuần" của CLD-09 dùng tuần ISO. Cho chọn ngày đầu tuần là việc sau 1.0.
 - **Hiển thị** theo `vi-VN`: giờ 24h, ngày dạng `02/12/2026`.
@@ -133,7 +133,7 @@ Ba kiểu lưu theo CLD-02:
 | Mốc đầu ngày | của hồ sơ | Mặc định 04:00, chỉnh trong 00:00–06:00 |
 | Lịch làm việc | của hồ sơ | Ngày làm việc trong tuần và giờ làm từng ngày; mặc định Thứ Hai–Thứ Sáu |
 | Giờ và bật/tắt từng loại nhắc | của hồ sơ | #21 |
-| Phím tắt toàn cục | của máy | |
+| Phím tắt toàn cục | của máy | Gồm phím mở cửa sổ Thêm việc nhanh, mặc định Ctrl+Alt+N, đổi được (#12) |
 | Tự khởi động | của máy | |
 | Mica | của máy | Chỉ Windows 11 |
 | Vị trí cửa sổ, widget; thanh bên mở hay thu | của máy | |
@@ -151,6 +151,7 @@ Cài đặt mới do ticket nhóm chốt thì thêm vào bảng này, kèm loạ
 Tính lại mỗi khi cần, không lưu thành cột (CLD-10):
 
 - Việc dở, quá hạn, lần bỏ lỡ, danh sách Cần xử lý.
+- Lần dự kiến của series (xa hơn 14 ngày tới).
 - Số ngày bị hoãn.
 - Thời gian thực tế của một việc (tổng bản ghi thời gian).
 - Mọi số tổng kết và tóm tắt ngày, tuần.
@@ -167,7 +168,7 @@ Nguồn: [ADR-0001](../adr/0001-ban-1-0-local-kien-truc-san-sang-cloud.md), kế
 - **CLD-04 Xoá.** Xoá là gắn `deleted_at`. Xoá hẳn (purge) chỉ do bước dọn dẹp chạy sau thời hạn: việc trong thùng rác sau 30 ngày (#7).
 - **CLD-05 Hồ sơ.** Mỗi máy có đúng một Hồ sơ mang UUID. Bản ghi nghiệp vụ không có `owner_id`: cả file dữ liệu thuộc về Hồ sơ. Khi có tài khoản, lần đăng nhập đầu gắn Hồ sơ với tài khoản và tải toàn bộ dữ liệu lên.
 - **CLD-06 Ranh giới lưu trữ.** Chỉ một tầng repository trong `src-tauri/src/services/` được đụng tới SQLite. Frontend chỉ gọi command. Logic nghiệp vụ (ngày làm việc, trôi vào Drift, sinh instance…) viết bằng Rust thuần, không phụ thuộc chuyện dữ liệu ở local hay trên cloud. Bộ đồng bộ sau này chỉ cắm vào tầng lưu trữ.
-- **CLD-07 Một tiến trình ghi.** Chỉ tiến trình chính được ghi DB. Widget, khay, ô ghi nhanh và MCP local đều đi qua tiến trình này (`single-instance`). Tầng repository tự đặt `created_at` / `updated_at` / `deleted_at` theo đồng hồ máy; `updated_at` tính theo cả bản ghi.
+- **CLD-07 Một tiến trình ghi.** Chỉ tiến trình chính được ghi DB. Widget, khay, cửa sổ Thêm việc nhanh và MCP local đều đi qua tiến trình này (`single-instance`). Tầng repository tự đặt `created_at` / `updated_at` / `deleted_at` theo đồng hồ máy; `updated_at` tính theo cả bản ghi.
 - **CLD-08 Hai loại cài đặt.** Cài đặt của hồ sơ lưu trong DB như dữ liệu nghiệp vụ, sau này được đồng bộ. Cài đặt của máy lưu riêng, không bao giờ đồng bộ (mục 2.4).
 - **CLD-09 Dữ liệu tự sinh idempotent.** Có khoá tự nhiên được ràng buộc duy nhất:
   - Instance: duy nhất theo (series, ngày gốc).
@@ -202,7 +203,7 @@ Nguồn: kết quả issue #4 (Tauri 2.13, plugin chính thức 2.x). Flow chi t
 - **WIN-06 Toast.** Toast chỉ gửi được khi app đang chạy, vì Windows không lên lịch toast cho app desktop và không đánh thức app đã tắt. Nút trên toast chỉ nhận bấm khi toast còn trên màn hình. Toast cần app đã cài đặt, không chạy từ bản build thô.
 - **WIN-07 Mica** (*Nên có*). Chỉ trên Windows 11. Windows tự về màu đặc khi cửa sổ mất focus, tắt hiệu ứng trong suốt hoặc bật tiết kiệm pin; giao diện phải đọc được ở cả hai trạng thái.
 - **WIN-08 Widget nổi.** Cửa sổ phụ không viền, luôn nằm trên, không hiện ở taskbar. Nền trong suốt chỉ dùng nếu prototype #20 ổn; không thì dùng nền đặc bo góc.
-- **WIN-09 Nhiều cửa sổ.** Mỗi cửa sổ (chính, widget, ô ghi nhanh) thêm một renderer WebView2. Cửa sổ chỉ tạo khi cần.
+- **WIN-09 Nhiều cửa sổ.** Mỗi cửa sổ (chính, widget, Thêm việc nhanh) thêm một renderer WebView2. Cửa sổ chỉ tạo khi cần.
 - **WIN-10 Bí mật.** Token và khoá chỉ nằm trong Windows Credential Manager.
 - **WIN-11 Phiên bản Windows.** Bản 1.0 chính thức hỗ trợ Windows 11 x64. Windows 10 không được kiểm thử nhưng cũng không bị chặn cài. ARM64 là việc sau 1.0.
 
@@ -215,7 +216,7 @@ Nguồn: kết quả issue #4 (Tauri 2.13, plugin chính thức 2.x). Flow chi t
 - **PERF-01** Mở lại cửa sổ từ khay mất dưới 0,5 giây. Để đạt mức này, đóng cửa sổ chỉ ẩn đi, không huỷ WebView.
 - **PERF-02** Khởi động lạnh tới khi dùng được màn Hôm nay mất dưới 2 giây.
 - **PERF-03** Giao diện phản hồi dưới 100 ms khi thêm, sửa, kéo hay xong một việc.
-- **PERF-04** Ô ghi nhanh hiện dưới 300 ms sau khi bấm phím tắt toàn cục.
+- **PERF-04** Cửa sổ Thêm việc nhanh hiện dưới 300 ms sau khi bấm phím tắt toàn cục.
 - **PERF-05** Khi chạy nền ở khay, tổng RAM (tính cả WebView2) dưới 250 MB.
 - **PERF-06** Vẫn đạt PERF-02 và PERF-03 với lượng dữ liệu tương đương 5 năm dùng, khoảng 20.000 việc.
 - **PERF-07** Lúc agent chạy, giao diện vẫn thao tác được bình thường.
@@ -328,6 +329,7 @@ Nguồn: kết quả issue #11, [ADR-0003](../adr/0003-ket-noi-google-calendar-t
 | Tích hợp Google Calendar | ADR-0003, #11 |
 | Ràng buộc sẵn sàng cloud | ADR-0001, #5 |
 | Vòng đời việc, thùng rác, trôi vào Drift | #7 |
+| Thuộc tính việc, subtask, series và lập lịch cứng, Hoàn tác, tìm kiếm, phím tắt thêm việc nhanh | #12 |
 | Danh sách tính năng, nhóm | #6, PRD |
 | Khả năng của Tauri trên Windows | #4 |
 | Agent qua Claude Code | ADR-0002 |

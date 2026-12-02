@@ -2,7 +2,7 @@
 
 > **Every morning, a fresh start.**
 
-Cập nhật: 02/12/2026 · Trạng thái: bản nháp, chờ duyệt (#8)
+Cập nhật: 03/12/2026 · Trạng thái: bản nháp, chờ duyệt (#8)
 
 Tài liệu này mô tả Snow Rise 1.0 ở mức tổng quan: vấn đề, người dùng, mục tiêu, tính năng theo nhóm, kiến trúc thông tin, danh mục màn hình và phạm vi sau 1.0. Flow, checklist nghiệm thu và FR của từng nhóm nằm ở `features/<nhóm>.md`. Yêu cầu phi chức năng và mô hình dữ liệu nằm ở [`SRS.md`](SRS.md). Thuật ngữ theo [`context/GLOSSARY.md`](../../context/GLOSSARY.md).
 
@@ -65,7 +65,7 @@ Sunsama đã chiếm hình ảnh "calm productivity" và đã có planning, shut
 
 | # | Nhóm | File | Mức | Ticket flow |
 |---|---|---|---|---|
-| 1 | Việc | [`features/viec.md`](features/viec.md) | Bắt buộc, có phần nên có | #12 |
+| 1 | Việc | [`features/viec.md`](features/viec.md) | Bắt buộc | #12 |
 | 2 | Drift | [`features/drift.md`](features/drift.md) | Bắt buộc | #13 |
 | 3 | Mục tiêu | [`features/muc-tieu.md`](features/muc-tieu.md) | Bắt buộc | #14 |
 | 4 | Hôm nay | [`features/hom-nay.md`](features/hom-nay.md) | Bắt buộc | #15 |
@@ -86,17 +86,19 @@ Dòng không ghi mức là **bắt buộc**.
 
 **1. Việc** ([`features/viec.md`](features/viec.md))
 
-- Thuộc tính của việc: tiêu đề, channel, thời lượng dự kiến, ghi chú, Priority 4 mức, hạn chót (ngày và giờ), trạng thái hoàn thành, thời gian thực tế.
+- Thuộc tính của việc: tiêu đề, channel, thời lượng dự kiến (5 phút–8 giờ), ghi chú, Priority 4 mức (mặc định Trung bình), hạn chót (ngày, giờ tuỳ chọn), trạng thái hoàn thành, thời gian thực tế.
 - Việc ở đúng một trong bốn trạng thái: Đã xếp, Drift, Hoàn thành, Đã xoá.
-- Subtask một cấp, việc lặp lại (series và instance), nhân bản, nhật ký hoạt động của từng việc.
-- Hoàn tác bằng toast. Thùng rác giữ việc đã xoá 30 ngày; khôi phục thì việc về đúng trạng thái trước khi xoá.
-- Quản lý channel: danh sách phẳng, mỗi channel thuộc loại việc làm hoặc việc đời sống. App tạo sẵn "Công việc" và "Cá nhân".
-- *Nên có:* tìm kiếm, phím tắt trong app, bảng xem phím tắt.
+- Popup Thêm việc tối giản và giống nhau ở mọi chỗ; popup Chi tiết việc giống nhau ở mọi chỗ.
+- Subtask một cấp, việc lặp lại (series, instance, lập lịch cứng), nhân bản, nhật ký hoạt động của từng việc.
+- Hoàn tác bằng toast và Ctrl+Z. Thùng rác giữ việc đã xoá 30 ngày; khôi phục thì việc về đúng trạng thái trước khi xoá.
+- Quản lý channel: danh sách phẳng, mỗi channel thuộc loại việc làm hoặc việc đời sống. App tạo sẵn "Công việc" và "Cá nhân". Việc mới tự chọn channel.
+- Tìm kiếm theo tiêu đề, lọc theo channel, ưu tiên, ngày. Phím tắt trong app và bảng xem phím tắt. Cả hai nâng từ *Nên có* lên bắt buộc ở #12.
+- Phím tắt toàn cục (mặc định Ctrl+Alt+N, đổi được) mở cửa sổ Thêm việc nhanh, kể cả khi app thu nhỏ hay ẩn. Nút chuột gán phím này trong phần mềm của chuột cũng dùng được.
 
 **2. Drift** ([`features/drift.md`](features/drift.md))
 
 - Drift là danh sách chờ duy nhất cho việc chưa xếp vào ngày nào; trên giao diện gọi là "Lưu trữ".
-- Ghi nhanh vào Drift.
+- Ghi nhanh vào Drift: cửa sổ Thêm việc nhanh có ngày mặc định là Drift (#12).
 - Việc dở bị hoãn hết ngày thứ 4 trong lịch làm việc thì tự trôi vào Drift, không có thông báo, không có nhãn "Dời n ngày". Không áp dụng cho việc quá hạn và instance.
 - Drift không bao giờ tự xoá việc.
 
@@ -152,7 +154,7 @@ Dòng không ghi mức là **bắt buộc**.
 **9. Windows** ([`features/windows.md`](features/windows.md))
 
 - Icon khay hệ thống, chạy nền khi đóng cửa sổ, tự khởi động cùng Windows (tắt được).
-- Phím tắt toàn cục mở ô ghi nhanh vào Drift, kể cả khi cửa sổ app đang đóng.
+- Phím tắt toàn cục mở cửa sổ Thêm việc nhanh (ngày mặc định là Drift), kể cả khi cửa sổ app đang đóng.
 - Widget nổi hiện việc đang làm, timer, nút Xong và nút chuyển việc; xuất hiện khi thu nhỏ chế độ tập trung. Nâng từ *Nên có* lên *Bắt buộc* ở #8. Phải prototype kỹ thuật trước khi viết flow (#20); nếu nền trong suốt không ổn thì dùng nền đặc bo góc.
 - *Nên có:* hiệu ứng Mica (chỉ Windows 11).
 - *Nên có:* phím tắt toàn cục bật/dừng timer.
@@ -199,7 +201,7 @@ Dòng không ghi mức là **bắt buộc**.
   - **Lịch**: ẩn khi đang ở màn Lịch.
   - **Mục tiêu**
   - **Drift**: trên giao diện gọi là "Lưu trữ".
-  - **Tìm kiếm**: chỉ có khi làm tính năng tìm kiếm (*Nên có*).
+  - **Tìm kiếm**
   - **Agent**: ẩn khi chưa cài hoặc chưa đăng nhập Claude Code.
 - Thanh bên thu gọn được thành một dải icon tab, mặc định mở. Trạng thái đóng/mở là cài đặt của máy. Quy tắc cho cửa sổ hẹp do design chốt.
 - Mục tiêu và Drift không có màn riêng: chúng nằm trong thanh bên, để kéo việc vào một ngày được từ cả ba màn.
@@ -222,7 +224,7 @@ Dòng không ghi mức là **bắt buộc**.
 | Mở app lần đầu tiên | Onboarding, xong thì sang Hôm nay |
 | Mở app những lần sau, kể cả từ icon khay hay phím tắt | Hôm nay |
 | Bấm toast nhắc buổi sáng, cuối ngày, cuối tuần | Hôm nay, tab Agent mở sẵn nút bắt đầu Morning Rise, Snow Path hoặc Weekly Settle. Agent chưa chạy cho tới khi người dùng bấm. Tab Agent đang ẩn thì chỉ mở Hôm nay |
-| Phím tắt toàn cục ghi nhanh | Ô ghi nhanh, không mở cửa sổ app |
+| Phím tắt toàn cục thêm việc nhanh, hoặc mục Thêm việc nhanh ở menu khay | Cửa sổ Thêm việc nhanh, không mở cửa sổ app |
 | Thu nhỏ Tập trung | Widget nổi |
 
 ## 6. Danh mục màn hình
@@ -246,8 +248,8 @@ Dialog xác nhận, menu và toast không liệt kê ở đây; chúng nằm tro
 | Bảng | Xếp việc trên nhiều ngày | Danh sách dọc nhiều ngày, kiểu xem tuần, thanh bên | Chờ #16 | **Vào:** thanh trái, thoát Tập trung. **Ra:** các mục của thanh trái, popup việc |
 | Lịch | Xếp việc theo giờ | Kiểu xem 1 ngày, các ngày làm việc trong tuần, tuần, tháng; timebox; sự kiện Google Calendar; thanh bên (không có tab Lịch) | Chưa kết nối Google Calendar; đã kết nối; lỗi kết nối. Chi tiết chờ #16, #19 | **Vào:** thanh trái, thoát Tập trung. **Ra:** các mục của thanh trái, popup việc |
 | Tập trung | Làm một việc duy nhất | Toàn màn hình: một việc, timer, nút Xong, nút đổi việc (chọn từ danh sách hôm nay) | Đang chạy timer; chưa chạy; hôm nay không còn việc chưa xong (trạng thái rỗng, mời chọn việc). Chi tiết chờ #17 | **Vào:** mục Tập trung trên thanh trái (có timer đang chạy thì mở việc đó, không thì mở việc chưa xong đầu tiên của hôm nay); nút "Tập trung" trên mỗi dòng việc; từ widget nổi. **Ra:** Esc hoặc nút thoát về màn trước, timer vẫn chạy; thu nhỏ thành widget nổi |
-| Thùng rác | Khôi phục việc đã xoá | Việc ở trạng thái Đã xoá trong 30 ngày, nút khôi phục | Có việc; trống. Chi tiết chờ #12 | **Vào:** cuối thanh trái. **Ra:** các mục của thanh trái |
-| Cài đặt | Chỉnh app | Lịch làm việc, giao diện, thông báo, Agent (dò và kết nối Claude Code, nút "Kiểm tra lại"), Google Calendar, dữ liệu (xuất, nhập, sao lưu), Windows (tự khởi động, phím tắt) | Chờ #22 | **Vào:** cuối thanh trái. **Ra:** các mục của thanh trái |
+| Thùng rác | Khôi phục việc đã xoá | Việc ở trạng thái Đã xoá trong 30 ngày, mới xoá ở trên. Mỗi dòng: tiêu đề, channel, ngày xoá, "còn n ngày", nút Khôi phục. Không có xoá vĩnh viễn | Có việc; trống | **Vào:** cuối thanh trái. **Ra:** các mục của thanh trái; bấm một việc thì mở popup chi tiết việc chỉ đọc |
+| Cài đặt | Chỉnh app | Lịch làm việc, giao diện, thông báo, channel (mở popup Quản lý channel), Agent (dò và kết nối Claude Code, nút "Kiểm tra lại"), Google Calendar, dữ liệu (xuất, nhập, sao lưu), Windows (tự khởi động, phím tắt thêm việc nhanh) | Chờ #22 | **Vào:** cuối thanh trái. **Ra:** các mục của thanh trái |
 
 ### 6.2 Tab thanh bên
 
@@ -256,15 +258,17 @@ Dialog xác nhận, menu và toast không liệt kê ở đây; chúng nằm tro
 | Lịch | Thấy giờ trong ngày cạnh danh sách việc | Chờ #15, #16 | Chờ #15, #16 | **Vào:** thanh bên ở Hôm nay, Bảng. **Ra:** popup việc |
 | Mục tiêu | Quản lý mục tiêu | Mọi mục tiêu, kể cả đã hoàn thành; tạo mục tiêu | Có mục tiêu; chưa có mục tiêu. Chi tiết chờ #14 | **Vào:** thanh bên. **Ra:** popup chi tiết mục tiêu |
 | Drift ("Lưu trữ") | Giữ việc chưa xếp ngày | Danh sách việc trong Drift, kéo vào một ngày | Có việc; trống. Chi tiết chờ #13 | **Vào:** thanh bên. **Ra:** popup chi tiết việc |
-| Tìm kiếm (*Nên có*) | Tìm việc | Chờ #12 | Chờ #12 | **Vào:** thanh bên. **Ra:** popup chi tiết việc |
+| Tìm kiếm | Tìm việc | Ô tìm theo tiêu đề (không phân biệt hoa thường và dấu); lọc channel, ưu tiên, ngày; nút "Ẩn việc đã xong"; tối đa 50 kết quả | Chưa gõ, chưa lọc; có kết quả; không có kết quả | **Vào:** thanh bên, Ctrl+F. **Ra:** popup chi tiết việc |
 | Agent | Lập kế hoạch cùng agent | Khung chat, nút bắt đầu từng nhịp, thẻ duyệt, nút nhỏ hiện quota và context window | Ẩn (chưa cài hoặc chưa đăng nhập Claude Code); sẵn sàng; đang chạy; mất đăng nhập khi đang dùng (tab vẫn hiện, báo lỗi kèm hướng dẫn). Chi tiết chờ #18 | **Vào:** thanh bên, toast nhắc nhịp. **Ra:** áp dụng thẻ, Hoàn tác |
 
 ### 6.3 Popup
 
 | Popup | Mục đích | Nội dung chính | Trạng thái | Vào / ra |
 |---|---|---|---|---|
-| Thêm việc | Tạo một việc | Các thuộc tính của việc (nhóm 1). Chi tiết chờ #12 | Chờ #12 | **Vào:** nút thêm việc ở các màn và tab. **Ra:** lưu hoặc huỷ |
-| Chi tiết việc | Xem và sửa một việc | Thuộc tính, subtask, lặp lại, thời gian thực tế, nhật ký hoạt động, nút Tập trung, xoá. Chi tiết chờ #12 | Chờ #12 | **Vào:** bấm một việc ở mọi màn, tab và popup chi tiết mục tiêu. **Ra:** đóng; nút Tập trung mở màn Tập trung |
+| Thêm việc | Tạo một việc thật nhanh | Tiêu đề lớn; chip Ngày, Kế hoạch, Channel, Mục tiêu, Ưu tiên. Không có hạn chót, ghi chú, subtask, lặp lại hay menu ⋯. Giống nhau ở mọi chỗ, chỉ giá trị mặc định đổi theo chỗ bấm | Trống; đang gõ; hỏi "Bỏ việc đang viết?" | **Vào:** nút thêm việc ở các màn và tab, phím N, cửa sổ Thêm việc nhanh. **Ra:** Enter lưu rồi đóng; Ctrl+Enter lưu rồi thêm tiếp; Esc huỷ |
+| Chi tiết việc | Xem và sửa một việc | **Header:** channel, priority, cụm ngày dự định (kèm giờ timebox) và hạn chót, nút + Subtask, menu ⋯ (Lặp lại, Đặt mục tiêu, Nhân bản, Chuyển vào thùng rác), nút đóng. **Body:** dòng mục tiêu và dòng lặp (ẩn khi không có), ô xong và tiêu đề, nút Bắt đầu, Kế hoạch và Thực tế (`--:--` khi chưa có bản ghi), subtask, ghi chú, lịch sử chỉnh sửa. Tự lưu từng trường | Đã xếp; Drift; Hoàn thành; một lần lặp; đang cài đặt lặp; chỉ đọc (trong thùng rác) | **Vào:** bấm một việc ở mọi màn, tab, kết quả tìm kiếm, Thùng rác và popup chi tiết mục tiêu. **Ra:** đóng; Bắt đầu mở màn Tập trung; bấm dòng mục tiêu mở popup chi tiết mục tiêu ở trên |
+| Quản lý channel | Thêm và sửa channel | Danh sách channel: thêm, đổi tên, đổi loại, kéo sắp thứ tự, xoá (chọn channel nhận việc) | Có channel; chỉ còn một channel (không xoá được); đang chọn channel nhận việc | **Vào:** dropdown channel trong popup việc, Cài đặt. **Ra:** đóng |
+| Bảng phím tắt | Xem phím tắt trong app | Danh sách phím tắt theo nhóm; ghi chú phím một chữ không chạy khi đang gõ | Một trạng thái | **Vào:** phím ?. **Ra:** Esc |
 | Chi tiết mục tiêu | Xem mục tiêu và việc của nó | Tên, trạng thái, danh sách việc của mục tiêu | Mới tạo; Đang thực hiện; Hoàn thành. Chi tiết chờ #14 | **Vào:** cột mục tiêu ở Hôm nay, tab Mục tiêu. **Ra:** đóng; bấm một việc thì mở popup chi tiết việc ở trên |
 
 ### 6.4 Thẻ
@@ -280,12 +284,13 @@ Dialog xác nhận, menu và toast không liệt kê ở đây; chúng nằm tro
 | Cửa sổ | Mục đích | Nội dung chính | Trạng thái | Vào / ra |
 |---|---|---|---|---|
 | Widget nổi | Theo dõi việc đang làm khi không mở app | Việc đang làm, timer, nút Xong, nút chuyển việc | Chờ prototype kỹ thuật và #20 | **Vào:** thu nhỏ Tập trung. **Ra:** mở lại Tập trung, Xong. Chi tiết chờ #20 |
-| Ô ghi nhanh | Ghi một ý nghĩ vào Drift mà không mở app | Một ô nhập ở giữa màn hình | Chờ #20 | **Vào:** phím tắt toàn cục, kể cả khi cửa sổ app đang đóng. **Ra:** Enter thì việc vào Drift, Esc thì huỷ |
+| Thêm việc nhanh | Thêm việc mà không mở app | Popup Thêm việc trong một cửa sổ riêng ở giữa màn hình; ngày mặc định là Drift | Như popup Thêm việc. Hành vi cửa sổ chờ #20 | **Vào:** phím tắt toàn cục (mặc định Ctrl+Alt+N), kể cả khi app thu nhỏ hay ẩn. **Ra:** Enter lưu, cửa sổ đóng, app vẫn ẩn; Esc huỷ |
 
 ## 7. Sau 1.0
 
 Chỉ liệt kê, không có flow, FR hay test case ở bản 1.0.
 
+- **Việc:** đọc ngày trong tiêu đề khi thêm việc ("mai", "thứ 2"); đổi subtask thành việc; màn quản lý việc lặp; đổi phím tắt trong app; xoá vĩnh viễn bằng tay khỏi thùng rác.
 - **Giao diện:** Sun Arc; sức chứa (mặc định 6 giờ) và quá tải, kèm câu hỏi "Việc nào có thể chờ?"; thanh cân bằng work/life; Morning Rise toàn màn hình và vòng tròn thở; Snow Path vẽ dấu chân; Seven Hills vẽ hình đồi; command palette; sắp xếp theo nhiều tiêu chí.
 - **Theo dõi:** Pomodoro, theo dõi thói quen, nhắc uống nước, analytics và tracking chỉ số sử dụng (cần mở lại ADR-0001), xuất CSV, khôi phục chọn lọc, khung giờ riêng của channel.
 - **Agent:** hỗ trợ agent khác ngoài Claude Code, plugin Claude Code của Snow Rise, gợi ý thời lượng, học từ thói quen.

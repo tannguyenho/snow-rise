@@ -2,6 +2,16 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-03 · Flow nhóm Việc (#12)
+
+- Popup Thêm việc tối giản và giống nhau ở mọi chỗ: tiêu đề cùng chip Ngày, Kế hoạch, Channel, Mục tiêu, Ưu tiên. Channel tự chọn theo tiêu đề, không thì theo việc người dùng tạo gần nhất. Chi tiết việc tự lưu từng trường; lặp lại, mục tiêu, nhân bản và xoá nằm trong menu ⋯.
+- Priority luôn có, mặc định Trung bình; bỏ "chưa có mức". Hạn chót có thể chỉ có ngày. Thời lượng dự kiến chọn từ 5 phút tới 8 giờ.
+- Việc lặp lại: năm loại quy tắc cộng "Các ngày trong lịch làm việc", không có điều kiện kết thúc. Sinh instance trước 14 ngày, không sinh bù ngày đã qua. "Vào lúc" là lập lịch cứng: mỗi lần lặp có timebox. Lần lặp không vào Drift, chỉ "bỏ lần này".
+- Hoàn tác bằng toast và Ctrl+Z (20 thao tác, không lưu qua lần mở app, gồm cả tạo việc); việc đã bị đổi ở chỗ khác thì báo và bỏ qua. Thùng rác không có xoá vĩnh viễn bằng tay; subtask và lần lặp bị bỏ vẫn gắn `deleted_at` (CLD-04).
+- Hạn chót chỉ có ngày lưu theo kiểu Ngày làm việc. Lần lặp không vào Drift bằng bất kỳ đường nào. Dừng lặp bỏ các lần đã sinh từ ngày mai.
+- Tìm kiếm và phím tắt trong app nâng lên bắt buộc. Phím tắt toàn cục Ctrl+Alt+N mở cửa sổ Thêm việc nhanh, thay cho ô ghi nhanh một dòng.
+- Glossary thêm Subtask, Hoàn tác, Lần dự kiến; sửa Priority, Hạn chót, Channel, Thùng rác, Series, Instance, Lập lịch cứng. Ticket viết `features/viec.md` và `tests/viec.md`: #31.
+
 ## 2026-12-02 · Cách kết nối Google Calendar (#11)
 
 - Thêm ADR-0003. Kết nối chạy hoàn toàn trên máy: OAuth cho app desktop (loopback `127.0.0.1` cộng PKCE), một tài khoản Google, app tự kéo thay đổi mỗi 5 phút vì Google không gửi push được tới app desktop.

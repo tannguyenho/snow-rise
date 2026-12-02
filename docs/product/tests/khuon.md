@@ -173,7 +173,7 @@ Test case cần dữ liệu khác thì ghi "MAU-TUAN, thêm: …" ở Tiền đi
 
 ## 13. Ví dụ
 
-Ví dụ dưới đây minh hoạ khuôn, dựa trên quy tắc đã chốt ở #7. Mã FR là giả định cho tới khi #12 viết `features/viec.md`.
+Ví dụ dưới đây minh hoạ khuôn, dựa trên quy tắc đã chốt ở #7. Mã FR là giả định cho tới khi #31 viết `features/viec.md`.
 
 ### Xong một việc chưa thuộc hôm nay
 
@@ -183,7 +183,7 @@ Kiểm quy tắc: xong một việc thì ngày dự định của nó thành ng�
 
 | | |
 |---|---|
-| Truy về | FR: chờ #12 |
+| Truy về | FR: chờ #31 |
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |

@@ -2,6 +2,14 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-02 · SRS chung bản 1.0 (#9)
+
+- Thêm `docs/product/SRS.md`: quy ước mã, mô hình dữ liệu khái niệm, 13 ràng buộc sẵn sàng cloud, yêu cầu Windows, yêu cầu phi chức năng.
+- Quy ước mã: `NT-<NHÓM>-xx` cho dòng checklist, `FR-<NHÓM>-xx` cho FR (mỗi FR truy về một dòng NT), `TC-<NHÓM>-xx` cho test case.
+- Hỗ trợ chính thức Windows 11 x64. Đóng gói bằng installer NSIS, chưa ký số, cập nhật bằng tay.
+- Hạn chót lưu theo UTC. Ngày của bản ghi thời gian lưu lúc tạo. Tuần bắt đầu Thứ Hai (ISO). Giao diện sáng/tối là cài đặt của máy.
+- Glossary thêm thuật ngữ **Tuần**.
+
 ## 2026-12-02 · PRD tổng quan bản 1.0 (#8)
 
 - Thêm `docs/product/PRD.md`: vấn đề, người dùng, mục tiêu và tiêu chí xong, 12 nhóm tính năng kèm mức ưu tiên, kiến trúc thông tin, danh mục màn hình, sau 1.0.

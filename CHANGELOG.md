@@ -2,6 +2,13 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-02 · Vòng đời của một việc (#7)
+
+- Việc có bốn trạng thái: Đã xếp, Drift, Hoàn thành, Đã xoá. Thuật ngữ chuẩn đổi từ "Task" thành "Việc" (code vẫn là `task`).
+- Bỏ Rollover: việc dở giữ nguyên ngày dự định và hiện ở khu Cần xử lý của màn Hôm nay; hết ngày thứ 4 trong lịch làm việc thì trôi vào Drift, trừ việc quá hạn và instance.
+- Let it snow là nút duyệt thẻ của Snow Path, không có trạng thái "ngày đã khép". Thùng rác giữ 30 ngày; Keep / Let go ở Weekly Settle.
+- Glossary gỡ Rollover và trạng thái Lưu trữ cũ; thêm Việc dở, Cần xử lý, Trôi vào Drift, Let it snow, Hoàn thành, Thùng rác, Keep / Let go.
+
 ## 2026-12-02 · Chốt danh sách tính năng bản 1.0 (#6)
 
 - 12 nhóm tính năng cho `docs/product/features/`, kèm `docs/product/mcp-local.md` là hợp đồng tool cho agent.

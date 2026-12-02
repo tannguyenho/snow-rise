@@ -2,6 +2,14 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-02 · Cách kết nối Google Calendar (#11)
+
+- Thêm ADR-0003. Kết nối chạy hoàn toàn trên máy: OAuth cho app desktop (loopback `127.0.0.1` cộng PKCE), một tài khoản Google, app tự kéo thay đổi mỗi 5 phút vì Google không gửi push được tới app desktop.
+- App đọc sự kiện của các lịch được chọn. Timebox chưa diễn ra được ghi lên lịch riêng "Snow Rise", chỉ mang tiêu đề việc. Người dùng đổi giờ hay xoá sự kiện bên Google thì timebox đổi theo.
+- SRS thêm mục 6 Tích hợp Google Calendar (GC-01 đến GC-13) và thực thể Sự kiện ngoài: bản sao dẫn xuất, không nằm trong file xuất.
+- OAuth app để ở trạng thái In production, chưa xác minh (tối đa 100 người dùng). Xác minh với Google, nhiều tài khoản và kéo sự kiện thành việc để sau 1.0.
+- Glossary thêm **Sự kiện ngoài**. **Timebox liên kết sự kiện** để sau 1.0.
+
 ## 2026-12-02 · Khuôn test case và test xuyên nhóm (#10)
 
 - Thêm `docs/product/tests/khuon.md`: mã `TC-<NHÓM>-xx`, `TC-XN-xx`, `TC-SRS-xx`; các trường; ưu tiên P1 (smoke) / P2; cách chạy Unit, Tích hợp, Giao diện, Thủ công; môi trường mặc định và tuần tham chiếu 07–13/12/2026; bộ dữ liệu mẫu là file xuất JSON; agent giả.

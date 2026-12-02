@@ -144,7 +144,10 @@ Dòng không ghi mức là **bắt buộc**.
 
 **8. Google Calendar** ([`features/lich-google.md`](features/lich-google.md))
 
-- Kết nối Google Calendar ở 1.0. Cách kết nối chốt ở #11.
+- Kết nối một tài khoản Google, không qua server ([ADR-0003](../adr/0003-ket-noi-google-calendar-tren-may-lich-rieng.md); yêu cầu chi tiết ở [SRS mục 6](SRS.md#6-tích-hợp-google-calendar)).
+- Hiện sự kiện của các lịch người dùng chọn, kể cả khi offline: app giữ bản sao từ đầu tháng trước tới hết 3 tháng tới. Sự kiện dùng để xem, để nhắc trước, và để agent tránh giờ bận khi lập kế hoạch.
+- Ghi mọi timebox chưa diễn ra lên một lịch riêng "Snow Rise" do app tạo, chỉ mang tiêu đề việc. Người dùng đổi giờ hay xoá sự kiện ở bên Google thì timebox đổi theo.
+- App tự kéo thay đổi khi mở, khi cửa sổ hiện lại, mỗi 5 phút, và khi bấm "Đồng bộ ngay".
 
 **9. Windows** ([`features/windows.md`](features/windows.md))
 
@@ -287,6 +290,7 @@ Chỉ liệt kê, không có flow, FR hay test case ở bản 1.0.
 - **Theo dõi:** Pomodoro, theo dõi thói quen, nhắc uống nước, analytics và tracking chỉ số sử dụng (cần mở lại ADR-0001), xuất CSV, khôi phục chọn lọc, khung giờ riêng của channel.
 - **Agent:** hỗ trợ agent khác ngoài Claude Code, plugin Claude Code của Snow Rise, gợi ý thời lượng, học từ thói quen.
 - **Kết nối ngoài:** Outlook; tích hợp Gmail, Jira, Notion, Slack, Teams; chia sẻ và recap qua email.
+- **Google Calendar:** nhiều tài khoản Google; chọn lịch đích để ghi timebox, kể cả lịch chính; kéo sự kiện thành việc (timebox liên kết sự kiện); xác minh app với Google, bắt buộc trước khi vượt 100 người dùng (cần trang chủ và chính sách quyền riêng tư trên domain đã xác minh, giải trình scope, video demo).
 - **Tài khoản và ngôn ngữ:** tài khoản, đồng bộ cloud, thanh toán, giao diện tiếng Anh, mobile.
 
 ### Đã bỏ, không làm ở bản nào

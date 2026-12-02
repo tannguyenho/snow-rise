@@ -134,8 +134,12 @@ _Avoid_: block (trong văn bản nghiệp vụ), lịch hẹn
 Chế độ tự tạo timebox cho instance của series tại giờ cố định.
 _Avoid_: hard schedule
 
+**Sự kiện ngoài**:
+Một sự kiện trên lịch Google mà người dùng chọn hiển thị, được app giữ bản sao để xem, nhắc và tránh khi lập kế hoạch. Không phải dữ liệu của hồ sơ: không nằm trong file xuất, mất khi ngắt kết nối (chốt 02/12/2026, #11).
+_Avoid_: lịch hẹn, việc (khi nói về sự kiện Google)
+
 **Timebox liên kết sự kiện**:
-Timebox gắn với một sự kiện có sẵn trên lịch ngoài (ví dụ cuộc họp được kéo vào thành việc); đi theo sự kiện gốc và không bao giờ tạo sự kiện mới.
+Timebox gắn với một sự kiện có sẵn trên lịch ngoài (ví dụ cuộc họp được kéo vào thành việc); đi theo sự kiện gốc và không bao giờ tạo sự kiện mới. Để sau 1.0 (chốt 02/12/2026, #11).
 
 ## Hồ sơ & cài đặt
 

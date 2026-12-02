@@ -53,8 +53,9 @@ Mâu thuẫn giữa một file nhóm và SRS thì SRS thắng, cho tới khi SRS
 | SAFE | An toàn dữ liệu local |
 | PRIV | Quyền riêng tư |
 | TEST | Khả năng kiểm thử |
+| GC | Tích hợp Google Calendar |
 
-Mã WIN của SRS đánh số từ 01. FR của nhóm Windows dùng `FR-WIN-xx`, nên hai loại mã không trùng nhau.
+Mã WIN và GC của SRS đánh số từ 01. FR của nhóm dùng `FR-WIN-xx`, `FR-GC-xx`, nên hai loại mã không trùng nhau.
 
 **Test case** dùng mã `TC-<NHÓM>-xx`, ví dụ `TC-VIEC-01`; test case xuyên nhóm dùng `TC-XN-xx`; test case cho yêu cầu chung của SRS dùng `TC-SRS-xx` (#29). Khuôn ở [`tests/khuon.md`](tests/khuon.md) (#10).
 
@@ -98,13 +99,14 @@ Mọi thực thể có `id` (UUIDv7), `created_at`, `updated_at`; thực thể x
 | **Subtask** | tiêu đề, đã xong, thứ tự | Một cấp. Subtask là việc con hay thực thể riêng: chờ #12 |
 | **Series** | quy tắc lặp, thuộc tính mẫu cho instance, giờ cố định (khi lập lịch cứng) | Chi tiết quy tắc lặp: #12 |
 | **Ngày ngoại lệ** | series, ngày gốc | Series không bao giờ sinh lại instance cho ngày này |
-| **Timebox** | việc, bắt đầu, kết thúc, liên kết sự kiện ngoài (nếu có) | Đồng bộ lên Google Calendar: #11, #19 |
+| **Timebox** | việc, bắt đầu, kết thúc, sự kiện đã ghi trên lịch Snow Rise (nguồn + ID ngoài, nếu có), cần đẩy lên Google | Ghi và nhận thay đổi từ Google: GC-11 đến GC-13 |
 | **Bản ghi thời gian** | việc, bắt đầu, kết thúc, nguồn (timer / nhập tay), ngày làm việc | Thuộc ngày làm việc của thời điểm bắt đầu. Ngày này lưu lúc tạo, không tính lại |
 | **Timer đang chạy** | việc, thời điểm bắt đầu | Tối đa một. Lưu xuống DB để không mất khi app tắt đột ngột |
 | **Nhật ký hoạt động** | việc, thời điểm, loại thay đổi, giá trị trước và sau, tác nhân (người dùng / agent / hệ thống) | Chỉ thêm, không sửa, không dùng cho đồng bộ |
 | **Bản ghi theo ngày / theo tuần** | những gì người dùng tự nhập trong nhịp (câu trả lời suy ngẫm, điểm 1–5) | Nội dung: chờ #18 |
 | **Mốc đời sống** | chờ #18 | Weekly Settle giữ chỗ mốc đời sống của tuần sau |
-| **Kết nối lịch ngoài** | tài khoản, lịch được chọn | Cách kết nối và dữ liệu sự kiện lưu lại: chờ #11 |
+| **Kết nối lịch ngoài** | tài khoản Google, trạng thái (đã kết nối / lỗi kết nối), lịch Snow Rise, lịch được chọn | Một tài khoản (GC-01). Phần nào là cài đặt của máy, phần nào của hồ sơ: mục 2.4 |
+| **Sự kiện ngoài** | lịch, tiêu đề, bắt đầu, kết thúc (hoặc ngày, nếu là sự kiện cả ngày), màu, rảnh/bận, phản hồi của mình, loại sự kiện, nguồn + ID ngoài | Bản sao dẫn xuất, không phải dữ liệu nghiệp vụ: không xuất, xoá khi ngắt kết nối (GC-08) |
 
 Chờ ticket nhóm: lịch sử Hoàn tác có lưu qua lần mở app hay không (#12); phiên chat và thẻ đề xuất của agent có lưu hay không (#18).
 
@@ -138,8 +140,9 @@ Ba kiểu lưu theo CLD-02:
 | Thư mục sao lưu | của máy | Đường dẫn chỉ đúng trên máy này |
 | Kết nối Claude Code | của máy | Không lưu gì của Claude Code, chỉ dò lại mỗi lần |
 | Giao diện sáng / tối / theo hệ thống | của máy | Mỗi máy chọn riêng |
-| Kết nối Google | của máy | Token nằm trong Credential Manager của máy |
-| Lịch Google được chọn để hiển thị | của hồ sơ | |
+| Kết nối Google | của máy | Tài khoản và trạng thái; token nằm trong Credential Manager của máy |
+| Lịch Google được chọn để hiển thị | của hồ sơ | GC-06 |
+| Lịch Snow Rise trên Google | của hồ sơ | ID của lịch app đã tạo để ghi timebox (GC-10) |
 
 Cài đặt mới do ticket nhóm chốt thì thêm vào bảng này, kèm loại.
 
@@ -171,9 +174,9 @@ Nguồn: [ADR-0001](../adr/0001-ban-1-0-local-kien-truc-san-sang-cloud.md), kế
   - Bản ghi theo ngày: duy nhất theo ngày làm việc. Bản ghi theo tuần: duy nhất theo tuần.
   - Trôi vào Drift, sinh instance và purge thùng rác chạy lại bao nhiêu lần cũng cho cùng một kết quả, kể cả khi app tắt nhiều ngày rồi mở lại.
 - **CLD-10 Số tổng hợp chỉ tính lại, không lưu.** Chỉ lưu những gì người dùng tự nhập (mục 2.5).
-- **CLD-11 Nguồn ngoài.** Bản ghi lấy từ Google Calendar giữ UUID riêng và lưu nguồn + ID ngoài thành một trường riêng, không dùng làm khoá. Token OAuth nằm trong Windows Credential Manager, không nằm trong DB.
+- **CLD-11 Nguồn ngoài.** Bản ghi lấy từ Google Calendar giữ UUID riêng và lưu nguồn + ID ngoài thành một trường riêng, không dùng làm khoá. Token OAuth nằm trong Windows Credential Manager, không nằm trong DB. Sự kiện ngoài là bản sao dẫn xuất, không phải dữ liệu nghiệp vụ: không xuất, không đồng bộ cloud, xoá khi ngắt kết nối (#11).
 - **CLD-12 Schema và migration.** DB có số phiên bản schema; migration chạy tuần tự. App tự giữ một bản sao file DB trước mỗi lần migration. Gặp DB hay file nhập có schema mới hơn thì từ chối và báo cần cập nhật app.
-- **CLD-13 Xuất và nhập.** Xuất toàn bộ dữ liệu nghiệp vụ và cài đặt của hồ sơ ra một file JSON có ghi phiên bản schema; gồm cả bản ghi đã xoá mà chưa purge, không gồm cài đặt của máy và token. Nhập theo kiểu thay thế toàn bộ, nhận luôn UUID Hồ sơ trong file. Flow: #23.
+- **CLD-13 Xuất và nhập.** Xuất toàn bộ dữ liệu nghiệp vụ và cài đặt của hồ sơ ra một file JSON có ghi phiên bản schema; gồm cả bản ghi đã xoá mà chưa purge, không gồm cài đặt của máy, token và sự kiện ngoài. Nhập theo kiểu thay thế toàn bộ, nhận luôn UUID Hồ sơ trong file. Flow: #23.
 
 **Cố ý không làm ở 1.0:**
 
@@ -263,10 +266,66 @@ Cần để viết và chạy test theo [`tests/khuon.md`](tests/khuon.md) (#10)
 - **TEST-02** Có một bản build test, không phát hành, cho phép đặt và cho chạy đồng hồ giả, đặt timezone giả, nạp bộ dữ liệu mẫu. Bản phát hành không có các cửa này.
 - **TEST-03** Đường dẫn tới lệnh `claude` thay được trong bản build test, để test dùng agent giả trả về kịch bản dựng sẵn thay cho Claude Code.
 
-## 6. Nguồn
+## 6. Tích hợp Google Calendar
+
+Nguồn: kết quả issue #11, [ADR-0003](../adr/0003-ket-noi-google-calendar-tren-may-lich-rieng.md). Tài liệu Google đọc ngày 02/12/2026. Flow, màn hình và trạng thái lỗi nằm ở [`features/lich-google.md`](features/lich-google.md) (#19).
+
+- **GC-01 Một tài khoản.** App kết nối đúng một tài khoản Google. Muốn xem lịch của tài khoản khác thì chia sẻ lịch đó sang tài khoản đã kết nối. Nhiều tài khoản để sau 1.0.
+- **GC-02 Đăng nhập.**
+  - Client loại "Desktop app" thuộc project Google Cloud của Snow Rise. Client ID nằm sẵn trong app; không cho người dùng nhập client ID riêng.
+  - App mở trình duyệt mặc định (không dùng WebView), nhận mã qua redirect loopback `http://127.0.0.1:<cổng ngẫu nhiên>` và đổi mã bằng PKCE `S256`.
+  - Không có server của Snow Rise ở giữa. Refresh token nằm trong Credential Manager (CLD-11, WIN-10).
+- **GC-03 Scope.** App xin ba scope và không xin scope ghi trên lịch khác:
+  - `calendar.calendarlist.readonly`: đọc danh sách lịch;
+  - `calendar.events.readonly`: đọc sự kiện của các lịch được chọn;
+  - `calendar.app.created`: tạo lịch Snow Rise và ghi sự kiện vào đó.
+- **GC-04 Trạng thái phát hành.**
+  - OAuth app để ở External, In production, chưa xác minh.
+  - Người dùng thấy màn "Google chưa xác minh ứng dụng này" khi kết nối.
+  - Tối đa 100 người dùng trong cả vòng đời project, không đặt lại được.
+  - Không dùng chế độ Testing, vì ở chế độ đó refresh token hết hạn sau 7 ngày.
+  - Xác minh với Google là việc sau 1.0, làm trước khi số người dùng chạm giới hạn.
+- **GC-05 Token chết.** Google từ chối refresh token (`invalid_grant`) khi người dùng thu hồi quyền, khi token 6 tháng không dùng, hoặc khi một tài khoản có quá 100 token cho cùng một client. Lúc đó kết nối chuyển sang "lỗi kết nối" và app ngừng kéo, ngừng đẩy cho tới khi người dùng kết nối lại. Dữ liệu của hồ sơ không bị ảnh hưởng.
+- **GC-06 Chọn lịch.**
+  - Lần kết nối đầu, app chọn sẵn những lịch đang bật trong Google Calendar (cờ `selected`).
+  - Sau đó chỉ người dùng đổi lựa chọn. Lịch mới thêm bên Google mặc định không được chọn.
+  - Màu lấy theo màu lịch của Google, và theo màu riêng của sự kiện nếu có.
+- **GC-07 Kéo thay đổi về.** Kênh push (`watch`) của Google cần một địa chỉ HTTPS công khai, nên app tự kéo:
+  - khi mở app;
+  - khi cửa sổ hiện lại từ khay;
+  - mỗi 5 phút khi app đang chạy, kể cả khi ở khay;
+  - khi người dùng bấm "Đồng bộ ngay".
+
+  Máy offline thì bỏ qua lượt đó, không báo lỗi. Hạn mức của Google là 600 request mỗi phút cho mỗi người dùng và 10.000 mỗi phút cho cả project.
+- **GC-08 Sự kiện ngoài.**
+  - App giữ bản sao sự kiện của các lịch được chọn, từ ngày đầu tháng trước tới hết 3 tháng tới, và làm mới ở mỗi lượt kéo. Sự kiện lặp được bung thành từng lần.
+  - Xem tháng ngoài phạm vi đó thì app tải khi cần. Nếu offline, tháng đó hiện trống kèm thông báo cần kết nối mạng.
+  - Bản sao là dữ liệu dẫn xuất (CLD-11, CLD-13).
+- **GC-09 Hiển thị và giờ bận.**
+  - Sự kiện người dùng đã từ chối thì không hiện.
+  - Sự kiện cả ngày không chặn giờ.
+  - Sự kiện có giờ là **bận**, trừ hai loại: sự kiện đánh dấu "Rảnh" (`transparency: transparent`) và sự kiện "nơi làm việc" (`workingLocation`). Sự kiện "Vắng mặt" (`outOfOffice`) là bận.
+  - Agent không đề xuất timebox chồng lên giờ bận (#24). Người dùng tự xếp chồng vẫn được. Lập lịch cứng vẫn tạo timebox đúng giờ cố định.
+- **GC-10 Lịch Snow Rise.** Lần kết nối đầu, app tạo một lịch phụ tên "Snow Rise" và chỉ ghi vào lịch đó. App không bao giờ tạo, sửa hay xoá sự kiện trên lịch nào khác.
+- **GC-11 Ghi timebox.**
+  - Mỗi timebox chưa diễn ra được ghi thành một sự kiện mang tiêu đề việc. Sự kiện không mang ghi chú, subtask, channel hay mục tiêu.
+  - Lúc mới kết nối, app ghi các timebox chưa diễn ra đang có. Timebox đã qua thì không ghi bù.
+  - Timebox bị gỡ (#7) hoặc việc bị xoá thì app xoá sự kiện tương ứng. Timebox đã qua được giữ lại thì sự kiện cũng giữ.
+  - Bản 1.0 không có nút tắt việc ghi timebox. Người dùng muốn không thấy thì ẩn lịch Snow Rise trong Google.
+- **GC-12 Sửa trên Google.** Mỗi lượt kéo đọc cả lịch Snow Rise:
+  - Sự kiện đổi giờ trong cùng ngày làm việc: timebox đổi theo.
+  - Sự kiện chuyển sang ngày làm việc khác: việc được dời có chủ đích sang ngày đó (số ngày bị hoãn đếm lại, #7) và timebox lấy giờ mới.
+  - Sự kiện bị xoá: app gỡ timebox, việc giữ ngày dự định.
+  - Đổi tiêu đề hay nội dung khác: app bỏ qua, lượt đẩy sau ghi đè lại.
+  - Hai bên cùng sửa giữa hai lượt kéo: lần sửa sau cùng thắng, so `updated` của Google với `updated_at` của timebox.
+  - Mỗi thay đổi nhận từ Google được ghi vào nhật ký hoạt động với tác nhân "hệ thống", kèm nguồn Google Calendar.
+- **GC-13 Đẩy khi offline.** Timebox đã đổi mà chưa đẩy được thì mang cờ "cần đẩy". Lượt kéo có mạng kế tiếp đẩy trạng thái hiện tại của timebox lên. App không lưu từng lệnh sửa, nên đây không phải hàng đợi lệnh nằm trong danh sách "cố ý không làm" ở mục 3. Offline không chặn thao tác nào.
+
+## 7. Nguồn
 
 | Phần | Nguồn |
 |---|---|
+| Tích hợp Google Calendar | ADR-0003, #11 |
 | Ràng buộc sẵn sàng cloud | ADR-0001, #5 |
 | Vòng đời việc, thùng rác, trôi vào Drift | #7 |
 | Danh sách tính năng, nhóm | #6, PRD |

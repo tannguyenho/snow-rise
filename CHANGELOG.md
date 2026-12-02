@@ -2,6 +2,13 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-02 · PRD tổng quan bản 1.0 (#8)
+
+- Thêm `docs/product/PRD.md`: vấn đề, người dùng, mục tiêu và tiêu chí xong, 12 nhóm tính năng kèm mức ưu tiên, kiến trúc thông tin, danh mục màn hình, sau 1.0.
+- Bản 1.0 để chính người làm sản phẩm dùng hằng ngày trước; chưa đo chỉ số, không telemetry.
+- Điều hướng: thanh trái Hôm nay, Bảng, Lịch, Tập trung (cuối thanh: Thùng rác, Cài đặt); thanh bên phải dùng chung cho ba màn; việc và mục tiêu mở bằng popup.
+- Widget nổi nâng lên bắt buộc, là dạng thu nhỏ của Tập trung. Tab Agent ẩn khi chưa có Claude Code.
+
 ## 2026-12-02 · Vòng đời của một việc (#7)
 
 - Việc có bốn trạng thái: Đã xếp, Drift, Hoàn thành, Đã xoá. Thuật ngữ chuẩn đổi từ "Task" thành "Việc" (code vẫn là `task`).

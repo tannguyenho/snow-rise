@@ -1,0 +1,294 @@
+# Snow Rise 1.0: PRD
+
+> **Every morning, a fresh start.**
+
+Cập nhật: 02/12/2026 · Trạng thái: bản nháp, chờ duyệt (#8)
+
+Tài liệu này mô tả Snow Rise 1.0 ở mức tổng quan: vấn đề, người dùng, mục tiêu, tính năng theo nhóm, kiến trúc thông tin, danh mục màn hình và phạm vi sau 1.0. Flow, checklist nghiệm thu và FR của từng nhóm nằm ở `features/<nhóm>.md`. Yêu cầu phi chức năng và mô hình dữ liệu nằm ở [`SRS.md`](SRS.md). Thuật ngữ theo [`context/GLOSSARY.md`](../../context/GLOSSARY.md).
+
+---
+
+## 1. Vấn đề
+
+- Danh sách việc lúc nào cũng dài hơn thời gian có trong ngày.
+- Phần lớn app năng suất thúc người dùng làm *nhiều hơn*, nên công việc lấn dần sang buổi tối và cuối tuần.
+- Việc chưa xong bị coi là thất bại, khiến người dùng thấy tội lỗi và căng thẳng.
+- Thời gian cho cuộc sống (gia đình, sức khoẻ, nghỉ ngơi) không được lên kế hoạch như công việc, nên luôn bị hy sinh trước.
+
+### Định vị
+
+Sunsama đã chiếm hình ảnh "calm productivity" và đã có planning, shutdown, weekly planning, review. Snow Rise không khác biệt nhờ luồng màn hình. Bản 1.0 khác biệt ở bốn điểm:
+
+1. **Agent lập kế hoạch cùng người dùng, theo nhịp.** Morning Rise, Snow Path và Weekly Settle do agent dẫn dắt trong tab Agent. Agent là Claude Code mà người dùng tự cài và tự đăng nhập, nên app không trả chi phí mô hình ([ADR-0002](../adr/0002-nhip-chay-bang-agent-claude-code-cua-nguoi-dung.md)). Không có agent, app vẫn dùng đủ.
+2. **App Windows native, dữ liệu nằm trên máy** ([ADR-0001](../adr/0001-ban-1-0-local-kien-truc-san-sang-cloud.md)). Chưa app "calm" nào vừa native Windows vừa local-first.
+3. **Mục tiêu đứng đầu ngày.** Mục tiêu có thể kéo dài nhiều tuần, luôn thấy được danh sách việc phục vụ nó. Mỗi việc thuộc một channel, tức một mảng trong đời.
+4. **Không có cảm giác tội lỗi.** Việc chưa xong không bị gạch đỏ; nó thành việc dở, được hỏi lại ở Cần xử lý, hoặc trôi vào Drift sau 4 ngày làm việc.
+
+## 2. Người dùng mục tiêu
+
+**Người dùng của bản 1.0:** chính người làm sản phẩm, dùng hằng ngày trước khi đưa cho người khác. Nhóm mục tiêu dài hạn dưới đây giữ làm hướng thiết kế.
+
+**Ai:** người có quá nhiều việc và khó cân bằng công việc với cuộc sống. Họ làm nhiều mảng cùng lúc (một hoặc vài công ty, dự án cá nhân, gia đình) và thường để việc đời sống bị hy sinh trước.
+
+**Họ cần:** mỗi ngày dành ít phút chậm lại để bình tĩnh chọn những việc vừa sức cho hôm nay và cho tuần, thấy rõ việc nào phục vụ mục tiêu nào, và khép ngày mà không mang cảm giác nợ nần.
+
+**Điều kiện dùng bản 1.0:**
+
+- Dùng máy Windows, một người một máy. Bản 1.0 có đúng một hồ sơ mỗi máy, không có tài khoản.
+- Đọc giao diện tiếng Việt. Tiếng Anh thêm ở bản sau.
+- Muốn dùng nhịp do agent dẫn thì cần tự có Claude Code và gói thuê bao của Anthropic. Không có thì vẫn tự xếp việc ở Hôm nay, Bảng, Lịch và Drift.
+- Có thể đã dùng Google Calendar; app kết nối được để thấy sự kiện và đồng bộ timebox.
+
+## 3. Mục tiêu và chỉ số thành công của bản 1.0
+
+**Mục tiêu:** build Snow Rise thành một app Windows hoàn chỉnh, chạy được, để chính người làm sản phẩm dùng hằng ngày trước. Design làm trên Subframe.
+
+**Chỉ số:** bản 1.0 chưa đo chỉ số định lượng và không có telemetry, vì không có server ([ADR-0001](../adr/0001-ban-1-0-local-kien-truc-san-sang-cloud.md)). Tracking chi tiết làm ở phase sau. Muốn gửi dữ liệu sử dụng ra khỏi máy thì phải mở lại ADR-0001.
+
+**Tiêu chí xong:** bản 1.0 xong khi đủ cả ba điều:
+
+1. Mọi tính năng *Bắt buộc* chạy được và qua test case.
+2. Người làm sản phẩm dùng Snow Rise làm app lập kế hoạch chính liên tục 2 tuần, không phải quay lại app cũ.
+3. Khôi phục được từ bản sao lưu mà không mất dữ liệu.
+
+## 4. Tính năng theo nhóm
+
+### Ba mức ưu tiên
+
+| Mức | Nghĩa |
+|---|---|
+| **Bắt buộc** | Thiếu thì không phát hành. Có flow, FR và test case. |
+| **Nên có** | Trong phạm vi 1.0, cũng có flow, FR và test case. Có thể cắt khi lập milestone code mà không phải viết lại tài liệu. |
+| **Sau 1.0** | Chỉ có một dòng trong [mục 7](#7-sau-10). |
+
+### Tóm tắt 12 nhóm
+
+| # | Nhóm | File | Mức | Ticket flow |
+|---|---|---|---|---|
+| 1 | Việc | [`features/viec.md`](features/viec.md) | Bắt buộc, có phần nên có | #12 |
+| 2 | Drift | [`features/drift.md`](features/drift.md) | Bắt buộc | #13 |
+| 3 | Mục tiêu | [`features/muc-tieu.md`](features/muc-tieu.md) | Bắt buộc | #14 |
+| 4 | Hôm nay | [`features/hom-nay.md`](features/hom-nay.md) | Bắt buộc | #15 |
+| 5 | Bảng và Lịch | [`features/bang-va-lich.md`](features/bang-va-lich.md) | Bắt buộc | #16 |
+| 6 | Chế độ tập trung | [`features/tap-trung.md`](features/tap-trung.md) | Bắt buộc | #17 |
+| 7 | Agent và ba nhịp | [`features/agent.md`](features/agent.md) | Bắt buộc, có phần nên có | #18 |
+| 8 | Google Calendar | [`features/lich-google.md`](features/lich-google.md) | Bắt buộc | #11, #19 |
+| 9 | Windows | [`features/windows.md`](features/windows.md) | Bắt buộc, có phần nên có | #20 |
+| 10 | Thông báo | [`features/thong-bao.md`](features/thong-bao.md) | Bắt buộc | #21 |
+| 11 | Cài đặt và onboarding | [`features/cai-dat-va-onboarding.md`](features/cai-dat-va-onboarding.md) | Bắt buộc | #22 |
+| 12 | Dữ liệu | [`features/du-lieu.md`](features/du-lieu.md) | Bắt buộc | #23 |
+
+Ngoài 12 nhóm còn [`mcp-local.md`](mcp-local.md): hợp đồng tool đầy đủ cho agent (tên, tham số, kết quả, lỗi, ví dụ), tên và mô tả tool viết bằng tiếng Anh (#24).
+
+### Chi tiết từng nhóm
+
+Dòng không ghi mức là **bắt buộc**.
+
+**1. Việc** ([`features/viec.md`](features/viec.md))
+
+- Thuộc tính của việc: tiêu đề, channel, thời lượng dự kiến, ghi chú, Priority 4 mức, hạn chót (ngày và giờ), trạng thái hoàn thành, thời gian thực tế.
+- Việc ở đúng một trong bốn trạng thái: Đã xếp, Drift, Hoàn thành, Đã xoá.
+- Subtask một cấp, việc lặp lại (series và instance), nhân bản, nhật ký hoạt động của từng việc.
+- Hoàn tác bằng toast. Thùng rác giữ việc đã xoá 30 ngày; khôi phục thì việc về đúng trạng thái trước khi xoá.
+- Quản lý channel: danh sách phẳng, mỗi channel thuộc loại việc làm hoặc việc đời sống. App tạo sẵn "Công việc" và "Cá nhân".
+- *Nên có:* tìm kiếm, phím tắt trong app, bảng xem phím tắt.
+
+**2. Drift** ([`features/drift.md`](features/drift.md))
+
+- Drift là danh sách chờ duy nhất cho việc chưa xếp vào ngày nào; trên giao diện gọi là "Lưu trữ".
+- Ghi nhanh vào Drift.
+- Việc dở bị hoãn hết ngày thứ 4 trong lịch làm việc thì tự trôi vào Drift, không có thông báo, không có nhãn "Dời n ngày". Không áp dụng cho việc quá hạn và instance.
+- Drift không bao giờ tự xoá việc.
+
+**3. Mục tiêu** ([`features/muc-tieu.md`](features/muc-tieu.md))
+
+- Mục tiêu có thể kéo dài nhiều tuần. Một việc gắn với không hoặc một mục tiêu. Luôn xem được danh sách việc của một mục tiêu.
+- Ba trạng thái: Mới tạo; Đang thực hiện (khi có việc đầu tiên được thêm vào); Hoàn thành (khi người dùng bấm, hoặc khi mọi việc đã xong). Thêm việc mới vào mục tiêu đã hoàn thành thì mục tiêu quay lại Đang thực hiện.
+- Mục tiêu đã hoàn thành không hiện ở màn Hôm nay.
+
+**4. Hôm nay** ([`features/hom-nay.md`](features/hom-nay.md))
+
+- Cột mục tiêu bên trái.
+- Danh sách việc hôm nay, sắp xếp được. Instance của hôm nay vào thẳng danh sách.
+- Khu Cần xử lý ở đầu: việc dở, và việc chưa xong có hạn chót hôm nay hoặc đã qua mà chưa xếp vào hôm nay. Người dùng đưa từng việc hoặc tất cả vào hôm nay, dời sang ngày khác, hoặc cho vào Drift.
+- Thanh bên với các tab Lịch, Mục tiêu, Drift, Tìm kiếm, Agent (xem [mục 5](#5-kiến-trúc-thông-tin)).
+
+**5. Bảng và Lịch** ([`features/bang-va-lich.md`](features/bang-va-lich.md))
+
+- Bảng: danh sách dọc nhiều ngày, kiểu xem tuần.
+- Lịch: kiểu xem 1 ngày, các ngày làm việc trong tuần, tuần, tháng.
+- Timebox trên lịch.
+- Mọi kiểu xem đều bắt buộc.
+
+**6. Chế độ tập trung** ([`features/tap-trung.md`](features/tap-trung.md))
+
+- Chế độ tập trung có timer; mỗi lúc chỉ một timer chạy, dừng thì tạo một bản ghi thời gian.
+- Mở toàn màn hình, chỉ hiện một việc. Thu nhỏ thì thành widget nổi (nhóm 9).
+- Nhập và sửa thời gian thực tế bằng tay.
+- Mọi số liệu hiện cả kế hoạch lẫn thực tế. Việc chưa có bản ghi thời gian thì lấy thời lượng dự kiến.
+
+**7. Agent và ba nhịp** ([`features/agent.md`](features/agent.md))
+
+- Dò Claude Code, kiểm tra đăng nhập, chạy `claude -p` kèm `--mcp-config` cho từng lần chạy, không ghi vào cấu hình Claude Code của người dùng.
+- Tab Agent giống một khung chat. Có nút nhỏ phía dưới hiện quota (khung 5 giờ và 7 ngày) và context window, lấy theo lần chạy gần nhất.
+- Chưa cài hoặc chưa đăng nhập Claude Code thì tab Agent ẩn. Người dùng kết nối ở mục Agent trong Cài đặt, hoặc ở bước giới thiệu agent của onboarding.
+- Agent chỉ chạy khi người dùng bấm, không tự chạy khi mở app hay bấm thông báo.
+- Quyền: tool chỉ đọc thì agent tự gọi; thay đổi lớn phải được người dùng duyệt trên thẻ; mọi thay đổi có Hoàn tác và ghi vào nhật ký hoạt động.
+- Harness chung và ba nhịp:
+  - **Morning Rise:** ý nghĩ mới thành việc trong Drift; thẻ kế hoạch ngày đề xuất cho từng việc ứng viên (việc trong Drift, việc dở) bắt vào hôm nay, dời sang ngày khác, hoặc cho vào Drift.
+  - **Snow Path:** với từng việc chưa xong, thẻ đề xuất dời sang một ngày (có thể kèm giờ, khi đó tạo timebox) hoặc cho vào Drift. Nút **Let it snow** áp dụng toàn bộ một lần, Hoàn tác được. Không có trạng thái "ngày đã khép".
+  - **Weekly Settle:** tóm tắt tuần, suy ngẫm, dọn Drift bằng **Keep** hoặc **Let go**, điểm lại mục tiêu, giữ chỗ mốc đời sống của tuần sau.
+- Agent tạo việc và đề xuất kế hoạch ngày; người dùng duyệt rồi app mới áp dụng.
+- Chỉ hỗ trợ Claude Code. Harness nằm trong app (không phát hành plugin) và chạy trong thư mục riêng của app.
+- *Nên có:* hiện skills.
+
+**8. Google Calendar** ([`features/lich-google.md`](features/lich-google.md))
+
+- Kết nối Google Calendar ở 1.0. Cách kết nối chốt ở #11.
+
+**9. Windows** ([`features/windows.md`](features/windows.md))
+
+- Icon khay hệ thống, chạy nền khi đóng cửa sổ, tự khởi động cùng Windows (tắt được).
+- Phím tắt toàn cục mở ô ghi nhanh vào Drift, kể cả khi cửa sổ app đang đóng.
+- Widget nổi hiện việc đang làm, timer, nút Xong và nút chuyển việc; xuất hiện khi thu nhỏ chế độ tập trung. Nâng từ *Nên có* lên *Bắt buộc* ở #8. Phải prototype kỹ thuật trước khi viết flow (#20); nếu nền trong suốt không ổn thì dùng nền đặc bo góc.
+- *Nên có:* hiệu ứng Mica (chỉ Windows 11).
+- *Nên có:* phím tắt toàn cục bật/dừng timer.
+
+**10. Thông báo** ([`features/thong-bao.md`](features/thong-bao.md))
+
+- Nhắc buổi sáng, nhắc cuối ngày, nhắc cuối tuần, nhắc khi tới giờ của việc, nhắc trước sự kiện Google Calendar.
+- Mỗi loại bật/tắt và chỉnh được trong cài đặt.
+- Nhắc buổi sáng và cuối ngày tối đa một lần mỗi ngày, không bắt làm bù.
+- Bấm nhắc buổi sáng, cuối ngày, cuối tuần thì mở Hôm nay, tab Agent mở sẵn nút bắt đầu nhịp tương ứng. Tab Agent đang ẩn thì chỉ mở Hôm nay.
+
+**11. Cài đặt và onboarding** ([`features/cai-dat-va-onboarding.md`](features/cai-dat-va-onboarding.md))
+
+- Onboarding chạy ở lần mở app đầu tiên, có bước giới thiệu agent bỏ qua được; flow cần người dùng duyệt chi tiết (#22).
+- Màn cài đặt, lịch làm việc, giao diện sáng/tối/theo hệ thống, mục Agent (dò và kết nối Claude Code).
+- Mọi chuỗi chữ trên giao diện nằm trong file ngôn ngữ có `vi` và `en`. Bản 1.0 hiện tiếng Việt.
+
+**12. Dữ liệu** ([`features/du-lieu.md`](features/du-lieu.md))
+
+- Xuất và nhập JSON; nhập theo kiểu thay thế toàn bộ.
+- Tự sao lưu hằng ngày vào một thư mục người dùng chọn được, giữ vài bản gần nhất.
+
+## 5. Kiến trúc thông tin
+
+### 5.1 Khung cửa sổ
+
+```
+┌───────────┬──────────────────────────────┬──────────────────┐
+│ Hôm nay   │                              │ Lịch · Mục tiêu  │
+│ Bảng      │          Vùng chính          │ Drift · Tìm kiếm │
+│ Lịch      │      (view đang chọn)        │ Agent            │
+│ Tập trung │                              │                  │
+│           │                              │   nội dung tab   │
+│ ───────── │                              │                  │
+│ Thùng rác │                              │                  │
+│ Cài đặt   │                              │                  │
+└───────────┴──────────────────────────────┴──────────────────┘
+ Thanh điều hướng trái                        Thanh bên phải
+```
+
+- **Thanh điều hướng trái** có bốn mục chính: Hôm nay, Bảng, Lịch, Tập trung. Cuối thanh có Thùng rác và Cài đặt.
+- **Vùng chính** hiện màn đang chọn.
+- **Thanh bên phải** dùng chung cho ba màn Hôm nay, Bảng và Lịch. Thùng rác và Cài đặt không có thanh bên. Thanh bên có các tab:
+  - **Lịch**: ẩn khi đang ở màn Lịch.
+  - **Mục tiêu**
+  - **Drift**: trên giao diện gọi là "Lưu trữ".
+  - **Tìm kiếm**: chỉ có khi làm tính năng tìm kiếm (*Nên có*).
+  - **Agent**: ẩn khi chưa cài hoặc chưa đăng nhập Claude Code.
+- Thanh bên thu gọn được thành một dải icon tab, mặc định mở. Trạng thái đóng/mở là cài đặt của máy. Quy tắc cho cửa sổ hẹp do design chốt.
+- Mục tiêu và Drift không có màn riêng: chúng nằm trong thanh bên, để kéo việc vào một ngày được từ cả ba màn.
+
+### 5.2 Popup
+
+- Thêm việc, chi tiết việc và chi tiết mục tiêu đều mở bằng popup.
+- Popup được chồng lên nhau, ví dụ bấm một việc trong popup chi tiết mục tiêu thì mở popup chi tiết việc ở trên. Popup trên cùng phải đóng thì mới dùng tiếp được popup bên dưới.
+
+### 5.3 Tập trung và widget nổi
+
+- Tập trung mở toàn màn hình (che cả taskbar) và chỉ hiện một việc.
+- Bấm Esc hoặc nút thoát thì về màn trước đó; timer vẫn chạy.
+- Thu nhỏ thì Tập trung thành widget nổi, ghim trên màn hình của người dùng.
+
+### 5.4 Điểm vào app
+
+| Điểm vào | Mở ra |
+|---|---|
+| Mở app lần đầu tiên | Onboarding, xong thì sang Hôm nay |
+| Mở app những lần sau, kể cả từ icon khay hay phím tắt | Hôm nay |
+| Bấm toast nhắc buổi sáng, cuối ngày, cuối tuần | Hôm nay, tab Agent mở sẵn nút bắt đầu Morning Rise, Snow Path hoặc Weekly Settle. Agent chưa chạy cho tới khi người dùng bấm. Tab Agent đang ẩn thì chỉ mở Hôm nay |
+| Phím tắt toàn cục ghi nhanh | Ô ghi nhanh, không mở cửa sổ app |
+| Thu nhỏ Tập trung | Widget nổi |
+
+## 6. Danh mục màn hình
+
+Danh mục là đầu vào cho design trên Subframe và cho test case (#10): mỗi dòng là một thứ cần vẽ, kèm đủ trạng thái, và mỗi trạng thái có ít nhất một test case. Danh mục chia năm loại:
+
+- **Màn:** chiếm vùng chính hoặc cả màn hình.
+- **Tab thanh bên.**
+- **Popup.**
+- **Thẻ:** thẻ agent vẽ trong tab Agent để người dùng duyệt. Ba nhịp không có màn riêng ([ADR-0002](../adr/0002-nhip-chay-bang-agent-claude-code-cua-nguoi-dung.md)), nên thẻ là chỗ ba nhịp hiện ra.
+- **Cửa sổ ngoài app.**
+
+Dialog xác nhận, menu và toast không liệt kê ở đây; chúng nằm trong flow của từng nhóm. Ô ghi "chờ #xx" thì ticket grilling của nhóm đó điền khi xong, và sửa luôn dòng tương ứng trong mục này.
+
+### 6.1 Màn
+
+| Màn | Mục đích | Nội dung chính | Trạng thái | Vào / ra |
+|---|---|---|---|---|
+| Onboarding | Thiết lập lần đầu | Có bước giới thiệu agent, bỏ qua được. Còn lại chờ #22 | Chờ #22 | **Vào:** lần mở app đầu tiên. **Ra:** Hôm nay |
+| Hôm nay | Màn chính của ngày | Cột mục tiêu bên trái (chỉ mục tiêu chưa hoàn thành), khu Cần xử lý, danh sách việc hôm nay sắp xếp được (gồm instance của hôm nay), thanh bên | Có việc; danh sách hôm nay trống; Cần xử lý trống; chưa có mục tiêu nào. Chi tiết chờ #15 | **Vào:** mở app, thanh trái, sau onboarding, toast nhắc, thoát Tập trung. **Ra:** các mục của thanh trái, popup thêm việc, chi tiết việc, chi tiết mục tiêu |
+| Bảng | Xếp việc trên nhiều ngày | Danh sách dọc nhiều ngày, kiểu xem tuần, thanh bên | Chờ #16 | **Vào:** thanh trái, thoát Tập trung. **Ra:** các mục của thanh trái, popup việc |
+| Lịch | Xếp việc theo giờ | Kiểu xem 1 ngày, các ngày làm việc trong tuần, tuần, tháng; timebox; sự kiện Google Calendar; thanh bên (không có tab Lịch) | Chưa kết nối Google Calendar; đã kết nối; lỗi kết nối. Chi tiết chờ #16, #19 | **Vào:** thanh trái, thoát Tập trung. **Ra:** các mục của thanh trái, popup việc |
+| Tập trung | Làm một việc duy nhất | Toàn màn hình: một việc, timer, nút Xong, nút đổi việc (chọn từ danh sách hôm nay) | Đang chạy timer; chưa chạy; hôm nay không còn việc chưa xong (trạng thái rỗng, mời chọn việc). Chi tiết chờ #17 | **Vào:** mục Tập trung trên thanh trái (có timer đang chạy thì mở việc đó, không thì mở việc chưa xong đầu tiên của hôm nay); nút "Tập trung" trên mỗi dòng việc; từ widget nổi. **Ra:** Esc hoặc nút thoát về màn trước, timer vẫn chạy; thu nhỏ thành widget nổi |
+| Thùng rác | Khôi phục việc đã xoá | Việc ở trạng thái Đã xoá trong 30 ngày, nút khôi phục | Có việc; trống. Chi tiết chờ #12 | **Vào:** cuối thanh trái. **Ra:** các mục của thanh trái |
+| Cài đặt | Chỉnh app | Lịch làm việc, giao diện, thông báo, Agent (dò và kết nối Claude Code, nút "Kiểm tra lại"), Google Calendar, dữ liệu (xuất, nhập, sao lưu), Windows (tự khởi động, phím tắt) | Chờ #22 | **Vào:** cuối thanh trái. **Ra:** các mục của thanh trái |
+
+### 6.2 Tab thanh bên
+
+| Tab | Mục đích | Nội dung chính | Trạng thái | Vào / ra |
+|---|---|---|---|---|
+| Lịch | Thấy giờ trong ngày cạnh danh sách việc | Chờ #15, #16 | Chờ #15, #16 | **Vào:** thanh bên ở Hôm nay, Bảng. **Ra:** popup việc |
+| Mục tiêu | Quản lý mục tiêu | Mọi mục tiêu, kể cả đã hoàn thành; tạo mục tiêu | Có mục tiêu; chưa có mục tiêu. Chi tiết chờ #14 | **Vào:** thanh bên. **Ra:** popup chi tiết mục tiêu |
+| Drift ("Lưu trữ") | Giữ việc chưa xếp ngày | Danh sách việc trong Drift, kéo vào một ngày | Có việc; trống. Chi tiết chờ #13 | **Vào:** thanh bên. **Ra:** popup chi tiết việc |
+| Tìm kiếm (*Nên có*) | Tìm việc | Chờ #12 | Chờ #12 | **Vào:** thanh bên. **Ra:** popup chi tiết việc |
+| Agent | Lập kế hoạch cùng agent | Khung chat, nút bắt đầu từng nhịp, thẻ duyệt, nút nhỏ hiện quota và context window | Ẩn (chưa cài hoặc chưa đăng nhập Claude Code); sẵn sàng; đang chạy; mất đăng nhập khi đang dùng (tab vẫn hiện, báo lỗi kèm hướng dẫn). Chi tiết chờ #18 | **Vào:** thanh bên, toast nhắc nhịp. **Ra:** áp dụng thẻ, Hoàn tác |
+
+### 6.3 Popup
+
+| Popup | Mục đích | Nội dung chính | Trạng thái | Vào / ra |
+|---|---|---|---|---|
+| Thêm việc | Tạo một việc | Các thuộc tính của việc (nhóm 1). Chi tiết chờ #12 | Chờ #12 | **Vào:** nút thêm việc ở các màn và tab. **Ra:** lưu hoặc huỷ |
+| Chi tiết việc | Xem và sửa một việc | Thuộc tính, subtask, lặp lại, thời gian thực tế, nhật ký hoạt động, nút Tập trung, xoá. Chi tiết chờ #12 | Chờ #12 | **Vào:** bấm một việc ở mọi màn, tab và popup chi tiết mục tiêu. **Ra:** đóng; nút Tập trung mở màn Tập trung |
+| Chi tiết mục tiêu | Xem mục tiêu và việc của nó | Tên, trạng thái, danh sách việc của mục tiêu | Mới tạo; Đang thực hiện; Hoàn thành. Chi tiết chờ #14 | **Vào:** cột mục tiêu ở Hôm nay, tab Mục tiêu. **Ra:** đóng; bấm một việc thì mở popup chi tiết việc ở trên |
+
+### 6.4 Thẻ
+
+| Thẻ | Nhịp | Nội dung chính | Trạng thái | Vào / ra |
+|---|---|---|---|---|
+| Kế hoạch ngày | Morning Rise | Với từng việc ứng viên (việc trong Drift, việc dở): bắt vào hôm nay, dời sang ngày khác, hoặc cho vào Drift. Việc người dùng không quyết thì giữ nguyên | Chờ duyệt; đã áp dụng (có Hoàn tác); đã bỏ. Chi tiết chờ #18 | **Vào:** agent vẽ trong tab Agent. **Ra:** duyệt, sửa hoặc bỏ |
+| Việc cần dời | Snow Path | Với từng việc chưa xong: dời sang một ngày (có thể kèm giờ, khi đó tạo timebox) hoặc cho vào Drift; nút **Let it snow** | Chờ duyệt; đã áp dụng (có Hoàn tác). Chi tiết chờ #18 | **Vào:** agent vẽ trong tab Agent. **Ra:** Let it snow |
+| Tóm tắt | Snow Path, Weekly Settle | Ngày: số việc đã làm, thời gian kế hoạch và thực tế. Tuần: giờ từng ngày (kế hoạch và thực tế), Snow Day, tự chấm cân bằng 1–5, "Điều gì cho bạn năng lượng?", Keep / Let go cho Drift, điểm lại mục tiêu, giữ chỗ mốc đời sống tuần sau. Tách thành mấy thẻ chờ #18 | Chờ #18 | **Vào:** agent vẽ trong tab Agent. **Ra:** chờ #18 |
+
+### 6.5 Cửa sổ ngoài app
+
+| Cửa sổ | Mục đích | Nội dung chính | Trạng thái | Vào / ra |
+|---|---|---|---|---|
+| Widget nổi | Theo dõi việc đang làm khi không mở app | Việc đang làm, timer, nút Xong, nút chuyển việc | Chờ prototype kỹ thuật và #20 | **Vào:** thu nhỏ Tập trung. **Ra:** mở lại Tập trung, Xong. Chi tiết chờ #20 |
+| Ô ghi nhanh | Ghi một ý nghĩ vào Drift mà không mở app | Một ô nhập ở giữa màn hình | Chờ #20 | **Vào:** phím tắt toàn cục, kể cả khi cửa sổ app đang đóng. **Ra:** Enter thì việc vào Drift, Esc thì huỷ |
+
+## 7. Sau 1.0
+
+Chỉ liệt kê, không có flow, FR hay test case ở bản 1.0.
+
+- **Giao diện:** Sun Arc; sức chứa (mặc định 6 giờ) và quá tải, kèm câu hỏi "Việc nào có thể chờ?"; thanh cân bằng work/life; Morning Rise toàn màn hình và vòng tròn thở; Snow Path vẽ dấu chân; Seven Hills vẽ hình đồi; command palette; sắp xếp theo nhiều tiêu chí.
+- **Theo dõi:** Pomodoro, theo dõi thói quen, nhắc uống nước, analytics và tracking chỉ số sử dụng (cần mở lại ADR-0001), xuất CSV, khôi phục chọn lọc, khung giờ riêng của channel.
+- **Agent:** hỗ trợ agent khác ngoài Claude Code, plugin Claude Code của Snow Rise, gợi ý thời lượng, học từ thói quen.
+- **Kết nối ngoài:** Outlook; tích hợp Gmail, Jira, Notion, Slack, Teams; chia sẻ và recap qua email.
+- **Tài khoản và ngôn ngữ:** tài khoản, đồng bộ cloud, thanh toán, giao diện tiếng Anh, mobile.
+
+### Đã bỏ, không làm ở bản nào
+
+Comment trên việc, tạo việc từ link, streak, nhãn "Dời n ngày".

@@ -18,7 +18,7 @@ Từ lúc cài tới lúc có việc đầu tiên, có và không có Claude Cod
 
 | | |
 |---|---|
-| Truy về | UPD-01, UPD-02, CLD-05, WIN-02, WIN-04. FR: chờ #31, #15, #20, #22 |
+| Truy về | UPD-01, UPD-02, CLD-05, WIN-02, WIN-04, FR-VIEC-01, FR-VIEC-03. FR: chờ #15, #20, #22 |
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Thủ công |
@@ -183,7 +183,7 @@ Mọi dữ liệu tự sinh và quy tắc theo ngày phải đúng khi app khôn
 
 | | |
 |---|---|
-| Truy về | CLD-04, CLD-09, CLD-10, PERF-02. FR: chờ #31, #13, #15, #21 |
+| Truy về | CLD-04, CLD-09, CLD-10, PERF-02, FR-VIEC-32, FR-VIEC-52. FR: chờ #13, #15, #21 |
 | Dạng | Biên |
 | Ưu tiên | P1 |
 | Cách chạy | Tích hợp (bước 1–6), Giao diện (bước 7) |
@@ -255,7 +255,7 @@ Ngày làm việc đứng yên, thời điểm tuyệt đối đổi giờ hiể
 
 | | |
 |---|---|
-| Truy về | CLD-02, CLD-03, CLD-09. FR: chờ #31, #16, #21, #22 |
+| Truy về | CLD-02, CLD-03, CLD-09, FR-VIEC-10, FR-VIEC-32, FR-VIEC-35. FR: chờ #16, #21, #22 |
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện. Chạy thêm một lần Thủ công bằng cách đổi timezone của Windows |
@@ -312,7 +312,7 @@ Cửa sổ Thêm việc nhanh, khay và agent cùng ghi qua một tiến trình 
 
 | | |
 |---|---|
-| Truy về | WIN-03, WIN-05, PERF-04, CLD-07. FR: chờ #31, #13, #20 |
+| Truy về | WIN-03, WIN-05, PERF-04, CLD-07, FR-VIEC-07. FR: chờ #13, #20 |
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Thủ công |

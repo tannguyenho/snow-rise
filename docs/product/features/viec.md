@@ -1,0 +1,655 @@
+# Nhóm Việc
+
+Cập nhật: 03/12/2026 · Trạng thái: bản nháp, chờ duyệt (#31)
+
+Flow, checklist nghiệm thu và FR của nhóm Việc. Nguồn là kết quả grilling ở #12 cùng comment đính chính sau review, và vòng đời việc ở #7. Mô hình dữ liệu và ràng buộc chung nằm ở [`SRS.md`](../SRS.md); mâu thuẫn thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md). Test case: [`tests/viec.md`](../tests/viec.md).
+
+Cả nhóm là **Bắt buộc**. Tìm kiếm, phím tắt trong app và bảng phím tắt được nâng từ *Nên có* lên bắt buộc ở #12.
+
+Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ cuối cùng do #25 chốt.
+
+---
+
+## 1. Phạm vi
+
+| Thuộc nhóm này | Thuộc nhóm khác |
+|---|---|
+| Thuộc tính của việc; popup Thêm việc và Chi tiết việc | Khu Cần xử lý, thứ tự danh sách Hôm nay: #15 |
+| Hoàn thành, đổi ngày dự định, cho vào Drift từ popup và phím tắt | Ghi nhanh, trôi vào Drift, Keep / Let go: #13 |
+| Subtask, lặp lại, lập lịch cứng, nhân bản | Kéo việc trên Bảng và Lịch, lần dự kiến trên Lịch tháng: #16 |
+| Xoá, thùng rác, Hoàn tác, nhật ký hoạt động | Timer, màn Tập trung, danh sách bản ghi thời gian: #17 |
+| Channel, tìm kiếm, phím tắt trong app | Cửa sổ Thêm việc nhanh như một cửa sổ Windows (vị trí, focus, đổi phím): #20 |
+| Quy tắc dừng timer khi việc đổi trạng thái | Thẻ của agent, tool MCP: #18, #24. Ghi timebox lên Google: SRS mục 6 |
+
+## 2. Thuộc tính của việc
+
+| Thuộc tính | Nhãn giao diện | Giá trị | Mặc định khi tạo |
+|---|---|---|---|
+| Tiêu đề | | Một dòng, 1–200 ký tự sau khi cắt khoảng trắng hai đầu | |
+| Channel | Channel | Đúng một channel | Tự chọn (mục 3.1) |
+| Mục tiêu | Mục tiêu | Không hoặc một mục tiêu | Trống, trừ khi thêm từ popup chi tiết mục tiêu |
+| Ngày dự định | Ngày | Một ngày làm việc từ hôm nay trở đi, hoặc Drift | Theo chỗ bấm thêm (mục 3.1) |
+| Thời lượng dự kiến | Kế hoạch | 5p, 10p, 15p, 20p, 30p, 45p, 1g, 1g30, 2g, 2g30, 3g, 4g, 5g, 6g, 7g, 8g, hoặc trống | Trống |
+| Priority | Ưu tiên | Gấp, Cao, Trung bình, Thấp. Luôn có một mức | Trung bình, với mọi nguồn tạo |
+| Hạn chót | Hạn chót | Ngày, kèm giờ tuỳ chọn | Trống |
+| Ghi chú | | Văn bản thuần, tối đa 10.000 ký tự | Trống |
+| Thời gian thực tế | Thực tế | Tổng bản ghi thời gian; `--:--` khi chưa có | — |
+
+- **Hạn chót có giờ** là một thời điểm. **Hạn chót chỉ có ngày** là một ngày làm việc: việc thành quá hạn lúc mốc đầu ngày của ngày lịch hôm sau, không bỏ qua ngày nghỉ (SRS 2.3).
+- **Thời lượng** hiện dạng "45p", "1g30". Thời gian thực tế không bị giới hạn 8 giờ.
+- **Màu Priority:** Gấp đỏ, Cao cam, Thấp xanh dương. Trung bình không có màu nhấn. Token do #33.
+
+## 3. Flow
+
+### 3.1 Thêm việc
+
+Popup Thêm việc giống nhau ở mọi chỗ, chỉ giá trị mặc định đổi theo chỗ bấm.
+
+```
+Tiêu đề lớn ________________________________________
+                [Ngày] [Kế hoạch] [Channel] [Mục tiêu] [Ưu tiên]
+```
+
+1. Người dùng bấm nút thêm việc, hoặc bấm phím N. Popup mở, con trỏ ở ô tiêu đề.
+2. Người dùng gõ tiêu đề. Channel tự chọn theo tiêu đề đang gõ.
+3. Người dùng đổi chip nếu cần.
+4. Enter lưu rồi đóng popup. Ctrl+Enter lưu rồi để popup trống cho việc tiếp theo; chip Ngày giữ nguyên, các chip khác về mặc định.
+
+**Ngày mặc định:**
+
+| Bấm thêm ở | Ngày mặc định |
+|---|---|
+| Hôm nay | Hôm nay |
+| Bảng, cột ngày X từ hôm nay trở đi | X |
+| Bảng, cột ngày đã qua | Hôm nay |
+| Lịch, sau khi kéo một khoảng giờ | Ngày đó; chip Ngày kèm giờ; Kế hoạch = độ dài khoảng kéo; lưu thì tạo timebox |
+| Tab Drift | Drift |
+| Popup chi tiết mục tiêu | Drift; gắn sẵn mục tiêu đó |
+| Cửa sổ Thêm việc nhanh | Drift |
+| Chỗ khác (ví dụ phím N ở màn Tập trung) | Hôm nay |
+
+**Channel tự chọn:**
+
+1. Tiêu đề trùng hẳn với tiêu đề một việc chưa bị xoá (không phân biệt hoa thường và dấu): lấy channel của việc đó. Nhiều việc trùng thì lấy việc tạo gần nhất.
+2. Không trùng: lấy channel của việc người dùng tạo gần nhất bằng popup Thêm việc, kể cả cửa sổ Thêm việc nhanh. Không tính lần do series sinh, việc agent tạo, bản nhân bản.
+3. Chưa có việc nào như vậy: channel đầu danh sách.
+
+Người dùng đã tự chọn channel trong popup đang mở thì app không chọn đè nữa, dù tiêu đề đổi.
+
+**Dropdown:**
+
+- **Channel:** các channel theo thứ tự; gõ tên chưa có thì hiện "Tạo channel «X»" kèm hai nút chọn loại; mục "Quản lý channel" mở popup Quản lý channel chồng lên trên, việc đang viết không mất.
+- **Mục tiêu:** các mục tiêu chưa hoàn thành, kèm "Bỏ chọn". Không tạo mục tiêu ở đây.
+- **Ưu tiên:** bốn mức, không có "Bỏ chọn".
+- **Kế hoạch:** 16 mức và "Bỏ chọn".
+
+**Nhánh:**
+
+- Tiêu đề rỗng (hoặc chỉ có khoảng trắng): Enter không lưu, popup vẫn mở.
+- Esc khi chưa gõ gì: đóng. Esc khi đã gõ tiêu đề hoặc đổi chip: hỏi "Bỏ việc đang viết?"; đồng ý thì đóng, không lưu.
+- Việc mới nằm cuối nhóm việc chưa xong của ngày đó, hoặc cuối Drift.
+
+### 3.2 Thêm việc nhanh
+
+1. Người dùng bấm phím tắt toàn cục (mặc định Ctrl+Alt+N) hoặc chọn "Thêm việc nhanh" ở menu khay, khi app đang mở, thu nhỏ hay ẩn ở khay.
+2. Cửa sổ Thêm việc nhanh hiện popup Thêm việc, chip Ngày là Drift.
+3. Enter: việc được lưu, cửa sổ đóng, app giữ nguyên trạng thái trước đó (ẩn thì vẫn ẩn), không có toast. Esc: huỷ như mục 3.1.
+
+- Phím đổi được ở Cài đặt › Windows. Phím bị app khác chiếm thì báo và cho chọn phím khác (WIN-05, #20).
+- Chuột có phần mềm gán phím (ví dụ Logi Options+) gán một nút cho phím này là dùng được; app không tích hợp gì thêm.
+- App đã thoát hẳn thì phím không có tác dụng.
+
+### 3.3 Chi tiết việc
+
+```
+[Channel ▾] [Ưu tiên]   [Ngày dự định · giờ timebox] [Hạn chót]   … [+ Subtask] [⋯] [×]
+◎ Mục tiêu (ẩn nếu chưa có)              ↻ Quy tắc lặp (ẩn nếu không lặp)
+○ Tiêu đề lớn            [▶ Bắt đầu]     Kế hoạch 1g30 · Thực tế --:--
+☐ subtask …   + Thêm subtask (cả khối ẩn nếu chưa có subtask)
+Ghi chú (textarea, tự cao theo nội dung)
+──────────────
+Tạo việc · 14:14   (lịch sử chỉnh sửa, không có tiêu đề mục)
+```
+
+- Bấm một việc ở bất kỳ màn, tab, kết quả tìm kiếm, Thùng rác hay popup chi tiết mục tiêu thì mở popup này.
+- **Tự lưu:** không có nút Lưu. Mỗi trường lưu khi rời khỏi trường; ghi chú lưu sau khi ngừng gõ 1 giây. Tiêu đề bị xoá rỗng thì khi rời trường app trả lại tiêu đề cũ.
+- **Menu ⋯:**
+  - Lặp lại… (việc thường) hoặc ba mục series (một lần lặp, mục 3.7).
+  - Đặt mục tiêu; đã có thì "Đổi mục tiêu" và "Bỏ mục tiêu".
+  - Nhân bản.
+  - Chuyển vào thùng rác.
+- **Dòng mục tiêu:** bấm thì mở popup chi tiết mục tiêu chồng lên trên.
+- **Dòng lặp:** bấm thì mở phần cài đặt lặp.
+- **Bắt đầu:** vào màn Tập trung với việc này (#17).
+- **Kế hoạch:** bấm thì mở dropdown thời lượng. **Thực tế:** bấm thì mở dropdown thực tế (mục 3.6).
+- **Timebox:** giờ của timebox hiện trong chip ngày dự định, ví dụ "Th 4, 09/12 · 09:00–10:30".
+- **Hạn chót:** chọn ngày, giờ tuỳ chọn. Chọn được ngày đã qua. Hạn chót sớm hơn ngày dự định thì vẫn lưu, kèm cảnh báo nhẹ "Hạn chót trước ngày dự định".
+- **Ngày dự định:** ô chọn ngày không cho chọn ngày đã qua; có lựa chọn Drift. Việc Hoàn thành thì chip ngày không đổi được.
+- **Ghi chú:** link được tự nhận ra, bấm thì mở trình duyệt mặc định.
+- **Trong thùng rác:** popup mở ở chế độ chỉ đọc, chỉ có nút Khôi phục và đóng.
+
+### 3.4 Hoàn thành, đổi ngày, cho vào Drift
+
+Theo vòng đời ở #7:
+
+- **Hoàn thành:** ngày dự định thành ngày làm việc lúc bấm xong, kể cả việc dở, việc ở ngày tương lai và việc trong Drift. Lần lặp giữ ngày gốc.
+- **Bỏ hoàn thành:** việc về Đã xếp ở ngày dự định đó; ngày đó đã qua thì việc là việc dở.
+- **Việc Hoàn thành:** không đổi ngày dự định được (chip khoá; kéo sang ngày khác không có tác dụng); các trường khác vẫn sửa được. Muốn dời thì bỏ hoàn thành trước.
+- **Đổi ngày dự định:** timebox chưa diễn ra bị gỡ, kèm sự kiện trên Google; số ngày bị hoãn đếm lại (#7).
+- **Cho vào Drift:** ngày dự định trống, timebox chưa diễn ra bị gỡ. Lần lặp không vào Drift được (mục 3.7).
+
+**Timer:** việc đang chạy timer thì timer dừng và lưu bản ghi thời gian khi việc xong, dời sang ngày khác, vào Drift, vào thùng rác hay bị bỏ lần này, hoặc khi người dùng chọn việc khác để làm. Đưa một việc dở vào hôm nay hay sửa trường khác thì timer chạy tiếp.
+
+### 3.5 Subtask
+
+- Thêm bằng nút + Subtask ở header, hoặc "+ Thêm subtask" cuối danh sách. Enter trong một subtask thì thêm subtask mới ngay dưới.
+- Sửa tiêu đề tại chỗ, kéo để đổi thứ tự, xoá bằng nút xoá của từng subtask.
+- Tối đa 100 subtask mỗi việc, tiêu đề 1–200 ký tự.
+- Dòng việc hiện số đếm "2/5".
+- Việc và subtask không kéo nhau: xong hết subtask không tự xong việc; xong việc không tự xong subtask.
+- Xoá subtask không hỏi, không hiện ở thùng rác, Ctrl+Z hoàn tác được. Dữ liệu vẫn gắn `deleted_at` (CLD-04).
+
+### 3.6 Nhập tay thời gian thực tế
+
+1. Người dùng bấm "Thực tế" trong Chi tiết việc.
+2. Dropdown hiện các mức 5p–8g (như Kế hoạch) và Clear. Các mức nhỏ hơn tổng thời gian của timer bị mờ.
+3. Chọn một mức: tổng thời gian thực tế thành đúng mức đó. App thay mọi bản ghi nhập tay của việc bằng một bản ghi nhập tay bằng phần chênh (mức đã chọn trừ tổng timer). Tổng timer bằng đúng mức đã chọn thì không còn bản ghi nhập tay nào.
+4. Clear: xoá mọi bản ghi nhập tay; bản ghi timer giữ nguyên. Không còn bản ghi nào thì hiện `--:--`.
+
+Bản ghi nhập tay thuộc ngày dự định nếu ngày đó là hôm nay hoặc đã qua; việc ở ngày tương lai hay ở Drift thì thuộc hôm nay. Danh sách bản ghi và các cách nhập khác: #17.
+
+### 3.7 Lặp lại
+
+**Bật lặp:**
+
+1. Chi tiết việc › ⋯ › Lặp lại…. Popup Thêm việc không có lựa chọn này.
+2. Phần cài đặt lặp mở ngay trong popup. Loại mặc định là Mỗi ngày, mỗi 1 ngày; khi đổi loại, thứ, ngày trong tháng và ngày trong năm chọn sẵn theo ngày dự định.
+3. Lưu: việc thành lần đầu của series, ngày gốc = ngày dự định. Các lần sau được sinh theo quy tắc.
+
+| Lặp | Dropdown kèm theo |
+|---|---|
+| Mỗi ngày | Mỗi [1–12] ngày |
+| Các ngày trong lịch làm việc | Không có |
+| Mỗi tuần | Vào [chọn nhiều thứ] · Mỗi [1–12] tuần |
+| Mỗi tháng vào ngày | Ngày [1–31] · Mỗi [1–12] tháng |
+| Mỗi tháng vào thứ… | [Đầu tiên / Thứ hai / Thứ ba / Thứ tư / Cuối cùng] [Thứ Hai…Chủ Nhật] · Mỗi [1–12] tháng |
+| Mỗi năm | Ngày [dd/mm] |
+
+Dưới dãy dropdown là ô "Vào lúc" (giờ, tuỳ chọn), rồi Lưu và Huỷ.
+
+- **Ngày dự định không khớp quy tắc:** việc giữ nguyên ngày và vẫn là lần đầu; các lần sau theo quy tắc.
+- **Việc dở:** bật được; lần đầu là chính việc dở đó, các lần sau sinh từ hôm nay.
+- **Việc trong Drift:** app hỏi ngày bắt đầu, mặc định hôm nay; việc nhận ngày đó làm ngày dự định và ngày gốc.
+- **Việc Hoàn thành:** "Lặp lại…" bị mờ, kèm gợi ý "Bỏ xong để bật lặp".
+- **Ngày không có trong tháng:** ngày 29–31 rơi vào ngày cuối của tháng ngắn; 29/2 rơi vào 28/2 ở năm không nhuận.
+- **Các ngày trong lịch làm việc:** dùng lịch làm việc hiện tại của hồ sơ.
+
+**Mẫu:** lúc bật lặp, app chép tiêu đề, ghi chú, channel, mục tiêu, thời lượng, priority và subtask (đều chưa xong) của việc làm mẫu. Mẫu không có hạn chót.
+
+**Sinh lần:**
+
+- Lần thật được sinh cho mọi ngày gốc từ hôm nay tới hết 14 ngày sau hôm nay, trừ ngày ngoại lệ và ngày đã có lần của series.
+- Sinh khi mở app, khi qua mốc đầu ngày, và ngay sau mỗi thao tác bật lặp hay sửa series. Không sinh bù cho ngày đã qua. Chạy lại bao nhiêu lần cũng cho cùng kết quả (CLD-09).
+- Ngày gốc xa hơn 14 ngày sau hôm nay là **lần dự kiến**: hiện mờ, không bấm được, không tính vào tổng, không lưu.
+- Lần mới nằm cuối nhóm việc chưa xong của ngày gốc, priority và các thuộc tính khác lấy theo mẫu.
+
+**Lập lịch cứng ("Vào lúc"):**
+
+- Có giờ: mỗi lần được sinh kèm một timebox ở ngày gốc vào giờ đó, độ dài = thời lượng của mẫu, hoặc 30 phút nếu mẫu chưa có thời lượng. Timebox được tạo cả khi trùng giờ bận (GC-09) và được ghi lên Google như mọi timebox.
+- Lúc bật lặp, lần đầu cũng nhận timebox nếu nó chưa có timebox và giờ đó ở ngày gốc chưa qua.
+- Trống: các lần không có timebox.
+
+**Hiển thị:** dòng việc của một lần có biểu tượng lặp. Chi tiết việc có dòng quy tắc, ví dụ "Mỗi tuần T2, T4 · 07:00"; series đã dừng thì dòng ghi "Đã dừng lặp".
+
+**Sửa một lần:** sửa trực tiếp chỉ đổi lần đó, không hỏi phạm vi. Lần đó thành lần đã sửa riêng.
+
+**Sửa series** (⋯ trên một lần của series đang lặp):
+
+| Mục | Tác dụng |
+|---|---|
+| Đổi quy tắc lặp | Mở phần cài đặt lặp. Lưu thì áp dụng quy tắc mới (dưới) |
+| Cập nhật mọi lần chưa xong theo việc này | Chép tiêu đề, ghi chú, channel, mục tiêu, thời lượng, priority và subtask của lần này vào mẫu và vào mọi lần trong phạm vi, ghi đè cả lần đã sửa riêng |
+| Dừng lặp | Dừng series (dưới) |
+
+**Phạm vi** của mọi thao tác series: các lần chưa xong có ngày gốc từ ngày mai trở đi. Lần hôm nay, lần đã qua, lần đã xong không đổi. Mọi thao tác series có toast Hoàn tác.
+
+**Đổi quy tắc lặp**, trong phạm vi:
+
+- Lần chưa ai đụng tới mà ngày gốc không khớp quy tắc mới: bị bỏ (gắn `deleted_at`, không vào thùng rác).
+- Lần đã sửa riêng hoặc đã dời mà ngày gốc vẫn khớp: giữ, vẫn thuộc series.
+- Lần đã sửa riêng hoặc đã dời mà ngày gốc không khớp: **tách khỏi series** thành việc thường; ngày gốc đó thành ngày ngoại lệ; nhật ký ghi "Tách khỏi series".
+- Ngày gốc mới theo quy tắc mới được sinh lần.
+- Đổi hoặc bỏ "Vào lúc": timebox của các lần trong phạm vi dời sang giờ mới hoặc bị gỡ. Lần đã dời sang ngày khác không có timebox nên không đổi.
+
+**Đổi lịch làm việc** (Cài đặt): với mọi series "Các ngày trong lịch làm việc", app làm như đổi quy tắc lặp, phạm vi từ ngày mai.
+
+**Dừng lặp:**
+
+- Lần chưa ai đụng tới trong phạm vi: bị bỏ. Lần đã sửa riêng hoặc đã dời trong phạm vi: tách thành việc thường.
+- Lần hôm nay và các lần trước đó giữ nguyên, thuộc series đã dừng.
+- Series đã dừng không bật lại được. "Lặp lại…" trên một lần của series đã dừng tạo series mới: lần đó tách khỏi series cũ và thành lần đầu của series mới.
+
+**Một lần lặp:**
+
+- **Bỏ lần này** (thay cho "Cho vào Drift" ở menu, phím D, khu Cần xử lý và thẻ Snow Path) và **Chuyển vào thùng rác** là cùng một thao tác: lần đó vào thùng rác, ngày gốc thành ngày ngoại lệ. Xoá lần đầu không dừng series.
+- **Không bao giờ vào Drift**, dù bằng đường nào: kéo vào tab Drift thì tab không nhận (con trỏ hiện dấu cấm, thả ra không có gì xảy ra); tool MCP trả lỗi (#24); "Đưa tất cả vào Drift" ở Cần xử lý giữ lại các lần lặp, toast báo "giữ lại m lần lặp" (#15).
+- **Dời:** ngày gốc giữ nguyên. Dời vào ngày đã có lần khác của cùng series vẫn được, kèm cảnh báo "Ngày này đã có «tiêu đề»".
+- **Xong sớm** một lần ở ngày tương lai: ngày dự định thành hôm nay, ngày gốc giữ nguyên; series không sinh lại lần cho ngày gốc đó.
+- **Khôi phục** từ thùng rác: lần đó về đúng như trước khi xoá, giữ series và ngày gốc, dù series đã dừng hay đã đổi quy tắc. Ngày ngoại lệ vẫn giữ.
+
+Không có màn quản lý việc lặp; không giới hạn số series.
+
+### 3.8 Nhân bản
+
+Chi tiết việc › ⋯ › Nhân bản, hoặc Ctrl+D trên việc đang chọn.
+
+- **Chép:** tiêu đề, ghi chú, channel, mục tiêu, thời lượng, priority, hạn chót, subtask (đều chưa xong).
+- **Không chép:** timebox, bản ghi thời gian, nhật ký, series. Bản sao của một lần lặp là việc thường.
+- **Ngày:** giữ ngày dự định hoặc Drift của bản gốc. Bản gốc Hoàn thành ở ngày đã qua thì bản sao vào hôm nay. Bản sao luôn chưa xong.
+- Bản sao nằm ngay dưới bản gốc. Không mở popup; toast Hoàn tác. Nhật ký của bản sao ghi "Nhân bản từ «tiêu đề»".
+
+### 3.9 Xoá và thùng rác
+
+**Xoá** (⋯ › Chuyển vào thùng rác, phím Delete):
+
+- Không hỏi xác nhận; toast Hoàn tác.
+- Timer của việc đang chạy thì dừng và lưu bản ghi trước.
+- Sự kiện trên Google của các timebox bị xoá (GC-11); timebox vẫn nằm trong dữ liệu.
+
+**Màn Thùng rác:**
+
+- Việc ở trạng thái Đã xoá, mới xoá ở trên. Mỗi dòng: tiêu đề, channel, ngày xoá, "còn n ngày", nút Khôi phục.
+- Không có xoá vĩnh viễn hay "Dọn sạch" (CLD-04).
+- Trống thì hiện trạng thái trống.
+
+**Khôi phục:** việc về đúng trạng thái trước khi xoá. Ngày dự định đã qua thì là việc dở. Timebox chưa diễn ra được ghi lại lên Google; timebox đã qua giữ nguyên.
+
+**Purge:** mọi bản ghi có `deleted_at` quá 30 ngày bị xoá hẳn, gồm việc, subtask và lần bị bỏ. Chạy khi mở app và khi qua mốc đầu ngày; chạy lại cho cùng kết quả.
+
+### 3.10 Hoàn tác
+
+- **Toast** 6 giây có nút Hoàn tác sau: xong, bỏ xong, dời, cho vào Drift, chuyển vào thùng rác, bỏ lần này, nhân bản, kéo sang ngày khác, áp dụng thẻ agent, thao tác series, đưa tất cả vào hôm nay hoặc vào Drift. Sửa thuộc tính nhỏ và tạo việc không có toast.
+- **Ctrl+Z** (con trỏ không ở ô nhập): hoàn tác thao tác gần nhất còn trong lịch sử, lùi tối đa 20 thao tác. Lịch sử gồm mọi thao tác có toast, mọi lần sửa thuộc tính, tạo việc (kể cả từ cửa sổ Thêm việc nhanh) và thao tác trên subtask. Không có làm lại.
+- **Trong ô nhập**, Ctrl+Z chỉ hoàn tác chữ đang gõ.
+- **Lịch sử** chỉ nằm trong bộ nhớ: ẩn xuống khay vẫn giữ, thoát hẳn app thì mất.
+- **Không hoàn tác được:** thay đổi do hệ thống (trôi vào Drift, sinh lần, purge, thay đổi từ Google).
+- **Xung đột:** mỗi mục nhớ trạng thái của việc ngay sau thao tác. Nếu sau đó hệ thống, Google hay agent đã đổi việc, Ctrl+Z không hoàn tác mà hiện toast "Việc đã thay đổi sau thao tác này" và bỏ mục đó; Ctrl+Z lần nữa thì lùi tiếp.
+- **Hoàn tác tạo việc:** việc gắn `deleted_at`, không hiện ở thùng rác.
+- Mỗi lần hoàn tác ghi một dòng nhật ký.
+
+### 3.11 Nhật ký hoạt động
+
+Ghi kèm thời điểm, tác nhân (người dùng, agent, hệ thống), giá trị trước và sau:
+
+- tạo việc, kèm nguồn: popup Thêm việc, Thêm việc nhanh, agent, nhân bản, series;
+- tiêu đề, ngày dự định, vào hoặc ra Drift, trôi vào Drift;
+- xong, bỏ xong, xoá, khôi phục;
+- thời lượng, hạn chót, priority, channel, mục tiêu;
+- timebox thêm, đổi, gỡ, kể cả thay đổi từ Google (nguồn Google Calendar);
+- bản ghi thời gian thêm, sửa, xoá;
+- tách khỏi series; hoàn tác.
+
+Ghi chú chỉ ghi "Sửa ghi chú", không lưu nội dung. Không ghi subtask và thứ tự trong danh sách.
+
+Các lần sửa cùng một trường, cùng một tác nhân, trong 2 phút gộp thành một dòng: giá trị trước của lần đầu, giá trị sau của lần cuối.
+
+Hiển thị dưới đường kẻ cuối Chi tiết việc, mới nhất ở trên, 20 dòng đầu, "Xem thêm" để tải thêm 20. Thời gian là "14:14" nếu trong hôm nay, "02/12 14:14" nếu là ngày khác.
+
+### 3.12 Channel
+
+Popup Quản lý channel, mở từ dropdown channel hoặc từ Cài đặt.
+
+- Thêm, đổi tên, đổi loại (việc làm hoặc việc đời sống), kéo để sắp thứ tự.
+- Tên duy nhất (không phân biệt hoa thường), 1–40 ký tự.
+- Đổi loại thì màu của mọi việc trong channel đổi theo, kể cả việc cũ.
+- **Xoá:** dialog xác nhận. Channel còn việc ở bất kỳ trạng thái nào (kể cả thùng rác, đã xoá chưa purge, mẫu series) thì người dùng phải chọn channel nhận; mọi việc và series chuyển sang. Không xoá được channel cuối cùng.
+
+### 3.13 Tìm kiếm
+
+Tab Tìm kiếm ở thanh bên; Ctrl+F mở tab và đặt con trỏ vào ô tìm.
+
+- Tìm ngay khi gõ, chỉ trong **tiêu đề**. Không phân biệt hoa thường và dấu; "đ" khớp "d".
+- Phạm vi: việc Đã xếp, Drift và Hoàn thành. Không gồm thùng rác.
+- **Bộ lọc:** channel (chọn nhiều), ưu tiên (chọn nhiều), ngày (Mọi lúc · Hôm nay · Tuần này · Tuần sau · Đã qua · Chưa xếp ngày · Chọn khoảng ngày), "Ẩn việc đã xong". Lọc theo ngày dùng ngày dự định.
+- Chưa gõ và chưa lọc: tab trống. Đã lọc mà chưa gõ: liệt kê theo bộ lọc.
+- **Thứ tự:** việc chưa xong có ngày dự định (gần hôm nay nhất ở trên), rồi Drift, rồi Hoàn thành (mới xong nhất ở trên). Tối đa 50 kết quả.
+- Không có kết quả: hiện trạng thái trống.
+- Bấm một kết quả: mở Chi tiết việc.
+
+### 3.14 Phím tắt trong app
+
+Phím một chữ chỉ chạy khi con trỏ không ở ô nhập. Bản 1.0 không cho đổi phím trong app.
+
+| Phím | Tác dụng |
+|---|---|
+| N | Thêm việc, mặc định theo màn hiện tại |
+| ↑ ↓ | Chọn việc trong danh sách |
+| Enter | Mở chi tiết việc đang chọn |
+| Space | Xong / bỏ xong |
+| T | Dời vào hôm nay |
+| D | Cho vào Drift; với một lần lặp là Bỏ lần này |
+| F | Tập trung vào việc đang chọn |
+| 1 / 2 / 3 / 4 | Priority Gấp / Cao / Trung bình / Thấp |
+| Ctrl+D | Nhân bản |
+| Delete | Chuyển vào thùng rác |
+| Ctrl+Z | Hoàn tác |
+| Ctrl+F | Tìm kiếm |
+| Ctrl+1 / 2 / 3 / 4 | Hôm nay / Bảng / Lịch / Tập trung |
+| ? | Bảng phím tắt |
+| Esc | Đóng popup trên cùng |
+
+Bảng phím tắt là một popup liệt kê các phím theo nhóm, kèm ghi chú phím một chữ không chạy khi đang gõ.
+
+### 3.15 Dòng việc
+
+Dùng chung cho Hôm nay, Bảng, Drift, Tìm kiếm, Chi tiết mục tiêu.
+
+- **Luôn hiện:** ô xong, tiêu đề, vạch màu theo loại channel.
+- **Hiện ngắn gọn khi có:** tên channel, mục tiêu, thời lượng, priority (trừ Trung bình), hạn chót, số subtask "2/5", biểu tượng lặp, giờ timebox.
+- **Quá hạn:** chữ hạn chót đổi sang màu nhấn nhẹ; không gạch đỏ, không nhãn "Dời n ngày".
+
+## 4. Checklist nghiệm thu
+
+- [ ] **NT-VIEC-01** Thêm được một việc ở mọi chỗ bằng cùng một popup, chỉ cần gõ tiêu đề; ngày, mục tiêu và vị trí mặc định đúng theo chỗ bấm.
+- [ ] **NT-VIEC-02** Thêm được việc bằng phím tắt toàn cục hoặc menu khay khi app đang ẩn; việc vào Drift.
+- [ ] **NT-VIEC-03** Xem và sửa mọi thuộc tính trong Chi tiết việc, mỗi thay đổi tự lưu.
+- [ ] **NT-VIEC-04** Priority luôn có, mặc định Trung bình; Kế hoạch chọn từ 5 phút tới 8 giờ; hạn chót có hoặc không có giờ và quá hạn đúng lúc.
+- [ ] **NT-VIEC-05** Hoàn thành, bỏ hoàn thành, đổi ngày dự định và cho vào Drift đúng vòng đời #7.
+- [ ] **NT-VIEC-06** Mỗi việc có danh sách subtask một cấp.
+- [ ] **NT-VIEC-07** Nhập tay được thời gian thực tế mà không làm sai số liệu của ngày.
+- [ ] **NT-VIEC-08** Bật lặp với sáu loại quy tắc; các lần được sinh đúng ngày, không trùng, không sinh bù.
+- [ ] **NT-VIEC-09** Series có giờ cố định thì mỗi lần có timebox đúng giờ.
+- [ ] **NT-VIEC-10** Sửa một lần không đụng tới series; sửa series và dừng lặp chỉ đổi các lần từ ngày mai.
+- [ ] **NT-VIEC-11** Một lần lặp bỏ được, dời được, xong sớm được, khôi phục được, và không bao giờ vào Drift.
+- [ ] **NT-VIEC-12** Nhân bản được một việc.
+- [ ] **NT-VIEC-13** Việc xoá vào thùng rác 30 ngày, khôi phục về đúng trạng thái cũ, rồi tự được dọn.
+- [ ] **NT-VIEC-14** Hoàn tác được thao tác vừa làm bằng toast hoặc Ctrl+Z.
+- [ ] **NT-VIEC-15** Mỗi việc có nhật ký hoạt động đọc được.
+- [ ] **NT-VIEC-16** Quản lý được channel; việc mới tự nhận đúng channel.
+- [ ] **NT-VIEC-17** Tìm được việc theo tiêu đề và lọc theo channel, ưu tiên, ngày.
+- [ ] **NT-VIEC-18** Làm các thao tác chính bằng phím tắt và xem được bảng phím tắt.
+- [ ] **NT-VIEC-19** Dòng việc cho biết đủ thông tin chính mà không tạo cảm giác tội lỗi.
+- [ ] **NT-VIEC-20** Timer dừng khi việc đang làm rời khỏi hôm nay.
+
+## 5. Yêu cầu chức năng
+
+Mọi FR ở đây là **Bắt buộc**.
+
+### Thêm việc
+
+**FR-VIEC-01** Popup Thêm việc gồm ô tiêu đề và đúng năm chip: Ngày, Kế hoạch, Channel, Mục tiêu, Ưu tiên. Không có hạn chót, ghi chú, subtask, lặp lại hay menu ⋯. Mọi điểm vào (nút thêm việc ở các màn và tab, phím N, cửa sổ Thêm việc nhanh) mở cùng một popup.
+Truy về: NT-VIEC-01
+
+**FR-VIEC-02** Tiêu đề là một dòng, được cắt khoảng trắng hai đầu, dài 1–200 ký tự. Tiêu đề rỗng thì không lưu: Enter ở popup Thêm việc không làm gì; ở Chi tiết việc, rời trường thì app trả lại tiêu đề cũ.
+Truy về: NT-VIEC-01
+
+**FR-VIEC-03** Ngày mặc định của popup Thêm việc theo bảng ở mục 3.1. Thêm từ Lịch sau khi kéo một khoảng giờ thì lưu việc kèm một timebox đúng khoảng đó và Kế hoạch bằng độ dài khoảng đó.
+Truy về: NT-VIEC-01
+
+**FR-VIEC-04** Dropdown mục tiêu liệt kê các mục tiêu chưa hoàn thành và "Bỏ chọn". Mặc định trống, trừ khi thêm từ popup chi tiết mục tiêu thì mặc định là mục tiêu đó.
+Truy về: NT-VIEC-01
+
+**FR-VIEC-05** Trong popup Thêm việc: Enter lưu rồi đóng; Ctrl+Enter lưu rồi để popup trống, chip Ngày giữ nguyên, các chip khác về mặc định; Esc đóng ngay nếu chưa gõ gì và chưa đổi chip, ngược lại hỏi "Bỏ việc đang viết?" trước khi đóng mà không lưu.
+Truy về: NT-VIEC-01
+
+**FR-VIEC-06** Việc mới (từ popup, Thêm việc nhanh, agent, nhân bản ngoại trừ vị trí ở FR-VIEC-44, lần do series sinh) nằm cuối nhóm việc chưa xong của ngày dự định, hoặc cuối Drift.
+Truy về: NT-VIEC-01
+
+**FR-VIEC-07** Phím tắt toàn cục (mặc định Ctrl+Alt+N, đổi được ở Cài đặt) và mục "Thêm việc nhanh" ở menu khay mở popup Thêm việc trong cửa sổ Thêm việc nhanh, kể cả khi app thu nhỏ hay ẩn ở khay. Chip Ngày mặc định là Drift. Enter lưu, đóng cửa sổ, giữ app ở trạng thái trước đó, không hiện toast.
+Truy về: NT-VIEC-02
+
+### Thuộc tính
+
+**FR-VIEC-08** Mọi việc luôn có đúng một trong bốn mức Gấp, Cao, Trung bình, Thấp. Việc mới có mức Trung bình với mọi nguồn tạo; lần do series sinh lấy mức của mẫu. Dropdown ưu tiên không có "Bỏ chọn".
+Truy về: NT-VIEC-04
+
+**FR-VIEC-09** Kế hoạch chọn từ dropdown 5p, 10p, 15p, 20p, 30p, 45p, 1g, 1g30, 2g, 2g30, 3g, 4g, 5g, 6g, 7g, 8g, hoặc "Bỏ chọn". Không có ô nhập tay. Hiện dạng "45p", "1g30".
+Truy về: NT-VIEC-04
+
+**FR-VIEC-10** Hạn chót gồm ngày và giờ tuỳ chọn. Có giờ thì lưu thời điểm; chỉ có ngày thì lưu ngày làm việc, và việc chưa xong thành quá hạn lúc mốc đầu ngày của ngày lịch hôm sau theo timezone và mốc đầu ngày hiện tại. Chọn được ngày đã qua. Đổi timezone hay mốc đầu ngày không đổi ngày của hạn chót chỉ có ngày.
+Truy về: NT-VIEC-04
+
+**FR-VIEC-11** Hạn chót sớm hơn ngày dự định vẫn lưu được, kèm cảnh báo nhẹ ngay trong popup.
+Truy về: NT-VIEC-04
+
+**FR-VIEC-12** Ô chọn ngày dự định không cho chọn ngày đã qua và có lựa chọn Drift. Việc dở giữ ngày cũ cho tới khi người dùng đổi.
+Truy về: NT-VIEC-05
+
+### Chi tiết việc
+
+**FR-VIEC-13** Popup Chi tiết việc có bố cục như mục 3.3: header gồm channel, ưu tiên, cụm ngày dự định (kèm giờ timebox) và hạn chót, nút + Subtask, menu ⋯, nút đóng; body gồm dòng mục tiêu và dòng lặp (ẩn khi không có), ô xong và tiêu đề, nút Bắt đầu, Kế hoạch và Thực tế, subtask (ẩn khi không có), ghi chú, lịch sử. Cùng một popup ở mọi điểm vào.
+Truy về: NT-VIEC-03
+
+**FR-VIEC-14** Chi tiết việc không có nút Lưu. Mỗi trường lưu khi rời khỏi trường; ghi chú lưu sau khi ngừng gõ 1 giây. Đóng popup không làm mất thay đổi nào đã gõ.
+Truy về: NT-VIEC-03
+
+**FR-VIEC-15** Ghi chú là textarea văn bản thuần, tối đa 10.000 ký tự, tự cao theo nội dung. Link trong ghi chú bấm được và mở trình duyệt mặc định.
+Truy về: NT-VIEC-03
+
+**FR-VIEC-16** Menu ⋯ gồm: Lặp lại… (hoặc ba mục series với một lần của series đang lặp), Đặt mục tiêu (hoặc Đổi mục tiêu và Bỏ mục tiêu), Nhân bản, Chuyển vào thùng rác. Bấm dòng mục tiêu thì mở popup chi tiết mục tiêu chồng lên trên; bấm Bắt đầu thì mở màn Tập trung với việc này.
+Truy về: NT-VIEC-03
+
+**FR-VIEC-17** Việc trong thùng rác mở Chi tiết việc ở chế độ chỉ đọc: không trường nào sửa được, menu ⋯ ẩn, có nút Khôi phục.
+Truy về: NT-VIEC-13
+
+### Vòng đời
+
+**FR-VIEC-18** Xong một việc thì ngày dự định thành ngày làm việc lúc bấm xong, kể cả việc dở, việc ở ngày tương lai, việc trong Drift. Bỏ hoàn thành thì việc về Đã xếp ở ngày đó; ngày đó đã qua thì việc là việc dở.
+Truy về: NT-VIEC-05
+
+**FR-VIEC-19** Việc Hoàn thành không đổi được ngày dự định: chip ngày khoá, kéo sang ngày khác không có tác dụng, phím T và D không có tác dụng. Các trường khác vẫn sửa được.
+Truy về: NT-VIEC-05
+
+**FR-VIEC-20** Đổi ngày dự định hoặc cho vào Drift thì timebox chưa diễn ra của việc bị gỡ kèm sự kiện trên Google; timebox đã qua giữ lại (#7).
+Truy về: NT-VIEC-05
+
+**FR-VIEC-21** Việc đang chạy timer thì timer dừng và lưu một bản ghi thời gian khi việc xong, dời sang ngày khác, vào Drift, vào thùng rác, bị bỏ lần này, hoặc khi người dùng chọn việc khác để làm. Đưa việc vào hôm nay hay sửa trường khác thì timer không dừng.
+Truy về: NT-VIEC-20
+
+### Subtask
+
+**FR-VIEC-22** Mỗi việc có tối đa 100 subtask một cấp, tiêu đề 1–200 ký tự. Thêm bằng nút + Subtask hoặc "+ Thêm subtask"; Enter trong một subtask thêm subtask mới ngay dưới; sửa tại chỗ; kéo để đổi thứ tự. Khối subtask ẩn khi việc chưa có subtask. Dòng việc hiện số đếm đã xong / tổng.
+Truy về: NT-VIEC-06
+
+**FR-VIEC-23** Xong hết subtask không tự xong việc; xong hay bỏ xong việc không đổi trạng thái subtask.
+Truy về: NT-VIEC-06
+
+**FR-VIEC-24** Xoá subtask không hỏi, không hiện ở thùng rác, hoàn tác được bằng Ctrl+Z. Subtask bị xoá gắn `deleted_at`.
+Truy về: NT-VIEC-06
+
+### Thời gian thực tế
+
+**FR-VIEC-25** Ô Thực tế hiện tổng mọi bản ghi thời gian của việc; chưa có bản ghi nào thì hiện `--:--`. Các số tổng kết của nhóm khác vẫn lấy Kế hoạch khi việc chưa có bản ghi.
+Truy về: NT-VIEC-07
+
+**FR-VIEC-26** Bấm Thực tế mở dropdown 5p–8g và Clear. Mức nhỏ hơn tổng bản ghi timer bị mờ. Chọn một mức thì mọi bản ghi nhập tay của việc được thay bằng một bản ghi nhập tay bằng mức đó trừ tổng timer (không tạo bản ghi nếu hiệu bằng 0). Clear xoá mọi bản ghi nhập tay, giữ bản ghi timer.
+Truy về: NT-VIEC-07
+
+**FR-VIEC-27** Bản ghi nhập tay thuộc ngày dự định nếu ngày đó là hôm nay hoặc đã qua; việc ở ngày tương lai hoặc ở Drift thì bản ghi thuộc hôm nay.
+Truy về: NT-VIEC-07
+
+### Lặp lại
+
+**FR-VIEC-28** Lặp lại chỉ bật được từ Chi tiết việc › ⋯ › Lặp lại…. Phần cài đặt lặp có sáu loại quy tắc và các dropdown như bảng ở mục 3.7, "Mỗi N" từ 1 tới 12, ô "Vào lúc" tuỳ chọn, nút Lưu và Huỷ. Loại mặc định là Mỗi ngày, mỗi 1 ngày; thứ, ngày trong tháng và ngày trong năm chọn sẵn theo ngày dự định của việc.
+Truy về: NT-VIEC-08
+
+**FR-VIEC-29** Lưu cài đặt lặp thì việc thành lần đầu của series, ngày gốc là ngày dự định, kể cả khi ngày đó không khớp quy tắc hay đã qua. Việc trong Drift thì app hỏi ngày bắt đầu (mặc định hôm nay) và dùng nó làm ngày dự định và ngày gốc. Việc Hoàn thành không bật lặp được.
+Truy về: NT-VIEC-08
+
+**FR-VIEC-30** Mẫu của series chép tiêu đề, ghi chú, channel, mục tiêu, thời lượng, priority và subtask (đều chưa xong) của việc lúc bật lặp. Mẫu không có hạn chót; lần mới không có hạn chót.
+Truy về: NT-VIEC-08
+
+**FR-VIEC-31** Ngày gốc tính theo quy tắc: ngày 29–31 rơi vào ngày cuối của tháng ngắn; 29/2 rơi vào 28/2 năm không nhuận; "thứ n" và "cuối cùng" tính trong tháng; "Các ngày trong lịch làm việc" theo lịch làm việc hiện tại; "Mỗi N" đếm từ ngày gốc của lần đầu.
+Truy về: NT-VIEC-08
+
+**FR-VIEC-32** App sinh lần thật cho mọi ngày gốc từ hôm nay tới hết 14 ngày sau hôm nay, trừ ngày ngoại lệ và ngày gốc đã có lần. Sinh khi mở app, khi qua mốc đầu ngày, và ngay sau mỗi thao tác bật lặp hay sửa series. Không sinh cho ngày đã qua. Chạy lại cho cùng kết quả; mỗi (series, ngày gốc) có nhiều nhất một lần (CLD-09).
+Truy về: NT-VIEC-08
+
+**FR-VIEC-33** Ngày gốc xa hơn 14 ngày sau hôm nay hiện là lần dự kiến: mờ, không bấm được, không tính vào tổng, không lưu.
+Truy về: NT-VIEC-08
+
+**FR-VIEC-34** Dòng việc của một lần lặp có biểu tượng lặp. Chi tiết việc của một lần có dòng quy tắc kèm giờ "Vào lúc" nếu có; bấm thì mở phần cài đặt lặp. Lần của series đã dừng hiện "Đã dừng lặp".
+Truy về: NT-VIEC-08
+
+**FR-VIEC-35** Series có "Vào lúc" thì mỗi lần được sinh kèm một timebox ở ngày gốc vào giờ đó, độ dài bằng thời lượng của mẫu hoặc 30 phút nếu mẫu không có thời lượng, kể cả khi trùng giờ bận. Lúc bật lặp, lần đầu cũng nhận timebox nếu chưa có timebox và giờ đó ở ngày gốc chưa qua.
+Truy về: NT-VIEC-09
+
+**FR-VIEC-36** Đổi hoặc bỏ "Vào lúc" thì timebox của các lần chưa xong có ngày gốc từ ngày mai dời sang giờ mới hoặc bị gỡ. Lần đã dời sang ngày khác không đổi.
+Truy về: NT-VIEC-09
+
+**FR-VIEC-37** Sửa trực tiếp một lần chỉ đổi lần đó, không hỏi phạm vi, không đổi mẫu. Lần đó được đánh dấu đã sửa riêng; dời lần đó cũng đánh dấu đã dời.
+Truy về: NT-VIEC-10
+
+**FR-VIEC-38** Menu ⋯ của một lần thuộc series đang lặp có ba mục: Đổi quy tắc lặp, Cập nhật mọi lần chưa xong theo việc này, Dừng lặp. Mọi mục chỉ tác động lên các lần chưa xong có ngày gốc từ ngày mai trở đi, và có toast Hoàn tác.
+Truy về: NT-VIEC-10
+
+**FR-VIEC-39** "Cập nhật mọi lần chưa xong theo việc này" chép tiêu đề, ghi chú, channel, mục tiêu, thời lượng, priority và subtask của lần đang mở vào mẫu và vào mọi lần trong phạm vi, ghi đè cả lần đã sửa riêng.
+Truy về: NT-VIEC-10
+
+**FR-VIEC-40** Đổi quy tắc lặp, trong phạm vi: lần chưa ai đụng tới mà ngày gốc không khớp quy tắc mới bị bỏ (gắn `deleted_at`, không vào thùng rác); lần đã sửa riêng hoặc đã dời mà ngày gốc vẫn khớp được giữ trong series; lần đã sửa riêng hoặc đã dời mà ngày gốc không khớp được tách thành việc thường, ngày gốc đó thành ngày ngoại lệ, nhật ký ghi "Tách khỏi series"; rồi app sinh lần cho các ngày gốc mới.
+Truy về: NT-VIEC-10
+
+**FR-VIEC-41** Đổi lịch làm việc thì mọi series "Các ngày trong lịch làm việc" được xử lý như FR-VIEC-40 theo lịch mới, phạm vi từ ngày mai.
+Truy về: NT-VIEC-10
+
+**FR-VIEC-42** Dừng lặp: trong phạm vi, lần chưa ai đụng tới bị bỏ, lần đã sửa riêng hoặc đã dời tách thành việc thường; lần hôm nay và các lần trước đó giữ nguyên trong series đã dừng. Series đã dừng không sinh thêm lần, không bật lại được. "Lặp lại…" trên một lần của series đã dừng tạo series mới với lần đó làm lần đầu.
+Truy về: NT-VIEC-10
+
+### Một lần lặp
+
+**FR-VIEC-43** Bỏ lần này và chuyển một lần vào thùng rác là cùng một thao tác: lần đó vào thùng rác, ngày gốc thành ngày ngoại lệ. Xoá lần đầu không dừng series. Với một lần lặp, mọi lựa chọn "Cho vào Drift" (menu, phím D, khu Cần xử lý, thẻ Snow Path) được thay bằng Bỏ lần này.
+Truy về: NT-VIEC-11
+
+**FR-VIEC-44** Một lần lặp không bao giờ chuyển sang trạng thái Drift. Logic nghiệp vụ từ chối mọi đường: kéo vào tab Drift (tab không nhận, không có thay đổi), tool MCP (trả lỗi), "Đưa tất cả vào Drift" ở Cần xử lý (giữ lại các lần lặp, toast báo số lần được giữ lại).
+Truy về: NT-VIEC-11
+
+**FR-VIEC-45** Dời một lần giữ nguyên ngày gốc. Dời vào ngày đã có lần khác của cùng series vẫn được, kèm cảnh báo.
+Truy về: NT-VIEC-11
+
+**FR-VIEC-46** Xong một lần ở ngày tương lai thì ngày dự định thành hôm nay, ngày gốc giữ nguyên, và series không sinh lại lần cho ngày gốc đó.
+Truy về: NT-VIEC-11
+
+**FR-VIEC-47** Khôi phục một lần lặp từ thùng rác trả lần đó về đúng như trước khi xoá, giữ series và ngày gốc, dù series đã dừng hay đã đổi quy tắc. Ngày ngoại lệ vẫn giữ.
+Truy về: NT-VIEC-11
+
+### Nhân bản
+
+**FR-VIEC-48** Nhân bản (⋯ › Nhân bản, Ctrl+D) tạo một việc chưa xong, chép tiêu đề, ghi chú, channel, mục tiêu, thời lượng, priority, hạn chót và subtask (đều chưa xong); không chép timebox, bản ghi thời gian, nhật ký, series. Bản sao giữ ngày dự định hoặc Drift của bản gốc, trừ bản gốc Hoàn thành ở ngày đã qua thì bản sao vào hôm nay. Bản sao nằm ngay dưới bản gốc, popup không mở, có toast Hoàn tác, nhật ký của bản sao ghi "Nhân bản từ «tiêu đề»".
+Truy về: NT-VIEC-12
+
+### Xoá và thùng rác
+
+**FR-VIEC-49** Chuyển vào thùng rác (⋯, phím Delete) không hỏi xác nhận, có toast Hoàn tác, lưu "trạng thái trước khi xoá", xoá sự kiện Google của các timebox nhưng giữ timebox trong dữ liệu. Timer đang chạy của việc dừng và lưu bản ghi trước.
+Truy về: NT-VIEC-13
+
+**FR-VIEC-50** Màn Thùng rác liệt kê việc Đã xoá, mới xoá ở trên; mỗi dòng có tiêu đề, channel, ngày xoá, số ngày còn lại trước khi bị dọn, nút Khôi phục. Có trạng thái trống. Không có thao tác xoá vĩnh viễn.
+Truy về: NT-VIEC-13
+
+**FR-VIEC-51** Khôi phục đưa việc về đúng trạng thái trước khi xoá; ngày dự định đã qua thì việc là việc dở. Timebox chưa diễn ra được ghi lại lên Google; timebox đã qua giữ nguyên.
+Truy về: NT-VIEC-13
+
+**FR-VIEC-52** Mọi bản ghi có `deleted_at` quá 30 ngày bị xoá hẳn: việc, subtask, lần bị bỏ, việc bị hoàn tác lúc tạo. Bước dọn chạy khi mở app và khi qua mốc đầu ngày, chạy lại cho cùng kết quả.
+Truy về: NT-VIEC-13
+
+### Hoàn tác
+
+**FR-VIEC-53** Toast có nút Hoàn tác hiện 6 giây sau các thao tác liệt kê ở mục 3.10. Sửa thuộc tính nhỏ và tạo việc không có toast. Bấm Hoàn tác đưa dữ liệu về như trước thao tác, kể cả timebox và sự kiện Google liên quan.
+Truy về: NT-VIEC-14
+
+**FR-VIEC-54** Ctrl+Z (con trỏ không ở ô nhập) hoàn tác thao tác gần nhất trong lịch sử, lùi tối đa 20 thao tác, gồm thao tác có toast, sửa thuộc tính, tạo việc (kể cả từ cửa sổ Thêm việc nhanh) và thao tác subtask. Không có làm lại. Trong ô nhập, Ctrl+Z chỉ hoàn tác chữ. Hoàn tác tạo việc thì việc gắn `deleted_at`, không hiện ở thùng rác.
+Truy về: NT-VIEC-14
+
+**FR-VIEC-55** Lịch sử Hoàn tác chỉ nằm trong bộ nhớ: còn khi cửa sổ ẩn xuống khay, mất khi thoát hẳn app.
+Truy về: NT-VIEC-14
+
+**FR-VIEC-56** Thay đổi do hệ thống (trôi vào Drift, sinh lần, purge, thay đổi từ Google) không vào lịch sử Hoàn tác. Nếu việc đã bị hệ thống, Google hay agent đổi sau một thao tác, Ctrl+Z tới thao tác đó không hoàn tác mà báo "Việc đã thay đổi sau thao tác này" và bỏ mục đó khỏi lịch sử.
+Truy về: NT-VIEC-14
+
+### Nhật ký hoạt động
+
+**FR-VIEC-57** Nhật ký hoạt động ghi các thay đổi liệt kê ở mục 3.11, mỗi dòng kèm thời điểm, tác nhân, giá trị trước và sau. Sửa ghi chú chỉ ghi "Sửa ghi chú". Subtask và thứ tự không được ghi. Nhật ký chỉ thêm, không sửa.
+Truy về: NT-VIEC-15
+
+**FR-VIEC-58** Các lần sửa cùng một trường của cùng một việc, cùng một tác nhân, cách nhau không quá 2 phút kể từ dòng đầu, gộp thành một dòng giữ giá trị trước của lần đầu và giá trị sau của lần cuối.
+Truy về: NT-VIEC-15
+
+**FR-VIEC-59** Nhật ký hiện dưới đường kẻ cuối Chi tiết việc, mới nhất ở trên, 20 dòng đầu, "Xem thêm" tải tiếp 20 dòng. Thời gian là "HH:mm" nếu trong hôm nay, "dd/MM HH:mm" nếu khác ngày. Mỗi dòng có biểu tượng tác nhân.
+Truy về: NT-VIEC-15
+
+### Channel
+
+**FR-VIEC-60** Channel của việc mới được tự chọn theo ba bước ở mục 3.1. Người dùng đã tự chọn channel trong popup đang mở thì app không chọn đè.
+Truy về: NT-VIEC-16
+
+**FR-VIEC-61** Dropdown channel liệt kê channel theo thứ tự, có "Tạo channel «X»" khi gõ một tên chưa có (chọn loại ngay tại đó), và mục "Quản lý channel" mở popup Quản lý channel chồng lên trên mà không mất việc đang viết.
+Truy về: NT-VIEC-16
+
+**FR-VIEC-62** Popup Quản lý channel (mở từ dropdown hoặc Cài đặt) cho thêm, đổi tên, đổi loại, kéo sắp thứ tự. Tên duy nhất không phân biệt hoa thường, 1–40 ký tự. Đổi loại thì màu của mọi việc trong channel đổi theo.
+Truy về: NT-VIEC-16
+
+**FR-VIEC-63** Xoá channel có dialog xác nhận. Channel còn việc hay mẫu series ở bất kỳ trạng thái nào thì người dùng phải chọn channel nhận, và mọi việc, mẫu series chuyển sang đó. Channel cuối cùng không xoá được.
+Truy về: NT-VIEC-16
+
+### Tìm kiếm
+
+**FR-VIEC-64** Tab Tìm kiếm (Ctrl+F mở tab và đặt con trỏ vào ô tìm) tìm ngay khi gõ, chỉ trong tiêu đề, không phân biệt hoa thường và dấu, "đ" khớp "d". Phạm vi là việc Đã xếp, Drift, Hoàn thành; không gồm việc đã xoá.
+Truy về: NT-VIEC-17
+
+**FR-VIEC-65** Bộ lọc gồm channel (nhiều), ưu tiên (nhiều), ngày dự định (Mọi lúc, Hôm nay, Tuần này, Tuần sau, Đã qua, Chưa xếp ngày, khoảng ngày) và "Ẩn việc đã xong". Đã lọc mà chưa gõ thì vẫn liệt kê theo bộ lọc; chưa gõ và chưa lọc thì tab trống.
+Truy về: NT-VIEC-17
+
+**FR-VIEC-66** Kết quả xếp: việc chưa xong có ngày dự định (gần hôm nay nhất ở trên), rồi Drift, rồi Hoàn thành (mới xong nhất ở trên); tối đa 50; có trạng thái không có kết quả. Bấm một kết quả thì mở Chi tiết việc.
+Truy về: NT-VIEC-17
+
+### Phím tắt
+
+**FR-VIEC-67** Các phím ở bảng mục 3.14 hoạt động như mô tả. Phím một chữ không có tác dụng khi con trỏ ở ô nhập. Phím trong app không đổi được.
+Truy về: NT-VIEC-18
+
+**FR-VIEC-68** Phím ? mở popup Bảng phím tắt liệt kê mọi phím trong app theo nhóm, kèm ghi chú phím một chữ không chạy khi đang gõ; Esc đóng.
+Truy về: NT-VIEC-18
+
+### Dòng việc
+
+**FR-VIEC-69** Dòng việc luôn có ô xong, tiêu đề, vạch màu theo loại channel; có thêm khi có giá trị: tên channel, mục tiêu, thời lượng, priority khác Trung bình (màu nhấn theo mức), hạn chót, số subtask, biểu tượng lặp, giờ timebox. Hạn chót quá hạn chỉ đổi màu chữ sang màu nhấn nhẹ; không gạch đỏ, không nhãn đếm ngày bị hoãn.
+Truy về: NT-VIEC-19
+
+## 6. Truy vết checklist → FR
+
+| NT | FR |
+|---|---|
+| NT-VIEC-01 | FR-VIEC-01, 02, 03, 04, 05, 06 |
+| NT-VIEC-02 | FR-VIEC-07 |
+| NT-VIEC-03 | FR-VIEC-13, 14, 15, 16 |
+| NT-VIEC-04 | FR-VIEC-08, 09, 10, 11 |
+| NT-VIEC-05 | FR-VIEC-12, 18, 19, 20 |
+| NT-VIEC-06 | FR-VIEC-22, 23, 24 |
+| NT-VIEC-07 | FR-VIEC-25, 26, 27 |
+| NT-VIEC-08 | FR-VIEC-28, 29, 30, 31, 32, 33, 34 |
+| NT-VIEC-09 | FR-VIEC-35, 36 |
+| NT-VIEC-10 | FR-VIEC-37, 38, 39, 40, 41, 42 |
+| NT-VIEC-11 | FR-VIEC-43, 44, 45, 46, 47 |
+| NT-VIEC-12 | FR-VIEC-48 |
+| NT-VIEC-13 | FR-VIEC-17, 49, 50, 51, 52 |
+| NT-VIEC-14 | FR-VIEC-53, 54, 55, 56 |
+| NT-VIEC-15 | FR-VIEC-57, 58, 59 |
+| NT-VIEC-16 | FR-VIEC-60, 61, 62, 63 |
+| NT-VIEC-17 | FR-VIEC-64, 65, 66 |
+| NT-VIEC-18 | FR-VIEC-67, 68 |
+| NT-VIEC-19 | FR-VIEC-69 |
+| NT-VIEC-20 | FR-VIEC-21 |
+
+## 7. Điểm suy ra khi viết
+
+Những điểm #12 chưa nói thẳng, được suy ra khi viết FR. Duyệt cùng file này:
+
+- Thêm việc từ cột ngày đã qua trên Bảng thì ngày mặc định là hôm nay (vì ô chọn ngày không cho ngày đã qua).
+- Channel tự chọn khi chưa có việc nào do người dùng tạo: channel đầu danh sách. Nhiều việc trùng tiêu đề: lấy việc tạo gần nhất.
+- Ctrl+Enter ở popup Thêm việc giữ chip Ngày, các chip khác về mặc định.
+- Tiêu đề bị xoá rỗng trong Chi tiết việc thì trả lại tiêu đề cũ khi rời trường.
+- Lúc bật lặp có "Vào lúc", lần đầu cũng nhận timebox nếu giờ đó chưa qua.
+- "Mỗi N" đếm từ ngày gốc của lần đầu.
+- Enter trong một subtask thêm subtask mới ngay dưới.
+- Xoá channel còn việc chuyển cả mẫu series sang channel nhận.
+
+**Cần chốt:** lần lặp được sinh trước tới 14 ngày, nên timebox lập lịch cứng của chúng đã được lưu thành thời điểm theo timezone lúc sinh. Đổi timezone thì timebox đó giữ thời điểm cũ (07:00 Hà Nội hiện 09:00 Tokyo), trong khi TC-XN-11 bước 5 mong 07:00 Tokyo. Cần chốt: khi đổi timezone, có đặt lại timebox chưa diễn ra của các lần chưa sửa riêng, chưa dời theo giờ cố định ở timezone mới không.

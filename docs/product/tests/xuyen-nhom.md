@@ -322,7 +322,7 @@ Cửa sổ Thêm việc nhanh, khay và agent cùng ghi qua một tiến trình 
 |---|---|---|
 | 1 | Bấm phím tắt toàn cục | Cửa sổ Thêm việc nhanh hiện dưới 300 ms, chip Ngày là Drift |
 | 2 | Nhập "Gửi hợp đồng cho anh Minh", Enter | Cửa sổ đóng. Việc mới nằm trong Drift |
-| 3 | Ghi thêm một việc từ menu khay | Việc mới nằm trong Drift |
+| 3 | Chọn "Thêm việc nhanh" ở menu khay, nhập "Đặt lịch khám răng", Enter | Cửa sổ Thêm việc nhanh mở như bước 1. Việc mới nằm trong Drift |
 | 4 | Mở cửa sổ app, mở tab Drift | Thấy cả hai việc |
 | 5 | Để cửa sổ mở, cho agent tạo một việc qua MCP local | Việc hiện trong Drift mà không cần tải lại |
 | 6 | Thoát hẳn app, bấm phím tắt toàn cục | Không có gì xảy ra |

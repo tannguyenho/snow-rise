@@ -95,8 +95,8 @@ Mọi thực thể có `id` (UUIDv7), `created_at`, `updated_at`; thực thể x
 | **Hồ sơ** | Cài đặt của hồ sơ (mục 2.4) | Đúng một bản ghi mỗi máy |
 | **Channel** | tên, loại (việc làm / việc đời sống), thứ tự | App tạo sẵn "Công việc" (việc làm) và "Cá nhân" (việc đời sống) |
 | **Mục tiêu** | tiêu đề, trạng thái (Mới tạo / Đang thực hiện / Hoàn thành), thời điểm hoàn thành | Quy tắc chuyển trạng thái: #14 |
-| **Việc** | tiêu đề, ghi chú, channel (đúng một), mục tiêu (không hoặc một), thời lượng dự kiến, priority (luôn có, mặc định Trung bình), hạn chót (kèm cờ "không có giờ"), trạng thái (Đã xếp / Drift / Hoàn thành / Đã xoá), ngày dự định (trống khi ở Drift), thứ tự trong danh sách, thời điểm hoàn thành, trạng thái trước khi xoá | Instance có thêm series và ngày gốc; instance tách khỏi series thì bỏ liên kết series. Khôi phục từ thùng rác dùng "trạng thái trước khi xoá" |
-| **Subtask** | tiêu đề, đã xong, thứ tự | Thực thể riêng, không phải việc con: một cấp, tối đa 100 mỗi việc, không có ngày, thời lượng, channel hay timebox. Xoá subtask không vào thùng rác (#12) |
+| **Việc** | tiêu đề, ghi chú, channel (đúng một), mục tiêu (không hoặc một), thời lượng dự kiến, priority (luôn có, mặc định Trung bình), hạn chót (thời điểm nếu có giờ, ngày nếu chỉ có ngày), trạng thái (Đã xếp / Drift / Hoàn thành / Đã xoá), ngày dự định (trống khi ở Drift), thứ tự trong danh sách, thời điểm hoàn thành, trạng thái trước khi xoá | Instance có thêm series và ngày gốc; instance tách khỏi series thì bỏ liên kết series. Khôi phục từ thùng rác dùng "trạng thái trước khi xoá" |
+| **Subtask** | tiêu đề, đã xong, thứ tự | Thực thể riêng, không phải việc con: một cấp, tối đa 100 mỗi việc, không có ngày, thời lượng, channel hay timebox. Xoá subtask vẫn gắn `deleted_at` nhưng không hiện ở thùng rác (CLD-04, #12) |
 | **Series** | quy tắc lặp (loại, mỗi N, các thứ, ngày hoặc thứ n trong tháng, ngày trong năm), mẫu (tiêu đề, ghi chú, channel, mục tiêu, thời lượng, priority, subtask), giờ cố định (tuỳ chọn, lập lịch cứng), đã dừng | Không có điều kiện kết thúc; đã dừng thì không bật lại. Instance được sinh thật từ hôm nay tới hết 14 ngày sau hôm nay; không sinh bù ngày đã qua (#12) |
 | **Ngày ngoại lệ** | series, ngày gốc | Series không bao giờ sinh lại instance cho ngày này |
 | **Timebox** | việc, bắt đầu, kết thúc, sự kiện đã ghi trên lịch Snow Rise (nguồn + ID ngoài, nếu có), cần đẩy lên Google | Ghi và nhận thay đổi từ Google: GC-11 đến GC-13 |
@@ -116,11 +116,13 @@ Ba kiểu lưu theo CLD-02:
 
 | Kiểu | Áp dụng cho | Cách lưu |
 |---|---|---|
-| Thời điểm tuyệt đối | hạn chót, timebox, bản ghi thời gian, timer, `created_at` / `updated_at` / `deleted_at`, thời điểm hoàn thành | UTC |
-| Ngày làm việc | ngày dự định, ngày gốc, ngày ngoại lệ, bản ghi theo ngày, ngày làm việc của bản ghi thời gian | Ngày thuần `YYYY-MM-DD`, không đổi khi đổi timezone |
+| Thời điểm tuyệt đối | hạn chót có giờ, timebox, bản ghi thời gian, timer, `created_at` / `updated_at` / `deleted_at`, thời điểm hoàn thành | UTC |
+| Ngày làm việc | ngày dự định, hạn chót chỉ có ngày, ngày gốc, ngày ngoại lệ, bản ghi theo ngày, ngày làm việc của bản ghi thời gian | Ngày thuần `YYYY-MM-DD`, không đổi khi đổi timezone |
 | Giờ lặp trong ngày | mốc đầu ngày, giờ cố định của series, giờ nhắc | `HH:mm` địa phương, diễn giải theo timezone hiện tại |
 
-- **Hạn chót** là thời điểm tuyệt đối. Đổi timezone thì giờ hiển thị đổi theo, ví dụ 17:00 ở Hà Nội thành 19:00 ở Tokyo. Hạn chót có thể chỉ có ngày (#12): khi đó lưu thời điểm mốc đầu ngày của ngày làm việc kế tiếp, kèm cờ "không có giờ", và giao diện chỉ hiện ngày.
+- **Hạn chót** có hai dạng (#12):
+  - **Có giờ:** thời điểm tuyệt đối. Đổi timezone thì giờ hiển thị đổi theo, ví dụ 17:00 ở Hà Nội thành 19:00 ở Tokyo.
+  - **Chỉ có ngày:** lưu ngày thuần như ngày dự định, không đổi khi đổi timezone hay mốc đầu ngày. Việc thành quá hạn khi ngày làm việc đó kết thúc, tức lúc mốc đầu ngày của ngày lịch hôm sau, tính theo timezone và mốc đầu ngày hiện tại. Không bỏ qua ngày nghỉ: hạn chót Thứ Sáu quá hạn lúc 04:00 sáng Thứ Bảy.
 - **Ngày làm việc của bản ghi thời gian** lưu lúc tạo. Sau đó đổi mốc đầu ngày hay timezone thì số liệu của ngày cũ vẫn đứng yên.
 - **Tuần** bắt đầu từ Thứ Hai theo ISO 8601. Khoá "duy nhất theo tuần" của CLD-09 dùng tuần ISO. Cho chọn ngày đầu tuần là việc sau 1.0.
 - **Hiển thị** theo `vi-VN`: giờ 24h, ngày dạng `02/12/2026`.
@@ -165,7 +167,7 @@ Nguồn: [ADR-0001](../adr/0001-ban-1-0-local-kien-truc-san-sang-cloud.md), kế
 - **CLD-01 Định danh.** Mọi bản ghi nghiệp vụ có một UUIDv7 sinh trên máy lúc tạo, không bao giờ đổi và không dùng lại. Bản ghi tham chiếu nhau bằng UUID, không dùng số tự tăng.
 - **CLD-02 Thời gian.** Lưu theo ba kiểu ở mục 2.3. Timezone lưu theo tên IANA. Mọi bản ghi có `created_at` và `updated_at`.
 - **CLD-03 Timezone của Hồ sơ.** Là cài đặt của hồ sơ, đi theo Windows và tự cập nhật khi Windows đổi; có hiệu lực từ ngày làm việc kế tiếp.
-- **CLD-04 Xoá.** Xoá là gắn `deleted_at`. Xoá hẳn (purge) chỉ do bước dọn dẹp chạy sau thời hạn: việc trong thùng rác sau 30 ngày (#7).
+- **CLD-04 Xoá.** Xoá là gắn `deleted_at`, kể cả bản ghi không hiện ở thùng rác: subtask bị xoá, lần lặp bị bỏ khi series đổi quy tắc hoặc xoá mọi lần chưa xong (#12). Xoá hẳn (purge) chỉ do bước dọn dẹp chạy 30 ngày sau `deleted_at`, chung một thời hạn cho mọi bản ghi (#7, #12). Chỉ việc hiện ở thùng rác.
 - **CLD-05 Hồ sơ.** Mỗi máy có đúng một Hồ sơ mang UUID. Bản ghi nghiệp vụ không có `owner_id`: cả file dữ liệu thuộc về Hồ sơ. Khi có tài khoản, lần đăng nhập đầu gắn Hồ sơ với tài khoản và tải toàn bộ dữ liệu lên.
 - **CLD-06 Ranh giới lưu trữ.** Chỉ một tầng repository trong `src-tauri/src/services/` được đụng tới SQLite. Frontend chỉ gọi command. Logic nghiệp vụ (ngày làm việc, trôi vào Drift, sinh instance…) viết bằng Rust thuần, không phụ thuộc chuyện dữ liệu ở local hay trên cloud. Bộ đồng bộ sau này chỉ cắm vào tầng lưu trữ.
 - **CLD-07 Một tiến trình ghi.** Chỉ tiến trình chính được ghi DB. Widget, khay, cửa sổ Thêm việc nhanh và MCP local đều đi qua tiến trình này (`single-instance`). Tầng repository tự đặt `created_at` / `updated_at` / `deleted_at` theo đồng hồ máy; `updated_at` tính theo cả bản ghi.
@@ -197,7 +199,7 @@ Nguồn: kết quả issue #4 (Tauri 2.13, plugin chính thức 2.x). Flow chi t
 
 - **WIN-01 Một phiên bản app.** Mở app lần hai thì đưa cửa sổ đang có lên trước, không mở tiến trình mới (`single-instance`).
 - **WIN-02 Chạy nền.** Đóng cửa sổ thì ẩn xuống khay, app vẫn chạy. Thoát hẳn chỉ từ menu khay.
-- **WIN-03 Khay.** Icon khay có menu: mở app, ghi nhanh, thoát.
+- **WIN-03 Khay.** Icon khay có menu: mở app, Thêm việc nhanh (mở cửa sổ Thêm việc nhanh, #12), thoát.
 - **WIN-04 Tự khởi động.** Bật mặc định, tắt được trong Cài đặt. Người dùng tắt trong Windows Settings hay Task Manager thì Cài đặt phản ánh đúng.
 - **WIN-05 Phím tắt toàn cục.** Chạy khi app còn ở khay. Phím bị app khác chiếm thì báo và cho chọn phím khác. App thoát hẳn thì phím không còn tác dụng.
 - **WIN-06 Toast.** Toast chỉ gửi được khi app đang chạy, vì Windows không lên lịch toast cho app desktop và không đánh thức app đã tắt. Nút trên toast chỉ nhận bấm khi toast còn trên màn hình. Toast cần app đã cài đặt, không chạy từ bản build thô.

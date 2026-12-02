@@ -3,7 +3,7 @@
 > **Every morning, a fresh start.**
 > Ứng dụng lập kế hoạch ngày và tuần giúp người bận rộn chậm lại, lên kế hoạch bình tĩnh và giữ cân bằng giữa công việc với cuộc sống.
 
-Cập nhật: 02/12/2026 · Trạng thái: concept và prototype, chưa phát triển
+Cập nhật: 03/12/2026 · Trạng thái: concept và prototype, chưa phát triển
 
 ---
 
@@ -98,7 +98,7 @@ Concept chạy qua các nhịp của ngày và tuần. Ở bản 1.0, ba nhịp 
 
 - Cửa sổ có hiệu ứng Mica (Windows 11). Sau 1.0: Morning Rise mở toàn màn hình, kèm vòng tròn thở.
 - **Widget nổi trên desktop:** hiển thị việc đang làm và thời gian đã làm, cho bấm xong hoặc chuyển sang việc khác, kèm giờ kết thúc công việc hôm nay.
-- Icon ở khay hệ thống (tray), cộng một phím tắt để ghi nhanh ý nghĩ vào Drift mà không cần mở app.
+- Icon ở khay hệ thống (tray), cộng một phím tắt mở cửa sổ Thêm việc nhanh (mặc định vào Drift) mà không cần mở app.
 
 ## 9. Thuật ngữ
 

@@ -84,7 +84,7 @@ _Avoid_: work / personal, công việc / cá nhân (khi nói về loại; đó l
 _Avoid_: objective, goal, mục tiêu tuần
 
 **Hạn chót**:
-Thời điểm (ngày và giờ) mà việc cần xong. Khác ngày dự định: ngày dự định là ngày định làm, hạn chót là lúc phải xong. Việc chưa xong có hạn chót đã qua là **quá hạn**: không tự trôi vào Drift, nằm ở Cần xử lý cho tới khi người dùng xử lý (chốt 02/12/2026, #7). Hạn chót có thể chỉ có ngày, không có giờ: khi đó việc thành quá hạn lúc hết ngày làm việc đó (chốt 02/12/2026, #12).
+Lúc việc cần xong: một thời điểm (ngày và giờ), hoặc chỉ một ngày làm việc. Khác ngày dự định: ngày dự định là ngày định làm, hạn chót là lúc phải xong. Việc chưa xong có hạn chót đã qua là **quá hạn**: không tự trôi vào Drift, nằm ở Cần xử lý cho tới khi người dùng xử lý (chốt 02/12/2026, #7). Hạn chót có thể chỉ có ngày, không có giờ: khi đó việc thành quá hạn lúc hết ngày làm việc đó (chốt 02/12/2026, #12).
 _Avoid_: due date, deadline (trong văn bản nghiệp vụ)
 
 **Nhật ký hoạt động**:

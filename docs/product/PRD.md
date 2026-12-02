@@ -224,7 +224,7 @@ Dòng không ghi mức là **bắt buộc**.
 | Mở app lần đầu tiên | Onboarding, xong thì sang Hôm nay |
 | Mở app những lần sau, kể cả từ icon khay hay phím tắt | Hôm nay |
 | Bấm toast nhắc buổi sáng, cuối ngày, cuối tuần | Hôm nay, tab Agent mở sẵn nút bắt đầu Morning Rise, Snow Path hoặc Weekly Settle. Agent chưa chạy cho tới khi người dùng bấm. Tab Agent đang ẩn thì chỉ mở Hôm nay |
-| Phím tắt toàn cục thêm việc nhanh | Cửa sổ Thêm việc nhanh, không mở cửa sổ app |
+| Phím tắt toàn cục thêm việc nhanh, hoặc mục Thêm việc nhanh ở menu khay | Cửa sổ Thêm việc nhanh, không mở cửa sổ app |
 | Thu nhỏ Tập trung | Widget nổi |
 
 ## 6. Danh mục màn hình

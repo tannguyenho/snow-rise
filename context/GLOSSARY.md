@@ -74,7 +74,21 @@ _Avoid_: hard schedule
 **Timebox liên kết sự kiện**:
 Timebox gắn với một sự kiện có sẵn trên lịch ngoài (ví dụ cuộc họp được kéo vào thành task); đi theo sự kiện gốc và không bao giờ tạo sự kiện mới.
 
-## Gói & quyền
+## Hồ sơ & cài đặt
+
+**Hồ sơ**:
+Người dùng của Snow Rise trên một máy, chủ của toàn bộ dữ liệu trong app. Bản 1.0 mỗi máy có đúng một hồ sơ, chưa gắn với tài khoản nào (chốt 02/12/2026).
+_Avoid_: tài khoản, user, workspace (khi nói về bản 1.0)
+
+**Cài đặt của hồ sơ**:
+Lựa chọn đi theo người dùng và sẽ được đồng bộ khi có cloud, ví dụ timezone, mốc đầu ngày, sức chứa, mốc đời sống.
+_Avoid_: preferences, tuỳ chọn chung
+
+**Cài đặt của máy**:
+Lựa chọn chỉ thuộc một thiết bị và không bao giờ đồng bộ, ví dụ phím tắt toàn cục, tự khởi động, Mica, vị trí cửa sổ và widget.
+_Avoid_: cài đặt local, cài đặt hệ thống
+
+## AI
 
 **Trợ lý AI**:
 Các tính năng AI của app (chat, Planning Agent, highlights, gợi ý task), chạy bằng Claude Code CLI trên máy của người dùng. Mặc định tắt cho tới khi người dùng đồng ý; khi đã bật thì được hoàn thành và xoá task (vào Thùng rác, có Hoàn tác), trừ task có liên kết tích hợp (F4).
@@ -83,11 +97,3 @@ _Avoid_: Sunny (tên hiển thị, không dùng trong quy tắc), LLM của app
 **MCP local**:
 Bộ công cụ app mở trên chính máy người dùng để Claude Code đọc và điều khiển app.
 _Avoid_: API AI, plugin
-
-**Ghế**:
-Một suất thành viên trong workspace trả phí do chủ sở hữu mua trước; một người chỉ vào được workspace khi còn ghế trống.
-_Avoid_: seat, license
-
-**Chế độ chỉ đọc**:
-Trạng thái của workspace khi không còn quyền dùng trả phí: người dùng chỉ xem được, và mọi việc tự động ghi dữ liệu nghiệp vụ đều bị đóng băng. Chỉ có từ khi có thanh toán (bản 1.1).
-_Avoid_: khoá tài khoản, hết hạn

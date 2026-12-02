@@ -10,6 +10,10 @@ _Avoid_: ngày lịch, ngày dương lịch (khi nói về việc)
 Giờ mà một ngày làm việc bắt đầu; mặc định 04:00, người dùng chỉnh trong khoảng 00:00–06:00. Thay đổi có hiệu lực từ ngày làm việc kế tiếp.
 _Avoid_: day_start_time (trong văn bản nghiệp vụ), nửa đêm
 
+**Tuần**:
+Bảy ngày làm việc liên tiếp từ Thứ Hai tới Chủ Nhật theo ISO 8601, tính cả những ngày không nằm trong lịch làm việc. Weekly Settle và mọi số liệu "của tuần" đều theo tuần này (chốt 02/12/2026, #9).
+_Avoid_: tuần bắt đầu Chủ Nhật, 7 ngày gần nhất
+
 **Lịch làm việc**:
 Các ngày làm việc trong tuần và giờ làm của từng ngày do người dùng chọn; mặc định Thứ Hai–Thứ Sáu. "Ngày làm việc kế tiếp" bỏ qua các ngày không nằm trong lịch làm việc.
 _Avoid_: work schedule, giờ hành chính

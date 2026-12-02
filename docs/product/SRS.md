@@ -1,0 +1,266 @@
+# Snow Rise 1.0: SRS
+
+Cập nhật: 02/12/2026 · Trạng thái: bản nháp, chờ duyệt (#9)
+
+Tài liệu này ghi các yêu cầu chung cho cả app: quy ước, mô hình dữ liệu khái niệm, ràng buộc sẵn sàng cloud, yêu cầu riêng cho Windows và yêu cầu phi chức năng. Vấn đề, tính năng và màn hình nằm ở [`PRD.md`](PRD.md). Flow, checklist nghiệm thu và FR của từng nhóm nằm ở `features/<nhóm>.md`. Thuật ngữ theo [`context/GLOSSARY.md`](../../context/GLOSSARY.md).
+
+SRS chỉ mô tả hành vi và dữ liệu, không viết API hay hợp đồng IPC. Ngoại lệ duy nhất là [`mcp-local.md`](mcp-local.md), hợp đồng tool cho agent.
+
+Ô ghi "chờ #xx" do ticket đó điền.
+
+---
+
+## 1. Phạm vi và quy ước
+
+### 1.1 Phạm vi
+
+| Nằm ở SRS | Nằm ở `features/<nhóm>.md` |
+|---|---|
+| Thực thể, thuộc tính chính, quan hệ, cách lưu thời gian | Flow, nhánh, trường hợp biên của từng tính năng |
+| Ràng buộc dữ liệu áp dụng cho mọi nhóm (CLD) | Checklist nghiệm thu và FR của nhóm |
+| Yêu cầu Windows và phi chức năng (NFR) | Quy tắc nghiệp vụ riêng của nhóm |
+
+Mâu thuẫn giữa một file nhóm và SRS thì SRS thắng, cho tới khi SRS được sửa.
+
+### 1.2 Quy ước mã
+
+**Mã nhóm** viết hoa, không dấu:
+
+| Nhóm | Mã | Nhóm | Mã |
+|---|---|---|---|
+| Việc | VIEC | Agent và ba nhịp | AG |
+| Drift | DRIFT | Google Calendar | GC |
+| Mục tiêu | MT | Windows | WIN |
+| Hôm nay | HN | Thông báo | TB |
+| Bảng và Lịch | BL | Cài đặt và onboarding | CD |
+| Chế độ tập trung | TT | Dữ liệu | DL |
+
+**Trong `features/<nhóm>.md`:**
+
+- Mỗi dòng checklist nghiệm thu mang một mã, ví dụ `- [ ] **NT-VIEC-01** …`.
+- Mỗi FR mang một mã, ví dụ `FR-VIEC-01`, kèm dòng "Truy về: NT-VIEC-03".
+- Nhiều FR có thể truy về cùng một dòng checklist. FR không truy về dòng nào là FR thừa.
+
+**Yêu cầu chung trong SRS** đặt tiền tố theo loại:
+
+| Tiền tố | Loại |
+|---|---|
+| CLD | Ràng buộc sẵn sàng cloud |
+| WIN | Yêu cầu riêng cho Windows |
+| PERF | Hiệu năng |
+| A11Y | Khả năng tiếp cận |
+| UPD | Cài đặt và cập nhật app |
+| SAFE | An toàn dữ liệu local |
+| PRIV | Quyền riêng tư |
+
+Mã WIN của SRS đánh số từ 01. FR của nhóm Windows dùng `FR-WIN-xx`, nên hai loại mã không trùng nhau.
+
+**Test case** dùng mã `TC-VIEC-01`; khuôn chi tiết do #10 chốt.
+
+**Giữ mã ổn định:** mã đã ghi thì không đánh lại số. Bỏ một yêu cầu thì giữ dòng và ghi "(bỏ)", không xoá.
+
+### 1.3 Mức ưu tiên
+
+Dùng ba mức của PRD: **Bắt buộc**, **Nên có**, **Sau 1.0** ([PRD mục 4](PRD.md#4-tính-năng-theo-nhóm)). Yêu cầu trong SRS không ghi mức là bắt buộc.
+
+## 2. Mô hình dữ liệu khái niệm
+
+Mô hình ở mức khái niệm: tên thực thể, thuộc tính chính và quan hệ. Tên bảng, kiểu cột và index do code quyết định.
+
+### 2.1 Sơ đồ
+
+```mermaid
+erDiagram
+    Channel ||--o{ Viec : "chứa"
+    MucTieu |o--o{ Viec : "gom"
+    Series ||--o{ Viec : "sinh instance"
+    Series ||--o{ NgayNgoaiLe : "bỏ qua"
+    Channel ||--o{ Series : "chứa"
+    Viec ||--o{ Subtask : "có"
+    Viec ||--o{ Timebox : "xếp giờ"
+    Viec ||--o{ BanGhiThoiGian : "đã làm"
+    Viec ||--o{ NhatKyHoatDong : "ghi lại"
+```
+
+Cả file dữ liệu thuộc về một Hồ sơ, nên sơ đồ không vẽ quan hệ tới Hồ sơ (CLD-05).
+
+### 2.2 Thực thể
+
+Mọi thực thể có `id` (UUIDv7), `created_at`, `updated_at`; thực thể xoá được có thêm `deleted_at` (CLD-01, CLD-02, CLD-04).
+
+| Thực thể | Thuộc tính chính | Ghi chú |
+|---|---|---|
+| **Hồ sơ** | Cài đặt của hồ sơ (mục 2.4) | Đúng một bản ghi mỗi máy |
+| **Channel** | tên, loại (việc làm / việc đời sống), thứ tự | App tạo sẵn "Công việc" (việc làm) và "Cá nhân" (việc đời sống) |
+| **Mục tiêu** | tiêu đề, trạng thái (Mới tạo / Đang thực hiện / Hoàn thành), thời điểm hoàn thành | Quy tắc chuyển trạng thái: #14 |
+| **Việc** | tiêu đề, ghi chú, channel (đúng một), mục tiêu (không hoặc một), thời lượng dự kiến, priority, hạn chót, trạng thái (Đã xếp / Drift / Hoàn thành / Đã xoá), ngày dự định (trống khi ở Drift), thứ tự trong danh sách, thời điểm hoàn thành, trạng thái trước khi xoá | Instance có thêm series và ngày gốc. Khôi phục từ thùng rác dùng "trạng thái trước khi xoá" |
+| **Subtask** | tiêu đề, đã xong, thứ tự | Một cấp. Subtask là việc con hay thực thể riêng: chờ #12 |
+| **Series** | quy tắc lặp, thuộc tính mẫu cho instance, giờ cố định (khi lập lịch cứng) | Chi tiết quy tắc lặp: #12 |
+| **Ngày ngoại lệ** | series, ngày gốc | Series không bao giờ sinh lại instance cho ngày này |
+| **Timebox** | việc, bắt đầu, kết thúc, liên kết sự kiện ngoài (nếu có) | Đồng bộ lên Google Calendar: #11, #19 |
+| **Bản ghi thời gian** | việc, bắt đầu, kết thúc, nguồn (timer / nhập tay), ngày làm việc | Thuộc ngày làm việc của thời điểm bắt đầu. Ngày này lưu lúc tạo, không tính lại |
+| **Timer đang chạy** | việc, thời điểm bắt đầu | Tối đa một. Lưu xuống DB để không mất khi app tắt đột ngột |
+| **Nhật ký hoạt động** | việc, thời điểm, loại thay đổi, giá trị trước và sau, tác nhân (người dùng / agent / hệ thống) | Chỉ thêm, không sửa, không dùng cho đồng bộ |
+| **Bản ghi theo ngày / theo tuần** | những gì người dùng tự nhập trong nhịp (câu trả lời suy ngẫm, điểm 1–5) | Nội dung: chờ #18 |
+| **Mốc đời sống** | chờ #18 | Weekly Settle giữ chỗ mốc đời sống của tuần sau |
+| **Kết nối lịch ngoài** | tài khoản, lịch được chọn | Cách kết nối và dữ liệu sự kiện lưu lại: chờ #11 |
+
+Chờ ticket nhóm: lịch sử Hoàn tác có lưu qua lần mở app hay không (#12); phiên chat và thẻ đề xuất của agent có lưu hay không (#18).
+
+### 2.3 Thời gian
+
+Ba kiểu lưu theo CLD-02:
+
+| Kiểu | Áp dụng cho | Cách lưu |
+|---|---|---|
+| Thời điểm tuyệt đối | hạn chót, timebox, bản ghi thời gian, timer, `created_at` / `updated_at` / `deleted_at`, thời điểm hoàn thành | UTC |
+| Ngày làm việc | ngày dự định, ngày gốc, ngày ngoại lệ, bản ghi theo ngày, ngày làm việc của bản ghi thời gian | Ngày thuần `YYYY-MM-DD`, không đổi khi đổi timezone |
+| Giờ lặp trong ngày | mốc đầu ngày, giờ cố định của series, giờ nhắc | `HH:mm` địa phương, diễn giải theo timezone hiện tại |
+
+- **Hạn chót** là thời điểm tuyệt đối. Đổi timezone thì giờ hiển thị đổi theo, ví dụ 17:00 ở Hà Nội thành 19:00 ở Tokyo. Hạn chót có được bỏ trống giờ không thì #12 chốt.
+- **Ngày làm việc của bản ghi thời gian** lưu lúc tạo. Sau đó đổi mốc đầu ngày hay timezone thì số liệu của ngày cũ vẫn đứng yên.
+- **Tuần** bắt đầu từ Thứ Hai theo ISO 8601. Khoá "duy nhất theo tuần" của CLD-09 dùng tuần ISO. Cho chọn ngày đầu tuần là việc sau 1.0.
+- **Hiển thị** theo `vi-VN`: giờ 24h, ngày dạng `02/12/2026`.
+
+### 2.4 Cài đặt
+
+| Cài đặt | Loại | Ghi chú |
+|---|---|---|
+| Timezone | của hồ sơ | Theo Windows, tự cập nhật; hiệu lực từ ngày làm việc kế tiếp |
+| Mốc đầu ngày | của hồ sơ | Mặc định 04:00, chỉnh trong 00:00–06:00 |
+| Lịch làm việc | của hồ sơ | Ngày làm việc trong tuần và giờ làm từng ngày; mặc định Thứ Hai–Thứ Sáu |
+| Giờ và bật/tắt từng loại nhắc | của hồ sơ | #21 |
+| Phím tắt toàn cục | của máy | |
+| Tự khởi động | của máy | |
+| Mica | của máy | Chỉ Windows 11 |
+| Vị trí cửa sổ, widget; thanh bên mở hay thu | của máy | |
+| Thư mục sao lưu | của máy | Đường dẫn chỉ đúng trên máy này |
+| Kết nối Claude Code | của máy | Không lưu gì của Claude Code, chỉ dò lại mỗi lần |
+| Giao diện sáng / tối / theo hệ thống | của máy | Mỗi máy chọn riêng |
+| Kết nối Google | của máy | Token nằm trong Credential Manager của máy |
+| Lịch Google được chọn để hiển thị | của hồ sơ | |
+
+Cài đặt mới do ticket nhóm chốt thì thêm vào bảng này, kèm loại.
+
+### 2.5 Dữ liệu suy ra, không lưu
+
+Tính lại mỗi khi cần, không lưu thành cột (CLD-10):
+
+- Việc dở, quá hạn, lần bỏ lỡ, danh sách Cần xử lý.
+- Số ngày bị hoãn.
+- Thời gian thực tế của một việc (tổng bản ghi thời gian).
+- Mọi số tổng kết và tóm tắt ngày, tuần.
+
+Trôi vào Drift thì khác: đó là thay đổi trạng thái thật, được lưu và ghi nhật ký (CLD-09).
+
+## 3. Ràng buộc sẵn sàng cloud
+
+Nguồn: [ADR-0001](../adr/0001-ban-1-0-local-kien-truc-san-sang-cloud.md), kết quả issue #5, cập nhật theo #6 và #7. Bản 1.0 chỉ giữ bất biến dữ liệu tối thiểu mà mọi mô hình đồng bộ sau này đều cần. Không chọn thuật toán đồng bộ, không dựng khung đồng bộ.
+
+- **CLD-01 Định danh.** Mọi bản ghi nghiệp vụ có một UUIDv7 sinh trên máy lúc tạo, không bao giờ đổi và không dùng lại. Bản ghi tham chiếu nhau bằng UUID, không dùng số tự tăng.
+- **CLD-02 Thời gian.** Lưu theo ba kiểu ở mục 2.3. Timezone lưu theo tên IANA. Mọi bản ghi có `created_at` và `updated_at`.
+- **CLD-03 Timezone của Hồ sơ.** Là cài đặt của hồ sơ, đi theo Windows và tự cập nhật khi Windows đổi; có hiệu lực từ ngày làm việc kế tiếp.
+- **CLD-04 Xoá.** Xoá là gắn `deleted_at`. Xoá hẳn (purge) chỉ do bước dọn dẹp chạy sau thời hạn: việc trong thùng rác sau 30 ngày (#7).
+- **CLD-05 Hồ sơ.** Mỗi máy có đúng một Hồ sơ mang UUID. Bản ghi nghiệp vụ không có `owner_id`: cả file dữ liệu thuộc về Hồ sơ. Khi có tài khoản, lần đăng nhập đầu gắn Hồ sơ với tài khoản và tải toàn bộ dữ liệu lên.
+- **CLD-06 Ranh giới lưu trữ.** Chỉ một tầng repository trong `src-tauri/src/services/` được đụng tới SQLite. Frontend chỉ gọi command. Logic nghiệp vụ (ngày làm việc, trôi vào Drift, sinh instance…) viết bằng Rust thuần, không phụ thuộc chuyện dữ liệu ở local hay trên cloud. Bộ đồng bộ sau này chỉ cắm vào tầng lưu trữ.
+- **CLD-07 Một tiến trình ghi.** Chỉ tiến trình chính được ghi DB. Widget, khay, ô ghi nhanh và MCP local đều đi qua tiến trình này (`single-instance`). Tầng repository tự đặt `created_at` / `updated_at` / `deleted_at` theo đồng hồ máy; `updated_at` tính theo cả bản ghi.
+- **CLD-08 Hai loại cài đặt.** Cài đặt của hồ sơ lưu trong DB như dữ liệu nghiệp vụ, sau này được đồng bộ. Cài đặt của máy lưu riêng, không bao giờ đồng bộ (mục 2.4).
+- **CLD-09 Dữ liệu tự sinh idempotent.** Có khoá tự nhiên được ràng buộc duy nhất:
+  - Instance: duy nhất theo (series, ngày gốc).
+  - Bản ghi theo ngày: duy nhất theo ngày làm việc. Bản ghi theo tuần: duy nhất theo tuần.
+  - Trôi vào Drift, sinh instance và purge thùng rác chạy lại bao nhiêu lần cũng cho cùng một kết quả, kể cả khi app tắt nhiều ngày rồi mở lại.
+- **CLD-10 Số tổng hợp chỉ tính lại, không lưu.** Chỉ lưu những gì người dùng tự nhập (mục 2.5).
+- **CLD-11 Nguồn ngoài.** Bản ghi lấy từ Google Calendar giữ UUID riêng và lưu nguồn + ID ngoài thành một trường riêng, không dùng làm khoá. Token OAuth nằm trong Windows Credential Manager, không nằm trong DB.
+- **CLD-12 Schema và migration.** DB có số phiên bản schema; migration chạy tuần tự. App tự giữ một bản sao file DB trước mỗi lần migration. Gặp DB hay file nhập có schema mới hơn thì từ chối và báo cần cập nhật app.
+- **CLD-13 Xuất và nhập.** Xuất toàn bộ dữ liệu nghiệp vụ và cài đặt của hồ sơ ra một file JSON có ghi phiên bản schema; gồm cả bản ghi đã xoá mà chưa purge, không gồm cài đặt của máy và token. Nhập theo kiểu thay thế toàn bộ, nhận luôn UUID Hồ sơ trong file. Flow: #23.
+
+**Cố ý không làm ở 1.0:**
+
+1. Tài khoản, đăng nhập, server, đồng bộ, nhiều hồ sơ trên một máy.
+2. Thuật toán đồng bộ, hàng đợi lệnh, `version` / `baseVersion`, vector clock, CRDT.
+3. Lịch sử thay đổi, nhật ký kiểm toán, event log dùng cho đồng bộ. Nhật ký hoạt động của từng việc là tính năng cho người dùng đọc, không thuộc mục này.
+4. Dấu thời gian theo từng trường; xử lý đồng hồ máy bị lệch.
+5. Cột `owner_id` trên bản ghi nghiệp vụ.
+6. Nhập kiểu gộp; xuất CSV.
+7. Migration ngược.
+8. Chọn timezone khác với Windows.
+9. Lưu số tổng hợp.
+
+## 4. Yêu cầu riêng cho Windows
+
+Nguồn: kết quả issue #4 (Tauri 2.13, plugin chính thức 2.x). Flow chi tiết ở [`features/windows.md`](features/windows.md) (#20).
+
+- **WIN-01 Một phiên bản app.** Mở app lần hai thì đưa cửa sổ đang có lên trước, không mở tiến trình mới (`single-instance`).
+- **WIN-02 Chạy nền.** Đóng cửa sổ thì ẩn xuống khay, app vẫn chạy. Thoát hẳn chỉ từ menu khay.
+- **WIN-03 Khay.** Icon khay có menu: mở app, ghi nhanh, thoát.
+- **WIN-04 Tự khởi động.** Bật mặc định, tắt được trong Cài đặt. Người dùng tắt trong Windows Settings hay Task Manager thì Cài đặt phản ánh đúng.
+- **WIN-05 Phím tắt toàn cục.** Chạy khi app còn ở khay. Phím bị app khác chiếm thì báo và cho chọn phím khác. App thoát hẳn thì phím không còn tác dụng.
+- **WIN-06 Toast.** Toast chỉ gửi được khi app đang chạy, vì Windows không lên lịch toast cho app desktop và không đánh thức app đã tắt. Nút trên toast chỉ nhận bấm khi toast còn trên màn hình. Toast cần app đã cài đặt, không chạy từ bản build thô.
+- **WIN-07 Mica** (*Nên có*). Chỉ trên Windows 11. Windows tự về màu đặc khi cửa sổ mất focus, tắt hiệu ứng trong suốt hoặc bật tiết kiệm pin; giao diện phải đọc được ở cả hai trạng thái.
+- **WIN-08 Widget nổi.** Cửa sổ phụ không viền, luôn nằm trên, không hiện ở taskbar. Nền trong suốt chỉ dùng nếu prototype #20 ổn; không thì dùng nền đặc bo góc.
+- **WIN-09 Nhiều cửa sổ.** Mỗi cửa sổ (chính, widget, ô ghi nhanh) thêm một renderer WebView2. Cửa sổ chỉ tạo khi cần.
+- **WIN-10 Bí mật.** Token và khoá chỉ nằm trong Windows Credential Manager.
+- **WIN-11 Phiên bản Windows.** Bản 1.0 chính thức hỗ trợ Windows 11 x64. Windows 10 không được kiểm thử nhưng cũng không bị chặn cài. ARM64 là việc sau 1.0.
+
+## 5. Yêu cầu phi chức năng
+
+### 5.1 Hiệu năng
+
+Đo trên máy của người làm sản phẩm, bằng bản đã cài (không phải bản dev).
+
+- **PERF-01** Mở lại cửa sổ từ khay mất dưới 0,5 giây. Để đạt mức này, đóng cửa sổ chỉ ẩn đi, không huỷ WebView.
+- **PERF-02** Khởi động lạnh tới khi dùng được màn Hôm nay mất dưới 2 giây.
+- **PERF-03** Giao diện phản hồi dưới 100 ms khi thêm, sửa, kéo hay xong một việc.
+- **PERF-04** Ô ghi nhanh hiện dưới 300 ms sau khi bấm phím tắt toàn cục.
+- **PERF-05** Khi chạy nền ở khay, tổng RAM (tính cả WebView2) dưới 250 MB.
+- **PERF-06** Vẫn đạt PERF-02 và PERF-03 với lượng dữ liệu tương đương 5 năm dùng, khoảng 20.000 việc.
+- **PERF-07** Lúc agent chạy, giao diện vẫn thao tác được bình thường.
+
+### 5.2 Khả năng tiếp cận
+
+- **A11Y-01** Mọi thao tác chính làm được bằng bàn phím, và luôn thấy rõ ô đang được chọn.
+- **A11Y-02** Độ tương phản đạt WCAG 2.2 AA ở cả giao diện sáng lẫn tối.
+- **A11Y-03** Windows bật "giảm hiệu ứng động" thì app tắt chuyển động.
+- **A11Y-04** Giao diện không vỡ ở mức phóng to 100–200%.
+- **A11Y-05** Nút và ô nhập có nhãn cho trình đọc màn hình. Bản 1.0 chưa kiểm thử trọn flow với Narrator.
+
+### 5.3 Cài đặt và cập nhật app
+
+- **UPD-01** Đóng gói bằng installer NSIS, cài theo user, không cần quyền admin. Toast chỉ chạy với app đã cài (WIN-06), nên bản dùng riêng vẫn phải có installer.
+- **UPD-02** Bản 1.0 chưa ký số; chấp nhận cảnh báo SmartScreen khi cài.
+- **UPD-03** Cập nhật bằng tay: tải bản mới về rồi cài đè lên bản cũ. Dữ liệu giữ nguyên, migration tự chạy (CLD-12).
+- **UPD-04** Gỡ app không xoá dữ liệu.
+- Tự cập nhật (Tauri updater) và chữ ký số là việc sau 1.0.
+
+### 5.4 An toàn dữ liệu local
+
+Một số yêu cầu đã có ở CLD:
+
+- xoá để lại dấu vết (CLD-04);
+- một tiến trình ghi (CLD-07);
+- token nằm ngoài DB (CLD-11);
+- giữ bản sao trước mỗi lần migration (CLD-12).
+
+App cũng tự sao lưu hằng ngày vào thư mục người dùng chọn và giữ vài bản gần nhất ([PRD nhóm 12](PRD.md#4-tính-năng-theo-nhóm); flow ở #23).
+
+- **SAFE-01** Mỗi thao tác của người dùng chạy trong một transaction. Tắt máy đột ngột thì mất nhiều nhất thao tác đang làm dở, DB không bị hỏng.
+- **SAFE-02** Mỗi lần mở app đều kiểm tra DB. DB hỏng thì app không ghi đè, mà đề nghị khôi phục từ bản sao lưu gần nhất.
+- **SAFE-03** File DB không mã hoá. Dữ liệu được bảo vệ nhờ tài khoản Windows, và BitLocker nếu máy bật.
+- **SAFE-04** Log lưu trên máy, xoay vòng, không chứa nội dung việc (tiêu đề, ghi chú).
+- **SAFE-05** MCP local không mở cổng mạng ra ngoài máy, và mọi thao tác ghi đều đi qua tiến trình chính (CLD-07). Cách truyền cụ thể do #24 chốt.
+
+### 5.5 Quyền riêng tư
+
+- **PRIV-01** App không gửi dữ liệu sử dụng ra khỏi máy, không có telemetry. Muốn thêm thì phải mở lại ADR-0001.
+- **PRIV-02** Dữ liệu chỉ rời máy qua hai đường người dùng chủ động bật: Google Calendar (sau khi kết nối) và agent (mỗi lần người dùng bấm chạy, Claude Code của người dùng gửi nội dung lên Anthropic theo điều khoản của họ).
+
+## 6. Nguồn
+
+| Phần | Nguồn |
+|---|---|
+| Ràng buộc sẵn sàng cloud | ADR-0001, #5 |
+| Vòng đời việc, thùng rác, trôi vào Drift | #7 |
+| Danh sách tính năng, nhóm | #6, PRD |
+| Khả năng của Tauri trên Windows | #4 |
+| Agent qua Claude Code | ADR-0002 |
+| Quy ước mã, kiểu lưu hạn chót, tuần, phân loại cài đặt, Windows, NFR | #9 |

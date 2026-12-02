@@ -52,10 +52,11 @@ Mâu thuẫn giữa một file nhóm và SRS thì SRS thắng, cho tới khi SRS
 | UPD | Cài đặt và cập nhật app |
 | SAFE | An toàn dữ liệu local |
 | PRIV | Quyền riêng tư |
+| TEST | Khả năng kiểm thử |
 
 Mã WIN của SRS đánh số từ 01. FR của nhóm Windows dùng `FR-WIN-xx`, nên hai loại mã không trùng nhau.
 
-**Test case** dùng mã `TC-VIEC-01`; khuôn chi tiết do #10 chốt.
+**Test case** dùng mã `TC-<NHÓM>-xx`, ví dụ `TC-VIEC-01`; test case xuyên nhóm dùng `TC-XN-xx`; test case cho yêu cầu chung của SRS dùng `TC-SRS-xx` (#29). Khuôn ở [`tests/khuon.md`](tests/khuon.md) (#10).
 
 **Giữ mã ổn định:** mã đã ghi thì không đánh lại số. Bỏ một yêu cầu thì giữ dòng và ghi "(bỏ)", không xoá.
 
@@ -254,6 +255,14 @@ App cũng tự sao lưu hằng ngày vào thư mục người dùng chọn và g
 - **PRIV-01** App không gửi dữ liệu sử dụng ra khỏi máy, không có telemetry. Muốn thêm thì phải mở lại ADR-0001.
 - **PRIV-02** Dữ liệu chỉ rời máy qua hai đường người dùng chủ động bật: Google Calendar (sau khi kết nối) và agent (mỗi lần người dùng bấm chạy, Claude Code của người dùng gửi nội dung lên Anthropic theo điều khoản của họ).
 
+### 5.6 Khả năng kiểm thử
+
+Cần để viết và chạy test theo [`tests/khuon.md`](tests/khuon.md) (#10).
+
+- **TEST-01** Logic nghiệp vụ lấy thời điểm hiện tại và timezone từ một nguồn đồng hồ truyền vào, không gọi thẳng đồng hồ hệ thống. Nhờ vậy test Unit và Tích hợp đặt được bất kỳ thời điểm nào.
+- **TEST-02** Có một bản build test, không phát hành, cho phép đặt và cho chạy đồng hồ giả, đặt timezone giả, nạp bộ dữ liệu mẫu. Bản phát hành không có các cửa này.
+- **TEST-03** Đường dẫn tới lệnh `claude` thay được trong bản build test, để test dùng agent giả trả về kịch bản dựng sẵn thay cho Claude Code.
+
 ## 6. Nguồn
 
 | Phần | Nguồn |
@@ -264,3 +273,4 @@ App cũng tự sao lưu hằng ngày vào thư mục người dùng chọn và g
 | Khả năng của Tauri trên Windows | #4 |
 | Agent qua Claude Code | ADR-0002 |
 | Quy ước mã, kiểu lưu hạn chót, tuần, phân loại cài đặt, Windows, NFR | #9 |
+| Mã test case, khả năng kiểm thử | #10 |

@@ -1,0 +1,410 @@
+# Test xuyên nhóm
+
+Cập nhật: 02/12/2026 · Trạng thái: bản nháp, chờ duyệt (#10)
+
+Các kịch bản ở đây đi qua nhiều nhóm tính năng cùng lúc, để bắt lỗi ở chỗ các nhóm nối vào nhau mà test của từng nhóm không thấy. Viết theo [khuôn test case](khuon.md). Quy tắc nền: vòng đời việc (#7), thời gian và tuần (SRS mục 2.3), ràng buộc sẵn sàng cloud (SRS mục 3).
+
+FR của các nhóm chưa viết, nên "Truy về" mới ghi yêu cầu chung của SRS và "FR: chờ #xx". Bước nào phụ thuộc quyết định còn mở thì kết quả mong đợi ghi "chờ #xx". Ticket nhóm viết xong FR thì cập nhật file này (khuôn mục 8).
+
+Tiêu chí xong thứ hai của PRD (dùng làm app chính 2 tuần) là thử nghiệm dùng thật, không phải test case, nên không có ở đây.
+
+---
+
+## 1. Mở app lần đầu
+
+Từ lúc cài tới lúc có việc đầu tiên, có và không có Claude Code.
+
+#### TC-XN-01 · Cài và mở app lần đầu, chưa có Claude Code
+
+| | |
+|---|---|
+| Truy về | UPD-01, UPD-02, CLD-05, WIN-02, WIN-04. FR: chờ #12, #15, #20, #22 |
+| Dạng | Chính |
+| Ưu tiên | P1 |
+| Cách chạy | Thủ công |
+| Tiền điều kiện | Máy chưa từng cài Snow Rise, chưa cài Claude Code. Đăng nhập Windows bằng tài khoản thường, không phải admin. Đồng hồ thật |
+
+| # | Bước | Kết quả mong đợi |
+|---|---|---|
+| 1 | Chạy installer | Cài xong mà không hỏi quyền admin. Nếu SmartScreen cảnh báo, chọn vẫn chạy thì cài tiếp được |
+| 2 | Mở app | Onboarding chạy (nội dung chờ #22). Tạo đúng một hồ sơ |
+| 3 | Đi hết onboarding, bỏ qua bước giới thiệu agent | Vào màn Hôm nay. Tab Agent không hiện ở thanh bên |
+| 4 | Mở Cài đặt | Timezone theo Windows, mốc đầu ngày 04:00, lịch làm việc Thứ Hai–Thứ Sáu, tự khởi động đang bật. Có hai channel "Công việc" và "Cá nhân" |
+| 5 | Tạo một việc cho hôm nay | Việc hiện trong danh sách hôm nay, ngày dự định là hôm nay |
+| 6 | Đóng cửa sổ | Cửa sổ ẩn, icon vẫn ở khay, tiến trình vẫn chạy |
+| 7 | Khởi động lại Windows, đăng nhập | App tự chạy ở khay, không tự mở cửa sổ |
+| 8 | Mở app từ khay | Mở lại màn Hôm nay, việc ở bước 5 vẫn còn. Onboarding không chạy lại |
+
+Ghi chú: Thủ công vì cần installer, khay và khởi động lại Windows. Bước 7 theo WIN-04; bước 8 "không tự mở cửa sổ" chờ #20 xác nhận.
+
+#### TC-XN-02 · Mở app lần đầu khi đã có Claude Code
+
+| | |
+|---|---|
+| Truy về | ADR-0002. FR: chờ #18, #22 |
+| Dạng | Chính |
+| Ưu tiên | P2 |
+| Cách chạy | Thủ công |
+| Tiền điều kiện | Như TC-XN-01, nhưng Claude Code đã cài và đăng nhập. Agent thật. Chép lại thư mục cấu hình của Claude Code trước khi chạy để so sánh |
+
+| # | Bước | Kết quả mong đợi |
+|---|---|---|
+| 1 | Cài và mở app, tới bước giới thiệu agent | App dò thấy Claude Code đã cài và đã đăng nhập |
+| 2 | Kết nối ở bước đó, đi hết onboarding | Vào Hôm nay, tab Agent hiện ở thanh bên |
+| 3 | So sánh thư mục cấu hình Claude Code với bản đã chép | Không có file nào bị thêm hay sửa |
+
+## 2. Trọn một ngày
+
+Một ngày làm việc từ Morning Rise, qua làm việc có timer, tới Snow Path, rồi sang sáng hôm sau.
+
+#### TC-XN-03 · Trọn một ngày với agent
+
+| | |
+|---|---|
+| Truy về | CLD-10, ADR-0002. FR: chờ #15, #16, #17, #18, #20 |
+| Dạng | Chính |
+| Ưu tiên | P1 |
+| Cách chạy | Giao diện |
+| Tiền điều kiện | MAU-TRONG, thêm dữ liệu bên dưới. Agent giả, đã kết nối. Đồng hồ: T3 08/12/2026 07:30 |
+| Dữ liệu | Việc dở "Viết báo cáo tuần" (ngày dự định T2 07/12, 2 giờ). Ba việc trong Drift: "Đặt lịch khám răng", "Đọc tài liệu Tauri", "Mua quà sinh nhật". Series hằng ngày "Đọc sách 30 phút" |
+
+| # | Bước | Kết quả mong đợi |
+|---|---|---|
+| 1 | Mở màn Hôm nay | Khu Cần xử lý có "Viết báo cáo tuần". Instance "Đọc sách 30 phút" của 08/12 nằm trong danh sách hôm nay, không nằm ở Cần xử lý |
+| 2 | Bắt đầu Morning Rise ở tab Agent, nhập hai ý nghĩ mới | Agent gọi tool tạo hai việc, hai việc này nằm trong Drift. Nhật ký của mỗi việc ghi tác nhân là agent |
+| 3 | Agent đưa thẻ kế hoạch ngày. Chưa duyệt | Thẻ gồm việc dở và các việc trong Drift. Dữ liệu chưa đổi: không việc nào mới vào hôm nay |
+| 4 | Trên thẻ: bắt "Viết báo cáo tuần" và "Đọc tài liệu Tauri" vào hôm nay, dời "Đặt lịch khám răng" sang T5 10/12, để nguyên phần còn lại. Duyệt | Hai việc có ngày dự định 08/12, một việc có ngày dự định 10/12, các việc khác vẫn ở Drift. Cần xử lý trống. Mỗi thay đổi có dòng nhật ký, tác nhân là agent |
+| 5 | Đặt timebox 09:00–10:00 cho "Đọc tài liệu Tauri" | Timebox hiện ở màn Lịch và tab Lịch của thanh bên |
+| 6 | Đồng hồ tới 09:00. Mở chế độ tập trung với "Đọc tài liệu Tauri" | Timer chạy từ 09:00. Chỉ có một timer chạy |
+| 7 | Đồng hồ tới 09:25. Thu nhỏ chế độ tập trung | Widget nổi hiện việc đang làm và timer 25 phút |
+| 8 | Bấm Xong trên widget | Việc Hoàn thành. Có một bản ghi thời gian 09:00–09:25 thuộc ngày 08/12. Không còn timer nào chạy |
+| 9 | Đồng hồ tới 18:00. Bắt đầu Snow Path | Thẻ liệt kê mọi việc chưa xong của 08/12 ("Viết báo cáo tuần", instance "Đọc sách 30 phút"), không có việc đã xong. Mỗi việc có một đề xuất: dời sang ngày khác (có thể kèm giờ) hoặc cho vào Drift |
+| 10 | Đặt "Viết báo cáo tuần" dời sang T4 09/12 lúc 14:00. Bỏ qua instance "Đọc sách 30 phút". Bấm Let it snow | "Viết báo cáo tuần" có ngày dự định 09/12 và một timebox 14:00–15:00 ngày 09/12. Instance vẫn ở ngày 08/12 |
+| 11 | Hoàn tác | Mọi thay đổi ở bước 10 bị gỡ, kể cả timebox vừa tạo |
+| 12 | Bấm Let it snow lần nữa | Kết quả như bước 10 |
+| 13 | Đồng hồ tới T4 09/12/2026 04:00 | Hôm nay chuyển sang 09/12 mà không cần mở lại app. "Viết báo cáo tuần" nằm trong danh sách hôm nay. Instance 08/12 thành lần bỏ lỡ khi instance 09/12 tới: không ở Cần xử lý, không vào Drift |
+| 14 | Xem số liệu của ngày 08/12 | "Đọc tài liệu Tauri": kế hoạch theo thời lượng dự kiến, thực tế 25 phút. Việc chưa có bản ghi thời gian lấy thời lượng dự kiến làm thực tế |
+
+Ghi chú: bước 13 theo định nghĩa **Instance** (#7). Nơi hiện số liệu ngày ở bước 14 chờ #15 và #18.
+
+#### TC-XN-04 · Trọn một ngày không có agent
+
+| | |
+|---|---|
+| Truy về | ADR-0002. FR: chờ #15, #16, #17, #21 |
+| Dạng | Chính |
+| Ưu tiên | P1 |
+| Cách chạy | Giao diện |
+| Tiền điều kiện | Như TC-XN-03, nhưng không có Claude Code. Nhắc buổi sáng và nhắc cuối ngày đang bật |
+
+| # | Bước | Kết quả mong đợi |
+|---|---|---|
+| 1 | Đồng hồ tới giờ nhắc buổi sáng | Có nhắc buổi sáng. Bấm vào thì mở Hôm nay; tab Agent không hiện |
+| 2 | Ở Cần xử lý, đưa "Viết báo cáo tuần" vào hôm nay | Việc có ngày dự định 08/12, rời khỏi Cần xử lý |
+| 3 | Mở tab Drift, kéo "Đọc tài liệu Tauri" vào hôm nay, dời "Đặt lịch khám răng" sang T5 10/12 | Ngày dự định lần lượt 08/12 và 10/12 |
+| 4 | Làm bước 5–8 của TC-XN-03 | Kết quả như TC-XN-03 |
+| 5 | Đồng hồ tới giờ nhắc cuối ngày | Có nhắc cuối ngày. Bấm vào thì mở Hôm nay |
+| 6 | Tự dời "Viết báo cáo tuần" sang 09/12, để nguyên instance | Ngày dự định 09/12 |
+| 7 | Đồng hồ tới T4 09/12/2026 04:00 | Như bước 13 của TC-XN-03 |
+
+Ghi chú: kiểm rằng app dùng đủ khi không có agent (ADR-0002).
+
+#### TC-XN-05 · Trọn một ngày với Claude Code thật
+
+| | |
+|---|---|
+| Truy về | PERF-07, PRIV-02, ADR-0002. FR: chờ #18 |
+| Dạng | Chính |
+| Ưu tiên | P2 |
+| Cách chạy | Thủ công |
+| Tiền điều kiện | Như TC-XN-03, nhưng agent thật. Đồng hồ thật |
+
+| # | Bước | Kết quả mong đợi |
+|---|---|---|
+| 1 | Chạy Morning Rise tới khi có thẻ kế hoạch ngày | Thẻ hiện, dữ liệu chưa đổi trước khi duyệt |
+| 2 | Trong lúc agent đang chạy, thêm và kéo vài việc ở màn Hôm nay | Giao diện vẫn thao tác được, không đứng |
+| 3 | Duyệt thẻ | Thay đổi đúng như thẻ, nhật ký ghi tác nhân agent |
+| 4 | Xem nút quota ở tab Agent | Hiện quota khung 5 giờ, 7 ngày và context window của lần chạy vừa xong |
+| 5 | Cuối ngày chạy Snow Path, bấm Let it snow | Thay đổi đúng như thẻ, Hoàn tác được |
+
+Ghi chú: không đánh giá câu chữ của agent.
+
+## 3. Trọn một tuần
+
+Một tuần ISO đi qua việc dở, trôi vào Drift, mục tiêu và Weekly Settle.
+
+#### TC-XN-06 · Trọn một tuần với Weekly Settle
+
+| | |
+|---|---|
+| Truy về | CLD-09, CLD-10. FR: chờ #13, #14, #15, #18, #21 |
+| Dạng | Chính |
+| Ưu tiên | P1 |
+| Cách chạy | Giao diện |
+| Tiền điều kiện | MAU-TRONG, thêm dữ liệu bên dưới. Agent giả, đã kết nối. Nhắc cuối tuần đang bật. Đồng hồ: T2 07/12/2026 08:00 |
+| Dữ liệu | Việc A "Chuẩn bị slide" xếp T2 07/12. Việc B "Nộp hồ sơ thuế" xếp T2 07/12, hạn chót T3 08/12 17:00. Series hằng ngày C "Tập thể dục". Mục tiêu M "Ra mắt bản thử" có hai việc M1, M2 xếp T3 08/12. Việc D "Học tiếng Nhật" trong Drift |
+
+| # | Bước | Kết quả mong đợi |
+|---|---|---|
+| 1 | Đồng hồ tới 08:00 các ngày T3, T4, T5. Không đụng vào A, B, C | Mỗi ngày: A ở Cần xử lý. B ở Cần xử lý, từ 17:00 T3 là quá hạn. Mỗi ngày có đúng một instance C trong danh sách hôm nay; instance của ngày trước thành lần bỏ lỡ |
+| 2 | Đồng hồ tới T6 11/12/2026 04:00 | A đã trôi vào Drift (đủ 4 ngày T2–T5); nhật ký của A có một dòng "Trôi vào Lưu trữ". Không có thông báo. B vẫn ở Cần xử lý. Không instance nào của C vào Drift |
+| 3 | Xong M1 | M ở trạng thái Đang thực hiện |
+| 4 | Xong M2 | M ở trạng thái Hoàn thành; M không còn ở cột mục tiêu của Hôm nay |
+| 5 | Đồng hồ tới giờ nhắc cuối tuần | Có nhắc cuối tuần. Bấm vào thì mở Hôm nay, tab Agent mở sẵn nút bắt đầu Weekly Settle |
+| 6 | Bắt đầu Weekly Settle | Tóm tắt tính trên tuần 07/12–13/12 (ISO 2026-W50), tính cả T7 và CN. Số liệu có cả kế hoạch lẫn thực tế |
+| 7 | Dọn Drift: Keep A, Let go D | A vẫn ở Drift. D ở thùng rác, trạng thái Đã xoá |
+| 8 | Đi hết các bước còn lại (suy ngẫm, điểm lại mục tiêu, giữ chỗ mốc đời sống tuần sau) | Có đúng một bản ghi theo tuần cho 2026-W50 (nội dung chờ #18) |
+| 9 | Chạy Weekly Settle lần nữa trong cùng tuần | Vẫn chỉ có một bản ghi theo tuần cho 2026-W50 (cách xử lý lần chạy thứ hai chờ #18) |
+| 10 | Đồng hồ tới T2 14/12/2026 08:00. Khôi phục D từ thùng rác | D về lại Drift, trạng thái trước khi xoá |
+
+Ghi chú: bước 2 theo định nghĩa **Trôi vào Drift** (#7): hết Thứ Năm chưa xong thì sáng Thứ Sáu đã nằm trong Drift.
+
+#### TC-XN-07 · Weekly Settle ở tuần qua năm mới
+
+| | |
+|---|---|
+| Truy về | CLD-09, SRS mục 2.3. FR: chờ #18 |
+| Dạng | Biên |
+| Ưu tiên | P2 |
+| Cách chạy | Tích hợp |
+| Tiền điều kiện | MAU-TRONG. Đồng hồ: CN 03/01/2027 19:00 |
+| Dữ liệu | Bản ghi thời gian ở các ngày 28/12/2026, 31/12/2026, 02/01/2027 |
+
+| # | Bước | Kết quả mong đợi |
+|---|---|---|
+| 1 | Chạy Weekly Settle | Tóm tắt tính trên 28/12/2026–03/01/2027, gồm cả ba bản ghi thời gian. Bản ghi theo tuần mang khoá 2026-W53 |
+| 2 | Đồng hồ tới T2 04/01/2027 08:00, chạy Weekly Settle | Tuần mới là 2027-W01. Bản ghi 2026-W53 không đổi |
+
+## 4. Mở lại sau nhiều ngày không dùng
+
+Mọi dữ liệu tự sinh và quy tắc theo ngày phải đúng khi app không chạy qua nhiều mốc đầu ngày (CLD-09).
+
+#### TC-XN-08 · Mở app sau 10 ngày đã thoát hẳn
+
+| | |
+|---|---|
+| Truy về | CLD-04, CLD-09, CLD-10, PERF-02. FR: chờ #12, #13, #15, #21 |
+| Dạng | Biên |
+| Ưu tiên | P1 |
+| Cách chạy | Tích hợp (bước 1–6), Giao diện (bước 7) |
+| Tiền điều kiện | MAU-TRONG, thêm dữ liệu bên dưới. Đồng hồ: T2 07/12/2026 18:00. Thoát hẳn app từ khay |
+| Dữ liệu | Việc A xếp T2 07/12. Việc B xếp T2 07/12, hạn chót T4 09/12 12:00. Series hằng ngày C. Việc E đã xoá lúc T7 14/11/2026 10:00 |
+
+| # | Bước | Kết quả mong đợi |
+|---|---|---|
+| 1 | Đồng hồ tới T5 17/12/2026 09:00. Mở app | Hôm nay là 17/12 |
+| 2 | Xem A | A ở Drift. Nhật ký của A có đúng một dòng "Trôi vào Lưu trữ" (thời điểm ghi chờ #13) |
+| 3 | Xem B | B ở Cần xử lý, quá hạn, không trôi vào Drift |
+| 4 | Xem series C | Hôm nay có đúng một instance C. Mỗi ngày gốc có nhiều nhất một instance. Các lần cũ không ở Cần xử lý. Ngày gốc trong lúc app tắt có sinh instance hay không: chờ #12 |
+| 5 | Xem thùng rác | E đã bị xoá hẳn (quá 30 ngày) |
+| 6 | Thoát hẳn, mở lại app | Không có gì đổi so với bước 1–5: không dòng nhật ký nào mới, không instance nào mới |
+| 7 | Theo dõi thông báo trong 1 phút đầu | Không có nhắc bù cho các ngày đã qua. Nhắc buổi sáng của hôm nay nhiều nhất một lần |
+
+Ghi chú: đo thêm thời gian từ lúc mở app tới khi dùng được Hôm nay ở bước 1 với MAU-5NAM; phải đạt PERF-02.
+
+#### TC-XN-09 · Máy ngủ qua nhiều ngày khi app ở khay
+
+| | |
+|---|---|
+| Truy về | CLD-09, WIN-02. FR: chờ #13, #20 |
+| Dạng | Biên |
+| Ưu tiên | P2 |
+| Cách chạy | Thủ công |
+| Tiền điều kiện | Như TC-XN-08, nhưng app ở khay chứ không thoát. Đồng hồ thật |
+
+| # | Bước | Kết quả mong đợi |
+|---|---|---|
+| 1 | Cho máy ngủ (sleep) qua ít nhất hai mốc đầu ngày rồi đánh thức | App vẫn ở khay, không cần khởi động lại |
+| 2 | Mở app từ khay | Hôm nay là ngày hiện tại. Việc dở, Drift, instance và thùng rác đúng như kết quả TC-XN-08 với số ngày tương ứng |
+
+Ghi chú: Thủ công vì cần trạng thái ngủ thật của Windows.
+
+## 5. Qua mốc đầu ngày khi app đang mở
+
+Ranh giới của ngày làm việc là mốc đầu ngày (mặc định 04:00), không phải nửa đêm.
+
+#### TC-XN-10 · App mở xuyên qua nửa đêm và mốc đầu ngày
+
+| | |
+|---|---|
+| Truy về | CLD-02, SRS mục 2.3. FR: chờ #15, #17, #22 |
+| Dạng | Biên |
+| Ưu tiên | P1 |
+| Cách chạy | Giao diện |
+| Tiền điều kiện | MAU-TRONG. Đồng hồ: T3 08/12/2026 23:50. Màn Hôm nay đang mở |
+| Dữ liệu | Việc X "Sửa lỗi đăng nhập" xếp 08/12. Việc Y "Trả lời email" xếp 08/12 |
+
+| # | Bước | Kết quả mong đợi |
+|---|---|---|
+| 1 | Đồng hồ tới T4 09/12 00:10 | Hôm nay vẫn là 08/12 |
+| 2 | Tạo việc "Đặt vé tàu" cho hôm nay | Ngày dự định 08/12 |
+| 3 | Đồng hồ tới 02:00. Xong Y | Y Hoàn thành, ngày dự định 08/12 |
+| 4 | Đồng hồ tới 03:50. Mở chế độ tập trung với X | Timer chạy từ 03:50 |
+| 5 | Đồng hồ tới 04:00 | Hôm nay tự chuyển sang 09/12 mà không cần mở lại app. X và "Đặt vé tàu" là việc dở, nằm ở Cần xử lý. Timer vẫn chạy |
+| 6 | Đồng hồ tới 04:20. Dừng timer | Một bản ghi thời gian 03:50–04:20 thuộc ngày 08/12, không bị tách làm hai |
+| 7 | Đồng hồ tới 10:00. Đổi mốc đầu ngày từ 04:00 sang 02:00 | Hôm nay vẫn là 09/12. Bản ghi thời gian ở bước 6 vẫn thuộc 08/12 |
+| 8 | Đồng hồ tới T5 10/12 01:59, rồi tới 02:00 | Lúc 01:59 hôm nay vẫn là 09/12. Lúc 02:00 hôm nay là 10/12 |
+
+Ghi chú: một nhịp bắt đầu trước mốc đầu ngày và duyệt thẻ sau mốc (ví dụ Snow Path mở lúc 03:30, bấm Let it snow lúc 04:10) áp dụng cho ngày nào: chờ #18; thêm test case khi #18 chốt.
+
+## 6. Đổi timezone
+
+Ngày làm việc đứng yên, thời điểm tuyệt đối đổi giờ hiển thị, giờ lặp trong ngày theo timezone mới (SRS mục 2.3).
+
+#### TC-XN-11 · Bay từ Hà Nội sang Tokyo
+
+| | |
+|---|---|
+| Truy về | CLD-02, CLD-03, CLD-09. FR: chờ #12, #16, #21, #22 |
+| Dạng | Chính |
+| Ưu tiên | P1 |
+| Cách chạy | Giao diện. Chạy thêm một lần Thủ công bằng cách đổi timezone của Windows |
+| Tiền điều kiện | MAU-TRONG. Đồng hồ: T3 08/12/2026 10:00 Hà Nội |
+| Dữ liệu | Việc A xếp T4 09/12, hạn chót 09/12 17:00 Hà Nội, timebox 09/12 14:00–15:00 Hà Nội. Bản ghi thời gian của việc khác: 08/12 09:00–09:30 Hà Nội. Series hằng ngày S lập lịch cứng lúc 07:00 |
+
+| # | Bước | Kết quả mong đợi |
+|---|---|---|
+| 1 | Đổi timezone của Windows sang `Asia/Tokyo` | App nhận timezone mới mà không cần khởi động lại |
+| 2 | Xem Hôm nay | Hôm nay vẫn là 08/12. Timezone mới có hiệu lực từ ngày làm việc kế tiếp (thời điểm chính xác ngày 08/12 kết thúc: chờ #22) |
+| 3 | Xem A | Ngày dự định vẫn 09/12. Hạn chót hiện 19:00 ngày 09/12. Timebox hiện 16:00–17:00 ngày 09/12 |
+| 4 | Xem bản ghi thời gian | Vẫn thuộc ngày 08/12, hiện 11:00–11:30 |
+| 5 | Đồng hồ tới T4 09/12 08:00 Tokyo | Hôm nay là 09/12. Timebox của instance S ngày 09/12 lúc 07:00 Tokyo |
+| 6 | Xem giờ nhắc buổi sáng | Theo giờ địa phương Tokyo |
+| 7 | Đổi timezone về `Asia/Ho_Chi_Minh` | Mỗi ngày gốc của S vẫn chỉ có một instance |
+
+#### TC-XN-12 · Đổi sang timezone lùi nhiều giờ
+
+| | |
+|---|---|
+| Truy về | CLD-03. FR: chờ #22 |
+| Dạng | Biên |
+| Ưu tiên | P2 |
+| Cách chạy | Unit |
+| Tiền điều kiện | MAU-TRONG, timezone `Asia/Tokyo`. Đồng hồ: T4 09/12/2026 05:00 Tokyo (hôm nay là 09/12) |
+
+| # | Bước | Kết quả mong đợi |
+|---|---|---|
+| 1 | Đổi timezone sang `America/Los_Angeles` (lúc đó là 12:00 T3 08/12 tại Los Angeles) | Hôm nay không quay về 08/12. Ngày làm việc không bao giờ đi lùi (cách chuyển chờ #22) |
+| 2 | Đồng hồ chạy tới mốc đầu ngày kế tiếp theo giờ Los Angeles | Hôm nay là 10/12 (chờ #22) |
+
+Ghi chú: kết quả mong đợi là đề xuất của #10, #22 chốt.
+
+#### TC-XN-13 · Mốc đầu ngày rơi vào giờ đổi mùa hè
+
+| | |
+|---|---|
+| Truy về | CLD-02. FR: chờ #22 |
+| Dạng | Biên |
+| Ưu tiên | P2 |
+| Cách chạy | Unit |
+| Tiền điều kiện | Timezone `America/Los_Angeles`, mốc đầu ngày 02:00. Đồng hồ: CN 14/03/2027 01:30 (02:00–03:00 ngày này không tồn tại) |
+
+| # | Bước | Kết quả mong đợi |
+|---|---|---|
+| 1 | Đồng hồ tới 03:00 giờ mùa hè | Hôm nay là 14/03/2027, bắt đầu lúc 03:00 (đề xuất, chờ #22) |
+| 2 | Xem timebox của series lập lịch cứng lúc 07:00 | Vẫn lúc 07:00 giờ địa phương |
+
+## 7. Ghi nhanh từ ngoài app
+
+Ô ghi nhanh, khay và agent cùng ghi qua một tiến trình (CLD-07).
+
+#### TC-XN-14 · Ghi nhanh khi cửa sổ đang đóng
+
+| | |
+|---|---|
+| Truy về | WIN-03, WIN-05, PERF-04, CLD-07. FR: chờ #13, #20 |
+| Dạng | Chính |
+| Ưu tiên | P1 |
+| Cách chạy | Thủ công |
+| Tiền điều kiện | MAU-TUAN. App ở khay, cửa sổ đang đóng |
+
+| # | Bước | Kết quả mong đợi |
+|---|---|---|
+| 1 | Bấm phím tắt toàn cục | Ô ghi nhanh hiện dưới 300 ms |
+| 2 | Nhập "Gửi hợp đồng cho anh Minh", Enter | Ô đóng. Việc mới nằm trong Drift |
+| 3 | Ghi thêm một việc từ menu khay | Việc mới nằm trong Drift |
+| 4 | Mở cửa sổ app, mở tab Drift | Thấy cả hai việc |
+| 5 | Để cửa sổ mở, cho agent tạo một việc qua MCP local | Việc hiện trong Drift mà không cần tải lại |
+| 6 | Thoát hẳn app, bấm phím tắt toàn cục | Không có gì xảy ra |
+
+## 8. An toàn dữ liệu
+
+Sao lưu, khôi phục, cập nhật app và tắt đột ngột. Khôi phục được từ sao lưu là tiêu chí xong thứ ba của PRD.
+
+#### TC-XN-15 · Sao lưu, DB hỏng, khôi phục
+
+| | |
+|---|---|
+| Truy về | SAFE-02, CLD-12, CLD-13. FR: chờ #23 |
+| Dạng | Chính |
+| Ưu tiên | P1 |
+| Cách chạy | Tích hợp (bước 1, 4, 5), Thủ công (bước 2–3) |
+| Tiền điều kiện | MAU-TUAN. Đã chọn thư mục sao lưu |
+
+| # | Bước | Kết quả mong đợi |
+|---|---|---|
+| 1 | Cho đồng hồ chạy qua nhiều ngày | Mỗi ngày có một bản sao lưu mới. Thư mục chỉ giữ số bản gần nhất theo #23 |
+| 2 | Thoát app. Ghi đè một đoạn giữa file DB bằng dữ liệu rác. Mở app | App không ghi đè DB hỏng, đề nghị khôi phục từ bản sao lưu gần nhất |
+| 3 | Đồng ý khôi phục | App mở bình thường. Bản xuất JSON sau khi khôi phục giống bản xuất JSON lúc tạo bản sao lưu đó |
+| 4 | Xuất JSON, nhập vào một máy khác (hoặc hồ sơ mới) | UUID hồ sơ giống. Dữ liệu giống, gồm cả việc trong thùng rác chưa purge. Không có cài đặt của máy hay token |
+| 5 | Nhập một file có phiên bản schema mới hơn app | App từ chối, báo cần cập nhật app. Dữ liệu hiện tại không đổi |
+
+#### TC-XN-16 · Cập nhật app và gỡ app
+
+| | |
+|---|---|
+| Truy về | UPD-03, UPD-04, CLD-12 |
+| Dạng | Chính |
+| Ưu tiên | P2 |
+| Cách chạy | Thủ công |
+| Tiền điều kiện | Đã cài bản trước, có dữ liệu MAU-TUAN. Có installer của bản mới với ít nhất một migration |
+
+| # | Bước | Kết quả mong đợi |
+|---|---|---|
+| 1 | Cài bản mới đè lên bản cũ | Migration tự chạy. Dữ liệu còn nguyên. Có một bản sao của file DB trước migration |
+| 2 | Gỡ app | Thư mục dữ liệu vẫn còn |
+| 3 | Cài lại | Dữ liệu hiện lại. Onboarding chạy lại hay không: chờ #22 |
+
+#### TC-XN-17 · Tắt đột ngột khi timer đang chạy
+
+| | |
+|---|---|
+| Truy về | SAFE-01, SAFE-02. FR: chờ #17 |
+| Dạng | Lỗi |
+| Ưu tiên | P1 |
+| Cách chạy | Thủ công |
+| Tiền điều kiện | MAU-TUAN. Timer đang chạy cho một việc từ 09:00 |
+
+| # | Bước | Kết quả mong đợi |
+|---|---|---|
+| 1 | 09:20, đang sửa tiêu đề một việc khác thì kết thúc tiến trình bằng Task Manager | |
+| 2 | Mở lại app | Kiểm tra DB qua, app mở bình thường. Timer vẫn đang chạy, bắt đầu từ 09:00. Tiêu đề đang sửa dở có thể mất, mọi thao tác đã xong trước đó còn nguyên |
+
+---
+
+## Bảng truy vết
+
+| Yêu cầu | Test case |
+|---|---|
+| CLD-02 | TC-XN-10, TC-XN-11, TC-XN-13 |
+| CLD-03 | TC-XN-11, TC-XN-12 |
+| CLD-04 | TC-XN-08 |
+| CLD-05 | TC-XN-01 |
+| CLD-07 | TC-XN-14 |
+| CLD-09 | TC-XN-06, TC-XN-07, TC-XN-08, TC-XN-09, TC-XN-11 |
+| CLD-10 | TC-XN-03, TC-XN-06, TC-XN-08 |
+| CLD-12 | TC-XN-15, TC-XN-16 |
+| CLD-13 | TC-XN-15 |
+| WIN-02 | TC-XN-01, TC-XN-09 |
+| WIN-03 | TC-XN-14 |
+| WIN-04 | TC-XN-01 |
+| WIN-05 | TC-XN-14 |
+| PERF-02 | TC-XN-08 |
+| PERF-04 | TC-XN-14 |
+| PERF-07 | TC-XN-05 |
+| UPD-01, UPD-02 | TC-XN-01 |
+| UPD-03, UPD-04 | TC-XN-16 |
+| SAFE-01 | TC-XN-17 |
+| SAFE-02 | TC-XN-15, TC-XN-17 |
+| PRIV-02 | TC-XN-05 |
+| ADR-0002 | TC-XN-02, TC-XN-03, TC-XN-04, TC-XN-05 |

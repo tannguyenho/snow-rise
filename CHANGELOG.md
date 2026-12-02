@@ -2,6 +2,13 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-02 · Khuôn test case và test xuyên nhóm (#10)
+
+- Thêm `docs/product/tests/khuon.md`: mã `TC-<NHÓM>-xx`, `TC-XN-xx`, `TC-SRS-xx`; các trường; ưu tiên P1 (smoke) / P2; cách chạy Unit, Tích hợp, Giao diện, Thủ công; môi trường mặc định và tuần tham chiếu 07–13/12/2026; bộ dữ liệu mẫu là file xuất JSON; agent giả.
+- Thêm `docs/product/tests/xuyen-nhom.md`: 17 test case xuyên nhóm (mở lần đầu, trọn ngày, trọn tuần, mở lại sau nhiều ngày, qua mốc đầu ngày, đổi timezone, ghi nhanh, an toàn dữ liệu).
+- SRS thêm mục 5.6 Khả năng kiểm thử (TEST-01 đến TEST-03): đồng hồ truyền vào, bản build test, agent giả.
+- Kết quả chạy không ghi trong file test, mà ở issue "Chạy test <phiên bản>".
+
 ## 2026-12-02 · SRS chung bản 1.0 (#9)
 
 - Thêm `docs/product/SRS.md`: quy ước mã, mô hình dữ liệu khái niệm, 13 ràng buộc sẵn sàng cloud, yêu cầu Windows, yêu cầu phi chức năng.

@@ -7,6 +7,8 @@ Tài liệu và quyết định của cả dự án.
 | `adr/` | ADR: quyết định khó đảo ngược của cả dự án (sản phẩm, phạm vi, hướng kỹ thuật chung) | Trước khi làm việc đụng tới một quyết định đã ghi; ghi một quyết định mới |
 | `product/PRD.md` | PRD bản 1.0: vấn đề, người dùng, mục tiêu, tính năng theo nhóm kèm mức ưu tiên, kiến trúc thông tin, danh mục màn hình, sau 1.0 | Cần biết bản 1.0 gồm gì, màn nào, ưu tiên ra sao |
 | `product/SRS.md` | SRS bản 1.0: quy ước mã FR/NT/TC, mô hình dữ liệu khái niệm, ràng buộc sẵn sàng cloud, yêu cầu Windows, yêu cầu phi chức năng | Viết FR hay test case; thiết kế dữ liệu; cần chỉ tiêu hiệu năng, tiếp cận, an toàn dữ liệu |
+| `product/tests/khuon.md` | Khuôn test case: mã TC, các trường, ưu tiên P1/P2, cách chạy, mặc định môi trường, bộ dữ liệu mẫu, agent giả | Viết hoặc review test case; trước khi tạo `tests/<nhóm>.md` |
+| `product/tests/xuyen-nhom.md` | Test case xuyên nhóm `TC-XN-xx`: mở lần đầu, trọn ngày, trọn tuần, mở lại sau nhiều ngày, qua mốc đầu ngày, đổi timezone, an toàn dữ liệu | Viết FR của một nhóm (cập nhật "chờ #xx" ở đây); kiểm chỗ các nhóm nối nhau |
 | `agents/issue-tracker.md` | Cách thao tác GitHub Issues qua `gh` | Tạo, đọc, gắn label, đóng issue |
 | `agents/triage-labels.md` | Năm vai trò triage và label tương ứng | Gắn label triage |
 | `agents/domain.md` | Cách agent đọc glossary và ADR | Trước khi khảo sát codebase hoặc viết về domain |

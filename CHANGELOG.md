@@ -7,7 +7,7 @@ Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi c
 - Thêm `docs/product/features/drift.md`: phạm vi, sáu ngăn, 11 flow, 8 dòng checklist `NT-DRIFT`, 33 FR `FR-DRIFT`, đều Bắt buộc.
 - Thêm `docs/product/tests/drift.md`: 41 test case `TC-DRIFT` (11 P1), bảng truy vết; mỗi FR có ít nhất một test case Dạng Chính.
 - `tests/xuyen-nhom.md` điền mã FR-DRIFT thay cho "chờ #35"; TC-XN-14 chip Ngày là "Lưu trữ · Nháp".
-- Điểm suy ra chờ duyệt: thời điểm trôi không sớm hơn lần chạy trước của bước trôi, nên việc chỉ trôi ở mốc đầu ngày (features/drift.md mục 7).
+- Duyệt 14 điểm suy ra (features/drift.md mục 7). Thời điểm trôi không sớm hơn lần chạy trước của bước trôi, nên việc chỉ trôi ở mốc đầu ngày; SRS mục 2.5 và glossary ghi theo, app lưu thời điểm chạy gần nhất của bước trôi.
 
 ## 2026-12-03 · Flow nhóm Drift (#13)
 

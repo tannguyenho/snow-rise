@@ -541,7 +541,7 @@ Logic nghiệp vụ Rust thuần, đồng hồ giả. Một test case Giao diệ
 | 2 | Đổi lịch làm việc thành cả tuần | B1 chưa trôi ngay, dù theo lịch mới đã đủ bốn ngày từ CN |
 | 3 | Đồng hồ tới T3 15/12/2026 04:00 | B1 trôi. Nhật ký lúc 15/12 04:00, không phải 14/12 04:00 |
 
-Ghi chú: bước 3 theo điểm suy ra "thời điểm trôi không sớm hơn lần chạy trước" (features/drift.md mục 7).
+Ghi chú: bước 3 theo quy tắc "thời điểm trôi không sớm hơn lần chạy trước" (features/drift.md mục 7, SRS mục 2.5).
 
 #### TC-DRIFT-31 · Không miễn vì có hoạt động; đổi ngày thì đếm lại
 

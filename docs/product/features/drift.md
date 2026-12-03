@@ -1,6 +1,6 @@
 # Nhóm Drift
 
-Cập nhật: 03/12/2026 · Trạng thái: bản nháp, chờ duyệt (#35)
+Cập nhật: 03/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#35)
 
 Flow, checklist nghiệm thu và FR của nhóm Drift. Nguồn là kết quả grilling ở #13 và vòng đời việc ở #7. Mô hình dữ liệu và ràng buộc chung nằm ở [`SRS.md`](../SRS.md); mâu thuẫn thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md): Drift, Ngăn, Nháp, Keep / Let go, Trôi vào Drift, Số ngày bị hoãn. Test case: [`tests/drift.md`](../tests/drift.md).
 
@@ -375,9 +375,9 @@ Truy về: NT-DRIFT-08
 
 ## 7. Điểm suy ra khi viết
 
-Những điểm #13 chưa nói thẳng, được suy ra khi viết FR. Cần duyệt:
+Những điểm #13 chưa nói thẳng, được suy ra khi viết FR. Đã duyệt 03/12/2026 (#35):
 
-- **Thời điểm trôi không sớm hơn lần chạy trước** (FR-DRIFT-28). #13 chốt nhật ký ghi "thời điểm lẽ ra trôi". Khi một việc chỉ đủ điều kiện sau khi người dùng bỏ hạn chót hay đổi lịch làm việc, "thời điểm lẽ ra trôi" theo dữ liệu mới có thể rơi vào lúc người dùng còn thấy việc ở Cần xử lý. Chặn bằng mốc "lần chạy trước". App cần lưu thời điểm chạy gần nhất của bước trôi; nếu duyệt thì thêm vào SRS mục 2.
+- **Thời điểm trôi không sớm hơn lần chạy trước** (FR-DRIFT-28). #13 chốt nhật ký ghi "thời điểm lẽ ra trôi". Khi một việc chỉ đủ điều kiện sau khi người dùng bỏ hạn chót hay đổi lịch làm việc, "thời điểm lẽ ra trôi" theo dữ liệu mới có thể rơi vào lúc người dùng còn thấy việc ở Cần xử lý. Chặn bằng mốc "lần chạy trước". App lưu thời điểm chạy gần nhất của bước trôi (SRS mục 2.5).
 - **Việc chỉ trôi ở mốc đầu ngày.** Bỏ hạn chót hay đổi lịch làm việc giữa ngày không làm việc trôi ngay; việc trôi ở mốc đầu ngày kế tiếp.
 - **Ngày dự định nằm ngoài lịch làm việc** không được đếm; đếm bắt đầu từ ngày làm việc kế tiếp trong lịch.
 - **Keep "4 tuần" đếm theo tuần ISO:** Keep ở tuần W thì không hỏi ở W+1 tới W+3, hỏi lại từ W+4.

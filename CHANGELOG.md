@@ -2,6 +2,21 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-04 · Flow màn Hôm nay (#15)
+
+- Bỏ khu Cần xử lý. Việc dở và việc tới hạn chưa xếp hôm nay hiện ké ở đầu danh sách hôm nay; dữ liệu giữ nguyên nên mọi quy tắc của #7 vẫn đúng. Việc quá hạn có tag "Quá hạn". Không có thao tác hàng loạt trên giao diện. ADR-0015.
+- Màn Hôm nay:
+  - header `‹ Hôm nay ›` xem được ngày khác, có "Quay lại hôm nay" và bộ lọc channel;
+  - thanh tiến độ không có chữ số, đầy dần màu xanh lá;
+  - thanh thêm việc có tổng Kế hoạch / Thực tế của ngày;
+  - danh sách hai nhóm, kéo sắp trong nhóm, Alt+↑ ↓.
+- Hai thanh trái và phải đều thu gọn được.
+- Dòng việc mới cho mọi danh sách: bỏ vạch màu; ▶ chạy timer và mở Tập trung; ⏸ dừng và lưu bản ghi; hover hiện icon đặt ngày, Ưu tiên, mục tiêu.
+- Kế hoạch luôn có, mặc định 30 phút, tự lấy theo việc trùng tiêu đề; co kéo timebox thì Kế hoạch đổi theo.
+- Mỗi channel một màu từ bảng 12 màu, hiện ở dấu `#`; bỏ loại việc làm / việc đời sống; quản lý channel chuyển vào Cài đặt, bỏ popup Quản lý channel và tạo nhanh channel. ADR-0016; design theo ở #47.
+- Tab Lịch ở Hôm nay đi theo ngày đang xem, có menu Hiện lịch. Bảng và Lịch không có tab Hôm nay.
+- Ticket viết `features/hom-nay.md` và `tests/hom-nay.md`: #46.
+
 ## 2026-12-03 · Test case cho yêu cầu chung của SRS (#29)
 
 - Thêm `docs/product/tests/chung.md`: 24 test case `TC-SRS` (2 P1) cho PERF, A11Y, WIN, CLD-01/08/11, SAFE-04/05, PRIV, TEST; bảng truy vết mọi yêu cầu chung của SRS mục 3–5. GC-01 đến GC-13 để `tests/lich-google.md` (#19).

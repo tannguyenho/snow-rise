@@ -1,6 +1,6 @@
 # Test case nhóm Mục tiêu
 
-Cập nhật: 03/12/2026 · Trạng thái: bản nháp, chờ duyệt (#39)
+Cập nhật: 04/12/2026 · Trạng thái: bản nháp, chờ duyệt (#39), sửa theo #15
 
 Test case cho [`features/muc-tieu.md`](../features/muc-tieu.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Test case không ghi đồng hồ thì dùng "Đồng hồ: T3 08/12/2026 09:00". Lịch làm việc mặc định T2–T6, mốc đầu ngày 04:00.
 
@@ -60,7 +60,7 @@ Tạo mục tiêu nhanh, đúng channel và tuần bắt đầu.
 | Dạng | Chính |
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
-| Tiền điều kiện | MAU-TRONG, thêm channel "Gia đình" (việc đời sống) cuối danh sách |
+| Tiền điều kiện | MAU-TRONG, thêm channel "Gia đình" cuối danh sách |
 | Dữ liệu | Mục tiêu "Chuyển nhà" channel Gia đình, tạo 01/12. Mục tiêu "Ra mắt" channel Công việc, tạo 02/12 bằng popup Thêm mục tiêu |
 
 | # | Bước | Kết quả mong đợi |
@@ -68,9 +68,12 @@ Tạo mục tiêu nhanh, đúng channel và tuần bắt đầu.
 | 1 | Bấm "+ Mục tiêu", gõ "chuyen nha" | Chip Channel là Gia đình |
 | 2 | Xoá, gõ "Học Rust" | Chip Channel là Công việc (mục tiêu tạo gần nhất) |
 | 3 | Tự chọn Cá nhân, rồi gõ thêm thành "Chuyển nhà" | Chip vẫn là Cá nhân |
-| 4 | Mở dropdown Channel | Có các channel theo thứ tự, "Quản lý channel"; gõ "Học" ra "Tạo channel «Học»" |
+| 4 | Mở dropdown Channel | Có các channel theo thứ tự, mỗi channel có chấm màu; cuối dropdown là "Quản lý channel". Không có mục tạo channel nhanh |
+| 5 | Chọn "Quản lý channel" | Không hỏi gì. Popup Thêm mục tiêu đóng, không có mục tiêu mới. Cài đặt mở ở mục Channel |
+| 6 | Bấm Alt+← (hoặc nút lùi của chuột) | Về màn Hôm nay; popup Thêm mục tiêu mở lại, trống: không còn "Chuyển nhà", chip Channel về mặc định |
+| 7 | Esc. Bấm "Chuyển nhà" ở cột; trong popup chi tiết, mở dropdown Channel, chọn "Quản lý channel" | Không hỏi gì; popup chi tiết mục tiêu đóng; Cài đặt mở ở mục Channel |
 
-Ghi chú: hồ sơ chưa có mục tiêu nào thì channel là channel đầu danh sách (FR-MT-03, nhánh thứ ba); TC-MT-01 đi qua nhánh này.
+Ghi chú: hồ sơ chưa có mục tiêu nào thì channel là channel đầu danh sách (FR-MT-03, nhánh thứ ba); TC-MT-01 đi qua nhánh này. Bước 5–7: "Quản lý channel" không hỏi gì, nội dung đang viết bị xoá (#15).
 
 #### TC-MT-04 · Thêm từ tab khi đang xem tuần tương lai
 
@@ -206,17 +209,24 @@ Cột chỉ hiện mục tiêu đang theo đuổi, mỗi dòng gọn.
 
 | | |
 |---|---|
-| Truy về | FR-MT-11, FR-MT-10 |
+| Truy về | FR-MT-11, FR-MT-10, FR-MT-04 |
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | MAU-TRONG |
 | Dữ liệu | Thứ tự mục tiêu: M4 (Mới tạo, bắt đầu 30/11), M1 (Đang thực hiện, bắt đầu 07/12, có việc), M2 (Mới tạo, bắt đầu 14/12), M3 (Hoàn thành lúc T2 07/12 15:00, bắt đầu 30/11) |
+| Ghi chú | Xem ngày D: cột hiện mục tiêu bắt đầu không muộn hơn tuần chứa D, chưa hoàn thành hoặc hoàn thành vào hay sau ngày D; icon là trạng thái hiện tại (#15) |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Xem cột mục tiêu ở Hôm nay | M4 (vòng xám), M1 (vòng tím), rồi "+ Mục tiêu". Không có M2 (chưa tới tuần bắt đầu), không có M3 (hoàn thành hôm qua) |
 | 2 | Xem từng dòng | Chỉ có icon trạng thái và tiêu đề: không có thời gian, số đếm, channel hay vạch màu |
+| 3 | Xem bố cục màn Hôm nay, thu hẹp cửa sổ | Cột nằm bên trái body, cạnh phần ngày; rộng không đổi, không có nút thu gọn |
+| 4 | Bấm nhãn ngày ở header, chọn T2 14/12 | Cột: M4, M1, M2, rồi "+ Mục tiêu". Không có M3 |
+| 5 | Bấm "+ Mục tiêu", gõ "M5", Enter. Bấm M5 ở cột | M5 ở cuối cột, vòng xám. Popup chi tiết M5 có chip "Bắt đầu · tuần 14/12" (tuần chứa ngày đang xem) |
+| 6 | Esc. Bấm nhãn ngày, chọn T2 07/12 | Cột: M4, M1, M3 (check xanh: hoàn thành vào ngày đang xem). Không có M2, M5. Không có "+ Mục tiêu" (ngày đã qua) |
+| 7 | Bấm nhãn ngày, chọn T6 04/12 | Cột: M4, M3. M3 có check xanh, là trạng thái hiện tại dù ngày 04/12 M3 chưa hoàn thành. Không có M1 (bắt đầu 07/12). Không có "+ Mục tiêu" |
+| 8 | Bấm "Quay lại hôm nay" | Cột như bước 1; không có M5 (bắt đầu 14/12) |
 
 #### TC-MT-12 · Qua mốc đầu ngày
 
@@ -305,7 +315,7 @@ Mỗi tuần hiện những mục tiêu đang theo đuổi trong tuần đó.
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Mở tab Mục tiêu ở tuần 07/12, xem card M | Vạch màu việc làm, vòng tím, tiêu đề, tên channel Công việc, "04:30 · 03:05". Thân card: A, D; dưới là B mờ. Không có C (xong tuần trước). Không có nút thêm việc, không có số đếm hay thanh tiến độ |
+| 1 | Mở tab Mục tiêu ở tuần 07/12, xem card M | Vạch màu theo màu của channel Công việc, vòng tím, tiêu đề, tên channel Công việc, "04:30 · 03:05". Thân card: A, D; dưới là B mờ. Không có C (xong tuần trước). Không có nút thêm việc, không có số đếm hay thanh tiến độ |
 | 2 | Bấm ô xong của A | A xong, mờ, ở trên B; dòng A có Thực tế `--:--`. Không có toast. Tổng thành "04:30 · 03:35" (A được tính Kế hoạch 30p) |
 | 3 | Bấm icon trạng thái của M trên card | M Hoàn thành, check xanh; card vẫn ở tuần 07/12 |
 | 4 | Bấm tiêu đề M | Popup chi tiết M mở |
@@ -355,11 +365,11 @@ Dòng việc gọn, bấm vào từng phần đều có tác dụng.
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | MAU-TRONG |
-| Dữ liệu | Mục tiêu M bắt đầu 07/12, gắn theo thứ tự: A xếp T4 09/12, KH 30p; B xếp T4 16/12, KH 1g; C ở Tháng tới, KH 2g, bản ghi cũ 45p; D việc dở xếp T5 03/12, KH trống; E channel Cá nhân, xong T2 07/12, KH trống, bản ghi 1g20, Ưu tiên Gấp; G xong T5 03/12, KH 1g, chưa có bản ghi |
+| Dữ liệu | Mục tiêu M bắt đầu 07/12, gắn theo thứ tự: A xếp T4 09/12, KH 30p; B xếp T4 16/12, KH 1g; C ở Tháng tới, KH 2g, bản ghi cũ 45p; D việc dở xếp T5 03/12, KH 45p; E channel Cá nhân, xong T2 07/12, KH 30p, bản ghi 1g20, Ưu tiên Gấp; G xong T5 03/12, KH 1g, chưa có bản ghi |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Mở popup M | A: "T4", "00:30", "--:--". B: "16/12", "01:00", "--:--". C: "Tháng tới" (không có chữ "Lưu trữ"), "02:00", "00:45". D: "03/12", "--:--", "--:--". Nhóm đã xong, mờ, ở dưới: E "T2", "--:--", "01:20"; G "03/12", "01:00", "--:--". Mỗi việc trên một dòng; không dòng nào hiện channel, priority, hạn chót hay subtask |
+| 1 | Mở popup M | A: "T4", "00:30", "--:--". B: "16/12", "01:00", "--:--". C: "Tháng tới" (không có chữ "Lưu trữ"), "02:00", "00:45". D: "03/12", "00:45", "--:--". Nhóm đã xong, mờ, ở dưới: E "T2", "00:30", "01:20"; G "03/12", "01:00", "--:--". Mỗi việc trên một dòng; không dòng nào hiện channel, priority, hạn chót hay subtask |
 | 2 | Mở tab Mục tiêu, xem card M | Giống bước 1, trừ G: card không hiện việc xong ở tuần trước |
 
 #### TC-MT-20 · Bấm ô xong, ngày và tiêu đề trên dòng việc
@@ -439,12 +449,12 @@ Xem và sửa một mục tiêu.
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Bấm M ở cột | Header: vạch màu việc làm, chip Công việc, chip "Bắt đầu · tuần 07/12", icon lịch, ⋯, nút đóng; không có hạn chót. Body: vòng tím, tiêu đề, tổng KH, tổng TT, dòng A, "+ Thêm việc", ghi chú. Footer bảy ô T2–CN. Không có nút Lưu, không có nhật ký |
+| 1 | Bấm M ở cột | Header: vạch màu theo màu của channel Công việc, chip Công việc, chip "Bắt đầu · tuần 07/12", icon lịch, ⋯, nút đóng; không có hạn chót. Body: vòng tím, tiêu đề, tổng KH, tổng TT, dòng A, "+ Thêm việc", ghi chú. Footer bảy ô T2–CN. Không có nút Lưu, không có nhật ký |
 | 2 | Mở ⋯ | Chỉ có Xoá mục tiêu |
 | 3 | Sửa tiêu đề thành "Ra mắt bản thử", bấm ra ngoài | Lưu ngay; cột hiện "Ra mắt bản thử" |
 | 4 | Xoá hết tiêu đề, bấm ra ngoài | Tiêu đề về "Ra mắt bản thử" |
 | 5 | Gõ ghi chú "Bản thử nội bộ", chờ 1 giây, Esc, mở lại M | Ghi chú còn |
-| 6 | Đổi chip Channel sang Cá nhân | Vạch màu của M theo việc đời sống. A vẫn ở channel Công việc |
+| 6 | Đổi chip Channel sang Cá nhân | Vạch màu của M theo màu của channel Cá nhân. A vẫn ở channel Công việc |
 | 7 | Bấm ra ngoài ô nhập, Ctrl+Z | M về channel Công việc |
 
 #### TC-MT-24 · Chip Bắt đầu
@@ -559,8 +569,8 @@ Popup thay chỗ nhau, quay lại bằng nút lùi (ADR-0005).
 |---|---|---|
 | 1 | Mở popup M, bấm "+ Thêm việc" | Popup Thêm việc chồng lên, popup M vẫn ở dưới |
 | 2 | Gõ "Z", Esc, đồng ý bỏ | Chỉ popup Thêm việc đóng; popup M vẫn mở |
-| 3 | Bấm A. Trong A, mở dropdown Channel, chọn "Quản lý channel" | Popup Quản lý channel chồng lên A |
-| 4 | Esc | Chỉ Quản lý channel đóng; về A |
+| 3 | Bấm A. Trong A, mở dropdown Channel | Dropdown mở trên A; cuối dropdown là "Quản lý channel". Không có popup Quản lý channel |
+| 4 | Esc | Chỉ dropdown đóng; về A |
 
 ## 8. Thời gian của mục tiêu
 
@@ -575,13 +585,13 @@ Tổng thời gian luôn khớp với việc.
 | Ưu tiên | P1 |
 | Cách chạy | Unit |
 | Tiền điều kiện | MAU-TRONG |
-| Dữ liệu | Mục tiêu M gắn: A xong, KH 1g, bản ghi 1g20; B xong, KH 30p, chưa có bản ghi; C chưa xong, KH 2g, chưa có bản ghi; D chưa xong ở Nháp, KH 45p, bản ghi 15p; E ở thùng rác, KH 3g, bản ghi 1g; F chưa xong, KH trống, bản ghi 10p. Mục tiêu M2 chưa có việc |
+| Dữ liệu | Mục tiêu M gắn: A xong, KH 1g, bản ghi 1g20; B xong, KH 30p, chưa có bản ghi; C chưa xong, KH 2g, chưa có bản ghi; D chưa xong ở Nháp, KH 45p, bản ghi 15p; E ở thùng rác, KH 3g, bản ghi 1g; F chưa xong, KH 30p, bản ghi 10p. Mục tiêu M2 chưa có việc |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Tính tổng của M | KH "04:15" (A, B, C, D). TT "02:15" (A 1:20, B lấy KH 0:30, C 0, D 0:15, F 0:10). E không được tính |
-| 2 | Chuyển A vào thùng rác, tính lại | KH "03:15", TT "00:55" |
-| 3 | Thêm bốn việc chưa xong gắn M, mỗi việc KH 8g, tính lại | KH "35:15" |
+| 1 | Tính tổng của M | KH "04:45" (A, B, C, D, F). TT "02:15" (A 1:20, B lấy KH 0:30, C 0, D 0:15, F 0:10). E không được tính |
+| 2 | Chuyển A vào thùng rác, tính lại | KH "03:45", TT "00:55" |
+| 3 | Thêm bốn việc chưa xong gắn M, mỗi việc KH 8g, tính lại | KH "35:45" |
 | 4 | Tính tổng của M2 | KH "--:--", TT "--:--" |
 
 Ghi chú: "không lưu tổng" (CLD-10) kiểm ở `tests/chung.md` (#29), không kiểm bằng test Unit này.
@@ -634,12 +644,14 @@ Gắn việc và sắp thứ tự bằng kéo thả.
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | MAU-TRONG |
-| Dữ liệu | Mục tiêu M bắt đầu 07/12, gắn A (ngăn Nháp) và B (xếp 10/12) |
+| Dữ liệu | Mục tiêu M bắt đầu 07/12, gắn A (ngăn Nháp), B (xếp 10/12) và C (ngăn Nháp). Không gắn M: X xếp 08/12 chưa xong, H xong 08/12 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Ở Hôm nay, mở tab Mục tiêu, kéo A từ card M ra danh sách Hôm nay | A xếp 08/12, vẫn gắn M; dòng của A trong card hiện "T3" |
-| 2 | Mở màn Lưu trữ, mở tab Mục tiêu, kéo B từ card M vào ngăn Tháng tới | B ở Drift, ngăn Tháng tới, vẫn gắn M; dòng của B hiện "Tháng tới" |
+| 1 | Ở Hôm nay, mở tab Mục tiêu, kéo A từ card M thả lên trên X trong danh sách Hôm nay | A xếp 08/12, đứng ngay trên X trong nhóm chưa xong, vẫn gắn M; dòng của A trong card hiện "T3" |
+| 2 | Kéo C từ card M thả lên H (nhóm đã xong) | C xếp 08/12, chưa xong, nằm cuối nhóm chưa xong (sau X) |
+| 3 | Bấm nhãn ngày ở header, chọn T2 07/12. Kéo B từ card M vào danh sách | Con trỏ hiện dấu cấm; thả ra không có gì đổi. B vẫn xếp 10/12 |
+| 4 | Mở màn Lưu trữ, mở tab Mục tiêu, kéo B từ card M vào ngăn Tháng tới | B ở Drift, ngăn Tháng tới, vẫn gắn M; dòng của B hiện "Tháng tới" |
 
 #### TC-MT-34 · Đổi thứ tự mục tiêu khi có mục tiêu ẩn
 
@@ -741,7 +753,7 @@ Xoá không mất việc.
 
 Mục tiêu và việc có channel riêng.
 
-#### TC-MT-39 · Đổi loại, xoá channel của mục tiêu
+#### TC-MT-39 · Đổi màu, xoá channel của mục tiêu
 
 | | |
 |---|---|
@@ -749,12 +761,12 @@ Mục tiêu và việc có channel riêng.
 | Dạng | Chính |
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
-| Tiền điều kiện | MAU-TRONG, thêm channel "Gia đình" (việc đời sống) |
+| Tiền điều kiện | MAU-TRONG, thêm channel "Gia đình" |
 | Dữ liệu | Mục tiêu M channel Gia đình, bắt đầu 07/12, gắn A (channel Công việc) |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Mở Quản lý channel, đổi loại Gia đình sang việc làm | Vạch màu của M ở card và popup theo việc làm |
+| 1 | Mở Cài đặt › Channel, đổi màu của Gia đình sang một màu khác trong bảng | Vạch màu của M ở card và popup đổi theo màu mới |
 | 2 | Xoá channel Gia đình, chọn channel nhận là Cá nhân | M ở channel Cá nhân. A vẫn ở Công việc |
 | 3 | Mở popup M, đổi channel sang Công việc | A không đổi |
 
@@ -846,7 +858,7 @@ Quy tắc ngày giờ của nhóm có test Unit riêng (khuôn mục 5), ngoài 
 | FR-MT-01 | TC-MT-01 |
 | FR-MT-02 | TC-MT-01, TC-MT-02 |
 | FR-MT-03 | TC-MT-03 |
-| FR-MT-04 | TC-MT-01, TC-MT-04 |
+| FR-MT-04 | TC-MT-01, TC-MT-04, TC-MT-11 |
 | FR-MT-05 | TC-MT-05, TC-MT-26, TC-MT-40 |
 | FR-MT-06 | TC-MT-06, TC-MT-07, TC-MT-16 |
 | FR-MT-07 | TC-MT-08 |

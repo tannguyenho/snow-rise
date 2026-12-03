@@ -23,3 +23,5 @@ Chọn lần thật để mỗi lần là một việc như mọi việc khác: 
 - **Đổi ý sau này:** chuyển sang lần ảo hoặc đổi mốc 14 ngày thì phải viết lại bước sinh, bước dọn và các thao tác series, cùng test của nhóm Việc và các test xuyên nhóm liên quan (TC-XN-08, TC-XN-11).
 
 Chốt 02–03/12/2026 (nguồn: issue #12, Q14–Q20, Q51–Q53, Q55).
+
+Ghi chú 04/12/2026: thao tác "Đưa tất cả vào Drift" ở khu Cần xử lý đã bị bỏ cùng khu đó ([ADR-0015](0015-viec-do-va-viec-toi-han-hien-ke-trong-danh-sach-hom-nay.md)). Lần lặp vẫn không vào Drift qua mọi đường còn lại, kể cả thao tác hàng loạt của agent.

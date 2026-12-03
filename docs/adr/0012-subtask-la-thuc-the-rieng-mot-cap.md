@@ -17,3 +17,5 @@ Chọn vậy để **việc là thứ duy nhất được xếp vào ngày**. M�
 - Đổi subtask thành việc để sau 1.0. Khi làm thì cần một bước chuyển dữ liệu, vì subtask không có các trường của việc.
 
 Chốt 02/12/2026 (nguồn: issue #12, Q6, Q31).
+
+Ghi chú 04/12/2026: khu Cần xử lý đã được thay bằng danh sách hôm nay ([ADR-0015](0015-viec-do-va-viec-toi-han-hien-ke-trong-danh-sach-hom-nay.md)); lý do của ADR này không đổi.

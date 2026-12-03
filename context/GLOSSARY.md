@@ -84,7 +84,7 @@ Tuần mà một mục tiêu bắt đầu được theo đuổi; nhãn trên gia
 _Avoid_: ngày bắt đầu, start date, hạn chót (mục tiêu không có hạn chót)
 
 **Hạn chót**:
-Lúc việc cần xong: một thời điểm (ngày và giờ), hoặc chỉ một ngày làm việc. Khác ngày dự định: ngày dự định là ngày định làm, hạn chót là lúc phải xong. Việc chưa xong có hạn chót đã qua là **quá hạn**: không tự trôi vào Drift, hiện trong danh sách hôm nay kèm tag "Quá hạn" cho tới khi người dùng xếp vào hôm nay, xong, xoá hoặc đổi hạn chót (chốt 02/12/2026, #7; đổi chỗ hiện 04/12/2026, #15). Hạn chót có thể chỉ có ngày, không có giờ: khi đó việc thành quá hạn lúc hết ngày làm việc đó (chốt 02/12/2026, #12).
+Lúc việc cần xong: một thời điểm (ngày và giờ), hoặc chỉ một ngày làm việc. Khác ngày dự định: ngày dự định là ngày định làm, hạn chót là lúc phải xong. Việc chưa xong có hạn chót đã qua là **quá hạn**: không tự trôi vào Drift, và hiện ké trong danh sách hôm nay (chốt 02/12/2026, #7; đổi chỗ hiện 04/12/2026, #15). Hạn chót có thể chỉ có ngày, không có giờ: khi đó việc thành quá hạn lúc hết ngày làm việc đó (chốt 02/12/2026, #12).
 _Avoid_: due date, deadline (trong văn bản nghiệp vụ)
 
 **Nhật ký hoạt động**:
@@ -112,7 +112,7 @@ Hai lựa chọn cho từng việc trong Drift ở Weekly Settle. Keep giữ ngu
 _Avoid_: lưu trữ, bỏ qua
 
 **Việc dở**:
-Việc Đã xếp, chưa xong, có ngày dự định trước hôm nay. Không phải trạng thái riêng: hệ thống không tự đổi ngày dự định của nó (chốt 02/12/2026, #7, thay Rollover). Việc dở **hiện ké** trong danh sách hôm nay, không có dấu gì riêng (chốt 04/12/2026, #15).
+Việc Đã xếp, chưa xong, có ngày dự định trước hôm nay. Không phải trạng thái riêng: hệ thống không tự đổi ngày dự định của nó (chốt 02/12/2026, #7, thay Rollover). Việc dở **hiện ké** trong danh sách hôm nay (chốt 04/12/2026, #15).
 _Avoid_: Rollover, carry-over, việc trễ, việc quá hạn (quá hạn chỉ dùng cho hạn chót)
 
 **Danh sách hôm nay**:

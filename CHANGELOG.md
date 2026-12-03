@@ -2,6 +2,13 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-03 · Test case cho yêu cầu chung của SRS (#29)
+
+- Thêm `docs/product/tests/chung.md`: 24 test case `TC-SRS` (2 P1) cho PERF, A11Y, WIN, CLD-01/08/11, SAFE-04/05, PRIV, TEST; bảng truy vết mọi yêu cầu chung của SRS mục 3–5. GC-01 đến GC-13 để `tests/lich-google.md` (#19).
+- Cách đo hiệu năng: bản phát hành trên máy của người làm sản phẩm; mỗi phép đo 10 lần, đạt khi ít nhất 9 lần dưới ngưỡng; cuộn mượt là không khung hình nào quá 50 ms.
+- SRS thêm TEST-04: bản phát hành ghi log thời gian của các phép đo PERF, không có nội dung việc.
+- MAU-5NAM có thêm 1.000 việc ở Drift cho PERF-08.
+
 ## 2026-12-03 · Tài liệu nhóm Mục tiêu (#39)
 
 - Thêm `docs/product/features/muc-tieu.md`: phạm vi, thuộc tính, 13 flow, 11 dòng checklist `NT-MT`, 38 FR `FR-MT`, đều Bắt buộc. Mục 7 liệt kê 15 điểm suy ra chờ duyệt.

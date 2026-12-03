@@ -983,7 +983,7 @@ Sửa một lần không đụng series; thao tác series chỉ đổi các lầ
 
 | | |
 |---|---|
-| Truy về | FR-VIEC-53 |
+| Truy về | FR-VIEC-53, FR-VIEC-54 |
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
@@ -994,9 +994,11 @@ Sửa một lần không đụng series; thao tác series chỉ đổi các lầ
 |---|---|---|
 | 1 | Dời A sang T5 10/12 | Có toast với nút Hoàn tác. Timebox 14:00–15:00 bị gỡ |
 | 2 | Trong 6 giây, bấm Hoàn tác | A về 08/12; timebox 14:00–15:00 có lại; nhật ký của A có dòng hoàn tác |
-| 3 | Xong B, chờ 6 giây | Toast tự ẩn |
+| 3 | Dời B sang T5 10/12, chờ 6 giây | Toast tự ẩn |
 | 4 | Đổi Ưu tiên của A sang Gấp | Không có toast |
 | 5 | Tạo việc C bằng popup Thêm việc | Không có toast |
+| 6 | Xong A, rồi bỏ xong A | Không có toast nào (#14) |
+| 7 | Xong A. Bấm ra ngoài ô nhập, Ctrl+Z | A về chưa xong, ngày dự định như trước |
 
 #### TC-VIEC-56 · Ctrl+Z lùi nhiều thao tác, gồm tạo việc
 
@@ -1349,7 +1351,7 @@ Sửa một lần không đụng series; thao tác series chỉ đổi các lầ
 | FR-VIEC-51 | TC-VIEC-51, TC-VIEC-52 |
 | FR-VIEC-52 | TC-VIEC-53 |
 | FR-VIEC-53 | TC-VIEC-55 |
-| FR-VIEC-54 | TC-VIEC-56 |
+| FR-VIEC-54 | TC-VIEC-55, TC-VIEC-56 |
 | FR-VIEC-55 | TC-VIEC-57 |
 | FR-VIEC-56 | TC-VIEC-58 |
 | FR-VIEC-57 | TC-VIEC-59 |

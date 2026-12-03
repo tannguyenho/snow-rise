@@ -130,7 +130,7 @@ Việc vào **Nháp**, trừ khi người dùng tự chọn ngăn.
 - Chip Ngày trong Chi tiết việc: chọn một ngày.
 - Bấm ô xong: việc Hoàn thành, ngày dự định thành hôm nay (#7, FR-VIEC-18).
 
-Rời Drift thì việc mất ngăn, thời điểm vào ngăn và thời điểm Keep. Kéo, phím T và xong có toast Hoàn tác (viec.md mục 3.10). Nhật ký ghi ra khỏi Drift (viec.md mục 3.11).
+Rời Drift thì việc mất ngăn, thời điểm vào ngăn và thời điểm Keep. Kéo và phím T có toast Hoàn tác; xong không có toast, Ctrl+Z hoàn tác được (viec.md mục 3.10). Nhật ký ghi ra khỏi Drift (viec.md mục 3.11).
 
 ### 3.8 Lọc
 
@@ -304,7 +304,7 @@ Truy về: NT-DRIFT-03
 
 ### Ra khỏi Drift
 
-**FR-DRIFT-17** Việc rời Drift khi được kéo vào một ngày (tab Hôm nay, tab Lịch, vùng chính của Hôm nay, Bảng, Lịch), bấm T, chọn một ngày ở chip Ngày, hoặc bấm xong. Kéo, T và xong có toast Hoàn tác. Nhật ký ghi việc ra khỏi Drift.
+**FR-DRIFT-17** Việc rời Drift khi được kéo vào một ngày (tab Hôm nay, tab Lịch, vùng chính của Hôm nay, Bảng, Lịch), bấm T, chọn một ngày ở chip Ngày, hoặc bấm xong. Kéo và T có toast Hoàn tác; xong không có toast, Ctrl+Z hoàn tác được (#14). Nhật ký ghi việc ra khỏi Drift.
 Truy về: NT-DRIFT-05
 
 ### Lọc

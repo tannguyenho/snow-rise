@@ -124,7 +124,7 @@ Mục tiêu chỉ hoàn thành khi người dùng tự bấm.
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Xong A ở Hôm nay | M Đang thực hiện |
-| 2 | Xong B | M vẫn Đang thực hiện, vòng tím. Chỉ có toast xong việc của B; không có toast hay thông báo nào về mục tiêu |
+| 2 | Xong B | M vẫn Đang thực hiện, vòng tím. Không có toast hay thông báo nào, cả về việc lẫn về mục tiêu |
 
 Ghi chú: ADR-0004; thay quy tắc "tự hoàn thành khi mọi việc xong" của #6.
 
@@ -306,7 +306,7 @@ Mỗi tuần hiện những mục tiêu đang theo đuổi trong tuần đó.
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Mở tab Mục tiêu ở tuần 07/12, xem card M | Vạch màu việc làm, vòng tím, tiêu đề, tên channel Công việc, "04:30 · 03:05". Thân card: A, D; dưới là B mờ. Không có C (xong tuần trước). Không có nút thêm việc, không có số đếm hay thanh tiến độ |
-| 2 | Bấm ô xong của A | A xong, mờ, ở trên B; dòng A có Thực tế `--:--`. Có toast Hoàn tác. Tổng thành "04:30 · 03:35" (A được tính Kế hoạch 30p) |
+| 2 | Bấm ô xong của A | A xong, mờ, ở trên B; dòng A có Thực tế `--:--`. Không có toast. Tổng thành "04:30 · 03:35" (A được tính Kế hoạch 30p) |
 | 3 | Bấm icon trạng thái của M trên card | M Hoàn thành, check xanh; card vẫn ở tuần 07/12 |
 | 4 | Bấm tiêu đề M | Popup chi tiết M mở |
 
@@ -380,7 +380,7 @@ Dòng việc gọn, bấm vào từng phần đều có tác dụng.
 | 3 | Bấm "Tháng tới" của C, chọn hôm nay | C rời Drift, xếp 08/12; dòng hiện "T3" |
 | 4 | Bấm "T2" của E | Không có menu nào mở |
 | 5 | Bấm "14/12" của F | Menu không có lựa chọn Lưu trữ |
-| 6 | Esc. Bấm ô xong của A | A xong, có toast Hoàn tác |
+| 6 | Esc. Bấm ô xong của A | A xong, không có toast. Bấm ra ngoài ô nhập, Ctrl+Z thì A về chưa xong |
 | 7 | Bấm tiêu đề A | Chi tiết việc của A mở, thay chỗ popup M (TC-MT-28) |
 
 #### TC-MT-21 · Thứ tự việc trong mục tiêu

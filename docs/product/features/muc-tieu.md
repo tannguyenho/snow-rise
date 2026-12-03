@@ -1,6 +1,6 @@
 # Nhóm Mục tiêu
 
-Cập nhật: 03/12/2026 · Trạng thái: bản nháp, chờ duyệt (#39)
+Cập nhật: 03/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#39)
 
 Flow, checklist nghiệm thu và FR của nhóm Mục tiêu. Nguồn là kết quả grilling ở #14, [ADR-0004](../../adr/0004-muc-tieu-hoan-thanh-bang-tay-theo-tuan.md) và [ADR-0005](../../adr/0005-popup-viec-va-muc-tieu-thay-cho-nhau.md). Mô hình dữ liệu và ràng buộc chung nằm ở [`SRS.md`](../SRS.md); mâu thuẫn thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md): Mục tiêu, Tuần bắt đầu, Thời gian thực tế, Tuần. Test case: [`tests/muc-tieu.md`](../tests/muc-tieu.md).
 
@@ -147,7 +147,7 @@ Dùng cho card ở tab Mục tiêu và popup chi tiết mục tiêu. Khác dòng
 - **Kế hoạch, Thực tế:** dạng `HH:MM`, chưa có thì `--:--`. Thực tế là tổng bản ghi thời gian của việc, kể cả việc đang ở Drift (vì bản ghi cũ vẫn được cộng vào tổng của mục tiêu). Việc đã xong mà chưa có bản ghi thì dòng hiện `--:--`, dù tổng của mục tiêu tính Kế hoạch của nó (mục 3.8); vì vậy cộng các dòng không nhất thiết ra tổng.
 - Không hiện channel, priority, hạn chót, subtask.
 - **Bấm:**
-  - ô xong: xong hoặc bỏ xong như ở mọi chỗ (FR-VIEC-18), có toast Hoàn tác;
+  - ô xong: xong hoặc bỏ xong như ở mọi chỗ (FR-VIEC-18), không có toast, Ctrl+Z hoàn tác được;
   - tiêu đề: mở Chi tiết việc (trong popup mục tiêu thì thay chỗ, mục 3.7);
   - ngày: mở đúng menu của chip Ngày trong Chi tiết việc (FR-VIEC-12): chọn ngày để xếp, chọn Lưu trữ hoặc một ngăn để cho vào Drift; việc ở Drift chọn ngày thì ra khỏi Drift. Việc Hoàn thành thì ngày không bấm được (FR-VIEC-19). Lần lặp không có lựa chọn Lưu trữ (FR-VIEC-44).
 - **Thứ tự:** mỗi mục tiêu có một thứ tự riêng cho việc của nó, khác thứ tự trong ngày hay trong ngăn, dùng chung giữa card và popup.
@@ -353,7 +353,7 @@ Truy về: NT-MT-04
 **FR-MT-19** Dòng việc trong card và popup mục tiêu nằm trên một dòng: ô xong, tiêu đề, ngày, Kế hoạch, Thực tế; không có channel. Ngày là thứ ("T4") nếu ngày dự định thuộc tuần hiện tại, "dd/mm" nếu thuộc tuần khác, tên ngăn nếu việc ở Drift. Kế hoạch và Thực tế dạng `HH:MM`, `--:--` khi trống; Thực tế là tổng bản ghi thời gian, kể cả với việc ở Drift. Việc đã xong chưa có bản ghi thì dòng hiện Thực tế `--:--`, dù tổng của mục tiêu tính Kế hoạch của nó.
 Truy về: NT-MT-05
 
-**FR-MT-20** Trên dòng việc: bấm ô xong thì xong hoặc bỏ xong như FR-VIEC-18, có toast Hoàn tác; bấm tiêu đề thì mở Chi tiết việc; bấm ngày thì mở menu chip Ngày như FR-VIEC-12. Việc Hoàn thành không bấm được ngày; lần lặp không có lựa chọn Lưu trữ.
+**FR-MT-20** Trên dòng việc: bấm ô xong thì xong hoặc bỏ xong như FR-VIEC-18, không có toast, Ctrl+Z hoàn tác được; bấm tiêu đề thì mở Chi tiết việc; bấm ngày thì mở menu chip Ngày như FR-VIEC-12. Việc Hoàn thành không bấm được ngày; lần lặp không có lựa chọn Lưu trữ.
 Truy về: NT-MT-05
 
 **FR-MT-21** Mỗi mục tiêu có một thứ tự riêng cho việc của nó, dùng chung giữa card và popup. Nhóm chưa xong ở trên, kéo sắp được; việc vừa gắn, việc bỏ xong và lần lặp vừa sinh vào cuối nhóm. Nhóm đã xong ở dưới, mờ, mới xong ở trên, không kéo được. Đổi thứ tự không ghi nhật ký; Ctrl+Z hoàn tác được.
@@ -442,7 +442,7 @@ Truy về: NT-MT-07
 
 ## 7. Điểm suy ra khi viết
 
-Những điểm #14 chưa nói thẳng, được suy ra khi viết FR hoặc khi sửa theo review độc lập. Chờ duyệt:
+Những điểm #14 chưa nói thẳng, được suy ra khi viết FR hoặc khi sửa theo review độc lập. Đã duyệt 03/12/2026 (#39), giữ nguyên cách chọn channel theo tiêu đề mục tiêu:
 
 - **Channel tự chọn của mục tiêu** (FR-MT-03) dựa trên tiêu đề của mục tiêu khác, rồi mục tiêu tạo gần nhất; không dựa trên tiêu đề việc.
 - **Esc ở popup Thêm mục tiêu** hỏi "Bỏ mục tiêu đang viết?" như popup Thêm việc.

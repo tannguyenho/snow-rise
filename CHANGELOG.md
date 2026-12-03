@@ -12,6 +12,8 @@ Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi c
   - Đầu card có tên channel. Popup hiện mọi việc đã xong.
   - Làm rõ khi nào gắn việc mở lại mục tiêu. Thêm ba test Unit cho quy tắc ngày giờ.
   - SRS thêm quan hệ Mục tiêu–Series, tuần bắt đầu là ngày thuần, Hoàn tác cho mục tiêu.
+- Xong và bỏ xong một việc không còn toast ở mọi chỗ, chỉ Ctrl+Z (theo Q3 của #14, thay quyết định ở #12): sửa viec.md mục 3.10, FR-VIEC-53, 54, FR-DRIFT-17, TC-VIEC-55, TC-DRIFT-18, các test của Mục tiêu.
+- Duyệt điểm suy ra của `features/muc-tieu.md` mục 7.
 
 ## 2026-12-03 · Flow nhóm Mục tiêu (#14)
 

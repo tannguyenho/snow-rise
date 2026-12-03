@@ -65,8 +65,9 @@ Tiêu đề lớn ________________________________________
 | Lịch, sau khi kéo một khoảng giờ | Ngày đó; chip Ngày kèm giờ; Kế hoạch = độ dài khoảng kéo; lưu thì tạo timebox |
 | Màn hoặc tab Lưu trữ, nút "+ Thêm việc" | Drift, ngăn Nháp |
 | Nút + của một ngăn ở Lưu trữ | Drift, ngăn đó (#13) |
-| Popup chi tiết mục tiêu | Drift; gắn sẵn mục tiêu đó |
-| Cửa sổ Thêm việc nhanh | Drift |
+| Màn Lưu trữ, phím N | Drift, ngăn Nháp |
+| Popup chi tiết mục tiêu | Drift, ngăn Nháp; gắn sẵn mục tiêu đó |
+| Cửa sổ Thêm việc nhanh | Drift, ngăn Nháp |
 | Chỗ khác (ví dụ phím N ở màn Tập trung) | Hôm nay |
 
 **Channel tự chọn:**
@@ -93,7 +94,7 @@ Người dùng đã tự chọn channel trong popup đang mở thì app không c
 ### 3.2 Thêm việc nhanh
 
 1. Người dùng bấm phím tắt toàn cục (mặc định Ctrl+Alt+N) hoặc chọn "Thêm việc nhanh" ở menu khay, khi app đang mở, thu nhỏ hay ẩn ở khay.
-2. Cửa sổ Thêm việc nhanh hiện popup Thêm việc, chip Ngày là Drift.
+2. Cửa sổ Thêm việc nhanh hiện popup Thêm việc, chip Ngày là "Lưu trữ · Nháp".
 3. Enter: việc được lưu, cửa sổ đóng, app giữ nguyên trạng thái trước đó (ẩn thì vẫn ẩn), không có toast. Esc: huỷ như mục 3.1.
 
 - Phím đổi được ở Cài đặt › Windows. Phím bị app khác chiếm thì báo và cho chọn phím khác (WIN-05, #20).
@@ -126,7 +127,7 @@ Tạo việc · 14:14   (lịch sử chỉnh sửa, không có tiêu đề mục
 - **Kế hoạch:** bấm thì mở dropdown thời lượng. **Thực tế:** bấm thì mở dropdown thực tế (mục 3.6).
 - **Timebox:** giờ của timebox hiện trong chip ngày dự định, ví dụ "Th 4, 09/12 · 09:00–10:30".
 - **Hạn chót:** chọn ngày, giờ tuỳ chọn. Chọn được ngày đã qua. Hạn chót sớm hơn ngày dự định thì vẫn lưu, kèm cảnh báo nhẹ "Hạn chót trước ngày dự định".
-- **Ngày dự định:** ô chọn ngày không cho chọn ngày đã qua; có lựa chọn Drift kèm sáu ngăn (chọn "Drift" mà không chọn ngăn thì vào Nháp). Việc ở Drift thì chip hiện "Lưu trữ · <ngăn>" (#13). Việc Hoàn thành thì chip ngày không đổi được.
+- **Ngày dự định:** ô chọn ngày không cho chọn ngày đã qua; có lựa chọn "Lưu trữ" (Drift) kèm sáu ngăn (chọn "Lưu trữ" mà không chọn ngăn thì vào Nháp). Việc ở Drift thì chip hiện "Lưu trữ · <ngăn>" (#13). Việc Hoàn thành thì chip ngày không đổi được.
 - **Ghi chú:** link được tự nhận ra, bấm thì mở trình duyệt mặc định.
 - **Trong thùng rác:** popup mở ở chế độ chỉ đọc, chỉ có nút Khôi phục và đóng.
 

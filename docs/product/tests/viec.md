@@ -43,7 +43,7 @@ Popup Thêm việc giống nhau ở mọi chỗ, chỉ giá trị mặc định 
 |---|---|---|
 | 1 | Ở màn Bảng, bấm thêm việc ở cột T5 10/12 | Chip Ngày là 10/12 |
 | 2 | Esc. Bấm thêm việc ở cột T2 07/12 | Chip Ngày là hôm nay 08/12 |
-| 3 | Esc. Mở popup chi tiết mục tiêu M, bấm thêm việc | Chip Ngày là Drift, chip Mục tiêu là M |
+| 3 | Esc. Mở popup chi tiết mục tiêu M, bấm thêm việc | Chip Ngày là "Lưu trữ · Nháp", chip Mục tiêu là M |
 | 4 | Mở dropdown Mục tiêu | Có M và lựa chọn bỏ chọn; không có H |
 | 5 | Esc hai lần. Mở màn Tập trung, bấm N | Chip Ngày là hôm nay, Mục tiêu trống |
 
@@ -114,7 +114,7 @@ Thêm việc khi app đang ẩn, bằng phím tắt toàn cục hoặc menu khay
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Bấm Ctrl+Alt+N | Cửa sổ Thêm việc nhanh hiện popup Thêm việc, chip Ngày là Drift. Cửa sổ chính không mở |
+| 1 | Bấm Ctrl+Alt+N | Cửa sổ Thêm việc nhanh hiện popup Thêm việc, chip Ngày là "Lưu trữ · Nháp". Cửa sổ chính không mở |
 | 2 | Gõ "Gửi hợp đồng", Enter | Cửa sổ đóng. Không có toast. Cửa sổ chính vẫn ẩn |
 | 3 | Bấm chuột phải icon khay, chọn mục Thêm việc nhanh, gõ "Mua mực in", Enter | Giống bước 1–2 |
 | 4 | Mở app, mở màn Lưu trữ | Có cả hai việc trong ngăn Nháp, Ưu tiên Trung bình. Nhật ký của mỗi việc ghi nguồn Thêm việc nhanh |
@@ -228,7 +228,7 @@ Priority, Kế hoạch, hạn chót và ngày dự định.
 |---|---|---|
 | 1 | Mở chi tiết A, đặt hạn chót T4 09/12, không giờ | Lưu được; popup hiện cảnh báo nhẹ hạn chót trước ngày dự định |
 | 2 | Đặt hạn chót T2 07/12 17:00 | Lưu được; A quá hạn ngay; dòng việc A hiện hạn chót bằng màu nhấn nhẹ, không gạch đỏ |
-| 3 | Mở ô chọn ngày dự định | Các ngày trước 08/12 không chọn được; có lựa chọn Drift |
+| 3 | Mở ô chọn ngày dự định | Các ngày trước 08/12 không chọn được; có lựa chọn Lưu trữ kèm sáu ngăn |
 | 4 | Chọn Drift | A ở Drift, ngày dự định trống |
 
 ## 4. Chi tiết việc

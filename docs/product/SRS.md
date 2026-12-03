@@ -92,7 +92,7 @@ Mọi thực thể có `id` (UUIDv7), `created_at`, `updated_at`; thực thể x
 
 | Thực thể | Thuộc tính chính | Ghi chú |
 |---|---|---|
-| **Hồ sơ** | Cài đặt của hồ sơ (mục 2.4) | Đúng một bản ghi mỗi máy |
+| **Hồ sơ** | Cài đặt của hồ sơ (mục 2.4); thời điểm chạy gần nhất của bước trôi vào Drift (dữ liệu hệ thống, không hiện ở giao diện) | Đúng một bản ghi mỗi máy |
 | **Channel** | tên, loại (việc làm / việc đời sống), thứ tự | App tạo sẵn "Công việc" (việc làm) và "Cá nhân" (việc đời sống) |
 | **Mục tiêu** | tiêu đề, trạng thái (Mới tạo / Đang thực hiện / Hoàn thành), thời điểm hoàn thành | Quy tắc chuyển trạng thái: #14 |
 | **Việc** | tiêu đề, ghi chú, channel (đúng một), mục tiêu (không hoặc một), thời lượng dự kiến, priority (luôn có, mặc định Trung bình), hạn chót (thời điểm nếu có giờ, ngày nếu chỉ có ngày), trạng thái (Đã xếp / Drift / Hoàn thành / Đã xoá), ngày dự định (trống khi ở Drift), ngăn (chỉ khi ở Drift, mặc định Nháp), thời điểm vào ngăn, thời điểm Keep gần nhất, thứ tự trong danh sách, thời điểm hoàn thành, trạng thái trước khi xoá (gồm ngăn) | Ngăn, thời điểm vào ngăn và thời điểm Keep dùng để chọn việc hỏi Keep / Let go ở Weekly Settle (#13). Instance có thêm series và ngày gốc; instance tách khỏi series thì bỏ liên kết series, ngày gốc thành ngày ngoại lệ. Instance không bao giờ ở trạng thái Drift: logic nghiệp vụ từ chối mọi đường chuyển (kéo, agent, đưa tất cả vào Drift) (#12). Khôi phục từ thùng rác dùng "trạng thái trước khi xoá" |
@@ -160,7 +160,7 @@ Tính lại mỗi khi cần, không lưu thành cột (CLD-10):
 - Thời gian thực tế của một việc (tổng bản ghi thời gian).
 - Mọi số tổng kết và tóm tắt ngày, tuần.
 
-Trôi vào Drift thì khác: đó là thay đổi trạng thái thật, được lưu và ghi nhật ký (CLD-09). Việc chỉ trôi ở một mốc đầu ngày. Dòng nhật ký mang thời điểm trôi: mốc muộn hơn giữa mốc đầu ngày ngay sau ngày thứ 4 của số ngày bị hoãn và mốc đầu ngày đầu tiên sau lần chạy trước của bước trôi, không phải lúc app chạy bước trôi; `updated_at` vẫn theo đồng hồ máy (CLD-07, #13). Để tính được, app lưu thời điểm chạy gần nhất của bước trôi; đây là dữ liệu hệ thống của hồ sơ, không hiện ở giao diện (#35).
+Trôi vào Drift thì khác: đó là thay đổi trạng thái thật, được lưu và ghi nhật ký (CLD-09). Việc chỉ trôi ở một mốc đầu ngày. Dòng nhật ký mang thời điểm trôi: mốc muộn hơn giữa mốc đầu ngày ngay sau ngày thứ 4 của số ngày bị hoãn và mốc đầu ngày đầu tiên sau lần chạy trước của bước trôi, không phải lúc app chạy bước trôi; `updated_at` vẫn theo đồng hồ máy (CLD-07, #13). Để tính được, app lưu thời điểm chạy gần nhất của bước trôi ở Hồ sơ (mục 2.2); giá trị này được lưu, không thuộc danh sách suy ra ở trên (#35).
 
 ## 3. Ràng buộc sẵn sàng cloud
 

@@ -160,7 +160,7 @@ Rời Drift thì việc mất ngăn, thời điểm vào ngăn và thời điể
   | F, D | Không có tác dụng với việc ở Drift, ở mọi chỗ |
 
   Ô xong trên dòng việc vẫn bấm được.
-- **Màn Tập trung** không cho chọn việc ở Drift.
+- **Màn Tập trung** không cho chọn việc ở Drift. Dòng việc của việc ở Drift không có nút "Tập trung" (PRD mục 6.1), ở mọi chỗ.
 - **Hạn chót:** việc ở Drift có hạn chót hôm nay hoặc đã qua thì vẫn ở Drift và hiện thêm ở Cần xử lý (#15); chữ hạn chót đổi sang màu nhấn nhẹ khi quá hạn. Không có gì tự xảy ra.
 - **Ngoài Lưu trữ** (Tìm kiếm, Chi tiết mục tiêu, Cần xử lý), dòng việc hiện nhãn "Lưu trữ · <ngăn>" thay cho ngày dự định (FR-VIEC-69).
 
@@ -175,7 +175,7 @@ Rời Drift thì việc mất ngăn, thời điểm vào ngăn và thời điể
 
 Không có ngoại lệ nào khác: việc vừa có bản ghi thời gian, vừa xong subtask hay đang chạy timer vẫn trôi.
 
-**Số ngày bị hoãn** đếm các ngày nằm trong lịch làm việc **hiện tại**, từ ngày dự định tới hôm qua, kể cả ngày dự định nếu nó nằm trong lịch. Đổi ngày dự định thì đếm lại. Đổi lịch làm việc thì đếm lại cho cả những ngày đã qua.
+**Số ngày bị hoãn** đếm các ngày nằm trong lịch làm việc **hiện tại**, từ ngày dự định tới hôm qua, kể cả ngày dự định nếu nó nằm trong lịch. Đổi ngày dự định thì đếm lại. Đổi lịch làm việc thì đếm lại cho cả những ngày đã qua; việc đã trôi trước đó không quay ra lại.
 
 | Lịch làm việc | Ngày dự định | Bốn ngày được đếm | Trôi lúc |
 |---|---|---|---|
@@ -184,7 +184,7 @@ Không có ngoại lệ nào khác: việc vừa có bản ghi thời gian, vừ
 | T2–T6 | T7 12/12 (ngoài lịch) | T2 14/12, T3, T4, T5 17/12 | T6 18/12 04:00 |
 | Cả tuần | T5 10/12 | T5, T6, T7, CN | T2 14/12 04:00 |
 
-**Bước trôi** chạy khi mở app và ở mỗi mốc đầu ngày khi app đang chạy, kể cả lúc ở khay. Nó chuyển mọi việc đủ điều kiện vào **cuối Nháp**:
+**Bước trôi** chạy khi mở app và ở mỗi mốc đầu ngày khi app đang chạy, kể cả lúc ở khay. Nó chuyển vào **cuối Nháp** mọi việc đủ điều kiện có thời điểm trôi (xem dưới) không muộn hơn hiện tại. Việc có thời điểm trôi còn ở phía trước thì chờ tới mốc đó, nên việc chỉ trôi ở một mốc đầu ngày:
 
 - Nhiều việc trôi cùng lúc thì xếp theo ngày dự định cũ (cũ trước), rồi theo thứ tự cũ trong ngày.
 - Timebox chưa diễn ra bị gỡ; timer đang chạy dừng và lưu bản ghi thời gian (FR-VIEC-20, 21).
@@ -196,7 +196,9 @@ Không có ngoại lệ nào khác: việc vừa có bản ghi thời gian, vừ
 - mốc đầu ngày ngay sau ngày thứ 4 của số ngày bị hoãn;
 - mốc đầu ngày đầu tiên sau lần chạy trước của bước trôi.
 
-Nhờ mốc thứ hai, nhật ký không bao giờ ghi một thời điểm mà lúc đó người dùng còn thấy việc ở Cần xử lý. Ví dụ: người dùng bỏ hạn chót đã qua của một việc dở lúc T2 14/12 10:00, thì việc trôi ở mốc T3 15/12 04:00, không phải lúc 10:00 hay một mốc trước đó. App tắt nhiều ngày thì mốc thứ nhất là mốc muộn hơn, nên nhật ký ghi đúng lúc lẽ ra việc trôi (TC-XN-08).
+Chưa có lần chạy trước (hồ sơ mới, hoặc vừa nhập dữ liệu thay thế toàn bộ) thì chỉ dùng mốc thứ nhất.
+
+Nhờ mốc thứ hai, nhật ký không bao giờ ghi một thời điểm mà lúc đó người dùng còn thấy việc ở Cần xử lý. Ví dụ: người dùng bỏ hạn chót đã qua của một việc dở lúc T2 14/12 10:00, thì việc trôi ở mốc T3 15/12 04:00, không phải lúc 10:00 hay một mốc trước đó; thoát app rồi mở lại lúc 15:00 cùng ngày cũng không làm việc trôi sớm hơn. App tắt nhiều ngày thì mốc thứ nhất là mốc muộn hơn, nên nhật ký ghi đúng lúc lẽ ra việc trôi (TC-XN-08).
 
 Nhật ký ghi "Trôi vào Lưu trữ", tác nhân hệ thống. `updated_at` của việc vẫn theo đồng hồ máy (CLD-07).
 
@@ -207,8 +209,9 @@ Thẻ và luồng của nhịp do #18 chốt; tool MCP do #24. Nhóm này chốt
 **Morning Rise:**
 
 - Việc ứng viên của thẻ kế hoạch ngày: việc dở, việc ở ngăn **Nháp** và ngăn **1–2 tuần tới**. Không lấy các ngăn xa hơn.
-- Ý nghĩ mới agent ghi thành việc thì vào Nháp ngay. Thẻ kèm một ngăn agent đề xuất cho từng việc mới; người dùng duyệt thì việc chuyển sang ngăn đó, không duyệt thì việc ở lại Nháp.
-- Tool tạo việc nhận tham số ngăn, mặc định Nháp (#24).
+- Ý nghĩ mới agent ghi thành việc thì vào Nháp ngay.
+
+**Agent tạo việc vào Drift** (ở Morning Rise hay bất kỳ lúc nào): việc vào Nháp ngay; agent đề xuất luôn một ngăn trên thẻ; người dùng duyệt thì việc chuyển sang ngăn đó, không duyệt thì việc ở lại Nháp. Tool tạo việc nhận tham số ngăn, mặc định Nháp (#24).
 
 **Weekly Settle, bước Keep / Let go:**
 
@@ -326,7 +329,7 @@ Truy về: NT-DRIFT-06
 **FR-DRIFT-23** Ở màn Lưu trữ: ↑ ↓ đi xuyên các ngăn đang mở, bỏ qua ngăn thu gọn; T đưa việc vào hôm nay; N thêm việc vào Nháp; Space không có tác dụng. Ở mọi chỗ, F và D không có tác dụng với việc ở Drift. Ô xong trên dòng việc vẫn bấm được. Ctrl+D tạo bản sao ngay dưới bản gốc, cùng ngăn.
 Truy về: NT-DRIFT-06
 
-**FR-DRIFT-24** Màn Tập trung không cho chọn một việc ở Drift để làm.
+**FR-DRIFT-24** Màn Tập trung không cho chọn một việc ở Drift để làm. Dòng việc của việc ở Drift không có nút "Tập trung".
 Truy về: NT-DRIFT-06
 
 **FR-DRIFT-25** Việc ở Drift có hạn chót hôm nay hoặc đã qua vẫn ở Drift, đúng ngăn và vị trí, và hiện thêm ở Cần xử lý. Hạn chót đã qua chỉ đổi màu chữ sang màu nhấn nhẹ; không có thay đổi nào tự xảy ra.
@@ -334,13 +337,13 @@ Truy về: NT-DRIFT-06
 
 ### Trôi vào Drift
 
-**FR-DRIFT-26** Một việc đủ điều kiện trôi khi: là việc dở; đã hết ngày thứ 4 của số ngày bị hoãn (đếm theo lịch làm việc hiện tại, kể cả ngày dự định nếu nó nằm trong lịch, đếm lại khi đổi ngày dự định); không có hạn chót đã qua; không phải instance. Không có ngoại lệ cho việc có hoạt động gần đây.
+**FR-DRIFT-26** Một việc đủ điều kiện trôi khi: là việc dở; đã hết ngày thứ 4 của số ngày bị hoãn (đếm theo lịch làm việc hiện tại, kể cả ngày dự định nếu nó nằm trong lịch, đếm lại khi đổi ngày dự định); không có hạn chót đã qua; không phải instance. Không có ngoại lệ cho việc có hoạt động gần đây. Đổi lịch làm việc không đưa việc đã trôi ra khỏi Drift.
 Truy về: NT-DRIFT-07
 
-**FR-DRIFT-27** Bước trôi chạy khi mở app và ở mỗi mốc đầu ngày khi app đang chạy, kể cả ở khay. Nó chuyển mọi việc đủ điều kiện vào cuối Nháp, xếp theo ngày dự định cũ rồi thứ tự cũ. Chạy lại cho cùng kết quả (CLD-09).
+**FR-DRIFT-27** Bước trôi chạy khi mở app và ở mỗi mốc đầu ngày khi app đang chạy, kể cả ở khay. Nó chuyển vào cuối Nháp mọi việc đủ điều kiện có thời điểm trôi (FR-DRIFT-28) không muộn hơn hiện tại, nên việc chỉ trôi ở một mốc đầu ngày; xếp theo ngày dự định cũ rồi thứ tự cũ. Chạy lại cho cùng kết quả (CLD-09).
 Truy về: NT-DRIFT-07
 
-**FR-DRIFT-28** Mỗi việc trôi có một dòng nhật ký "Trôi vào Lưu trữ", tác nhân hệ thống, với thời điểm là mốc muộn hơn giữa mốc đầu ngày ngay sau ngày thứ 4 của số ngày bị hoãn và mốc đầu ngày đầu tiên sau lần chạy trước của bước trôi. Không có thông báo, không có toast, không hoàn tác được. Timebox chưa diễn ra bị gỡ; timer đang chạy dừng và lưu bản ghi.
+**FR-DRIFT-28** Mỗi việc trôi có một dòng nhật ký "Trôi vào Lưu trữ", tác nhân hệ thống, với thời điểm là mốc muộn hơn giữa mốc đầu ngày ngay sau ngày thứ 4 của số ngày bị hoãn và mốc đầu ngày đầu tiên sau lần chạy trước của bước trôi; chưa có lần chạy trước thì chỉ dùng mốc thứ nhất. Không có thông báo, không có toast, không hoàn tác được. Timebox chưa diễn ra bị gỡ; timer đang chạy dừng và lưu bản ghi.
 Truy về: NT-DRIFT-07
 
 ### Nhịp
@@ -357,7 +360,7 @@ Truy về: NT-DRIFT-08
 **FR-DRIFT-32** Bước xếp Nháp vào ngăn của Weekly Settle liệt kê mọi việc ở Nháp kèm một ngăn agent đề xuất; người dùng giữ, đổi ngăn, giữ ở Nháp hoặc Let go từng việc. Trước khi áp dụng, dữ liệu không đổi. Áp dụng một lần, có Hoàn tác; nhật ký ghi tác nhân agent. Bước bỏ qua được.
 Truy về: NT-DRIFT-08
 
-**FR-DRIFT-33** Việc agent tạo ở Morning Rise vào Nháp ngay. Thẻ kèm ngăn agent đề xuất cho từng việc mới; duyệt thì việc vào cuối ngăn đó, không duyệt thì việc ở lại Nháp. Tool tạo việc nhận tham số ngăn, mặc định Nháp (#24).
+**FR-DRIFT-33** Việc agent tạo vào Drift, ở Morning Rise hay bất kỳ lúc nào, vào Nháp ngay. Thẻ kèm ngăn agent đề xuất cho từng việc mới; duyệt thì việc vào cuối ngăn đó, không duyệt thì việc ở lại Nháp. Tool tạo việc nhận tham số ngăn, mặc định Nháp (#24).
 Truy về: NT-DRIFT-08
 
 ## 6. Truy vết checklist → FR

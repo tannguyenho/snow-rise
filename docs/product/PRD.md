@@ -214,7 +214,7 @@ Dòng không ghi mức là **bắt buộc**.
   - Tab **Agent** ẩn khi chưa cài hoặc chưa đăng nhập Claude Code.
   - Hôm nay có thành tab ở thanh bên của Bảng và Lịch hay không: chờ #15, #16.
 - Thanh bên thu gọn được thành một dải icon tab, mặc định mở. Trạng thái đóng/mở là cài đặt của máy. Quy tắc cho cửa sổ hẹp do design chốt.
-- Mục tiêu không có màn riêng: nó nằm trong thanh bên, để kéo việc vào một ngày được từ mọi màn.
+- Mục tiêu không có màn riêng: nó là một tab trong thanh bên của Hôm nay, Bảng, Lịch và Lưu trữ.
 
 ### 5.2 Popup
 
@@ -269,7 +269,7 @@ Dialog xác nhận, menu và toast không liệt kê ở đây; chúng nằm tro
 | Hôm nay | Xếp việc vào một ngày từ màn Lưu trữ | Danh sách việc của một ngày, mặc định hôm nay; nút ‹ › và ô chọn ngày; thả việc vào thì việc có ngày đó, đúng chỗ thả. Ngày đã qua không nhận việc thả vào | Có việc; ngày trống; đang xem ngày khác hôm nay. Chi tiết: #13; Bảng và Lịch có tab này không: chờ #15, #16 | **Vào:** thanh bên ở Lưu trữ. **Ra:** popup việc |
 | Lịch | Thấy giờ trong ngày cạnh danh sách việc | Lịch một ngày, mặc định hôm nay; ở màn Lưu trữ có nút ‹ › và ô chọn ngày, thả việc vào một giờ thì tạo timebox (#13). Còn lại chờ #15, #16 | Chờ #15, #16 | **Vào:** thanh bên ở Hôm nay, Bảng, Lưu trữ. **Ra:** popup việc |
 | Mục tiêu | Quản lý mục tiêu | Mọi mục tiêu, kể cả đã hoàn thành; tạo mục tiêu | Có mục tiêu; chưa có mục tiêu. Chi tiết chờ #14 | **Vào:** thanh bên. **Ra:** popup chi tiết mục tiêu |
-| Lưu trữ (Drift) | Kéo việc chưa xếp ngày vào một ngày | Bản gọn của màn Lưu trữ: sáu ngăn thu gọn được, bộ lọc, kéo đổi chỗ, nút + của ngăn. Trạng thái thu gọn dùng chung với màn Lưu trữ | Như màn Lưu trữ. Chi tiết: #13 | **Vào:** thanh bên ở Hôm nay, Bảng, Lịch. **Ra:** popup chi tiết việc; kéo việc vào vùng chính |
+| Lưu trữ (Drift) | Kéo việc chưa xếp ngày vào một ngày | Bản gọn của màn Lưu trữ: sáu ngăn thu gọn được, bộ lọc, nút "+ Thêm việc", nút + của ngăn, kéo đổi chỗ. Trạng thái thu gọn và bộ lọc dùng chung với màn Lưu trữ | Như màn Lưu trữ. Chi tiết: #13 | **Vào:** thanh bên ở Hôm nay, Bảng, Lịch. **Ra:** popup chi tiết việc; kéo việc vào vùng chính |
 | Tìm kiếm | Tìm việc | Ô tìm theo tiêu đề (không phân biệt hoa thường và dấu); lọc channel, ưu tiên, ngày; nút "Ẩn việc đã xong"; tối đa 50 kết quả | Chưa gõ, chưa lọc; có kết quả; không có kết quả | **Vào:** thanh bên, Ctrl+F. **Ra:** popup chi tiết việc |
 | Agent | Lập kế hoạch cùng agent | Khung chat, nút bắt đầu từng nhịp, thẻ duyệt, nút nhỏ hiện quota và context window | Ẩn (chưa cài hoặc chưa đăng nhập Claude Code); sẵn sàng; đang chạy; mất đăng nhập khi đang dùng (tab vẫn hiện, báo lỗi kèm hướng dẫn). Chi tiết chờ #18 | **Vào:** thanh bên, toast nhắc nhịp. **Ra:** áp dụng thẻ, Hoàn tác |
 

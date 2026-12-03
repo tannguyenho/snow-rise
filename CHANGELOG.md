@@ -2,6 +2,13 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-03 · Sửa tài liệu nhóm Drift sau review
+
+- Ghi rõ vào FR-DRIFT-27, 28: việc chỉ trôi ở một mốc đầu ngày, kể cả khi mở lại app trong ngày; chưa có lần chạy trước thì chỉ dùng mốc sau ngày thứ 4. Thêm TC-DRIFT-42; TC-DRIFT-34 thêm bước mở lại app.
+- Đổi lịch làm việc không đưa việc đã trôi ra khỏi Drift. Dòng việc ở Drift không có nút Tập trung. Agent tạo việc vào Drift lúc nào cũng đề xuất ngăn.
+- Chip Ngày ở viec.md, tests/viec.md ghi "Lưu trữ · Nháp"; bảng ngày mặc định thêm phím N ở màn Lưu trữ. PRD: tab Lưu trữ có nút "+ Thêm việc", bộ lọc dùng chung. SRS: thời điểm chạy gần nhất của bước trôi thuộc Hồ sơ.
+- Sửa số ngày đếm ở TC-DRIFT-30, điền kết quả mong đợi còn trống, thêm FR-DRIFT-27 vào TC-XN-06. tests/drift.md có 42 test case.
+
 ## 2026-12-03 · Tài liệu nhóm Drift (#35)
 
 - Thêm `docs/product/features/drift.md`: phạm vi, sáu ngăn, 11 flow, 8 dòng checklist `NT-DRIFT`, 33 FR `FR-DRIFT`, đều Bắt buộc.
@@ -14,7 +21,7 @@ Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi c
 - Drift chia thành sáu ngăn: Nháp, 1–2 tuần tới, Tháng tới, Quý tới, Năm tới, Một ngày nào đó. Ngăn chỉ ghi ý định, không gắn ngày, không tự chuyển. Việc vào Drift thì vào Nháp, trừ khi người dùng tự chọn ngăn.
 - Lưu trữ thành màn riêng trên thanh trái (Ctrl+5), có lọc channel và Priority, nút + của từng ngăn, kéo để đổi chỗ và đổi ngăn. Không có số đếm, không giới hạn số việc (PERF-08), dữ liệu vẫn một file SQLite.
 - Nguyên tắc thanh bên: mỗi màn hiện bản gọn của các màn khác, không lặp lại chính nó. Màn Lưu trữ có tab Hôm nay và Lịch, đổi được ngày, thả việc vào để xếp ngày hoặc tạo timebox.
-- Việc trong Drift không có Bắt đầu và Thực tế; phím F, D và Space không có tác dụng ở đó. Sửa FR-VIEC-12, 13, 27, 69 và bảng phím.
+- Việc trong Drift không có Bắt đầu và Thực tế; phím F, D và Space không có tác dụng ở đó. Sửa FR-VIEC-12, 13, 27, 44, 69 và bảng phím.
 - Weekly Settle chỉ hỏi Keep / Let go việc ở các ngăn ngoài Nháp; Keep không hỏi lại trong 4 tuần. Thêm bước xếp Nháp vào ngăn theo đề xuất của agent. Morning Rise lấy ứng viên từ Nháp và 1–2 tuần tới.
 - Trôi vào Drift ghi nhật ký theo thời điểm lẽ ra việc trôi, không miễn cho việc vừa có hoạt động. Số ngày bị hoãn tính theo lịch làm việc hiện tại.
 - Glossary thêm **Ngăn**, **Nháp**; sửa Drift, Keep / Let go, Trôi vào Drift. Ticket viết `features/drift.md` và `tests/drift.md`: #35.

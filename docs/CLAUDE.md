@@ -10,6 +10,7 @@ Tài liệu và quyết định của cả dự án.
 | `product/features/<nhóm>.md` | Flow, checklist nghiệm thu `NT-<NHÓM>-xx` và FR `FR-<NHÓM>-xx` của một nhóm tính năng. Hiện có: `viec.md`, `drift.md`, `muc-tieu.md` | Viết code hay test case cho một nhóm; cần biết một tính năng chạy thế nào |
 | `product/tests/<nhóm>.md` | Test case `TC-<NHÓM>-xx` của một nhóm, kèm bảng truy vết FR → test case. Hiện có: `viec.md`, `drift.md`, `muc-tieu.md` | Viết hoặc chạy test cho một nhóm |
 | `product/tests/khuon.md` | Khuôn test case: mã TC, các trường, ưu tiên P1/P2, cách chạy, mặc định môi trường, bộ dữ liệu mẫu, agent giả | Viết hoặc review test case; trước khi tạo `tests/<nhóm>.md` |
+| `product/tests/chung.md` | Test case `TC-SRS-xx` cho yêu cầu chung của SRS (PERF, A11Y, WIN, CLD, SAFE, PRIV, TEST), cách đo hiệu năng, bảng truy vết mọi yêu cầu chung | Đo hiệu năng; kiểm một yêu cầu chung của SRS đã có test case chưa |
 | `product/tests/xuyen-nhom.md` | Test case xuyên nhóm `TC-XN-xx`: mở lần đầu, trọn ngày, trọn tuần, mở lại sau nhiều ngày, qua mốc đầu ngày, đổi timezone, an toàn dữ liệu | Viết FR của một nhóm (cập nhật "chờ #xx" ở đây); kiểm chỗ các nhóm nối nhau |
 | `agents/issue-tracker.md` | Cách thao tác GitHub Issues qua `gh` | Tạo, đọc, gắn label, đóng issue |
 | `agents/triage-labels.md` | Năm vai trò triage và label tương ứng | Gắn label triage |

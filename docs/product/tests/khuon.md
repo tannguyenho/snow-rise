@@ -144,7 +144,7 @@ Bộ dữ liệu mẫu là một file xuất JSON (CLD-13), nạp bằng chính 
 |---|---|---|
 | **MAU-TRONG** | Hồ sơ vừa xong onboarding: hai channel "Công việc" và "Cá nhân", chưa có việc | Test bắt đầu từ trạng thái sạch |
 | **MAU-TUAN** | Một tuần dùng bình thường trong tuần tham chiếu: 3–4 channel cả hai loại; 2 mục tiêu (một Đang thực hiện, một Hoàn thành); việc ở đủ bốn trạng thái; việc dở; việc có hạn chót; một series hằng ngày và một series hằng tuần; timebox; bản ghi thời gian; việc trong thùng rác | Phần lớn test case |
-| **MAU-5NAM** | Khoảng 20.000 việc trải trên 5 năm, kèm series, bản ghi thời gian và nhật ký tương ứng | PERF-06 |
+| **MAU-5NAM** | Khoảng 20.000 việc trải trên 5 năm, kèm series, bản ghi thời gian và nhật ký tương ứng; trong đó 1.000 việc ở Drift, rải đủ sáu ngăn | PERF-06, PERF-08 |
 
 Test case cần dữ liệu khác thì ghi "MAU-TUAN, thêm: …" ở Tiền điều kiện. Một bộ dữ liệu mới được dùng ở từ ba test case trở lên thì thêm vào bảng này.
 

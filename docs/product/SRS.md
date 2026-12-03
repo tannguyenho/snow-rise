@@ -276,6 +276,7 @@ Cần để viết và chạy test theo [`tests/khuon.md`](tests/khuon.md) (#10)
 - **TEST-01** Logic nghiệp vụ lấy thời điểm hiện tại và timezone từ một nguồn đồng hồ truyền vào, không gọi thẳng đồng hồ hệ thống. Nhờ vậy test Unit và Tích hợp đặt được bất kỳ thời điểm nào.
 - **TEST-02** Có một bản build test, không phát hành, cho phép đặt và cho chạy đồng hồ giả, đặt timezone giả, nạp bộ dữ liệu mẫu. Bản phát hành không có các cửa này.
 - **TEST-03** Đường dẫn tới lệnh `claude` thay được trong bản build test, để test dùng agent giả trả về kịch bản dựng sẵn thay cho Claude Code.
+- **TEST-04** Bản phát hành ghi vào log thời gian của các phép đo PERF-01 đến PERF-04 và PERF-08, tính từ lúc nhận thao tác tới khung hình đầu tiên hiện kết quả. Log chỉ có tên phép đo và số mili giây, không có nội dung việc (SAFE-04). Cách đo ở [`tests/chung.md`](tests/chung.md) (#29).
 
 ## 6. Tích hợp Google Calendar
 
@@ -346,3 +347,4 @@ Nguồn: kết quả issue #11, [ADR-0003](../adr/0003-ket-noi-google-calendar-t
 | Agent qua Claude Code | ADR-0002 |
 | Quy ước mã, kiểu lưu hạn chót, tuần, phân loại cài đặt, Windows, NFR | #9 |
 | Mã test case, khả năng kiểm thử | #10 |
+| Cách đo hiệu năng, log thời gian (TEST-04) | #29 |

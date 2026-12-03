@@ -15,7 +15,7 @@ Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ c
 | Thuộc nhóm này | Thuộc nhóm khác |
 |---|---|
 | Thuộc tính và trạng thái của mục tiêu | Thuộc tính việc, popup Thêm việc, Chi tiết việc, dropdown Mục tiêu, menu ⋯ Đặt mục tiêu: [`viec.md`](viec.md) |
-| Nội dung, vị trí và kích thước cột mục tiêu ở Hôm nay | Phần còn lại của màn Hôm nay: #15, FR ở `hom-nay.md` (#46) |
+| Nội dung, vị trí và kích thước cột mục tiêu ở Hôm nay | Phần còn lại của màn Hôm nay: [`hom-nay.md`](hom-nay.md) |
 | Tab Mục tiêu theo tuần, card mục tiêu | Quy tắc thả việc vào vùng chính của Bảng, Lịch: #16 |
 | Popup Thêm mục tiêu, popup Chi tiết mục tiêu, điều hướng việc ↔ mục tiêu | Ngăn và vào Drift: [`drift.md`](drift.md) |
 | Tổng thời gian và Thực tế theo ngày của mục tiêu | Bản ghi thời gian, timer: #17 |

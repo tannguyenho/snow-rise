@@ -22,13 +22,13 @@ Dấu `-` nối loại với vai trò; dấu `_` nối mức độ và trạng t
 | Phần | Bắt buộc | Giá trị |
 |---|---|---|
 | Loại | Có | `bg` (nền) · `object` (chữ và icon, cùng một màu) · `border` (viền, đường kẻ) |
-| -vai trò | Có | `-layer-1` → `-layer-4`, `-brand-primary`, `-brand-secondary`, `-selected`, `-disabled`, `-inverse`, `-hover`, `-focus`, `-skeleton`, `-overlay`, `-onbrand`, `-placeholder`, `-error`, `-warning`, `-success`, `-information`, `-info` (chỉ cho border), `-channel-{màu}`, `-priority-{mức}` |
+| -vai trò | Có | `-layer-1` → `-layer-4`, `-brand-primary`, `-brand-secondary`, `-selected`, `-disabled`, `-inverse`, `-hover`, `-focus`, `-skeleton`, `-overlay`, `-onbrand`, `-placeholder`, `-error`, `-warning`, `-success`, `-information`, `-info` (chỉ cho border), `-channel-{loại}`, `-priority-{mức}` |
 | _mức độ | Không, bỏ trống là mặc định | `_subtle`, `_strong` |
 | _trạng thái | Không, bỏ trống là mặc định | `_hover` (di chuột), `_press` (đang nhấn chuột), `_active` (đang bật / đang mở, ví dụ nút đang mở menu) |
 
-Vai trò `-channel-{màu}` dành cho 12 màu phân loại task + `none` (red, orange, amber, lime, grass, jade, cyan, blue, indigo, violet, plum, pink, none).
+Vai trò `-channel-{loại}` dành cho 2 loại channel: `work` (việc làm, Alpenglow) và `life` (việc đời sống, Gold). Màu theo loại channel, không theo từng channel.
 
-Vai trò `-priority-{mức}` dành cho 4 mức Priority: `urgent` (Gấp), `high` (Cao), `normal` (Trung bình), `low` (Thấp).
+Vai trò `-priority-{mức}` dành cho 4 mức Priority: `urgent` (Gấp), `high` (Cao), `normal` (Trung bình, màu trung tính), `low` (Thấp). Không có mức "chưa có".
 
 ## Chọn theo vai trò, không chọn mã màu
 

@@ -1,4 +1,4 @@
-nhiều khoảng trắng, ít màu, nhấn đúng chỗ.
+Snow Rise điềm tĩnh: nhiều khoảng trắng, ít màu, nhấn đúng chỗ.
 
 Doc này nói **dùng gì, ở đâu**. Kiến trúc và cách tạo token màu: `DESIGN-TOKEN-RULE.md`. Cách dựng page và component (template, Snowflake, tầng component): `TEMPLATE-RULE.md`, `MAIN-COMPONENT-RULE.md`, `SNOWFLAKE-RULE.md`.
 
@@ -33,10 +33,11 @@ Page và component dùng thẳng token ngữ nghĩa; không dùng bảng gốc h
 | Thành công | Xanh lá (Green) | bg-success, bg-success_subtle, object-success | ✓ hoàn thành, thanh tiến độ ngày | |
 | Cảnh báo | Hổ phách (Amber) | bg-warning, bg-warning_subtle, object-warning | "Dời n ngày", due sắp tới, khối lượng sắp chạm ngưỡng, xung đột timebox | |
 | Nguy hiểm | Đỏ (Red) | bg-error (_hover, _press, _subtle, _subtle_hover), object-error, border-error | Quá tải, quá hạn, lỗi, nút xoá | |
-| Priority | Gấp Red · Cao Orange · Trung bình Amber · Thấp Blue | object-priority-urgent, -high, -normal, -low | Icon cờ Priority; nhãn mức đang chọn trong menu Priority; nhãn trên chip Priority đã có mức | Nền, viền, nút; nhãn mức chưa chọn trong menu; nền, viền, dấu × của chip; chip chưa có mức ("Ưu tiên") |
+| Priority | Gấp Red · Cao Orange · Thấp Blue. Trung bình dùng màu trung tính (object-priority-normal trỏ Gray 12) | object-priority-urgent, -high, -normal, -low | Icon cờ Priority; nhãn mức đang chọn trong menu Priority; nhãn trên chip Priority | Nền, viền, nút; nhãn mức chưa chọn trong menu; nền, viền của chip |
 | Trung tính | Xám (Gray), 12 bậc | bg-layer-*, bg-hover*, bg-selected*, bg-inverse*, object-*, border-* trung tính | Nền, chữ, viền; đang chọn, focus; task Kế hoạch; chờ đồng bộ; mọi thứ không có tên ở các dòng trên | |
 
 - **Cam dùng ít.** Một màn thường chỉ có một nút brand và (nếu có) cột hôm nay mang cam. Trước khi chốt màn, đếm chỗ có cam: quá hai là gần như chắc chắn sai. Màu Priority không đếm vào số này.
+- **Priority luôn có một mức** (mặc định Trung bình). Chip và menu Priority không có trạng thái "chưa có mức", menu có đúng bốn mức, không có "Bỏ chọn" hay dấu ×. Dòng việc chỉ hiện priority khác Trung bình (#12).
 - **Màu không bao giờ là dấu hiệu duy nhất.** Quá tải, quá hạn, do AI làm, đang chọn luôn kèm icon, chữ hoặc hình dạng. Màu Priority luôn đi kèm cờ Bold + tên mức (trong menu thêm ✓).
 - **Không dùng màu info.** Token info đã bỏ; thông tin trung tính (banner offline, toast thường) dùng xám + màu nhấn.
 - **Viền trạng thái chỉ có** border-error và border-brand-primary. Cảnh báo / thành công cần viền thì dùng border-default_strong + icon.
@@ -69,11 +70,12 @@ Ngoại lệ: viền control (ô nhập, Checkbox, Radio, Toggle) dùng bậc 9 
 
 ### Màu channel
 
-12 màu + "chưa phân loại": red, orange, amber, lime, grass, jade, cyan, blue, indigo, violet, plum, pink, none (xám).
+Màu của việc theo **loại** channel, không theo từng channel: việc làm là Alpenglow (hồng, `work`), việc đời sống là Gold (vàng, `life`). Channel không có màu riêng và không có channel "chưa phân loại" (glossary, #12).
 
-Mỗi màu: chấm, chữ, viền ở bậc 11 (bg-channel-{màu}, object-channel-{màu}, border-channel-{màu}); nền nhạt bậc 3 (_subtle); hover / nhấn bậc 4 / 5 (_subtle_hover, _subtle_press).
+Mỗi loại: vạch, chấm, chữ, viền ở bậc 11 (bg-channel-{loại}, object-channel-{loại}, border-channel-{loại}); nền nhạt bậc 3 (_subtle); hover / nhấn bậc 4 / 5 (_subtle_hover, _subtle_press). Mã hex của hai họ màu chưa có [cần chốt].
 
-- **Card, ô soạn, bộ lọc:** chấm màu + "#tên", không tô nền đặc (red, orange, amber còn trùng sắc với nguy hiểm, nhấn, cảnh báo).
+- **Dòng việc:** vạch màu theo loại channel, kèm tên channel khi có.
+- **Card, ô soạn, bộ lọc:** chấm màu + "#tên", không tô nền đặc. Hai channel cùng loại có cùng màu, nên tên channel là thứ phân biệt chúng.
 - **Lịch:** block timebox nền _subtle, viền trái border-channel cùng màu; hover / nhấn đậm lên một / hai bậc cùng màu.
 - **Badge giờ timebox trên card:** màu channel của task, không dùng cam.
 
@@ -103,7 +105,7 @@ Mọi thứ bấm được có Hover, Press, và Disabled nếu tắt được. 
 | Mục danh sách đang chọn (NavItem, Chip) | bg-selected_hover | — |
 | Nguy hiểm dạng ghost (danger-ghost, menu item xoá) | bg-error_subtle | bg-error_subtle_hover |
 | Ngày hôm nay (DatePicker) | bg-brand-primary_subtle_hover | — |
-| Block timebox trên lịch | bg-channel-{màu}_subtle_hover (event: bg-hover) | bg-channel-{màu}_subtle_press (event: bg-hover_press) |
+| Block timebox trên lịch | bg-channel-{loại}_subtle_hover (event: bg-hover) | bg-channel-{loại}_subtle_press (event: bg-hover_press) |
 | Checkbox / Radio / Toggle chưa chọn | Viền border-default_strong_hover | Nền bg-hover_press (Toggle: bg-layer-4_press) |
 | Nút kéo của thanh kéo | Vòng 4 px border-default_subtle | Vòng border-default_subtle_press |
 | Ô nhập (TextField, TextArea, Select, NumberInput, TimeInput, SearchInput, ô soạn task, DayThemeRow) | Viền border-default_strong → border-default_strong_hover | — |
@@ -194,7 +196,7 @@ Một khái niệm một icon, ở mọi màn. Bảng là đề xuất ban đầ
 
 ## Bố cục
 
-Bản 1.0 chỉ có app Windows: thiết kế ở Desktop 2k (≥ 1441) và Desktop F (811–1440). Không vẽ Tablet, Mobile. Quy tắc cửa sổ hẹp (panel trượt, sidebar thu): **Product Context**.
+Bản 1.0 chỉ có app Windows: thiết kế ở Desktop 2k (≥ 1441) và Desktop F (811–1440). Không vẽ Tablet, Mobile. Quy tắc cửa sổ hẹp (panel trượt, sidebar thu): chưa có [cần chốt].
 
 ## Chuyển động
 

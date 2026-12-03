@@ -4,60 +4,71 @@ Toàn bộ design token của Snow Rise. Kiến trúc ba tầng, cách đặt t�
 
 Alias trỏ một chiều: semantic → brand hoặc primitive; brand → primitive hoặc mã hex; primitive → mã hex. Chế độ tối đổi ở tầng primitive; tầng semantic giữ nguyên alias.
 
-Ô ghi `?` là giá trị chưa có trong tài liệu của repo: đối chiếu với theme trên Subframe rồi điền, không đoán.
+Giá trị lấy từ theme Default trên Subframe ngày 02/12/2026. Ô ghi `?` là thông tin theme không có: hỏi PO, không đoán.
 
 ## Màu
 
 ### Tầng 1 · Primitive
 
-Thang Radix, mỗi họ 12 bậc (`Gray 1` … `Gray 12`).
+Thang Radix, mỗi họ 12 bậc (`Gray 1` … `Gray 12`). Mã hex xếp theo bậc 1 → 12. Bậc 9 không có giá trị tối riêng nên dùng chung mã sáng.
 
-| Họ màu | Dùng làm | Mã hex sáng / tối |
-|---|---|---|
-| Gray | Trung tính: nền, chữ, viền, đang chọn | ? |
-| Red | Nguy hiểm; Priority Gấp; channel red | ? |
-| Orange | Priority Cao; channel orange | ? |
-| Amber | Cảnh báo; Priority Trung bình; channel amber | ? |
-| Green | Thành công | ? |
-| Blue | Priority Thấp; channel blue | ? |
-| Lime, Grass, Jade, Cyan, Indigo, Violet, Plum, Pink | Channel cùng tên | ? |
-| Black A (alpha) | Lớp phủ; `Black A7` = đen 32% ở chế độ sáng, 60% ở chế độ tối | ? |
+| Họ màu | Dùng làm | Sáng (1 → 12) | Tối (1 → 12) |
+|---|---|---|---|
+| Gray | Trung tính: nền, chữ, viền, đang chọn | #fcfcfc #f9f9f9 #f0f0f0 #e8e8e8 #e0e0e0 #d9d9d9 #cecece #bbbbbb #8d8d8d #838383 #646464 #202020 | #111111 #191919 #222222 #2a2a2a #313131 #3a3a3a #484848 #606060 #6e6e6e #7b7b7b #b4b4b4 #eeeeee |
+| Red | Nguy hiểm; Priority Gấp | #fffcfc #fff7f7 #feebec #ffdbdc #ffcdce #fdbdbe #f4a9aa #eb8e90 #e5484d #dc3e42 #ce2c31 #641723 | #191111 #201314 #3b1219 #500f1c #611623 #72232d #8c333a #b54548 #e5484d #ec5d5e #ff9592 #ffd1d9 |
+| Orange | Priority Cao | #fefcfb #fff7ed #ffefd6 #ffdfb5 #ffd19a #ffc182 #f5ae73 #ec9455 #f76b15 #ef5f00 #cc4e00 #582d1d | #17120e #1e160f #331e0b #462100 #562800 #66350c #7e451d #a35829 #f76b15 #ff801f #ffa057 #ffe0c2 |
+| Amber | Cảnh báo | #fefdfb #fefbe9 #fff7c2 #ffee9c #fbe577 #f3d673 #e9c162 #e2a336 #ffc53d #ffba18 #ab6400 #4f3422 | #16120c #1d180f #302008 #3f2700 #4d3000 #5c3d05 #714f19 #8f6424 #ffc53d #ffd60a #ffca16 #ffe7b3 |
+| Green | Thành công | #fbfefc #f4fbf6 #e6f6eb #d6f1df #c4e8d1 #adddc0 #8eceaa #5bb98b #30a46c #2b9a66 #218358 #193b2d | #0e1512 #121b17 #132d21 #113b29 #174933 #20573e #28684a #2f7c57 #30a46c #33b074 #3dd68c #b1f1cb |
+| Blue | Priority Thấp | #fbfdff #f4faff #e6f4fe #d5efff #c2e5ff #acd8fc #8ec8f6 #5eb1ef #0090ff #0588f0 #0d74ce #113264 | #0d1520 #111927 #0d2847 #003362 #004074 #104d87 #205d9e #2870bd #0090ff #3b9eff #70b8ff #c2e6ff |
+| Lime | Chưa dùng | #fcfdfa #f8faf3 #eef6d6 #e2f0bd #d3e7a6 #c2da91 #abc978 #8db654 #bdee63 #b0e64c #5c7c2f #37401c | #11130c #151a10 #1f2917 #29371d #334423 #3d522a #496231 #577538 #bdee63 #d4ff70 #bde56c #e3f7ba |
+| Grass | Chưa dùng | #fbfefb #f5fbf5 #e9f6e9 #daf1db #c9e8ca #b2ddb5 #94ce9a #65ba74 #46a758 #3e9b4f #2a7e3b #203c25 | #0e1511 #141a15 #1b2a1e #1d3a24 #25482d #2d5736 #366740 #3e7949 #46a758 #53b365 #71d083 #c2f0c2 |
+| Jade | Chưa dùng | #fbfefd #f4fbf7 #e6f7ed #d6f1e3 #c3e9d7 #acdec8 #8bceb6 #56ba9f #29a383 #26997b #208368 #1d3b31 | #0d1512 #121c18 #0f2e22 #0b3b2c #114837 #1b5745 #246854 #2a7e68 #29a383 #27b08b #1fd8a4 #adf0d4 |
+| Cyan | Chưa dùng | #fafdfe #f2fafb #def7f9 #caf1f6 #b5e9f0 #9ddde7 #7dcedc #3db9cf #00a2c7 #0797b9 #107d98 #0d3c48 | #0b161a #101b20 #082c36 #003848 #004558 #045468 #12677e #11809c #00a2c7 #23afd0 #4ccce6 #b6ecf7 |
+| Indigo | Chưa dùng | #fdfdfe #f7f9ff #edf2fe #e1e9ff #d2deff #c1d0ff #abbdf9 #8da4ef #3e63dd #3358d4 #3a5bc7 #1f2d5c | #11131f #141726 #182449 #1d2e62 #253974 #304384 #3a4f97 #435db1 #3e63dd #5472e4 #9eb1ff #d6e1ff |
+| Violet | Chưa dùng | #fdfcfe #faf8ff #f4f0fe #ebe4ff #e1d9ff #d4cafe #c2b5f5 #aa99ec #6e56cf #654dc4 #6550b9 #2f265f | #14121f #1b1525 #291f43 #33255b #3c2e69 #473876 #56468b #6958ad #6e56cf #7d66d9 #baa7ff #e2ddfe |
+| Plum | Chưa dùng | #fefcff #fdf7fd #fbebfb #f7def8 #f2d1f3 #e9c2ec #deade3 #cf91d8 #ab4aba #a144af #953ea3 #53195d | #181118 #201320 #351a35 #451d47 #512454 #5e3061 #734079 #92549c #ab4aba #b658c4 #e796f3 #f4d4f4 |
+| Pink | Chưa dùng | #fffcfe #fef7fb #fee9f5 #fbdcef #f6cee7 #efbfdd #e7acd0 #dd93c2 #d6409f #cf3897 #c2298a #651249 | #191117 #21121d #37172f #4b143d #591c47 #692955 #833869 #a84885 #d6409f #de51a8 #ff8dcc #fdd1ea |
+| Alpenglow | Channel loại việc làm (hồng) | ? | ? |
+| Gold | Channel loại việc đời sống (vàng) | ? | ? |
+| Black A (alpha) | Lớp phủ. Theme chỉ có `Black A7` | #00000052 (đen 32%) | #00000099 (đen 60%) |
 
 ### Tầng 2 · Brand
 
 | Token | Alias | Ghi chú |
 |---|---|---|
-| brand-primary-1 … brand-primary-12 | ? | Cam, màu brand của Snow Rise |
+| brand-primary-1 … brand-primary-12 | Mã hex riêng, không trỏ tầng 1. Sáng: #fefcfb #fff7f4 #ffece6 #ffdccf #ffcdbb #ffbda5 #faa88a #ef8f6b #ea580c #d6510f #cc4a00 #592c1b. Tối: #15100d #1e1511 #371a0f #4b1a06 #5b2108 #6b2e15 #833e24 #a9512f #ea580c #d84e00 #ff9a74 #fdd7c9 | Cam, màu brand của Snow Rise. Bậc 9 dùng chung mã ở cả hai chế độ |
 
 Chưa có: brand-secondary.
 
 ### Tầng 3 · Semantic
 
-`{màu}` của channel: red, orange, amber, lime, grass, jade, cyan, blue, indigo, violet, plum, pink, none (none trỏ Gray).
+`{loại}` của channel: `work` (việc làm, trỏ Alpenglow) và `life` (việc đời sống, trỏ Gold). Màu của việc theo loại channel, không theo từng channel (glossary, #12).
 
 #### bg
 
 | Token | Alias | Dùng cho |
 |---|---|---|
 | bg-layer-1 | Gray 1 | Khung app: sidebar, toolbar; card, dialog |
-| bg-layer-2 | ? | Vùng nội dung chính, panel, cột ngày, ô icon |
+| bg-layer-2 | Gray 2 | Vùng nội dung chính, panel, cột ngày, ô icon |
 | bg-layer-3 | Gray 3 | Rãnh, nền tĩnh nhạt |
-| bg-layer-4 | ? | Rãnh Toggle tắt, bước đã xong |
-| bg-layer-4_press | ? | Rãnh Toggle tắt khi nhấn |
+| bg-layer-3_hover | Gray 5 | Chưa dùng |
+| bg-layer-4 | Gray 4 | Rãnh Toggle tắt, bước đã xong |
+| bg-layer-4_hover | Gray 6 | Chưa dùng |
+| bg-layer-4_press | Gray 7 | Rãnh Toggle tắt khi nhấn |
 | bg-layer-4_strong | Gray 7 | Nền xám đặc: đoạn trung tính của ProgressBar, chấm chú thích "kế hoạch" |
 | bg-hover | Gray 3 | Hover trung tính trên nền trong suốt hoặc bg-layer-1 |
 | bg-hover_press | Gray 4 | Nhấn trung tính |
-| bg-hover_active | ? | Đang bật / đang mở |
-| bg-selected | ? | Mục danh sách đang chọn: NavItem, Chip |
-| bg-selected_hover | ? | Mục danh sách đang chọn khi hover |
+| bg-hover_active | Gray 4 | Đang bật / đang mở |
+| bg-selected | Gray 4 | Mục danh sách đang chọn: NavItem, Chip |
+| bg-selected_hover | Gray 5 | Mục danh sách đang chọn khi hover |
 | bg-selected_strong | Gray 12 | Control đặc đang chọn: Checkbox, Radio, Toggle, ToggleGroup, ngày, bước hiện tại, đoạn đã chọn |
 | bg-selected_strong_hover | Gray 11 | Control đặc đang chọn khi hover |
 | bg-selected_strong_press | Gray 10 | Control đặc đang chọn khi nhấn |
 | bg-inverse | Gray 12 | Tooltip, nút primary đen |
 | bg-inverse_hover | Gray 11 | Nút primary đen khi hover |
 | bg-inverse_press | Gray 10 | Nút primary đen khi nhấn |
-| bg-disabled | ? | Nền control bị tắt |
-| bg-skeleton | ? | Hình giữ chỗ lúc tải |
+| bg-disabled | Gray 3 | Nền control bị tắt |
+| bg-skeleton | Gray 3 | Hình giữ chỗ lúc tải |
 | bg-overlay | Black A7 | Lớp phủ sau dialog |
 | bg-brand-primary | brand-primary-9 | Nút brand, cột / ngày hôm nay, chấm báo cần chú ý, ProgressBar |
 | bg-brand-primary_hover | brand-primary-10 | Nút brand khi hover |
@@ -80,36 +91,41 @@ Chữ và icon dùng chung một token.
 
 | Token | Alias | Dùng cho |
 |---|---|---|
-| object-primary | ? | Chữ và icon chính |
-| object-secondary | ? | Chữ và icon phụ |
-| object-placeholder | ? | Chữ gợi ý trong ô nhập |
-| object-disabled | ? | Chữ và icon của control bị tắt |
+| object-primary | Gray 12 | Chữ và icon chính |
+| object-secondary | Gray 11 | Chữ và icon phụ |
+| object-placeholder | Gray 11 | Chữ gợi ý trong ô nhập |
+| object-disabled | Gray 8 | Chữ và icon của control bị tắt |
 | object-inverse | Gray 1 | Nội dung trên nền đảo và trên control đặc đang chọn |
 | object-onbrand | Gray 1 | Chữ trên mọi nền đặc màu: brand, error, success |
-| object-brand-primary | ? | Chữ và icon màu brand |
-| object-error | ? | Chữ và icon báo lỗi, nguy hiểm |
-| object-success | ? | Chữ và icon báo thành công |
-| object-warning | ? | Chữ và icon cảnh báo |
+| object-brand-primary | brand-primary-11 | Chữ và icon màu brand |
+| object-error | Red 11 | Chữ và icon báo lỗi, nguy hiểm |
+| object-success | Green 11 | Chữ và icon báo thành công |
+| object-warning | Amber 11 | Chữ và icon cảnh báo |
+| object-error-light | Red 4 | Chưa dùng |
+| object-success-light | Green 7 | Chưa dùng |
+| object-warning-light | Amber 4 | Chưa dùng |
 | object-priority-urgent | Red 11 | Icon cờ Priority Gấp; nhãn mức đang chọn trong menu Priority |
 | object-priority-high | Orange 11 | Như trên, mức Cao |
-| object-priority-normal | Amber 11 | Như trên, mức Trung bình |
+| object-priority-normal | Gray 12 | Nhãn mức Trung bình trong menu và chip Priority. Trung bình không có màu nhấn và không hiện trên dòng việc (#12) |
 | object-priority-low | Blue 11 | Như trên, mức Thấp |
+
+Năm token ghi "Chưa dùng" (bg-layer-3_hover, bg-layer-4_hover và ba token `-light`) có trong theme nhưng không component nào dùng (rà ngày 02/12/2026). PO chốt giữ lại. Ba token `-light` có tên không theo mẫu `loại-vai trò_mức độ_trạng thái`: trước khi dùng, hỏi PO để đổi tên cho đúng mẫu.
 
 #### border
 
 | Token | Alias | Dùng cho |
 |---|---|---|
 | border-default | Gray 6 | Viền trang trí: card, divider, popover, menu, dialog |
-| border-default_hover | ? | ToggleGroup khi hover |
-| border-default_subtle | ? | Vòng sáng nhạt khi hover, ví dụ nút kéo của thanh kéo |
-| border-default_subtle_press | ? | Vòng sáng nhạt khi nhấn |
+| border-default_hover | Gray 7 | ToggleGroup khi hover |
+| border-default_subtle | Gray 4 | Vòng sáng nhạt khi hover, ví dụ nút kéo của thanh kéo |
+| border-default_subtle_press | Gray 5 | Vòng sáng nhạt khi nhấn |
 | border-default_strong | Gray 9 | Viền control: ô nhập, Checkbox, Radio, Toggle; viền nét đứt |
 | border-default_strong_hover | Gray 10 | Viền control khi hover |
-| border-selected | ? | Viền, gạch chân, nấc thang đo của phần tử đang chọn |
-| border-selected_hover | ? | Như trên, khi hover |
-| border-focus | ? | Viền ô nhập đang focus; vòng focus bàn phím |
-| border-error | ? | Viền ô nhập báo lỗi |
-| border-brand-primary | ? | Viền màu brand |
+| border-selected | Gray 12 | Viền, gạch chân, nấc thang đo của phần tử đang chọn |
+| border-selected_hover | Gray 11 | Như trên, khi hover |
+| border-focus | Gray 12 | Viền ô nhập đang focus; vòng focus bàn phím |
+| border-error | Red 9 | Viền ô nhập báo lỗi |
+| border-brand-primary | brand-primary-9 | Viền màu brand |
 
 Chưa có, thêm khi cần: border-warning, border-success, border-information, bg-information, bg-brand-secondary.
 
@@ -117,12 +133,14 @@ Chưa có, thêm khi cần: border-warning, border-success, border-information, 
 
 | Token | Alias | Dùng cho |
 |---|---|---|
-| bg-channel-{màu} | {màu} 11 | Chấm màu channel |
-| bg-channel-{màu}_subtle | {màu} 3 | Nền nhạt: block timebox |
-| bg-channel-{màu}_subtle_hover | {màu} 4 | Block timebox khi hover |
-| bg-channel-{màu}_subtle_press | {màu} 5 | Block timebox khi nhấn |
-| object-channel-{màu} | {màu} 11 | Chữ màu channel |
-| border-channel-{màu} | {màu} 11 | Viền trái của block timebox |
+| bg-channel-{loại} | {họ màu của loại} 11 | Vạch màu trên dòng việc, chấm màu channel |
+| bg-channel-{loại}_subtle | {họ màu của loại} 3 | Nền nhạt: block timebox |
+| bg-channel-{loại}_subtle_hover | {họ màu của loại} 4 | Block timebox khi hover |
+| bg-channel-{loại}_subtle_press | {họ màu của loại} 5 | Block timebox khi nhấn |
+| object-channel-{loại} | {họ màu của loại} 11 | Chữ màu channel |
+| border-channel-{loại} | {họ màu của loại} 11 | Viền trái của block timebox |
+
+Mã hex của Alpenglow và Gold chưa có [cần chốt]. Trước khi dùng các token này, kiểm tương phản ở cả sáng và tối.
 
 ## Cụm khác
 

@@ -2,6 +2,13 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-03 · ADR nhóm Drift (#13)
+
+- ADR-0006: Drift chia sáu ngăn theo ý định, việc vào Nháp trước, không có số đếm.
+- ADR-0007: việc dở trôi vào Drift ở một mốc đầu ngày; nhật ký ghi mốc muộn hơn giữa mốc sau ngày thứ 4 và mốc đầu tiên sau lần chạy trước.
+- ADR-0008: Lưu trữ có màn riêng; nguyên tắc thanh bên chỉ hiện bản gọn của các màn khác.
+- ADR-0009: dữ liệu nằm trong một file SQLite, không chia theo tháng; hiệu năng giữ bằng PERF-08.
+
 ## 2026-12-03 · Sửa tài liệu nhóm Drift sau review
 
 - Ghi rõ vào FR-DRIFT-27, 28: việc chỉ trôi ở một mốc đầu ngày, kể cả khi mở lại app trong ngày; chưa có lần chạy trước thì chỉ dùng mốc sau ngày thứ 4. Thêm TC-DRIFT-42; TC-DRIFT-34 thêm bước mở lại app.

@@ -137,7 +137,7 @@ Một tuần ISO đi qua việc dở, trôi vào Drift, mục tiêu và Weekly S
 
 | | |
 |---|---|
-| Truy về | CLD-09, CLD-10. FR: chờ #35, #14, #15, #18, #21 |
+| Truy về | CLD-09, CLD-10, FR-DRIFT-03, FR-DRIFT-26, FR-DRIFT-28, FR-DRIFT-30, FR-DRIFT-31, FR-DRIFT-32. FR: chờ #14, #15, #18, #21 |
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
@@ -183,7 +183,7 @@ Mọi dữ liệu tự sinh và quy tắc theo ngày phải đúng khi app khôn
 
 | | |
 |---|---|
-| Truy về | CLD-04, CLD-09, CLD-10, PERF-02, FR-VIEC-32, FR-VIEC-52. FR: chờ #35, #15, #21 |
+| Truy về | CLD-04, CLD-09, CLD-10, PERF-02, FR-VIEC-32, FR-VIEC-52, FR-DRIFT-26, FR-DRIFT-27, FR-DRIFT-28. FR: chờ #15, #21 |
 | Dạng | Biên |
 | Ưu tiên | P1 |
 | Cách chạy | Tích hợp (bước 1–6), Giao diện (bước 7) |
@@ -206,7 +206,7 @@ Ghi chú: đo thêm thời gian từ lúc mở app tới khi dùng được Hôm
 
 | | |
 |---|---|
-| Truy về | CLD-09, WIN-02. FR: chờ #35, #20 |
+| Truy về | CLD-09, WIN-02, FR-DRIFT-27. FR: chờ #20 |
 | Dạng | Biên |
 | Ưu tiên | P2 |
 | Cách chạy | Thủ công |
@@ -312,7 +312,7 @@ Cửa sổ Thêm việc nhanh, khay và agent cùng ghi qua một tiến trình 
 
 | | |
 |---|---|
-| Truy về | WIN-03, WIN-05, PERF-04, CLD-07, FR-VIEC-07. FR: chờ #35, #20 |
+| Truy về | WIN-03, WIN-05, PERF-04, CLD-07, FR-VIEC-07, FR-DRIFT-02. FR: chờ #20 |
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Thủ công |
@@ -320,7 +320,7 @@ Cửa sổ Thêm việc nhanh, khay và agent cùng ghi qua một tiến trình 
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Bấm phím tắt toàn cục | Cửa sổ Thêm việc nhanh hiện dưới 300 ms, chip Ngày là Drift |
+| 1 | Bấm phím tắt toàn cục | Cửa sổ Thêm việc nhanh hiện dưới 300 ms, chip Ngày là "Lưu trữ · Nháp" |
 | 2 | Nhập "Gửi hợp đồng cho anh Minh", Enter | Cửa sổ đóng. Việc mới nằm trong Drift |
 | 3 | Chọn "Thêm việc nhanh" ở menu khay, nhập "Đặt lịch khám răng", Enter | Cửa sổ Thêm việc nhanh mở như bước 1. Việc mới nằm trong Drift |
 | 4 | Mở cửa sổ app, mở màn Lưu trữ | Thấy cả hai việc trong ngăn Nháp |

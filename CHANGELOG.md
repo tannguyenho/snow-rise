@@ -2,6 +2,13 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-03 · Tài liệu nhóm Drift (#35)
+
+- Thêm `docs/product/features/drift.md`: phạm vi, sáu ngăn, 11 flow, 8 dòng checklist `NT-DRIFT`, 33 FR `FR-DRIFT`, đều Bắt buộc.
+- Thêm `docs/product/tests/drift.md`: 41 test case `TC-DRIFT` (11 P1), bảng truy vết; mỗi FR có ít nhất một test case Dạng Chính.
+- `tests/xuyen-nhom.md` điền mã FR-DRIFT thay cho "chờ #35"; TC-XN-14 chip Ngày là "Lưu trữ · Nháp".
+- Điểm suy ra chờ duyệt: thời điểm trôi không sớm hơn lần chạy trước của bước trôi, nên việc chỉ trôi ở mốc đầu ngày (features/drift.md mục 7).
+
 ## 2026-12-03 · Flow nhóm Drift (#13)
 
 - Drift chia thành sáu ngăn: Nháp, 1–2 tuần tới, Tháng tới, Quý tới, Năm tới, Một ngày nào đó. Ngăn chỉ ghi ý định, không gắn ngày, không tự chuyển. Việc vào Drift thì vào Nháp, trừ khi người dùng tự chọn ngăn.

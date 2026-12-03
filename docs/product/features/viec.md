@@ -15,7 +15,7 @@ Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ c
 | Thuộc nhóm này | Thuộc nhóm khác |
 |---|---|
 | Thuộc tính của việc; popup Thêm việc và Chi tiết việc | Khu Cần xử lý, thứ tự danh sách Hôm nay: #15 |
-| Hoàn thành, đổi ngày dự định, cho vào Drift từ popup và phím tắt | Ghi nhanh, trôi vào Drift, Keep / Let go: #13 |
+| Hoàn thành, đổi ngày dự định, cho vào Drift từ popup và phím tắt | Ngăn, màn Lưu trữ, trôi vào Drift, Keep / Let go: [`drift.md`](drift.md) |
 | Subtask, lặp lại, lập lịch cứng, nhân bản | Kéo việc trên Bảng và Lịch, lần dự kiến trên Lịch tháng: #16 |
 | Xoá, thùng rác, Hoàn tác, nhật ký hoạt động | Timer, màn Tập trung, danh sách bản ghi thời gian: #17 |
 | Channel, tìm kiếm, phím tắt trong app | Cửa sổ Thêm việc nhanh như một cửa sổ Windows (vị trí, focus, đổi phím): #20 |

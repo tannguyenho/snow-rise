@@ -1383,7 +1383,7 @@ Mỗi channel một màu từ bảng 12 màu, chọn ở Cài đặt › Channel
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | MAU-TRONG, thêm: mục tiêu M channel Cá nhân; việc A xếp 08/12, channel Cá nhân, timebox 08/12 14:00–15:00 |
-| Ghi chú | Thứ tự và mã màu của bảng do design chốt (#47). Màu mặc định của channel mới: điểm suy ra #46 duyệt |
+| Ghi chú | Thứ tự và mã màu của bảng do design chốt (#47). Màu mặc định của channel mới chốt ở #15 (FR-VIEC-74) |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|

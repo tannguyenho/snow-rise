@@ -17,7 +17,7 @@ Trên giao diện, Drift gọi là "Lưu trữ". Câu chữ trên giao diện tr
 | Sáu ngăn; vào Drift vào ngăn nào, nằm ở đâu | Thuộc tính việc, popup Thêm việc và Chi tiết việc, phím chung: [`viec.md`](viec.md) |
 | Màn Lưu trữ và tab Lưu trữ ở thanh bên | Thanh bên của Bảng và Lịch: #16. Hai màn này không có tab Hôm nay (#15) |
 | Tab Hôm nay và tab Lịch ở thanh bên của màn Lưu trữ | Quy tắc thả việc vào vùng chính của Bảng và Lịch, bước lưới giờ: #16 |
-| Đổi ngăn, đổi thứ tự, lọc | Màn Hôm nay và danh sách hôm nay, kể cả việc ở Drift hiện ké: #15, FR ở `hom-nay.md` (#46) |
+| Đổi ngăn, đổi thứ tự, lọc | Màn Hôm nay và danh sách hôm nay, kể cả việc ở Drift hiện ké: #15, FR ở `hom-nay.md` (#46). Phần hiện ké trong FR-DRIFT-17 và FR-DRIFT-25 đặt tạm ở đây; #46 chuyển sang `hom-nay.md` |
 | Việc trong Drift: Chi tiết việc, phím, hạn chót | Màn Tập trung, timer: #17 |
 | Trôi vào Drift | Thẻ Morning Rise, Weekly Settle: #18. Tool MCP: #24 |
 | Quy tắc chọn việc cho Morning Rise, Keep / Let go, xếp Nháp vào ngăn | Hiệu năng (PERF-08): `tests/chung.md` (#29) |
@@ -161,7 +161,7 @@ Rời Drift thì việc mất ngăn, thời điểm vào ngăn và thời điể
   | F, D | Không có tác dụng với việc ở Drift, ở mọi chỗ |
 
   Ô xong trên dòng việc vẫn bấm được.
-- **Màn Tập trung** không cho chọn việc ở Drift. Dòng việc của việc ở Drift không có nút "Tập trung" (PRD mục 6.1), ở mọi chỗ.
+- **Màn Tập trung** không cho chọn việc ở Drift. Dòng việc của việc ở Drift không có nút ▶ (FR-VIEC-72), ở mọi chỗ.
 - **Hạn chót:** việc ở Drift có hạn chót hôm nay hoặc đã qua thì vẫn ở Drift, đúng ngăn và vị trí, và **hiện ké** trong danh sách hôm nay, đứng đầu nhóm chưa xong (#15, ADR-0015). Hạn chót đã qua thì dòng việc có tag "Quá hạn", ở mọi chỗ; hạn chót hôm nay chưa qua thì hiện `Hạn 17:00`, hoặc `Hạn hôm nay` nếu hạn chỉ có ngày. Không có gì tự xảy ra: việc chỉ rời Drift khi người dùng xếp nó vào hôm nay (mục 3.7).
 - **Ngoài Lưu trữ** (Tìm kiếm, danh sách hôm nay), dòng việc hiện nhãn "Lưu trữ · <ngăn>" thay cho ngày dự định (FR-VIEC-69). Popup chi tiết mục tiêu và card ở tab Mục tiêu chỉ hiện tên ngăn (#14).
 
@@ -330,10 +330,10 @@ Truy về: NT-DRIFT-06
 **FR-DRIFT-23** Ở màn Lưu trữ: ↑ ↓ đi xuyên các ngăn đang mở, bỏ qua ngăn thu gọn; T đưa việc vào hôm nay; N thêm việc vào Nháp; Space không có tác dụng. Ở mọi chỗ, F và D không có tác dụng với việc ở Drift. Ô xong trên dòng việc vẫn bấm được. Ctrl+D tạo bản sao ngay dưới bản gốc, cùng ngăn.
 Truy về: NT-DRIFT-06
 
-**FR-DRIFT-24** Màn Tập trung không cho chọn một việc ở Drift để làm. Dòng việc của việc ở Drift không có nút "Tập trung".
+**FR-DRIFT-24** Màn Tập trung không cho chọn một việc ở Drift để làm. Dòng việc của việc ở Drift không có nút ▶ (FR-VIEC-72).
 Truy về: NT-DRIFT-06
 
-**FR-DRIFT-25** Việc ở Drift có hạn chót hôm nay hoặc đã qua vẫn ở Drift, đúng ngăn và vị trí, và hiện ké trong danh sách hôm nay, ở đầu nhóm chưa xong, với nhãn "Lưu trữ · <ngăn>" và không có nút Tập trung (ADR-0015). Hạn chót đã qua thì dòng việc có tag "Quá hạn" ở mọi chỗ; hạn chót hôm nay chưa qua thì hiện `Hạn <giờ>`, hoặc `Hạn hôm nay` nếu hạn chỉ có ngày. Không có thay đổi nào tự xảy ra.
+**FR-DRIFT-25** Việc ở Drift có hạn chót hôm nay hoặc đã qua vẫn ở Drift, đúng ngăn và vị trí, và hiện ké trong danh sách hôm nay, ở đầu nhóm chưa xong, với nhãn "Lưu trữ · <ngăn>" và không có nút ▶ (ADR-0015). Hạn chót đã qua thì dòng việc có tag "Quá hạn" ở mọi chỗ; hạn chót hôm nay chưa qua thì hiện `Hạn <giờ>`, hoặc `Hạn hôm nay` nếu hạn chỉ có ngày. Không có thay đổi nào tự xảy ra.
 Truy về: NT-DRIFT-06
 
 ### Trôi vào Drift

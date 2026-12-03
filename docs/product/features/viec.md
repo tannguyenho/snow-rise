@@ -14,7 +14,7 @@ Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ c
 
 | Thuộc nhóm này | Thuộc nhóm khác |
 |---|---|
-| Thuộc tính của việc; popup Thêm việc và Chi tiết việc | Màn Hôm nay, danh sách hôm nay (việc hiện ké, thứ tự): #46 |
+| Thuộc tính của việc; popup Thêm việc và Chi tiết việc | Màn Hôm nay, danh sách hôm nay (việc hiện ké, thứ tự): #46. FR-VIEC-75 (xếp ngầm việc hiện ké) đặt tạm ở đây; #46 chuyển sang `hom-nay.md` |
 | Hoàn thành, đổi ngày dự định, cho vào Drift từ popup và phím tắt | Ngăn, màn Lưu trữ, trôi vào Drift, Keep / Let go: [`drift.md`](drift.md) |
 | Subtask, lặp lại, lập lịch cứng, nhân bản | Kéo việc trên Bảng và Lịch, lần dự kiến trên Lịch tháng: #16 |
 | Xoá, thùng rác, Hoàn tác, nhật ký hoạt động | Timer, màn Tập trung, danh sách bản ghi thời gian: #17 |
@@ -132,7 +132,7 @@ Tạo việc · 14:14   (lịch sử chỉnh sửa, không có tiêu đề mục
   - Chuyển vào thùng rác.
 - **Dòng mục tiêu:** bấm thì popup chi tiết mục tiêu thay chỗ popup này; nút lùi của chuột hoặc Alt+← quay lại (ADR-0005, #14).
 - **Dòng lặp:** bấm thì mở phần cài đặt lặp.
-- **Bắt đầu:** vào màn Tập trung với việc này (#17). Việc đang hiện ké ở danh sách hôm nay thì bấm Bắt đầu, hay sửa Kế hoạch hoặc Thực tế, cũng xếp việc vào hôm nay (mục 3.15).
+- **Bắt đầu:** vào màn Tập trung với việc này (#17). Việc đang hiện ké ở danh sách hôm nay, hoặc việc ở ngày khác hôm nay, thì bấm Bắt đầu cũng xếp việc vào hôm nay; với việc hiện ké, sửa Kế hoạch hoặc Thực tế cũng vậy (mục 3.15).
 - **Việc ở Drift:** không có nút Bắt đầu và ô Thực tế; vẫn có Kế hoạch. Bản ghi thời gian cũ của việc vẫn giữ và hiện lại khi việc về một ngày (#13).
 - **Kế hoạch:** bấm thì mở dropdown thời lượng. **Thực tế:** bấm thì mở dropdown thực tế (mục 3.6).
 - **Timebox:** giờ của timebox hiện trong chip ngày dự định, ví dụ "Th 4, 09/12 · 09:00–10:30".
@@ -380,13 +380,13 @@ Dùng chung cho mọi danh sách: Hôm nay, Bảng, Lưu trữ (màn và tab), T
 - **Xếp ngầm việc hiện ké** (danh sách hôm nay, [ADR-0015](../../adr/0015-viec-do-va-viec-toi-han-hien-ke-trong-danh-sach-hom-nay.md), #15):
   - kéo đổi chỗ, Alt+↑ ↓, ▶ (hoặc phím F), nút Bắt đầu trong Chi tiết việc, sửa Kế hoạch hay Thực tế trên một việc hiện ké thì việc được xếp vào hôm nay: ngày dự định thành hôm nay, đếm lại từ đầu;
   - không có toast; Ctrl+Z hoàn tác được; nhật ký ghi "Xếp vào hôm nay";
-  - phím T vẫn có toast, và việc giữ nguyên vị trí trong danh sách;
+  - việc giữ nguyên vị trí đang đứng, trừ khi kéo thì nằm theo chỗ thả; phím T cũng xếp vào hôm nay, giữ vị trí, nhưng có toast;
   - việc ở Drift hiện ké không có ▶ và ô Thực tế; sửa Kế hoạch của nó cũng xếp nó vào hôm nay.
 - **Nút ▶:** chạy timer và mở màn Tập trung toàn màn hình; Esc hoặc nút thoát thì về màn trước đó, timer vẫn chạy (màn Tập trung: #17).
-  - Ở mọi danh sách (Hôm nay, kể cả khi xem ngày khác, Bảng, Tìm kiếm), ▶ hiện khi hover ở mọi việc chưa xong không ở Drift.
+  - Ở mọi danh sách (Hôm nay, kể cả khi xem ngày khác, Bảng, Tìm kiếm, tab Hôm nay ở màn Lưu trữ), ▶ hiện khi hover ở mọi việc chưa xong không ở Drift.
   - Riêng danh sách hôm nay: ▶ luôn hiện, không cần hover, ở việc chưa xong đầu tiên và ở việc đã có Thực tế.
   - Không có ▶ ở việc đã xong và việc ở Drift (kể cả khi hiện ké).
-  - Bấm ▶ trên một việc của ngày khác hôm nay thì việc được xếp vào hôm nay, như việc hiện ké (suy ra ở #15, #46 duyệt).
+  - Bấm ▶, phím F hay nút Bắt đầu trong Chi tiết việc trên một việc của ngày khác hôm nay thì việc được xếp vào hôm nay, như việc hiện ké (#15).
   - Việc đang chạy timer thì chỗ ▶ thành **⏸** kèm thời gian đang chạy; khi đó ▶ của việc chưa xong đầu tiên chỉ hiện lúc hover.
   - **⏸ là dừng:** timer dừng và lưu một bản ghi thời gian, không mở Tập trung. Bản ghi đã lưu sửa được qua ô Thực tế.
 - **Hover:** cả dòng đổi nền. Ở chỗ trống hiện icon lịch (chọn ngày hoặc ngăn Lưu trữ, như chip Ngày), cờ (Ưu tiên), mục tiêu (dropdown để gắn).
@@ -674,14 +674,14 @@ Truy về: NT-VIEC-18
 **FR-VIEC-69** Dòng việc ở Hôm nay, Bảng, Lưu trữ và Tìm kiếm có các cột theo thứ tự: ô xong, tiêu đề, Ưu tiên, Mục tiêu, `#`Channel, ▶, Kế hoạch, Thực tế. Ưu tiên ẩn khi là Trung bình (mức khác có màu nhấn theo mức); Mục tiêu ẩn khi chưa gắn; Thực tế ẩn khi chưa có bản ghi; Channel và Kế hoạch luôn hiện. Cạnh tiêu đề, khi có: giờ timebox, biểu tượng lặp, số subtask, tag hạn chót. Hạn chót đã qua hiện tag "Quá hạn"; hạn chót hôm nay chưa qua hiện `Hạn <giờ>`, hoặc `Hạn hôm nay` nếu hạn chỉ có ngày, không có màu nhấn; hạn chót ở một ngày sau hôm nay hiện `Hạn <dd/MM>`, không có màu nhấn; không gạch đỏ, không nhãn đếm ngày bị hoãn. Dòng việc không có vạch màu; màu channel chỉ ở dấu `#`, chữ tên channel xám. Ngoài màn và tab Lưu trữ, việc ở Drift hiện nhãn "Lưu trữ · <ngăn>" (#13). Chỗ hẹp thì design rút bớt cột. Không áp dụng cho popup chi tiết mục tiêu và card ở tab Mục tiêu, nơi dùng dòng việc riêng (#14). (#15, thay vạch màu theo loại channel và quy tắc "hạn chót quá hạn chỉ đổi màu chữ".)
 Truy về: NT-VIEC-19
 
-**FR-VIEC-72** Nút ▶ trên dòng việc chạy timer cho việc đó và mở màn Tập trung toàn màn hình; phím F làm giống vậy. Thoát Tập trung thì về màn trước đó, timer vẫn chạy. Ở mọi danh sách (Hôm nay kể cả khi xem ngày khác, Bảng, Tìm kiếm), ▶ hiện khi hover ở mọi việc chưa xong không ở Drift; riêng danh sách hôm nay, ▶ luôn hiện ở việc chưa xong đầu tiên và ở việc đã có Thực tế. Không có ▶ ở việc đã xong và việc ở Drift. Bấm ▶ trên một việc của ngày khác hôm nay thì việc được xếp vào hôm nay, như việc hiện ké. Việc đang chạy timer thì chỗ ▶ thành ⏸ kèm thời gian đang chạy, và ▶ của việc chưa xong đầu tiên chỉ hiện khi hover. Bấm ⏸ thì timer dừng và lưu một bản ghi thời gian, không mở Tập trung (#15).
-Truy về: NT-VIEC-19, NT-VIEC-20
+**FR-VIEC-72** Nút ▶ trên dòng việc chạy timer cho việc đó và mở màn Tập trung toàn màn hình; phím F làm giống vậy. Thoát Tập trung thì về màn trước đó, timer vẫn chạy. Ở mọi danh sách (Hôm nay kể cả khi xem ngày khác, Bảng, Tìm kiếm, tab Hôm nay ở màn Lưu trữ), ▶ hiện khi hover ở mọi việc chưa xong không ở Drift; riêng danh sách hôm nay, ▶ luôn hiện ở việc chưa xong đầu tiên và ở việc đã có Thực tế. Không có ▶ ở việc đã xong và việc ở Drift. Bấm ▶, phím F hay nút Bắt đầu trên một việc của ngày khác hôm nay thì việc được xếp vào hôm nay, như việc hiện ké. Việc đang chạy timer thì chỗ ▶ thành ⏸ kèm thời gian đang chạy, và ▶ của việc chưa xong đầu tiên chỉ hiện khi hover. Bấm ⏸ thì timer dừng và lưu một bản ghi thời gian, không mở Tập trung (#15).
+Truy về: NT-VIEC-20
 
 **FR-VIEC-73** Hover một dòng việc thì cả dòng đổi nền, và ở chỗ trống trên dòng hiện icon lịch (chọn ngày hoặc ngăn Lưu trữ, như chip Ngày), icon cờ (Ưu tiên) và icon mục tiêu (dropdown để gắn). Bấm mục tiêu đã gắn thì mở popup chi tiết mục tiêu; bấm channel thì mở dropdown channel; bấm Kế hoạch thì mở dropdown 5p–8g; bấm Thực tế thì mở dropdown thực tế (mục 3.6). Bấm vào chỗ khác trên dòng (trừ ô xong và các nút) thì mở Chi tiết việc (#15).
 Truy về: NT-VIEC-19
 
-**FR-VIEC-75** Một việc đang hiện ké trong danh sách hôm nay được xếp ngầm vào hôm nay (ngày dự định thành hôm nay) khi người dùng kéo đổi chỗ nó, bấm Alt+↑ ↓, bấm ▶ hoặc F, bấm Bắt đầu trong Chi tiết việc, hay sửa Kế hoạch hoặc Thực tế của nó. Xếp ngầm không có toast, hoàn tác được bằng Ctrl+Z, và nhật ký ghi "Xếp vào hôm nay". Phím T trên việc hiện ké vẫn có toast, và việc giữ nguyên vị trí. Việc ở Drift hiện ké không có ▶ và ô Thực tế; sửa Kế hoạch của nó cũng xếp nó vào hôm nay (#15, ADR-0015).
-Truy về: NT-VIEC-05, NT-VIEC-19
+**FR-VIEC-75** Một việc đang hiện ké trong danh sách hôm nay được xếp ngầm vào hôm nay (ngày dự định thành hôm nay) khi người dùng kéo đổi chỗ nó, bấm Alt+↑ ↓, bấm ▶ hoặc F, bấm Bắt đầu trong Chi tiết việc, hay sửa Kế hoạch hoặc Thực tế của nó. Xếp ngầm không có toast, hoàn tác được bằng Ctrl+Z, và nhật ký ghi "Xếp vào hôm nay". Việc giữ nguyên vị trí đang đứng, trừ khi kéo thì nằm theo chỗ thả. Phím T trên việc hiện ké cũng xếp vào hôm nay và giữ vị trí, nhưng có toast. Việc ở Drift hiện ké không có ▶ và ô Thực tế; sửa Kế hoạch của nó cũng xếp nó vào hôm nay (#15, ADR-0015).
+Truy về: NT-VIEC-05
 
 ## 6. Truy vết checklist → FR
 
@@ -705,7 +705,7 @@ Truy về: NT-VIEC-05, NT-VIEC-19
 | NT-VIEC-16 | FR-VIEC-60, 61, 62, 63, 74 |
 | NT-VIEC-17 | FR-VIEC-64, 65, 66 |
 | NT-VIEC-18 | FR-VIEC-67, 68 |
-| NT-VIEC-19 | FR-VIEC-69, 72, 73, 75 |
+| NT-VIEC-19 | FR-VIEC-69, 73 |
 | NT-VIEC-20 | FR-VIEC-21, 72 |
 
 ## 7. Điểm suy ra khi viết
@@ -723,15 +723,16 @@ Những điểm #12 chưa nói thẳng, được suy ra khi viết FR. Đã duy�
 
 **Đã chốt 03/12/2026 (#31):** đổi timezone thì timebox lập lịch cứng đã sinh giữ nguyên thời điểm ban đầu (07:00 Hà Nội hiện 09:00 Tokyo); chỉ lần sinh sau đó dùng giờ cố định theo timezone mới. TC-XN-11 bước 5 sửa theo.
 
-**Suy ra ở #15, #46 duyệt:**
+**Suy ra khi sửa theo #15, đã duyệt ở #15:**
 
-- Màu mặc định của channel mới là màu đầu tiên chưa channel nào dùng, theo thứ tự bảng; xám đứng đầu nên "Công việc" là xám; hết màu thì quay vòng; người dùng tự chọn thì được trùng.
-- Bấm ▶ trên một việc của ngày khác hôm nay thì việc được xếp vào hôm nay, như việc hiện ké.
-
-Điểm suy ra trước đây "hỏi «Bỏ việc đang viết?» khi bấm «Quản lý channel»" bị bỏ: #15 chốt không hỏi gì, sang Cài đặt ngay (mục 3.1).
-
-**Suy ra khi sửa file này theo #15, đã duyệt ở #15:**
+- Màu mặc định của channel mới là màu đầu tiên chưa channel nào dùng, theo thứ tự bảng; xám đứng đầu nên "Công việc" là xám; hết màu thì quay vòng; người dùng tự chọn thì được trùng (FR-VIEC-74).
+- Bấm ▶, phím F hay nút Bắt đầu trên một việc của ngày khác hôm nay thì việc được xếp vào hôm nay, như việc hiện ké (FR-VIEC-72).
+- Việc được xếp ngầm giữ nguyên vị trí đang đứng, trừ khi kéo (FR-VIEC-75).
 
 - Thêm từ Lịch sau khi kéo một khoảng giờ thì Kế hoạch giữ bằng độ dài khoảng kéo, thắng quy tắc tiêu đề trùng (mục 3.1, FR-VIEC-70).
 - Chip Kế hoạch đi theo tiêu đề như channel tự chọn: tiêu đề hết trùng thì về 30 phút, cho tới khi người dùng tự đổi chip (mục 3.1, FR-VIEC-70).
 - Một lần lặp: chip Ngày và icon lịch trên dòng việc không có lựa chọn Lưu trữ, theo quy tắc "không bao giờ vào Drift" (mục 3.7, FR-VIEC-44).
+
+Điểm suy ra trước đây "hỏi «Bỏ việc đang viết?» khi bấm «Quản lý channel»" bị bỏ: #15 chốt không hỏi gì, sang Cài đặt ngay (mục 3.1).
+
+FR-VIEC-75 và phần việc hiện ké ở mục 3.15 quy định hành vi của danh sách hôm nay. Chúng nằm tạm ở đây; #46 chuyển sang `hom-nay.md` và để lại một dòng trỏ tới.

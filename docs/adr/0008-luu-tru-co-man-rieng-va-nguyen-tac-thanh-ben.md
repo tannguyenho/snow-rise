@@ -20,3 +20,5 @@ Trước #13, PRD mục 5.1 ghi Drift không có màn riêng: nó chỉ là tab 
 - Hôm nay có thành tab ở thanh bên của Bảng và Lịch hay không: #15, #16 quyết.
 
 Chốt 03/12/2026 (nguồn: issue #13).
+
+Ghi chú 04/12/2026: #15 chốt Bảng và Lịch không có tab Hôm nay; màn Lưu trữ giữ tab Hôm nay, và khi xem hôm nay thì tab hiện đúng danh sách hôm nay, kể cả việc hiện ké ([ADR-0015](0015-viec-do-va-viec-toi-han-hien-ke-trong-danh-sach-hom-nay.md)).

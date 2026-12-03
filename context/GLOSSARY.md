@@ -112,12 +112,16 @@ Hai lựa chọn cho từng việc trong Drift ở Weekly Settle. Keep giữ ngu
 _Avoid_: lưu trữ, bỏ qua
 
 **Việc dở**:
-Việc Đã xếp, chưa xong, có ngày dự định trước hôm nay. Không phải trạng thái riêng: hệ thống không tự đổi ngày dự định của nó (chốt 02/12/2026, #7, thay Rollover). Việc dở hiện trong danh sách hôm nay mà vẫn giữ ngày dự định cũ, không có dấu gì riêng; người dùng kéo đổi chỗ, bấm bắt đầu tập trung hay sửa thời gian của nó thì nó được xếp vào hôm nay (chốt 04/12/2026, #15).
+Việc Đã xếp, chưa xong, có ngày dự định trước hôm nay. Không phải trạng thái riêng: hệ thống không tự đổi ngày dự định của nó (chốt 02/12/2026, #7, thay Rollover). Việc dở **hiện ké** trong danh sách hôm nay, không có dấu gì riêng (chốt 04/12/2026, #15).
 _Avoid_: Rollover, carry-over, việc trễ, việc quá hạn (quá hạn chỉ dùng cho hạn chót)
 
 **Danh sách hôm nay**:
-Danh sách việc ở màn Hôm nay: việc có ngày dự định hôm nay, cộng việc dở và việc chưa xong có hạn chót hôm nay hoặc đã qua mà chưa xếp vào hôm nay (kể cả việc ở Drift hay ở một ngày sau). Các việc thêm vào đó chỉ hiện ké, dữ liệu giữ nguyên, và đứng đầu nhóm chưa xong. Chia hai nhóm chưa xong và đã xong; thứ tự do người dùng kéo trong từng nhóm. Không có khu hay thao tác hàng loạt riêng cho việc dở; chỉ agent làm hàng loạt (chốt 04/12/2026, #15, thay khu **Cần xử lý** của #7).
+Danh sách việc ở màn Hôm nay: việc có ngày dự định hôm nay, cộng các việc hiện ké. Không có khu riêng cho việc dở (chốt 04/12/2026, #15, ADR-0015, thay khu **Cần xử lý** của #7).
 _Avoid_: Cần xử lý (đã bỏ), inbox, overdue, việc tồn
+
+**Hiện ké**:
+Cách một việc dở, hoặc một việc chưa xong có hạn chót hôm nay hay đã qua mà chưa xếp vào hôm nay (**việc tới hạn**), nằm trong danh sách hôm nay mà ngày dự định hay ngăn Drift của nó giữ nguyên. Người dùng làm việc với nó ngay trên danh sách thì nó được **xếp ngầm** vào hôm nay (chốt 04/12/2026, #15, ADR-0015).
+_Avoid_: Rollover, carry-over, tự dời
 
 **Số ngày bị hoãn**:
 Số ngày nằm trong lịch làm việc, tính cả ngày dự định, mà một việc dở đã trải qua tính tới hôm nay. Đếm lại từ đầu mỗi khi người dùng đổi ngày dự định; đếm theo ngày tháng, không phụ thuộc người dùng có mở app hay không. Chỉ dùng nội bộ, không hiện thành nhãn "Dời n ngày" (chốt 02/12/2026, #7).

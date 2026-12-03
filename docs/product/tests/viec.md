@@ -1300,7 +1300,7 @@ Sửa một lần không đụng series; thao tác series chỉ đổi các lầ
 | 2 | Xem dòng B | Ô xong, tiêu đề, "#Cá nhân", "30p". Không có Ưu tiên, Mục tiêu, Thực tế, tag hạn chót, số subtask, biểu tượng lặp, vạch màu |
 | 3 | Xem dòng C, D và F | C có `Hạn 17:00`, D có `Hạn hôm nay`, F có `Hạn 16/12` cạnh tiêu đề; cả ba không có màu nhấn, không có tag Quá hạn |
 | 4 | Đồng hồ tới 17:00 | C có tag Quá hạn thay cho `Hạn 17:00`. D vẫn `Hạn hôm nay` |
-| 5 | Ở tab Tìm kiếm, tìm "demo" rồi "sua xe" | Dòng A cùng nội dung như bước 1. Dòng E có nhãn "Lưu trữ · Tháng tới", không có ▶. Popup chi tiết mục tiêu dùng dòng việc riêng, test ở #39 |
+| 5 | Ở tab Tìm kiếm, tìm "demo" rồi "sua xe" | Dòng A cùng nội dung như bước 1, trừ ▶: ở Tìm kiếm ▶ chỉ hiện khi hover dòng A. Dòng E có nhãn "Lưu trữ · Tháng tới", không có ▶. Popup chi tiết mục tiêu dùng dòng việc riêng, test ở #39 |
 
 ## 20. Kế hoạch mặc định và timebox
 
@@ -1495,9 +1495,9 @@ Bắt đầu và dừng timer bằng ▶ và ⏸ trên dòng việc (#15).
 | 2 | Mở chi tiết P, xem nhật ký | Có dòng "Xếp vào hôm nay" |
 | 3 | Esc. Ctrl+Z | P về 07/12, lại hiện ké |
 | 4 | Chọn Q, bấm Alt+↓ | Q xếp 08/12. Không có toast |
-| 5 | Bấm Kế hoạch trên dòng R, chọn 1g | R có Kế hoạch 1g, xếp 08/12. Không có toast |
+| 5 | Ghi nhớ vị trí của R. Bấm Kế hoạch trên dòng R, chọn 1g | R có Kế hoạch 1g, xếp 08/12, vẫn ở đúng vị trí cũ. Không có toast |
 | 6 | Mở chi tiết U, bấm Thực tế, chọn 15p | U có Thực tế 15p, xếp 08/12. Không có toast |
-| 7 | Esc. Mở chi tiết S, bấm Bắt đầu | Màn Tập trung mở với S; S xếp 08/12 |
+| 7 | Esc. Mở chi tiết S, bấm Bắt đầu | Màn Tập trung mở với S; S xếp 08/12. Esc: S vẫn ở đúng vị trí trước khi bấm |
 | 8 | Esc. Chọn P, bấm T | P xếp 08/12; có toast Hoàn tác; P giữ nguyên vị trí trong danh sách |
 | 9 | Xem dòng V, rồi hover | Nhãn "Lưu trữ · Nháp", tag Quá hạn. Không có ▶, không có ô Thực tế, kể cả khi hover |
 | 10 | Bấm Kế hoạch trên dòng V, chọn 45p | V có Kế hoạch 45p, ra khỏi Drift, xếp 08/12. Không có toast |

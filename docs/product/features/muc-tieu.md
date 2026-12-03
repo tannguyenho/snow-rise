@@ -58,7 +58,7 @@ Tiêu đề lớn ________________________________________
   3. Chưa có mục tiêu nào: channel đầu danh sách.
 
   Người dùng đã tự chọn channel thì app không chọn đè nữa. Dropdown channel giống của việc: chỉ để chọn, không tạo channel nhanh; cuối dropdown có "Quản lý channel" mở mục Channel trong Cài đặt (FR-VIEC-61, #15).
-- **"Quản lý channel" khi đang viết** (#15): app không hỏi gì, sang Cài đặt › Channel ngay; nội dung đang viết trong popup Thêm mục tiêu bị xoá. Quay lại bằng nút lùi của chuột hoặc Alt+← thì về màn trước với popup Thêm mục tiêu mở lại, trống. Bấm "Quản lý channel" từ popup chi tiết mục tiêu thì cũng sang Cài đặt ngay, chuỗi popup đóng.
+- **"Quản lý channel" khi đang viết:** như popup Thêm việc (FR-VIEC-61): popup Thêm mục tiêu cũng xoá nội dung đang viết và mở lại trống khi quay lại; từ popup chi tiết mục tiêu thì chuỗi popup đóng (#15).
 - **Tuần bắt đầu:** tuần hiện tại. Bấm "+ Mục tiêu" ở tab khi đang xem một tuần tương lai thì là tuần đang xem, để mục tiêu hiện ngay trong tuần đó. Bấm "+ Mục tiêu" ở cột khi Hôm nay đang xem một ngày tương lai thì là tuần chứa ngày đó (#15). Popup này không có chip Bắt đầu; đổi ở popup chi tiết.
 - Mục tiêu mới ở trạng thái **Mới tạo**, nằm cuối thứ tự mục tiêu.
 - **Nhánh:**
@@ -297,7 +297,7 @@ Truy về: NT-MT-01
 **FR-MT-02** Nút "+ Mục tiêu" ở cuối cột mục tiêu của Hôm nay và ở cuối tab Mục tiêu mở popup Thêm mục tiêu gồm ô tiêu đề và chip Channel. Enter lưu rồi đóng; Ctrl+Enter lưu rồi để popup trống; tiêu đề rỗng thì không lưu; Esc đóng ngay nếu chưa gõ và chưa đổi chip, ngược lại hỏi "Bỏ mục tiêu đang viết?". Lưu xong không mở popup chi tiết.
 Truy về: NT-MT-01
 
-**FR-MT-03** Channel của mục tiêu mới tự chọn theo thứ tự: channel của mục tiêu chưa xoá có tiêu đề trùng hẳn (không phân biệt hoa thường và dấu, lấy mục tiêu tạo gần nhất); channel của mục tiêu tạo gần nhất bằng popup Thêm mục tiêu; channel đầu danh sách. Người dùng đã tự chọn thì app không chọn đè. Dropdown channel như của việc: chỉ để chọn, cuối có "Quản lý channel" mở mục Channel trong Cài đặt; không có "Tạo channel «X»" (#15). Bấm "Quản lý channel" trong popup Thêm mục tiêu thì app không hỏi gì, sang Cài đặt › Channel ngay và xoá nội dung đang viết; quay lại bằng nút lùi của chuột hoặc Alt+← thì về màn trước với popup Thêm mục tiêu mở lại, trống. Bấm từ popup chi tiết mục tiêu thì sang Cài đặt ngay, chuỗi popup đóng (#15).
+**FR-MT-03** Channel của mục tiêu mới tự chọn theo thứ tự: channel của mục tiêu chưa xoá có tiêu đề trùng hẳn (không phân biệt hoa thường và dấu, lấy mục tiêu tạo gần nhất); channel của mục tiêu tạo gần nhất bằng popup Thêm mục tiêu; channel đầu danh sách. Người dùng đã tự chọn thì app không chọn đè. Dropdown channel như của việc: chỉ để chọn, cuối có "Quản lý channel" mở mục Channel trong Cài đặt; không có "Tạo channel «X»" (#15). Bấm "Quản lý channel" trong popup Thêm mục tiêu hay popup chi tiết mục tiêu thì làm như FR-VIEC-61 (#15).
 Truy về: NT-MT-01
 
 **FR-MT-04** Mục tiêu mới ở trạng thái Mới tạo, cuối thứ tự mục tiêu. Tuần bắt đầu mặc định là tuần hiện tại; thêm từ tab Mục tiêu khi đang xem một tuần tương lai thì là tuần đang xem; thêm từ cột mục tiêu khi Hôm nay đang xem một ngày tương lai thì là tuần chứa ngày đó (#15).

@@ -469,7 +469,7 @@ Việc vào Nháp, trừ khi người dùng tự chọn ngăn.
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Mở màn Tập trung, mở danh sách đổi việc | Có H; không có N1 |
-| 2 | Esc. Mở tab Tìm kiếm, tìm "N1"; rồi mở màn Lưu trữ | Dòng việc của N1 ở cả hai chỗ không có nút Tập trung. Dòng việc của H ở Hôm nay có nút này |
+| 2 | Esc. Mở tab Tìm kiếm, tìm "N1"; rồi mở màn Lưu trữ | Dòng việc của N1 ở cả hai chỗ không có ▶, kể cả khi hover. Hover dòng việc của H ở Hôm nay thì có ▶ |
 
 #### TC-DRIFT-27 · Hạn chót của việc trong Drift
 
@@ -484,7 +484,7 @@ Việc vào Nháp, trừ khi người dùng tự chọn ngăn.
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Mở Hôm nay | Z1 và Z2 hiện ké ở đầu nhóm chưa xong, không có Z3. Z1 có "Hạn hôm nay", không có màu nhấn; Z2 có tag "Quá hạn". Cả hai có nhãn "Lưu trữ · <ngăn>" và không có nút Tập trung |
+| 1 | Mở Hôm nay | Z1 và Z2 hiện ké ở đầu nhóm chưa xong, không có Z3. Z1 có "Hạn hôm nay", không có màu nhấn; Z2 có tag "Quá hạn". Cả hai có nhãn "Lưu trữ · <ngăn>" và không có ▶, kể cả khi hover |
 | 2 | Mở màn Lưu trữ | Z1 vẫn ở Tháng tới, Z2 ở Năm tới, đúng vị trí. Z2 có tag "Quá hạn". Z3 ở Nháp có `Hạn 18/12`, không có màu nhấn |
 | 3 | Đồng hồ tới T4 09/12/2026 04:00 | Z1 quá hạn, vẫn ở Tháng tới, vẫn hiện ké ở Hôm nay, có tag "Quá hạn". Không có thay đổi nào khác của Z1, Z2, Z3 |
 | 4 | Ở Hôm nay, kéo Z2 sang một chỗ khác trong nhóm chưa xong | Z2 xếp vào hôm nay: ngày dự định 09/12, không còn ở Năm tới, vẫn có tag "Quá hạn". Không có toast. Z1 vẫn ở Tháng tới |

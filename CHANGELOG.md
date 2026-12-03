@@ -2,6 +2,14 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-03 · ADR nhóm Việc (#12, #31)
+
+- Thêm ADR-0010: series sinh trước lần thật trong 14 ngày, không sinh bù, không có điều kiện kết thúc, series đã dừng không bật lại.
+- Thêm ADR-0011: đổi timezone thì timebox lập lịch cứng đã sinh giữ thời điểm, còn hạn chót chỉ có ngày giữ ngày.
+- Thêm ADR-0012: subtask là thực thể riêng một cấp, không phải việc con.
+- Thêm ADR-0013: Priority luôn có một mức, mặc định Trung bình.
+- Thêm ADR-0014: một popup Thêm việc tối giản cho mọi điểm vào, kể cả cửa sổ Thêm việc nhanh; lặp lại chỉ bật trong Chi tiết việc.
+
 ## 2026-12-03 · ADR nhóm Drift (#13)
 
 - ADR-0006: Drift chia sáu ngăn theo ý định, việc vào Nháp trước, không có số đếm.

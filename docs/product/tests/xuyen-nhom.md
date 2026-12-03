@@ -268,7 +268,7 @@ Ngày làm việc đứng yên, thời điểm tuyệt đối đổi giờ hiể
 | 2 | Xem Hôm nay | Hôm nay vẫn là 08/12. Timezone mới có hiệu lực từ ngày làm việc kế tiếp (thời điểm chính xác ngày 08/12 kết thúc: chờ #22) |
 | 3 | Xem A | Ngày dự định vẫn 09/12. Hạn chót hiện 19:00 ngày 09/12. Timebox hiện 16:00–17:00 ngày 09/12 |
 | 4 | Xem bản ghi thời gian | Vẫn thuộc ngày 08/12, hiện 11:00–11:30 |
-| 5 | Đồng hồ tới T4 09/12 08:00 Tokyo | Hôm nay là 09/12. Timebox của instance S ngày 09/12 lúc 07:00 Tokyo |
+| 5 | Đồng hồ tới T4 09/12 08:00 Tokyo | Hôm nay là 09/12. Instance S ngày 09/12 đã sinh trước khi đổi timezone nên timebox giữ 07:00 Hà Nội, hiện 09:00 Tokyo. Instance S ngày gốc 23/12, sinh sau khi đổi, có timebox 07:00 Tokyo |
 | 6 | Xem giờ nhắc buổi sáng | Theo giờ địa phương Tokyo |
 | 7 | Đổi timezone về `Asia/Ho_Chi_Minh` | Mỗi ngày gốc của S vẫn chỉ có một instance |
 

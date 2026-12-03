@@ -661,11 +661,11 @@ Hoàn thành, đổi ngày, cho vào Drift và timer theo #7.
 | 2 | Bật lặp cho B: Mỗi ngày, Vào lúc 04:30, Lưu | B không có timebox (04:30 hôm nay đã qua). Lần 09/12 có timebox 04:30–05:00 (30 phút mặc định) |
 | 3 | Xem Lịch ngày 09/12 | Có khối "Tập thể dục" 06:30–07:00 và "Đọc sách" 04:30–05:00 |
 
-#### TC-VIEC-37 · Đổi và bỏ "Vào lúc"
+#### TC-VIEC-37 · Đổi, bỏ "Vào lúc" và đổi timezone
 
 | | |
 |---|---|
-| Truy về | FR-VIEC-36 |
+| Truy về | FR-VIEC-35, FR-VIEC-36 |
 | Dạng | Chính |
 | Ưu tiên | P2 |
 | Cách chạy | Tích hợp |
@@ -676,6 +676,7 @@ Hoàn thành, đổi ngày, cho vào Drift và timer theo #7.
 |---|---|---|
 | 1 | Trên lần 09/12, ⋯ › Đổi quy tắc lặp, đổi Vào lúc sang 07:00, Lưu | Lần 08/12 giữ 06:30. Các lần ngày gốc 09/12 và 11/12–22/12 có timebox 07:00–07:30. Lần ngày gốc 10/12 (đang ở 11/12) không có timebox |
 | 2 | Đổi quy tắc lần nữa, bỏ trống Vào lúc, Lưu | Timebox của mọi lần ngày gốc từ 09/12 bị gỡ. Lần 08/12 giữ 06:30 |
+| 3 | Đổi quy tắc, đặt Vào lúc 07:00, Lưu. Đổi timezone sang `Asia/Tokyo`. Đồng hồ tới T4 09/12 04:00 Tokyo | Timebox của các lần đã sinh (ngày gốc 09/12 và 11/12–22/12) vẫn 07:00 Hà Nội, hiện 09:00 Tokyo. Lần mới ngày gốc 23/12 có timebox 07:00 Tokyo |
 
 ## 10. Sửa series
 
@@ -1329,7 +1330,7 @@ Sửa một lần không đụng series; thao tác series chỉ đổi các lầ
 | FR-VIEC-32 | TC-VIEC-29, TC-VIEC-33, TC-VIEC-34 |
 | FR-VIEC-33 | TC-VIEC-35 |
 | FR-VIEC-34 | TC-VIEC-29 |
-| FR-VIEC-35 | TC-VIEC-36 |
+| FR-VIEC-35 | TC-VIEC-36, TC-VIEC-37 |
 | FR-VIEC-36 | TC-VIEC-37 |
 | FR-VIEC-37 | TC-VIEC-38 |
 | FR-VIEC-38 | TC-VIEC-39 |

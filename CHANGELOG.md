@@ -7,7 +7,7 @@ Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi c
 - Thêm `docs/product/features/viec.md`, file `features/` đầu tiên: phạm vi, thuộc tính, 15 flow, 20 dòng checklist `NT-VIEC`, 69 FR `FR-VIEC`, đều Bắt buộc.
 - Thêm `docs/product/tests/viec.md`: 71 test case `TC-VIEC` (20 P1), bảng truy vết; mỗi FR có ít nhất một test case Dạng Chính.
 - `tests/xuyen-nhom.md` và `tests/khuon.md` điền mã FR-VIEC thay cho "chờ #31".
-- Còn một điểm cần chốt: timebox lập lịch cứng đã sinh trước khi đổi timezone (TC-XN-11 bước 5).
+- Đổi timezone thì timebox lập lịch cứng đã sinh giữ nguyên thời điểm ban đầu; lần sinh sau đó theo timezone mới. TC-XN-11 bước 5 sửa theo.
 
 ## 2026-12-03 · Flow nhóm Việc (#12)
 

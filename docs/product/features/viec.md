@@ -198,6 +198,7 @@ Dưới dãy dropdown là ô "Vào lúc" (giờ, tuỳ chọn), rồi Lưu và H
 - Có giờ: mỗi lần được sinh kèm một timebox ở ngày gốc vào giờ đó, độ dài = thời lượng của mẫu, hoặc 30 phút nếu mẫu chưa có thời lượng. Timebox được tạo cả khi trùng giờ bận (GC-09) và được ghi lên Google như mọi timebox.
 - Lúc bật lặp, lần đầu cũng nhận timebox nếu nó chưa có timebox và giờ đó ở ngày gốc chưa qua.
 - Trống: các lần không có timebox.
+- **Đổi timezone:** timebox đã sinh giữ nguyên thời điểm ban đầu, không dời theo timezone mới; ví dụ 07:00 Hà Nội hiện thành 09:00 Tokyo. Lần được sinh sau khi đổi timezone dùng giờ cố định theo timezone hiện tại. Giờ cố định quy ra thời điểm theo luật giờ của chính ngày gốc, nên giờ mùa hè không làm lệch.
 
 **Hiển thị:** dòng việc của một lần có biểu tượng lặp. Chi tiết việc có dòng quy tắc, ví dụ "Mỗi tuần T2, T4 · 07:00"; series đã dừng thì dòng ghi "Đã dừng lặp".
 
@@ -491,7 +492,7 @@ Truy về: NT-VIEC-08
 **FR-VIEC-34** Dòng việc của một lần lặp có biểu tượng lặp. Chi tiết việc của một lần có dòng quy tắc kèm giờ "Vào lúc" nếu có; bấm thì mở phần cài đặt lặp. Lần của series đã dừng hiện "Đã dừng lặp".
 Truy về: NT-VIEC-08
 
-**FR-VIEC-35** Series có "Vào lúc" thì mỗi lần được sinh kèm một timebox ở ngày gốc vào giờ đó, độ dài bằng thời lượng của mẫu hoặc 30 phút nếu mẫu không có thời lượng, kể cả khi trùng giờ bận. Lúc bật lặp, lần đầu cũng nhận timebox nếu chưa có timebox và giờ đó ở ngày gốc chưa qua.
+**FR-VIEC-35** Series có "Vào lúc" thì mỗi lần được sinh kèm một timebox ở ngày gốc vào giờ đó, độ dài bằng thời lượng của mẫu hoặc 30 phút nếu mẫu không có thời lượng, kể cả khi trùng giờ bận. Lúc bật lặp, lần đầu cũng nhận timebox nếu chưa có timebox và giờ đó ở ngày gốc chưa qua. Giờ cố định quy ra thời điểm lúc sinh lần, theo timezone hiện tại và luật giờ của ngày gốc; đổi timezone sau đó không dời timebox đã sinh.
 Truy về: NT-VIEC-09
 
 **FR-VIEC-36** Đổi hoặc bỏ "Vào lúc" thì timebox của các lần chưa xong có ngày gốc từ ngày mai dời sang giờ mới hoặc bị gỡ. Lần đã dời sang ngày khác không đổi.
@@ -641,7 +642,7 @@ Truy về: NT-VIEC-19
 
 ## 7. Điểm suy ra khi viết
 
-Những điểm #12 chưa nói thẳng, được suy ra khi viết FR. Duyệt cùng file này:
+Những điểm #12 chưa nói thẳng, được suy ra khi viết FR. Đã duyệt 03/12/2026 (#31):
 
 - Thêm việc từ cột ngày đã qua trên Bảng thì ngày mặc định là hôm nay (vì ô chọn ngày không cho ngày đã qua).
 - Channel tự chọn khi chưa có việc nào do người dùng tạo: channel đầu danh sách. Nhiều việc trùng tiêu đề: lấy việc tạo gần nhất.
@@ -652,4 +653,4 @@ Những điểm #12 chưa nói thẳng, được suy ra khi viết FR. Duyệt c
 - Enter trong một subtask thêm subtask mới ngay dưới.
 - Xoá channel còn việc chuyển cả mẫu series sang channel nhận.
 
-**Cần chốt:** lần lặp được sinh trước tới 14 ngày, nên timebox lập lịch cứng của chúng đã được lưu thành thời điểm theo timezone lúc sinh. Đổi timezone thì timebox đó giữ thời điểm cũ (07:00 Hà Nội hiện 09:00 Tokyo), trong khi TC-XN-11 bước 5 mong 07:00 Tokyo. Cần chốt: khi đổi timezone, có đặt lại timebox chưa diễn ra của các lần chưa sửa riêng, chưa dời theo giờ cố định ở timezone mới không.
+**Đã chốt 03/12/2026 (#31):** đổi timezone thì timebox lập lịch cứng đã sinh giữ nguyên thời điểm ban đầu (07:00 Hà Nội hiện 09:00 Tokyo); chỉ lần sinh sau đó dùng giờ cố định theo timezone mới. TC-XN-11 bước 5 sửa theo.

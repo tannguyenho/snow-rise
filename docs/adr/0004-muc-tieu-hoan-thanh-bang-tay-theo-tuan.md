@@ -15,6 +15,7 @@ Mục tiêu kéo dài nhiều tuần, và người dùng thêm việc vào nó d
 
 - Mục tiêu đã hoàn thành vẫn chọn được trong dropdown Mục tiêu của việc (xếp dưới cùng). Gắn một việc vào nó thì mục tiêu tự mở lại. Lần lặp do series tự sinh không mở lại mục tiêu.
 - Agent chỉ đánh dấu xong hoặc mở lại mục tiêu khi người dùng yêu cầu.
+- Định nghĩa **Thời gian thực tế** được làm rõ cho mọi số tổng kết, không chỉ của mục tiêu: việc đã xong mà chưa có bản ghi thì lấy Kế hoạch, việc chưa xong mà chưa có bản ghi thì tính 0. Nếu không làm vậy, tổng thực tế của mục tiêu sẽ tính cả những việc chưa ai làm.
 - Tab Mục tiêu xem theo tuần. Tuần W hiện các mục tiêu có tuần bắt đầu không muộn hơn W, và chưa hoàn thành hoặc hoàn thành từ tuần W trở về sau. Vì vậy xem lại một tuần đã qua vẫn thấy những mục tiêu đang theo đuổi lúc đó.
 - Đảo lại quyết định này, ví dụ thêm tự hoàn thành hoặc ngày đích, thì phải viết lại flow, test và design của cả nhóm Mục tiêu, cùng phần điểm lại mục tiêu ở Weekly Settle.
 

@@ -274,8 +274,9 @@ Chi tiết việc › ⋯ › Nhân bản, hoặc Ctrl+D trên việc đang ch�
 
 ### 3.10 Hoàn tác
 
-- **Toast** 6 giây có nút Hoàn tác sau: xong, bỏ xong, dời, cho vào Drift, chuyển vào thùng rác, bỏ lần này, nhân bản, kéo sang ngày khác, áp dụng thẻ agent, thao tác series, đưa tất cả vào hôm nay hoặc vào Drift. Sửa thuộc tính nhỏ và tạo việc không có toast.
-- **Ctrl+Z** (con trỏ không ở ô nhập): hoàn tác thao tác gần nhất còn trong lịch sử, lùi tối đa 20 thao tác. Lịch sử gồm mọi thao tác có toast, mọi lần sửa thuộc tính, tạo việc (kể cả từ cửa sổ Thêm việc nhanh) và thao tác trên subtask. Không có làm lại.
+- **Toast** 6 giây có nút Hoàn tác sau: dời, cho vào Drift, chuyển vào thùng rác, bỏ lần này, nhân bản, kéo sang ngày khác, áp dụng thẻ agent, thao tác series, đưa tất cả vào hôm nay hoặc vào Drift. Sửa thuộc tính nhỏ và tạo việc không có toast.
+- **Xong và bỏ xong không có toast** ở mọi chỗ: người dùng xong rất nhiều việc mỗi ngày, và bấm lại ô xong là đảo được ngay. Ctrl+Z vẫn hoàn tác được (#14, thay quyết định có toast ở #12).
+- **Ctrl+Z** (con trỏ không ở ô nhập): hoàn tác thao tác gần nhất còn trong lịch sử, lùi tối đa 20 thao tác. Lịch sử gồm mọi thao tác có toast, xong và bỏ xong, mọi lần sửa thuộc tính, tạo việc (kể cả từ cửa sổ Thêm việc nhanh) và thao tác trên subtask. Không có làm lại.
 - **Trong ô nhập**, Ctrl+Z chỉ hoàn tác chữ đang gõ.
 - **Lịch sử** chỉ nằm trong bộ nhớ: ẩn xuống khay vẫn giữ, thoát hẳn app thì mất.
 - **Không hoàn tác được:** thay đổi do hệ thống (trôi vào Drift, sinh lần, purge, thay đổi từ Google).
@@ -434,7 +435,7 @@ Truy về: NT-VIEC-03
 **FR-VIEC-15** Ghi chú là textarea văn bản thuần, tối đa 10.000 ký tự, tự cao theo nội dung. Link trong ghi chú bấm được và mở trình duyệt mặc định.
 Truy về: NT-VIEC-03
 
-**FR-VIEC-16** Menu ⋯ gồm: Lặp lại… (hoặc ba mục series với một lần của series đang lặp), Đặt mục tiêu (hoặc Đổi mục tiêu và Bỏ mục tiêu), Nhân bản, Chuyển vào thùng rác. Bấm dòng mục tiêu thì popup chi tiết mục tiêu thay chỗ popup này, nút lùi của chuột hoặc Alt+← quay lại (ADR-0005, #14); bấm Bắt đầu thì mở màn Tập trung với việc này.
+**FR-VIEC-16** Menu ⋯ gồm: Lặp lại… (hoặc ba mục series với một lần của series đang lặp), Đặt mục tiêu (hoặc Đổi mục tiêu và Bỏ mục tiêu), Nhân bản, Chuyển vào thùng rác. Đặt và Đổi mục tiêu dùng cùng danh sách ba nhóm như FR-VIEC-04. Bấm dòng mục tiêu thì popup chi tiết mục tiêu thay chỗ popup này, nút lùi của chuột hoặc Alt+← quay lại (ADR-0005, #14); bấm Bắt đầu thì mở màn Tập trung với việc này.
 Truy về: NT-VIEC-03
 
 **FR-VIEC-17** Việc trong thùng rác mở Chi tiết việc ở chế độ chỉ đọc: không trường nào sửa được, menu ⋯ ẩn, có nút Khôi phục.
@@ -467,7 +468,7 @@ Truy về: NT-VIEC-06
 
 ### Thời gian thực tế
 
-**FR-VIEC-25** Ô Thực tế hiện tổng mọi bản ghi thời gian của việc; chưa có bản ghi nào thì hiện `--:--`. Các số tổng kết của nhóm khác vẫn lấy Kế hoạch khi việc chưa có bản ghi.
+**FR-VIEC-25** Ô Thực tế hiện tổng mọi bản ghi thời gian của việc; chưa có bản ghi nào thì hiện `--:--`. Các số tổng kết của nhóm khác lấy Kế hoạch khi việc đã xong mà chưa có bản ghi, và tính 0 khi việc chưa xong mà chưa có bản ghi (#14).
 Truy về: NT-VIEC-07
 
 **FR-VIEC-26** Bấm Thực tế mở dropdown 5p–8g và Clear. Mức nhỏ hơn tổng bản ghi timer bị mờ. Chọn một mức thì mọi bản ghi nhập tay của việc được thay bằng một bản ghi nhập tay bằng mức đó trừ tổng timer (không tạo bản ghi nếu hiệu bằng 0). Clear xoá mọi bản ghi nhập tay, giữ bản ghi timer.
@@ -561,10 +562,10 @@ Truy về: NT-VIEC-13
 
 ### Hoàn tác
 
-**FR-VIEC-53** Toast có nút Hoàn tác hiện 6 giây sau các thao tác liệt kê ở mục 3.10. Sửa thuộc tính nhỏ và tạo việc không có toast. Bấm Hoàn tác đưa dữ liệu về như trước thao tác, kể cả timebox và sự kiện Google liên quan.
+**FR-VIEC-53** Toast có nút Hoàn tác hiện 6 giây sau các thao tác liệt kê ở mục 3.10. Xong, bỏ xong, sửa thuộc tính nhỏ và tạo việc không có toast (#14). Bấm Hoàn tác đưa dữ liệu về như trước thao tác, kể cả timebox và sự kiện Google liên quan.
 Truy về: NT-VIEC-14
 
-**FR-VIEC-54** Ctrl+Z (con trỏ không ở ô nhập) hoàn tác thao tác gần nhất trong lịch sử, lùi tối đa 20 thao tác, gồm thao tác có toast, sửa thuộc tính, tạo việc (kể cả từ cửa sổ Thêm việc nhanh) và thao tác subtask. Không có làm lại. Trong ô nhập, Ctrl+Z chỉ hoàn tác chữ. Hoàn tác tạo việc thì việc gắn `deleted_at`, không hiện ở thùng rác.
+**FR-VIEC-54** Ctrl+Z (con trỏ không ở ô nhập) hoàn tác thao tác gần nhất trong lịch sử, lùi tối đa 20 thao tác, gồm thao tác có toast, xong và bỏ xong, sửa thuộc tính, tạo việc (kể cả từ cửa sổ Thêm việc nhanh) và thao tác subtask. Không có làm lại. Trong ô nhập, Ctrl+Z chỉ hoàn tác chữ. Hoàn tác tạo việc thì việc gắn `deleted_at`, không hiện ở thùng rác.
 Truy về: NT-VIEC-14
 
 **FR-VIEC-55** Lịch sử Hoàn tác chỉ nằm trong bộ nhớ: còn khi cửa sổ ẩn xuống khay, mất khi thoát hẳn app.

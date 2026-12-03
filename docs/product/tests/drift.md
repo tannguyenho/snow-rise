@@ -326,7 +326,8 @@ Việc vào Nháp, trừ khi người dùng tự chọn ngăn.
 |---|---|---|
 | 1 | Ở màn Lưu trữ, chọn U1, bấm T | U1 xếp 08/12, cuối nhóm chưa xong (sau H). Có toast Hoàn tác |
 | 2 | Mở Chi tiết việc của U2, ở chip Ngày chọn 11/12 | U2 xếp 11/12; chip hiện ngày. Không còn ở Lưu trữ |
-| 3 | Bấm ô xong của U3 | U3 Hoàn thành, ngày dự định 08/12. Có toast Hoàn tác |
+| 3 | Bấm ô xong của U3 | U3 Hoàn thành, ngày dự định 08/12. Không có toast (#14) |
+| 4 | Bấm ra ngoài ô nhập, Ctrl+Z | U3 về Nháp, chưa xong |
 
 #### TC-DRIFT-19 · Kéo từ tab Lưu trữ vào một cột Bảng
 

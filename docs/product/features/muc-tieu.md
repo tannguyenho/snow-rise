@@ -78,8 +78,12 @@ Tiêu đề lớn ________________________________________
 - **Không tự hoàn thành:** xong việc cuối cùng của mục tiêu không đổi trạng thái mục tiêu (ADR-0004).
 - **Hoàn thành khi còn việc chưa xong:** không hỏi gì. Các việc giữ nguyên: vẫn gắn mục tiêu, vẫn ở ngày hoặc ngăn của chúng.
 - **Mất hết việc** (xoá, bỏ hoặc đổi mục tiêu của mọi việc): mục tiêu vẫn ở Đang thực hiện. Mới tạo chỉ có nghĩa là chưa từng có việc.
-- **Gắn việc làm mục tiêu Hoàn thành mở lại:** chọn mục tiêu ở dropdown Mục tiêu của popup Thêm việc hoặc ⋯ › Đặt/Đổi mục tiêu; nhân bản một việc của nó; "Cập nhật mọi lần chưa xong theo việc này" từ một lần gắn nó; duyệt thẻ agent gắn việc vào nó.
-- **Không mở lại:** series tự sinh lần mới; khôi phục một việc của nó từ thùng rác; bỏ hoàn thành một việc của nó; Hoàn tác.
+- **Gắn việc làm mục tiêu Hoàn thành mở lại.** "Gắn" nghĩa là một việc trước đó không thuộc mục tiêu (việc mới, hoặc việc đang không gắn hay gắn mục tiêu khác) trở thành việc của nó, do người dùng hoặc agent làm:
+  - chọn mục tiêu ở dropdown Mục tiêu của popup Thêm việc hoặc ⋯ › Đặt/Đổi mục tiêu;
+  - nhân bản một việc của nó (bản sao là việc mới);
+  - "Cập nhật mọi lần chưa xong theo việc này" làm những lần trước đó chưa gắn nó thành gắn nó;
+  - duyệt thẻ agent gắn việc vào nó.
+- **Không mở lại:** series tự sinh lần mới; khôi phục một việc của nó từ thùng rác; bỏ hoàn thành một việc của nó; "Cập nhật mọi lần…" khi các lần vốn đã gắn nó; Hoàn tác.
 - Hoàn thành và mở lại **không có toast**. Ctrl+Z hoàn tác được. Mục tiêu không có nhật ký hoạt động; nhật ký của việc không đổi.
 - **Icon trạng thái:** Mới tạo là vòng xám, Đang thực hiện là vòng tím, Hoàn thành là check xanh lá.
 - **Mục tiêu Hoàn thành:** popup không có nút "+ Thêm việc" và icon lịch; card, mục ở cột không nhận việc thả vào. Muốn thêm việc thì mở lại, hoặc chọn mục tiêu ở dropdown của việc.
@@ -87,11 +91,13 @@ Tiêu đề lớn ________________________________________
 ### 3.3 Cột mục tiêu ở Hôm nay
 
 ```
-◌ Học xong khoá Rust          (vòng xám: Mới tạo)
-◐ Ra mắt bản thử              (vòng tím: Đang thực hiện)
+○ Học xong khoá Rust          (vòng xám: Mới tạo)
+○ Ra mắt bản thử              (vòng tím: Đang thực hiện)
 ✓ Chuyển nhà                  (check xanh: hoàn thành hôm nay)
 + Mục tiêu
 ```
+
+Mới tạo và Đang thực hiện là cùng một hình vòng tròn, chỉ khác màu.
 
 - **Hiện:** mục tiêu có tuần bắt đầu không muộn hơn tuần hiện tại, và chưa hoàn thành hoặc hoàn thành trong ngày làm việc hôm nay. Theo thứ tự mục tiêu.
 - **Mỗi dòng** chỉ có icon trạng thái và tiêu đề. Bấm icon hay tiêu đề đều mở popup chi tiết mục tiêu. Không đổi trạng thái ở cột, để không bấm nhầm.
@@ -103,12 +109,12 @@ Tiêu đề lớn ________________________________________
 
 ```
 ‹  Tuần 07/12 – 13/12  ›
-┃ ◐ Ra mắt bản thử                        12:30 · 04:15
-┃   ○ Viết đề xuất                T4      00:30   --:--
-┃   ○ Gọi khách hàng              16/12   01:00   --:--
-┃   ○ Đọc tài liệu Tauri          Nháp    02:00   00:45
-┃   ✓ Chốt phạm vi                T2      01:00   01:20   (mờ)
-┃ ◌ Học xong khoá Rust                    --:-- · --:--
+┃ ○ Ra mắt bản thử        Công việc       12:30 · 04:15   (vòng tím)
+┃   ☐ Viết đề xuất                T4      00:30   --:--
+┃   ☐ Gọi khách hàng              16/12   01:00   --:--
+┃   ☐ Đọc tài liệu Tauri          Nháp    02:00   00:45
+┃   ☑ Chốt phạm vi                T2      01:00   01:20   (mờ)
+┃ ○ Học xong khoá Rust    Cá nhân         --:-- · --:--   (vòng xám)
 + Mục tiêu
 ```
 
@@ -116,10 +122,10 @@ Tiêu đề lớn ________________________________________
 - **Tuần đang xem:** đầu tab có "‹ <tuần> ›", mặc định tuần hiện tại, đi được cả hai chiều. Rời màn đang mở rồi quay lại thì về tuần hiện tại.
 - **Tuần W hiện card của** mục tiêu có tuần bắt đầu không muộn hơn W, và chưa hoàn thành hoặc hoàn thành trong tuần W hay sau W (theo ngày làm việc của thời điểm hoàn thành). Theo thứ tự mục tiêu. Nhờ vậy xem lại một tuần đã qua vẫn thấy những mục tiêu đang theo đuổi lúc đó. Icon luôn là trạng thái **hiện tại**.
 - **Card:**
-  - Đầu card: vạch màu theo loại channel, icon trạng thái, tiêu đề, tổng Kế hoạch · tổng Thực tế của toàn mục tiêu (mục 3.8).
+  - Đầu card: vạch màu theo loại channel, icon trạng thái, tiêu đề, tên channel của mục tiêu, tổng Kế hoạch · tổng Thực tế của toàn mục tiêu (mục 3.8). Dòng việc bên dưới không hiện channel, vì channel của việc có thể khác channel của mục tiêu.
   - Bấm icon thì hoàn thành hoặc mở lại (mục 3.2). Bấm tiêu đề thì mở popup chi tiết.
   - Thân card: dòng việc (mục 3.5) gồm mọi việc chưa xong và việc xong trong tuần W, mờ ở dưới. Việc xong ở tuần khác không hiện trong card.
-  - Không có nút thêm việc. Kéo việc vào card để gắn (mục 3.10).
+  - Không có nút thêm việc. Kéo việc vào card để gắn (mục 3.10). Mục tiêu không có việc nào để hiện thì card chỉ có phần đầu, không có câu gợi ý; card vẫn nhận việc thả vào.
   - Hover card mục tiêu chưa hoàn thành thì hiện icon lịch (mục 3.9).
 - **Danh sách dài:** card chỉ hiện một phần, tải thêm khi cuộn. Ngưỡng do design chốt.
 - Cuối tab có "+ Mục tiêu", ẩn khi tuần đang xem đã qua.
@@ -138,7 +144,7 @@ Dùng cho card ở tab Mục tiêu và popup chi tiết mục tiêu. Khác dòng
   - ngày dự định trong tuần hiện tại: chỉ hiện thứ, ví dụ "T4";
   - ngày dự định ở tuần khác, kể cả việc dở của tuần trước: "16/12";
   - việc ở Drift: chỉ tên ngăn, ví dụ "Nháp", "Tháng tới"; không có chữ "Lưu trữ".
-- **Kế hoạch, Thực tế:** dạng `HH:MM`, chưa có thì `--:--`. Thực tế là tổng bản ghi thời gian của việc, kể cả việc đang ở Drift, để khớp với tổng của mục tiêu.
+- **Kế hoạch, Thực tế:** dạng `HH:MM`, chưa có thì `--:--`. Thực tế là tổng bản ghi thời gian của việc, kể cả việc đang ở Drift (vì bản ghi cũ vẫn được cộng vào tổng của mục tiêu). Việc đã xong mà chưa có bản ghi thì dòng hiện `--:--`, dù tổng của mục tiêu tính Kế hoạch của nó (mục 3.8); vì vậy cộng các dòng không nhất thiết ra tổng.
 - Không hiện channel, priority, hạn chót, subtask.
 - **Bấm:**
   - ô xong: xong hoặc bỏ xong như ở mọi chỗ (FR-VIEC-18), có toast Hoàn tác;
@@ -154,10 +160,10 @@ Dùng cho card ở tab Mục tiêu và popup chi tiết mục tiêu. Khác dòng
 
 ```
 ┃ [Channel ▾]  [Bắt đầu · tuần 07/12 ▾]  [📅]          [⋯] [×]
-◐ Ra mắt bản thử                          12:30      04:15
-  ○ Viết đề xuất                T4         00:30      --:--
-  ○ Gọi khách hàng              16/12      01:00      --:--
-  ✓ Chốt phạm vi                T2         01:00      01:20   (mờ)
+○ Ra mắt bản thử                          12:30      04:15   (vòng tím)
+  ☐ Viết đề xuất                T4         00:30      --:--
+  ☐ Gọi khách hàng              16/12      01:00      --:--
+  ☑ Chốt phạm vi                T2         01:00      01:20   (mờ)
   + Thêm việc
 Ghi chú (textarea, tự cao theo nội dung)
 ──────────────
@@ -168,6 +174,7 @@ Ghi chú (textarea, tự cao theo nội dung)
 - **Vào:** bấm một mục tiêu ở cột Hôm nay, tiêu đề card ở tab Mục tiêu, dòng mục tiêu trong Chi tiết việc (thay chỗ, mục 3.7).
 - **Header:** vạch màu, chip Channel, chip Bắt đầu, icon lịch (mục 3.9, ẩn khi Hoàn thành), menu ⋯ chỉ có "Xoá mục tiêu" (mục 3.11), nút đóng. Không có hạn chót.
 - **Body:** icon trạng thái (bấm để hoàn thành hoặc mở lại), tiêu đề, tổng Kế hoạch, tổng Thực tế; danh sách việc (mục 3.5); nút "+ Thêm việc" (ẩn khi Hoàn thành); ghi chú.
+- **Danh sách việc trong popup** gồm mọi việc chưa xong và **mọi** việc đã xong của mục tiêu, không giới hạn theo tuần như card. Đây là chỗ duy nhất xem lại việc đã xong từ các tuần trước.
 - **Tự lưu:** tiêu đề lưu khi rời trường, rỗng thì trả lại tiêu đề cũ; ghi chú lưu sau khi ngừng gõ 1 giây; channel và Bắt đầu lưu khi chọn. Không có nút Lưu. Ctrl+Z hoàn tác được.
 - **Chip Bắt đầu:** hiện "Bắt đầu · tuần dd/mm" theo ngày Thứ Hai của tuần. Menu có ba lựa chọn: Tuần này, Tuần sau, Tháng sau (tuần có Thứ Hai đầu tiên của tháng sau). Đổi Bắt đầu không đổi trạng thái và không đụng tới việc.
 - **"+ Thêm việc":**
@@ -259,8 +266,7 @@ Thẻ do #18 chốt, tool MCP do #24. Nhóm này chốt ranh giới.
 
 - Agent **đọc** được mục tiêu: tiêu đề, channel, tuần bắt đầu, trạng thái, việc của nó, tổng thời gian.
 - Agent **tạo mục tiêu** và **gắn việc** vào mục tiêu qua thẻ duyệt. Trước khi duyệt, dữ liệu không đổi. Sau khi duyệt, nhật ký của việc ghi tác nhân agent; một lần Hoàn tác đưa mọi thứ về như trước.
-- Agent **chỉ đánh dấu Hoàn thành hoặc mở lại** mục tiêu khi người dùng yêu cầu trong cuộc trò chuyện. Agent không tự đề xuất hoàn thành mục tiêu.
-- Tìm kiếm ở tab Tìm kiếm không tìm mục tiêu, không lọc việc theo mục tiêu.
+- Agent **chỉ đánh dấu Hoàn thành hoặc mở lại** mục tiêu khi người dùng yêu cầu trong cuộc trò chuyện.- Tìm kiếm ở tab Tìm kiếm không tìm mục tiêu, không lọc việc theo mục tiêu.
 
 ## 4. Checklist nghiệm thu
 
@@ -305,7 +311,7 @@ Truy về: NT-MT-02
 **FR-MT-07** Bấm icon trạng thái của mục tiêu Hoàn thành thì mở lại: Đang thực hiện nếu đã từng có việc, Mới tạo nếu chưa; bỏ thời điểm hoàn thành. Không có toast; Ctrl+Z hoàn tác được.
 Truy về: NT-MT-02
 
-**FR-MT-08** Mục tiêu Hoàn thành tự về Đang thực hiện khi người dùng hoặc agent gắn một việc vào nó: chọn ở dropdown Mục tiêu (popup Thêm việc, Đặt hoặc Đổi mục tiêu), nhân bản một việc của nó, "Cập nhật mọi lần chưa xong theo việc này" từ một lần gắn nó, duyệt thẻ agent gắn việc. Không mở lại khi series tự sinh lần mới, khi khôi phục một việc từ thùng rác, khi bỏ hoàn thành một việc, hay khi Hoàn tác.
+**FR-MT-08** Mục tiêu Hoàn thành tự về Đang thực hiện khi người dùng hoặc agent làm một việc trước đó không thuộc nó trở thành việc của nó: chọn nó ở dropdown Mục tiêu (popup Thêm việc, Đặt hoặc Đổi mục tiêu), nhân bản một việc của nó, "Cập nhật mọi lần chưa xong theo việc này" làm những lần chưa gắn nó thành gắn nó, duyệt thẻ agent gắn việc. Không mở lại khi series tự sinh lần mới, khi khôi phục một việc từ thùng rác, khi bỏ hoàn thành một việc, khi "Cập nhật mọi lần…" mà các lần vốn đã gắn nó, hay khi Hoàn tác.
 Truy về: NT-MT-02
 
 **FR-MT-09** Mục tiêu Hoàn thành không có nút "+ Thêm việc" và icon lịch ở popup chi tiết; mục ở cột và card của nó không nhận việc thả vào (con trỏ hiện dấu cấm, thả ra không có gì đổi).
@@ -333,7 +339,7 @@ Truy về: NT-MT-04
 **FR-MT-15** Tuần W hiện card của các mục tiêu có tuần bắt đầu không muộn hơn W, và chưa hoàn thành hoặc có thời điểm hoàn thành thuộc tuần W hay sau W, theo thứ tự mục tiêu. Thời điểm hoàn thành thuộc tuần của ngày làm việc chứa nó, ví dụ 02:00 sáng Thứ Hai vẫn thuộc tuần trước. Icon là trạng thái hiện tại của mục tiêu.
 Truy về: NT-MT-04
 
-**FR-MT-16** Đầu card có vạch màu theo loại channel, icon trạng thái (bấm để hoàn thành hoặc mở lại), tiêu đề (bấm để mở popup chi tiết), tổng Kế hoạch và tổng Thực tế của toàn mục tiêu. Thân card có dòng việc của mọi việc chưa xong theo FR-MT-22, và việc xong trong tuần W ở dưới, mờ. Card không có nút thêm việc.
+**FR-MT-16** Đầu card có vạch màu theo loại channel, icon trạng thái (bấm để hoàn thành hoặc mở lại), tiêu đề (bấm để mở popup chi tiết), tên channel của mục tiêu, tổng Kế hoạch và tổng Thực tế của toàn mục tiêu. Thân card có dòng việc của mọi việc chưa xong theo FR-MT-22, và việc xong trong tuần W ở dưới, mờ. Card không có nút thêm việc. Không có việc nào để hiện thì card chỉ có phần đầu, không có câu gợi ý, và vẫn nhận việc thả vào.
 Truy về: NT-MT-04
 
 **FR-MT-17** Danh sách việc dài trong card và popup chỉ hiện một phần, tải thêm khi cuộn; ngưỡng do design chốt.
@@ -344,7 +350,7 @@ Truy về: NT-MT-04
 
 ### Dòng việc và popup chi tiết
 
-**FR-MT-19** Dòng việc trong card và popup mục tiêu nằm trên một dòng: ô xong, tiêu đề, ngày, Kế hoạch, Thực tế; không có channel. Ngày là thứ ("T4") nếu ngày dự định thuộc tuần hiện tại, "dd/mm" nếu thuộc tuần khác, tên ngăn nếu việc ở Drift. Kế hoạch và Thực tế dạng `HH:MM`, `--:--` khi trống; Thực tế là tổng bản ghi thời gian, kể cả với việc ở Drift.
+**FR-MT-19** Dòng việc trong card và popup mục tiêu nằm trên một dòng: ô xong, tiêu đề, ngày, Kế hoạch, Thực tế; không có channel. Ngày là thứ ("T4") nếu ngày dự định thuộc tuần hiện tại, "dd/mm" nếu thuộc tuần khác, tên ngăn nếu việc ở Drift. Kế hoạch và Thực tế dạng `HH:MM`, `--:--` khi trống; Thực tế là tổng bản ghi thời gian, kể cả với việc ở Drift. Việc đã xong chưa có bản ghi thì dòng hiện Thực tế `--:--`, dù tổng của mục tiêu tính Kế hoạch của nó.
 Truy về: NT-MT-05
 
 **FR-MT-20** Trên dòng việc: bấm ô xong thì xong hoặc bỏ xong như FR-VIEC-18, có toast Hoàn tác; bấm tiêu đề thì mở Chi tiết việc; bấm ngày thì mở menu chip Ngày như FR-VIEC-12. Việc Hoàn thành không bấm được ngày; lần lặp không có lựa chọn Lưu trữ.
@@ -356,7 +362,7 @@ Truy về: NT-MT-07
 **FR-MT-22** Với mỗi series, card và popup chỉ hiện lần chưa xong có ngày gốc gần nhất từ hôm nay trở đi, cộng các lần dở. Các lần xa hơn và lần bỏ lỡ không hiện dòng nhưng vẫn được tính vào tổng (FR-MT-29).
 Truy về: NT-MT-05
 
-**FR-MT-23** Popup chi tiết mục tiêu có bố cục như mục 3.6. Header gồm vạch màu, chip Channel, chip Bắt đầu, icon lịch, menu ⋯ (chỉ có Xoá mục tiêu), nút đóng. Body gồm icon trạng thái, tiêu đề, tổng Kế hoạch, tổng Thực tế, danh sách việc, nút "+ Thêm việc", ghi chú. Footer là Thực tế theo ngày. Popup mở từ cột Hôm nay, tiêu đề card và dòng mục tiêu trong Chi tiết việc.
+**FR-MT-23** Popup chi tiết mục tiêu có bố cục như mục 3.6. Header gồm vạch màu, chip Channel, chip Bắt đầu, icon lịch, menu ⋯ (chỉ có Xoá mục tiêu), nút đóng. Body gồm icon trạng thái, tiêu đề, tổng Kế hoạch, tổng Thực tế, danh sách việc, nút "+ Thêm việc", ghi chú. Footer là Thực tế theo ngày. Danh sách việc trong popup gồm mọi việc chưa xong và mọi việc đã xong của mục tiêu, không giới hạn theo tuần. Popup mở từ cột Hôm nay, tiêu đề card và dòng mục tiêu trong Chi tiết việc.
 Truy về: NT-MT-05
 
 **FR-MT-24** Popup chi tiết mục tiêu không có nút Lưu: tiêu đề lưu khi rời trường (rỗng thì trả lại tiêu đề cũ), ghi chú lưu sau khi ngừng gõ 1 giây, channel và Bắt đầu lưu khi chọn. Mỗi lần sửa vào lịch sử Hoàn tác. Mục tiêu không có nhật ký hoạt động.
@@ -436,11 +442,14 @@ Truy về: NT-MT-07
 
 ## 7. Điểm suy ra khi viết
 
-Những điểm #14 chưa nói thẳng, được suy ra khi viết FR. Chờ duyệt:
+Những điểm #14 chưa nói thẳng, được suy ra khi viết FR hoặc khi sửa theo review độc lập. Chờ duyệt:
 
 - **Channel tự chọn của mục tiêu** (FR-MT-03) dựa trên tiêu đề của mục tiêu khác, rồi mục tiêu tạo gần nhất; không dựa trên tiêu đề việc.
 - **Esc ở popup Thêm mục tiêu** hỏi "Bỏ mục tiêu đang viết?" như popup Thêm việc.
-- **Mở lại khi gắn việc** (FR-MT-08) chỉ tính lần gắn mới. Khôi phục một việc từ thùng rác, bỏ hoàn thành một việc và Hoàn tác không mở lại, vì việc đó vốn đã thuộc mục tiêu.
+- **Mở lại khi gắn việc** (FR-MT-08) chỉ tính khi một việc trước đó không thuộc mục tiêu trở thành việc của nó; bản nhân bản là việc mới nên có tính. Khôi phục một việc từ thùng rác, bỏ hoàn thành một việc, "Cập nhật mọi lần…" khi các lần vốn đã gắn mục tiêu, và Hoàn tác không mở lại.
+- **Popup hiện mọi việc đã xong** của mục tiêu, còn card chỉ hiện việc xong trong tuần đang xem.
+- **Card không có việc nào** chỉ có phần đầu, không câu gợi ý (theo Q40: mục tiêu chưa có việc không cần gợi ý), vẫn nhận việc thả vào.
+- **Dòng việc đã xong chưa có bản ghi** hiện Thực tế `--:--` (theo Q31), dù tổng của mục tiêu tính Kế hoạch của nó.
 - **Vạch màu** theo loại channel có ở card và popup, không có ở cột Hôm nay (cột chỉ có icon và tiêu đề).
 - **Lần bỏ lỡ** của series không hiện dòng trong mục tiêu, vẫn tính vào tổng.
 - **Lần lặp vừa sinh** nằm cuối nhóm chưa xong của mục tiêu.

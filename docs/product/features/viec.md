@@ -434,7 +434,7 @@ Truy về: NT-VIEC-03
 **FR-VIEC-15** Ghi chú là textarea văn bản thuần, tối đa 10.000 ký tự, tự cao theo nội dung. Link trong ghi chú bấm được và mở trình duyệt mặc định.
 Truy về: NT-VIEC-03
 
-**FR-VIEC-16** Menu ⋯ gồm: Lặp lại… (hoặc ba mục series với một lần của series đang lặp), Đặt mục tiêu (hoặc Đổi mục tiêu và Bỏ mục tiêu), Nhân bản, Chuyển vào thùng rác. Bấm dòng mục tiêu thì popup chi tiết mục tiêu thay chỗ popup này, nút lùi của chuột hoặc Alt+← quay lại (ADR-0005, #14); bấm Bắt đầu thì mở màn Tập trung với việc này.
+**FR-VIEC-16** Menu ⋯ gồm: Lặp lại… (hoặc ba mục series với một lần của series đang lặp), Đặt mục tiêu (hoặc Đổi mục tiêu và Bỏ mục tiêu), Nhân bản, Chuyển vào thùng rác. Đặt và Đổi mục tiêu dùng cùng danh sách ba nhóm như FR-VIEC-04. Bấm dòng mục tiêu thì popup chi tiết mục tiêu thay chỗ popup này, nút lùi của chuột hoặc Alt+← quay lại (ADR-0005, #14); bấm Bắt đầu thì mở màn Tập trung với việc này.
 Truy về: NT-VIEC-03
 
 **FR-VIEC-17** Việc trong thùng rác mở Chi tiết việc ở chế độ chỉ đọc: không trường nào sửa được, menu ⋯ ẩn, có nút Khôi phục.
@@ -467,7 +467,7 @@ Truy về: NT-VIEC-06
 
 ### Thời gian thực tế
 
-**FR-VIEC-25** Ô Thực tế hiện tổng mọi bản ghi thời gian của việc; chưa có bản ghi nào thì hiện `--:--`. Các số tổng kết của nhóm khác vẫn lấy Kế hoạch khi việc chưa có bản ghi.
+**FR-VIEC-25** Ô Thực tế hiện tổng mọi bản ghi thời gian của việc; chưa có bản ghi nào thì hiện `--:--`. Các số tổng kết của nhóm khác lấy Kế hoạch khi việc đã xong mà chưa có bản ghi, và tính 0 khi việc chưa xong mà chưa có bản ghi (#14).
 Truy về: NT-VIEC-07
 
 **FR-VIEC-26** Bấm Thực tế mở dropdown 5p–8g và Clear. Mức nhỏ hơn tổng bản ghi timer bị mờ. Chọn một mức thì mọi bản ghi nhập tay của việc được thay bằng một bản ghi nhập tay bằng mức đó trừ tổng timer (không tạo bản ghi nếu hiệu bằng 0). Clear xoá mọi bản ghi nhập tay, giữ bản ghi timer.

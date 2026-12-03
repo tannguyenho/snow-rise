@@ -5,8 +5,13 @@ Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi c
 ## 2026-12-03 · Tài liệu nhóm Mục tiêu (#39)
 
 - Thêm `docs/product/features/muc-tieu.md`: phạm vi, thuộc tính, 13 flow, 11 dòng checklist `NT-MT`, 38 FR `FR-MT`, đều Bắt buộc. Mục 7 liệt kê 15 điểm suy ra chờ duyệt.
-- Thêm `docs/product/tests/muc-tieu.md`: 40 test case `TC-MT` (14 P1), bảng truy vết; mỗi FR có ít nhất một test case Dạng Chính.
+- Thêm `docs/product/tests/muc-tieu.md`: 43 test case `TC-MT` (14 P1, 5 Unit), bảng truy vết; mỗi FR có ít nhất một test case Dạng Chính.
 - `tests/xuyen-nhom.md`: TC-XN-06 điền FR-MT-06, 11, 13, 15 thay cho "chờ #39".
+- Sửa theo review độc lập:
+  - Đồng bộ quy tắc Thời gian thực tế (việc chưa xong chưa có bản ghi tính 0) sang PRD, FR-VIEC-25, TC-XN-03, ADR-0004.
+  - Đầu card có tên channel. Popup hiện mọi việc đã xong.
+  - Làm rõ khi nào gắn việc mở lại mục tiêu. Thêm ba test Unit cho quy tắc ngày giờ.
+  - SRS thêm quan hệ Mục tiêu–Series, tuần bắt đầu là ngày thuần, Hoàn tác cho mục tiêu.
 
 ## 2026-12-03 · Flow nhóm Mục tiêu (#14)
 

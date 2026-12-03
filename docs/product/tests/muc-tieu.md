@@ -6,6 +6,8 @@ Test case cho [`features/muc-tieu.md`](../features/muc-tieu.md), theo khuôn [`k
 
 Lịch để tra nhanh: T2 30/11, T3 01/12, T5 03/12, T6 04/12, T2 07/12, T3 08/12, T4 09/12, T5 10/12, T6 11/12, CN 13/12, T2 14/12, T4 16/12, T2 21/12, T2 28/12, T5 31/12, T2 04/01/2027 (Thứ Hai đầu tiên của tháng 1/2027), T2 11/01/2027, T2 01/02/2027. Tuần hiện tại mặc định là 07/12–13/12 (2026-W50).
 
+"+ Mục tiêu", "+ Thêm việc" là nhãn làm việc của hai nút theo PRD; câu chữ trên giao diện do #25 chốt (khuôn mục 7).
+
 Dữ liệu ghi "M bắt đầu 07/12" nghĩa là tuần bắt đầu của mục tiêu M là tuần có Thứ Hai 07/12. "Gắn M theo thứ tự A, B, C" nghĩa là thứ tự trong mục tiêu là A, B, C. Kế hoạch ghi "KH", Thực tế ghi "TT".
 
 ---
@@ -46,7 +48,7 @@ Tạo mục tiêu nhanh, đúng channel và tuần bắt đầu.
 | 1 | Bấm "+ Mục tiêu", Enter ngay | Không lưu, popup vẫn mở |
 | 2 | Gõ ba dấu cách, Enter | Không lưu, popup vẫn mở |
 | 3 | Xoá, gõ "A", Ctrl+Enter | A được lưu; popup trống, con trỏ ở ô tiêu đề |
-| 4 | Gõ "B", Esc | Hỏi "Bỏ mục tiêu đang viết?". Đồng ý thì popup đóng, B không được lưu |
+| 4 | Gõ "B", Esc | Có dialog hỏi có bỏ mục tiêu đang viết không. Đồng ý thì popup đóng, B không được lưu |
 | 5 | Bấm "+ Mục tiêu", Esc ngay | Popup đóng, không hỏi |
 | 6 | Ctrl+Z | A bị gỡ khỏi cột, không để lại gì ở tab Mục tiêu |
 
@@ -83,7 +85,7 @@ Ghi chú: hồ sơ chưa có mục tiêu nào thì channel là channel đầu da
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Ở Hôm nay, mở tab Mục tiêu, bấm › | Tab ở tuần 14/12–20/12, có "+ Mục tiêu" |
-| 2 | Bấm "+ Mục tiêu", gõ "Học Rust", Enter | Card "Học Rust" ở tuần 14/12. Tuần bắt đầu là tuần 14/12 |
+| 2 | Bấm "+ Mục tiêu", gõ "Học Rust", Enter | Card "Học Rust" ở tuần 14/12. Tuần bắt đầu là tuần 14/12. Card chỉ có phần đầu: không có dòng việc, không có câu gợi ý, không có nút thêm việc |
 | 3 | Bấm ‹ về tuần 07/12; xem cột mục tiêu | Tab không có card "Học Rust"; cột không có "Học Rust" |
 | 4 | Bấm ‹ tới tuần 30/11 | Không có nút "+ Mục tiêu" |
 
@@ -194,6 +196,7 @@ Ghi chú: ADR-0004; thay quy tắc "tự hoàn thành khi mọi việc xong" c�
 | 1 | Đồng hồ tới T4 09/12/2026 04:00 | S sinh lần 23/12, gắn M. M vẫn Hoàn thành |
 | 2 | Bỏ hoàn thành D | D về Đã xếp 07/12 (việc dở). M vẫn Hoàn thành |
 | 3 | Khôi phục E từ thùng rác | E về 09/12, gắn M. M vẫn Hoàn thành |
+| 4 | Mở lần 10/12 của S, đổi tiêu đề, ⋯ › Cập nhật mọi lần chưa xong theo việc này | Các lần của S đổi tiêu đề, vẫn gắn M (vốn đã gắn). M vẫn Hoàn thành |
 
 ## 3. Cột mục tiêu ở Hôm nay
 
@@ -302,8 +305,8 @@ Mỗi tuần hiện những mục tiêu đang theo đuổi trong tuần đó.
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Mở tab Mục tiêu ở tuần 07/12, xem card M | Vạch màu việc làm, vòng tím, tiêu đề, "04:30 · 03:05". Thân card: A, D; dưới là B mờ. Không có C (xong tuần trước). Không có nút thêm việc, không có số đếm hay thanh tiến độ |
-| 2 | Bấm ô xong của A | A xong, mờ, ở trên B. Có toast Hoàn tác. Tổng thành "04:30 · 03:35" |
+| 1 | Mở tab Mục tiêu ở tuần 07/12, xem card M | Vạch màu việc làm, vòng tím, tiêu đề, tên channel Công việc, "04:30 · 03:05". Thân card: A, D; dưới là B mờ. Không có C (xong tuần trước). Không có nút thêm việc, không có số đếm hay thanh tiến độ |
+| 2 | Bấm ô xong của A | A xong, mờ, ở trên B; dòng A có Thực tế `--:--`. Có toast Hoàn tác. Tổng thành "04:30 · 03:35" (A được tính Kế hoạch 30p) |
 | 3 | Bấm icon trạng thái của M trên card | M Hoàn thành, check xanh; card vẫn ở tuần 07/12 |
 | 4 | Bấm tiêu đề M | Popup chi tiết M mở |
 
@@ -335,7 +338,7 @@ Mỗi tuần hiện những mục tiêu đang theo đuổi trong tuần đó.
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Mở tab Mục tiêu, xem card M | Card hiện một phần danh sách |
+| 1 | Mở tab Mục tiêu, xem card M | Card hiện một phần danh sách (ngưỡng: chờ design) |
 | 2 | Cuộn tới cuối card | Việc được tải thêm cho tới đủ 200; giao diện không đứng, xong một việc trong card vẫn phản hồi như PERF-03 |
 | 3 | Mở popup M, cuộn danh sách | Như bước 1–2 |
 
@@ -347,17 +350,17 @@ Dòng việc gọn, bấm vào từng phần đều có tác dụng.
 
 | | |
 |---|---|
-| Truy về | FR-MT-19 |
+| Truy về | FR-MT-19, FR-MT-23 |
 | Dạng | Chính |
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | MAU-TRONG |
-| Dữ liệu | Mục tiêu M bắt đầu 07/12, gắn theo thứ tự: A xếp T4 09/12, KH 30p; B xếp T4 16/12, KH 1g; C ở Tháng tới, KH 2g, bản ghi cũ 45p; D việc dở xếp T5 03/12, KH trống; E channel Cá nhân, xong T2 07/12, KH trống, bản ghi 1g20, Ưu tiên Gấp |
+| Dữ liệu | Mục tiêu M bắt đầu 07/12, gắn theo thứ tự: A xếp T4 09/12, KH 30p; B xếp T4 16/12, KH 1g; C ở Tháng tới, KH 2g, bản ghi cũ 45p; D việc dở xếp T5 03/12, KH trống; E channel Cá nhân, xong T2 07/12, KH trống, bản ghi 1g20, Ưu tiên Gấp; G xong T5 03/12, KH 1g, chưa có bản ghi |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Mở popup M | A: "T4", "00:30", "--:--". B: "16/12", "01:00", "--:--". C: "Tháng tới" (không có chữ "Lưu trữ"), "02:00", "00:45". D: "03/12", "--:--", "--:--". E mờ, ở dưới: "T2", "--:--", "01:20". Mỗi việc trên một dòng; không dòng nào hiện channel, priority, hạn chót hay subtask |
-| 2 | Mở tab Mục tiêu, xem card M | Giống bước 1 |
+| 1 | Mở popup M | A: "T4", "00:30", "--:--". B: "16/12", "01:00", "--:--". C: "Tháng tới" (không có chữ "Lưu trữ"), "02:00", "00:45". D: "03/12", "--:--", "--:--". Nhóm đã xong, mờ, ở dưới: E "T2", "--:--", "01:20"; G "03/12", "01:00", "--:--". Mỗi việc trên một dòng; không dòng nào hiện channel, priority, hạn chót hay subtask |
+| 2 | Mở tab Mục tiêu, xem card M | Giống bước 1, trừ G: card không hiện việc xong ở tuần trước |
 
 #### TC-MT-20 · Bấm ô xong, ngày và tiêu đề trên dòng việc
 
@@ -509,7 +512,7 @@ Xem và sửa một mục tiêu.
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Mở popup M, xem footer | T2 "00:45", T3 "01:00", T4 "00:30", T5–CN "--:--". Ô T4 màu trung tính, tương phản cao hơn các ô khác một bậc. C không được tính |
+| 1 | Mở popup M, xem footer | T2 "00:45", T3 "01:00", T4 "00:30", T5–CN "--:--". Ô T4 khác các ô khác (màu theo token, chờ design). C không được tính |
 | 2 | Không hover footer | Không có nút ‹ › |
 | 3 | Hover footer, bấm ‹ | Tuần 30/11–06/12, hiện khoảng ngày; T3 "01:20", các ô khác "--:--" |
 | 4 | Bấm › hai lần | Tuần 14/12–20/12, mọi ô "--:--" |
@@ -580,7 +583,8 @@ Tổng thời gian luôn khớp với việc.
 | 2 | Chuyển A vào thùng rác, tính lại | KH "03:15", TT "00:55" |
 | 3 | Thêm bốn việc chưa xong gắn M, mỗi việc KH 8g, tính lại | KH "35:15" |
 | 4 | Tính tổng của M2 | KH "--:--", TT "--:--" |
-| 5 | Xem dữ liệu đã lưu của M | Không có cột nào lưu tổng (CLD-10) |
+
+Ghi chú: "không lưu tổng" (CLD-10) kiểm ở `tests/chung.md` (#29), không kiểm bằng test Unit này.
 
 ## 9. Kéo thả
 
@@ -691,7 +695,7 @@ Tạo nhanh một việc để không quên lên kế hoạch cho mục tiêu.
 |---|---|---|
 | 1 | Mở tab Mục tiêu, hover card M | Hiện icon lịch. Rời chuột thì icon ẩn |
 | 2 | Bấm icon lịch | Lịch tháng 12/2026; 01/12–07/12 mờ, không chọn được; không có chọn giờ |
-| 3 | Chọn T5 10/12 | Có việc "Lên kế hoạch cho «Ra mắt»": xếp 10/12, sau X; gắn M; channel Công việc; KH 15p; Ưu tiên Trung bình; không có timebox. Toast "Đã thêm vào T5 10/12" có Hoàn tác. Popup Thêm việc không mở. Card M có dòng mới "T5", "00:15" ở cuối nhóm chưa xong. Nhật ký của việc: tạo việc, nguồn nhắc lên kế hoạch |
+| 3 | Chọn T5 10/12 | Có một việc mới nhắc lên kế hoạch cho «Ra mắt» (tiêu đề chứa tiêu đề mục tiêu): xếp 10/12, sau X; gắn M; channel Công việc; KH 15p; Ưu tiên Trung bình; không có timebox. Toast nói ngày đã thêm, có Hoàn tác. Popup Thêm việc không mở. Card M có dòng mới "T5", "00:15" ở cuối nhóm chưa xong. Nhật ký của việc: tạo việc, nguồn nhắc lên kế hoạch |
 | 4 | Bấm Hoàn tác trên toast | Việc vừa tạo không còn |
 | 5 | Mở popup M, bấm icon lịch ở header | Lịch tháng mở như bước 2 |
 
@@ -778,6 +782,63 @@ Agent làm việc với mục tiêu trong ranh giới.
 
 Ghi chú: agent chỉ hoàn thành mục tiêu khi người dùng yêu cầu là hành vi của harness và mô tả tool (#18, #24), không kiểm được bằng agent giả (khuôn mục 10).
 
+## 14. Quy tắc ngày giờ
+
+Quy tắc ngày giờ của nhóm có test Unit riêng (khuôn mục 5), ngoài các test Giao diện ở trên.
+
+#### TC-MT-41 · Mục tiêu hiện ở cột và tab theo ngày làm việc
+
+| | |
+|---|---|
+| Truy về | FR-MT-11, FR-MT-13, FR-MT-15 |
+| Dạng | Biên |
+| Ưu tiên | P2 |
+| Cách chạy | Unit |
+| Tiền điều kiện | Đồng hồ giả theo từng bước |
+| Dữ liệu | M1 bắt đầu 07/12, Hoàn thành lúc T2 14/12/2026 03:30. M2 bắt đầu 14/12, Mới tạo. M3 bắt đầu 07/12, Hoàn thành lúc T3 08/12/2026 10:00 |
+
+| # | Bước | Kết quả mong đợi |
+|---|---|---|
+| 1 | Đồng hồ T2 14/12/2026 03:30; tính cột Hôm nay | Ngày làm việc là CN 13/12, tuần hiện tại 07/12. Cột có M1 (hoàn thành trong ngày làm việc hôm nay). Không có M2, M3 |
+| 2 | Đồng hồ T2 14/12/2026 04:00; tính cột | Cột có M2. Không có M1, M3 |
+| 3 | Tính tab cho tuần 07/12 | M1, M3 (cả hai hoàn thành trong tuần 07/12, tính theo ngày làm việc) |
+| 4 | Tính tab cho tuần 14/12 | Chỉ M2 |
+
+#### TC-MT-42 · Nhãn ngày của dòng việc và lần lặp được hiện
+
+| | |
+|---|---|
+| Truy về | FR-MT-19, FR-MT-22 |
+| Dạng | Biên |
+| Ưu tiên | P2 |
+| Cách chạy | Unit |
+| Tiền điều kiện | Đồng hồ giả theo từng bước |
+| Dữ liệu | Series hằng ngày S1 và series hằng tuần S2 (Thứ Hai), cả hai gắn M, chưa lần nào xong |
+
+| # | Bước | Kết quả mong đợi |
+|---|---|---|
+| 1 | Đồng hồ T3 08/12/2026 09:00; tính nhãn cho ngày dự định 07/12, 13/12, 06/12, 14/12 và một việc ở ngăn Quý tới | "T2", "CN", "06/12", "14/12", "Quý tới" |
+| 2 | Đồng hồ T2 14/12/2026 03:00; tính nhãn cho 14/12 | "14/12" (ngày làm việc vẫn là CN 13/12, tuần hiện tại 07/12) |
+| 3 | Đồng hồ T2 14/12/2026 04:00; tính nhãn cho 14/12 | "T2" |
+| 4 | Đồng hồ T3 08/12/2026 09:00; tính các lần được hiện | S1: chỉ lần 08/12. S2: lần 07/12 (lần dở) và lần 14/12 |
+| 5 | Đồng hồ T2 14/12/2026 04:00; tính các lần được hiện | S1: chỉ lần 14/12. S2: chỉ lần 14/12 (lần 07/12 đã thành lần bỏ lỡ) |
+
+#### TC-MT-43 · Thực tế theo ngày tính theo ngày làm việc của bản ghi
+
+| | |
+|---|---|
+| Truy về | FR-MT-30 |
+| Dạng | Biên |
+| Ưu tiên | P2 |
+| Cách chạy | Unit |
+| Tiền điều kiện | Đồng hồ: T4 09/12/2026 12:00 |
+| Dữ liệu | Mục tiêu M gắn: A có bản ghi T3 08/12 23:30 – T4 09/12 00:30; B có bản ghi T4 09/12 02:00–02:30; C xong lúc T4 09/12 10:00, KH 45p, chưa có bản ghi |
+
+| # | Bước | Kết quả mong đợi |
+|---|---|---|
+| 1 | Tính Thực tế theo ngày của tuần 07/12 | T3 "01:30" (A và B đều thuộc ngày làm việc 08/12). T4 "00:45" (C). Các ngày khác "--:--" |
+| 2 | Đổi mốc đầu ngày sang 00:00, tính lại | Không đổi: ngày làm việc của bản ghi đã lưu lúc tạo (SRS mục 2.3) |
+
 ## Truy vết
 
 | FR | Test case |
@@ -792,26 +853,26 @@ Ghi chú: agent chỉ hoàn thành mục tiêu khi người dùng yêu cầu là
 | FR-MT-08 | TC-MT-09, TC-MT-10 |
 | FR-MT-09 | TC-MT-07, TC-MT-32, TC-MT-37 |
 | FR-MT-10 | TC-MT-05, TC-MT-11 |
-| FR-MT-11 | TC-MT-01, TC-MT-11, TC-MT-12, TC-MT-15 |
+| FR-MT-11 | TC-MT-01, TC-MT-11, TC-MT-12, TC-MT-15, TC-MT-41 |
 | FR-MT-12 | TC-MT-13 |
-| FR-MT-13 | TC-MT-12 |
+| FR-MT-13 | TC-MT-12, TC-MT-41 |
 | FR-MT-14 | TC-MT-14 |
-| FR-MT-15 | TC-MT-14, TC-MT-15 |
+| FR-MT-15 | TC-MT-14, TC-MT-15, TC-MT-41 |
 | FR-MT-16 | TC-MT-16 |
 | FR-MT-17 | TC-MT-18 |
 | FR-MT-18 | TC-MT-04, TC-MT-17 |
-| FR-MT-19 | TC-MT-19 |
+| FR-MT-19 | TC-MT-19, TC-MT-42 |
 | FR-MT-20 | TC-MT-20 |
 | FR-MT-21 | TC-MT-21 |
-| FR-MT-22 | TC-MT-22 |
-| FR-MT-23 | TC-MT-23 |
+| FR-MT-22 | TC-MT-22, TC-MT-42 |
+| FR-MT-23 | TC-MT-19, TC-MT-23 |
 | FR-MT-24 | TC-MT-23 |
 | FR-MT-25 | TC-MT-24, TC-MT-25 |
 | FR-MT-26 | TC-MT-26 |
 | FR-MT-27 | TC-MT-27 |
 | FR-MT-28 | TC-MT-28, TC-MT-29 |
 | FR-MT-29 | TC-MT-16, TC-MT-22, TC-MT-30 |
-| FR-MT-30 | TC-MT-27 |
+| FR-MT-30 | TC-MT-27, TC-MT-43 |
 | FR-MT-31 | TC-MT-31, TC-MT-32 |
 | FR-MT-32 | TC-MT-33 |
 | FR-MT-33 | TC-MT-34 |

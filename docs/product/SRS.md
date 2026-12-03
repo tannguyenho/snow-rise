@@ -76,6 +76,7 @@ erDiagram
     Channel ||--o{ Viec : "chứa"
     Channel ||--o{ MucTieu : "chứa"
     MucTieu |o--o{ Viec : "gom"
+    MucTieu |o--o{ Series : "gắn trong mẫu"
     Series ||--o{ Viec : "sinh instance"
     Series ||--o{ NgayNgoaiLe : "bỏ qua"
     Channel ||--o{ Series : "chứa"
@@ -111,7 +112,7 @@ Mọi thực thể có `id` (UUIDv7), `created_at`, `updated_at`; thực thể x
 
 Chuỗi popup đã đi qua (việc ↔ mục tiêu, ADR-0005) chỉ nằm trong bộ nhớ, mất khi đóng popup, không ghi nhật ký (#14).
 
-Lịch sử Hoàn tác chỉ nằm trong bộ nhớ, tối đa 20 thao tác, mất khi thoát hẳn app; không lưu xuống DB. Mỗi mục nhớ trạng thái của việc ngay sau thao tác; nếu sau đó hệ thống, Google hay agent đã đổi việc thì không hoàn tác, chỉ báo và bỏ mục đó (#12). Chờ ticket nhóm: phiên chat và thẻ đề xuất của agent có lưu hay không (#18).
+Lịch sử Hoàn tác chỉ nằm trong bộ nhớ, tối đa 20 thao tác, mất khi thoát hẳn app; không lưu xuống DB. Lịch sử gồm cả thao tác trên mục tiêu: tạo, sửa trường, hoàn thành, mở lại, đổi thứ tự, xoá (#14). Mỗi mục nhớ trạng thái của việc (hoặc mục tiêu) ngay sau thao tác; nếu sau đó hệ thống, Google hay agent đã đổi việc thì không hoàn tác, chỉ báo và bỏ mục đó (#12). Chờ ticket nhóm: phiên chat và thẻ đề xuất của agent có lưu hay không (#18).
 
 ### 2.3 Thời gian
 
@@ -120,7 +121,7 @@ Ba kiểu lưu theo CLD-02:
 | Kiểu | Áp dụng cho | Cách lưu |
 |---|---|---|
 | Thời điểm tuyệt đối | hạn chót có giờ, timebox, bản ghi thời gian, timer, `created_at` / `updated_at` / `deleted_at`, thời điểm hoàn thành | UTC |
-| Ngày làm việc | ngày dự định, hạn chót chỉ có ngày, ngày gốc, ngày ngoại lệ, bản ghi theo ngày, ngày làm việc của bản ghi thời gian | Ngày thuần `YYYY-MM-DD`, không đổi khi đổi timezone |
+| Ngày làm việc | ngày dự định, hạn chót chỉ có ngày, ngày gốc, ngày ngoại lệ, bản ghi theo ngày, ngày làm việc của bản ghi thời gian, tuần bắt đầu của mục tiêu (ngày Thứ Hai của tuần) | Ngày thuần `YYYY-MM-DD`, không đổi khi đổi timezone |
 | Giờ lặp trong ngày | mốc đầu ngày, giờ cố định của series, giờ nhắc | `HH:mm` địa phương, diễn giải theo timezone hiện tại |
 
 - **Hạn chót** có hai dạng (#12):

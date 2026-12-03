@@ -470,7 +470,7 @@ Hoàn thành, đổi ngày, cho vào Drift và timer theo #7.
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | MAU-TRONG, thêm: việc A xếp 08/12, Kế hoạch 1g, chưa có bản ghi thời gian. Đồng hồ: T3 08/12/2026 17:00 |
-| Ghi chú | Số tổng kết lấy Kế hoạch khi chưa có bản ghi: kiểm ở test của #17, #18 |
+| Ghi chú | Số tổng kết lấy Kế hoạch khi việc đã xong mà chưa có bản ghi, tính 0 khi chưa xong (#14): kiểm ở TC-MT-30 và test của #17, #18 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|

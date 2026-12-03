@@ -83,7 +83,7 @@ Một ngày làm việc từ Morning Rise, qua làm việc có timer, tới Snow
 | 11 | Hoàn tác | Mọi thay đổi ở bước 10 bị gỡ, kể cả timebox vừa tạo |
 | 12 | Bấm Let it snow lần nữa | Kết quả như bước 10 |
 | 13 | Đồng hồ tới T4 09/12/2026 04:00 | Hôm nay chuyển sang 09/12 mà không cần mở lại app. "Viết báo cáo tuần" nằm trong danh sách hôm nay. Instance 08/12 thành lần bỏ lỡ khi instance 09/12 tới: không ở Cần xử lý, không vào Drift |
-| 14 | Xem số liệu của ngày 08/12 | "Đọc tài liệu Tauri": kế hoạch theo thời lượng dự kiến, thực tế 25 phút. Việc chưa có bản ghi thời gian lấy thời lượng dự kiến làm thực tế |
+| 14 | Xem số liệu của ngày 08/12 | "Đọc tài liệu Tauri": kế hoạch theo thời lượng dự kiến, thực tế 25 phút. Instance "Đọc sách 30 phút" của 08/12 chưa xong, chưa có bản ghi: thực tế tính 0. Việc đã xong mà chưa có bản ghi thì lấy thời lượng dự kiến làm thực tế (glossary **Thời gian thực tế**, #14) |
 
 Ghi chú: bước 13 theo định nghĩa **Instance** (#7). Nơi hiện số liệu ngày ở bước 14 chờ #15 và #18.
 
@@ -142,7 +142,7 @@ Một tuần ISO đi qua việc dở, trôi vào Drift, mục tiêu và Weekly S
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | MAU-TRONG, thêm dữ liệu bên dưới. Agent giả, đã kết nối. Nhắc cuối tuần đang bật. Đồng hồ: T2 07/12/2026 08:00 |
-| Dữ liệu | Việc A "Chuẩn bị slide" xếp T2 07/12. Việc B "Nộp hồ sơ thuế" xếp T2 07/12, hạn chót T3 08/12 17:00. Series hằng ngày C "Tập thể dục". Mục tiêu M "Ra mắt bản thử" có hai việc M1, M2 xếp T3 08/12. Việc D "Học tiếng Nhật" ở ngăn Một ngày nào đó của Drift từ T2 30/11, chưa Keep lần nào |
+| Dữ liệu | Việc A "Chuẩn bị slide" xếp T2 07/12. Việc B "Nộp hồ sơ thuế" xếp T2 07/12, hạn chót T3 08/12 17:00. Series hằng ngày C "Tập thể dục". Mục tiêu M "Ra mắt bản thử", bắt đầu tuần 07/12, có hai việc M1, M2 xếp T3 08/12. Việc D "Học tiếng Nhật" ở ngăn Một ngày nào đó của Drift từ T2 30/11, chưa Keep lần nào |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|

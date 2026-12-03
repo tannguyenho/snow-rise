@@ -160,7 +160,7 @@ Tính lại mỗi khi cần, không lưu thành cột (CLD-10):
 - Thời gian thực tế của một việc (tổng bản ghi thời gian).
 - Mọi số tổng kết và tóm tắt ngày, tuần.
 
-Trôi vào Drift thì khác: đó là thay đổi trạng thái thật, được lưu và ghi nhật ký (CLD-09). Dòng nhật ký mang thời điểm lẽ ra việc trôi (mốc đầu ngày sau ngày thứ 4 của số ngày bị hoãn), không phải lúc app chạy bước trôi; `updated_at` vẫn theo đồng hồ máy (CLD-07, #13).
+Trôi vào Drift thì khác: đó là thay đổi trạng thái thật, được lưu và ghi nhật ký (CLD-09). Việc chỉ trôi ở một mốc đầu ngày. Dòng nhật ký mang thời điểm trôi: mốc muộn hơn giữa mốc đầu ngày ngay sau ngày thứ 4 của số ngày bị hoãn và mốc đầu ngày đầu tiên sau lần chạy trước của bước trôi, không phải lúc app chạy bước trôi; `updated_at` vẫn theo đồng hồ máy (CLD-07, #13). Để tính được, app lưu thời điểm chạy gần nhất của bước trôi; đây là dữ liệu hệ thống của hồ sơ, không hiện ở giao diện (#35).
 
 ## 3. Ràng buộc sẵn sàng cloud
 

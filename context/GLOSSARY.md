@@ -124,7 +124,7 @@ Số ngày nằm trong lịch làm việc, tính cả ngày dự định, mà m�
 _Avoid_: rolloverCount, số lần rollover, ngày dự định đầu tiên
 
 **Trôi vào Drift**:
-Hệ thống tự chuyển một việc dở vào Nháp của Drift khi hết ngày thứ 4 của số ngày bị hoãn; ví dụ việc xếp Thứ Hai, hết Thứ Năm chưa xong thì sáng Thứ Sáu đã nằm trong Drift. Không áp dụng cho việc có hạn chót đã qua và cho instance. Chỉ dựa vào số ngày bị hoãn, không miễn cho việc vừa có hoạt động. Không có thông báo; nhật ký hoạt động ghi "Trôi vào Lưu trữ" với thời điểm lẽ ra việc trôi, dù app có chạy lúc đó hay không (chốt 02/12/2026, #7; chốt thêm 03/12/2026, #13).
+Hệ thống tự chuyển một việc dở vào Nháp của Drift khi hết ngày thứ 4 của số ngày bị hoãn; ví dụ việc xếp Thứ Hai, hết Thứ Năm chưa xong thì sáng Thứ Sáu đã nằm trong Drift. Không áp dụng cho việc có hạn chót đã qua và cho instance. Chỉ dựa vào số ngày bị hoãn, không miễn cho việc vừa có hoạt động. Việc chỉ trôi ở một mốc đầu ngày. Không có thông báo; nhật ký hoạt động ghi "Trôi vào Lưu trữ" với thời điểm lẽ ra việc trôi, dù app có chạy lúc đó hay không, nhưng không sớm hơn lần chạy trước của bước trôi (chốt 02/12/2026, #7; chốt thêm 03/12/2026, #13, #35).
 _Avoid_: tự lưu trữ, stale, archive
 
 **Series**:

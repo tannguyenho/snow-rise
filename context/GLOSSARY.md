@@ -96,11 +96,19 @@ Ngày làm việc mà việc đang được xếp vào. Không tự đổi khi n
 _Avoid_: ngày bắt đầu, due date
 
 **Drift**:
-Danh sách chờ duy nhất cho những việc chưa xếp vào ngày nào: việc người dùng không "bắt" hôm nay, việc ghi nhanh, và việc chưa xong bị hoãn liên tục 4 ngày tự trôi vào (cách đếm do #7 chốt). Không có nhãn đếm ngày bị hoãn. Drift không bao giờ tự xoá việc. Trên giao diện gọi là "Lưu trữ"; "Lưu trữ" chỉ là tên hiển thị, không phải một trạng thái riêng (chốt 02/12/2026, #7).
+Danh sách chờ duy nhất cho những việc chưa xếp vào ngày nào: việc người dùng không "bắt" hôm nay, việc ghi nhanh, và việc chưa xong bị hoãn liên tục 4 ngày tự trôi vào (cách đếm do #7 chốt). Drift chia thành sáu ngăn. Không có số đếm việc, không có nhãn đếm ngày bị hoãn. Drift không bao giờ tự xoá việc. Trên giao diện gọi là "Lưu trữ"; "Lưu trữ" chỉ là tên hiển thị, không phải một trạng thái riêng (chốt 02/12/2026, #7; chia ngăn chốt 03/12/2026, #13).
 _Avoid_: backlog, inbox, someday, Archive
 
+**Ngăn**:
+Một phần của Drift, ghi ý định người dùng sẽ làm việc đó khi nào: Nháp, 1–2 tuần tới, Tháng tới, Quý tới, Năm tới, Một ngày nào đó. Mỗi việc trong Drift nằm ở đúng một ngăn. Ngăn không gắn với ngày nào: việc không tự chuyển ngăn theo thời gian và không có nhắc (chốt 03/12/2026, #13).
+_Avoid_: bucket, folder, nhóm
+
+**Nháp**:
+Ngăn mặc định của Drift. Việc vào Drift (ghi nhanh, cho vào Drift, trôi vào Drift, việc agent tạo) đều vào Nháp, kể cả việc rời Drift rồi quay lại, trừ khi người dùng tự chọn ngăn: nút thêm của một ngăn, kéo thả vào một ngăn, chọn ngăn ở chip Ngày, hoặc duyệt ngăn agent đề xuất. Khôi phục từ thùng rác thì về ngăn cũ. Việc ở Nháp không bị hỏi Keep / Let go (chốt 03/12/2026, #13).
+_Avoid_: draft, inbox, chưa phân loại
+
 **Keep / Let go**:
-Hai lựa chọn cho từng việc trong Drift ở Weekly Settle. Keep giữ nguyên việc trong Drift; Let go chuyển việc vào thùng rác (chốt 02/12/2026, #7).
+Hai lựa chọn cho từng việc trong Drift ở Weekly Settle. Keep giữ nguyên việc trong Drift; Let go chuyển việc vào thùng rác (chốt 02/12/2026, #7). Chỉ hỏi việc ở các ngăn ngoài Nháp, đã ở ngăn đó từ trước Thứ Hai của tuần và chưa được Keep trong 4 tuần gần đây; Keep làm việc không bị hỏi lại trong 4 tuần (chốt 03/12/2026, #13).
 _Avoid_: lưu trữ, bỏ qua
 
 **Việc dở**:
@@ -116,7 +124,7 @@ Số ngày nằm trong lịch làm việc, tính cả ngày dự định, mà m�
 _Avoid_: rolloverCount, số lần rollover, ngày dự định đầu tiên
 
 **Trôi vào Drift**:
-Hệ thống tự chuyển một việc dở vào Drift khi hết ngày thứ 4 của số ngày bị hoãn; ví dụ việc xếp Thứ Hai, hết Thứ Năm chưa xong thì sáng Thứ Sáu đã nằm trong Drift. Không áp dụng cho việc có hạn chót đã qua và cho instance. Không có thông báo; nhật ký hoạt động ghi "Trôi vào Lưu trữ" (chốt 02/12/2026, #7).
+Hệ thống tự chuyển một việc dở vào Nháp của Drift khi hết ngày thứ 4 của số ngày bị hoãn; ví dụ việc xếp Thứ Hai, hết Thứ Năm chưa xong thì sáng Thứ Sáu đã nằm trong Drift. Không áp dụng cho việc có hạn chót đã qua và cho instance. Chỉ dựa vào số ngày bị hoãn, không miễn cho việc vừa có hoạt động. Không có thông báo; nhật ký hoạt động ghi "Trôi vào Lưu trữ" với thời điểm lẽ ra việc trôi, dù app có chạy lúc đó hay không (chốt 02/12/2026, #7; chốt thêm 03/12/2026, #13).
 _Avoid_: tự lưu trữ, stale, archive
 
 **Series**:

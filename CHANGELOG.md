@@ -2,6 +2,16 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-03 · Flow nhóm Drift (#13)
+
+- Drift chia thành sáu ngăn: Nháp, 1–2 tuần tới, Tháng tới, Quý tới, Năm tới, Một ngày nào đó. Ngăn chỉ ghi ý định, không gắn ngày, không tự chuyển. Việc vào Drift thì vào Nháp, trừ khi người dùng tự chọn ngăn.
+- Lưu trữ thành màn riêng trên thanh trái (Ctrl+5), có lọc channel và Priority, nút + của từng ngăn, kéo để đổi chỗ và đổi ngăn. Không có số đếm, không giới hạn số việc (PERF-08), dữ liệu vẫn một file SQLite.
+- Nguyên tắc thanh bên: mỗi màn hiện bản gọn của các màn khác, không lặp lại chính nó. Màn Lưu trữ có tab Hôm nay và Lịch, đổi được ngày, thả việc vào để xếp ngày hoặc tạo timebox.
+- Việc trong Drift không có Bắt đầu và Thực tế; phím F, D và Space không có tác dụng ở đó. Sửa FR-VIEC-12, 13, 27, 69 và bảng phím.
+- Weekly Settle chỉ hỏi Keep / Let go việc ở các ngăn ngoài Nháp; Keep không hỏi lại trong 4 tuần. Thêm bước xếp Nháp vào ngăn theo đề xuất của agent. Morning Rise lấy ứng viên từ Nháp và 1–2 tuần tới.
+- Trôi vào Drift ghi nhật ký theo thời điểm lẽ ra việc trôi, không miễn cho việc vừa có hoạt động. Số ngày bị hoãn tính theo lịch làm việc hiện tại.
+- Glossary thêm **Ngăn**, **Nháp**; sửa Drift, Keep / Let go, Trôi vào Drift. Ticket viết `features/drift.md` và `tests/drift.md`: #35.
+
 ## 2026-12-03 · Tài liệu nhóm Việc (#31)
 
 - Thêm `docs/product/features/viec.md`, file `features/` đầu tiên: phạm vi, thuộc tính, 15 flow, 20 dòng checklist `NT-VIEC`, 69 FR `FR-VIEC`, đều Bắt buộc.

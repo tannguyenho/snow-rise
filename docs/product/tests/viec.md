@@ -27,7 +27,7 @@ Popup Thêm việc giống nhau ở mọi chỗ, chỉ giá trị mặc định 
 |---|---|---|
 | 1 | Ở màn Hôm nay, bấm nút thêm việc | Popup Thêm việc mở, con trỏ ở ô tiêu đề. Có đúng năm chip Ngày, Kế hoạch, Channel, Mục tiêu, Ưu tiên; không có hạn chót, ghi chú, subtask, lặp lại, menu ⋯. Ngày là hôm nay, Ưu tiên là Trung bình, Kế hoạch và Mục tiêu trống |
 | 2 | Gõ tiêu đề, Enter | Popup đóng. Việc "Viết báo cáo tuần" (không còn khoảng trắng hai đầu) xếp 08/12, nằm ngay sau "Đọc email" và trước "Gọi điện" |
-| 3 | Mở tab Drift, bấm nút thêm việc | Popup giống hệt bước 1, chỉ khác chip Ngày là Drift |
+| 3 | Mở tab Lưu trữ, bấm nút "+ Thêm việc" | Popup giống hệt bước 1, chỉ khác chip Ngày là "Lưu trữ · Nháp" |
 
 #### TC-VIEC-02 · Ngày và mục tiêu mặc định theo chỗ bấm
 
@@ -117,7 +117,7 @@ Thêm việc khi app đang ẩn, bằng phím tắt toàn cục hoặc menu khay
 | 1 | Bấm Ctrl+Alt+N | Cửa sổ Thêm việc nhanh hiện popup Thêm việc, chip Ngày là Drift. Cửa sổ chính không mở |
 | 2 | Gõ "Gửi hợp đồng", Enter | Cửa sổ đóng. Không có toast. Cửa sổ chính vẫn ẩn |
 | 3 | Bấm chuột phải icon khay, chọn mục Thêm việc nhanh, gõ "Mua mực in", Enter | Giống bước 1–2 |
-| 4 | Mở app, mở tab Drift | Có cả hai việc, Ưu tiên Trung bình. Nhật ký của mỗi việc ghi nguồn Thêm việc nhanh |
+| 4 | Mở app, mở màn Lưu trữ | Có cả hai việc trong ngăn Nháp, Ưu tiên Trung bình. Nhật ký của mỗi việc ghi nguồn Thêm việc nhanh |
 | 5 | Thu nhỏ cửa sổ app, bấm Ctrl+Alt+N, Esc | Cửa sổ Thêm việc nhanh hiện rồi đóng; cửa sổ app vẫn thu nhỏ; không có việc mới |
 
 #### TC-VIEC-07 · Đổi phím tắt thêm việc nhanh
@@ -816,7 +816,7 @@ Sửa một lần không đụng series; thao tác series chỉ đổi các lầ
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Ở Bảng, kéo lần 14/12 vào tab Drift | Tab không nhận, con trỏ hiện dấu cấm; thả ra không có thay đổi |
+| 1 | Ở Bảng, kéo lần 14/12 vào tab Lưu trữ | Tab không nhận, con trỏ hiện dấu cấm; thả ra không có thay đổi |
 | 2 | Chạy kịch bản agent giả | Tool trả lỗi. Lần 07/12 không đổi; nhật ký không có dòng mới |
 | 3 | Ở khu Cần xử lý, chọn đưa tất cả vào Drift | B vào Drift. Lần 07/12 ở lại Cần xử lý. Toast báo đã đưa 1 việc, giữ lại 1 lần lặp |
 

@@ -2,6 +2,12 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-03 · Tài liệu nhóm Mục tiêu (#39)
+
+- Thêm `docs/product/features/muc-tieu.md`: phạm vi, thuộc tính, 13 flow, 11 dòng checklist `NT-MT`, 38 FR `FR-MT`, đều Bắt buộc. Mục 7 liệt kê 15 điểm suy ra chờ duyệt.
+- Thêm `docs/product/tests/muc-tieu.md`: 40 test case `TC-MT` (14 P1), bảng truy vết; mỗi FR có ít nhất một test case Dạng Chính.
+- `tests/xuyen-nhom.md`: TC-XN-06 điền FR-MT-06, 11, 13, 15 thay cho "chờ #39".
+
 ## 2026-12-03 · Flow nhóm Mục tiêu (#14)
 
 - Mục tiêu có tiêu đề, channel, tuần bắt đầu (Tuần này, Tuần sau, Tháng sau) và ghi chú; không có hạn chót hay ngày đích. Tổng Kế hoạch và Thực tế cộng từ việc; không có số đếm hay thanh tiến độ.

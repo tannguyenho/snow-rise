@@ -2,6 +2,13 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-04 · Design theo màu channel riêng và dòng việc mới (#47)
+
+- Bảng 12 màu channel theo thứ tự cấp màu mặc định: gray, blue, grass, orange, violet, cyan, pink, amber, indigo, jade, plum, lime. Không có đỏ, xanh lá Green. Token `*-channel-{màu}` thay `*-channel-{loại}`; bỏ Alpenglow, Gold. Bậc 11 cho dấu `#`, chấm, vạch, viền trái; bậc 3/4/5 cho block timebox. Đo tương phản cả 12 màu ở sáng và tối, đều đạt AA.
+- Token mới `object-in-progress` (Violet 11) cho mục tiêu Đang thực hiện; Hoàn thành dùng object-success; thanh tiến độ ngày rãnh bg-layer-4, phần đầy bg-success.
+- `DESIGN-GUIDELINE.md` thêm mục Dòng việc (cột, tag Quá hạn, nhãn hạn không màu nhấn, ▶ / ⏸, icon khi hover) và thanh tiến độ ngày.
+- Component trên Subframe (ChannelTag, ChannelDot, dòng việc, TimeboxBlock) chưa sửa.
+
 ## 2026-12-04 · Flow màn Hôm nay (#15)
 
 - Bỏ khu Cần xử lý. Việc dở và việc tới hạn chưa xếp hôm nay hiện ké ở đầu danh sách hôm nay; dữ liệu giữ nguyên nên mọi quy tắc của #7 vẫn đúng. Việc quá hạn có tag "Quá hạn". Không có thao tác hàng loạt trên giao diện. ADR-0015.

@@ -14,22 +14,20 @@ Thang Radix, mỗi họ 12 bậc (`Gray 1` … `Gray 12`). Mã hex xếp theo b�
 
 | Họ màu | Dùng làm | Sáng (1 → 12) | Tối (1 → 12) |
 |---|---|---|---|
-| Gray | Trung tính: nền, chữ, viền, đang chọn | #fcfcfc #f9f9f9 #f0f0f0 #e8e8e8 #e0e0e0 #d9d9d9 #cecece #bbbbbb #8d8d8d #838383 #646464 #202020 | #111111 #191919 #222222 #2a2a2a #313131 #3a3a3a #484848 #606060 #6e6e6e #7b7b7b #b4b4b4 #eeeeee |
-| Red | Nguy hiểm; Priority Gấp | #fffcfc #fff7f7 #feebec #ffdbdc #ffcdce #fdbdbe #f4a9aa #eb8e90 #e5484d #dc3e42 #ce2c31 #641723 | #191111 #201314 #3b1219 #500f1c #611623 #72232d #8c333a #b54548 #e5484d #ec5d5e #ff9592 #ffd1d9 |
-| Orange | Priority Cao | #fefcfb #fff7ed #ffefd6 #ffdfb5 #ffd19a #ffc182 #f5ae73 #ec9455 #f76b15 #ef5f00 #cc4e00 #582d1d | #17120e #1e160f #331e0b #462100 #562800 #66350c #7e451d #a35829 #f76b15 #ff801f #ffa057 #ffe0c2 |
-| Amber | Cảnh báo | #fefdfb #fefbe9 #fff7c2 #ffee9c #fbe577 #f3d673 #e9c162 #e2a336 #ffc53d #ffba18 #ab6400 #4f3422 | #16120c #1d180f #302008 #3f2700 #4d3000 #5c3d05 #714f19 #8f6424 #ffc53d #ffd60a #ffca16 #ffe7b3 |
-| Green | Thành công | #fbfefc #f4fbf6 #e6f6eb #d6f1df #c4e8d1 #adddc0 #8eceaa #5bb98b #30a46c #2b9a66 #218358 #193b2d | #0e1512 #121b17 #132d21 #113b29 #174933 #20573e #28684a #2f7c57 #30a46c #33b074 #3dd68c #b1f1cb |
-| Blue | Priority Thấp | #fbfdff #f4faff #e6f4fe #d5efff #c2e5ff #acd8fc #8ec8f6 #5eb1ef #0090ff #0588f0 #0d74ce #113264 | #0d1520 #111927 #0d2847 #003362 #004074 #104d87 #205d9e #2870bd #0090ff #3b9eff #70b8ff #c2e6ff |
-| Lime | Chưa dùng | #fcfdfa #f8faf3 #eef6d6 #e2f0bd #d3e7a6 #c2da91 #abc978 #8db654 #bdee63 #b0e64c #5c7c2f #37401c | #11130c #151a10 #1f2917 #29371d #334423 #3d522a #496231 #577538 #bdee63 #d4ff70 #bde56c #e3f7ba |
-| Grass | Chưa dùng | #fbfefb #f5fbf5 #e9f6e9 #daf1db #c9e8ca #b2ddb5 #94ce9a #65ba74 #46a758 #3e9b4f #2a7e3b #203c25 | #0e1511 #141a15 #1b2a1e #1d3a24 #25482d #2d5736 #366740 #3e7949 #46a758 #53b365 #71d083 #c2f0c2 |
-| Jade | Chưa dùng | #fbfefd #f4fbf7 #e6f7ed #d6f1e3 #c3e9d7 #acdec8 #8bceb6 #56ba9f #29a383 #26997b #208368 #1d3b31 | #0d1512 #121c18 #0f2e22 #0b3b2c #114837 #1b5745 #246854 #2a7e68 #29a383 #27b08b #1fd8a4 #adf0d4 |
-| Cyan | Chưa dùng | #fafdfe #f2fafb #def7f9 #caf1f6 #b5e9f0 #9ddde7 #7dcedc #3db9cf #00a2c7 #0797b9 #107d98 #0d3c48 | #0b161a #101b20 #082c36 #003848 #004558 #045468 #12677e #11809c #00a2c7 #23afd0 #4ccce6 #b6ecf7 |
-| Indigo | Chưa dùng | #fdfdfe #f7f9ff #edf2fe #e1e9ff #d2deff #c1d0ff #abbdf9 #8da4ef #3e63dd #3358d4 #3a5bc7 #1f2d5c | #11131f #141726 #182449 #1d2e62 #253974 #304384 #3a4f97 #435db1 #3e63dd #5472e4 #9eb1ff #d6e1ff |
-| Violet | Chưa dùng | #fdfcfe #faf8ff #f4f0fe #ebe4ff #e1d9ff #d4cafe #c2b5f5 #aa99ec #6e56cf #654dc4 #6550b9 #2f265f | #14121f #1b1525 #291f43 #33255b #3c2e69 #473876 #56468b #6958ad #6e56cf #7d66d9 #baa7ff #e2ddfe |
-| Plum | Chưa dùng | #fefcff #fdf7fd #fbebfb #f7def8 #f2d1f3 #e9c2ec #deade3 #cf91d8 #ab4aba #a144af #953ea3 #53195d | #181118 #201320 #351a35 #451d47 #512454 #5e3061 #734079 #92549c #ab4aba #b658c4 #e796f3 #f4d4f4 |
-| Pink | Chưa dùng | #fffcfe #fef7fb #fee9f5 #fbdcef #f6cee7 #efbfdd #e7acd0 #dd93c2 #d6409f #cf3897 #c2298a #651249 | #191117 #21121d #37172f #4b143d #591c47 #692955 #833869 #a84885 #d6409f #de51a8 #ff8dcc #fdd1ea |
-| Alpenglow | Channel loại việc làm (hồng) | ? | ? |
-| Gold | Channel loại việc đời sống (vàng) | ? | ? |
+| Gray | Trung tính: nền, chữ, viền, đang chọn; channel gray | #fcfcfc #f9f9f9 #f0f0f0 #e8e8e8 #e0e0e0 #d9d9d9 #cecece #bbbbbb #8d8d8d #838383 #646464 #202020 | #111111 #191919 #222222 #2a2a2a #313131 #3a3a3a #484848 #606060 #6e6e6e #7b7b7b #b4b4b4 #eeeeee |
+| Red | Nguy hiểm, quá hạn; Priority Gấp. Không làm màu channel | #fffcfc #fff7f7 #feebec #ffdbdc #ffcdce #fdbdbe #f4a9aa #eb8e90 #e5484d #dc3e42 #ce2c31 #641723 | #191111 #201314 #3b1219 #500f1c #611623 #72232d #8c333a #b54548 #e5484d #ec5d5e #ff9592 #ffd1d9 |
+| Orange | Priority Cao; channel orange | #fefcfb #fff7ed #ffefd6 #ffdfb5 #ffd19a #ffc182 #f5ae73 #ec9455 #f76b15 #ef5f00 #cc4e00 #582d1d | #17120e #1e160f #331e0b #462100 #562800 #66350c #7e451d #a35829 #f76b15 #ff801f #ffa057 #ffe0c2 |
+| Amber | Cảnh báo; channel amber | #fefdfb #fefbe9 #fff7c2 #ffee9c #fbe577 #f3d673 #e9c162 #e2a336 #ffc53d #ffba18 #ab6400 #4f3422 | #16120c #1d180f #302008 #3f2700 #4d3000 #5c3d05 #714f19 #8f6424 #ffc53d #ffd60a #ffca16 #ffe7b3 |
+| Green | Thành công: ✓ hoàn thành, thanh tiến độ ngày, mục tiêu Hoàn thành. Không làm màu channel | #fbfefc #f4fbf6 #e6f6eb #d6f1df #c4e8d1 #adddc0 #8eceaa #5bb98b #30a46c #2b9a66 #218358 #193b2d | #0e1512 #121b17 #132d21 #113b29 #174933 #20573e #28684a #2f7c57 #30a46c #33b074 #3dd68c #b1f1cb |
+| Blue | Priority Thấp; channel blue | #fbfdff #f4faff #e6f4fe #d5efff #c2e5ff #acd8fc #8ec8f6 #5eb1ef #0090ff #0588f0 #0d74ce #113264 | #0d1520 #111927 #0d2847 #003362 #004074 #104d87 #205d9e #2870bd #0090ff #3b9eff #70b8ff #c2e6ff |
+| Lime | Channel lime | #fcfdfa #f8faf3 #eef6d6 #e2f0bd #d3e7a6 #c2da91 #abc978 #8db654 #bdee63 #b0e64c #5c7c2f #37401c | #11130c #151a10 #1f2917 #29371d #334423 #3d522a #496231 #577538 #bdee63 #d4ff70 #bde56c #e3f7ba |
+| Grass | Channel grass | #fbfefb #f5fbf5 #e9f6e9 #daf1db #c9e8ca #b2ddb5 #94ce9a #65ba74 #46a758 #3e9b4f #2a7e3b #203c25 | #0e1511 #141a15 #1b2a1e #1d3a24 #25482d #2d5736 #366740 #3e7949 #46a758 #53b365 #71d083 #c2f0c2 |
+| Jade | Channel jade | #fbfefd #f4fbf7 #e6f7ed #d6f1e3 #c3e9d7 #acdec8 #8bceb6 #56ba9f #29a383 #26997b #208368 #1d3b31 | #0d1512 #121c18 #0f2e22 #0b3b2c #114837 #1b5745 #246854 #2a7e68 #29a383 #27b08b #1fd8a4 #adf0d4 |
+| Cyan | Channel cyan | #fafdfe #f2fafb #def7f9 #caf1f6 #b5e9f0 #9ddde7 #7dcedc #3db9cf #00a2c7 #0797b9 #107d98 #0d3c48 | #0b161a #101b20 #082c36 #003848 #004558 #045468 #12677e #11809c #00a2c7 #23afd0 #4ccce6 #b6ecf7 |
+| Indigo | Channel indigo | #fdfdfe #f7f9ff #edf2fe #e1e9ff #d2deff #c1d0ff #abbdf9 #8da4ef #3e63dd #3358d4 #3a5bc7 #1f2d5c | #11131f #141726 #182449 #1d2e62 #253974 #304384 #3a4f97 #435db1 #3e63dd #5472e4 #9eb1ff #d6e1ff |
+| Violet | Channel violet; mục tiêu Đang thực hiện | #fdfcfe #faf8ff #f4f0fe #ebe4ff #e1d9ff #d4cafe #c2b5f5 #aa99ec #6e56cf #654dc4 #6550b9 #2f265f | #14121f #1b1525 #291f43 #33255b #3c2e69 #473876 #56468b #6958ad #6e56cf #7d66d9 #baa7ff #e2ddfe |
+| Plum | Channel plum | #fefcff #fdf7fd #fbebfb #f7def8 #f2d1f3 #e9c2ec #deade3 #cf91d8 #ab4aba #a144af #953ea3 #53195d | #181118 #201320 #351a35 #451d47 #512454 #5e3061 #734079 #92549c #ab4aba #b658c4 #e796f3 #f4d4f4 |
+| Pink | Channel pink | #fffcfe #fef7fb #fee9f5 #fbdcef #f6cee7 #efbfdd #e7acd0 #dd93c2 #d6409f #cf3897 #c2298a #651249 | #191117 #21121d #37172f #4b143d #591c47 #692955 #833869 #a84885 #d6409f #de51a8 #ff8dcc #fdd1ea |
 | Black A (alpha) | Lớp phủ. Theme chỉ có `Black A7` | #00000052 (đen 32%) | #00000099 (đen 60%) |
 
 ### Tầng 2 · Brand
@@ -42,7 +40,7 @@ Chưa có: brand-secondary.
 
 ### Tầng 3 · Semantic
 
-`{loại}` của channel: `work` (việc làm, trỏ Alpenglow) và `life` (việc đời sống, trỏ Gold). Màu của việc theo loại channel, không theo từng channel (glossary, #12).
+`{màu}` của channel: một trong 12 màu của bảng channel (mục channel dưới đây). Mỗi channel một màu riêng; channel không có loại (ADR-0016).
 
 #### bg
 
@@ -52,7 +50,7 @@ Chưa có: brand-secondary.
 | bg-layer-2 | Gray 2 | Vùng nội dung chính, panel, cột ngày, ô icon |
 | bg-layer-3 | Gray 3 | Rãnh, nền tĩnh nhạt |
 | bg-layer-3_hover | Gray 5 | Chưa dùng |
-| bg-layer-4 | Gray 4 | Rãnh Toggle tắt, bước đã xong |
+| bg-layer-4 | Gray 4 | Rãnh Toggle tắt, bước đã xong; rãnh thanh tiến độ ngày |
 | bg-layer-4_hover | Gray 6 | Chưa dùng |
 | bg-layer-4_press | Gray 7 | Rãnh Toggle tắt khi nhấn |
 | bg-layer-4_strong | Gray 7 | Nền xám đặc: đoạn trung tính của ProgressBar, chấm chú thích "kế hoạch" |
@@ -80,7 +78,7 @@ Chưa có: brand-secondary.
 | bg-error_press | Red 11 | Nút danger khi nhấn |
 | bg-error_subtle | Red 3 | Nền lỗi nhạt; hover của danger-ghost |
 | bg-error_subtle_hover | Red 4 | Nhấn của danger-ghost |
-| bg-success | Green 9 | ✓ hoàn thành, thanh tiến độ ngày |
+| bg-success | Green 9 | ✓ hoàn thành; phần đầy của thanh tiến độ ngày |
 | bg-success_subtle | Green 3 | Nền thành công nhạt |
 | bg-warning | Amber 9 | Cảnh báo |
 | bg-warning_subtle | Amber 3 | Nền cảnh báo nhạt |
@@ -99,8 +97,9 @@ Chữ và icon dùng chung một token.
 | object-onbrand | Gray 1 | Chữ trên mọi nền đặc màu: brand, error, success |
 | object-brand-primary | brand-primary-11 | Chữ và icon màu brand |
 | object-error | Red 11 | Chữ và icon báo lỗi, nguy hiểm |
-| object-success | Green 11 | Chữ và icon báo thành công |
+| object-success | Green 11 | Chữ và icon báo thành công; icon trạng thái Hoàn thành của mục tiêu |
 | object-warning | Amber 11 | Chữ và icon cảnh báo |
+| object-in-progress | Violet 11 | Icon trạng thái Đang thực hiện của mục tiêu (vòng tím, #14) |
 | object-error-light | Red 4 | Chưa dùng |
 | object-success-light | Green 7 | Chưa dùng |
 | object-warning-light | Amber 4 | Chưa dùng |
@@ -131,16 +130,49 @@ Chưa có, thêm khi cần: border-warning, border-success, border-information, 
 
 #### channel
 
+Bảng 12 màu channel (ADR-0016). Thứ tự dưới đây là thứ tự trong ô chọn màu ở Cài đặt › Channel và thứ tự cấp màu mặc định cho channel mới (FR-VIEC-74): channel mới nhận màu đầu tiên chưa channel nào dùng, hết màu thì quay vòng. Thứ tự xen kẽ các sắc cách xa nhau, để vài channel đầu luôn khác màu rõ.
+
+| Thứ tự | `{màu}` | Họ màu | Nhãn (cho trình đọc màn hình, tooltip) |
+|---|---|---|---|
+| 1 | gray | Gray | Xám (mặc định, màu của channel "Công việc") |
+| 2 | blue | Blue | Xanh dương |
+| 3 | grass | Grass | Xanh cỏ |
+| 4 | orange | Orange | Cam |
+| 5 | violet | Violet | Tím |
+| 6 | cyan | Cyan | Xanh lơ |
+| 7 | pink | Pink | Hồng |
+| 8 | amber | Amber | Hổ phách |
+| 9 | indigo | Indigo | Chàm |
+| 10 | jade | Jade | Ngọc |
+| 11 | plum | Plum | Mận |
+| 12 | lime | Lime | Vàng chanh |
+
+Nhãn là nhãn làm việc; câu chữ cuối do #25 chốt. Không có đỏ (dành cho quá hạn, lỗi, Priority Gấp) và xanh lá Green (dành cho thành công, thanh tiến độ ngày).
+
+Mỗi `{màu}` có sáu token, cùng mẫu:
+
 | Token | Alias | Dùng cho |
 |---|---|---|
-| bg-channel-{loại} | {họ màu của loại} 11 | Vạch màu trên dòng việc, chấm màu channel |
-| bg-channel-{loại}_subtle | {họ màu của loại} 3 | Nền nhạt: block timebox |
-| bg-channel-{loại}_subtle_hover | {họ màu của loại} 4 | Block timebox khi hover |
-| bg-channel-{loại}_subtle_press | {họ màu của loại} 5 | Block timebox khi nhấn |
-| object-channel-{loại} | {họ màu của loại} 11 | Chữ màu channel |
-| border-channel-{loại} | {họ màu của loại} 11 | Viền trái của block timebox |
+| bg-channel-{màu} | {Họ màu} 11 | Chấm màu (dropdown channel, bộ lọc channel, ô chọn màu); vạch màu ở card và popup mục tiêu |
+| bg-channel-{màu}_subtle | {Họ màu} 3 | Nền block timebox; nền badge giờ timebox trên lịch |
+| bg-channel-{màu}_subtle_hover | {Họ màu} 4 | Block timebox khi hover |
+| bg-channel-{màu}_subtle_press | {Họ màu} 5 | Block timebox khi nhấn |
+| object-channel-{màu} | {Họ màu} 11 | Dấu `#` đứng trước tên channel |
+| border-channel-{màu} | {Họ màu} 11 | Viền trái của block timebox |
 
-Mã hex của Alpenglow và Gold chưa có [cần chốt]. Trước khi dùng các token này, kiểm tương phản ở cả sáng và tối.
+Ví dụ: `object-channel-blue` → Blue 11, `bg-channel-gray_subtle` → Gray 3.
+
+Tên channel và chữ trong block, badge timebox **không** dùng màu channel: tên channel là object-secondary, chữ trong block và badge là object-primary.
+
+Tương phản, đo ngày 04/12/2026 trên cả 12 màu (số là mức thấp nhất):
+
+| Cặp | Sáng | Tối | Mức cần |
+|---|---|---|---|
+| object-channel / bg-channel trên bg-layer-1, bg-layer-2, bg-hover | 3,96:1 (orange trên bg-hover) | 7,53:1 | 3:1 |
+| object-primary trên _subtle, _subtle_hover, _subtle_press | 11,51:1 | 8,86:1 | 4,5:1 |
+| border-channel trên _subtle | 3,99:1 (orange) | 7,08:1 | 3:1 |
+
+Dấu `#` và chấm màu là ký hiệu nhận diện: tên channel đứng cạnh (hoặc nhãn của chấm) mang nghĩa, nên mức cần là 3:1 như icon. Không dùng bậc 11 làm chữ trên nền bậc 3: ở chế độ sáng chỉ đạt 4,0–4,5:1 với orange, amber, lime, jade, cyan, blue. Không dùng bậc 9 làm viền trái: amber, lime chỉ đạt 1,2–1,5:1 trên nền bậc 3.
 
 ## Cụm khác
 

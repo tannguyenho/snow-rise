@@ -22,11 +22,13 @@ Dấu `-` nối loại với vai trò; dấu `_` nối mức độ và trạng t
 | Phần | Bắt buộc | Giá trị |
 |---|---|---|
 | Loại | Có | `bg` (nền) · `object` (chữ và icon, cùng một màu) · `border` (viền, đường kẻ) |
-| -vai trò | Có | `-layer-1` → `-layer-4`, `-brand-primary`, `-brand-secondary`, `-selected`, `-disabled`, `-inverse`, `-hover`, `-focus`, `-skeleton`, `-overlay`, `-onbrand`, `-placeholder`, `-error`, `-warning`, `-success`, `-information`, `-info` (chỉ cho border), `-channel-{loại}`, `-priority-{mức}` |
+| -vai trò | Có | `-layer-1` → `-layer-4`, `-brand-primary`, `-brand-secondary`, `-selected`, `-disabled`, `-inverse`, `-hover`, `-focus`, `-skeleton`, `-overlay`, `-onbrand`, `-placeholder`, `-error`, `-warning`, `-success`, `-information`, `-info` (chỉ cho border), `-in-progress`, `-channel-{màu}`, `-priority-{mức}` |
 | _mức độ | Không, bỏ trống là mặc định | `_subtle`, `_strong` |
 | _trạng thái | Không, bỏ trống là mặc định | `_hover` (di chuột), `_press` (đang nhấn chuột), `_active` (đang bật / đang mở, ví dụ nút đang mở menu) |
 
-Vai trò `-channel-{loại}` dành cho 2 loại channel: `work` (việc làm, Alpenglow) và `life` (việc đời sống, Gold). Màu theo loại channel, không theo từng channel.
+Vai trò `-channel-{màu}` dành cho 12 màu của bảng channel: gray, blue, grass, orange, violet, cyan, pink, amber, indigo, jade, plum, lime. Mỗi channel một màu riêng, channel không có loại (ADR-0016). Bảng màu và thứ tự: `design/DESIGN-TOKEN.md`, mục channel.
+
+Vai trò `-in-progress` dành cho trạng thái Đang thực hiện của mục tiêu.
 
 Vai trò `-priority-{mức}` dành cho 4 mức Priority: `urgent` (Gấp), `high` (Cao), `normal` (Trung bình, màu trung tính), `low` (Thấp). Không có mức "chưa có".
 

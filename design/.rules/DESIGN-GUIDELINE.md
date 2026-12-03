@@ -29,14 +29,16 @@ Page và component dùng thẳng token ngữ nghĩa; không dùng bảng gốc h
 
 | Vai trò | Sắc | Token | Dùng cho | Không dùng cho |
 |---|---|---|---|---|
-| Nhấn | Cam (brand-primary) | bg-brand-primary (_hover, _press, _subtle, _subtle_hover), object-brand-primary, border-brand-primary | Nút brand, cột / ngày hôm nay, chấm báo cần chú ý, ProgressBar (chỉ hiển thị, không kéo được) | Đang chọn, focus, trang trí; thanh kéo, khoảng giá trị người dùng chọn; vạch, thang đo; mọi thứ mang nghĩa cảnh báo |
-| Thành công | Xanh lá (Green) | bg-success, bg-success_subtle, object-success | ✓ hoàn thành, thanh tiến độ ngày | |
-| Cảnh báo | Hổ phách (Amber) | bg-warning, bg-warning_subtle, object-warning | "Dời n ngày", due sắp tới, khối lượng sắp chạm ngưỡng, xung đột timebox | |
-| Nguy hiểm | Đỏ (Red) | bg-error (_hover, _press, _subtle, _subtle_hover), object-error, border-error | Quá tải, quá hạn, lỗi, nút xoá | |
+| Nhấn | Cam (brand-primary) | bg-brand-primary (_hover, _press, _subtle, _subtle_hover), object-brand-primary, border-brand-primary | Nút brand, cột / ngày hôm nay, chấm báo cần chú ý, ProgressBar (chỉ hiển thị, không kéo được) trừ thanh tiến độ ngày | Đang chọn, focus, trang trí; thanh kéo, khoảng giá trị người dùng chọn; vạch, thang đo; mọi thứ mang nghĩa cảnh báo |
+| Thành công | Xanh lá (Green) | bg-success, bg-success_subtle, object-success | ✓ hoàn thành; thanh tiến độ ngày (phần đầy); icon Hoàn thành của mục tiêu | Màu channel |
+| Đang thực hiện | Tím (Violet) | object-in-progress | Icon trạng thái Đang thực hiện của mục tiêu | Việc đang chạy timer, nền, viền |
+| Cảnh báo | Hổ phách (Amber) | bg-warning, bg-warning_subtle, object-warning | Khối lượng sắp chạm ngưỡng, xung đột timebox | Nhãn `Hạn 17:00`, `Hạn hôm nay`, `Hạn 16/12` trên dòng việc (không có màu nhấn, #15) |
+| Nguy hiểm | Đỏ (Red) | bg-error (_hover, _press, _subtle, _subtle_hover), object-error, border-error | Quá tải, tag Quá hạn, lỗi, nút xoá | Màu channel |
 | Priority | Gấp Red · Cao Orange · Thấp Blue. Trung bình dùng màu trung tính (object-priority-normal trỏ Gray 12) | object-priority-urgent, -high, -normal, -low | Icon cờ Priority; nhãn mức đang chọn trong menu Priority; nhãn trên chip Priority | Nền, viền, nút; nhãn mức chưa chọn trong menu; nền, viền của chip |
+| Channel | 12 màu của bảng channel (`DESIGN-TOKEN.md`, mục channel) | bg-channel-{màu} (_subtle, _subtle_hover, _subtle_press), object-channel-{màu}, border-channel-{màu} | Dấu `#` trước tên channel; chấm màu ở dropdown, bộ lọc, ô chọn màu; block và badge giờ timebox trên lịch; vạch màu ở card và popup mục tiêu | Tên channel; dòng việc (không còn vạch màu); chữ trong block |
 | Trung tính | Xám (Gray), 12 bậc | bg-layer-*, bg-hover*, bg-selected*, bg-inverse*, object-*, border-* trung tính | Nền, chữ, viền; đang chọn, focus; task Kế hoạch; chờ đồng bộ; mọi thứ không có tên ở các dòng trên | |
 
-- **Cam dùng ít.** Một màn thường chỉ có một nút brand và (nếu có) cột hôm nay mang cam. Trước khi chốt màn, đếm chỗ có cam: quá hai là gần như chắc chắn sai. Màu Priority không đếm vào số này.
+- **Cam dùng ít.** Một màn thường chỉ có một nút brand và (nếu có) cột hôm nay mang cam. Trước khi chốt màn, đếm chỗ có cam: quá hai là gần như chắc chắn sai. Màu Priority và màu channel (kể cả channel orange) không đếm vào số này.
 - **Priority luôn có một mức** (mặc định Trung bình). Chip và menu Priority không có trạng thái "chưa có mức", menu có đúng bốn mức, không có "Bỏ chọn" hay dấu ×. Dòng việc chỉ hiện priority khác Trung bình (#12).
 - **Màu không bao giờ là dấu hiệu duy nhất.** Quá tải, quá hạn, do AI làm, đang chọn luôn kèm icon, chữ hoặc hình dạng. Màu Priority luôn đi kèm cờ Bold + tên mức (trong menu thêm ✓).
 - **Không dùng màu info.** Token info đã bỏ; thông tin trung tính (banner offline, toast thường) dùng xám + màu nhấn.
@@ -70,14 +72,17 @@ Ngoại lệ: viền control (ô nhập, Checkbox, Radio, Toggle) dùng bậc 9 
 
 ### Màu channel
 
-Màu của việc theo **loại** channel, không theo từng channel: việc làm là Alpenglow (hồng, `work`), việc đời sống là Gold (vàng, `life`). Channel không có màu riêng và không có channel "chưa phân loại" (glossary, #12).
+Mỗi channel một màu riêng, chọn từ bảng 12 màu cố định; xám là một màu trong bảng và là màu mặc định. Channel không có loại (ADR-0016, thay quy tắc màu theo loại của #12). Bảng màu, thứ tự và token: `DESIGN-TOKEN.md`, mục channel.
 
-Mỗi loại: vạch, chấm, chữ, viền ở bậc 11 (bg-channel-{loại}, object-channel-{loại}, border-channel-{loại}); nền nhạt bậc 3 (_subtle); hover / nhấn bậc 4 / 5 (_subtle_hover, _subtle_press). Mã hex của hai họ màu chưa có [cần chốt].
+Mỗi màu: dấu `#`, chấm, vạch, viền trái ở bậc 11 (object-channel-{màu}, bg-channel-{màu}, border-channel-{màu}); nền nhạt bậc 3 (_subtle); hover / nhấn bậc 4 / 5 (_subtle_hover, _subtle_press).
 
-- **Dòng việc:** vạch màu theo loại channel, kèm tên channel khi có.
-- **Card, ô soạn, bộ lọc:** chấm màu + "#tên", không tô nền đặc. Hai channel cùng loại có cùng màu, nên tên channel là thứ phân biệt chúng.
-- **Lịch:** block timebox nền _subtle, viền trái border-channel cùng màu; hover / nhấn đậm lên một / hai bậc cùng màu.
-- **Badge giờ timebox trên card:** màu channel của task, không dùng cam.
+- **`#Channel` (dòng việc, card, ô soạn, chi tiết việc):** dấu `#` màu object-channel-{màu}, tên channel object-secondary. Không tô nền, không chấm.
+- **Dropdown channel, bộ lọc channel:** chấm màu bg-channel-{màu} trước tên. Cuối dropdown là "Quản lý channel", mở Cài đặt › Channel.
+- **Cài đặt › Channel:** ô chọn màu là 12 chấm theo thứ tự bảng; màu đang chọn có ✓ và viền border-selected. Mỗi chấm có nhãn tên màu cho trình đọc màn hình và tooltip.
+- **Dòng việc:** không còn vạch màu.
+- **Lịch:** block timebox nền _subtle, viền trái border-channel cùng màu; hover / nhấn đậm lên một / hai bậc cùng màu. Chữ trong block object-primary. Badge giờ timebox trên lịch nền _subtle, chữ object-primary.
+- **Card và popup mục tiêu:** vạch màu bg-channel-{màu} theo channel của mục tiêu.
+- Channel gray: block timebox nền Gray 3 dễ lẫn với event Google. Kiểm lại khi vẽ timebox và event (#16, #19).
 
 ### Sáng, tối và tương phản
 
@@ -105,7 +110,7 @@ Mọi thứ bấm được có Hover, Press, và Disabled nếu tắt được. 
 | Mục danh sách đang chọn (NavItem, Chip) | bg-selected_hover | — |
 | Nguy hiểm dạng ghost (danger-ghost, menu item xoá) | bg-error_subtle | bg-error_subtle_hover |
 | Ngày hôm nay (DatePicker) | bg-brand-primary_subtle_hover | — |
-| Block timebox trên lịch | bg-channel-{loại}_subtle_hover (event: bg-hover) | bg-channel-{loại}_subtle_press (event: bg-hover_press) |
+| Block timebox trên lịch | bg-channel-{màu}_subtle_hover (event: bg-hover) | bg-channel-{màu}_subtle_press (event: bg-hover_press) |
 | Checkbox / Radio / Toggle chưa chọn | Viền border-default_strong_hover | Nền bg-hover_press (Toggle: bg-layer-4_press) |
 | Nút kéo của thanh kéo | Vòng 4 px border-default_subtle | Vòng border-default_subtle_press |
 | Ô nhập (TextField, TextArea, Select, NumberInput, TimeInput, SearchInput, ô soạn task, DayThemeRow) | Viền border-default_strong → border-default_strong_hover | — |
@@ -122,6 +127,41 @@ Mọi thứ bấm được có Hover, Press, và Disabled nếu tắt được. 
 
 - **Control** (nút, ô nhập, Checkbox, Radio, Toggle, menu item…): nền bg-disabled, chữ / icon object-disabled, không đổi khi hover, nhấn.
 - **Phần tử mang màu nhận diện** (Badge, ChannelTag, mọi component có biến thể theo màu channel hoặc màu trạng thái): giữ màu, làm mờ cả phần tử 40% (opacity-40 trên root). Không đổi sang bg-disabled vì mọi màu sẽ thành một xám; không tạo token _disabled riêng. Trong component: prop boolean `disabled` (mặc định tắt), chỉ gắn opacity-40 lên root.
+
+## Dòng việc
+
+Dòng việc dùng chung cho Hôm nay, Bảng, Lưu trữ, Tìm kiếm (spec: `docs/product/features/viec.md` mục 3.15). Chỗ hẹp thì rút bớt cột. Dòng việc trong card và popup mục tiêu giữ như #14.
+
+```
+☐ | Tiêu đề | Ưu tiên | Mục tiêu | #Channel | ▶ | Kế hoạch | Thực tế
+```
+
+| Phần | Cách vẽ |
+|---|---|
+| Nền | Không viền, không vạch màu. Hover: cả dòng bg-hover. Việc đang chọn bằng phím: bg-selected |
+| Cạnh tiêu đề | Giờ timebox (Caption, object-secondary, tnum, không màu channel), icon lặp, "2/5" (Caption, object-secondary); tag hạn chót |
+| Tag Quá hạn | Badge nền bg-error_subtle, chữ object-error ("Quá hạn"): 4,5:1 sáng, 7,8:1 tối. Là chỗ đỏ duy nhất trên dòng việc |
+| Nhãn hạn chót chưa qua | `Hạn 17:00`, `Hạn hôm nay`, `Hạn 16/12`: Caption, object-secondary, không có màu nhấn |
+| Ưu tiên | Cờ Bold màu object-priority-{mức}; ẩn khi Trung bình |
+| Mục tiêu | Tên mục tiêu, Caption, object-secondary; ẩn khi chưa gắn |
+| `#Channel` | Dấu `#` object-channel-{màu}, tên object-secondary; luôn hiện |
+| ▶ | IconButton ghost, object-primary. Luôn hiện ở việc chưa xong đầu tiên và việc đã có Thực tế (danh sách hôm nay); việc khác chỉ hiện khi hover |
+| ⏸ đang chạy | Thay chỗ ▶: icon ⏸ + thời gian đang chạy (Caption - B, tnum, object-primary). Trung tính, không cam |
+| Kế hoạch, Thực tế | Caption, tnum, object-secondary; bấm được (hover bg-hover). Thực tế ẩn khi chưa có bản ghi |
+| Icon khi hover | Ở chỗ trống trên dòng: icon lịch, cờ (Ưu tiên), mục tiêu (16 px, object-secondary, hover bg-hover). Mỗi icon có tooltip |
+| Việc ở Drift | Nhãn "Lưu trữ · <ngăn>" (Caption, object-secondary); không có ▶, không ô Thực tế |
+
+### Thanh tiến độ ngày
+
+- Rãnh bg-layer-4, phần đầy bg-success. Không có chữ số; danh sách trống thì ẩn thanh.
+- Phần đầy đạt 3,0:1 so với nền trang ở chế độ sáng (tối 5,6:1), nhưng chỉ 2,6:1 so với rãnh. Thanh là phần bổ trợ: tiến độ đọc được từ nhóm đã xong; trong code thanh có role progressbar và giá trị cho trình đọc màn hình.
+- Chuyển động: mục Chuyển động.
+
+### Icon trạng thái mục tiêu
+
+Mới tạo: vòng object-secondary. Đang thực hiện: vòng object-in-progress (tím). Hoàn thành: check object-success.
+
+Mới tạo và Đang thực hiện cùng hình, chỉ khác màu (muc-tieu.md), và Gray 11 với Violet 11 gần như cùng độ sáng: người khó phân biệt màu không thấy khác. Điều này trái nguyên tắc "màu không bao giờ là dấu hiệu duy nhất" [cần chốt: thêm khác biệt về hình, ví dụ Mới tạo là vòng nét đứt].
 
 ## Chữ
 
@@ -206,6 +246,7 @@ Bản 1.0 chỉ có app Windows: thiết kế ở Desktop 2k (≥ 1441) và Desk
 - Card nhấc khi kéo, thả đúng vạch.
 - Panel / lớp trượt đi vào.
 - Dòng xoá thu lại; Hoàn tác hiện lại tại chỗ.
+- Thanh tiến độ ngày: phần xanh lá đầy lên khi xong một việc, rút lại khi bỏ xong (200 ms). Mở màn hay đổi ngày thì thanh hiện ngay ở mức hiện tại, không chạy từ 0.
 - Chúc mừng: ✓ nở nhẹ tại chỗ; xong task cuối của hôm nay thì lớn hơn một lần, không phủ kín màn.
 
 Khi Windows tắt hoạt ảnh: chỉ fade ≤ 120 ms.

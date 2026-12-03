@@ -6,7 +6,7 @@ Flow, checklist nghiệm thu và FR của nhóm Mục tiêu. Nguồn là kết q
 
 Cả nhóm là **Bắt buộc**, kể cả kéo thả, xem theo tuần, footer theo ngày và việc nhắc lên kế hoạch (#14).
 
-Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ cuối cùng do #25 chốt. Màu của icon trạng thái do design chọn token; xanh lá của Hoàn thành dùng chung token với thanh tiến độ ngày ở Hôm nay (#47).
+Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ cuối cùng do #25 chốt. Màu của icon trạng thái: Hoàn thành object-success, Đang thực hiện object-in-progress (`design/DESIGN-TOKEN.md`); xanh lá của Hoàn thành cùng họ màu với thanh tiến độ ngày ở Hôm nay.
 
 ---
 
@@ -86,7 +86,7 @@ Tiêu đề lớn ________________________________________
   - duyệt thẻ agent gắn việc vào nó.
 - **Không mở lại:** series tự sinh lần mới; khôi phục một việc của nó từ thùng rác; bỏ hoàn thành một việc của nó; "Cập nhật mọi lần…" khi các lần vốn đã gắn nó; Hoàn tác.
 - Hoàn thành và mở lại **không có toast**. Ctrl+Z hoàn tác được. Mục tiêu không có nhật ký hoạt động; nhật ký của việc không đổi.
-- **Icon trạng thái:** Mới tạo là vòng xám, Đang thực hiện là vòng tím, Hoàn thành là check xanh lá (cùng token với thanh tiến độ ngày, #47).
+- **Icon trạng thái:** Mới tạo là vòng xám, Đang thực hiện là vòng tím, Hoàn thành là check xanh lá (cùng họ màu với thanh tiến độ ngày).
 - **Mục tiêu Hoàn thành:** popup không có nút "+ Thêm việc" và icon lịch; card, mục ở cột không nhận việc thả vào. Muốn thêm việc thì mở lại, hoặc chọn mục tiêu ở dropdown của việc.
 
 ### 3.3 Cột mục tiêu ở Hôm nay

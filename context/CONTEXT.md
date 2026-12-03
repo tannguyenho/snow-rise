@@ -59,12 +59,12 @@ Concept chạy qua các nhịp của ngày và tuần. Ở bản 1.0, ba nhịp 
 - Agent cùng người dùng xem các mục tiêu đang theo đuổi.
 - Đổ hết mọi việc trong đầu ra: agent ghi mỗi ý nghĩ thành một việc, như một bông tuyết rơi xuống.
 - Người dùng chỉ "bắt" những việc vừa với hôm nay. Agent đề xuất kế hoạch ngày; người dùng duyệt, sửa hoặc bỏ.
-- Việc không bắt sẽ trôi vào **Drift**, một danh sách chờ, không bị mất và không bị phạt.
+- Việc không bắt sẽ trôi vào **Drift**, một danh sách chờ, không bị mất và không bị phạt. Drift chia thành sáu ngăn theo ý định (Nháp, 1–2 tuần tới, Tháng tới, Quý tới, Năm tới, Một ngày nào đó) và có màn riêng "Lưu trữ".
 - Màu: việc thuộc channel việc làm là hồng (Alpenglow), thuộc channel đời sống là vàng (Gold).
 - **Sau 1.0:** thanh sức chứa mặc định **6 giờ**, nhắc nhẹ khi vượt mức.
 
 ### 4.2 Hôm nay (trong ngày)
-- Màn chính của ngày: mục tiêu chưa hoàn thành, danh sách việc hôm nay, và một thanh bên có các tab Lịch, Mục tiêu, Drift (trên giao diện gọi là "Lưu trữ"), Tìm kiếm, Agent.
+- Màn chính của ngày: mục tiêu chưa hoàn thành, danh sách việc hôm nay, và một thanh bên có các tab Lịch, Mục tiêu, Lưu trữ (Drift), Tìm kiếm, Agent. Thanh bên của mỗi màn hiện bản gọn của các màn khác, không lặp lại màn đang mở.
 - Mục tiêu đã hoàn thành không hiện ở màn Hôm nay.
 - **Sau 1.0:**
   - **Sun Arc:** cả ngày vẽ thành đường đi của mặt trời từ 6:00 đến 22:00, các khối việc nằm trên cung, việc đời sống phía hoàng hôn, mặt trời di chuyển theo giờ thật.
@@ -81,7 +81,7 @@ Concept chạy qua các nhịp của ngày và tuần. Ở bản 1.0, ba nhịp 
 ### 4.4 Weekly Settle — "Seven Hills" (cuối tuần)
 - Tóm tắt tuần: giờ của từng ngày trong tuần, kế hoạch và thực tế. Ngày nghỉ hoàn toàn là **Snow Day**.
 - Phần suy ngẫm: người dùng tự chấm mức cân bằng của tuần từ 1 đến 5, và trả lời "Điều gì cho bạn năng lượng?".
-- Dọn Drift bằng hai nút **Keep** hoặc **Let go**.
+- Dọn Drift bằng hai nút **Keep** hoặc **Let go** cho việc ở các ngăn ngoài Nháp; agent đề xuất ngăn cho từng việc trong Nháp.
 - Điểm lại các mục tiêu đang theo đuổi.
 - Các mốc đời sống của tuần sau được giữ chỗ trước tiên: gym, bữa tối gia đình, Snow Day.
 - **Sau 1.0:** cả tuần vẽ thành 7 ngọn đồi, chiều cao đồi là độ đầy của ngày, ngày quá tải được tô đậm.

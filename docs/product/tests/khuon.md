@@ -192,7 +192,7 @@ Kiểm quy tắc: xong một việc thì ngày dự định của nó thành ng�
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Mở tab Drift ở thanh bên, đánh dấu xong việc "Gọi thợ sửa máy lạnh" | Việc ở trạng thái Hoàn thành, ngày dự định 08/12/2026; việc không còn trong Drift |
+| 1 | Mở tab Lưu trữ ở thanh bên, đánh dấu xong việc "Gọi thợ sửa máy lạnh" | Việc ở trạng thái Hoàn thành, ngày dự định 08/12/2026; việc không còn trong Drift |
 | 2 | Mở popup của việc, xem nhật ký hoạt động | Có dòng ghi việc được hoàn thành, tác nhân là người dùng |
 | 3 | Bỏ hoàn thành việc đó | Việc về Đã xếp ở ngày 08/12/2026, không quay lại Drift |
 

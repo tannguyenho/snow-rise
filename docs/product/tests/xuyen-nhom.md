@@ -101,7 +101,7 @@ Ghi chú: bước 13 theo định nghĩa **Instance** (#7). Nơi hiện số li�
 |---|---|---|
 | 1 | Đồng hồ tới giờ nhắc buổi sáng | Có nhắc buổi sáng. Bấm vào thì mở Hôm nay; tab Agent không hiện |
 | 2 | Ở Cần xử lý, đưa "Viết báo cáo tuần" vào hôm nay | Việc có ngày dự định 08/12, rời khỏi Cần xử lý |
-| 3 | Mở tab Drift, kéo "Đọc tài liệu Tauri" vào hôm nay, dời "Đặt lịch khám răng" sang T5 10/12 | Ngày dự định lần lượt 08/12 và 10/12 |
+| 3 | Mở tab Lưu trữ, kéo "Đọc tài liệu Tauri" vào hôm nay, dời "Đặt lịch khám răng" sang T5 10/12 | Ngày dự định lần lượt 08/12 và 10/12 |
 | 4 | Làm bước 5–8 của TC-XN-03 | Kết quả như TC-XN-03 |
 | 5 | Đồng hồ tới giờ nhắc cuối ngày | Có nhắc cuối ngày. Bấm vào thì mở Hôm nay |
 | 6 | Tự dời "Viết báo cáo tuần" sang 09/12, để nguyên instance | Ngày dự định 09/12 |
@@ -137,27 +137,27 @@ Một tuần ISO đi qua việc dở, trôi vào Drift, mục tiêu và Weekly S
 
 | | |
 |---|---|
-| Truy về | CLD-09, CLD-10. FR: chờ #13, #14, #15, #18, #21 |
+| Truy về | CLD-09, CLD-10. FR: chờ #35, #14, #15, #18, #21 |
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | MAU-TRONG, thêm dữ liệu bên dưới. Agent giả, đã kết nối. Nhắc cuối tuần đang bật. Đồng hồ: T2 07/12/2026 08:00 |
-| Dữ liệu | Việc A "Chuẩn bị slide" xếp T2 07/12. Việc B "Nộp hồ sơ thuế" xếp T2 07/12, hạn chót T3 08/12 17:00. Series hằng ngày C "Tập thể dục". Mục tiêu M "Ra mắt bản thử" có hai việc M1, M2 xếp T3 08/12. Việc D "Học tiếng Nhật" trong Drift |
+| Dữ liệu | Việc A "Chuẩn bị slide" xếp T2 07/12. Việc B "Nộp hồ sơ thuế" xếp T2 07/12, hạn chót T3 08/12 17:00. Series hằng ngày C "Tập thể dục". Mục tiêu M "Ra mắt bản thử" có hai việc M1, M2 xếp T3 08/12. Việc D "Học tiếng Nhật" ở ngăn Một ngày nào đó của Drift từ T2 30/11, chưa Keep lần nào |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Đồng hồ tới 08:00 các ngày T3, T4, T5. Không đụng vào A, B, C | Mỗi ngày: A ở Cần xử lý. B ở Cần xử lý, từ 17:00 T3 là quá hạn. Mỗi ngày có đúng một instance C trong danh sách hôm nay; instance của ngày trước thành lần bỏ lỡ |
-| 2 | Đồng hồ tới T6 11/12/2026 04:00 | A đã trôi vào Drift (đủ 4 ngày T2–T5); nhật ký của A có một dòng "Trôi vào Lưu trữ". Không có thông báo. B vẫn ở Cần xử lý. Không instance nào của C vào Drift |
+| 2 | Đồng hồ tới T6 11/12/2026 04:00 | A đã trôi vào ngăn Nháp của Drift (đủ 4 ngày T2–T5); nhật ký của A có một dòng "Trôi vào Lưu trữ" lúc 11/12 04:00. Không có thông báo. B vẫn ở Cần xử lý. Không instance nào của C vào Drift |
 | 3 | Xong M1 | M ở trạng thái Đang thực hiện |
 | 4 | Xong M2 | M ở trạng thái Hoàn thành; M không còn ở cột mục tiêu của Hôm nay |
 | 5 | Đồng hồ tới giờ nhắc cuối tuần | Có nhắc cuối tuần. Bấm vào thì mở Hôm nay, tab Agent mở sẵn nút bắt đầu Weekly Settle |
 | 6 | Bắt đầu Weekly Settle | Tóm tắt tính trên tuần 07/12–13/12 (ISO 2026-W50), tính cả T7 và CN. Số liệu có cả kế hoạch lẫn thực tế |
-| 7 | Dọn Drift: Keep A, Let go D | A vẫn ở Drift. D ở thùng rác, trạng thái Đã xoá |
+| 7 | Tới bước Keep / Let go: Let go D. Tới bước xếp Nháp vào ngăn: agent đề xuất A vào ngăn 1–2 tuần tới, duyệt | Bước Keep / Let go chỉ hỏi D, không hỏi A vì A ở Nháp. D ở thùng rác, trạng thái Đã xoá. A ở ngăn 1–2 tuần tới |
 | 8 | Đi hết các bước còn lại (suy ngẫm, điểm lại mục tiêu, giữ chỗ mốc đời sống tuần sau) | Có đúng một bản ghi theo tuần cho 2026-W50 (nội dung chờ #18) |
 | 9 | Chạy Weekly Settle lần nữa trong cùng tuần | Vẫn chỉ có một bản ghi theo tuần cho 2026-W50 (cách xử lý lần chạy thứ hai chờ #18) |
-| 10 | Đồng hồ tới T2 14/12/2026 08:00. Khôi phục D từ thùng rác | D về lại Drift, trạng thái trước khi xoá |
+| 10 | Đồng hồ tới T2 14/12/2026 08:00. Khôi phục D từ thùng rác | D về lại ngăn Một ngày nào đó của Drift, trạng thái trước khi xoá |
 
-Ghi chú: bước 2 theo định nghĩa **Trôi vào Drift** (#7): hết Thứ Năm chưa xong thì sáng Thứ Sáu đã nằm trong Drift.
+Ghi chú: bước 2 theo định nghĩa **Trôi vào Drift** (#7): hết Thứ Năm chưa xong thì sáng Thứ Sáu đã nằm trong Drift. Bước 7 theo **Keep / Let go** và **Nháp** (#13): việc ở Nháp không bị hỏi Keep / Let go.
 
 #### TC-XN-07 · Weekly Settle ở tuần qua năm mới
 
@@ -183,7 +183,7 @@ Mọi dữ liệu tự sinh và quy tắc theo ngày phải đúng khi app khôn
 
 | | |
 |---|---|
-| Truy về | CLD-04, CLD-09, CLD-10, PERF-02, FR-VIEC-32, FR-VIEC-52. FR: chờ #13, #15, #21 |
+| Truy về | CLD-04, CLD-09, CLD-10, PERF-02, FR-VIEC-32, FR-VIEC-52. FR: chờ #35, #15, #21 |
 | Dạng | Biên |
 | Ưu tiên | P1 |
 | Cách chạy | Tích hợp (bước 1–6), Giao diện (bước 7) |
@@ -193,7 +193,7 @@ Mọi dữ liệu tự sinh và quy tắc theo ngày phải đúng khi app khôn
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Đồng hồ tới T5 17/12/2026 09:00. Mở app | Hôm nay là 17/12 |
-| 2 | Xem A | A ở Drift. Nhật ký của A có đúng một dòng "Trôi vào Lưu trữ" (thời điểm ghi chờ #13) |
+| 2 | Xem A | A ở ngăn Nháp của Drift. Nhật ký của A có đúng một dòng "Trôi vào Lưu trữ", thời điểm T6 11/12/2026 04:00 (lúc lẽ ra A trôi), không phải 17/12 |
 | 3 | Xem B | B ở Cần xử lý, quá hạn, không trôi vào Drift |
 | 4 | Xem series C | Hôm nay có đúng một instance C. Mỗi ngày gốc có nhiều nhất một instance. Instance 08–16/12 đã được sinh trước lúc thoát (sinh trước 14 ngày) nên nằm lại ở ngày của chúng như lần bỏ lỡ, không ở Cần xử lý. Instance có tới hết 31/12; không ngày nào đã qua được sinh bù |
 | 5 | Xem thùng rác | E đã bị xoá hẳn (quá 30 ngày) |
@@ -206,7 +206,7 @@ Ghi chú: đo thêm thời gian từ lúc mở app tới khi dùng được Hôm
 
 | | |
 |---|---|
-| Truy về | CLD-09, WIN-02. FR: chờ #13, #20 |
+| Truy về | CLD-09, WIN-02. FR: chờ #35, #20 |
 | Dạng | Biên |
 | Ưu tiên | P2 |
 | Cách chạy | Thủ công |
@@ -312,7 +312,7 @@ Cửa sổ Thêm việc nhanh, khay và agent cùng ghi qua một tiến trình 
 
 | | |
 |---|---|
-| Truy về | WIN-03, WIN-05, PERF-04, CLD-07, FR-VIEC-07. FR: chờ #13, #20 |
+| Truy về | WIN-03, WIN-05, PERF-04, CLD-07, FR-VIEC-07. FR: chờ #35, #20 |
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Thủ công |
@@ -323,7 +323,7 @@ Cửa sổ Thêm việc nhanh, khay và agent cùng ghi qua một tiến trình 
 | 1 | Bấm phím tắt toàn cục | Cửa sổ Thêm việc nhanh hiện dưới 300 ms, chip Ngày là Drift |
 | 2 | Nhập "Gửi hợp đồng cho anh Minh", Enter | Cửa sổ đóng. Việc mới nằm trong Drift |
 | 3 | Chọn "Thêm việc nhanh" ở menu khay, nhập "Đặt lịch khám răng", Enter | Cửa sổ Thêm việc nhanh mở như bước 1. Việc mới nằm trong Drift |
-| 4 | Mở cửa sổ app, mở tab Drift | Thấy cả hai việc |
+| 4 | Mở cửa sổ app, mở màn Lưu trữ | Thấy cả hai việc trong ngăn Nháp |
 | 5 | Để cửa sổ mở, cho agent tạo một việc qua MCP local | Việc hiện trong Drift mà không cần tải lại |
 | 6 | Thoát hẳn app, bấm phím tắt toàn cục | Không có gì xảy ra |
 

@@ -28,7 +28,7 @@ Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ c
 | Tiêu đề | | Một dòng, 1–200 ký tự sau khi cắt khoảng trắng hai đầu | |
 | Channel | Channel | Đúng một channel | Tự chọn (mục 3.1) |
 | Mục tiêu | Mục tiêu | Không hoặc một mục tiêu | Trống, trừ khi thêm từ popup chi tiết mục tiêu |
-| Ngày dự định | Ngày | Một ngày làm việc từ hôm nay trở đi, hoặc Drift | Theo chỗ bấm thêm (mục 3.1) |
+| Ngày dự định | Ngày | Một ngày làm việc từ hôm nay trở đi, hoặc Drift kèm một ngăn (#13) | Theo chỗ bấm thêm (mục 3.1) |
 | Thời lượng dự kiến | Kế hoạch | 5p, 10p, 15p, 20p, 30p, 45p, 1g, 1g30, 2g, 2g30, 3g, 4g, 5g, 6g, 7g, 8g, hoặc trống | Trống |
 | Priority | Ưu tiên | Gấp, Cao, Trung bình, Thấp. Luôn có một mức | Trung bình, với mọi nguồn tạo |
 | Hạn chót | Hạn chót | Ngày, kèm giờ tuỳ chọn | Trống |
@@ -63,7 +63,8 @@ Tiêu đề lớn ________________________________________
 | Bảng, cột ngày X từ hôm nay trở đi | X |
 | Bảng, cột ngày đã qua | Hôm nay |
 | Lịch, sau khi kéo một khoảng giờ | Ngày đó; chip Ngày kèm giờ; Kế hoạch = độ dài khoảng kéo; lưu thì tạo timebox |
-| Tab Drift | Drift |
+| Màn hoặc tab Lưu trữ, nút "+ Thêm việc" | Drift, ngăn Nháp |
+| Nút + của một ngăn ở Lưu trữ | Drift, ngăn đó (#13) |
 | Popup chi tiết mục tiêu | Drift; gắn sẵn mục tiêu đó |
 | Cửa sổ Thêm việc nhanh | Drift |
 | Chỗ khác (ví dụ phím N ở màn Tập trung) | Hôm nay |
@@ -87,7 +88,7 @@ Người dùng đã tự chọn channel trong popup đang mở thì app không c
 
 - Tiêu đề rỗng (hoặc chỉ có khoảng trắng): Enter không lưu, popup vẫn mở.
 - Esc khi chưa gõ gì: đóng. Esc khi đã gõ tiêu đề hoặc đổi chip: hỏi "Bỏ việc đang viết?"; đồng ý thì đóng, không lưu.
-- Việc mới nằm cuối nhóm việc chưa xong của ngày đó, hoặc cuối Drift.
+- Việc mới nằm cuối nhóm việc chưa xong của ngày đó, hoặc cuối ngăn của Drift (Nháp nếu không chọn ngăn).
 
 ### 3.2 Thêm việc nhanh
 
@@ -104,7 +105,7 @@ Người dùng đã tự chọn channel trong popup đang mở thì app không c
 ```
 [Channel ▾] [Ưu tiên]   [Ngày dự định · giờ timebox] [Hạn chót]   … [+ Subtask] [⋯] [×]
 ◎ Mục tiêu (ẩn nếu chưa có)              ↻ Quy tắc lặp (ẩn nếu không lặp)
-○ Tiêu đề lớn            [▶ Bắt đầu]     Kế hoạch 1g30 · Thực tế --:--
+○ Tiêu đề lớn            [▶ Bắt đầu]     Kế hoạch 1g30 · Thực tế --:--   (việc ở Drift: chỉ có Kế hoạch)
 ☐ subtask …   + Thêm subtask (cả khối ẩn nếu chưa có subtask)
 Ghi chú (textarea, tự cao theo nội dung)
 ──────────────
@@ -121,10 +122,11 @@ Tạo việc · 14:14   (lịch sử chỉnh sửa, không có tiêu đề mục
 - **Dòng mục tiêu:** bấm thì mở popup chi tiết mục tiêu chồng lên trên.
 - **Dòng lặp:** bấm thì mở phần cài đặt lặp.
 - **Bắt đầu:** vào màn Tập trung với việc này (#17).
+- **Việc ở Drift:** không có nút Bắt đầu và ô Thực tế; vẫn có Kế hoạch. Bản ghi thời gian cũ của việc vẫn giữ và hiện lại khi việc về một ngày (#13).
 - **Kế hoạch:** bấm thì mở dropdown thời lượng. **Thực tế:** bấm thì mở dropdown thực tế (mục 3.6).
 - **Timebox:** giờ của timebox hiện trong chip ngày dự định, ví dụ "Th 4, 09/12 · 09:00–10:30".
 - **Hạn chót:** chọn ngày, giờ tuỳ chọn. Chọn được ngày đã qua. Hạn chót sớm hơn ngày dự định thì vẫn lưu, kèm cảnh báo nhẹ "Hạn chót trước ngày dự định".
-- **Ngày dự định:** ô chọn ngày không cho chọn ngày đã qua; có lựa chọn Drift. Việc Hoàn thành thì chip ngày không đổi được.
+- **Ngày dự định:** ô chọn ngày không cho chọn ngày đã qua; có lựa chọn Drift kèm sáu ngăn (chọn "Drift" mà không chọn ngăn thì vào Nháp). Việc ở Drift thì chip hiện "Lưu trữ · <ngăn>" (#13). Việc Hoàn thành thì chip ngày không đổi được.
 - **Ghi chú:** link được tự nhận ra, bấm thì mở trình duyệt mặc định.
 - **Trong thùng rác:** popup mở ở chế độ chỉ đọc, chỉ có nút Khôi phục và đóng.
 
@@ -136,7 +138,7 @@ Theo vòng đời ở #7:
 - **Bỏ hoàn thành:** việc về Đã xếp ở ngày dự định đó; ngày đó đã qua thì việc là việc dở.
 - **Việc Hoàn thành:** không đổi ngày dự định được (chip khoá; kéo sang ngày khác không có tác dụng); các trường khác vẫn sửa được. Muốn dời thì bỏ hoàn thành trước.
 - **Đổi ngày dự định:** timebox chưa diễn ra bị gỡ, kèm sự kiện trên Google; số ngày bị hoãn đếm lại (#7).
-- **Cho vào Drift:** ngày dự định trống, timebox chưa diễn ra bị gỡ. Lần lặp không vào Drift được (mục 3.7).
+- **Cho vào Drift:** ngày dự định trống, việc vào cuối ngăn Nháp trừ khi người dùng chọn ngăn (#13), timebox chưa diễn ra bị gỡ. Lần lặp không vào Drift được (mục 3.7).
 
 **Timer:** việc đang chạy timer thì timer dừng và lưu bản ghi thời gian khi việc xong, dời sang ngày khác, vào Drift, vào thùng rác hay bị bỏ lần này, hoặc khi người dùng chọn việc khác để làm. Đưa một việc dở vào hôm nay hay sửa trường khác thì timer chạy tiếp.
 
@@ -156,7 +158,7 @@ Theo vòng đời ở #7:
 3. Chọn một mức: tổng thời gian thực tế thành đúng mức đó. App thay mọi bản ghi nhập tay của việc bằng một bản ghi nhập tay bằng phần chênh (mức đã chọn trừ tổng timer). Tổng timer bằng đúng mức đã chọn thì không còn bản ghi nhập tay nào.
 4. Clear: xoá mọi bản ghi nhập tay; bản ghi timer giữ nguyên. Không còn bản ghi nào thì hiện `--:--`.
 
-Bản ghi nhập tay thuộc ngày dự định nếu ngày đó là hôm nay hoặc đã qua; việc ở ngày tương lai hay ở Drift thì thuộc hôm nay. Danh sách bản ghi và các cách nhập khác: #17.
+Bản ghi nhập tay thuộc ngày dự định nếu ngày đó là hôm nay hoặc đã qua; việc ở ngày tương lai thì thuộc hôm nay. Việc ở Drift không có ô Thực tế nên không nhập tay được (#13). Danh sách bản ghi và các cách nhập khác: #17.
 
 ### 3.7 Lặp lại
 
@@ -233,7 +235,7 @@ Dưới dãy dropdown là ô "Vào lúc" (giờ, tuỳ chọn), rồi Lưu và H
 **Một lần lặp:**
 
 - **Bỏ lần này** (thay cho "Cho vào Drift" ở menu, phím D, khu Cần xử lý và thẻ Snow Path) và **Chuyển vào thùng rác** là cùng một thao tác: lần đó vào thùng rác, ngày gốc thành ngày ngoại lệ. Xoá lần đầu không dừng series.
-- **Không bao giờ vào Drift**, dù bằng đường nào: kéo vào tab Drift thì tab không nhận (con trỏ hiện dấu cấm, thả ra không có gì xảy ra); tool MCP trả lỗi (#24); "Đưa tất cả vào Drift" ở Cần xử lý giữ lại các lần lặp, toast báo "giữ lại m lần lặp" (#15).
+- **Không bao giờ vào Drift**, dù bằng đường nào: kéo vào màn hoặc tab Lưu trữ thì không nhận (con trỏ hiện dấu cấm, thả ra không có gì xảy ra); tool MCP trả lỗi (#24); "Đưa tất cả vào Drift" ở Cần xử lý giữ lại các lần lặp, toast báo "giữ lại m lần lặp" (#15).
 - **Dời:** ngày gốc giữ nguyên. Dời vào ngày đã có lần khác của cùng series vẫn được, kèm cảnh báo "Ngày này đã có «tiêu đề»".
 - **Xong sớm** một lần ở ngày tương lai: ngày dự định thành hôm nay, ngày gốc giữ nguyên; series không sinh lại lần cho ngày gốc đó.
 - **Khôi phục** từ thùng rác: lần đó về đúng như trước khi xoá, giữ series và ngày gốc, dù series đã dừng hay đã đổi quy tắc. Ngày ngoại lệ vẫn giữ.
@@ -326,16 +328,16 @@ Phím một chữ chỉ chạy khi con trỏ không ở ô nhập. Bản 1.0 kh�
 | N | Thêm việc, mặc định theo màn hiện tại |
 | ↑ ↓ | Chọn việc trong danh sách |
 | Enter | Mở chi tiết việc đang chọn |
-| Space | Xong / bỏ xong |
+| Space | Xong / bỏ xong. Không có tác dụng ở màn Lưu trữ (#13) |
 | T | Dời vào hôm nay |
-| D | Cho vào Drift; với một lần lặp là Bỏ lần này |
-| F | Tập trung vào việc đang chọn |
+| D | Cho vào Drift; với một lần lặp là Bỏ lần này. Không có tác dụng với việc đã ở Drift |
+| F | Tập trung vào việc đang chọn. Không có tác dụng với việc ở Drift (#13) |
 | 1 / 2 / 3 / 4 | Priority Gấp / Cao / Trung bình / Thấp |
 | Ctrl+D | Nhân bản |
 | Delete | Chuyển vào thùng rác |
 | Ctrl+Z | Hoàn tác |
 | Ctrl+F | Tìm kiếm |
-| Ctrl+1 / 2 / 3 / 4 | Hôm nay / Bảng / Lịch / Tập trung |
+| Ctrl+1 / 2 / 3 / 4 / 5 | Hôm nay / Bảng / Lịch / Tập trung / Lưu trữ |
 | ? | Bảng phím tắt |
 | Esc | Đóng popup trên cùng |
 
@@ -348,6 +350,7 @@ Dùng chung cho Hôm nay, Bảng, Drift, Tìm kiếm, Chi tiết mục tiêu.
 - **Luôn hiện:** ô xong, tiêu đề, vạch màu theo loại channel.
 - **Hiện ngắn gọn khi có:** tên channel, mục tiêu, thời lượng, priority (trừ Trung bình), hạn chót, số subtask "2/5", biểu tượng lặp, giờ timebox.
 - **Quá hạn:** chữ hạn chót đổi sang màu nhấn nhẹ; không gạch đỏ, không nhãn "Dời n ngày".
+- **Việc ở Drift:** ngoài màn và tab Lưu trữ (Tìm kiếm, Chi tiết mục tiêu, Cần xử lý), dòng việc hiện nhãn "Lưu trữ · <ngăn>" thay cho ngày dự định (#13).
 
 ## 4. Checklist nghiệm thu
 
@@ -413,12 +416,12 @@ Truy về: NT-VIEC-04
 **FR-VIEC-11** Hạn chót sớm hơn ngày dự định vẫn lưu được, kèm cảnh báo nhẹ ngay trong popup.
 Truy về: NT-VIEC-04
 
-**FR-VIEC-12** Ô chọn ngày dự định không cho chọn ngày đã qua và có lựa chọn Drift. Việc dở giữ ngày cũ cho tới khi người dùng đổi.
+**FR-VIEC-12** Ô chọn ngày dự định không cho chọn ngày đã qua và có lựa chọn Drift kèm sáu ngăn; không chọn ngăn thì vào Nháp (#13). Việc dở giữ ngày cũ cho tới khi người dùng đổi.
 Truy về: NT-VIEC-05
 
 ### Chi tiết việc
 
-**FR-VIEC-13** Popup Chi tiết việc có bố cục như mục 3.3: header gồm channel, ưu tiên, cụm ngày dự định (kèm giờ timebox) và hạn chót, nút + Subtask, menu ⋯, nút đóng; body gồm dòng mục tiêu và dòng lặp (ẩn khi không có), ô xong và tiêu đề, nút Bắt đầu, Kế hoạch và Thực tế, subtask (ẩn khi không có), ghi chú, lịch sử. Cùng một popup ở mọi điểm vào.
+**FR-VIEC-13** Popup Chi tiết việc có bố cục như mục 3.3: header gồm channel, ưu tiên, cụm ngày dự định (kèm giờ timebox) và hạn chót, nút + Subtask, menu ⋯, nút đóng; body gồm dòng mục tiêu và dòng lặp (ẩn khi không có), ô xong và tiêu đề, nút Bắt đầu, Kế hoạch và Thực tế (việc ở Drift không có Bắt đầu và Thực tế, #13), subtask (ẩn khi không có), ghi chú, lịch sử. Cùng một popup ở mọi điểm vào.
 Truy về: NT-VIEC-03
 
 **FR-VIEC-14** Chi tiết việc không có nút Lưu. Mỗi trường lưu khi rời khỏi trường; ghi chú lưu sau khi ngừng gõ 1 giây. Đóng popup không làm mất thay đổi nào đã gõ.
@@ -466,7 +469,7 @@ Truy về: NT-VIEC-07
 **FR-VIEC-26** Bấm Thực tế mở dropdown 5p–8g và Clear. Mức nhỏ hơn tổng bản ghi timer bị mờ. Chọn một mức thì mọi bản ghi nhập tay của việc được thay bằng một bản ghi nhập tay bằng mức đó trừ tổng timer (không tạo bản ghi nếu hiệu bằng 0). Clear xoá mọi bản ghi nhập tay, giữ bản ghi timer.
 Truy về: NT-VIEC-07
 
-**FR-VIEC-27** Bản ghi nhập tay thuộc ngày dự định nếu ngày đó là hôm nay hoặc đã qua; việc ở ngày tương lai hoặc ở Drift thì bản ghi thuộc hôm nay.
+**FR-VIEC-27** Bản ghi nhập tay thuộc ngày dự định nếu ngày đó là hôm nay hoặc đã qua; việc ở ngày tương lai thì bản ghi thuộc hôm nay. Việc ở Drift không có ô Thực tế (#13).
 Truy về: NT-VIEC-07
 
 ### Lặp lại
@@ -521,7 +524,7 @@ Truy về: NT-VIEC-10
 **FR-VIEC-43** Bỏ lần này và chuyển một lần vào thùng rác là cùng một thao tác: lần đó vào thùng rác, ngày gốc thành ngày ngoại lệ. Xoá lần đầu không dừng series. Với một lần lặp, mọi lựa chọn "Cho vào Drift" (menu, phím D, khu Cần xử lý, thẻ Snow Path) được thay bằng Bỏ lần này.
 Truy về: NT-VIEC-11
 
-**FR-VIEC-44** Một lần lặp không bao giờ chuyển sang trạng thái Drift. Logic nghiệp vụ từ chối mọi đường: kéo vào tab Drift (tab không nhận, không có thay đổi), tool MCP (trả lỗi), "Đưa tất cả vào Drift" ở Cần xử lý (giữ lại các lần lặp, toast báo số lần được giữ lại).
+**FR-VIEC-44** Một lần lặp không bao giờ chuyển sang trạng thái Drift. Logic nghiệp vụ từ chối mọi đường: kéo vào màn hoặc tab Lưu trữ (không nhận, không có thay đổi), tool MCP (trả lỗi), "Đưa tất cả vào Drift" ở Cần xử lý (giữ lại các lần lặp, toast báo số lần được giữ lại).
 Truy về: NT-VIEC-11
 
 **FR-VIEC-45** Dời một lần giữ nguyên ngày gốc. Dời vào ngày đã có lần khác của cùng series vẫn được, kèm cảnh báo.
@@ -612,7 +615,7 @@ Truy về: NT-VIEC-18
 
 ### Dòng việc
 
-**FR-VIEC-69** Dòng việc luôn có ô xong, tiêu đề, vạch màu theo loại channel; có thêm khi có giá trị: tên channel, mục tiêu, thời lượng, priority khác Trung bình (màu nhấn theo mức), hạn chót, số subtask, biểu tượng lặp, giờ timebox. Hạn chót quá hạn chỉ đổi màu chữ sang màu nhấn nhẹ; không gạch đỏ, không nhãn đếm ngày bị hoãn.
+**FR-VIEC-69** Dòng việc luôn có ô xong, tiêu đề, vạch màu theo loại channel; có thêm khi có giá trị: tên channel, mục tiêu, thời lượng, priority khác Trung bình (màu nhấn theo mức), hạn chót, số subtask, biểu tượng lặp, giờ timebox. Hạn chót quá hạn chỉ đổi màu chữ sang màu nhấn nhẹ; không gạch đỏ, không nhãn đếm ngày bị hoãn. Ngoài màn và tab Lưu trữ, việc ở Drift hiện nhãn "Lưu trữ · <ngăn>" (#13).
 Truy về: NT-VIEC-19
 
 ## 6. Truy vết checklist → FR

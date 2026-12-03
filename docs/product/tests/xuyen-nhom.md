@@ -137,7 +137,7 @@ Một tuần ISO đi qua việc dở, trôi vào Drift, mục tiêu và Weekly S
 
 | | |
 |---|---|
-| Truy về | CLD-09, CLD-10, FR-DRIFT-03, FR-DRIFT-26, FR-DRIFT-27, FR-DRIFT-28, FR-DRIFT-30, FR-DRIFT-31, FR-DRIFT-32. FR: chờ #14, #15, #18, #21 |
+| Truy về | CLD-09, CLD-10, FR-DRIFT-03, FR-DRIFT-26, FR-DRIFT-27, FR-DRIFT-28, FR-DRIFT-30, FR-DRIFT-31, FR-DRIFT-32. FR: chờ #39, #15, #18, #21 |
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
@@ -149,15 +149,16 @@ Một tuần ISO đi qua việc dở, trôi vào Drift, mục tiêu và Weekly S
 | 1 | Đồng hồ tới 08:00 các ngày T3, T4, T5. Không đụng vào A, B, C | Mỗi ngày: A ở Cần xử lý. B ở Cần xử lý, từ 17:00 T3 là quá hạn. Mỗi ngày có đúng một instance C trong danh sách hôm nay; instance của ngày trước thành lần bỏ lỡ |
 | 2 | Đồng hồ tới T6 11/12/2026 04:00 | A đã trôi vào ngăn Nháp của Drift (đủ 4 ngày T2–T5); nhật ký của A có một dòng "Trôi vào Lưu trữ" lúc 11/12 04:00. Không có thông báo. B vẫn ở Cần xử lý. Không instance nào của C vào Drift |
 | 3 | Xong M1 | M ở trạng thái Đang thực hiện |
-| 4 | Xong M2 | M ở trạng thái Hoàn thành; M không còn ở cột mục tiêu của Hôm nay |
-| 5 | Đồng hồ tới giờ nhắc cuối tuần | Có nhắc cuối tuần. Bấm vào thì mở Hôm nay, tab Agent mở sẵn nút bắt đầu Weekly Settle |
-| 6 | Bắt đầu Weekly Settle | Tóm tắt tính trên tuần 07/12–13/12 (ISO 2026-W50), tính cả T7 và CN. Số liệu có cả kế hoạch lẫn thực tế |
-| 7 | Tới bước Keep / Let go: Let go D. Tới bước xếp Nháp vào ngăn: agent đề xuất A vào ngăn 1–2 tuần tới, duyệt | Bước Keep / Let go chỉ hỏi D, không hỏi A vì A ở Nháp. D ở thùng rác, trạng thái Đã xoá. A ở ngăn 1–2 tuần tới |
-| 8 | Đi hết các bước còn lại (suy ngẫm, điểm lại mục tiêu, giữ chỗ mốc đời sống tuần sau) | Có đúng một bản ghi theo tuần cho 2026-W50 (nội dung chờ #18) |
-| 9 | Chạy Weekly Settle lần nữa trong cùng tuần | Vẫn chỉ có một bản ghi theo tuần cho 2026-W50 (cách xử lý lần chạy thứ hai chờ #18) |
-| 10 | Đồng hồ tới T2 14/12/2026 08:00. Khôi phục D từ thùng rác | D về lại ngăn Một ngày nào đó của Drift, trạng thái trước khi xoá |
+| 4 | Xong M2 | M vẫn ở trạng thái Đang thực hiện: mục tiêu không tự hoàn thành (ADR-0004) |
+| 5 | Mở popup chi tiết M, bấm icon trạng thái | M ở trạng thái Hoàn thành, icon check. M vẫn hiện ở cột mục tiêu của Hôm nay trong ngày làm việc 11/12 |
+| 6 | Đồng hồ tới giờ nhắc cuối tuần | Có nhắc cuối tuần. Bấm vào thì mở Hôm nay, tab Agent mở sẵn nút bắt đầu Weekly Settle |
+| 7 | Bắt đầu Weekly Settle | Tóm tắt tính trên tuần 07/12–13/12 (ISO 2026-W50), tính cả T7 và CN. Số liệu có cả kế hoạch lẫn thực tế |
+| 8 | Tới bước Keep / Let go: Let go D. Tới bước xếp Nháp vào ngăn: agent đề xuất A vào ngăn 1–2 tuần tới, duyệt | Bước Keep / Let go chỉ hỏi D, không hỏi A vì A ở Nháp. D ở thùng rác, trạng thái Đã xoá. A ở ngăn 1–2 tuần tới |
+| 9 | Đi hết các bước còn lại (suy ngẫm, điểm lại mục tiêu, giữ chỗ mốc đời sống tuần sau) | Có đúng một bản ghi theo tuần cho 2026-W50 (nội dung chờ #18) |
+| 10 | Chạy Weekly Settle lần nữa trong cùng tuần | Vẫn chỉ có một bản ghi theo tuần cho 2026-W50 (cách xử lý lần chạy thứ hai chờ #18) |
+| 11 | Đồng hồ tới T2 14/12/2026 08:00. Khôi phục D từ thùng rác | D về lại ngăn Một ngày nào đó của Drift, trạng thái trước khi xoá. M không còn ở cột mục tiêu của Hôm nay; ở tab Mục tiêu, tuần 14/12 không có M, bấm ‹ về tuần 07/12 thì thấy card M |
 
-Ghi chú: bước 2 theo định nghĩa **Trôi vào Drift** (#7): hết Thứ Năm chưa xong thì sáng Thứ Sáu đã nằm trong Drift. Bước 7 theo **Keep / Let go** và **Nháp** (#13): việc ở Nháp không bị hỏi Keep / Let go.
+Ghi chú: bước 2 theo định nghĩa **Trôi vào Drift** (#7): hết Thứ Năm chưa xong thì sáng Thứ Sáu đã nằm trong Drift. Bước 8 theo **Keep / Let go** và **Nháp** (#13): việc ở Nháp không bị hỏi Keep / Let go.
 
 #### TC-XN-07 · Weekly Settle ở tuần qua năm mới
 

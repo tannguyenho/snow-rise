@@ -91,7 +91,7 @@ Hai tab là bản gọn của Hôm nay và Lịch, để xếp việc từ Drift
 | Phím N ở màn Lưu trữ | Lưu trữ · Nháp | Cuối Nháp |
 | Nút + của một ngăn | Lưu trữ · <ngăn đó> | Cuối ngăn đó |
 | Cửa sổ Thêm việc nhanh | Lưu trữ · Nháp | Cuối Nháp |
-| Popup chi tiết mục tiêu | Lưu trữ · Nháp, gắn sẵn mục tiêu | Cuối Nháp |
+| Popup chi tiết mục tiêu | Lưu trữ · Nháp, gắn sẵn mục tiêu, channel của mục tiêu (#14) | Cuối Nháp |
 
 Đổi chip Ngày trong popup sang ngăn khác hay sang một ngày thì việc theo chip. Ctrl+Enter giữ chip Ngày, kể cả ngăn (FR-VIEC-05).
 
@@ -162,7 +162,7 @@ Rời Drift thì việc mất ngăn, thời điểm vào ngăn và thời điể
   Ô xong trên dòng việc vẫn bấm được.
 - **Màn Tập trung** không cho chọn việc ở Drift. Dòng việc của việc ở Drift không có nút "Tập trung" (PRD mục 6.1), ở mọi chỗ.
 - **Hạn chót:** việc ở Drift có hạn chót hôm nay hoặc đã qua thì vẫn ở Drift và hiện thêm ở Cần xử lý (#15); chữ hạn chót đổi sang màu nhấn nhẹ khi quá hạn. Không có gì tự xảy ra.
-- **Ngoài Lưu trữ** (Tìm kiếm, Chi tiết mục tiêu, Cần xử lý), dòng việc hiện nhãn "Lưu trữ · <ngăn>" thay cho ngày dự định (FR-VIEC-69).
+- **Ngoài Lưu trữ** (Tìm kiếm, Cần xử lý), dòng việc hiện nhãn "Lưu trữ · <ngăn>" thay cho ngày dự định (FR-VIEC-69). Popup chi tiết mục tiêu và card ở tab Mục tiêu chỉ hiện tên ngăn (#14).
 
 ### 3.10 Trôi vào Drift
 

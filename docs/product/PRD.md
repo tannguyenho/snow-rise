@@ -109,12 +109,16 @@ Dòng không ghi mức là **bắt buộc**.
 **3. Mục tiêu** ([`features/muc-tieu.md`](features/muc-tieu.md))
 
 - Mục tiêu có thể kéo dài nhiều tuần. Một việc gắn với không hoặc một mục tiêu. Luôn xem được danh sách việc của một mục tiêu.
-- Ba trạng thái: Mới tạo; Đang thực hiện (khi có việc đầu tiên được thêm vào); Hoàn thành (khi người dùng bấm, hoặc khi mọi việc đã xong). Thêm việc mới vào mục tiêu đã hoàn thành thì mục tiêu quay lại Đang thực hiện.
-- Mục tiêu đã hoàn thành không hiện ở màn Hôm nay.
+- Mục tiêu có tiêu đề, channel (việc của nó có thể thuộc channel khác), tuần bắt đầu (Tuần này, Tuần sau, Tháng sau) và ghi chú. Không có hạn chót hay ngày đích ([ADR-0004](../adr/0004-muc-tieu-hoan-thanh-bang-tay-theo-tuan.md)).
+- Tổng Kế hoạch và Thực tế của mục tiêu cộng từ các việc của nó. Popup chi tiết có thêm Thực tế theo từng ngày từ Thứ Hai tới Chủ Nhật. Không có số đếm việc hay thanh tiến độ.
+- Ba trạng thái: Mới tạo; Đang thực hiện (khi có việc đầu tiên); Hoàn thành (**chỉ khi người dùng bấm**, kể cả khi còn việc chưa xong). Bấm lại thì mục tiêu mở lại. Gắn một việc vào mục tiêu đã hoàn thành thì mục tiêu tự mở lại, trừ lần lặp do series tự sinh (#14).
+- Mục tiêu hiện ở màn Hôm nay từ tuần bắt đầu. Mục tiêu đã hoàn thành chỉ còn hiện ở Hôm nay trong ngày nó được hoàn thành.
+- Tab Mục tiêu xem theo tuần, mỗi mục tiêu là một card có việc của nó. Kéo việc vào mục tiêu để gắn, kéo để sắp thứ tự mục tiêu và việc trong mục tiêu.
+- Từ card, tạo được một việc nhắc lên kế hoạch cho mục tiêu vào một ngày đã chọn.
 
 **4. Hôm nay** ([`features/hom-nay.md`](features/hom-nay.md))
 
-- Cột mục tiêu bên trái.
+- Cột mục tiêu bên trái: chỉ icon trạng thái và tiêu đề (#14).
 - Danh sách việc hôm nay, sắp xếp được. Instance của hôm nay vào thẳng danh sách.
 - Khu Cần xử lý ở đầu: việc dở, và việc chưa xong có hạn chót hôm nay hoặc đã qua mà chưa xếp vào hôm nay. Người dùng đưa từng việc hoặc tất cả vào hôm nay, dời sang ngày khác, hoặc cho vào Drift.
 - Thanh bên với các tab Lịch, Mục tiêu, Lưu trữ, Tìm kiếm, Agent (xem [mục 5](#5-kiến-trúc-thông-tin)).
@@ -145,6 +149,7 @@ Dòng không ghi mức là **bắt buộc**.
   - **Snow Path:** với từng việc chưa xong, thẻ đề xuất dời sang một ngày (có thể kèm giờ, khi đó tạo timebox) hoặc cho vào Drift. Nút **Let it snow** áp dụng toàn bộ một lần, Hoàn tác được. Không có trạng thái "ngày đã khép".
   - **Weekly Settle:** tóm tắt tuần, suy ngẫm, dọn Drift bằng **Keep** hoặc **Let go** (chỉ việc ở các ngăn ngoài Nháp, #13), xếp Nháp vào ngăn theo đề xuất của agent (bỏ qua được), điểm lại mục tiêu, giữ chỗ mốc đời sống của tuần sau.
 - Agent tạo việc và đề xuất kế hoạch ngày; người dùng duyệt rồi app mới áp dụng.
+- Mục tiêu: agent đọc được mục tiêu, tạo mục tiêu và gắn việc qua thẻ duyệt. Agent chỉ đánh dấu xong hoặc mở lại mục tiêu khi người dùng yêu cầu (#14).
 - Chỉ hỗ trợ Claude Code. Harness nằm trong app (không phát hành plugin) và chạy trong thư mục riêng của app.
 - *Nên có:* hiện skills.
 
@@ -213,13 +218,15 @@ Dòng không ghi mức là **bắt buộc**.
 
   - Tab **Agent** ẩn khi chưa cài hoặc chưa đăng nhập Claude Code.
   - Hôm nay có thành tab ở thanh bên của Bảng và Lịch hay không: chờ #15, #16.
+  - **Ngoại lệ có chủ đích** (#14, [ADR-0004](../adr/0004-muc-tieu-hoan-thanh-bang-tay-theo-tuan.md)): Hôm nay có cả cột mục tiêu lẫn tab Mục tiêu. Cột chỉ hiện tên và trạng thái, còn tab hiện card có việc và thời gian, nên hai chỗ không lặp nhau.
 - Thanh bên thu gọn được thành một dải icon tab, mặc định mở. Trạng thái đóng/mở là cài đặt của máy. Quy tắc cho cửa sổ hẹp do design chốt.
 - Mục tiêu không có màn riêng: nó là một tab trong thanh bên của Hôm nay, Bảng, Lịch và Lưu trữ.
 
 ### 5.2 Popup
 
-- Thêm việc, chi tiết việc và chi tiết mục tiêu đều mở bằng popup.
-- Popup được chồng lên nhau, ví dụ bấm một việc trong popup chi tiết mục tiêu thì mở popup chi tiết việc ở trên. Popup trên cùng phải đóng thì mới dùng tiếp được popup bên dưới.
+- Thêm việc, chi tiết việc, thêm mục tiêu và chi tiết mục tiêu đều mở bằng popup.
+- **Việc ↔ mục tiêu thay chỗ nhau** ([ADR-0005](../adr/0005-popup-viec-va-muc-tieu-thay-cho-nhau.md)): bấm một việc trong popup chi tiết mục tiêu thì popup Chi tiết việc thay chỗ, và ngược lại. Nút lùi của chuột hoặc Alt+← quay về popup trước; ở popup đầu tiên thì đóng popup. Esc đóng hẳn. Không có nút quay lại trên giao diện; chuỗi popup chỉ nằm trong bộ nhớ.
+- Popup Thêm việc và Quản lý channel chồng lên trên popup đang mở. Popup trên cùng phải đóng thì mới dùng tiếp được popup bên dưới.
 
 ### 5.3 Tập trung và widget nổi
 
@@ -254,7 +261,7 @@ Dialog xác nhận, menu và toast không liệt kê ở đây; chúng nằm tro
 | Màn | Mục đích | Nội dung chính | Trạng thái | Vào / ra |
 |---|---|---|---|---|
 | Onboarding | Thiết lập lần đầu | Có bước giới thiệu agent, bỏ qua được. Còn lại chờ #22 | Chờ #22 | **Vào:** lần mở app đầu tiên. **Ra:** Hôm nay |
-| Hôm nay | Màn chính của ngày | Cột mục tiêu bên trái (chỉ mục tiêu chưa hoàn thành), khu Cần xử lý, danh sách việc hôm nay sắp xếp được (gồm instance của hôm nay), thanh bên | Có việc; danh sách hôm nay trống; Cần xử lý trống; chưa có mục tiêu nào. Chi tiết chờ #15 | **Vào:** mở app, thanh trái, sau onboarding, toast nhắc, thoát Tập trung. **Ra:** các mục của thanh trái, popup thêm việc, chi tiết việc, chi tiết mục tiêu |
+| Hôm nay | Màn chính của ngày | Cột mục tiêu bên trái (icon trạng thái và tiêu đề; mục tiêu đã tới tuần bắt đầu, chưa hoàn thành hoặc hoàn thành hôm nay; nút "+ Mục tiêu"; bấm thì mở popup chi tiết, không check tại cột, #14), khu Cần xử lý, danh sách việc hôm nay sắp xếp được (gồm instance của hôm nay), thanh bên | Có việc; danh sách hôm nay trống; Cần xử lý trống; chưa có mục tiêu nào. Chi tiết chờ #15 | **Vào:** mở app, thanh trái, sau onboarding, toast nhắc, thoát Tập trung. **Ra:** các mục của thanh trái, popup thêm việc, chi tiết việc, chi tiết mục tiêu |
 | Bảng | Xếp việc trên nhiều ngày | Danh sách dọc nhiều ngày, kiểu xem tuần, thanh bên | Chờ #16 | **Vào:** thanh trái, thoát Tập trung. **Ra:** các mục của thanh trái, popup việc |
 | Lịch | Xếp việc theo giờ | Kiểu xem 1 ngày, các ngày làm việc trong tuần, tuần, tháng; timebox; sự kiện Google Calendar; thanh bên (không có tab Lịch) | Chưa kết nối Google Calendar; đã kết nối; lỗi kết nối. Chi tiết chờ #16, #19 | **Vào:** thanh trái, thoát Tập trung. **Ra:** các mục của thanh trái, popup việc |
 | Lưu trữ | Giữ và sắp việc chưa xếp ngày (Drift) | Sáu ngăn (Nháp, 1–2 tuần tới, Tháng tới, Quý tới, Năm tới, Một ngày nào đó) luôn hiện đủ, thu gọn được; nút "+ Thêm việc" ở đầu màn và nút + của từng ngăn; lọc channel và Priority; kéo đổi chỗ và đổi ngăn; thanh bên. Không có số đếm | Có việc; Drift trống; ngăn trống; đang lọc (hiện "Đang lọc · Bỏ lọc"); lọc không ra việc nào. Chi tiết: #13 | **Vào:** thanh trái, Ctrl+5. **Ra:** các mục của thanh trái, popup thêm việc, chi tiết việc; kéo việc vào tab Hôm nay hoặc Lịch |
@@ -268,7 +275,7 @@ Dialog xác nhận, menu và toast không liệt kê ở đây; chúng nằm tro
 |---|---|---|---|---|
 | Hôm nay | Xếp việc vào một ngày từ màn Lưu trữ | Danh sách việc của một ngày, mặc định hôm nay; nút ‹ › và ô chọn ngày; thả việc vào thì việc có ngày đó, đúng chỗ thả. Ngày đã qua không nhận việc thả vào | Có việc; ngày trống; đang xem ngày khác hôm nay. Chi tiết: #13; Bảng và Lịch có tab này không: chờ #15, #16 | **Vào:** thanh bên ở Lưu trữ. **Ra:** popup việc |
 | Lịch | Thấy giờ trong ngày cạnh danh sách việc | Lịch một ngày, mặc định hôm nay; ở màn Lưu trữ có nút ‹ › và ô chọn ngày, thả việc vào một giờ thì tạo timebox (#13). Còn lại chờ #15, #16 | Chờ #15, #16 | **Vào:** thanh bên ở Hôm nay, Bảng, Lưu trữ. **Ra:** popup việc |
-| Mục tiêu | Quản lý mục tiêu | Mọi mục tiêu, kể cả đã hoàn thành; tạo mục tiêu | Có mục tiêu; chưa có mục tiêu. Chi tiết chờ #14 | **Vào:** thanh bên. **Ra:** popup chi tiết mục tiêu |
+| Mục tiêu | Theo đuổi mục tiêu theo tuần | Thanh "‹ tuần ›", mặc định tuần hiện tại. Mỗi mục tiêu của tuần là một card: check mục tiêu, tiêu đề, tổng Kế hoạch / Thực tế; việc chưa xong và việc xong trong tuần đó (mờ, ở dưới), check được. Hover card hiện icon lịch để tạo việc nhắc lên kế hoạch. Kéo việc vào card để gắn; kéo sắp thứ tự. Nút "+ Mục tiêu" ở cuối (ẩn ở tuần đã qua). Chi tiết: #14, [ADR-0004](../adr/0004-muc-tieu-hoan-thanh-bang-tay-theo-tuan.md) | Có mục tiêu; tuần chưa có mục tiêu; đang xem tuần khác tuần hiện tại; danh sách việc dài (tải dần khi cuộn) | **Vào:** thanh bên ở Hôm nay, Bảng, Lịch, Lưu trữ. **Ra:** popup chi tiết mục tiêu, chi tiết việc, Thêm mục tiêu; kéo việc ra vùng chính |
 | Lưu trữ (Drift) | Kéo việc chưa xếp ngày vào một ngày | Bản gọn của màn Lưu trữ: sáu ngăn thu gọn được, bộ lọc, nút "+ Thêm việc", nút + của ngăn, kéo đổi chỗ. Trạng thái thu gọn và bộ lọc dùng chung với màn Lưu trữ | Như màn Lưu trữ. Chi tiết: #13 | **Vào:** thanh bên ở Hôm nay, Bảng, Lịch. **Ra:** popup chi tiết việc; kéo việc vào vùng chính |
 | Tìm kiếm | Tìm việc | Ô tìm theo tiêu đề (không phân biệt hoa thường và dấu); lọc channel, ưu tiên, ngày; nút "Ẩn việc đã xong"; tối đa 50 kết quả | Chưa gõ, chưa lọc; có kết quả; không có kết quả | **Vào:** thanh bên, Ctrl+F. **Ra:** popup chi tiết việc |
 | Agent | Lập kế hoạch cùng agent | Khung chat, nút bắt đầu từng nhịp, thẻ duyệt, nút nhỏ hiện quota và context window | Ẩn (chưa cài hoặc chưa đăng nhập Claude Code); sẵn sàng; đang chạy; mất đăng nhập khi đang dùng (tab vẫn hiện, báo lỗi kèm hướng dẫn). Chi tiết chờ #18 | **Vào:** thanh bên, toast nhắc nhịp. **Ra:** áp dụng thẻ, Hoàn tác |
@@ -278,10 +285,11 @@ Dialog xác nhận, menu và toast không liệt kê ở đây; chúng nằm tro
 | Popup | Mục đích | Nội dung chính | Trạng thái | Vào / ra |
 |---|---|---|---|---|
 | Thêm việc | Tạo một việc thật nhanh | Tiêu đề lớn; chip Ngày, Kế hoạch, Channel, Mục tiêu, Ưu tiên. Không có hạn chót, ghi chú, subtask, lặp lại hay menu ⋯. Giống nhau ở mọi chỗ, chỉ giá trị mặc định đổi theo chỗ bấm | Trống; đang gõ; hỏi "Bỏ việc đang viết?" | **Vào:** nút thêm việc ở các màn và tab, nút + của từng ngăn ở Lưu trữ, phím N, cửa sổ Thêm việc nhanh. **Ra:** Enter lưu rồi đóng; Ctrl+Enter lưu rồi thêm tiếp; Esc huỷ |
-| Chi tiết việc | Xem và sửa một việc | **Header:** channel, priority, cụm ngày dự định (kèm giờ timebox) và hạn chót, nút + Subtask, menu ⋯ (Lặp lại, Đặt mục tiêu, Nhân bản, Chuyển vào thùng rác), nút đóng. **Body:** dòng mục tiêu và dòng lặp (ẩn khi không có), ô xong và tiêu đề, nút Bắt đầu, Kế hoạch và Thực tế (`--:--` khi chưa có bản ghi), subtask, ghi chú, lịch sử chỉnh sửa. Tự lưu từng trường | Đã xếp; Drift (không có Bắt đầu và Thực tế, chip Ngày hiện "Lưu trữ · <ngăn>", #13); Hoàn thành; một lần lặp; đang cài đặt lặp; chỉ đọc (trong thùng rác) | **Vào:** bấm một việc ở mọi màn, tab, kết quả tìm kiếm, Thùng rác và popup chi tiết mục tiêu. **Ra:** đóng; Bắt đầu mở màn Tập trung; bấm dòng mục tiêu mở popup chi tiết mục tiêu ở trên |
+| Chi tiết việc | Xem và sửa một việc | **Header:** channel, priority, cụm ngày dự định (kèm giờ timebox) và hạn chót, nút + Subtask, menu ⋯ (Lặp lại, Đặt mục tiêu, Nhân bản, Chuyển vào thùng rác), nút đóng. **Body:** dòng mục tiêu và dòng lặp (ẩn khi không có), ô xong và tiêu đề, nút Bắt đầu, Kế hoạch và Thực tế (`--:--` khi chưa có bản ghi), subtask, ghi chú, lịch sử chỉnh sửa. Tự lưu từng trường | Đã xếp; Drift (không có Bắt đầu và Thực tế, chip Ngày hiện "Lưu trữ · <ngăn>", #13); Hoàn thành; một lần lặp; đang cài đặt lặp; chỉ đọc (trong thùng rác) | **Vào:** bấm một việc ở mọi màn, tab, kết quả tìm kiếm, Thùng rác và popup chi tiết mục tiêu. **Ra:** đóng; Bắt đầu mở màn Tập trung; bấm dòng mục tiêu thì popup chi tiết mục tiêu thay chỗ (ADR-0005) |
 | Quản lý channel | Thêm và sửa channel | Danh sách channel: thêm, đổi tên, đổi loại, kéo sắp thứ tự, xoá (chọn channel nhận việc) | Có channel; chỉ còn một channel (không xoá được); đang chọn channel nhận việc | **Vào:** dropdown channel trong popup việc, Cài đặt. **Ra:** đóng |
 | Bảng phím tắt | Xem phím tắt trong app | Danh sách phím tắt theo nhóm; ghi chú phím một chữ không chạy khi đang gõ | Một trạng thái | **Vào:** phím ?. **Ra:** Esc |
-| Chi tiết mục tiêu | Xem mục tiêu và việc của nó | Tên, trạng thái, danh sách việc của mục tiêu | Mới tạo; Đang thực hiện; Hoàn thành. Chi tiết chờ #14 | **Vào:** cột mục tiêu ở Hôm nay, tab Mục tiêu. **Ra:** đóng; bấm một việc thì mở popup chi tiết việc ở trên |
+| Thêm mục tiêu | Tạo một mục tiêu thật nhanh | Tiêu đề lớn và chip Channel (tự chọn theo tiêu đề). Tuần bắt đầu mặc định là tuần này, hoặc tuần đang xem ở tab nếu là tuần tương lai | Trống; đang gõ | **Vào:** nút "+ Mục tiêu" ở cột mục tiêu của Hôm nay và ở tab Mục tiêu. **Ra:** Enter lưu rồi đóng; Ctrl+Enter lưu rồi thêm tiếp; Esc huỷ |
+| Chi tiết mục tiêu | Xem và sửa mục tiêu và việc của nó | **Header:** channel, Bắt đầu (Tuần này / Tuần sau / Tháng sau), icon lịch (việc nhắc lên kế hoạch), menu ⋯ (Xoá mục tiêu), nút đóng. **Body:** icon trạng thái (bấm để hoàn thành hoặc mở lại), tiêu đề, tổng Kế hoạch, tổng Thực tế; danh sách việc một dòng (check, tiêu đề, ngày hoặc ngăn, Kế hoạch, Thực tế), kéo sắp được, việc đã xong mờ ở dưới; nút "+ Thêm việc" (ẩn khi Hoàn thành); ghi chú. **Footer:** Thứ Hai–Chủ Nhật, Thực tế của từng ngày, ‹ › hiện khi hover. Tự lưu từng trường. Chi tiết: #14 | Mới tạo; Đang thực hiện; Hoàn thành; chưa có việc | **Vào:** cột mục tiêu ở Hôm nay, tab Mục tiêu, dòng mục tiêu trong Chi tiết việc. **Ra:** đóng; bấm một việc thì popup chi tiết việc thay chỗ, nút lùi quay lại (ADR-0005); "+ Thêm việc" chồng popup Thêm việc |
 
 ### 6.4 Thẻ
 

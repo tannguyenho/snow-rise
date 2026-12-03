@@ -65,7 +65,7 @@ Concept chạy qua các nhịp của ngày và tuần. Ở bản 1.0, ba nhịp 
 
 ### 4.2 Hôm nay (trong ngày)
 - Màn chính của ngày: mục tiêu chưa hoàn thành, danh sách việc hôm nay, và một thanh bên có các tab Lịch, Mục tiêu, Lưu trữ (Drift), Tìm kiếm, Agent. Thanh bên của mỗi màn hiện bản gọn của các màn khác, không lặp lại màn đang mở.
-- Mục tiêu đã hoàn thành không hiện ở màn Hôm nay.
+- Mục tiêu chỉ hoàn thành khi người dùng tự bấm; mục tiêu đã hoàn thành chỉ còn hiện ở màn Hôm nay trong ngày nó được hoàn thành. Tab Mục tiêu xem theo tuần, mỗi mục tiêu là một card có việc và thời gian kế hoạch, thực tế.
 - **Sau 1.0:**
   - **Sun Arc:** cả ngày vẽ thành đường đi của mặt trời từ 6:00 đến 22:00, các khối việc nằm trên cung, việc đời sống phía hoàng hôn, mặt trời di chuyển theo giờ thật.
   - **Sức chứa và quá tải:** thanh sức chứa (mặc định 6 giờ); khi tổng giờ làm vượt ngưỡng (prototype dùng 7 giờ), app hỏi một câu duy nhất: **"Việc nào có thể chờ?"** và người dùng có thể cho một việc trôi sang Drift.

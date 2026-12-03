@@ -2,6 +2,14 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-03 · Flow nhóm Mục tiêu (#14)
+
+- Mục tiêu có tiêu đề, channel, tuần bắt đầu (Tuần này, Tuần sau, Tháng sau) và ghi chú; không có hạn chót hay ngày đích. Tổng Kế hoạch và Thực tế cộng từ việc; không có số đếm hay thanh tiến độ.
+- Chỉ người dùng mới hoàn thành mục tiêu, kể cả khi còn việc chưa xong; không tự hoàn thành, không có toast. Gắn việc vào mục tiêu đã hoàn thành thì mục tiêu mở lại, trừ lần lặp do series tự sinh. ADR-0004.
+- Cột mục tiêu ở Hôm nay chỉ có icon trạng thái và tiêu đề; giữ cả tab Mục tiêu như một ngoại lệ có chủ đích của nguyên tắc thanh bên. Tab xem theo tuần, mỗi mục tiêu là một card; kéo việc vào để gắn; icon lịch tạo việc nhắc lên kế hoạch.
+- Popup việc và mục tiêu thay chỗ nhau, quay lại bằng nút lùi của chuột hoặc Alt+←. ADR-0005.
+- Sửa FR-VIEC-04, 16, 63, 69 và bảng phím; TC-VIEC-02, 15, 71; TC-XN-06. Glossary thêm **Tuần bắt đầu**, sửa Mục tiêu và Thời gian thực tế. Ticket viết `features/muc-tieu.md` và `tests/muc-tieu.md`: #39.
+
 ## 2026-12-03 · ADR nhóm Việc (#12, #31)
 
 - Thêm ADR-0010: series sinh trước lần thật trong 14 ngày, không sinh bù, không có điều kiện kết thúc, series đã dừng không bật lại.

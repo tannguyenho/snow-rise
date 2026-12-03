@@ -1,6 +1,6 @@
 # Test case nhóm Drift
 
-Cập nhật: 03/12/2026 · Trạng thái: bản nháp, chờ duyệt (#35)
+Cập nhật: 04/12/2026 · Trạng thái: bản nháp, chờ duyệt (#35), sửa theo #15
 
 Test case cho [`features/drift.md`](../features/drift.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Test case không ghi đồng hồ thì dùng "Đồng hồ: T3 08/12/2026 09:00". Lịch làm việc mặc định T2–T6, mốc đầu ngày 04:00.
 
@@ -264,12 +264,13 @@ Việc vào Nháp, trừ khi người dùng tự chọn ngăn.
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | MAU-TRONG |
-| Dữ liệu | "Đọc tài liệu Tauri" ở 1–2 tuần tới. Việc K1, K2 xếp T5 10/12 chưa xong, K3 xếp T5 10/12 đã xong |
+| Dữ liệu | "Đọc tài liệu Tauri" ở 1–2 tuần tới. Việc K1, K2 xếp T5 10/12 chưa xong, K3 xếp T5 10/12 đã xong. Việc H xếp 08/12 chưa xong. Việc dở V0 xếp T2 07/12, chưa xong |
+| Ghi chú | Xem hôm nay thì tab Hôm nay hiện đúng danh sách hôm nay, kể cả việc hiện ké (#15, ADR-0015) |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Ở màn Lưu trữ, mở tab Hôm nay | Tab hiện ngày 08/12 |
-| 2 | Bấm › hai lần | Tab hiện 10/12 với K1, K2, rồi K3 trong nhóm đã xong |
+| 1 | Ở màn Lưu trữ, mở tab Hôm nay | Tab hiện ngày 08/12, đúng danh sách hôm nay như màn Hôm nay: V0 hiện ké ở đầu nhóm chưa xong, rồi H |
+| 2 | Bấm › hai lần | Tab hiện 10/12 với K1, K2, rồi K3 trong nhóm đã xong. Không có V0 |
 | 3 | Kéo "Đọc tài liệu Tauri" thả giữa K1 và K2 | Việc xếp 10/12, thứ tự K1, "Đọc tài liệu Tauri", K2, K3. Việc không còn ở Lưu trữ. Có toast Hoàn tác |
 | 4 | Xem nhật ký của việc | Có dòng ra khỏi Drift, sang 10/12 |
 | 5 | Bấm Hoàn tác trên toast | Việc về 1–2 tuần tới, đúng vị trí cũ |
@@ -283,13 +284,13 @@ Việc vào Nháp, trừ khi người dùng tự chọn ngăn.
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | MAU-TRONG |
-| Dữ liệu | R "Viết đề xuất" ở Nháp, Kế hoạch 1g30. S "Gọi ngân hàng" ở Nháp, Kế hoạch trống |
+| Dữ liệu | R "Viết đề xuất" ở Nháp, Kế hoạch 1g30. S "Gọi ngân hàng" ở Nháp, Kế hoạch mặc định 30p |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Ở màn Lưu trữ, mở tab Lịch, bấm › | Tab Lịch hiện 09/12 |
 | 2 | Kéo R thả vào 14:00 | R xếp 09/12, có timebox 14:00–15:30. Kế hoạch vẫn 1g30 |
-| 3 | Kéo S thả vào 16:00 | S xếp 09/12, timebox 16:00–16:30. Kế hoạch vẫn trống |
+| 3 | Kéo S thả vào 16:00 | S xếp 09/12, timebox 16:00–16:30. Kế hoạch vẫn 30p |
 | 4 | Mở tab Hôm nay | Tab cũng đang hiện 09/12, có R và S |
 
 #### TC-DRIFT-17 · Ngày đã qua không nhận việc; quay lại màn thì về hôm nay
@@ -354,7 +355,7 @@ Việc vào Nháp, trừ khi người dùng tự chọn ngăn.
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
-| Tiền điều kiện | MAU-TRONG, thêm channel "Dự án cá nhân" (việc đời sống) |
+| Tiền điều kiện | MAU-TRONG, thêm channel "Dự án cá nhân" |
 | Dữ liệu | Ở Nháp: L1 (Công việc, Gấp), L2 (Cá nhân, Cao), L3 (Công việc, Thấp). Ở Tháng tới: L4 (Dự án cá nhân, Gấp). Ở Năm tới: L5 (Cá nhân, Trung bình) |
 
 | # | Bước | Kết quả mong đợi |
@@ -474,7 +475,7 @@ Việc vào Nháp, trừ khi người dùng tự chọn ngăn.
 
 | | |
 |---|---|
-| Truy về | FR-DRIFT-25 |
+| Truy về | FR-DRIFT-17, FR-DRIFT-25 |
 | Dạng | Chính |
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
@@ -483,9 +484,15 @@ Việc vào Nháp, trừ khi người dùng tự chọn ngăn.
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Mở Hôm nay | Cần xử lý có Z1 và Z2, không có Z3. Z2 có chữ hạn chót màu nhấn nhẹ |
-| 2 | Mở màn Lưu trữ | Z1 vẫn ở Tháng tới, Z2 ở Năm tới, đúng vị trí. Z2 có chữ hạn chót màu nhấn nhẹ |
-| 3 | Đồng hồ tới T4 09/12/2026 04:00 | Z1 quá hạn, vẫn ở Tháng tới. Không có thay đổi nào khác của Z1, Z2, Z3 |
+| 1 | Mở Hôm nay | Z1 và Z2 hiện ké ở đầu nhóm chưa xong, không có Z3. Z1 có "Hạn hôm nay", không có màu nhấn; Z2 có tag "Quá hạn". Cả hai có nhãn "Lưu trữ · <ngăn>" và không có nút Tập trung |
+| 2 | Mở màn Lưu trữ | Z1 vẫn ở Tháng tới, Z2 ở Năm tới, đúng vị trí. Z2 có tag "Quá hạn". Z3 ở Nháp có `Hạn 18/12`, không có màu nhấn |
+| 3 | Đồng hồ tới T4 09/12/2026 04:00 | Z1 quá hạn, vẫn ở Tháng tới, vẫn hiện ké ở Hôm nay, có tag "Quá hạn". Không có thay đổi nào khác của Z1, Z2, Z3 |
+| 4 | Ở Hôm nay, kéo Z2 sang một chỗ khác trong nhóm chưa xong | Z2 xếp vào hôm nay: ngày dự định 09/12, không còn ở Năm tới, vẫn có tag "Quá hạn". Không có toast. Z1 vẫn ở Tháng tới |
+| 5 | Mở chi tiết Z2, xem nhật ký | Có dòng "Xếp vào hôm nay" |
+| 6 | Esc. Ctrl+Z | Z2 về Năm tới, đúng vị trí cũ, lại hiện ké ở đầu nhóm chưa xong |
+| 7 | Hover dòng Z1 | Không có ▶, không có ô Thực tế |
+| 8 | Bấm Kế hoạch trên dòng Z1, chọn 1g | Z1 có Kế hoạch 1g, xếp vào hôm nay: ngày dự định 09/12, không còn ở Tháng tới. Không có toast |
+| 9 | Chọn Z2, bấm T | Z2 xếp 09/12, không còn ở Năm tới; có toast Hoàn tác; Z2 giữ nguyên vị trí trong danh sách |
 
 ## 8. Trôi vào Drift
 
@@ -767,7 +774,7 @@ Agent giả (khuôn mục 10). Thẻ và luồng nhịp do #18 chốt; test case
 | FR-DRIFT-14 | TC-DRIFT-02, TC-DRIFT-13, TC-DRIFT-14 |
 | FR-DRIFT-15 | TC-DRIFT-13, TC-DRIFT-14 |
 | FR-DRIFT-16 | TC-DRIFT-07 |
-| FR-DRIFT-17 | TC-DRIFT-15, TC-DRIFT-18, TC-DRIFT-19 |
+| FR-DRIFT-17 | TC-DRIFT-15, TC-DRIFT-18, TC-DRIFT-19, TC-DRIFT-27 |
 | FR-DRIFT-18 | TC-DRIFT-20, TC-DRIFT-22 |
 | FR-DRIFT-19 | TC-DRIFT-20, TC-DRIFT-21 |
 | FR-DRIFT-20 | TC-DRIFT-22 |

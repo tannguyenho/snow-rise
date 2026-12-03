@@ -1,6 +1,6 @@
 # Khuôn test case
 
-Cập nhật: 02/12/2026 · Trạng thái: bản nháp, chờ duyệt (#10)
+Cập nhật: 04/12/2026 · Trạng thái: bản nháp, chờ duyệt (#10), sửa theo #15
 
 File này quy định cách viết test case cho Snow Rise 1.0. Mọi file trong `tests/` theo khuôn này. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md), mã yêu cầu theo [SRS mục 1.2](../SRS.md#12-quy-ước-mã).
 
@@ -59,7 +59,7 @@ Mức Bắt buộc hay Nên có không ghi lại ở test case, mà suy ra từ 
 |---|---|---|
 | **Unit** | Logic nghiệp vụ Rust thuần (CLD-06), đồng hồ giả | Ngày làm việc, số ngày bị hoãn, trôi vào Drift, sinh instance, tuần ISO |
 | **Tích hợp** | Tầng repository với SQLite thật, migration, xuất/nhập | Idempotent khi chạy lại (CLD-09), purge thùng rác, nhập file schema mới hơn |
-| **Giao diện** | Tự động hoá trên cửa sổ app thật, đồng hồ giả, agent giả | Trọn một ngày, Cần xử lý, Let it snow, Hoàn tác |
+| **Giao diện** | Tự động hoá trên cửa sổ app thật, đồng hồ giả, agent giả | Trọn một ngày, danh sách hôm nay, Let it snow, Hoàn tác |
 | **Thủ công** | Phần cần Windows thật hoặc mắt người | Toast, khay, phím tắt toàn cục, tự khởi động, Mica, installer, đo hiệu năng, trình đọc màn hình |
 
 Quy tắc chọn:
@@ -93,8 +93,8 @@ Test case không ghi gì thì hiểu theo bảng này.
 - Mỗi bước là một thao tác của người dùng hoặc một lần đồng hồ chạy tới. Mỗi bước có kết quả mong đợi riêng, kiểm được bằng mắt hoặc bằng dữ liệu.
 - Kết quả mong đợi nói trạng thái sau thao tác: việc nằm ở đâu, ở trạng thái nào, ngày dự định là ngày nào, nhật ký ghi gì, bản ghi nào được tạo hay không được tạo. Không viết "hoạt động đúng" hay "hiện hợp lý".
 - Ghi cả điều **không** được xảy ra khi đó là điểm mấu chốt, ví dụ "không có thông báo", "dữ liệu chưa đổi trước khi duyệt thẻ", "không sinh instance thứ hai".
-- Gọi thành phần giao diện theo vai trò và tên màn trong PRD (khu Cần xử lý, tab Agent, popup việc), không trích câu chữ trên nút cho tới khi UX writing chốt (#25).
-- Dùng thuật ngữ của glossary: Việc, Drift (trên giao diện là "Lưu trữ"), việc dở, Cần xử lý, trôi vào Drift, instance, lần bỏ lỡ, ngày gốc, timebox.
+- Gọi thành phần giao diện theo vai trò và tên màn trong PRD (danh sách hôm nay, tab Agent, popup việc), không trích câu chữ trên nút cho tới khi UX writing chốt (#25).
+- Dùng thuật ngữ của glossary: Việc, Drift (trên giao diện là "Lưu trữ"), việc dở, danh sách hôm nay, trôi vào Drift, instance, lần bỏ lỡ, ngày gốc, timebox.
 
 ## 8. Truy vết và độ phủ
 
@@ -142,8 +142,8 @@ Bộ dữ liệu mẫu là một file xuất JSON (CLD-13), nạp bằng chính 
 
 | Tên | Nội dung | Dùng cho |
 |---|---|---|
-| **MAU-TRONG** | Hồ sơ vừa xong onboarding: hai channel "Công việc" và "Cá nhân", chưa có việc | Test bắt đầu từ trạng thái sạch |
-| **MAU-TUAN** | Một tuần dùng bình thường trong tuần tham chiếu: 3–4 channel cả hai loại; 2 mục tiêu (một Đang thực hiện, một Hoàn thành); việc ở đủ bốn trạng thái; việc dở; việc có hạn chót; một series hằng ngày và một series hằng tuần; timebox; bản ghi thời gian; việc trong thùng rác | Phần lớn test case |
+| **MAU-TRONG** | Hồ sơ vừa xong onboarding: hai channel "Công việc" (xám, màu đầu bảng) và "Cá nhân" (màu thứ hai của bảng), chưa có việc | Test bắt đầu từ trạng thái sạch |
+| **MAU-TUAN** | Một tuần dùng bình thường trong tuần tham chiếu: 3–4 channel, mỗi channel một màu khác nhau trong bảng 12 màu; 2 mục tiêu (một Đang thực hiện, một Hoàn thành); việc ở đủ bốn trạng thái; việc dở; việc có hạn chót; một series hằng ngày và một series hằng tuần; timebox; bản ghi thời gian; việc trong thùng rác | Phần lớn test case |
 | **MAU-5NAM** | Khoảng 20.000 việc trải trên 5 năm, kèm series, bản ghi thời gian và nhật ký tương ứng; trong đó 1.000 việc ở Drift, rải đủ sáu ngăn | PERF-06, PERF-08 |
 
 Test case cần dữ liệu khác thì ghi "MAU-TUAN, thêm: …" ở Tiền điều kiện. Một bộ dữ liệu mới được dùng ở từ ba test case trở lên thì thêm vào bảng này.

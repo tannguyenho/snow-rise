@@ -23,7 +23,7 @@ Một khoảng thời gian thực tế người dùng đã làm cho một việc
 _Avoid_: TimeEntry (trong văn bản nghiệp vụ), log giờ
 
 **Thời lượng dự kiến**:
-Số giờ người dùng định dành cho một việc khi lập kế hoạch. Nhãn trên giao diện là "Kế hoạch", đi thành cặp với "Thực tế" (chốt 03/12/2026, #12).
+Số giờ người dùng định dành cho một việc khi lập kế hoạch. Nhãn trên giao diện là "Kế hoạch", đi thành cặp với "Thực tế" (chốt 03/12/2026, #12). Mọi việc luôn có thời lượng dự kiến, mặc định 30 phút; việc mới trùng tiêu đề với một việc đã có thì lấy thời lượng dự kiến của việc đó (chốt 04/12/2026, #15, thay quyết định "Kế hoạch có thể trống").
 _Avoid_: estimate, planned time (trong văn bản nghiệp vụ), ước lượng
 
 **Thời gian thực tế**:
@@ -72,12 +72,8 @@ Nhãn của trường này trên giao diện là "Ưu tiên" (chip, tiêu đề 
 _Avoid_: độ ưu tiên; Urgent / Priority / Normal / Low, Khẩn cấp / Bình thường (tên mức trên giao diện)
 
 **Channel**:
-Một mảng trong đời người dùng mà việc thuộc về, ví dụ "Công ty A", "Dự án cá nhân", "Gia đình". Danh sách phẳng, không có tầng trên; mỗi việc thuộc đúng một channel. App tạo sẵn "Công việc" và "Cá nhân" (chốt 02/12/2026). Xoá một channel thì mọi việc của nó chuyển sang channel người dùng chọn; luôn còn ít nhất một channel (chốt 02/12/2026, #12).
-_Avoid_: context, folder, dự án
-
-**Việc làm / Việc đời sống**:
-Hai loại của channel. Loại quyết định màu của việc (việc làm là Alpenglow, việc đời sống là Gold) và phía nào của cân bằng work/life mà việc được tính vào.
-_Avoid_: work / personal, công việc / cá nhân (khi nói về loại; đó là tên hai channel mặc định)
+Một mảng trong đời người dùng mà việc thuộc về, ví dụ "Công ty A", "Dự án cá nhân", "Gia đình". Danh sách phẳng, không có tầng trên; mỗi việc thuộc đúng một channel. App tạo sẵn "Công việc" và "Cá nhân" (chốt 02/12/2026). Xoá một channel thì mọi việc của nó chuyển sang channel người dùng chọn; luôn còn ít nhất một channel (chốt 02/12/2026, #12). Mỗi channel có một màu riêng, chọn từ bảng 12 màu cố định; màu của việc là màu channel của nó. Channel không có loại: bỏ hai loại việc làm / việc đời sống (chốt 04/12/2026, #15, ADR-0016, thay quyết định "màu theo loại channel").
+_Avoid_: context, folder, dự án; loại channel, việc làm / việc đời sống (đã bỏ)
 
 **Mục tiêu**:
 Điều người dùng muốn đạt được, gom các việc phục vụ nó; có thể kéo dài nhiều tuần. Mỗi mục tiêu thuộc đúng một channel; việc của nó có thể thuộc channel khác. Một việc gắn với không hoặc một mục tiêu, và người dùng luôn xem được danh sách việc của một mục tiêu. Thời gian kế hoạch và thực tế của mục tiêu là tổng của các việc gắn với nó, không nhập riêng. Có ba trạng thái: Mới tạo, Đang thực hiện, Hoàn thành; không có trạng thái "Chưa đạt" (chốt 02/12/2026). Chỉ người dùng mới đánh dấu được mục tiêu Hoàn thành, kể cả khi mọi việc đã xong hay còn việc chưa xong; bấm lại thì mục tiêu mở lại (chốt 03/12/2026, #14, thay quyết định "tự hoàn thành khi mọi việc đã xong").
@@ -88,7 +84,7 @@ Tuần mà một mục tiêu bắt đầu được theo đuổi; nhãn trên gia
 _Avoid_: ngày bắt đầu, start date, hạn chót (mục tiêu không có hạn chót)
 
 **Hạn chót**:
-Lúc việc cần xong: một thời điểm (ngày và giờ), hoặc chỉ một ngày làm việc. Khác ngày dự định: ngày dự định là ngày định làm, hạn chót là lúc phải xong. Việc chưa xong có hạn chót đã qua là **quá hạn**: không tự trôi vào Drift, nằm ở Cần xử lý cho tới khi người dùng xử lý (chốt 02/12/2026, #7). Hạn chót có thể chỉ có ngày, không có giờ: khi đó việc thành quá hạn lúc hết ngày làm việc đó (chốt 02/12/2026, #12).
+Lúc việc cần xong: một thời điểm (ngày và giờ), hoặc chỉ một ngày làm việc. Khác ngày dự định: ngày dự định là ngày định làm, hạn chót là lúc phải xong. Việc chưa xong có hạn chót đã qua là **quá hạn**: không tự trôi vào Drift, hiện trong danh sách hôm nay kèm tag "Quá hạn" cho tới khi người dùng xếp vào hôm nay, xong, xoá hoặc đổi hạn chót (chốt 02/12/2026, #7; đổi chỗ hiện 04/12/2026, #15). Hạn chót có thể chỉ có ngày, không có giờ: khi đó việc thành quá hạn lúc hết ngày làm việc đó (chốt 02/12/2026, #12).
 _Avoid_: due date, deadline (trong văn bản nghiệp vụ)
 
 **Nhật ký hoạt động**:
@@ -116,12 +112,12 @@ Hai lựa chọn cho từng việc trong Drift ở Weekly Settle. Keep giữ ngu
 _Avoid_: lưu trữ, bỏ qua
 
 **Việc dở**:
-Việc Đã xếp, chưa xong, có ngày dự định trước hôm nay. Không phải trạng thái riêng: hệ thống không tự đổi ngày dự định của nó, việc chỉ vào danh sách hôm nay khi người dùng xếp lại (chốt 02/12/2026, #7, thay Rollover).
+Việc Đã xếp, chưa xong, có ngày dự định trước hôm nay. Không phải trạng thái riêng: hệ thống không tự đổi ngày dự định của nó (chốt 02/12/2026, #7, thay Rollover). Việc dở hiện trong danh sách hôm nay mà vẫn giữ ngày dự định cũ, không có dấu gì riêng; người dùng kéo đổi chỗ, bấm bắt đầu tập trung hay sửa thời gian của nó thì nó được xếp vào hôm nay (chốt 04/12/2026, #15).
 _Avoid_: Rollover, carry-over, việc trễ, việc quá hạn (quá hạn chỉ dùng cho hạn chót)
 
-**Cần xử lý**:
-Khu đầu màn Hôm nay gom những việc cần người dùng quyết trong hôm nay: việc dở, và việc chưa xong có hạn chót hôm nay hoặc đã qua mà chưa xếp vào hôm nay. Người dùng đưa từng việc hoặc tất cả vào hôm nay, dời sang ngày khác, hoặc cho vào Drift (chốt 02/12/2026, #7).
-_Avoid_: inbox, overdue, việc tồn
+**Danh sách hôm nay**:
+Danh sách việc ở màn Hôm nay: việc có ngày dự định hôm nay, cộng việc dở và việc chưa xong có hạn chót hôm nay hoặc đã qua mà chưa xếp vào hôm nay (kể cả việc ở Drift hay ở một ngày sau). Các việc thêm vào đó chỉ hiện ké, dữ liệu giữ nguyên, và đứng đầu nhóm chưa xong. Chia hai nhóm chưa xong và đã xong; thứ tự do người dùng kéo trong từng nhóm. Không có khu hay thao tác hàng loạt riêng cho việc dở; chỉ agent làm hàng loạt (chốt 04/12/2026, #15, thay khu **Cần xử lý** của #7).
+_Avoid_: Cần xử lý (đã bỏ), inbox, overdue, việc tồn
 
 **Số ngày bị hoãn**:
 Số ngày nằm trong lịch làm việc, tính cả ngày dự định, mà một việc dở đã trải qua tính tới hôm nay. Đếm lại từ đầu mỗi khi người dùng đổi ngày dự định; đếm theo ngày tháng, không phụ thuộc người dùng có mở app hay không. Chỉ dùng nội bộ, không hiện thành nhãn "Dời n ngày" (chốt 02/12/2026, #7).
@@ -137,7 +133,7 @@ _Avoid_: việc gốc, mẫu lặp
 
 **Instance**:
 Một task cụ thể do series sinh ra cho một ngày làm việc. Ngày mà quy tắc lặp sinh ra nó gọi là **ngày gốc**; ngày gốc không đổi khi instance bị dời. Trên giao diện tiếng Việt gọi là **lần** ("lần kế tiếp", "Mở lần cuối", "Cập nhật mọi lần chưa xong theo task này"); "series" giữ nguyên trên giao diện (chốt 10/11/2026, O-17 brief G03).
-Instance được xếp thẳng vào ngày gốc. Instance chưa xong là việc dở cho tới khi lần kế tiếp của series tới ngày gốc; từ đó lần cũ là **lần bỏ lỡ**: nằm lại ở ngày của nó, không hiện ở Cần xử lý, không bao giờ vào Drift (chốt 02/12/2026, #7).
+Instance được xếp thẳng vào ngày gốc. Instance chưa xong là việc dở cho tới khi lần kế tiếp của series tới ngày gốc; từ đó lần cũ là **lần bỏ lỡ**: nằm lại ở ngày của nó, không hiện trong danh sách hôm nay, không bao giờ vào Drift (chốt 02/12/2026, #7).
 Instance không bao giờ vào Drift, dù bằng đường nào; thay vào đó là **bỏ lần này**, tức xoá instance và biến ngày gốc thành ngày ngoại lệ. Instance đã sửa riêng hay đã dời mà ngày gốc không còn khớp quy tắc mới của series thì **tách khỏi series** thành việc thường, và ngày gốc đó thành ngày ngoại lệ (chốt 03/12/2026, #12).
 _Avoid_: bản sao, occurrence, "instance" (trên giao diện)
 

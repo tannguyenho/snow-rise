@@ -3,7 +3,7 @@
 > **Every morning, a fresh start.**
 > Ứng dụng lập kế hoạch ngày và tuần giúp người bận rộn chậm lại, lên kế hoạch bình tĩnh và giữ cân bằng giữa công việc với cuộc sống.
 
-Cập nhật: 03/12/2026 · Trạng thái: concept và prototype, chưa phát triển
+Cập nhật: 04/12/2026 (#15) · Trạng thái: concept và prototype, chưa phát triển
 
 ---
 
@@ -60,16 +60,16 @@ Concept chạy qua các nhịp của ngày và tuần. Ở bản 1.0, ba nhịp 
 - Đổ hết mọi việc trong đầu ra: agent ghi mỗi ý nghĩ thành một việc, như một bông tuyết rơi xuống.
 - Người dùng chỉ "bắt" những việc vừa với hôm nay. Agent đề xuất kế hoạch ngày; người dùng duyệt, sửa hoặc bỏ.
 - Việc không bắt sẽ trôi vào **Drift**, một danh sách chờ, không bị mất và không bị phạt. Drift chia thành sáu ngăn theo ý định (Nháp, 1–2 tuần tới, Tháng tới, Quý tới, Năm tới, Một ngày nào đó) và có màn riêng "Lưu trữ".
-- Màu: việc thuộc channel việc làm là hồng (Alpenglow), thuộc channel đời sống là vàng (Gold).
+- Màu: mỗi channel có một màu riêng chọn từ bảng 12 màu cố định; màu của việc là màu channel của nó. Channel không chia loại việc làm / đời sống (#15, `docs/adr/0016-…`).
 - **Sau 1.0:** thanh sức chứa mặc định **6 giờ**, nhắc nhẹ khi vượt mức.
 
 ### 4.2 Hôm nay (trong ngày)
-- Màn chính của ngày: mục tiêu đang theo đuổi, danh sách việc hôm nay, và một thanh bên có các tab Lịch, Mục tiêu, Lưu trữ (Drift), Tìm kiếm, Agent. Thanh bên của mỗi màn hiện bản gọn của các màn khác, không lặp lại màn đang mở.
+- Màn chính của ngày: mục tiêu đang theo đuổi, danh sách việc hôm nay (việc dở và việc tới hạn hiện ké ngay trong danh sách, không có khu riêng, `docs/adr/0015-…`), và một thanh bên có các tab Lịch, Mục tiêu, Lưu trữ (Drift), Tìm kiếm, Agent. Thanh bên của mỗi màn hiện bản gọn của các màn khác, không lặp lại màn đang mở.
 - Mục tiêu chỉ hoàn thành khi người dùng tự bấm; mục tiêu đã hoàn thành chỉ còn hiện ở màn Hôm nay trong ngày nó được hoàn thành. Tab Mục tiêu xem theo tuần, mỗi mục tiêu là một card có việc và thời gian kế hoạch, thực tế.
 - **Sau 1.0:**
   - **Sun Arc:** cả ngày vẽ thành đường đi của mặt trời từ 6:00 đến 22:00, các khối việc nằm trên cung, việc đời sống phía hoàng hôn, mặt trời di chuyển theo giờ thật.
   - **Sức chứa và quá tải:** thanh sức chứa (mặc định 6 giờ); khi tổng giờ làm vượt ngưỡng (prototype dùng 7 giờ), app hỏi một câu duy nhất: **"Việc nào có thể chờ?"** và người dùng có thể cho một việc trôi sang Drift.
-  - **Thanh cân bằng** giữa work và life.
+  - **Thanh cân bằng** giữa work và life; cần thêm lại loại channel (`docs/adr/0016-…`).
 
 ### 4.3 All Done — "Snow Path" (cuối ngày)
 - Agent điểm lại những việc đã xong trong ngày.
@@ -90,7 +90,7 @@ Concept chạy qua các nhịp của ngày và tuần. Ở bản 1.0, ba nhịp 
 
 1. **Chậm có chủ đích:** chuyển động mềm, ít lựa chọn trên mỗi màn hình.
 2. **Đủ là đủ, không cần nhiều hơn:** có giới hạn sức chứa, khuyến khích làm ít hơn.
-3. **Đời sống ngang hàng công việc:** có màu riêng, được giữ chỗ trước, được đo cân bằng.
+3. **Đời sống ngang hàng công việc:** có channel riêng với màu riêng, được giữ chỗ trước, được đo cân bằng.
 4. **Không phạt, không tội lỗi:** việc chưa xong không bị tô đỏ hay gạch đỏ, không có chuỗi ngày (streak) bị gãy. Màu đỏ chỉ dành cho lỗi, quá tải, quá hạn và thao tác xoá, theo `design/.rules/DESIGN-GUIDELINE.md`.
 5. **Ít chữ:** mỗi màn hình chỉ một câu dẫn chính.
 

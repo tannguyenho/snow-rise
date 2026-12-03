@@ -1,6 +1,6 @@
 # Test case cho yêu cầu chung của SRS
 
-Cập nhật: 03/12/2026 · Trạng thái: bản nháp, chờ duyệt (#29)
+Cập nhật: 04/12/2026 · Trạng thái: bản nháp, chờ duyệt (#29), sửa theo #15
 
 Test case cho các yêu cầu chung trong [SRS](../SRS.md) mục 3–5 mà [`xuyen-nhom.md`](xuyen-nhom.md) và test của các nhóm chưa phủ. Viết theo [khuôn test case](khuon.md); môi trường và bộ dữ liệu mẫu theo khuôn mục 6 và 11.
 
@@ -169,11 +169,11 @@ Ghi chú: Thủ công vì "thấy rõ" cần mắt người. Phím tắt trong a
 | Dạng | Biên |
 | Ưu tiên | P2 |
 | Cách chạy | Thủ công |
-| Tiền điều kiện | MAU-TUAN. Làm ở cả giao diện sáng và tối |
+| Tiền điều kiện | MAU-TUAN, thêm channel cho đủ 12 màu của bảng, mỗi channel có một timebox hôm nay. Làm ở cả giao diện sáng và tối |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Đo bằng công cụ đo tương phản: chữ gợi ý trong ô nhập, ô được chọn, trạng thái hover, chữ trên màu channel và màu Priority, chữ trên widget nổi | Đạt mức AA như TC-SRS-08. Nút bị vô hiệu hoá được miễn theo WCAG |
+| 1 | Đo bằng công cụ đo tương phản: chữ gợi ý trong ô nhập, ô được chọn, trạng thái hover, dấu `#` và chấm màu của từng màu channel, chữ trên nền block timebox của từng màu channel (ADR-0016), màu Priority, chữ trên widget nổi | Đạt mức AA như TC-SRS-08. Nút bị vô hiệu hoá được miễn theo WCAG |
 | 2 | Lặp bước 1 với nền Mica khi cửa sổ có focus (nếu có WIN-07) | Đạt mức AA |
 
 Ghi chú: công cụ quét tự động không đo được chữ trên nền trong suốt và các trạng thái chỉ hiện khi rê chuột.
@@ -191,7 +191,7 @@ Ghi chú: công cụ quét tự động không đo được chữ trên nền tr
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Mở và đóng popup việc, chuyển giữa các màn, mở và thu thanh bên | Thay đổi hiện ngay, không có chuyển động trượt, phóng hay mờ dần |
-| 2 | Kéo thả một việc, xong một việc, gọi Hoàn tác | Như trên |
+| 2 | Kéo thả một việc, xong một việc, gọi Hoàn tác | Như trên. Thanh tiến độ ngày ở Hôm nay đổi ngay tới mức mới, không chạy hiệu ứng (#15) |
 | 3 | Bật lại Hiệu ứng hoạt ảnh trong Windows, không khởi động lại app | App có chuyển động trở lại |
 
 #### TC-SRS-11 · Phóng to 100–200%

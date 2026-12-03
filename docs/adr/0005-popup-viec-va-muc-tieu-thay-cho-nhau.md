@@ -15,3 +15,5 @@ Bấm một việc trong popup chi tiết mục tiêu thì popup Chi tiết vi�
 - Nhóm sau mà có popup dẫn sang popup khác thì theo cùng quy tắc này.
 
 Chốt 03/12/2026 (nguồn: issue #14).
+
+Ghi chú 04/12/2026: popup Quản lý channel đã bỏ; quản lý channel nằm ở Cài đặt › Channel (#15, ADR-0016). Chỉ còn popup Thêm việc chồng lên trên.

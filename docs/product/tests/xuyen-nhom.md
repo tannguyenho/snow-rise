@@ -1,6 +1,6 @@
 # Test xuyên nhóm
 
-Cập nhật: 02/12/2026 · Trạng thái: bản nháp, chờ duyệt (#10)
+Cập nhật: 04/12/2026 · Trạng thái: bản nháp, chờ duyệt (#10), sửa theo #15
 
 Các kịch bản ở đây đi qua nhiều nhóm tính năng cùng lúc, để bắt lỗi ở chỗ các nhóm nối vào nhau mà test của từng nhóm không thấy. Viết theo [khuôn test case](khuon.md). Quy tắc nền: vòng đời việc (#7), thời gian và tuần (SRS mục 2.3), ràng buộc sẵn sàng cloud (SRS mục 3).
 
@@ -18,7 +18,7 @@ Từ lúc cài tới lúc có việc đầu tiên, có và không có Claude Cod
 
 | | |
 |---|---|
-| Truy về | UPD-01, UPD-02, CLD-05, WIN-02, WIN-04, FR-VIEC-01, FR-VIEC-03. FR: chờ #15, #20, #22 |
+| Truy về | UPD-01, UPD-02, CLD-05, WIN-02, WIN-04, FR-VIEC-01, FR-VIEC-03. FR: chờ #20, #22, #46 |
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Thủ công |
@@ -61,7 +61,7 @@ Một ngày làm việc từ Morning Rise, qua làm việc có timer, tới Snow
 
 | | |
 |---|---|
-| Truy về | CLD-10, ADR-0002. FR: chờ #15, #16, #17, #18, #20 |
+| Truy về | CLD-10, ADR-0002. FR: chờ #16, #17, #18, #20, #46 |
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
@@ -70,10 +70,10 @@ Một ngày làm việc từ Morning Rise, qua làm việc có timer, tới Snow
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Mở màn Hôm nay | Khu Cần xử lý có "Viết báo cáo tuần". Instance "Đọc sách 30 phút" của 08/12 nằm trong danh sách hôm nay, không nằm ở Cần xử lý |
+| 1 | Mở màn Hôm nay | "Viết báo cáo tuần" hiện ké ở đầu nhóm chưa xong của danh sách hôm nay, ngày dự định vẫn 07/12, không có dấu gì riêng. Instance "Đọc sách 30 phút" của 08/12 cũng nằm trong danh sách, là việc của hôm nay chứ không hiện ké. Ba việc trong Drift không hiện |
 | 2 | Bắt đầu Morning Rise ở tab Agent, nhập hai ý nghĩ mới | Agent gọi tool tạo hai việc, hai việc này nằm trong Drift. Nhật ký của mỗi việc ghi tác nhân là agent |
 | 3 | Agent đưa thẻ kế hoạch ngày. Chưa duyệt | Thẻ gồm việc dở và các việc trong Drift. Dữ liệu chưa đổi: không việc nào mới vào hôm nay |
-| 4 | Trên thẻ: bắt "Viết báo cáo tuần" và "Đọc tài liệu Tauri" vào hôm nay, dời "Đặt lịch khám răng" sang T5 10/12, để nguyên phần còn lại. Duyệt | Hai việc có ngày dự định 08/12, một việc có ngày dự định 10/12, các việc khác vẫn ở Drift. Cần xử lý trống. Mỗi thay đổi có dòng nhật ký, tác nhân là agent |
+| 4 | Trên thẻ: bắt "Viết báo cáo tuần" và "Đọc tài liệu Tauri" vào hôm nay, dời "Đặt lịch khám răng" sang T5 10/12, để nguyên phần còn lại. Duyệt | Hai việc có ngày dự định 08/12, một việc có ngày dự định 10/12, các việc khác vẫn ở Drift. Không còn việc nào hiện ké trong danh sách hôm nay. Mỗi thay đổi có dòng nhật ký, tác nhân là agent |
 | 5 | Đặt timebox 09:00–10:00 cho "Đọc tài liệu Tauri" | Timebox hiện ở màn Lịch và tab Lịch của thanh bên |
 | 6 | Đồng hồ tới 09:00. Mở chế độ tập trung với "Đọc tài liệu Tauri" | Timer chạy từ 09:00. Chỉ có một timer chạy |
 | 7 | Đồng hồ tới 09:25. Thu nhỏ chế độ tập trung | Widget nổi hiện việc đang làm và timer 25 phút |
@@ -82,16 +82,16 @@ Một ngày làm việc từ Morning Rise, qua làm việc có timer, tới Snow
 | 10 | Đặt "Viết báo cáo tuần" dời sang T4 09/12 lúc 14:00. Bỏ qua instance "Đọc sách 30 phút". Bấm Let it snow | "Viết báo cáo tuần" có ngày dự định 09/12 và một timebox 14:00–15:00 ngày 09/12. Instance vẫn ở ngày 08/12 |
 | 11 | Hoàn tác | Mọi thay đổi ở bước 10 bị gỡ, kể cả timebox vừa tạo |
 | 12 | Bấm Let it snow lần nữa | Kết quả như bước 10 |
-| 13 | Đồng hồ tới T4 09/12/2026 04:00 | Hôm nay chuyển sang 09/12 mà không cần mở lại app. "Viết báo cáo tuần" nằm trong danh sách hôm nay. Instance 08/12 thành lần bỏ lỡ khi instance 09/12 tới: không ở Cần xử lý, không vào Drift |
-| 14 | Xem số liệu của ngày 08/12 | "Đọc tài liệu Tauri": kế hoạch theo thời lượng dự kiến, thực tế 25 phút. Instance "Đọc sách 30 phút" của 08/12 chưa xong, chưa có bản ghi: thực tế tính 0. Việc đã xong mà chưa có bản ghi thì lấy thời lượng dự kiến làm thực tế (glossary **Thời gian thực tế**, #14) |
+| 13 | Đồng hồ tới T4 09/12/2026 04:00 | Hôm nay chuyển sang 09/12 mà không cần mở lại app. "Viết báo cáo tuần" nằm trong danh sách hôm nay. Instance 08/12 thành lần bỏ lỡ khi instance 09/12 tới: không hiện trong danh sách hôm nay, không vào Drift |
+| 14 | Ở Hôm nay, chọn ngày 08/12 ở header, xem tổng Kế hoạch / Thực tế cuối thanh thêm việc | Kế hoạch là tổng thời lượng dự kiến của các việc đang hiện ở ngày 08/12, kể cả việc đã xong. Thực tế "00:25": "Đọc tài liệu Tauri" 25 phút; instance "Đọc sách 30 phút" của 08/12 chưa xong, chưa có bản ghi: thực tế tính 0. Việc đã xong mà chưa có bản ghi thì lấy thời lượng dự kiến làm thực tế (glossary **Thời gian thực tế**, #14) |
 
-Ghi chú: bước 13 theo định nghĩa **Instance** (#7). Nơi hiện số liệu ngày ở bước 14 chờ #15 và #18.
+Ghi chú: bước 13 theo định nghĩa **Instance** (#7). Tổng Kế hoạch / Thực tế của ngày ở bước 14 nằm cuối thanh thêm việc ở Hôm nay (#15); số liệu ngày trên thẻ của nhịp chờ #18.
 
 #### TC-XN-04 · Trọn một ngày không có agent
 
 | | |
 |---|---|
-| Truy về | ADR-0002. FR: chờ #15, #16, #17, #21 |
+| Truy về | ADR-0002. FR: chờ #16, #17, #21, #46 |
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
@@ -100,7 +100,7 @@ Ghi chú: bước 13 theo định nghĩa **Instance** (#7). Nơi hiện số li�
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Đồng hồ tới giờ nhắc buổi sáng | Có nhắc buổi sáng. Bấm vào thì mở Hôm nay; tab Agent không hiện |
-| 2 | Ở Cần xử lý, đưa "Viết báo cáo tuần" vào hôm nay | Việc có ngày dự định 08/12, rời khỏi Cần xử lý |
+| 2 | Trong danh sách hôm nay, chọn "Viết báo cáo tuần" (đang hiện ké), bấm T | Việc có ngày dự định 08/12, không còn hiện ké |
 | 3 | Mở tab Lưu trữ, kéo "Đọc tài liệu Tauri" vào hôm nay, dời "Đặt lịch khám răng" sang T5 10/12 | Ngày dự định lần lượt 08/12 và 10/12 |
 | 4 | Làm bước 5–8 của TC-XN-03 | Kết quả như TC-XN-03 |
 | 5 | Đồng hồ tới giờ nhắc cuối ngày | Có nhắc cuối ngày. Bấm vào thì mở Hôm nay |
@@ -137,7 +137,7 @@ Một tuần ISO đi qua việc dở, trôi vào Drift, mục tiêu và Weekly S
 
 | | |
 |---|---|
-| Truy về | CLD-09, CLD-10, FR-DRIFT-03, FR-DRIFT-26, FR-DRIFT-27, FR-DRIFT-28, FR-DRIFT-30, FR-DRIFT-31, FR-DRIFT-32, FR-MT-06, FR-MT-11, FR-MT-13, FR-MT-15. FR: chờ #15, #18, #21 |
+| Truy về | CLD-09, CLD-10, FR-DRIFT-03, FR-DRIFT-26, FR-DRIFT-27, FR-DRIFT-28, FR-DRIFT-30, FR-DRIFT-31, FR-DRIFT-32, FR-MT-06, FR-MT-11, FR-MT-13, FR-MT-15. FR: chờ #18, #21, #46 |
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
@@ -146,8 +146,8 @@ Một tuần ISO đi qua việc dở, trôi vào Drift, mục tiêu và Weekly S
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Đồng hồ tới 08:00 các ngày T3, T4, T5. Không đụng vào A, B, C | Mỗi ngày: A ở Cần xử lý. B ở Cần xử lý, từ 17:00 T3 là quá hạn. Mỗi ngày có đúng một instance C trong danh sách hôm nay; instance của ngày trước thành lần bỏ lỡ |
-| 2 | Đồng hồ tới T6 11/12/2026 04:00 | A đã trôi vào ngăn Nháp của Drift (đủ 4 ngày T2–T5); nhật ký của A có một dòng "Trôi vào Lưu trữ" lúc 11/12 04:00. Không có thông báo. B vẫn ở Cần xử lý. Không instance nào của C vào Drift |
+| 1 | Đồng hồ tới 08:00 các ngày T3, T4, T5. Không đụng vào A, B, C | Mỗi ngày: A và B hiện ké trong danh sách hôm nay, ngày dự định vẫn 07/12. Từ 17:00 T3, B là quá hạn, có tag "Quá hạn". Mỗi ngày có đúng một instance C trong danh sách hôm nay; instance của ngày trước thành lần bỏ lỡ |
+| 2 | Đồng hồ tới T6 11/12/2026 04:00 | A đã trôi vào ngăn Nháp của Drift (đủ 4 ngày T2–T5); nhật ký của A có một dòng "Trôi vào Lưu trữ" lúc 11/12 04:00. Không có thông báo. A không còn trong danh sách hôm nay. B vẫn hiện ké, có tag "Quá hạn". Không instance nào của C vào Drift |
 | 3 | Xong M1 | M ở trạng thái Đang thực hiện |
 | 4 | Xong M2 | M vẫn ở trạng thái Đang thực hiện: mục tiêu không tự hoàn thành (ADR-0004) |
 | 5 | Mở popup chi tiết M, bấm icon trạng thái | M ở trạng thái Hoàn thành, icon check. M vẫn hiện ở cột mục tiêu của Hôm nay trong ngày làm việc 11/12 |
@@ -184,7 +184,7 @@ Mọi dữ liệu tự sinh và quy tắc theo ngày phải đúng khi app khôn
 
 | | |
 |---|---|
-| Truy về | CLD-04, CLD-09, CLD-10, PERF-02, FR-VIEC-32, FR-VIEC-52, FR-DRIFT-26, FR-DRIFT-27, FR-DRIFT-28. FR: chờ #15, #21 |
+| Truy về | CLD-04, CLD-09, CLD-10, PERF-02, FR-VIEC-32, FR-VIEC-52, FR-DRIFT-26, FR-DRIFT-27, FR-DRIFT-28. FR: chờ #21, #46 |
 | Dạng | Biên |
 | Ưu tiên | P1 |
 | Cách chạy | Tích hợp (bước 1–6), Giao diện (bước 7) |
@@ -195,8 +195,8 @@ Mọi dữ liệu tự sinh và quy tắc theo ngày phải đúng khi app khôn
 |---|---|---|
 | 1 | Đồng hồ tới T5 17/12/2026 09:00. Mở app | Hôm nay là 17/12 |
 | 2 | Xem A | A ở ngăn Nháp của Drift. Nhật ký của A có đúng một dòng "Trôi vào Lưu trữ", thời điểm T6 11/12/2026 04:00 (lúc lẽ ra A trôi), không phải 17/12 |
-| 3 | Xem B | B ở Cần xử lý, quá hạn, không trôi vào Drift |
-| 4 | Xem series C | Hôm nay có đúng một instance C. Mỗi ngày gốc có nhiều nhất một instance. Instance 08–16/12 đã được sinh trước lúc thoát (sinh trước 14 ngày) nên nằm lại ở ngày của chúng như lần bỏ lỡ, không ở Cần xử lý. Instance có tới hết 31/12; không ngày nào đã qua được sinh bù |
+| 3 | Xem B | B hiện ké trong danh sách hôm nay, có tag "Quá hạn", ngày dự định vẫn 07/12, không trôi vào Drift |
+| 4 | Xem series C | Hôm nay có đúng một instance C. Mỗi ngày gốc có nhiều nhất một instance. Instance 08–16/12 đã được sinh trước lúc thoát (sinh trước 14 ngày) nên nằm lại ở ngày của chúng như lần bỏ lỡ, không hiện trong danh sách hôm nay. Instance có tới hết 31/12; không ngày nào đã qua được sinh bù |
 | 5 | Xem thùng rác | E đã bị xoá hẳn (quá 30 ngày) |
 | 6 | Thoát hẳn, mở lại app | Không có gì đổi so với bước 1–5: không dòng nhật ký nào mới, không instance nào mới |
 | 7 | Theo dõi thông báo trong 1 phút đầu | Không có nhắc bù cho các ngày đã qua. Nhắc buổi sáng của hôm nay nhiều nhất một lần |
@@ -228,7 +228,7 @@ Ranh giới của ngày làm việc là mốc đầu ngày (mặc định 04:00)
 
 | | |
 |---|---|
-| Truy về | CLD-02, SRS mục 2.3. FR: chờ #15, #17, #22 |
+| Truy về | CLD-02, SRS mục 2.3. FR: chờ #17, #22, #46 |
 | Dạng | Biên |
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
@@ -241,7 +241,7 @@ Ranh giới của ngày làm việc là mốc đầu ngày (mặc định 04:00)
 | 2 | Tạo việc "Đặt vé tàu" cho hôm nay | Ngày dự định 08/12 |
 | 3 | Đồng hồ tới 02:00. Xong Y | Y Hoàn thành, ngày dự định 08/12 |
 | 4 | Đồng hồ tới 03:50. Mở chế độ tập trung với X | Timer chạy từ 03:50 |
-| 5 | Đồng hồ tới 04:00 | Hôm nay tự chuyển sang 09/12 mà không cần mở lại app. X và "Đặt vé tàu" là việc dở, nằm ở Cần xử lý. Timer vẫn chạy |
+| 5 | Đồng hồ tới 04:00 | Hôm nay tự chuyển sang 09/12 mà không cần mở lại app. X và "Đặt vé tàu" là việc dở, hiện ké ở đầu nhóm chưa xong của danh sách hôm nay, ngày dự định vẫn 08/12. Timer vẫn chạy |
 | 6 | Đồng hồ tới 04:20. Dừng timer | Một bản ghi thời gian 03:50–04:20 thuộc ngày 08/12, không bị tách làm hai |
 | 7 | Đồng hồ tới 10:00. Đổi mốc đầu ngày từ 04:00 sang 02:00 | Hôm nay vẫn là 09/12. Bản ghi thời gian ở bước 6 vẫn thuộc 08/12 |
 | 8 | Đồng hồ tới T5 10/12 01:59, rồi tới 02:00 | Lúc 01:59 hôm nay vẫn là 09/12. Lúc 02:00 hôm nay là 10/12 |

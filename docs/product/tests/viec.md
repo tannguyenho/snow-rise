@@ -1,6 +1,6 @@
 # Test case nhóm Việc
 
-Cập nhật: 03/12/2026 · Trạng thái: bản nháp, chờ duyệt (#31)
+Cập nhật: 04/12/2026 · Trạng thái: bản nháp, chờ duyệt (#31; sửa theo #15)
 
 Test case cho [`features/viec.md`](../features/viec.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Test case không ghi đồng hồ thì dùng "Đồng hồ: T3 08/12/2026 09:00".
 
@@ -25,7 +25,7 @@ Popup Thêm việc giống nhau ở mọi chỗ, chỉ giá trị mặc định 
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Ở màn Hôm nay, bấm nút thêm việc | Popup Thêm việc mở, con trỏ ở ô tiêu đề. Có đúng năm chip Ngày, Kế hoạch, Channel, Mục tiêu, Ưu tiên; không có hạn chót, ghi chú, subtask, lặp lại, menu ⋯. Ngày là hôm nay, Ưu tiên là Trung bình, Kế hoạch và Mục tiêu trống |
+| 1 | Ở màn Hôm nay, bấm nút thêm việc | Popup Thêm việc mở, con trỏ ở ô tiêu đề. Có đúng năm chip Ngày, Kế hoạch, Channel, Mục tiêu, Ưu tiên; không có hạn chót, ghi chú, subtask, lặp lại, menu ⋯. Ngày là hôm nay, Ưu tiên là Trung bình, Kế hoạch là 30p, Mục tiêu trống |
 | 2 | Gõ tiêu đề, Enter | Popup đóng. Việc "Viết báo cáo tuần" (không còn khoảng trắng hai đầu) xếp 08/12, nằm ngay sau "Đọc email" và trước "Gọi điện" |
 | 3 | Mở tab Lưu trữ, bấm nút "+ Thêm việc" | Popup giống hệt bước 1, chỉ khác chip Ngày là "Lưu trữ · Nháp" |
 
@@ -92,7 +92,7 @@ Popup Thêm việc giống nhau ở mọi chỗ, chỉ giá trị mặc định 
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Ở Bảng, bấm thêm việc ở cột T5 10/12, gõ "Mua quà", chọn Ưu tiên Cao, Kế hoạch 30p, Ctrl+Enter | Việc "Mua quà" xếp 10/12, Cao, 30p được tạo. Popup vẫn mở, ô tiêu đề trống; chip Ngày vẫn 10/12; Ưu tiên về Trung bình; Kế hoạch trống |
+| 1 | Ở Bảng, bấm thêm việc ở cột T5 10/12, gõ "Mua quà", chọn Ưu tiên Cao, Kế hoạch 1g, Ctrl+Enter | Việc "Mua quà" xếp 10/12, Cao, 1g được tạo. Popup vẫn mở, ô tiêu đề trống; chip Ngày vẫn 10/12; Ưu tiên về Trung bình; Kế hoạch về 30p |
 | 2 | Esc | Popup đóng ngay, không hỏi |
 | 3 | Mở lại popup, đổi chip Ưu tiên sang Gấp mà không gõ tiêu đề, Esc | App hỏi có bỏ việc đang viết không |
 | 4 | Chọn bỏ | Popup đóng; không có việc mới |
@@ -160,7 +160,7 @@ Priority, Kế hoạch, hạn chót và ngày dự định.
 | 3 | Mở dropdown Ưu tiên của B | Có đúng bốn mức Gấp, Cao, Trung bình, Thấp; không có lựa chọn bỏ mức |
 | 4 | Nhân bản A | Bản sao có mức Cao, như bản gốc |
 
-#### TC-VIEC-09 · Chọn và bỏ Kế hoạch
+#### TC-VIEC-09 · Chọn Kế hoạch, không bỏ trống được
 
 | | |
 |---|---|
@@ -168,14 +168,14 @@ Priority, Kế hoạch, hạn chót và ngày dự định.
 | Dạng | Chính |
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
-| Tiền điều kiện | MAU-TRONG, thêm: việc A xếp 08/12, chưa có Kế hoạch |
+| Tiền điều kiện | MAU-TRONG, thêm: việc A xếp 08/12, Kế hoạch 30p (mặc định) |
+| Ghi chú | Kế hoạch luôn có, bỏ lựa chọn "trống" (#15). Kế hoạch số lẻ: TC-VIEC-74 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Mở chi tiết A, bấm Kế hoạch | Dropdown có đúng 16 mức từ 5p tới 8g và lựa chọn bỏ chọn; không có ô nhập tay |
+| 1 | Mở chi tiết A, bấm Kế hoạch | Dropdown có đúng 16 mức từ 5p tới 8g; không có lựa chọn bỏ chọn; không có ô nhập tay |
 | 2 | Chọn 1g30 | Kế hoạch hiện "1g30"; dòng việc A hiện "1g30" |
 | 3 | Chọn 45p | Kế hoạch hiện "45p" |
-| 4 | Chọn bỏ chọn | Kế hoạch trống; dòng việc A không hiện thời lượng |
 
 #### TC-VIEC-10 · Hạn chót chỉ có ngày quá hạn lúc mốc đầu ngày hôm sau
 
@@ -227,7 +227,7 @@ Priority, Kế hoạch, hạn chót và ngày dự định.
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Mở chi tiết A, đặt hạn chót T4 09/12, không giờ | Lưu được; popup hiện cảnh báo nhẹ hạn chót trước ngày dự định |
-| 2 | Đặt hạn chót T2 07/12 17:00 | Lưu được; A quá hạn ngay; dòng việc A hiện hạn chót bằng màu nhấn nhẹ, không gạch đỏ |
+| 2 | Đặt hạn chót T2 07/12 17:00 | Lưu được; A quá hạn ngay; dòng việc A hiện tag Quá hạn, không gạch đỏ (#15) |
 | 3 | Mở ô chọn ngày dự định | Các ngày trước 08/12 không chọn được; có lựa chọn Lưu trữ kèm sáu ngăn |
 | 4 | Chọn Drift | A ở Drift, ngày dự định trống |
 
@@ -320,9 +320,9 @@ Hoàn thành, đổi ngày, cho vào Drift và timer theo #7.
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Ở Bảng, xong A | A Hoàn thành, ngày dự định 08/12 |
-| 2 | Ở khu Cần xử lý, xong B | B Hoàn thành, ngày dự định 08/12; B không còn ở Cần xử lý |
+| 2 | Ở màn Hôm nay, xong B (đang hiện ké trong danh sách hôm nay) | B Hoàn thành, ngày dự định 08/12; B nằm ở nhóm đã xong của hôm nay |
 | 3 | Bỏ xong A | A Đã xếp ở 08/12, không về 10/12 |
-| 4 | Đồng hồ tới T4 09/12 09:00. Mở chi tiết B, bỏ xong | B Đã xếp ở 08/12, là việc dở, hiện ở Cần xử lý |
+| 4 | Đồng hồ tới T4 09/12 09:00. Mở chi tiết B, bỏ xong | B Đã xếp ở 08/12, là việc dở, hiện ké trong danh sách hôm nay 09/12 |
 
 #### TC-VIEC-18 · Việc đã xong không đổi được ngày
 
@@ -376,20 +376,21 @@ Hoàn thành, đổi ngày, cho vào Drift và timer theo #7.
 | 3 | Bật timer cho C. Đồng hồ tới 10:00. Ở màn Tập trung, chọn D để làm | Timer của C dừng với bản ghi 09:40–10:00; timer của D chạy từ 10:00 |
 | 4 | Đồng hồ tới 10:10. Xong D | Timer dừng; D có bản ghi 10:00–10:10 |
 
-#### TC-VIEC-21 · Timer chạy tiếp khi đưa việc dở vào hôm nay
+#### TC-VIEC-21 · Timer chạy tiếp khi việc dở được xếp vào hôm nay
 
 | | |
 |---|---|
-| Truy về | FR-VIEC-21 |
+| Truy về | FR-VIEC-21, FR-VIEC-75 |
 | Dạng | Biên |
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
-| Tiền điều kiện | MAU-TRONG, thêm: việc E xếp T2 07/12, chưa xong |
+| Tiền điều kiện | MAU-TRONG, thêm: việc E xếp T2 07/12, chưa xong (hiện ké đầu danh sách hôm nay) |
+| Ghi chú | Bấm ▶ trên một việc hiện ké thì việc được xếp ngầm vào hôm nay, không có toast (ADR-0015, FR-VIEC-75); quy tắc hiện ké do #46 viết |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Mở chi tiết E, bấm Bắt đầu | Timer của E chạy từ 09:00 |
-| 2 | Đồng hồ tới 09:15. Ở khu Cần xử lý, đưa E vào hôm nay | E xếp 08/12; timer vẫn chạy; chưa có bản ghi thời gian |
+| 1 | Ở màn Hôm nay, bấm ▶ trên dòng E | Timer của E chạy từ 09:00; màn Tập trung mở với E. E được xếp vào hôm nay: ngày dự định 08/12. Chưa có bản ghi thời gian |
+| 2 | Đồng hồ tới 09:15. Esc | Về màn Hôm nay; timer vẫn chạy; chưa có bản ghi thời gian |
 | 3 | Đổi Ưu tiên của E sang Cao | Timer vẫn chạy |
 
 ## 6. Subtask
@@ -550,7 +551,7 @@ Hoàn thành, đổi ngày, cho vào Drift và timer theo #7.
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Bật lặp cho A: Mỗi tuần vào Thứ Hai | A giữ 08/12, là lần đầu với ngày gốc 08/12. Lần kế tiếp là T2 14/12 |
-| 2 | Bật lặp cho B: Mỗi ngày | B giữ 03/12. Có lần từ 08/12 tới 22/12; không có lần nào cho 04–07/12. Vì đã có lần 08/12, B thành lần bỏ lỡ và rời khu Cần xử lý |
+| 2 | Bật lặp cho B: Mỗi ngày | B giữ 03/12. Có lần từ 08/12 tới 22/12; không có lần nào cho 04–07/12. Vì đã có lần 08/12, B thành lần bỏ lỡ và không còn hiện ké trong danh sách hôm nay |
 | 3 | Bật lặp cho C | App hỏi ngày bắt đầu, mặc định 08/12. Chọn T5 10/12: C xếp 10/12, ngày gốc 10/12 |
 | 4 | Mở menu ⋯ của D | Lặp lại… bị mờ, kèm gợi ý bỏ xong để bật lặp |
 
@@ -620,7 +621,7 @@ Hoàn thành, đổi ngày, cho vào Drift và timer theo #7.
 |---|---|---|
 | 1 | Đồng hồ tới T2 28/12/2026 09:00. Mở app | Không có lần nào cho 23/12–27/12. Có lần cho 28/12 tới 11/01/2027 |
 | 2 | Xem 10/12 | Không có lần nào |
-| 3 | Xem các lần chưa xong 09/12–22/12 | Vẫn ở ngày gốc của chúng, là lần bỏ lỡ, không ở khu Cần xử lý |
+| 3 | Xem các lần chưa xong 09/12–22/12 | Vẫn ở ngày gốc của chúng, là lần bỏ lỡ, không hiện trong danh sách hôm nay |
 
 #### TC-VIEC-35 · Lần dự kiến
 
@@ -652,14 +653,14 @@ Hoàn thành, đổi ngày, cho vào Drift và timer theo #7.
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | MAU-TRONG. Đồng hồ: T3 08/12/2026 05:00 |
-| Dữ liệu | Việc A "Tập thể dục" xếp 08/12, Kế hoạch 30p. Việc B "Đọc sách" xếp 08/12, chưa có Kế hoạch |
+| Dữ liệu | Việc A "Tập thể dục" xếp 08/12, Kế hoạch 30p. Việc B "Đọc sách" xếp 08/12, Kế hoạch 15p |
 | Ghi chú | Timebox trùng giờ bận của Google: test của #19 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Bật lặp cho A: Mỗi ngày, Vào lúc 06:30, Lưu | A có timebox 08/12 06:30–07:00. Mỗi lần 09/12–22/12 có timebox 06:30–07:00 ở ngày gốc |
-| 2 | Bật lặp cho B: Mỗi ngày, Vào lúc 04:30, Lưu | B không có timebox (04:30 hôm nay đã qua). Lần 09/12 có timebox 04:30–05:00 (30 phút mặc định) |
-| 3 | Xem Lịch ngày 09/12 | Có khối "Tập thể dục" 06:30–07:00 và "Đọc sách" 04:30–05:00 |
+| 2 | Bật lặp cho B: Mỗi ngày, Vào lúc 04:30, Lưu | B không có timebox (04:30 hôm nay đã qua). Lần 09/12 có timebox 04:30–04:45 (Kế hoạch của mẫu) |
+| 3 | Xem Lịch ngày 09/12 | Có khối "Tập thể dục" 06:30–07:00 và "Đọc sách" 04:30–04:45 |
 
 #### TC-VIEC-37 · Đổi, bỏ "Vào lúc" và đổi timezone
 
@@ -797,7 +798,7 @@ Sửa một lần không đụng series; thao tác series chỉ đổi các lầ
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Mở menu của lần 10/12 trên dòng việc | Không có lựa chọn cho vào Drift; có Bỏ lần này |
+| 1 | Hover dòng lần 10/12, bấm icon lịch | Ô chọn ngày mở; không có lựa chọn Lưu trữ |
 | 2 | Chọn lần 10/12, bấm D | Lần 10/12 vào thùng rác, không vào Drift; 10/12 là ngày ngoại lệ; có toast Hoàn tác |
 | 3 | Chọn lần 08/12 (lần đầu), bấm D | Timer dừng, lần 08/12 có bản ghi 09:00–09:10. Lần 08/12 vào thùng rác. Series vẫn lặp: lần 09/12 còn |
 | 4 | Đồng hồ tới T4 09/12 04:00 | Không có lần nào được sinh lại cho 08/12 hay 10/12 |
@@ -812,13 +813,14 @@ Sửa một lần không đụng series; thao tác series chỉ đổi các lầ
 | Cách chạy | Giao diện |
 | Tiền điều kiện | MAU-TRONG. Agent giả đã kết nối, kịch bản gọi tool chuyển lần 07/12 của S vào Drift |
 | Dữ liệu | Series S Mỗi tuần vào T2, lần đầu T2 07/12, chưa xong (là việc dở vì lần 14/12 chưa tới ngày gốc). Việc thường B xếp 07/12, chưa xong |
-| Ghi chú | Mã lỗi của tool do #24 chốt |
+| Ghi chú | Mã lỗi của tool do #24 chốt. Giao diện không có thao tác đưa hàng loạt vào Drift (#15 bỏ khu Cần xử lý) |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Ở Bảng, kéo lần 14/12 vào tab Lưu trữ | Tab không nhận, con trỏ hiện dấu cấm; thả ra không có thay đổi |
 | 2 | Chạy kịch bản agent giả | Tool trả lỗi. Lần 07/12 không đổi; nhật ký không có dòng mới |
-| 3 | Ở khu Cần xử lý, chọn đưa tất cả vào Drift | B vào Drift. Lần 07/12 ở lại Cần xử lý. Toast báo đã đưa 1 việc, giữ lại 1 lần lặp |
+| 3 | Ở màn Hôm nay, kéo lần 07/12 (đang hiện ké) sang tab Lưu trữ | Tab không nhận; lần 07/12 vẫn xếp 07/12 và vẫn hiện ké trong danh sách hôm nay |
+| 4 | Kéo B sang tab Lưu trữ | B vào Drift, ngăn Nháp |
 
 #### TC-VIEC-46 · Dời một lần, kể cả vào ngày đã có lần
 
@@ -922,9 +924,9 @@ Sửa một lần không đụng series; thao tác series chỉ đổi các lầ
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Chọn B, bấm Delete | Không có hỏi xác nhận; có toast Hoàn tác. Timer dừng, B có bản ghi 09:00–09:30. B không còn trên Bảng |
-| 2 | Mở chi tiết A, chọn ⋯ › Chuyển vào thùng rác | A không còn ở khu Cần xử lý |
+| 2 | Mở chi tiết A, chọn ⋯ › Chuyển vào thùng rác | A không còn trong danh sách hôm nay |
 | 3 | Mở Thùng rác | A ở trên, B ở dưới. Mỗi dòng có tiêu đề, channel, ngày xoá 08/12, còn 30 ngày, nút Khôi phục. Không có thao tác xoá vĩnh viễn hay dọn sạch |
-| 4 | Khôi phục A | A về Đã xếp 07/12, là việc dở, hiện ở khu Cần xử lý |
+| 4 | Khôi phục A | A về Đã xếp 07/12, là việc dở, hiện ké trong danh sách hôm nay |
 | 5 | Khôi phục B | B về Đã xếp 09/12 |
 
 #### TC-VIEC-52 · Xoá và khôi phục việc có timebox trên Google
@@ -1102,7 +1104,7 @@ Sửa một lần không đụng series; thao tác series chỉ đổi các lầ
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
-| Tiền điều kiện | MAU-TRONG, thêm channel "Gia đình" (việc đời sống) |
+| Tiền điều kiện | MAU-TRONG, thêm channel "Gia đình" |
 | Dữ liệu | Theo thứ tự tạo: việc "Nộp thuế" channel Công việc (người dùng, popup); việc "Đi chợ" channel Gia đình (người dùng, popup); việc "Tóm tắt email" channel Cá nhân (agent tạo) |
 
 | # | Bước | Kết quả mong đợi |
@@ -1112,7 +1114,7 @@ Sửa một lần không đụng series; thao tác series chỉ đổi các lầ
 | 3 | Tự chọn channel Cá nhân, rồi sửa tiêu đề thành "Đi chợ" | Channel vẫn là Cá nhân |
 | 4 | Enter. Mở popup mới, gõ "Đọc sách" | Channel là Cá nhân (việc người dùng vừa tạo) |
 
-#### TC-VIEC-62 · Tạo channel từ dropdown và quản lý channel
+#### TC-VIEC-62 · Dropdown channel chỉ để chọn, quản lý channel ở Cài đặt
 
 | | |
 |---|---|
@@ -1120,15 +1122,18 @@ Sửa một lần không đụng series; thao tác series chỉ đổi các lầ
 | Dạng | Chính |
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
-| Tiền điều kiện | MAU-TRONG, thêm: việc A channel Cá nhân (việc đời sống) |
+| Tiền điều kiện | MAU-TRONG, thêm: việc A xếp 08/12, channel Cá nhân |
+| Ghi chú | Bỏ "Tạo channel «X»" và popup Quản lý channel (#15, ADR-0016). Không hỏi gì khi sang Cài đặt, kể cả khi đang viết (#15, thay điểm suy ra hỏi "Bỏ việc đang viết?") |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Mở popup Thêm việc, gõ "Chạy bộ". Mở dropdown Channel, gõ "Sức khoẻ" | Có lựa chọn tạo channel "Sức khoẻ" kèm hai nút chọn loại |
-| 2 | Chọn loại việc đời sống | Channel "Sức khoẻ" được tạo và chọn; tiêu đề "Chạy bộ" vẫn còn |
-| 3 | Mở dropdown, chọn mục quản lý channel | Popup Quản lý channel mở chồng lên trên, có Công việc, Cá nhân, Sức khoẻ |
-| 4 | Kéo Sức khoẻ lên đầu. Đổi tên Cá nhân thành "Riêng tư" và đổi loại sang việc làm. Đóng popup Quản lý channel | Popup Thêm việc vẫn còn "Chạy bộ". Dòng việc A hiện "Riêng tư" với vạch màu của việc làm |
-| 5 | Lưu việc. Mở Cài đặt, mục Channel | Mở cùng popup Quản lý channel, Sức khoẻ ở đầu |
+| 1 | Ở màn Hôm nay, mở popup Thêm việc, gõ "Chạy bộ". Mở dropdown Channel | Có Công việc, Cá nhân theo thứ tự, mỗi channel kèm chấm màu; cuối dropdown là mục quản lý channel. Không có lựa chọn tạo channel, không có lựa chọn loại |
+| 2 | Chọn mục quản lý channel | Không hỏi gì. Popup Thêm việc đóng, không có việc mới. Cài đặt mở ở mục Channel, có Công việc, Cá nhân |
+| 3 | Bấm Alt+← (hoặc nút lùi của chuột) | Về màn Hôm nay; popup Thêm việc mở lại, trống: không còn "Chạy bộ", các chip về mặc định |
+| 4 | Mở dropdown Channel, chọn mục quản lý channel | Cài đặt mở ở mục Channel |
+| 5 | Thêm channel "Sức khoẻ", kéo lên đầu. Đổi tên Cá nhân thành "Riêng tư" | Thứ tự Sức khoẻ, Công việc, Riêng tư. Dòng việc A hiện "#Riêng tư" |
+| 6 | Mở popup Thêm việc, mở dropdown Channel | Thứ tự Sức khoẻ, Công việc, Riêng tư |
+| 7 | Esc. Mở chi tiết A, mở dropdown Channel, chọn mục quản lý channel | Không hỏi gì; popup Chi tiết việc đóng; Cài đặt mở ở mục Channel |
 
 #### TC-VIEC-63 · Xoá channel còn việc
 
@@ -1143,7 +1148,7 @@ Sửa một lần không đụng series; thao tác series chỉ đổi các lầ
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Ở popup Quản lý channel, xoá Dự án X | Dialog xác nhận, yêu cầu chọn channel nhận |
+| 1 | Ở Cài đặt › Channel, xoá Dự án X | Dialog xác nhận, yêu cầu chọn channel nhận |
 | 2 | Chọn Công việc, xác nhận | A, B, C, mẫu của S và mọi lần của S đều thuộc Công việc. Dự án X không còn |
 | 3 | Thêm channel "Tạm" không có việc nào, rồi xoá | Dialog xác nhận, không hỏi channel nhận |
 
@@ -1242,7 +1247,7 @@ Sửa một lần không đụng series; thao tác series chỉ đổi các lầ
 | 5 | Chọn C, Ctrl+D | Bản sao của C nằm ngay dưới C |
 | 6 | Chọn bản sao, Delete | Bản sao vào thùng rác |
 | 7 | Ctrl+1. Chọn A, Enter, rồi Esc | Màn Hôm nay; chi tiết A mở rồi đóng |
-| 8 | Chọn A, F | Màn Tập trung với A |
+| 8 | Chọn A, F | Timer của A chạy; màn Tập trung mở với A |
 | 9 | Ctrl+3, rồi N | Màn Lịch; popup Thêm việc mở với ngày hôm nay |
 
 #### TC-VIEC-69 · Phím một chữ khi đang gõ
@@ -1286,13 +1291,216 @@ Sửa một lần không đụng series; thao tác series chỉ đổi các lầ
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | MAU-TRONG, thêm: mục tiêu M "Ra mắt" |
-| Dữ liệu | Việc A: một lần của series, xếp 08/12, channel Công việc, mục tiêu M, 1g30, Gấp, hạn chót 07/12 17:00, subtask 1/3 đã xong, timebox 08/12 14:00–15:30. Việc B: xếp 08/12, channel Cá nhân, Trung bình, không có gì khác |
+| Dữ liệu | Việc A "Chuẩn bị demo": một lần của series, xếp 08/12, channel Công việc, mục tiêu M, 1g30, Gấp, hạn chót 07/12 17:00, subtask 1/3 đã xong, timebox 08/12 14:00–15:30, một bản ghi thời gian 20 phút. Việc B: xếp 08/12, channel Cá nhân, Trung bình, Kế hoạch 30p, không có gì khác. Việc C: xếp 08/12, hạn chót 08/12 17:00. Việc D: xếp 08/12, hạn chót 08/12 không có giờ. Việc E "Sửa xe" trong Drift, ngăn Tháng tới. Việc F: xếp 08/12, hạn chót 16/12 |
+| Ghi chú | Dòng việc mới của #15, thay vạch màu theo loại channel và quy tắc "hạn chót quá hạn chỉ đổi màu chữ". Nút ▶, hover và bấm trên dòng: TC-VIEC-78 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Xem dòng A ở màn Hôm nay | Ô xong, tiêu đề, vạch màu của việc làm, "Công việc", "Ra mắt", "1g30", Gấp màu nhấn đỏ, hạn chót màu nhấn nhẹ không gạch đỏ, "1/3", biểu tượng lặp, "14:00–15:30". Không có nhãn đếm ngày bị hoãn |
-| 2 | Xem dòng B | Ô xong, tiêu đề, vạch màu của việc đời sống, "Cá nhân". Không có Trung bình, thời lượng, hạn chót, số subtask, biểu tượng lặp |
-| 3 | Xem A ở tab Tìm kiếm | Cùng nội dung dòng như bước 1. Popup chi tiết mục tiêu dùng dòng việc riêng, test ở #39 |
+| 1 | Xem dòng A ở màn Hôm nay | Theo thứ tự: ô xong; tiêu đề kèm "14:00–15:30", biểu tượng lặp, "1/3", tag Quá hạn; Gấp màu nhấn đỏ; "Ra mắt"; "#Công việc" với dấu `#` mang màu của Công việc, chữ tên xám; ▶; "1g30"; "20p". Không có vạch màu, không gạch đỏ, không nhãn đếm ngày bị hoãn |
+| 2 | Xem dòng B | Ô xong, tiêu đề, "#Cá nhân", "30p". Không có Ưu tiên, Mục tiêu, Thực tế, tag hạn chót, số subtask, biểu tượng lặp, vạch màu |
+| 3 | Xem dòng C, D và F | C có `Hạn 17:00`, D có `Hạn hôm nay`, F có `Hạn 16/12` cạnh tiêu đề; cả ba không có màu nhấn, không có tag Quá hạn |
+| 4 | Đồng hồ tới 17:00 | C có tag Quá hạn thay cho `Hạn 17:00`. D vẫn `Hạn hôm nay` |
+| 5 | Ở tab Tìm kiếm, tìm "demo" rồi "sua xe" | Dòng A cùng nội dung như bước 1. Dòng E có nhãn "Lưu trữ · Tháng tới", không có ▶. Popup chi tiết mục tiêu dùng dòng việc riêng, test ở #39 |
+
+## 20. Kế hoạch mặc định và timebox
+
+Kế hoạch luôn có, mặc định 30 phút, tự lấy theo việc trùng tiêu đề và đi theo timebox (#15).
+
+#### TC-VIEC-72 · Kế hoạch mặc định 30 phút ở mọi nguồn tạo
+
+| | |
+|---|---|
+| Truy về | FR-VIEC-70 |
+| Dạng | Chính |
+| Ưu tiên | P1 |
+| Cách chạy | Giao diện |
+| Tiền điều kiện | MAU-TRONG. Agent giả đã kết nối, kịch bản tạo một việc qua MCP local mà không đặt Kế hoạch |
+| Dữ liệu | Series S "Đi bộ" Mỗi ngày, lần đầu 08/12, Kế hoạch 45p |
+| Ghi chú | Thêm việc nhanh dùng cùng popup (TC-VIEC-06). Kéo khoảng giờ trên Lịch: TC-VIEC-03. Việc "Lên kế hoạch cho «M»" 15 phút: test của `muc-tieu.md` |
+
+| # | Bước | Kết quả mong đợi |
+|---|---|---|
+| 1 | Ở màn Hôm nay, bấm nút thêm việc | Chip Kế hoạch là 30p |
+| 2 | Gõ "Viết báo cáo", Enter | Việc "Viết báo cáo" có Kế hoạch 30p; dòng việc hiện "30p" |
+| 3 | Mở tab Lưu trữ, bấm nút "+ Thêm việc", gõ "Gọi thợ", Enter | Việc "Gọi thợ" ở Drift, Kế hoạch 30p |
+| 4 | Chạy kịch bản agent giả | Việc do agent tạo có Kế hoạch 30p |
+| 5 | Xem lần 10/12 của S | Kế hoạch 45p, theo mẫu |
+
+#### TC-VIEC-73 · Kế hoạch tự lấy theo việc trùng tiêu đề
+
+| | |
+|---|---|
+| Truy về | FR-VIEC-70 |
+| Dạng | Chính |
+| Ưu tiên | P2 |
+| Cách chạy | Giao diện |
+| Tiền điều kiện | MAU-TRONG |
+| Dữ liệu | Theo thứ tự tạo: việc "Nộp thuế" Kế hoạch 1g, Hoàn thành ngày 07/12; việc "Nộp thuế" Kế hoạch 45p, trong Drift. Việc "Đọc sách" Kế hoạch 2g, trong thùng rác |
+| Ghi chú | Bước 2 và bước 6 theo điểm suy ra đã duyệt ở #15 (`features/viec.md` mục 7) |
+
+| # | Bước | Kết quả mong đợi |
+|---|---|---|
+| 1 | Mở popup Thêm việc, gõ "nop thue" | Chip Kế hoạch là 45p (việc trùng tạo gần nhất; không phân biệt hoa thường và dấu) |
+| 2 | Sửa tiêu đề thành "Nộp thuế quý 4" | Chip Kế hoạch về 30p |
+| 3 | Xoá tiêu đề, gõ "Đọc sách" | Chip Kế hoạch là 30p: việc trong thùng rác không tính |
+| 4 | Xoá tiêu đề, gõ "Nộp thuế". Tự chọn Kế hoạch 15p. Sửa tiêu đề thành "Viết code", rồi lại thành "Nộp thuế" | Chip Kế hoạch vẫn là 15p sau mỗi lần sửa |
+| 5 | Enter | Việc "Nộp thuế" mới có Kế hoạch 15p |
+| 6 | Ở màn Lịch kiểu xem tuần, kéo khoảng 14:00–15:00 ở T4 09/12, gõ "Nộp thuế" | Chip Kế hoạch giữ 1g, bằng khoảng kéo; không đổi thành 15p |
+
+#### TC-VIEC-74 · Co kéo timebox đổi Kế hoạch
+
+| | |
+|---|---|
+| Truy về | FR-VIEC-71, FR-VIEC-09 |
+| Dạng | Chính |
+| Ưu tiên | P2 |
+| Cách chạy | Giao diện |
+| Tiền điều kiện | MAU-TRONG. Đồng hồ: T3 08/12/2026 09:00 |
+| Dữ liệu | Việc A xếp 08/12, Kế hoạch 30p, timebox 14:00–14:30. Việc C xếp 08/12, Kế hoạch 1g, timebox 15:00–15:30 và 16:00–16:30. Việc D xếp 08/12, Kế hoạch 30p, timebox 09:30–10:00. Việc G xếp 08/12, Kế hoạch 30p, timebox 08:00–08:30 (đã qua) và 13:00–13:30. Việc H xếp 08/12, Kế hoạch 30p, timebox 08:45–09:15 (đã bắt đầu) |
+| Ghi chú | Kế hoạch tính cả timebox đã qua, làm tròn tới bậc 5 phút gần nhất, 5p–8g. Đổi Kế hoạch chỉ chỉnh timebox khi việc có đúng một timebox chưa bắt đầu (#15). Đổi giờ sự kiện bên Google không đổi Kế hoạch: cần Google Calendar, kiểm ở test của #19 |
+
+| # | Bước | Kết quả mong đợi |
+|---|---|---|
+| 1 | Ở màn Lịch, kéo mép dưới timebox của A tới 14:50 | Timebox 14:00–14:50; Kế hoạch của A là 50p; dòng việc A hiện "50p" |
+| 2 | Mở chi tiết A, bấm Kế hoạch | Dropdown hiện "50p" ở đầu, rồi 16 mức 5p–8g |
+| 3 | Chọn 1g | Kế hoạch 1g; timebox của A thành 14:00–15:00 |
+| 4 | Đổi Kế hoạch của C sang 2g | Kế hoạch C là 2g; hai timebox của C không đổi (C có hai timebox) |
+| 5 | Co timebox 16:00–16:30 của C về 16:00–16:15 | Kế hoạch C là 45p (30 + 15 phút) |
+| 6 | Kéo dài timebox của D tới 18:30 | Timebox của D giữ 09:30–18:30 (9 giờ); Kế hoạch D là 8g |
+| 7 | Kéo dài timebox 13:00–13:30 của G tới 13:45 | Kế hoạch G là 1g15: 30 phút của timebox 08:00–08:30 đã qua cộng 45 phút |
+| 8 | Đổi Kế hoạch của H sang 1g | Kế hoạch H là 1g; timebox của H giữ 08:45–09:15 vì đã bắt đầu |
+
+## 21. Màu channel
+
+Mỗi channel một màu từ bảng 12 màu, chọn ở Cài đặt › Channel (#15, ADR-0016).
+
+#### TC-VIEC-75 · Chọn màu channel ở Cài đặt
+
+| | |
+|---|---|
+| Truy về | FR-VIEC-74, FR-VIEC-62 |
+| Dạng | Chính |
+| Ưu tiên | P2 |
+| Cách chạy | Giao diện |
+| Tiền điều kiện | MAU-TRONG, thêm: mục tiêu M channel Cá nhân; việc A xếp 08/12, channel Cá nhân, timebox 08/12 14:00–15:00 |
+| Ghi chú | Thứ tự và mã màu của bảng do design chốt (#47). Màu mặc định của channel mới: điểm suy ra #46 duyệt |
+
+| # | Bước | Kết quả mong đợi |
+|---|---|---|
+| 1 | Mở Cài đặt › Channel | Công việc màu xám (màu đầu bảng), Cá nhân màu thứ hai của bảng. Không có lựa chọn loại channel |
+| 2 | Bấm màu của Cá nhân | Hiện bảng 12 màu cố định; không có ô chọn màu tự do |
+| 3 | Chọn màu thứ năm của bảng | Đổi sang màu thứ năm ở mọi chỗ: dấu `#` của "#Cá nhân" trên dòng A (chữ "Cá nhân" vẫn xám), chấm màu ở dropdown channel và bộ lọc channel của tab Tìm kiếm, block timebox của A trên Lịch, vạch màu của card M ở tab Mục tiêu |
+| 4 | Bấm ra ngoài ô nhập, Ctrl+Z | Cá nhân về màu thứ hai ở mọi chỗ |
+| 5 | Thêm channel "Sức khoẻ" | Sức khoẻ nhận màu thứ ba (màu đầu tiên chưa channel nào dùng) |
+| 6 | Thêm 9 channel nữa, rồi thêm channel thứ 13 | 9 channel nhận lần lượt màu thứ tư tới thứ mười hai. Channel thứ 13 nhận xám (quay vòng) |
+| 7 | Đổi màu Sức khoẻ sang xám | Được; Sức khoẻ và Công việc cùng xám |
+| 8 | Xuất dữ liệu ra file, mở file | Mỗi channel có trường màu; không có trường loại |
+
+## 22. Timer trên dòng việc
+
+Bắt đầu và dừng timer bằng ▶ và ⏸ trên dòng việc (#15).
+
+#### TC-VIEC-76 · ⏸ dừng timer và lưu bản ghi, ▶ ở việc khác
+
+| | |
+|---|---|
+| Truy về | FR-VIEC-21, FR-VIEC-72 |
+| Dạng | Chính |
+| Ưu tiên | P1 |
+| Cách chạy | Giao diện |
+| Tiền điều kiện | MAU-TRONG |
+| Dữ liệu | Việc A, B xếp 08/12, chưa xong, A đứng trên B, chưa có bản ghi thời gian |
+| Ghi chú | Không có trạng thái tạm dừng. Phần còn lại của màn Tập trung: #17 |
+
+| # | Bước | Kết quả mong đợi |
+|---|---|---|
+| 1 | Ở màn Hôm nay, bấm ▶ trên dòng A | Timer của A chạy từ 09:00; màn Tập trung mở toàn màn hình với A |
+| 2 | Đồng hồ tới 09:20. Esc | Về màn Hôm nay; timer vẫn chạy. Chỗ ▶ của A thành ⏸ kèm thời gian đang chạy. Chưa có bản ghi thời gian |
+| 3 | Bấm ⏸ trên dòng A | Timer dừng; A có đúng một bản ghi 09:00–09:20; màn Tập trung không mở. Dòng A hiện Thực tế "20p" và ▶ |
+| 4 | Đồng hồ tới 09:30. Bấm ▶ trên dòng A | Timer mới của A chạy từ 09:30; bản ghi 09:00–09:20 không đổi; màn Tập trung mở |
+| 5 | Đồng hồ tới 09:40. Esc, hover dòng B, bấm ▶ | Không hỏi xác nhận, không có toast. Timer của A dừng, A có bản ghi thứ hai 09:30–09:40, Thực tế "30p". Timer của B chạy từ 09:40; màn Tập trung mở với B |
+| 6 | Đồng hồ tới 09:50. Esc, chọn A, bấm F | Timer của B dừng, B có bản ghi 09:40–09:50. Timer của A chạy từ 09:50; màn Tập trung mở với A |
+
+## 23. Đổi chỗ bằng phím
+
+#### TC-VIEC-77 · Alt+↑ / Alt+↓ đổi chỗ việc trong nhóm
+
+| | |
+|---|---|
+| Truy về | FR-VIEC-67 |
+| Dạng | Chính |
+| Ưu tiên | P2 |
+| Cách chạy | Giao diện |
+| Tiền điều kiện | MAU-TRONG |
+| Dữ liệu | Việc A, B, C xếp 08/12, chưa xong, theo thứ tự đó. Việc D, E xếp 08/12, đã xong; E ở đầu nhóm đã xong |
+| Ghi chú | Alt+↑ ↓ trên một việc hiện ké thì xếp việc vào hôm nay: TC-VIEC-79 |
+
+| # | Bước | Kết quả mong đợi |
+|---|---|---|
+| 1 | Ở màn Hôm nay, chọn C, bấm Alt+↑ | Thứ tự A, C, B; C vẫn đang được chọn |
+| 2 | Bấm Alt+↑ | Thứ tự C, A, B |
+| 3 | Bấm Alt+↑ | Không đổi: C đã ở đầu nhóm |
+| 4 | Chọn B, bấm Alt+↓ | Không đổi: B vẫn ở cuối nhóm chưa xong, không sang nhóm đã xong |
+| 5 | Chọn E, bấm Alt+↑ | Không đổi: E vẫn ở đầu nhóm đã xong, vẫn Hoàn thành |
+| 6 | Mở chi tiết C, xem nhật ký | Không có dòng về thứ tự |
+
+## 24. Thao tác trên dòng việc
+
+#### TC-VIEC-78 · Nút ▶, hover và bấm trên dòng việc
+
+| | |
+|---|---|
+| Truy về | FR-VIEC-72, FR-VIEC-73 |
+| Dạng | Chính |
+| Ưu tiên | P2 |
+| Cách chạy | Giao diện |
+| Tiền điều kiện | MAU-TRONG, thêm: mục tiêu M |
+| Dữ liệu | Việc A, B, C xếp 08/12, chưa xong, theo thứ tự đó; A channel Công việc, Kế hoạch 30p, chưa gắn mục tiêu; B gắn M, có một bản ghi thời gian 15 phút; C Trung bình, chưa gắn mục tiêu. Việc D xếp 08/12, đã xong. Việc E xếp T5 10/12 |
+
+| # | Bước | Kết quả mong đợi |
+|---|---|---|
+| 1 | Xem màn Hôm nay, không hover | ▶ hiện ở A (việc chưa xong đầu tiên) và B (đã có Thực tế). C và D không có ▶ |
+| 2 | Hover dòng C | Cả dòng đổi nền; ▶ hiện; ở chỗ trống hiện icon lịch, icon cờ, icon mục tiêu |
+| 3 | Hover dòng D | Không có ▶ |
+| 4 | Hover C, bấm icon cờ, chọn Cao | C có mức Cao; cột Ưu tiên của C hiện Cao |
+| 5 | Hover C, bấm icon mục tiêu, chọn M | C gắn M; cột Mục tiêu của C hiện M |
+| 6 | Bấm mục tiêu M trên dòng B | Popup chi tiết mục tiêu M mở |
+| 7 | Esc. Bấm channel trên dòng A, chọn Cá nhân | Dropdown channel mở; A thuộc Cá nhân |
+| 8 | Bấm Kế hoạch trên dòng A, chọn 1g | Dropdown có các mức 5p–8g; A có Kế hoạch 1g |
+| 9 | Bấm Thực tế trên dòng B | Dropdown thực tế mở: các mức 5p, 10p mờ; có Clear |
+| 10 | Hover C, bấm icon lịch | Ô chọn ngày mở, có lựa chọn Lưu trữ kèm sáu ngăn |
+| 11 | Chọn T5 10/12 | C xếp 10/12, không còn trong danh sách hôm nay; có toast Hoàn tác |
+| 12 | Bấm vào tiêu đề A | Chi tiết việc A mở |
+| 13 | Esc. Mở Bảng, không hover | Không dòng nào có ▶, kể cả A (việc chưa xong đầu tiên của 08/12) và B (đã có Thực tế): quy tắc "luôn hiện" chỉ áp cho danh sách hôm nay |
+| 14 | Hover dòng E ở cột 10/12 | ▶ hiện |
+| 15 | Bấm ▶ trên E | Timer của E chạy từ 09:00; màn Tập trung mở với E. E được xếp vào hôm nay: ngày dự định 08/12 |
+| 16 | Esc | Về Bảng (màn trước đó); timer vẫn chạy; E nằm ở cột 08/12 |
+| 17 | Mở màn Hôm nay, chuyển sang xem T5 10/12. Không hover, rồi hover dòng C | Không hover thì không dòng nào có ▶; hover C thì ▶ hiện |
+
+#### TC-VIEC-79 · Xếp ngầm việc hiện ké vào hôm nay
+
+| | |
+|---|---|
+| Truy về | FR-VIEC-75 |
+| Dạng | Chính |
+| Ưu tiên | P2 |
+| Cách chạy | Giao diện |
+| Tiền điều kiện | MAU-TRONG |
+| Dữ liệu | Việc A xếp 08/12, chưa xong. Việc P, Q, R, S, U xếp T2 07/12, chưa xong (việc dở, hiện ké trong danh sách hôm nay). Việc V trong Drift, ngăn Nháp, hạn chót 07/12 (quá hạn, hiện ké) |
+| Ghi chú | ▶ trên một việc hiện ké: TC-VIEC-21. Quy tắc hiện ké: ADR-0015, `features/hom-nay.md` (#46) |
+
+| # | Bước | Kết quả mong đợi |
+|---|---|---|
+| 1 | Ở màn Hôm nay, kéo P xuống ngay dưới A | P xếp 08/12, nằm ngay dưới A. Không có toast |
+| 2 | Mở chi tiết P, xem nhật ký | Có dòng "Xếp vào hôm nay" |
+| 3 | Esc. Ctrl+Z | P về 07/12, lại hiện ké |
+| 4 | Chọn Q, bấm Alt+↓ | Q xếp 08/12. Không có toast |
+| 5 | Bấm Kế hoạch trên dòng R, chọn 1g | R có Kế hoạch 1g, xếp 08/12. Không có toast |
+| 6 | Mở chi tiết U, bấm Thực tế, chọn 15p | U có Thực tế 15p, xếp 08/12. Không có toast |
+| 7 | Esc. Mở chi tiết S, bấm Bắt đầu | Màn Tập trung mở với S; S xếp 08/12 |
+| 8 | Esc. Chọn P, bấm T | P xếp 08/12; có toast Hoàn tác; P giữ nguyên vị trí trong danh sách |
+| 9 | Xem dòng V, rồi hover | Nhãn "Lưu trữ · Nháp", tag Quá hạn. Không có ▶, không có ô Thực tế, kể cả khi hover |
+| 10 | Bấm Kế hoạch trên dòng V, chọn 45p | V có Kế hoạch 45p, ra khỏi Drift, xếp 08/12. Không có toast |
 
 ## Truy vết
 
@@ -1306,7 +1514,7 @@ Sửa một lần không đụng series; thao tác series chỉ đổi các lầ
 | FR-VIEC-06 | TC-VIEC-01 |
 | FR-VIEC-07 | TC-VIEC-06, TC-VIEC-07 |
 | FR-VIEC-08 | TC-VIEC-08 |
-| FR-VIEC-09 | TC-VIEC-09 |
+| FR-VIEC-09 | TC-VIEC-09, TC-VIEC-74 |
 | FR-VIEC-10 | TC-VIEC-10, TC-VIEC-11, TC-VIEC-12 |
 | FR-VIEC-11 | TC-VIEC-12 |
 | FR-VIEC-12 | TC-VIEC-12 |
@@ -1318,7 +1526,7 @@ Sửa một lần không đụng series; thao tác series chỉ đổi các lầ
 | FR-VIEC-18 | TC-VIEC-17 |
 | FR-VIEC-19 | TC-VIEC-18 |
 | FR-VIEC-20 | TC-VIEC-19 |
-| FR-VIEC-21 | TC-VIEC-20, TC-VIEC-21 |
+| FR-VIEC-21 | TC-VIEC-20, TC-VIEC-21, TC-VIEC-76 |
 | FR-VIEC-22 | TC-VIEC-22, TC-VIEC-23 |
 | FR-VIEC-23 | TC-VIEC-24 |
 | FR-VIEC-24 | TC-VIEC-25 |
@@ -1359,11 +1567,17 @@ Sửa một lần không đụng series; thao tác series chỉ đổi các lầ
 | FR-VIEC-59 | TC-VIEC-59 |
 | FR-VIEC-60 | TC-VIEC-61 |
 | FR-VIEC-61 | TC-VIEC-62 |
-| FR-VIEC-62 | TC-VIEC-62, TC-VIEC-64 |
+| FR-VIEC-62 | TC-VIEC-62, TC-VIEC-64, TC-VIEC-75 |
 | FR-VIEC-63 | TC-VIEC-63, TC-VIEC-64 |
 | FR-VIEC-64 | TC-VIEC-65 |
 | FR-VIEC-65 | TC-VIEC-66 |
 | FR-VIEC-66 | TC-VIEC-65, TC-VIEC-67 |
-| FR-VIEC-67 | TC-VIEC-68, TC-VIEC-69 |
+| FR-VIEC-67 | TC-VIEC-68, TC-VIEC-69, TC-VIEC-77 |
 | FR-VIEC-68 | TC-VIEC-70 |
 | FR-VIEC-69 | TC-VIEC-71 |
+| FR-VIEC-70 | TC-VIEC-72, TC-VIEC-73 |
+| FR-VIEC-71 | TC-VIEC-74 |
+| FR-VIEC-72 | TC-VIEC-76, TC-VIEC-78 |
+| FR-VIEC-73 | TC-VIEC-78 |
+| FR-VIEC-74 | TC-VIEC-75 |
+| FR-VIEC-75 | TC-VIEC-21, TC-VIEC-79 |

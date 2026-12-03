@@ -1,6 +1,6 @@
 # Snow Rise 1.0: SRS
 
-Cập nhật: 03/12/2026 · Trạng thái: bản nháp, chờ duyệt (#9)
+Cập nhật: 04/12/2026 · Trạng thái: bản nháp, chờ duyệt (#9)
 
 Tài liệu này ghi các yêu cầu chung cho cả app: quy ước, mô hình dữ liệu khái niệm, ràng buộc sẵn sàng cloud, yêu cầu riêng cho Windows và yêu cầu phi chức năng. Vấn đề, tính năng và màn hình nằm ở [`PRD.md`](PRD.md). Flow, checklist nghiệm thu và FR của từng nhóm nằm ở `features/<nhóm>.md`. Thuật ngữ theo [`context/GLOSSARY.md`](../../context/GLOSSARY.md).
 
@@ -95,9 +95,9 @@ Mọi thực thể có `id` (UUIDv7), `created_at`, `updated_at`; thực thể x
 | Thực thể | Thuộc tính chính | Ghi chú |
 |---|---|---|
 | **Hồ sơ** | Cài đặt của hồ sơ (mục 2.4); thời điểm chạy gần nhất của bước trôi vào Drift (dữ liệu hệ thống, không hiện ở giao diện) | Đúng một bản ghi mỗi máy |
-| **Channel** | tên, loại (việc làm / việc đời sống), thứ tự | App tạo sẵn "Công việc" (việc làm) và "Cá nhân" (việc đời sống) |
+| **Channel** | tên, màu (một trong 12 màu của bảng màu channel), thứ tự | App tạo sẵn "Công việc" và "Cá nhân". Không có loại; màu là dữ liệu của hồ sơ, có trong file xuất, không ghi lên Google (#15, [ADR-0016](../adr/0016-moi-channel-mot-mau-rieng-bo-loai-channel.md)). Màu mặc định của channel mới: #46 |
 | **Mục tiêu** | tiêu đề, ghi chú, channel (đúng một), tuần bắt đầu (ngày Thứ Hai của tuần ISO), trạng thái (Mới tạo / Đang thực hiện / Hoàn thành), đã từng có việc, thời điểm hoàn thành, thứ tự | Chỉ người dùng (hoặc agent theo yêu cầu của người dùng) đặt Hoàn thành; không tự hoàn thành. Gắn việc vào mục tiêu Hoàn thành thì mở lại, trừ lần lặp do series tự sinh. Mở lại thì về Đang thực hiện, hoặc Mới tạo nếu chưa từng có việc. Xoá mục tiêu bằng `deleted_at`, không vào Thùng rác; việc chỉ bỏ liên kết (#14, [ADR-0004](../adr/0004-muc-tieu-hoan-thanh-bang-tay-theo-tuan.md)) |
-| **Việc** | tiêu đề, ghi chú, channel (đúng một), mục tiêu (không hoặc một), thời lượng dự kiến, priority (luôn có, mặc định Trung bình), hạn chót (thời điểm nếu có giờ, ngày nếu chỉ có ngày), trạng thái (Đã xếp / Drift / Hoàn thành / Đã xoá), ngày dự định (trống khi ở Drift), ngăn (chỉ khi ở Drift, mặc định Nháp), thời điểm vào ngăn, thời điểm Keep gần nhất, thứ tự trong danh sách, thứ tự trong mục tiêu, thời điểm hoàn thành, trạng thái trước khi xoá (gồm ngăn) | Ngăn, thời điểm vào ngăn và thời điểm Keep dùng để chọn việc hỏi Keep / Let go ở Weekly Settle (#13). Instance có thêm series và ngày gốc; instance tách khỏi series thì bỏ liên kết series, ngày gốc thành ngày ngoại lệ. Instance không bao giờ ở trạng thái Drift: logic nghiệp vụ từ chối mọi đường chuyển (kéo, agent, đưa tất cả vào Drift) (#12). Khôi phục từ thùng rác dùng "trạng thái trước khi xoá" |
+| **Việc** | tiêu đề, ghi chú, channel (đúng một), mục tiêu (không hoặc một), thời lượng dự kiến (luôn có, mặc định 30 phút, #15), priority (luôn có, mặc định Trung bình), hạn chót (thời điểm nếu có giờ, ngày nếu chỉ có ngày), trạng thái (Đã xếp / Drift / Hoàn thành / Đã xoá), ngày dự định (trống khi ở Drift), ngăn (chỉ khi ở Drift, mặc định Nháp), thời điểm vào ngăn, thời điểm Keep gần nhất, thứ tự trong danh sách, thứ tự trong mục tiêu, thời điểm hoàn thành, trạng thái trước khi xoá (gồm ngăn) | Ngăn, thời điểm vào ngăn và thời điểm Keep dùng để chọn việc hỏi Keep / Let go ở Weekly Settle (#13). Instance có thêm series và ngày gốc; instance tách khỏi series thì bỏ liên kết series, ngày gốc thành ngày ngoại lệ. Instance không bao giờ ở trạng thái Drift: logic nghiệp vụ từ chối mọi đường chuyển (kéo, agent, kể cả thao tác hàng loạt của agent) (#12, #15). Khôi phục từ thùng rác dùng "trạng thái trước khi xoá" |
 | **Subtask** | tiêu đề, đã xong, thứ tự | Thực thể riêng, không phải việc con: một cấp, tối đa 100 mỗi việc, không có ngày, thời lượng, channel hay timebox. Xoá subtask vẫn gắn `deleted_at` nhưng không hiện ở thùng rác (CLD-04, #12) |
 | **Series** | quy tắc lặp (loại, mỗi N, các thứ, ngày hoặc thứ n trong tháng, ngày trong năm), mẫu (tiêu đề, ghi chú, channel, mục tiêu, thời lượng, priority, subtask), giờ cố định (tuỳ chọn, lập lịch cứng), đã dừng | Không có điều kiện kết thúc. Dừng lặp bỏ các lần chưa ai đụng tới từ ngày mai; series đã dừng không bật lại, bật lặp trên một lần của nó là tạo series mới. Instance được sinh thật từ hôm nay tới hết 14 ngày sau hôm nay; không sinh bù ngày đã qua (#12) |
 | **Ngày ngoại lệ** | series, ngày gốc | Series không bao giờ sinh lại instance cho ngày này |
@@ -112,7 +112,7 @@ Mọi thực thể có `id` (UUIDv7), `created_at`, `updated_at`; thực thể x
 
 Chuỗi popup đã đi qua (việc ↔ mục tiêu, ADR-0005) chỉ nằm trong bộ nhớ, mất khi đóng popup, không ghi nhật ký (#14).
 
-Lịch sử Hoàn tác chỉ nằm trong bộ nhớ, tối đa 20 thao tác, mất khi thoát hẳn app; không lưu xuống DB. Lịch sử gồm cả thao tác trên mục tiêu: tạo, sửa trường, hoàn thành, mở lại, đổi thứ tự, xoá (#14). Mỗi mục nhớ trạng thái của việc (hoặc mục tiêu) ngay sau thao tác; nếu sau đó hệ thống, Google hay agent đã đổi việc thì không hoàn tác, chỉ báo và bỏ mục đó (#12). Chờ ticket nhóm: phiên chat và thẻ đề xuất của agent có lưu hay không (#18).
+Lịch sử Hoàn tác chỉ nằm trong bộ nhớ, tối đa 20 thao tác, mất khi thoát hẳn app; không lưu xuống DB. Lịch sử gồm cả thao tác trên mục tiêu: tạo, sửa trường, hoàn thành, mở lại, đổi thứ tự, xoá (#14), và đổi màu channel (#15). Mỗi mục nhớ trạng thái của việc (hoặc mục tiêu) ngay sau thao tác; nếu sau đó hệ thống, Google hay agent đã đổi việc thì không hoàn tác, chỉ báo và bỏ mục đó (#12). Chờ ticket nhóm: phiên chat và thẻ đề xuất của agent có lưu hay không (#18).
 
 ### 2.3 Thời gian
 
@@ -143,7 +143,8 @@ Ba kiểu lưu theo CLD-02:
 | Phím tắt toàn cục | của máy | Gồm phím mở cửa sổ Thêm việc nhanh, mặc định Ctrl+Alt+N, đổi được (#12) |
 | Tự khởi động | của máy | |
 | Mica | của máy | Chỉ Windows 11 |
-| Vị trí cửa sổ, widget; thanh bên mở hay thu | của máy | |
+| Vị trí cửa sổ, widget; thanh điều hướng trái và thanh bên mở hay thu | của máy | Mỗi thanh một trạng thái (#15) |
+| Lịch nào đang hiện ở tab Lịch và màn Lịch | của máy | Menu `Hiện lịch`: Snow Rise, từng lịch Google đang đồng bộ, Việc đã hoàn thành. Dùng chung cho tab Lịch ở mọi màn và màn Lịch. Chỉ ảnh hưởng chỗ xem, agent vẫn tránh giờ bận; khác với lịch được chọn để đồng bộ ở GC-06 (#15) |
 | Ngăn nào của Lưu trữ đang thu gọn | của máy | Dùng chung cho màn Lưu trữ và tab Lưu trữ. Bộ lọc của Lưu trữ không lưu: mở lại app thì hết lọc (#13) |
 | Thư mục sao lưu | của máy | Đường dẫn chỉ đúng trên máy này |
 | Kết nối Claude Code | của máy | Không lưu gì của Claude Code, chỉ dò lại mỗi lần |
@@ -158,7 +159,7 @@ Cài đặt mới do ticket nhóm chốt thì thêm vào bảng này, kèm loạ
 
 Tính lại mỗi khi cần, không lưu thành cột (CLD-10):
 
-- Việc dở, quá hạn, lần bỏ lỡ, danh sách Cần xử lý.
+- Việc dở, quá hạn, lần bỏ lỡ, danh sách hôm nay (gồm việc hiện ké, #15, [ADR-0015](../adr/0015-viec-do-va-viec-toi-han-hien-ke-trong-danh-sach-hom-nay.md)).
 - Lần dự kiến của series (xa hơn 14 ngày tới).
 - Số ngày bị hoãn, tính theo lịch làm việc hiện tại cho cả những ngày đã qua; không lưu lịch sử của lịch làm việc (#13).
 - Thời gian thực tế của một việc (tổng bản ghi thời gian).
@@ -235,7 +236,7 @@ Nguồn: kết quả issue #4 (Tauri 2.13, plugin chính thức 2.x). Flow chi t
 
 - **A11Y-01** Mọi thao tác chính làm được bằng bàn phím, và luôn thấy rõ ô đang được chọn.
 - **A11Y-02** Độ tương phản đạt WCAG 2.2 AA ở cả giao diện sáng lẫn tối.
-- **A11Y-03** Windows bật "giảm hiệu ứng động" thì app tắt chuyển động.
+- **A11Y-03** Windows bật "giảm hiệu ứng động" thì app tắt chuyển động, kể cả hiệu ứng đầy lên của thanh tiến độ ở Hôm nay (#15).
 - **A11Y-04** Giao diện không vỡ ở mức phóng to 100–200%.
 - **A11Y-05** Nút và ô nhập có nhãn cho trình đọc màn hình. Bản 1.0 chưa kiểm thử trọn flow với Narrator.
 
@@ -342,6 +343,7 @@ Nguồn: kết quả issue #11, [ADR-0003](../adr/0003-ket-noi-google-calendar-t
 | Vòng đời việc, thùng rác, trôi vào Drift | #7 |
 | Thuộc tính việc, subtask, series và lập lịch cứng, Hoàn tác, tìm kiếm, phím tắt thêm việc nhanh | #12 |
 | Ngăn của Drift, màn Lưu trữ, Keep / Let go, thời điểm ghi trôi vào Drift | #13 |
+| Danh sách hôm nay, màu channel, thời lượng dự kiến mặc định 30 phút, cài đặt thu gọn thanh và ẩn hiện lịch | #15, ADR-0015, ADR-0016 |
 | Danh sách tính năng, nhóm | #6, PRD |
 | Khả năng của Tauri trên Windows | #4 |
 | Agent qua Claude Code | ADR-0002 |

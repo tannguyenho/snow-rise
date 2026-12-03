@@ -1,8 +1,8 @@
 # Nhóm Drift
 
-Cập nhật: 03/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#35)
+Cập nhật: 04/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#35), sửa theo #15
 
-Flow, checklist nghiệm thu và FR của nhóm Drift. Nguồn là kết quả grilling ở #13 và vòng đời việc ở #7. Mô hình dữ liệu và ràng buộc chung nằm ở [`SRS.md`](../SRS.md); mâu thuẫn thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md): Drift, Ngăn, Nháp, Keep / Let go, Trôi vào Drift, Số ngày bị hoãn. Test case: [`tests/drift.md`](../tests/drift.md).
+Flow, checklist nghiệm thu và FR của nhóm Drift. Nguồn là kết quả grilling ở #13 và vòng đời việc ở #7; chỗ hiện việc tới hạn sửa theo #15 ([ADR-0015](../../adr/0015-viec-do-va-viec-toi-han-hien-ke-trong-danh-sach-hom-nay.md)). Mô hình dữ liệu và ràng buộc chung nằm ở [`SRS.md`](../SRS.md); mâu thuẫn thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md): Drift, Ngăn, Nháp, Keep / Let go, Trôi vào Drift, Số ngày bị hoãn. Test case: [`tests/drift.md`](../tests/drift.md).
 
 Cả nhóm là **Bắt buộc**, kể cả ngăn, bộ lọc và kéo để đổi chỗ (#13).
 
@@ -15,9 +15,9 @@ Trên giao diện, Drift gọi là "Lưu trữ". Câu chữ trên giao diện tr
 | Thuộc nhóm này | Thuộc nhóm khác |
 |---|---|
 | Sáu ngăn; vào Drift vào ngăn nào, nằm ở đâu | Thuộc tính việc, popup Thêm việc và Chi tiết việc, phím chung: [`viec.md`](viec.md) |
-| Màn Lưu trữ và tab Lưu trữ ở thanh bên | Hôm nay có thành tab ở thanh bên của Bảng và Lịch không: #15, #16 |
+| Màn Lưu trữ và tab Lưu trữ ở thanh bên | Thanh bên của Bảng và Lịch: #16. Hai màn này không có tab Hôm nay (#15) |
 | Tab Hôm nay và tab Lịch ở thanh bên của màn Lưu trữ | Quy tắc thả việc vào vùng chính của Bảng và Lịch, bước lưới giờ: #16 |
-| Đổi ngăn, đổi thứ tự, lọc | Khu Cần xử lý: #15 |
+| Đổi ngăn, đổi thứ tự, lọc | Màn Hôm nay và danh sách hôm nay, kể cả việc ở Drift hiện ké: #15, FR ở `hom-nay.md` (#46) |
 | Việc trong Drift: Chi tiết việc, phím, hạn chót | Màn Tập trung, timer: #17 |
 | Trôi vào Drift | Thẻ Morning Rise, Weekly Settle: #18. Tool MCP: #24 |
 | Quy tắc chọn việc cho Morning Rise, Keep / Let go, xếp Nháp vào ngăn | Hiệu năng (PERF-08): `tests/chung.md` (#29) |
@@ -71,8 +71,8 @@ Lưu trữ              [Channel ▾] [Ưu tiên ▾]           [+ Thêm việc]
 Hai tab là bản gọn của Hôm nay và Lịch, để xếp việc từ Drift vào một ngày mà không rời màn Lưu trữ.
 
 - **Ngày đang xem:** mặc định hôm nay. Đầu tab có nút ‹ › để lùi hoặc tiến một ngày và một ô chọn ngày trên lịch. Hai tab dùng chung ngày đang xem. Rời màn Lưu trữ rồi quay lại thì ngày đang xem về hôm nay.
-- **Tab Hôm nay:** danh sách việc của ngày đang xem. Thả một việc từ Drift vào: việc có ngày dự định là ngày đó, nằm đúng chỗ thả trong nhóm chưa xong; thả vào nhóm đã xong thì nằm cuối nhóm chưa xong.
-- **Tab Lịch:** lịch một ngày của ngày đang xem. Thả một việc vào một giờ: việc có ngày dự định là ngày đó và một timebox bắt đầu ở giờ thả (theo bước lưới của Lịch, #16), dài bằng Kế hoạch, hoặc 30 phút nếu Kế hoạch trống. Timebox vẫn tạo khi trùng giờ bận. Kế hoạch không đổi.
+- **Tab Hôm nay:** danh sách việc của ngày đang xem. Khi đang xem hôm nay, tab hiện đúng danh sách hôm nay như màn Hôm nay, kể cả việc hiện ké (ADR-0015, #15). Thả một việc từ Drift vào: việc có ngày dự định là ngày đó, nằm đúng chỗ thả trong nhóm chưa xong; thả vào nhóm đã xong thì nằm cuối nhóm chưa xong.
+- **Tab Lịch:** lịch một ngày của ngày đang xem. Thả một việc vào một giờ: việc có ngày dự định là ngày đó và một timebox bắt đầu ở giờ thả (theo bước lưới của Lịch, #16), dài bằng Kế hoạch (Kế hoạch luôn có, #15). Timebox vẫn tạo khi trùng giờ bận. Kế hoạch không đổi.
 - **Ngày đã qua:** xem được, nhưng không nhận việc thả vào: con trỏ hiện dấu cấm, thả ra không có gì xảy ra.
 - Thả xong có toast Hoàn tác, như kéo việc sang ngày khác (viec.md mục 3.10).
 
@@ -80,7 +80,7 @@ Hai tab là bản gọn của Hôm nay và Lịch, để xếp việc từ Drift
 
 - Tab Lưu trữ là bản gọn của cùng bộ phận với màn Lưu trữ: sáu ngăn, thu gọn hoặc mở, bộ lọc, nút "+ Thêm việc", nút + của từng ngăn, kéo để đổi chỗ và đổi ngăn.
 - Trạng thái thu gọn và bộ lọc dùng chung với màn Lưu trữ.
-- **Kéo từ tab vào vùng chính** (danh sách Hôm nay, một cột Bảng, một giờ trên Lịch): việc rời Drift, nhận ngày (và timebox nếu thả vào giờ) theo chỗ thả. Quy tắc thả của vùng chính do #15, #16 chốt.
+- **Kéo từ tab vào vùng chính** (danh sách Hôm nay, một cột Bảng, một giờ trên Lịch): việc rời Drift, nhận ngày (và timebox nếu thả vào giờ) theo chỗ thả. Thả vào danh sách Hôm nay: việc nhận ngày đang xem, đúng chỗ thả trong nhóm chưa xong; thả vào nhóm đã xong thì nằm cuối nhóm chưa xong; ngày đã qua không nhận việc thả vào (#15). Quy tắc thả vào Bảng và Lịch do #16 chốt.
 - **Kéo từ vùng chính vào tab:** việc vào Drift theo mục 3.5.
 
 ### 3.4 Thêm việc vào Drift
@@ -101,8 +101,8 @@ Việc vào **Nháp**, trừ khi người dùng tự chọn ngăn.
 
 | Đường vào | Ngăn | Vị trí |
 |---|---|---|
-| Phím D; chip Ngày chọn "Lưu trữ" mà không chọn ngăn; Cần xử lý; thẻ Snow Path; Thêm việc nhanh | Nháp | Cuối Nháp |
-| Chip Ngày chọn một ngăn (popup Thêm việc, Chi tiết việc) | Ngăn đó | Cuối ngăn |
+| Phím D (kể cả trên việc dở hiện ké ở Hôm nay, #15); chip Ngày hoặc icon lịch trên dòng việc chọn "Lưu trữ" mà không chọn ngăn; thẻ Snow Path; Thêm việc nhanh | Nháp | Cuối Nháp |
+| Chip Ngày (popup Thêm việc, Chi tiết việc) hoặc icon lịch trên dòng việc (#15) chọn một ngăn | Ngăn đó | Cuối ngăn |
 | Nút + của một ngăn | Ngăn đó | Cuối ngăn |
 | Kéo thả vào một ngăn đang mở | Ngăn đó | Đúng chỗ thả |
 | Kéo thả lên tiêu đề của một ngăn đang thu gọn | Ngăn đó | Cuối ngăn |
@@ -126,11 +126,12 @@ Việc vào **Nháp**, trừ khi người dùng tự chọn ngăn.
 
 - Kéo vào tab Hôm nay hoặc tab Lịch ở màn Lưu trữ (mục 3.2).
 - Kéo từ tab Lưu trữ vào vùng chính của Hôm nay, Bảng, Lịch (mục 3.3).
-- Phím T: vào hôm nay, cuối nhóm chưa xong.
-- Chip Ngày trong Chi tiết việc: chọn một ngày.
+- Phím T: vào hôm nay, cuối nhóm chưa xong; trên một việc đang hiện ké ở danh sách hôm nay thì việc giữ nguyên vị trí (#15).
+- Ở danh sách hôm nay, với việc ở Drift đang hiện ké (mục 3.9): kéo đổi chỗ, Alt+↑ ↓ hoặc sửa Kế hoạch thì việc được xếp ngầm vào hôm nay: không có toast, Ctrl+Z hoàn tác được, nhật ký ghi "Xếp vào hôm nay" (#15, ADR-0015, FR-VIEC-75). Việc ở Drift hiện ké không có ▶ và ô Thực tế, nên không có đường xếp bằng ▶, nút Bắt đầu hay sửa Thực tế.
+- Chip Ngày trong Chi tiết việc, hoặc icon lịch trên dòng việc (#15): chọn một ngày.
 - Bấm ô xong: việc Hoàn thành, ngày dự định thành hôm nay (#7, FR-VIEC-18).
 
-Rời Drift thì việc mất ngăn, thời điểm vào ngăn và thời điểm Keep. Kéo và phím T có toast Hoàn tác; xong không có toast, Ctrl+Z hoàn tác được (viec.md mục 3.10). Nhật ký ghi ra khỏi Drift (viec.md mục 3.11).
+Rời Drift thì việc mất ngăn, thời điểm vào ngăn và thời điểm Keep. Kéo sang một ngày và phím T có toast Hoàn tác; xong và xếp ngầm việc hiện ké không có toast, Ctrl+Z hoàn tác được (viec.md mục 3.10). Nhật ký ghi ra khỏi Drift (viec.md mục 3.11).
 
 ### 3.8 Lọc
 
@@ -161,8 +162,8 @@ Rời Drift thì việc mất ngăn, thời điểm vào ngăn và thời điể
 
   Ô xong trên dòng việc vẫn bấm được.
 - **Màn Tập trung** không cho chọn việc ở Drift. Dòng việc của việc ở Drift không có nút "Tập trung" (PRD mục 6.1), ở mọi chỗ.
-- **Hạn chót:** việc ở Drift có hạn chót hôm nay hoặc đã qua thì vẫn ở Drift và hiện thêm ở Cần xử lý (#15); chữ hạn chót đổi sang màu nhấn nhẹ khi quá hạn. Không có gì tự xảy ra.
-- **Ngoài Lưu trữ** (Tìm kiếm, Cần xử lý), dòng việc hiện nhãn "Lưu trữ · <ngăn>" thay cho ngày dự định (FR-VIEC-69). Popup chi tiết mục tiêu và card ở tab Mục tiêu chỉ hiện tên ngăn (#14).
+- **Hạn chót:** việc ở Drift có hạn chót hôm nay hoặc đã qua thì vẫn ở Drift, đúng ngăn và vị trí, và **hiện ké** trong danh sách hôm nay, đứng đầu nhóm chưa xong (#15, ADR-0015). Hạn chót đã qua thì dòng việc có tag "Quá hạn", ở mọi chỗ; hạn chót hôm nay chưa qua thì hiện `Hạn 17:00`, hoặc `Hạn hôm nay` nếu hạn chỉ có ngày. Không có gì tự xảy ra: việc chỉ rời Drift khi người dùng xếp nó vào hôm nay (mục 3.7).
+- **Ngoài Lưu trữ** (Tìm kiếm, danh sách hôm nay), dòng việc hiện nhãn "Lưu trữ · <ngăn>" thay cho ngày dự định (FR-VIEC-69). Popup chi tiết mục tiêu và card ở tab Mục tiêu chỉ hiện tên ngăn (#14).
 
 ### 3.10 Trôi vào Drift
 
@@ -198,7 +199,7 @@ Không có ngoại lệ nào khác: việc vừa có bản ghi thời gian, vừ
 
 Chưa có lần chạy trước (hồ sơ mới, hoặc vừa nhập dữ liệu thay thế toàn bộ) thì chỉ dùng mốc thứ nhất.
 
-Nhờ mốc thứ hai, nhật ký không bao giờ ghi một thời điểm mà lúc đó người dùng còn thấy việc ở Cần xử lý. Ví dụ: người dùng bỏ hạn chót đã qua của một việc dở lúc T2 14/12 10:00, thì việc trôi ở mốc T3 15/12 04:00, không phải lúc 10:00 hay một mốc trước đó; thoát app rồi mở lại lúc 15:00 cùng ngày cũng không làm việc trôi sớm hơn. App tắt nhiều ngày thì mốc thứ nhất là mốc muộn hơn, nên nhật ký ghi đúng lúc lẽ ra việc trôi (TC-XN-08).
+Nhờ mốc thứ hai, nhật ký không bao giờ ghi một thời điểm mà lúc đó người dùng còn thấy việc hiện ké trong danh sách hôm nay. Ví dụ: người dùng bỏ hạn chót đã qua của một việc dở lúc T2 14/12 10:00, thì việc trôi ở mốc T3 15/12 04:00, không phải lúc 10:00 hay một mốc trước đó; thoát app rồi mở lại lúc 15:00 cùng ngày cũng không làm việc trôi sớm hơn. App tắt nhiều ngày thì mốc thứ nhất là mốc muộn hơn, nên nhật ký ghi đúng lúc lẽ ra việc trôi (TC-XN-08).
 
 Nhật ký ghi "Trôi vào Lưu trữ", tác nhân hệ thống. `updated_at` của việc vẫn theo đồng hồ máy (CLD-07).
 
@@ -238,7 +239,7 @@ Thẻ và luồng của nhịp do #18 chốt; tool MCP do #24. Nhóm này chốt
 - [ ] **NT-DRIFT-03** Đổi thứ tự và đổi ngăn được bằng kéo hoặc chip Ngày, hoàn tác được.
 - [ ] **NT-DRIFT-04** Lọc được Drift theo channel và Priority mà không có việc nào bị giấu lâu dài.
 - [ ] **NT-DRIFT-05** Xếp được việc từ Drift vào một ngày hay một giờ cụ thể ngay ở màn Lưu trữ.
-- [ ] **NT-DRIFT-06** Việc trong Drift gọn: không bắt đầu tập trung được, không có thời gian thực tế; hạn chót vẫn được nhắc ở Cần xử lý.
+- [ ] **NT-DRIFT-06** Việc trong Drift gọn: không bắt đầu tập trung được, không có thời gian thực tế; việc tới hạn vẫn hiện ké trong danh sách hôm nay.
 - [ ] **NT-DRIFT-07** Việc dở trôi vào Nháp đúng lúc, lặng lẽ, kể cả khi app tắt nhiều ngày.
 - [ ] **NT-DRIFT-08** Nhịp chỉ hỏi những việc đáng hỏi: Morning Rise lấy ứng viên gần, Keep / Let go không hỏi lại việc vừa Keep, Nháp được xếp vào ngăn theo đề xuất của agent.
 
@@ -277,10 +278,10 @@ Truy về: NT-DRIFT-02
 **FR-DRIFT-09** Thanh bên phải của màn Lưu trữ có các tab Hôm nay, Lịch, Mục tiêu, Tìm kiếm, Agent (Agent ẩn khi chưa kết nối Claude Code); không có tab Lưu trữ.
 Truy về: NT-DRIFT-05
 
-**FR-DRIFT-10** Tab Hôm nay và tab Lịch ở màn Lưu trữ hiện một ngày, mặc định hôm nay, có nút ‹ › lùi hoặc tiến một ngày và ô chọn ngày trên lịch. Hai tab dùng chung ngày đang xem. Rời màn Lưu trữ rồi quay lại thì ngày đang xem về hôm nay.
+**FR-DRIFT-10** Tab Hôm nay và tab Lịch ở màn Lưu trữ hiện một ngày, mặc định hôm nay, có nút ‹ › lùi hoặc tiến một ngày và ô chọn ngày trên lịch. Hai tab dùng chung ngày đang xem. Rời màn Lưu trữ rồi quay lại thì ngày đang xem về hôm nay. Khi đang xem hôm nay, tab Hôm nay hiện đúng danh sách hôm nay, kể cả việc hiện ké (ADR-0015, #15).
 Truy về: NT-DRIFT-05
 
-**FR-DRIFT-11** Thả một việc từ Drift vào tab Hôm nay thì việc có ngày dự định là ngày đang xem, đúng chỗ thả trong nhóm chưa xong. Thả vào một giờ trên tab Lịch thì việc có ngày đó và một timebox bắt đầu ở giờ thả, dài bằng Kế hoạch hoặc 30 phút nếu Kế hoạch trống; Kế hoạch không đổi. Ngày đang xem đã qua thì hai tab không nhận việc thả vào.
+**FR-DRIFT-11** Thả một việc từ Drift vào tab Hôm nay thì việc có ngày dự định là ngày đang xem, đúng chỗ thả trong nhóm chưa xong. Thả vào một giờ trên tab Lịch thì việc có ngày đó và một timebox bắt đầu ở giờ thả, dài bằng Kế hoạch; Kế hoạch không đổi. Ngày đang xem đã qua thì hai tab không nhận việc thả vào.
 Truy về: NT-DRIFT-05
 
 **FR-DRIFT-12** Thanh bên của Hôm nay, Bảng và Lịch có tab Lưu trữ: sáu ngăn, thu gọn, bộ lọc, nút "+ Thêm việc", nút + của ngăn, kéo để đổi chỗ và đổi ngăn, như màn Lưu trữ. Kéo việc từ tab vào vùng chính thì việc rời Drift theo chỗ thả; kéo việc từ vùng chính vào tab thì việc vào Drift theo FR-DRIFT-02.
@@ -304,7 +305,7 @@ Truy về: NT-DRIFT-03
 
 ### Ra khỏi Drift
 
-**FR-DRIFT-17** Việc rời Drift khi được kéo vào một ngày (tab Hôm nay, tab Lịch, vùng chính của Hôm nay, Bảng, Lịch), bấm T, chọn một ngày ở chip Ngày, hoặc bấm xong. Kéo và T có toast Hoàn tác; xong không có toast, Ctrl+Z hoàn tác được (#14). Nhật ký ghi việc ra khỏi Drift.
+**FR-DRIFT-17** Việc rời Drift khi được kéo vào một ngày (tab Hôm nay, tab Lịch, vùng chính của Hôm nay, Bảng, Lịch), bấm T, chọn một ngày ở chip Ngày hoặc icon lịch trên dòng việc, bấm xong, hoặc khi đang hiện ké trong danh sách hôm nay mà được kéo đổi chỗ, bấm Alt+↑ ↓ hay sửa Kế hoạch (#15). Kéo sang một ngày và T có toast Hoàn tác; T trên một việc hiện ké thì việc giữ nguyên vị trí. Xong không có toast, Ctrl+Z hoàn tác được (#14). Xếp ngầm một việc hiện ké (kéo đổi chỗ, Alt+↑ ↓, sửa Kế hoạch) không có toast, Ctrl+Z hoàn tác được, nhật ký ghi "Xếp vào hôm nay" (FR-VIEC-75). Việc ở Drift hiện ké không có ▶ và ô Thực tế. Nhật ký ghi việc ra khỏi Drift.
 Truy về: NT-DRIFT-05
 
 ### Lọc
@@ -332,7 +333,7 @@ Truy về: NT-DRIFT-06
 **FR-DRIFT-24** Màn Tập trung không cho chọn một việc ở Drift để làm. Dòng việc của việc ở Drift không có nút "Tập trung".
 Truy về: NT-DRIFT-06
 
-**FR-DRIFT-25** Việc ở Drift có hạn chót hôm nay hoặc đã qua vẫn ở Drift, đúng ngăn và vị trí, và hiện thêm ở Cần xử lý. Hạn chót đã qua chỉ đổi màu chữ sang màu nhấn nhẹ; không có thay đổi nào tự xảy ra.
+**FR-DRIFT-25** Việc ở Drift có hạn chót hôm nay hoặc đã qua vẫn ở Drift, đúng ngăn và vị trí, và hiện ké trong danh sách hôm nay, ở đầu nhóm chưa xong, với nhãn "Lưu trữ · <ngăn>" và không có nút Tập trung (ADR-0015). Hạn chót đã qua thì dòng việc có tag "Quá hạn" ở mọi chỗ; hạn chót hôm nay chưa qua thì hiện `Hạn <giờ>`, hoặc `Hạn hôm nay` nếu hạn chỉ có ngày. Không có thay đổi nào tự xảy ra.
 Truy về: NT-DRIFT-06
 
 ### Trôi vào Drift
@@ -380,14 +381,14 @@ Truy về: NT-DRIFT-08
 
 Những điểm #13 chưa nói thẳng, được suy ra khi viết FR. Đã duyệt 03/12/2026 (#35):
 
-- **Thời điểm trôi không sớm hơn lần chạy trước** (FR-DRIFT-28). #13 chốt nhật ký ghi "thời điểm lẽ ra trôi". Khi một việc chỉ đủ điều kiện sau khi người dùng bỏ hạn chót hay đổi lịch làm việc, "thời điểm lẽ ra trôi" theo dữ liệu mới có thể rơi vào lúc người dùng còn thấy việc ở Cần xử lý. Chặn bằng mốc "lần chạy trước". App lưu thời điểm chạy gần nhất của bước trôi (SRS mục 2.5).
+- **Thời điểm trôi không sớm hơn lần chạy trước** (FR-DRIFT-28). #13 chốt nhật ký ghi "thời điểm lẽ ra trôi". Khi một việc chỉ đủ điều kiện sau khi người dùng bỏ hạn chót hay đổi lịch làm việc, "thời điểm lẽ ra trôi" theo dữ liệu mới có thể rơi vào lúc người dùng còn thấy việc hiện ké trong danh sách hôm nay. Chặn bằng mốc "lần chạy trước". App lưu thời điểm chạy gần nhất của bước trôi (SRS mục 2.5).
 - **Việc chỉ trôi ở mốc đầu ngày.** Bỏ hạn chót hay đổi lịch làm việc giữa ngày không làm việc trôi ngay; việc trôi ở mốc đầu ngày kế tiếp.
 - **Ngày dự định nằm ngoài lịch làm việc** không được đếm; đếm bắt đầu từ ngày làm việc kế tiếp trong lịch.
 - **Keep "4 tuần" đếm theo tuần ISO:** Keep ở tuần W thì không hỏi ở W+1 tới W+3, hỏi lại từ W+4.
 - **Bỏ qua bước Keep / Let go** thì không việc nào được tính là Keep.
 - **Rời Drift rồi quay lại** thì thời điểm Keep bị bỏ: việc quay lại là một lần chờ mới.
 - **Khôi phục từ thùng rác** về cuối ngăn cũ, không về vị trí cũ.
-- **Thả vào tab Lịch** tạo timebox dài bằng Kế hoạch, hoặc 30 phút nếu trống (như lập lịch cứng); Kế hoạch không đổi.
+- **Thả vào tab Lịch** tạo timebox dài bằng Kế hoạch; Kế hoạch không đổi. (Bỏ "30 phút nếu trống" ở #15: Kế hoạch luôn có, mặc định 30 phút.)
 - **Tab Hôm nay và tab Lịch** dùng chung ngày đang xem; rời màn rồi quay lại thì về hôm nay.
 - **Mặc định mọi ngăn đều mở.**
 - **Việc mới không khớp bộ lọc** vẫn hiện cho tới khi đổi bộ lọc hoặc rời màn.

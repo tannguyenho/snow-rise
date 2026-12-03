@@ -123,6 +123,7 @@ Ba kiểu lưu theo CLD-02:
 - **Hạn chót** có hai dạng (#12):
   - **Có giờ:** thời điểm tuyệt đối. Đổi timezone thì giờ hiển thị đổi theo, ví dụ 17:00 ở Hà Nội thành 19:00 ở Tokyo.
   - **Chỉ có ngày:** lưu ngày thuần như ngày dự định, không đổi khi đổi timezone hay mốc đầu ngày. Việc thành quá hạn khi ngày làm việc đó kết thúc, tức lúc mốc đầu ngày của ngày lịch hôm sau, tính theo timezone và mốc đầu ngày hiện tại. Không bỏ qua ngày nghỉ: hạn chót Thứ Sáu quá hạn lúc 04:00 sáng Thứ Bảy.
+- **Giờ cố định của series** (lập lịch cứng) quy ra thời điểm lúc sinh lần, theo timezone hiện tại và luật giờ của ngày gốc. Timebox đã sinh giữ thời điểm đó khi người dùng đổi timezone; chỉ lần sinh sau đó theo timezone mới (#31).
 - **Ngày làm việc của bản ghi thời gian** lưu lúc tạo. Sau đó đổi mốc đầu ngày hay timezone thì số liệu của ngày cũ vẫn đứng yên.
 - **Tuần** bắt đầu từ Thứ Hai theo ISO 8601. Khoá "duy nhất theo tuần" của CLD-09 dùng tuần ISO. Cho chọn ngày đầu tuần là việc sau 1.0.
 - **Hiển thị** theo `vi-VN`: giờ 24h, ngày dạng `02/12/2026`.

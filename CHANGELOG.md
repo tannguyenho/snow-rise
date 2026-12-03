@@ -2,6 +2,13 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-03 · Tài liệu nhóm Việc (#31)
+
+- Thêm `docs/product/features/viec.md`, file `features/` đầu tiên: phạm vi, thuộc tính, 15 flow, 20 dòng checklist `NT-VIEC`, 69 FR `FR-VIEC`, đều Bắt buộc.
+- Thêm `docs/product/tests/viec.md`: 71 test case `TC-VIEC` (20 P1), bảng truy vết; mỗi FR có ít nhất một test case Dạng Chính.
+- `tests/xuyen-nhom.md` và `tests/khuon.md` điền mã FR-VIEC thay cho "chờ #31".
+- Đổi timezone thì timebox lập lịch cứng đã sinh giữ nguyên thời điểm ban đầu; lần sinh sau đó theo timezone mới. TC-XN-11 bước 5 sửa theo.
+
 ## 2026-12-03 · Flow nhóm Việc (#12)
 
 - Popup Thêm việc tối giản và giống nhau ở mọi chỗ: tiêu đề cùng chip Ngày, Kế hoạch, Channel, Mục tiêu, Ưu tiên. Channel tự chọn theo tiêu đề, không thì theo việc người dùng tạo gần nhất. Chi tiết việc tự lưu từng trường; lặp lại, mục tiêu, nhân bản và xoá nằm trong menu ⋯.

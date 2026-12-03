@@ -43,8 +43,8 @@ Popup Thêm việc giống nhau ở mọi chỗ, chỉ giá trị mặc định 
 |---|---|---|
 | 1 | Ở màn Bảng, bấm thêm việc ở cột T5 10/12 | Chip Ngày là 10/12 |
 | 2 | Esc. Bấm thêm việc ở cột T2 07/12 | Chip Ngày là hôm nay 08/12 |
-| 3 | Esc. Mở popup chi tiết mục tiêu M, bấm thêm việc | Chip Ngày là "Lưu trữ · Nháp", chip Mục tiêu là M |
-| 4 | Mở dropdown Mục tiêu | Có M và lựa chọn bỏ chọn; không có H |
+| 3 | Esc. Mở popup chi tiết mục tiêu M, bấm thêm việc | Chip Ngày là "Lưu trữ · Nháp", chip Mục tiêu là M, chip Channel là channel của M |
+| 4 | Mở dropdown Mục tiêu | Nhóm Đang thực hiện có M; nhóm Đã hoàn thành có H, nằm dưới M; cuối cùng là lựa chọn bỏ chọn (#14) |
 | 5 | Esc hai lần. Mở màn Tập trung, bấm N | Chip Ngày là hôm nay, Mục tiêu trống |
 
 #### TC-VIEC-03 · Thêm việc từ một khoảng giờ trên Lịch
@@ -284,7 +284,7 @@ Xem và sửa một việc trong popup Chi tiết việc.
 |---|---|---|
 | 1 | Mở chi tiết A, mở menu ⋯ | Có Lặp lại…, Đặt mục tiêu, Nhân bản, Chuyển vào thùng rác |
 | 2 | Chọn Đặt mục tiêu, chọn M | Dòng mục tiêu M hiện ở đầu body. Menu ⋯ giờ có Đổi mục tiêu và Bỏ mục tiêu thay cho Đặt mục tiêu |
-| 3 | Bấm dòng mục tiêu M | Popup chi tiết mục tiêu M mở chồng lên trên. Đóng nó thì về popup A |
+| 3 | Bấm dòng mục tiêu M | Popup chi tiết mục tiêu M thay chỗ popup A, không chồng lên trên. Bấm Alt+← (hoặc nút lùi của chuột) thì về popup A; bấm Alt+← lần nữa thì popup đóng (ADR-0005) |
 | 4 | Bấm Bắt đầu | Màn Tập trung mở với A |
 
 #### TC-VIEC-16 · Việc trong thùng rác mở chỉ đọc
@@ -1290,7 +1290,7 @@ Sửa một lần không đụng series; thao tác series chỉ đổi các lầ
 |---|---|---|
 | 1 | Xem dòng A ở màn Hôm nay | Ô xong, tiêu đề, vạch màu của việc làm, "Công việc", "Ra mắt", "1g30", Gấp màu nhấn đỏ, hạn chót màu nhấn nhẹ không gạch đỏ, "1/3", biểu tượng lặp, "14:00–15:30". Không có nhãn đếm ngày bị hoãn |
 | 2 | Xem dòng B | Ô xong, tiêu đề, vạch màu của việc đời sống, "Cá nhân". Không có Trung bình, thời lượng, hạn chót, số subtask, biểu tượng lặp |
-| 3 | Xem A ở tab Tìm kiếm và trong popup chi tiết mục tiêu M | Cùng nội dung dòng như bước 1 |
+| 3 | Xem A ở tab Tìm kiếm | Cùng nội dung dòng như bước 1. Popup chi tiết mục tiêu dùng dòng việc riêng, test ở #39 |
 
 ## Truy vết
 

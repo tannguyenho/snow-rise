@@ -27,7 +27,7 @@ Số giờ người dùng định dành cho một việc khi lập kế hoạch.
 _Avoid_: estimate, planned time (trong văn bản nghiệp vụ), ước lượng
 
 **Thời gian thực tế**:
-Tổng các bản ghi thời gian của một việc. Việc chưa có bản ghi nào thì số liệu tổng kết lấy thời lượng dự kiến thay vào (chốt 02/12/2026).
+Tổng các bản ghi thời gian của một việc. Việc đã xong mà chưa có bản ghi nào thì số liệu tổng kết lấy thời lượng dự kiến thay vào; việc chưa xong mà chưa có bản ghi thì tính 0 (chốt 02/12/2026; làm rõ 03/12/2026, #14).
 _Avoid_: actual time (trong văn bản nghiệp vụ), thời gian hoàn thành
 
 **Chế độ tập trung**:
@@ -80,8 +80,12 @@ Hai loại của channel. Loại quyết định màu của việc (việc làm 
 _Avoid_: work / personal, công việc / cá nhân (khi nói về loại; đó là tên hai channel mặc định)
 
 **Mục tiêu**:
-Điều người dùng muốn đạt được, gom các việc phục vụ nó; có thể kéo dài nhiều tuần. Một việc gắn với không hoặc một mục tiêu, và người dùng luôn xem được danh sách việc của một mục tiêu. Có ba trạng thái: Mới tạo, Đang thực hiện, Hoàn thành; không có trạng thái "Chưa đạt" (chốt 02/12/2026).
+Điều người dùng muốn đạt được, gom các việc phục vụ nó; có thể kéo dài nhiều tuần. Mỗi mục tiêu thuộc đúng một channel; việc của nó có thể thuộc channel khác. Một việc gắn với không hoặc một mục tiêu, và người dùng luôn xem được danh sách việc của một mục tiêu. Thời gian kế hoạch và thực tế của mục tiêu là tổng của các việc gắn với nó, không nhập riêng. Có ba trạng thái: Mới tạo, Đang thực hiện, Hoàn thành; không có trạng thái "Chưa đạt" (chốt 02/12/2026). Chỉ người dùng mới đánh dấu được mục tiêu Hoàn thành, kể cả khi mọi việc đã xong hay còn việc chưa xong; bấm lại thì mục tiêu mở lại (chốt 03/12/2026, #14, thay quyết định "tự hoàn thành khi mọi việc đã xong").
 _Avoid_: objective, goal, mục tiêu tuần
+
+**Tuần bắt đầu**:
+Tuần mà một mục tiêu bắt đầu được theo đuổi; nhãn trên giao diện là "Bắt đầu". Mục tiêu chỉ hiện ở màn Hôm nay và trong các tuần của tab Mục tiêu từ tuần bắt đầu trở đi. Chỉ ảnh hưởng chỗ hiện, không đổi trạng thái của mục tiêu và không chặn gắn việc (chốt 03/12/2026, #14).
+_Avoid_: ngày bắt đầu, start date, hạn chót (mục tiêu không có hạn chót)
 
 **Hạn chót**:
 Lúc việc cần xong: một thời điểm (ngày và giờ), hoặc chỉ một ngày làm việc. Khác ngày dự định: ngày dự định là ngày định làm, hạn chót là lúc phải xong. Việc chưa xong có hạn chót đã qua là **quá hạn**: không tự trôi vào Drift, nằm ở Cần xử lý cho tới khi người dùng xử lý (chốt 02/12/2026, #7). Hạn chót có thể chỉ có ngày, không có giờ: khi đó việc thành quá hạn lúc hết ngày làm việc đó (chốt 02/12/2026, #12).

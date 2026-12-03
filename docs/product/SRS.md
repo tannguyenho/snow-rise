@@ -74,6 +74,7 @@ Mô hình ở mức khái niệm: tên thực thể, thuộc tính chính và qu
 ```mermaid
 erDiagram
     Channel ||--o{ Viec : "chứa"
+    Channel ||--o{ MucTieu : "chứa"
     MucTieu |o--o{ Viec : "gom"
     Series ||--o{ Viec : "sinh instance"
     Series ||--o{ NgayNgoaiLe : "bỏ qua"
@@ -94,8 +95,8 @@ Mọi thực thể có `id` (UUIDv7), `created_at`, `updated_at`; thực thể x
 |---|---|---|
 | **Hồ sơ** | Cài đặt của hồ sơ (mục 2.4); thời điểm chạy gần nhất của bước trôi vào Drift (dữ liệu hệ thống, không hiện ở giao diện) | Đúng một bản ghi mỗi máy |
 | **Channel** | tên, loại (việc làm / việc đời sống), thứ tự | App tạo sẵn "Công việc" (việc làm) và "Cá nhân" (việc đời sống) |
-| **Mục tiêu** | tiêu đề, trạng thái (Mới tạo / Đang thực hiện / Hoàn thành), thời điểm hoàn thành | Quy tắc chuyển trạng thái: #14 |
-| **Việc** | tiêu đề, ghi chú, channel (đúng một), mục tiêu (không hoặc một), thời lượng dự kiến, priority (luôn có, mặc định Trung bình), hạn chót (thời điểm nếu có giờ, ngày nếu chỉ có ngày), trạng thái (Đã xếp / Drift / Hoàn thành / Đã xoá), ngày dự định (trống khi ở Drift), ngăn (chỉ khi ở Drift, mặc định Nháp), thời điểm vào ngăn, thời điểm Keep gần nhất, thứ tự trong danh sách, thời điểm hoàn thành, trạng thái trước khi xoá (gồm ngăn) | Ngăn, thời điểm vào ngăn và thời điểm Keep dùng để chọn việc hỏi Keep / Let go ở Weekly Settle (#13). Instance có thêm series và ngày gốc; instance tách khỏi series thì bỏ liên kết series, ngày gốc thành ngày ngoại lệ. Instance không bao giờ ở trạng thái Drift: logic nghiệp vụ từ chối mọi đường chuyển (kéo, agent, đưa tất cả vào Drift) (#12). Khôi phục từ thùng rác dùng "trạng thái trước khi xoá" |
+| **Mục tiêu** | tiêu đề, ghi chú, channel (đúng một), tuần bắt đầu (ngày Thứ Hai của tuần ISO), trạng thái (Mới tạo / Đang thực hiện / Hoàn thành), đã từng có việc, thời điểm hoàn thành, thứ tự | Chỉ người dùng (hoặc agent theo yêu cầu của người dùng) đặt Hoàn thành; không tự hoàn thành. Gắn việc vào mục tiêu Hoàn thành thì mở lại, trừ lần lặp do series tự sinh. Mở lại thì về Đang thực hiện, hoặc Mới tạo nếu chưa từng có việc. Xoá mục tiêu bằng `deleted_at`, không vào Thùng rác; việc chỉ bỏ liên kết (#14, [ADR-0004](../adr/0004-muc-tieu-hoan-thanh-bang-tay-theo-tuan.md)) |
+| **Việc** | tiêu đề, ghi chú, channel (đúng một), mục tiêu (không hoặc một), thời lượng dự kiến, priority (luôn có, mặc định Trung bình), hạn chót (thời điểm nếu có giờ, ngày nếu chỉ có ngày), trạng thái (Đã xếp / Drift / Hoàn thành / Đã xoá), ngày dự định (trống khi ở Drift), ngăn (chỉ khi ở Drift, mặc định Nháp), thời điểm vào ngăn, thời điểm Keep gần nhất, thứ tự trong danh sách, thứ tự trong mục tiêu, thời điểm hoàn thành, trạng thái trước khi xoá (gồm ngăn) | Ngăn, thời điểm vào ngăn và thời điểm Keep dùng để chọn việc hỏi Keep / Let go ở Weekly Settle (#13). Instance có thêm series và ngày gốc; instance tách khỏi series thì bỏ liên kết series, ngày gốc thành ngày ngoại lệ. Instance không bao giờ ở trạng thái Drift: logic nghiệp vụ từ chối mọi đường chuyển (kéo, agent, đưa tất cả vào Drift) (#12). Khôi phục từ thùng rác dùng "trạng thái trước khi xoá" |
 | **Subtask** | tiêu đề, đã xong, thứ tự | Thực thể riêng, không phải việc con: một cấp, tối đa 100 mỗi việc, không có ngày, thời lượng, channel hay timebox. Xoá subtask vẫn gắn `deleted_at` nhưng không hiện ở thùng rác (CLD-04, #12) |
 | **Series** | quy tắc lặp (loại, mỗi N, các thứ, ngày hoặc thứ n trong tháng, ngày trong năm), mẫu (tiêu đề, ghi chú, channel, mục tiêu, thời lượng, priority, subtask), giờ cố định (tuỳ chọn, lập lịch cứng), đã dừng | Không có điều kiện kết thúc. Dừng lặp bỏ các lần chưa ai đụng tới từ ngày mai; series đã dừng không bật lại, bật lặp trên một lần của nó là tạo series mới. Instance được sinh thật từ hôm nay tới hết 14 ngày sau hôm nay; không sinh bù ngày đã qua (#12) |
 | **Ngày ngoại lệ** | series, ngày gốc | Series không bao giờ sinh lại instance cho ngày này |
@@ -107,6 +108,8 @@ Mọi thực thể có `id` (UUIDv7), `created_at`, `updated_at`; thực thể x
 | **Mốc đời sống** | chờ #18 | Weekly Settle giữ chỗ mốc đời sống của tuần sau |
 | **Kết nối lịch ngoài** | tài khoản Google, trạng thái (đã kết nối / lỗi kết nối), lịch Snow Rise, lịch được chọn | Một tài khoản (GC-01). Phần nào là cài đặt của máy, phần nào của hồ sơ: mục 2.4 |
 | **Sự kiện ngoài** | lịch, tiêu đề, bắt đầu, kết thúc (hoặc ngày, nếu là sự kiện cả ngày), màu, rảnh/bận, phản hồi của mình, loại sự kiện, nguồn + ID ngoài | Bản sao dẫn xuất, không phải dữ liệu nghiệp vụ: không xuất, xoá khi ngắt kết nối (GC-08) |
+
+Chuỗi popup đã đi qua (việc ↔ mục tiêu, ADR-0005) chỉ nằm trong bộ nhớ, mất khi đóng popup, không ghi nhật ký (#14).
 
 Lịch sử Hoàn tác chỉ nằm trong bộ nhớ, tối đa 20 thao tác, mất khi thoát hẳn app; không lưu xuống DB. Mỗi mục nhớ trạng thái của việc ngay sau thao tác; nếu sau đó hệ thống, Google hay agent đã đổi việc thì không hoàn tác, chỉ báo và bỏ mục đó (#12). Chờ ticket nhóm: phiên chat và thẻ đề xuất của agent có lưu hay không (#18).
 
@@ -158,6 +161,7 @@ Tính lại mỗi khi cần, không lưu thành cột (CLD-10):
 - Lần dự kiến của series (xa hơn 14 ngày tới).
 - Số ngày bị hoãn, tính theo lịch làm việc hiện tại cho cả những ngày đã qua; không lưu lịch sử của lịch làm việc (#13).
 - Thời gian thực tế của một việc (tổng bản ghi thời gian).
+- Tổng Kế hoạch, tổng Thực tế và Thực tế theo từng ngày của một mục tiêu. Việc đã xong chưa có bản ghi thì lấy Kế hoạch; việc chưa xong chưa có bản ghi tính 0 (#14).
 - Mọi số tổng kết và tóm tắt ngày, tuần.
 
 Trôi vào Drift thì khác: đó là thay đổi trạng thái thật, được lưu và ghi nhật ký (CLD-09). Việc chỉ trôi ở một mốc đầu ngày. Dòng nhật ký mang thời điểm trôi: mốc muộn hơn giữa mốc đầu ngày ngay sau ngày thứ 4 của số ngày bị hoãn và mốc đầu ngày đầu tiên sau lần chạy trước của bước trôi, không phải lúc app chạy bước trôi; `updated_at` vẫn theo đồng hồ máy (CLD-07, #13). Để tính được, app lưu thời điểm chạy gần nhất của bước trôi ở Hồ sơ (mục 2.2); giá trị này được lưu, không thuộc danh sách suy ra ở trên (#35).

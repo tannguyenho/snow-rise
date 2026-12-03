@@ -66,7 +66,7 @@ Tiêu đề lớn ________________________________________
 | Màn hoặc tab Lưu trữ, nút "+ Thêm việc" | Drift, ngăn Nháp |
 | Nút + của một ngăn ở Lưu trữ | Drift, ngăn đó (#13) |
 | Màn Lưu trữ, phím N | Drift, ngăn Nháp |
-| Popup chi tiết mục tiêu | Drift, ngăn Nháp; gắn sẵn mục tiêu đó |
+| Popup chi tiết mục tiêu | Drift, ngăn Nháp; gắn sẵn mục tiêu đó, channel mặc định là channel của mục tiêu (#14) |
 | Cửa sổ Thêm việc nhanh | Drift, ngăn Nháp |
 | Chỗ khác (ví dụ phím N ở màn Tập trung) | Hôm nay |
 
@@ -76,12 +76,14 @@ Tiêu đề lớn ________________________________________
 2. Không trùng: lấy channel của việc người dùng tạo gần nhất bằng popup Thêm việc, kể cả cửa sổ Thêm việc nhanh. Không tính lần do series sinh, việc agent tạo, bản nhân bản.
 3. Chưa có việc nào như vậy: channel đầu danh sách.
 
+Thêm từ popup chi tiết mục tiêu thì không tự chọn theo tiêu đề: channel là channel của mục tiêu (#14).
+
 Người dùng đã tự chọn channel trong popup đang mở thì app không chọn đè nữa, dù tiêu đề đổi.
 
 **Dropdown:**
 
 - **Channel:** các channel theo thứ tự; gõ tên chưa có thì hiện "Tạo channel «X»" kèm hai nút chọn loại; mục "Quản lý channel" mở popup Quản lý channel chồng lên trên, việc đang viết không mất.
-- **Mục tiêu:** các mục tiêu chưa hoàn thành, kèm "Bỏ chọn". Không tạo mục tiêu ở đây.
+- **Mục tiêu:** ba nhóm theo thứ tự Đang thực hiện, Mới tạo, Đã hoàn thành, rồi "Bỏ chọn". Chọn một mục tiêu Đã hoàn thành thì mục tiêu tự mở lại khi lưu. Không tạo mục tiêu ở đây (#14).
 - **Ưu tiên:** bốn mức, không có "Bỏ chọn".
 - **Kế hoạch:** 16 mức và "Bỏ chọn".
 
@@ -113,14 +115,14 @@ Ghi chú (textarea, tự cao theo nội dung)
 Tạo việc · 14:14   (lịch sử chỉnh sửa, không có tiêu đề mục)
 ```
 
-- Bấm một việc ở bất kỳ màn, tab, kết quả tìm kiếm, Thùng rác hay popup chi tiết mục tiêu thì mở popup này.
+- Bấm một việc ở bất kỳ màn, tab, kết quả tìm kiếm, Thùng rác hay popup chi tiết mục tiêu thì mở popup này. Mở từ popup chi tiết mục tiêu thì popup này thay chỗ popup mục tiêu; nút lùi của chuột hoặc Alt+← quay lại ([ADR-0005](../../adr/0005-popup-viec-va-muc-tieu-thay-cho-nhau.md)).
 - **Tự lưu:** không có nút Lưu. Mỗi trường lưu khi rời khỏi trường; ghi chú lưu sau khi ngừng gõ 1 giây. Tiêu đề bị xoá rỗng thì khi rời trường app trả lại tiêu đề cũ.
 - **Menu ⋯:**
   - Lặp lại… (việc thường) hoặc ba mục series (một lần lặp, mục 3.7).
   - Đặt mục tiêu; đã có thì "Đổi mục tiêu" và "Bỏ mục tiêu".
   - Nhân bản.
   - Chuyển vào thùng rác.
-- **Dòng mục tiêu:** bấm thì mở popup chi tiết mục tiêu chồng lên trên.
+- **Dòng mục tiêu:** bấm thì popup chi tiết mục tiêu thay chỗ popup này; nút lùi của chuột hoặc Alt+← quay lại (ADR-0005, #14).
 - **Dòng lặp:** bấm thì mở phần cài đặt lặp.
 - **Bắt đầu:** vào màn Tập trung với việc này (#17).
 - **Việc ở Drift:** không có nút Bắt đầu và ô Thực tế; vẫn có Kế hoạch. Bản ghi thời gian cũ của việc vẫn giữ và hiện lại khi việc về một ngày (#13).
@@ -306,7 +308,7 @@ Popup Quản lý channel, mở từ dropdown channel hoặc từ Cài đặt.
 - Thêm, đổi tên, đổi loại (việc làm hoặc việc đời sống), kéo để sắp thứ tự.
 - Tên duy nhất (không phân biệt hoa thường), 1–40 ký tự.
 - Đổi loại thì màu của mọi việc trong channel đổi theo, kể cả việc cũ.
-- **Xoá:** dialog xác nhận. Channel còn việc ở bất kỳ trạng thái nào (kể cả thùng rác, đã xoá chưa purge, mẫu series) thì người dùng phải chọn channel nhận; mọi việc và series chuyển sang. Không xoá được channel cuối cùng.
+- **Xoá:** dialog xác nhận. Channel còn việc ở bất kỳ trạng thái nào (kể cả thùng rác, đã xoá chưa purge, mẫu series) hoặc còn mục tiêu thì người dùng phải chọn channel nhận; mọi việc, series và mục tiêu chuyển sang (#14). Không xoá được channel cuối cùng.
 
 ### 3.13 Tìm kiếm
 
@@ -340,18 +342,19 @@ Phím một chữ chỉ chạy khi con trỏ không ở ô nhập. Bản 1.0 kh�
 | Ctrl+F | Tìm kiếm |
 | Ctrl+1 / 2 / 3 / 4 / 5 | Hôm nay / Bảng / Lịch / Tập trung / Lưu trữ |
 | ? | Bảng phím tắt |
-| Esc | Đóng popup trên cùng |
+| Esc | Đóng popup trên cùng; với chuỗi popup việc ↔ mục tiêu thì đóng hẳn cả chuỗi (ADR-0005) |
+| Alt+← (hoặc nút lùi của chuột) | Quay về popup trước trong chuỗi việc ↔ mục tiêu; ở popup đầu tiên thì đóng popup (ADR-0005, #14) |
 
 Bảng phím tắt là một popup liệt kê các phím theo nhóm, kèm ghi chú phím một chữ không chạy khi đang gõ.
 
 ### 3.15 Dòng việc
 
-Dùng chung cho Hôm nay, Bảng, Drift, Tìm kiếm, Chi tiết mục tiêu.
+Dùng chung cho Hôm nay, Bảng, Drift, Tìm kiếm. Popup chi tiết mục tiêu và card ở tab Mục tiêu dùng dòng việc riêng, gọn hơn: ô xong, tiêu đề, ngày hoặc ngăn, Kế hoạch, Thực tế (#14, [`muc-tieu.md`](muc-tieu.md)).
 
 - **Luôn hiện:** ô xong, tiêu đề, vạch màu theo loại channel.
 - **Hiện ngắn gọn khi có:** tên channel, mục tiêu, thời lượng, priority (trừ Trung bình), hạn chót, số subtask "2/5", biểu tượng lặp, giờ timebox.
 - **Quá hạn:** chữ hạn chót đổi sang màu nhấn nhẹ; không gạch đỏ, không nhãn "Dời n ngày".
-- **Việc ở Drift:** ngoài màn và tab Lưu trữ (Tìm kiếm, Chi tiết mục tiêu, Cần xử lý), dòng việc hiện nhãn "Lưu trữ · <ngăn>" thay cho ngày dự định (#13).
+- **Việc ở Drift:** ngoài màn và tab Lưu trữ (Tìm kiếm, Cần xử lý), dòng việc hiện nhãn "Lưu trữ · <ngăn>" thay cho ngày dự định (#13).
 
 ## 4. Checklist nghiệm thu
 
@@ -391,7 +394,7 @@ Truy về: NT-VIEC-01
 **FR-VIEC-03** Ngày mặc định của popup Thêm việc theo bảng ở mục 3.1. Thêm từ Lịch sau khi kéo một khoảng giờ thì lưu việc kèm một timebox đúng khoảng đó và Kế hoạch bằng độ dài khoảng đó.
 Truy về: NT-VIEC-01
 
-**FR-VIEC-04** Dropdown mục tiêu liệt kê các mục tiêu chưa hoàn thành và "Bỏ chọn". Mặc định trống, trừ khi thêm từ popup chi tiết mục tiêu thì mặc định là mục tiêu đó.
+**FR-VIEC-04** Dropdown mục tiêu liệt kê ba nhóm theo thứ tự Đang thực hiện, Mới tạo, Đã hoàn thành, rồi "Bỏ chọn". Chọn một mục tiêu Đã hoàn thành thì mục tiêu đó mở lại khi lưu. Mặc định trống, trừ khi thêm từ popup chi tiết mục tiêu thì mặc định là mục tiêu đó và channel mặc định là channel của mục tiêu (#14, thay quy tắc "chỉ mục tiêu chưa hoàn thành").
 Truy về: NT-VIEC-01
 
 **FR-VIEC-05** Trong popup Thêm việc: Enter lưu rồi đóng; Ctrl+Enter lưu rồi để popup trống, chip Ngày giữ nguyên, các chip khác về mặc định; Esc đóng ngay nếu chưa gõ gì và chưa đổi chip, ngược lại hỏi "Bỏ việc đang viết?" trước khi đóng mà không lưu.
@@ -431,7 +434,7 @@ Truy về: NT-VIEC-03
 **FR-VIEC-15** Ghi chú là textarea văn bản thuần, tối đa 10.000 ký tự, tự cao theo nội dung. Link trong ghi chú bấm được và mở trình duyệt mặc định.
 Truy về: NT-VIEC-03
 
-**FR-VIEC-16** Menu ⋯ gồm: Lặp lại… (hoặc ba mục series với một lần của series đang lặp), Đặt mục tiêu (hoặc Đổi mục tiêu và Bỏ mục tiêu), Nhân bản, Chuyển vào thùng rác. Bấm dòng mục tiêu thì mở popup chi tiết mục tiêu chồng lên trên; bấm Bắt đầu thì mở màn Tập trung với việc này.
+**FR-VIEC-16** Menu ⋯ gồm: Lặp lại… (hoặc ba mục series với một lần của series đang lặp), Đặt mục tiêu (hoặc Đổi mục tiêu và Bỏ mục tiêu), Nhân bản, Chuyển vào thùng rác. Bấm dòng mục tiêu thì popup chi tiết mục tiêu thay chỗ popup này, nút lùi của chuột hoặc Alt+← quay lại (ADR-0005, #14); bấm Bắt đầu thì mở màn Tập trung với việc này.
 Truy về: NT-VIEC-03
 
 **FR-VIEC-17** Việc trong thùng rác mở Chi tiết việc ở chế độ chỉ đọc: không trường nào sửa được, menu ⋯ ẩn, có nút Khôi phục.
@@ -592,7 +595,7 @@ Truy về: NT-VIEC-16
 **FR-VIEC-62** Popup Quản lý channel (mở từ dropdown hoặc Cài đặt) cho thêm, đổi tên, đổi loại, kéo sắp thứ tự. Tên duy nhất không phân biệt hoa thường, 1–40 ký tự. Đổi loại thì màu của mọi việc trong channel đổi theo.
 Truy về: NT-VIEC-16
 
-**FR-VIEC-63** Xoá channel có dialog xác nhận. Channel còn việc hay mẫu series ở bất kỳ trạng thái nào thì người dùng phải chọn channel nhận, và mọi việc, mẫu series chuyển sang đó. Channel cuối cùng không xoá được.
+**FR-VIEC-63** Xoá channel có dialog xác nhận. Channel còn việc, mẫu series hay mục tiêu ở bất kỳ trạng thái nào thì người dùng phải chọn channel nhận, và mọi việc, mẫu series, mục tiêu chuyển sang đó (#14). Channel cuối cùng không xoá được.
 Truy về: NT-VIEC-16
 
 ### Tìm kiếm
@@ -616,7 +619,7 @@ Truy về: NT-VIEC-18
 
 ### Dòng việc
 
-**FR-VIEC-69** Dòng việc luôn có ô xong, tiêu đề, vạch màu theo loại channel; có thêm khi có giá trị: tên channel, mục tiêu, thời lượng, priority khác Trung bình (màu nhấn theo mức), hạn chót, số subtask, biểu tượng lặp, giờ timebox. Hạn chót quá hạn chỉ đổi màu chữ sang màu nhấn nhẹ; không gạch đỏ, không nhãn đếm ngày bị hoãn. Ngoài màn và tab Lưu trữ, việc ở Drift hiện nhãn "Lưu trữ · <ngăn>" (#13).
+**FR-VIEC-69** Dòng việc luôn có ô xong, tiêu đề, vạch màu theo loại channel; có thêm khi có giá trị: tên channel, mục tiêu, thời lượng, priority khác Trung bình (màu nhấn theo mức), hạn chót, số subtask, biểu tượng lặp, giờ timebox. Hạn chót quá hạn chỉ đổi màu chữ sang màu nhấn nhẹ; không gạch đỏ, không nhãn đếm ngày bị hoãn. Ngoài màn và tab Lưu trữ, việc ở Drift hiện nhãn "Lưu trữ · <ngăn>" (#13). Không áp dụng cho popup chi tiết mục tiêu và card ở tab Mục tiêu, nơi dùng dòng việc riêng (#14).
 Truy về: NT-VIEC-19
 
 ## 6. Truy vết checklist → FR

@@ -10,6 +10,21 @@ Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi c
 - Popup việc và mục tiêu thay chỗ nhau, quay lại bằng nút lùi của chuột hoặc Alt+←. ADR-0005.
 - Sửa FR-VIEC-04, 16, 63, 69 và bảng phím; TC-VIEC-02, 15, 71; TC-XN-06. Glossary thêm **Tuần bắt đầu**, sửa Mục tiêu và Thời gian thực tế. Ticket viết `features/muc-tieu.md` và `tests/muc-tieu.md`: #39.
 
+## 2026-12-03 · ADR nhóm Việc (#12, #31)
+
+- Thêm ADR-0010: series sinh trước lần thật trong 14 ngày, không sinh bù, không có điều kiện kết thúc, series đã dừng không bật lại.
+- Thêm ADR-0011: đổi timezone thì timebox lập lịch cứng đã sinh giữ thời điểm, còn hạn chót chỉ có ngày giữ ngày.
+- Thêm ADR-0012: subtask là thực thể riêng một cấp, không phải việc con.
+- Thêm ADR-0013: Priority luôn có một mức, mặc định Trung bình.
+- Thêm ADR-0014: một popup Thêm việc tối giản cho mọi điểm vào, kể cả cửa sổ Thêm việc nhanh; lặp lại chỉ bật trong Chi tiết việc.
+
+## 2026-12-03 · ADR nhóm Drift (#13)
+
+- ADR-0006: Drift chia sáu ngăn theo ý định, việc vào Nháp trước, không có số đếm.
+- ADR-0007: việc dở trôi vào Drift ở một mốc đầu ngày; nhật ký ghi mốc muộn hơn giữa mốc sau ngày thứ 4 và mốc đầu tiên sau lần chạy trước.
+- ADR-0008: Lưu trữ có màn riêng; nguyên tắc thanh bên chỉ hiện bản gọn của các màn khác.
+- ADR-0009: dữ liệu nằm trong một file SQLite, không chia theo tháng; hiệu năng giữ bằng PERF-08.
+
 ## 2026-12-03 · Sửa tài liệu nhóm Drift sau review
 
 - Ghi rõ vào FR-DRIFT-27, 28: việc chỉ trôi ở một mốc đầu ngày, kể cả khi mở lại app trong ngày; chưa có lần chạy trước thì chỉ dùng mốc sau ngày thứ 4. Thêm TC-DRIFT-42; TC-DRIFT-34 thêm bước mở lại app.

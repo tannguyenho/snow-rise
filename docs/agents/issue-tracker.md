@@ -47,4 +47,4 @@ Dùng bởi `/wayfinder`. **Bản đồ** (**map**) là một issue duy nhất, 
 - **Chặn**: xem mục **Chặn** trong phần Quy ước.
 - **Truy vấn frontier**: liệt kê các issue con còn mở của map (`gh issue list --state open`, giới hạn trong sub-issue / task list của map), loại những issue còn bị chặn bởi issue đang mở (xem **Đếm số issue chặn còn mở**, hoặc có issue đang mở trong dòng `Blocked by`) hoặc đã có người được assign; issue đứng đầu theo thứ tự trong map được chọn.
 - **Nhận (claim)**: `gh issue edit <n> --add-assignee @me`, là thao tác ghi đầu tiên của phiên.
-- **Giải quyết (resolve)**: `gh issue comment <n> --body "<answer>"`, rồi `gh issue close <n>`, rồi nối một con trỏ ngữ cảnh (ý chính + link) vào mục **Các quyết định đã chốt** của map.
+- **Giải quyết (resolve)**: `gh issue comment <n> --body "<answer>"`, rồi `gh issue close <n>`, rồi nối một con trỏ ngữ cảnh (ý chính + link) vào mục **Các quyết định đã chốt** của map. Issue grilling hay task của một nhóm tính năng có thêm bước riêng: [`quy-trinh-nhom.md`](quy-trinh-nhom.md).

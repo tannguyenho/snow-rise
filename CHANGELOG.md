@@ -2,6 +2,13 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-04 · Môi trường cho agent sau retro phiên #16, #51
+
+- `.gitattributes`: mọi file văn bản lưu LF, cả trên máy.
+- `scripts/check-docs.py`: kiểm truy vết FR/NT/TC, từ ở mục "Đã bỏ" mới của glossary, link và mã ADR, "chờ #N" đã đóng. Chạy bằng hook `scripts/hooks/pre-commit` (bật bằng `git config core.hooksPath scripts/hooks`) và workflow CI `docs.yml`. Sửa ba lỗi truy vết script bắt được ở `tests/drift.md`, `tests/viec.md`, `tests/chung.md`.
+- `docs/agents/review-tai-lieu.md`: chuẩn review tài liệu sản phẩm. `docs/agents/quy-trinh-nhom.md`: các bước của issue grilling và issue viết tài liệu. `docs/product/features/khuon.md`: khuôn file features.
+- `docs/agents/domain.md` bỏ phần multi-context không dùng.
+
 ## 2026-12-04 · Tài liệu nhóm Bảng và Lịch (#51)
 
 - Thêm `docs/product/features/bang-va-lich.md`: flow, 14 dòng checklist `NT-BL`, 38 FR `FR-BL`, đều Bắt buộc. Mục 7 liệt kê 64 điểm suy ra (điểm 28 gộp vào 42, điểm 34 bỏ), đã duyệt; điểm 54 đổi khi duyệt, điểm 64 giữ như cũ.

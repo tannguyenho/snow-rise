@@ -1,0 +1,13 @@
+#!/bin/sh
+# Pre-commit: chạy scripts/check-docs.py khi commit đụng tới tài liệu sản phẩm.
+# Bật một lần cho mỗi bản clone: git config core.hooksPath scripts/hooks
+# Bỏ qua một lần (không khuyến khích): git commit --no-verify
+
+git diff --cached --name-only | grep -q -E '^(docs/|context/|scripts/check-docs\.py)' || exit 0
+
+for py in python python3; do
+  if "$py" -c "import sys; sys.exit(sys.version_info < (3, 9))" >/dev/null 2>&1; then
+    PYTHONUTF8=1 exec "$py" scripts/check-docs.py
+  fi
+done
+echo "pre-commit: không tìm thấy Python 3.9+, bỏ qua check-docs" >&2

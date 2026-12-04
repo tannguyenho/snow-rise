@@ -1,0 +1,44 @@
+# Quy trình một nhóm tính năng
+
+Mỗi nhóm tính năng (PRD mục 4) đi qua hai issue của bản đồ #1: issue `wayfinder:grilling` để chốt flow, rồi issue `wayfinder:task` để viết `features/<nhóm>.md` và `tests/<nhóm>.md`. Các thao tác `gh` (claim, sub-issue, chặn, resolve) xem ở [`issue-tracker.md`](issue-tracker.md). Ví dụ đầy đủ: grilling #16 (PR #52), rồi task #51 (PR #53).
+
+## Issue grilling
+
+Chạy skill `grill-with-docs` trên nhánh `grill/flow-<nhóm>`.
+
+1. **Ghi ngay khi một ý vừa chốt:**
+   - thuật ngữ vào `context/GLOSSARY.md`. Thuật ngữ hay quy tắc bị bỏ thì chuyển vào mục **Đã bỏ** của glossary, để `check-docs.py` bắt chỗ còn sót;
+   - quyết định khó đảo ngược thì viết thành ADR mới;
+   - ADR cũ bị thay một phần thì nối dòng `Ghi chú dd/mm/yyyy: …` vào cuối, kèm link tới ADR mới.
+2. **Hết biên của cây quyết định:** sửa PRD (mục của nhóm, kiến trúc thông tin, danh mục màn hình), SRS (dữ liệu, yêu cầu chung bị đụng tới) và CHANGELOG. Commit, push, mở PR vào `main`.
+3. **Tạo ticket viết tài liệu** (`wayfinder:task`):
+   - tiêu đề `Viết features/<nhóm>.md và tests/<nhóm>.md`;
+   - thân ticket gồm nguồn (comment kết quả, ADR mới) và danh sách file đã viết cần quét theo quyết định mới;
+   - gắn ticket làm sub-issue của #1, chặn bởi issue grilling.
+4. **Comment "Kết quả"** lên issue grilling:
+   - mỗi chủ đề một mục, mục nào có ADR thì ghi mã ADR;
+   - mục cuối là "Điểm suy ra (#<ticket> duyệt)";
+   - xong thì đóng issue và nối con trỏ vào mục "Các quyết định đã chốt" của #1.
+
+**Xong khi:** PR grilling đã mở, ticket viết tài liệu đã tồn tại và bị chặn đúng, issue grilling đã đóng, và #1 đã có con trỏ tới kết quả.
+
+## Issue viết tài liệu
+
+1. **Bắt đầu một phiên mới** (`/clear`), không viết tiếp trong phiên grilling. Phiên viết đọc lại comment "Kết quả" và các ADR từ đầu file, kể cả các dòng ghi chú ở cuối. Ở #51, một ghi chú ADR viết trước lần compact đã bị quên, và features viết ngược lại nó.
+2. **Tạo nhánh** `task/<nhóm>-docs`. Nếu PR grilling chưa merge thì tách nhánh từ nhánh grilling.
+3. **Viết hai file:**
+   - `features/<nhóm>.md` theo [`features/khuon.md`](../product/features/khuon.md);
+   - `tests/<nhóm>.md` theo [`tests/khuon.md`](../product/tests/khuon.md).
+   - Chỗ nào nguồn không nói tới thì ghi vào mục 7 "Điểm suy ra", không tự quyết.
+4. **Quét các file đã viết** theo quyết định mới:
+   - sửa FR, test và bảng truy vết;
+   - thay "chờ #<grilling>" ở `tests/xuyen-nhom.md` bằng mã FR thật;
+   - thêm file mới vào bảng của `docs/CLAUDE.md`.
+5. **Chạy `python scripts/check-docs.py --gh`** cho tới khi báo "ổn".
+6. **Cho subagent review độc lập** theo [`review-tai-lieu.md`](review-tai-lieu.md):
+   - subagent chỉ đọc, không sửa;
+   - đưa subagent nguồn (comment kết quả, ADR), không đưa kết luận của mình.
+   - Xử lý phát hiện theo mục "Nhận phát hiện review" trong file đó.
+7. **Mở PR**, comment link PR lên ticket. Ticket để mở tới khi người dùng duyệt xong các điểm suy ra.
+
+**Xong khi:** `check-docs.py --gh` báo "ổn", mọi phát hiện review đã được xếp loại, PR đã mở, và các điểm cần người dùng quyết được liệt kê trong comment trên ticket.

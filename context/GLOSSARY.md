@@ -193,3 +193,13 @@ _Avoid_: Sunny (tên hiển thị, không dùng trong quy tắc), LLM của app,
 **MCP local**:
 Bộ công cụ app mở trên chính máy người dùng để agent đọc dữ liệu và thao tác trong app.
 _Avoid_: API AI, plugin
+
+## Đã bỏ
+
+Thuật ngữ và quy tắc đã bỏ. `scripts/check-docs.py` báo lỗi khi chúng còn trong `docs/product/` hay `context/`, trừ chỗ nói rõ là đã thay hoặc đã bỏ (trong 40 ký tự ngay trước có "thay", "bỏ", "không còn", "không có", "trước" hay "ban đầu").
+
+**Mốc đầu ngày**:
+Bỏ ngày 04/12/2026 ([ADR-0017](../docs/adr/0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md)). Ngày làm việc là ngày lịch 00:00–24:00; lịch làm việc có giờ làm.
+
+**Đang lọc · Bỏ lọc**:
+Dòng báo đang lọc dưới header, bỏ ngày 04/12/2026 (#16). Mỗi bộ lọc là một nút `#personal +2 ×`, bấm × để bỏ lọc (FR-BL-14).

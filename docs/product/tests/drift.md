@@ -818,3 +818,7 @@ Agent giả (khuôn mục 10). Thẻ và luồng nhịp do #18 chốt; test case
 | FR-DRIFT-32 | TC-DRIFT-40 |
 | FR-DRIFT-33 | TC-DRIFT-41 |
 | FR-BL-12 | TC-DRIFT-43 |
+| FR-HN-13 | TC-DRIFT-27 |
+| FR-HN-14 | TC-DRIFT-27 |
+| FR-HN-15 | TC-DRIFT-27 |
+| FR-HN-16 | TC-DRIFT-27 |

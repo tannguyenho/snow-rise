@@ -3,7 +3,7 @@
 > **Every morning, a fresh start.**
 > Ứng dụng lập kế hoạch ngày và tuần giúp người bận rộn chậm lại, lên kế hoạch bình tĩnh và giữ cân bằng giữa công việc với cuộc sống.
 
-Cập nhật: 04/12/2026 (#15) · Trạng thái: concept và prototype, chưa phát triển
+Cập nhật: 05/12/2026 (#18) · Trạng thái: concept và prototype, chưa phát triển
 
 ---
 
@@ -30,7 +30,7 @@ Cập nhật: 04/12/2026 (#15) · Trạng thái: concept và prototype, chưa ph
 **Cơ hội và định vị**
 - Sunsama đã chiếm hình ảnh "calm productivity". Sunsama có planning, shutdown, weekly planning và review, nên Snow Rise **không khác biệt nhờ luồng màn hình**.
 - Bản 1.0 khác biệt ở bốn điểm:
-  1. **Agent lập kế hoạch cùng người dùng, theo nhịp**: Morning Rise, Snow Path và Weekly Settle do agent dẫn dắt. Agent chạy trên Claude Code mà người dùng tự có, nên lập kế hoạch nhanh hơn, hợp từng người hơn, và app không phải trả chi phí mô hình (`docs/adr/0002-…`). Không có agent, app vẫn dùng đủ; agent chỉ giúp nhanh và cá nhân hơn.
+  1. **Agent lập kế hoạch cùng người dùng, học theo thói quen**: người dùng trò chuyện với agent; agent ghi thẳng dữ liệu (xem lại và hoàn tác ở khối Đã thay đổi), ghi nhớ thói quen và tự chạy theo lịch chạy hợp với người dùng ([ADR-0023](../docs/adr/0023-bo-ba-nhip-o-1-0-agent-la-khung-tro-chuyen.md), [ADR-0025](../docs/adr/0025-agent-ghi-thang-hoan-tac-bang-khoi-da-thay-doi.md), [ADR-0026](../docs/adr/0026-lich-chay-va-ghi-nho-cua-agent.md)). Agent chạy trên Claude Code mà người dùng tự có, nên lập kế hoạch nhanh hơn, hợp từng người hơn, và app không phải trả chi phí mô hình (`docs/adr/0002-…`). Không có agent, app vẫn dùng đủ; agent chỉ giúp nhanh và cá nhân hơn.
   2. **App Windows native, dữ liệu nằm trên máy** (`docs/adr/0001-…`): chưa app "calm" nào vừa native Windows vừa local-first.
   3. **Mục tiêu đứng đầu ngày**: mục tiêu có thể kéo dài nhiều tuần, luôn nhìn thấy danh sách việc phục vụ nó; mỗi việc thuộc một channel, tức một mảng trong đời (công ty A, dự án cá nhân, gia đình…).
   4. **Không có cảm giác tội lỗi**: cuối ngày "tuyết phủ" lên những gì đã qua, việc chưa xong trôi sang hôm khác một cách nhẹ nhàng.
@@ -53,7 +53,7 @@ Cập nhật: 04/12/2026 (#15) · Trạng thái: concept và prototype, chưa ph
 
 Mỗi ngày là một cánh đồng tuyết mới. Người dùng chỉ bước những bước vừa sức trong hôm đó. Cuối ngày, tuyết mới phủ lên con đường đã đi, nên ngày mai lại bắt đầu từ đầu, không mang theo cảm giác nợ nần.
 
-Concept chạy qua các nhịp của ngày và tuần. Ở bản 1.0, ba nhịp Morning Rise, Snow Path và Weekly Settle không có màn riêng: agent dẫn người dùng qua từng nhịp trong tab Agent, còn app vẽ kết quả thành thẻ (kế hoạch ngày, việc cần dời, tóm tắt) để người dùng duyệt rồi mới áp dụng (`docs/adr/0002-…`).
+Concept chạy qua các nhịp của ngày và tuần. **Bản 1.0 bỏ ba nhịp** Morning Rise, Snow Path và Weekly Settle (ADR-0023, #18): tab Agent là khung trò chuyện tự do, agent giúp lập kế hoạch ngày, dời việc chưa xong, dọn Drift và tổng kết tuần khi người dùng nhờ hoặc khi tới lịch chạy. Các mục 4.1, 4.3, 4.4 dưới đây giữ làm ý tưởng cho bản sau; riêng Drift, Keep / Let go và mục tiêu vẫn có ở 1.0.
 
 ### 4.1 Morning Rise — "Catch the snow" (đầu ngày)
 - Agent cùng người dùng xem các mục tiêu đang theo đuổi.
@@ -104,7 +104,7 @@ Concept chạy qua các nhịp của ngày và tuần. Ở bản 1.0, ba nhịp 
 
 | Thuật ngữ | Nghĩa |
 |---|---|
-| Nhịp | Khoảnh khắc có dẫn dắt để chậm lại, lập kế hoạch hoặc khép lại ngày, tuần |
+| Nhịp | Khoảnh khắc có dẫn dắt để chậm lại, lập kế hoạch hoặc khép lại ngày, tuần. Bản 1.0 bỏ ba nhịp dưới đây (#18) |
 | Morning Rise | Nhịp lập kế hoạch đầu ngày |
 | Drift | Danh sách chờ cho những việc không làm hôm nay |
 | Hôm nay | Màn hình chính của ngày |

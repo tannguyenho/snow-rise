@@ -20,3 +20,5 @@ Mục tiêu kéo dài nhiều tuần, và người dùng thêm việc vào nó d
 - Đảo lại quyết định này, ví dụ thêm tự hoàn thành hoặc ngày đích, thì phải viết lại flow, test và design của cả nhóm Mục tiêu, cùng phần điểm lại mục tiêu ở Weekly Settle.
 
 Chốt 03/12/2026 (nguồn: issue #14).
+
+Ghi chú 05/12/2026: agent hoàn thành và mở lại mục tiêu khi người dùng yêu cầu hoặc đã dặn (lời nhắn của lịch chạy, ghi nhớ), app không chặn thêm ([ADR-0025](0025-agent-ghi-thang-hoan-tac-bang-khoi-da-thay-doi.md)). Weekly Settle bị bỏ ở 1.0 ([ADR-0023](0023-bo-ba-nhip-o-1-0-agent-la-khung-tro-chuyen.md)). Mục tiêu vẫn không tự hoàn thành.

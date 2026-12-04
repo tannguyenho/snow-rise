@@ -15,3 +15,5 @@ Morning Rise, Snow Path và Weekly Settle không có màn riêng trong app 1.0. 
 - **Test** chỉ kiểm tra phần của app (tool được gọi đúng, chưa duyệt thì không đổi dữ liệu, thẻ hiện đúng, Hoàn tác chạy), không kiểm tra câu chữ của mô hình.
 
 Chốt 02/12/2026 (nguồn: issue #6).
+
+Ghi chú 05/12/2026: bỏ ba nhịp ở bản 1.0, tab Agent là khung trò chuyện tự do ([ADR-0023](0023-bo-ba-nhip-o-1-0-agent-la-khung-tro-chuyen.md)); agent ghi thẳng không cần duyệt ([ADR-0025](0025-agent-ghi-thang-hoan-tac-bang-khoi-da-thay-doi.md)); agent tự chạy theo lịch chạy ([ADR-0026](0026-lich-chay-va-ghi-nho-cua-agent.md)). Phần còn đúng: Claude Code của người dùng, cách gọi `claude -p`, điều khoản, không có agent app vẫn dùng đủ.

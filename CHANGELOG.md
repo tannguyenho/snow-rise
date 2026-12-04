@@ -2,6 +2,15 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-05 · Flow nhóm Agent (#18)
+
+- Bỏ ba nhịp Morning Rise, Snow Path, Weekly Settle ở bản 1.0: tab Agent là khung trò chuyện tự do, lịch sử nhiều cuộc, hàng chờ tin nhắn (Enter vào hàng chờ, Ctrl+Enter dừng lượt và gửi ngay). ADR-0023, thay phần ba nhịp của ADR-0002.
+- Agent chỉ có MCP của Snow Rise, tool web và skills của người dùng; tắt Bash và tool ghi file. ADR-0024.
+- Agent ghi thẳng không cần duyệt, kể cả xong việc và hoàn thành mục tiêu; xem lại và hoàn tác ở khối Đã thay đổi lưu trong DB; ba giới hạn cứng; hỏi lại bằng nút. ADR-0025, thay một phần ADR-0004.
+- Agent ghi nhớ thói quen và tự chạy theo lịch chạy khi app đang chạy, lỡ giờ không bù; thông báo khi lượt xong hoặc cần trả lời. Sửa PRIV-02. ADR-0026.
+- Vòng context window, hover hiện quota 5 giờ và 7 ngày; chọn model và effort; gõ `/` hiện skills.
+- Glossary: sửa **Tuần**, **Keep / Let go**, **Hoàn tác**, **Nháp**, **Trợ lý AI**, **Nhịp**, **Let it snow**; thêm **Harness**, **Cuộc trò chuyện**, **Lượt**, **Đã thay đổi**, **Ghi nhớ**, **Lịch chạy**. PRD nhóm 7, 10, 11, điểm vào app, danh mục màn hình (bỏ mục Thẻ); SRS mô hình dữ liệu, cài đặt, PRIV-02; CONTEXT.
+
 ## 2026-12-05 · Features và test case nhóm Chế độ tập trung (#58)
 
 - `features/tap-trung.md`: 33 FR `FR-TT`, 14 dòng nghiệm thu, 45 điểm suy ra, đã duyệt ở #58 (4 điểm thay câu chữ của #17: chỉ gộp bản ghi cùng subtask, bản ghi phần chênh lùi về trước, xong việc không toast, ▶ subtask đặt timebox). `tests/tap-trung.md`: 34 test case `TC-TT`.

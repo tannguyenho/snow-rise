@@ -25,3 +25,5 @@ Chọn lần thật để mỗi lần là một việc như mọi việc khác: 
 Chốt 02–03/12/2026 (nguồn: issue #12, Q14–Q20, Q51–Q53, Q55).
 
 Ghi chú 04/12/2026: thao tác "Đưa tất cả vào Drift" ở khu Cần xử lý đã bị bỏ cùng khu đó ([ADR-0015](0015-viec-do-va-viec-toi-han-hien-ke-trong-danh-sach-hom-nay.md)). Lần lặp vẫn không vào Drift qua mọi đường còn lại, kể cả thao tác hàng loạt của agent.
+
+Ghi chú 04/12/2026 (#16, Q56): lần dự kiến vẫn suy ra lúc vẽ và không lưu, nhưng **hiện giống hệt lần đã sinh**. Series có "Vào lúc" thì lần dự kiến là block đặc như timebox đã đặt. Lần dự kiến tính vào tổng và thanh tiến độ của ngày, và nằm trong hàng timebox tạm nếu chưa có giờ. Khi người dùng thao tác lên một lần dự kiến (mở, kéo, xong), app sinh ngay lần đó thành việc rồi xử lý như việc thường. Thay câu "không bấm được" ở trên. "Khi qua mốc đầu ngày" nay là lúc sang ngày mới (00:00, [ADR-0017](0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md)).

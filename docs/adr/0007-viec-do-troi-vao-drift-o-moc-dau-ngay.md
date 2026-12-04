@@ -24,3 +24,5 @@ Chọn cách này vì hai lý do. Thứ nhất, cùng một dữ liệu thì cho
 Chốt 03/12/2026 (nguồn: issue #13; mốc thứ hai duyệt ở #35).
 
 Ghi chú 04/12/2026: khu Cần xử lý đã được thay bằng danh sách hôm nay ([ADR-0015](0015-viec-do-va-viec-toi-han-hien-ke-trong-danh-sach-hom-nay.md)). Ở ADR này, "người dùng còn thấy việc ở Cần xử lý" nay có nghĩa là việc còn hiện ké trong danh sách hôm nay; quy tắc trôi không đổi.
+
+Ghi chú 04/12/2026: mốc đầu ngày đã bỏ ([ADR-0017](0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md)). Ở ADR này, "mốc đầu ngày" nay là 00:00; quy tắc trôi không đổi.

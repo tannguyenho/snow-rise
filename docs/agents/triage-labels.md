@@ -13,3 +13,7 @@ Các skill nói chuyện bằng năm vai trò triage chuẩn. File này ánh x�
 Khi một skill nhắc tới một vai trò (vd "gắn label triage sẵn-sàng-cho-AFK"), dùng chuỗi label tương ứng trong bảng này.
 
 Sửa cột "Label trong tracker của mình" cho khớp với bộ từ vựng bạn thực sự đang dùng.
+
+## Label `subframe`
+
+Task chỉnh design trên Subframe (cập nhật design cho khớp một quyết định, dựng hay sửa component, page) gắn label `subframe`, **không** gắn `ready-for-human`. Ví dụ: #33, #47. Áp cho mọi task design tạo về sau.

@@ -2,6 +2,16 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-04 · Flow nhóm Bảng và Lịch (#16)
+
+- Bỏ mốc đầu ngày: ngày làm việc là ngày lịch 00:00–24:00. Lịch làm việc có giờ làm (bắt đầu – kết thúc), onboarding có màn chọn giờ làm, thêm giờ làm mặc định. ADR-0017.
+- Bảng cuộn ngang liên tục, hôm nay ở cột đầu; mỗi cột như phần ngày của Hôm nay, có thanh tiến độ. ADR-0020.
+- Lịch có bốn kiểu xem Ngày · 5 ngày · Tuần · Tháng; trục 00:00–24:00, lưới 5 phút; thanh bên có tab Hôm nay; khối chồng giờ chia cột; Tháng là danh sách sự kiện rồi việc trong từng ô.
+- Timebox có hai trạng thái: đã đặt (lưu, ghi lên Google) và tạm (hàng suy ra theo thứ tự danh sách, không lưu, vẽ mờ chấm chấm). ADR-0018.
+- Ngày đã qua ở mọi chỗ: mờ một bậc, `+ Thêm việc` disable, nhận việc thả vào và việc thành Hoàn thành; việc đã xong kéo sang hôm nay thì thành chưa xong. ADR-0019.
+- Bộ lọc kiểu `#personal +2 ×` thay "Đang lọc · Bỏ lọc". Lần dự kiến hiện như việc thường.
+- Label `subframe` cho task design trên Subframe, thay `ready-for-human` (#33, #47).
+
 ## 2026-12-04 · Design theo màu channel riêng và dòng việc mới (#47)
 
 - Bảng 12 màu channel theo thứ tự cấp màu mặc định: gray, blue, grass, orange, violet, cyan, pink, amber, indigo, jade, plum, lime. Không có đỏ, xanh lá Green. Token `*-channel-{màu}` thay `*-channel-{loại}`; bỏ Alpenglow, Gold. Bậc 11 cho dấu `#`, chấm, vạch, viền trái; bậc 3/4/5 cho block timebox. Đo tương phản cả 12 màu ở sáng và tối: dấu `#` và chấm ≥ 3,96:1 (mức cần 3,5:1, PO chốt), chữ trong block ≥ 8,8:1, viền trái ≥ 3,99:1.

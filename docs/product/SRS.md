@@ -101,7 +101,7 @@ Mọi thực thể có `id` (UUIDv7), `created_at`, `updated_at`; thực thể x
 | **Subtask** | tiêu đề, đã xong, thứ tự | Thực thể riêng, không phải việc con: một cấp, tối đa 100 mỗi việc, không có ngày, thời lượng, channel hay timebox. Xoá subtask vẫn gắn `deleted_at` nhưng không hiện ở thùng rác (CLD-04, #12) |
 | **Series** | quy tắc lặp (loại, mỗi N, các thứ, ngày hoặc thứ n trong tháng, ngày trong năm), mẫu (tiêu đề, ghi chú, channel, mục tiêu, thời lượng, priority, subtask), giờ cố định (tuỳ chọn, lập lịch cứng), đã dừng | Không có điều kiện kết thúc. Dừng lặp bỏ các lần chưa ai đụng tới từ ngày mai; series đã dừng không bật lại, bật lặp trên một lần của nó là tạo series mới. Instance được sinh thật từ hôm nay tới hết 14 ngày sau hôm nay; không sinh bù ngày đã qua (#12) |
 | **Ngày ngoại lệ** | series, ngày gốc | Series không bao giờ sinh lại instance cho ngày này |
-| **Timebox** | việc, bắt đầu, kết thúc, sự kiện đã ghi trên lịch Snow Rise (nguồn + ID ngoài, nếu có), cần đẩy lên Google | Ghi và nhận thay đổi từ Google: GC-11 đến GC-13 |
+| **Timebox** | việc, bắt đầu, kết thúc, sự kiện đã ghi trên lịch Snow Rise (nguồn + ID ngoài, nếu có), cần đẩy lên Google | Chỉ lưu timebox đã đặt; timebox tạm suy ra lúc vẽ, không lưu (mục 2.5, [ADR-0018](../adr/0018-timebox-tam-la-hang-suy-ra-khong-luu.md)). Timebox chưa diễn ra luôn nằm trong ngày dự định của việc (#16). Ghi và nhận thay đổi từ Google: GC-11 đến GC-13 |
 | **Bản ghi thời gian** | việc, bắt đầu, kết thúc, nguồn (timer / nhập tay), ngày làm việc | Thuộc ngày làm việc của thời điểm bắt đầu. Ngày này lưu lúc tạo, không tính lại |
 | **Timer đang chạy** | việc, thời điểm bắt đầu | Tối đa một. Lưu xuống DB để không mất khi app tắt đột ngột |
 | **Nhật ký hoạt động** | việc, thời điểm, loại thay đổi, giá trị trước và sau, tác nhân (người dùng / agent / hệ thống) | Chỉ thêm, không sửa, không dùng cho đồng bộ |
@@ -121,14 +121,14 @@ Ba kiểu lưu theo CLD-02:
 | Kiểu | Áp dụng cho | Cách lưu |
 |---|---|---|
 | Thời điểm tuyệt đối | hạn chót có giờ, timebox, bản ghi thời gian, timer, `created_at` / `updated_at` / `deleted_at`, thời điểm hoàn thành | UTC |
-| Ngày làm việc | ngày dự định, hạn chót chỉ có ngày, ngày gốc, ngày ngoại lệ, bản ghi theo ngày, ngày làm việc của bản ghi thời gian, tuần bắt đầu của mục tiêu (ngày Thứ Hai của tuần) | Ngày thuần `YYYY-MM-DD`, không đổi khi đổi timezone |
-| Giờ lặp trong ngày | mốc đầu ngày, giờ cố định của series, giờ nhắc | `HH:mm` địa phương, diễn giải theo timezone hiện tại |
+| Ngày làm việc (ngày lịch 00:00–24:00, [ADR-0017](../adr/0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md)) | ngày dự định, hạn chót chỉ có ngày, ngày gốc, ngày ngoại lệ, bản ghi theo ngày, ngày làm việc của bản ghi thời gian, tuần bắt đầu của mục tiêu (ngày Thứ Hai của tuần) | Ngày thuần `YYYY-MM-DD`, không đổi khi đổi timezone |
+| Giờ lặp trong ngày | giờ làm, giờ cố định của series, giờ nhắc | `HH:mm` địa phương, diễn giải theo timezone hiện tại |
 
 - **Hạn chót** có hai dạng (#12):
   - **Có giờ:** thời điểm tuyệt đối. Đổi timezone thì giờ hiển thị đổi theo, ví dụ 17:00 ở Hà Nội thành 19:00 ở Tokyo.
-  - **Chỉ có ngày:** lưu ngày thuần như ngày dự định, không đổi khi đổi timezone hay mốc đầu ngày. Việc thành quá hạn khi ngày làm việc đó kết thúc, tức lúc mốc đầu ngày của ngày lịch hôm sau, tính theo timezone và mốc đầu ngày hiện tại. Không bỏ qua ngày nghỉ: hạn chót Thứ Sáu quá hạn lúc 04:00 sáng Thứ Bảy.
+  - **Chỉ có ngày:** lưu ngày thuần như ngày dự định, không đổi khi đổi timezone. Việc thành quá hạn khi ngày đó kết thúc, tức lúc 00:00 của ngày lịch hôm sau theo timezone hiện tại. Không bỏ qua ngày nghỉ: hạn chót Thứ Sáu quá hạn lúc 00:00 Thứ Bảy (#16, ADR-0017).
 - **Giờ cố định của series** (lập lịch cứng) quy ra thời điểm lúc sinh lần, theo timezone hiện tại và luật giờ của ngày gốc. Timebox đã sinh giữ thời điểm đó khi người dùng đổi timezone; chỉ lần sinh sau đó theo timezone mới (#31).
-- **Ngày làm việc của bản ghi thời gian** lưu lúc tạo. Sau đó đổi mốc đầu ngày hay timezone thì số liệu của ngày cũ vẫn đứng yên.
+- **Ngày làm việc của bản ghi thời gian** lưu lúc tạo. Sau đó đổi timezone thì số liệu của ngày cũ vẫn đứng yên.
 - **Tuần** bắt đầu từ Thứ Hai theo ISO 8601. Khoá "duy nhất theo tuần" của CLD-09 dùng tuần ISO. Cho chọn ngày đầu tuần là việc sau 1.0.
 - **Hiển thị** theo `vi-VN`: giờ 24h, ngày dạng `02/12/2026`.
 
@@ -137,14 +137,15 @@ Ba kiểu lưu theo CLD-02:
 | Cài đặt | Loại | Ghi chú |
 |---|---|---|
 | Timezone | của hồ sơ | Theo Windows, tự cập nhật; hiệu lực từ ngày làm việc kế tiếp |
-| Mốc đầu ngày | của hồ sơ | Mặc định 04:00, chỉnh trong 00:00–06:00 |
-| Lịch làm việc | của hồ sơ | Ngày làm việc trong tuần và giờ làm từng ngày; mặc định Thứ Hai–Thứ Sáu |
+| Lịch làm việc | của hồ sơ | Ngày làm việc trong tuần và giờ làm (bắt đầu – kết thúc) từng ngày; mặc định Thứ Hai–Thứ Sáu. Onboarding hỏi một khoảng giờ làm áp cho mọi ngày (#16, #22) |
+| Giờ làm mặc định | của hồ sơ | Khoảng giờ nhập ở onboarding, chỉnh trong Cài đặt; dùng cho ngày chưa có giờ làm riêng, kể cả ngày ngoài lịch làm việc (#16). Không còn mốc đầu ngày (ADR-0017) |
 | Giờ và bật/tắt từng loại nhắc | của hồ sơ | #21 |
 | Phím tắt toàn cục | của máy | Gồm phím mở cửa sổ Thêm việc nhanh, mặc định Ctrl+Alt+N, đổi được (#12) |
 | Tự khởi động | của máy | |
 | Mica | của máy | Chỉ Windows 11 |
 | Vị trí cửa sổ, widget; thanh điều hướng trái và thanh bên mở hay thu | của máy | Mỗi thanh một trạng thái (#15) |
 | Lịch nào đang hiện ở tab Lịch và màn Lịch | của máy | Menu `Hiện lịch`: Snow Rise, từng lịch Google đang đồng bộ, Việc đã hoàn thành. Dùng chung cho tab Lịch ở mọi màn và màn Lịch. Chỉ ảnh hưởng chỗ xem, agent vẫn tránh giờ bận; khác với lịch được chọn để đồng bộ ở GC-06 (#15) |
+| Kiểu xem của màn Lịch | của máy | Ngày, 5 ngày, Tuần hoặc Tháng; mở lại app vẫn giữ (#16) |
 | Ngăn nào của Lưu trữ đang thu gọn | của máy | Dùng chung cho màn Lưu trữ và tab Lưu trữ. Bộ lọc của Lưu trữ không lưu: mở lại app thì hết lọc (#13) |
 | Thư mục sao lưu | của máy | Đường dẫn chỉ đúng trên máy này |
 | Kết nối Claude Code | của máy | Không lưu gì của Claude Code, chỉ dò lại mỗi lần |
@@ -160,13 +161,14 @@ Cài đặt mới do ticket nhóm chốt thì thêm vào bảng này, kèm loạ
 Tính lại mỗi khi cần, không lưu thành cột (CLD-10):
 
 - Việc dở, quá hạn, lần bỏ lỡ, danh sách hôm nay (gồm việc hiện ké, #15, [ADR-0015](../adr/0015-viec-do-va-viec-toi-han-hien-ke-trong-danh-sach-hom-nay.md)).
-- Lần dự kiến của series (xa hơn 14 ngày tới).
+- Lần dự kiến của series (xa hơn 14 ngày tới). Hiện giống lần đã sinh; thao tác lên nó thì app sinh lần đó (#16).
+- Timebox tạm: hàng giờ gợi ý cho việc chưa có timebox đã đặt, xếp theo thứ tự danh sách của ngày, trong giờ làm ([ADR-0018](../adr/0018-timebox-tam-la-hang-suy-ra-khong-luu.md)).
 - Số ngày bị hoãn, tính theo lịch làm việc hiện tại cho cả những ngày đã qua; không lưu lịch sử của lịch làm việc (#13).
 - Thời gian thực tế của một việc (tổng bản ghi thời gian).
 - Tổng Kế hoạch, tổng Thực tế và Thực tế theo từng ngày của một mục tiêu. Việc đã xong chưa có bản ghi thì lấy Kế hoạch; việc chưa xong chưa có bản ghi tính 0 (#14).
 - Mọi số tổng kết và tóm tắt ngày, tuần.
 
-Trôi vào Drift thì khác: đó là thay đổi trạng thái thật, được lưu và ghi nhật ký (CLD-09). Việc chỉ trôi ở một mốc đầu ngày. Dòng nhật ký mang thời điểm trôi: mốc muộn hơn giữa mốc đầu ngày ngay sau ngày thứ 4 của số ngày bị hoãn và mốc đầu ngày đầu tiên sau lần chạy trước của bước trôi, không phải lúc app chạy bước trôi; `updated_at` vẫn theo đồng hồ máy (CLD-07, #13). Để tính được, app lưu thời điểm chạy gần nhất của bước trôi ở Hồ sơ (mục 2.2); giá trị này được lưu, không thuộc danh sách suy ra ở trên (#35).
+Trôi vào Drift thì khác: đó là thay đổi trạng thái thật, được lưu và ghi nhật ký (CLD-09). Việc chỉ trôi lúc sang ngày mới (00:00, ADR-0017). Dòng nhật ký mang thời điểm trôi: mốc muộn hơn giữa 00:00 ngay sau ngày thứ 4 của số ngày bị hoãn và 00:00 đầu tiên sau lần chạy trước của bước trôi, không phải lúc app chạy bước trôi; `updated_at` vẫn theo đồng hồ máy (CLD-07, #13). Để tính được, app lưu thời điểm chạy gần nhất của bước trôi ở Hồ sơ (mục 2.2); giá trị này được lưu, không thuộc danh sách suy ra ở trên (#35).
 
 ## 3. Ràng buộc sẵn sàng cloud
 
@@ -312,16 +314,17 @@ Nguồn: kết quả issue #11, [ADR-0003](../adr/0003-ket-noi-google-calendar-t
   Máy offline thì bỏ qua lượt đó, không báo lỗi. Hạn mức của Google là 600 request mỗi phút cho mỗi người dùng và 10.000 mỗi phút cho cả project.
 - **GC-08 Sự kiện ngoài.**
   - App giữ bản sao sự kiện của các lịch được chọn, từ ngày đầu tháng trước tới hết 3 tháng tới, và làm mới ở mỗi lượt kéo. Sự kiện lặp được bung thành từng lần.
-  - Xem tháng ngoài phạm vi đó thì app tải khi cần. Nếu offline, tháng đó hiện trống kèm thông báo cần kết nối mạng.
+  - Xem ngày ngoài phạm vi đó thì app tải khi cần. Nếu offline, timebox và việc vẫn hiện (dữ liệu local), chỉ thiếu sự kiện Google; đầu lịch có một dòng báo cần kết nối mạng để hiện sự kiện của những ngày này (#16).
   - Bản sao là dữ liệu dẫn xuất (CLD-11, CLD-13).
 - **GC-09 Hiển thị và giờ bận.**
   - Sự kiện người dùng đã từ chối thì không hiện.
   - Sự kiện cả ngày không chặn giờ.
   - Sự kiện có giờ là **bận**, trừ hai loại: sự kiện đánh dấu "Rảnh" (`transparency: transparent`) và sự kiện "nơi làm việc" (`workingLocation`). Sự kiện "Vắng mặt" (`outOfOffice`) là bận.
-  - Agent không đề xuất timebox chồng lên giờ bận (#24). Người dùng tự xếp chồng vẫn được. Lập lịch cứng vẫn tạo timebox đúng giờ cố định.
+  - Agent không đề xuất timebox chồng lên giờ bận (#24). Người dùng tự xếp chồng vẫn được; trên lịch, các khối chồng giờ chia cột cạnh nhau (#16). Lập lịch cứng vẫn tạo timebox đúng giờ cố định.
+  - Timebox tạm không phải giờ bận và né giờ bận khi xếp hàng (ADR-0018).
 - **GC-10 Lịch Snow Rise.** Lần kết nối đầu, app tạo một lịch phụ tên "Snow Rise" và chỉ ghi vào lịch đó. App không bao giờ tạo, sửa hay xoá sự kiện trên lịch nào khác.
 - **GC-11 Ghi timebox.**
-  - Mỗi timebox chưa diễn ra được ghi thành một sự kiện mang tiêu đề việc. Sự kiện không mang ghi chú, subtask, channel hay mục tiêu.
+  - Mỗi timebox đã đặt chưa diễn ra được ghi thành một sự kiện mang tiêu đề việc. Timebox tạm không bao giờ được ghi (ADR-0018). Sự kiện không mang ghi chú, subtask, channel hay mục tiêu.
   - Lúc mới kết nối, app ghi các timebox chưa diễn ra đang có. Timebox đã qua thì không ghi bù.
   - Timebox bị gỡ (#7) hoặc việc bị xoá thì app xoá sự kiện tương ứng. Timebox đã qua được giữ lại thì sự kiện cũng giữ.
   - Bản 1.0 không có nút tắt việc ghi timebox. Người dùng muốn không thấy thì ẩn lịch Snow Rise trong Google.
@@ -343,6 +346,7 @@ Nguồn: kết quả issue #11, [ADR-0003](../adr/0003-ket-noi-google-calendar-t
 | Vòng đời việc, thùng rác, trôi vào Drift | #7 |
 | Thuộc tính việc, subtask, series và lập lịch cứng, Hoàn tác, tìm kiếm, phím tắt thêm việc nhanh | #12 |
 | Ngăn của Drift, màn Lưu trữ, Keep / Let go, thời điểm ghi trôi vào Drift | #13 |
+| Bỏ mốc đầu ngày, giờ làm, timebox tạm và đã đặt, kiểu xem Lịch, ngày đã qua nhận thả để log | #16, ADR-0017, ADR-0018, ADR-0019 |
 | Danh sách hôm nay, màu channel, thời lượng dự kiến mặc định 30 phút, cài đặt thu gọn thanh và ẩn hiện lịch | #15, ADR-0015, ADR-0016 |
 | Danh sách tính năng, nhóm | #6, PRD |
 | Khả năng của Tauri trên Windows | #4 |

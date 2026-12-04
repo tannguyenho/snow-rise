@@ -20,3 +20,5 @@ Timebox giữ thời điểm vì nó đã là một sự kiện cụ thể trên
 - Đổi ý sau này, ví dụ dời timebox theo timezone mới, thì phải thêm bước dời khi đổi timezone, xử lý timebox người dùng đã sửa bên Google, và sửa TC-XN-11.
 
 Chốt 03/12/2026 (nguồn: issue #12, đính chính sau review; issue #31).
+
+Ghi chú 04/12/2026: mốc đầu ngày đã bỏ ([ADR-0017](0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md)). Hạn chót chỉ có ngày thành quá hạn lúc 00:00 của ngày lịch hôm sau; hạn chót Thứ Sáu quá hạn lúc 00:00 Thứ Bảy.

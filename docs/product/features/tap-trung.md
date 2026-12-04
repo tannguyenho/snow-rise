@@ -1,6 +1,6 @@
 # Nhóm Chế độ tập trung
 
-Cập nhật: 05/12/2026 · Trạng thái: bản nháp, chờ duyệt điểm suy ra (#58)
+Cập nhật: 05/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#58)
 
 Flow, checklist nghiệm thu và FR của màn Tập trung, timer, bản ghi thời gian, popup Thời gian thực tế và nội dung của widget nổi. Nguồn là comment kết quả grilling ở #17, [ADR-0021](../../adr/0021-subtask-co-ke-hoach-va-timer.md) (subtask có Kế hoạch và timer, thay một phần [ADR-0012](../../adr/0012-subtask-la-thuc-the-rieng-mot-cap.md)) và [ADR-0022](../../adr/0022-timer-tu-dung-khi-roi-may-ban-ghi-khong-qua-0h.md) (tự dừng, bản ghi không qua 00:00). Timebox đi theo timer theo [`bang-va-lich.md`](bang-va-lich.md) mục 3.14 và [ADR-0018](../../adr/0018-timebox-tam-la-hang-suy-ra-khong-luu.md). Mô hình dữ liệu và ràng buộc chung nằm ở [`SRS.md`](../SRS.md); mâu thuẫn thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md): Chế độ tập trung, Bản ghi thời gian, Thời gian thực tế, Tự dừng, Widget nổi, Nghỉ, Subtask. Test case: [`tests/tap-trung.md`](../tests/tap-trung.md).
 
@@ -187,7 +187,7 @@ Sửa bản ghi…
 - **Các mức 5p–8g** như dropdown Kế hoạch. Mức nhỏ hơn hoặc bằng Thực tế hiện tại bị mờ, không chọn được.
 - **Chọn một mức là đặt thành mức đó:** app thêm một bản ghi nhập tay bằng phần chênh (mức đã chọn trừ Thực tế hiện tại), gắn subtask nếu là dropdown của subtask.
   - Bản ghi kết thúc lúc bây giờ; việc ở ngày đã qua thì kết thúc 23:59 của ngày dự định. Việc ở ngày tương lai thì bản ghi ở hôm nay.
-  - Chồng bản ghi khác của việc thì bản ghi mới lùi về trước, kết thúc ở đầu bản ghi chồng, cho tới khi không chồng; không lùi qua 00:00 của ngày đó (điểm 22, đã quyết ở #58). Lùi tới 00:00 mà vẫn không đủ chỗ thì làm gì: còn mở (điểm 22).
+  - Chồng bản ghi khác của việc thì bản ghi mới lùi về trước, kết thúc ở đầu bản ghi chồng, cho tới khi không chồng; không lùi qua 00:00 của ngày đó (điểm 22, đã quyết ở #58). Lùi tới 00:00 mà vẫn không đủ chỗ thì chọn mức đó không có tác dụng: không thêm bản ghi, Thực tế giữ nguyên (điểm 22).
   - Timer của việc đang chạy thì lần chạy dừng và lưu trước, phần chênh tính sau đó (điểm 23).
 - **Không còn Clear** và không còn quy tắc "thay mọi bản ghi nhập tay" (#17 thay FR-VIEC-26 cũ). Muốn giảm Thực tế thì sửa hay xoá bản ghi trong popup.
 - **3 bản ghi gần nhất** của việc (hay của subtask): ngày, giờ bắt đầu–kết thúc, thời lượng. Bấm một bản ghi thì mở popup Thời gian thực tế, lịch bên phải ở ngày của bản ghi đó (điểm 24). Chưa có bản ghi thì phần này ẩn.
@@ -396,7 +396,7 @@ Truy về: NT-TT-10
 **FR-TT-20** Bấm Thực tế của việc (dòng việc, Chi tiết việc, hàng việc ở màn Tập trung) hay của subtask (Chi tiết việc, màn Tập trung) thì mở dropdown: các mức 5p–8g, mức nhỏ hơn hoặc bằng Thực tế hiện tại bị mờ; 3 bản ghi gần nhất của việc hay subtask đó (ẩn khi chưa có); "Sửa bản ghi…". Không có Clear. Bấm một bản ghi hay "Sửa bản ghi…" thì mở popup Thời gian thực tế (FR-TT-22). Việc ở Drift và subtask của nó không có ô Thực tế (#17, #13).
 Truy về: NT-TT-11
 
-**FR-TT-21** Chọn một mức ở dropdown Thực tế thì Thực tế thành đúng mức đó: app thêm một bản ghi nhập tay bằng phần chênh, gắn subtask nếu là dropdown của subtask. Bản ghi kết thúc lúc bây giờ; việc ở ngày đã qua thì kết thúc 23:59 ngày dự định; việc ở ngày tương lai thì ở hôm nay. Chồng bản ghi khác của việc thì bản ghi mới lùi về trước tới khi không chồng, không qua 00:00 của ngày đó (lùi tới 00:00 mà không đủ chỗ: chưa quyết). Timer của việc đang chạy thì lần chạy dừng và lưu trước. Không còn quy tắc thay mọi bản ghi nhập tay (#17, thay FR-VIEC-26 cũ).
+**FR-TT-21** Chọn một mức ở dropdown Thực tế thì Thực tế thành đúng mức đó: app thêm một bản ghi nhập tay bằng phần chênh, gắn subtask nếu là dropdown của subtask. Bản ghi kết thúc lúc bây giờ; việc ở ngày đã qua thì kết thúc 23:59 ngày dự định; việc ở ngày tương lai thì ở hôm nay. Chồng bản ghi khác của việc thì bản ghi mới lùi về trước tới khi không chồng, không qua 00:00 của ngày đó; lùi tới 00:00 mà vẫn không đủ chỗ thì chọn mức đó không có tác dụng. Timer của việc đang chạy thì lần chạy dừng và lưu trước. Không còn quy tắc thay mọi bản ghi nhập tay (#17, thay FR-VIEC-26 cũ).
 Truy về: NT-TT-11
 
 **FR-TT-22** Popup Thời gian thực tế có header là tên việc. Bên trái: bản ghi nhóm theo subtask cộng một nhóm cho bản ghi ở mức việc, mỗi nhóm có tổng và "+ Thêm khoảng thời gian", bản ghi mới ở trên; mỗi dòng có ngày, bắt đầu, kết thúc, thời lượng, đổi ngày, xoá. Sửa bắt đầu hay kết thúc thì thời lượng tính lại; sửa thời lượng thì kết thúc đổi theo; đổi ngày giữ giờ. Xoá không hỏi, có toast Hoàn tác. "+ Thêm khoảng thời gian" tạo bản ghi nhập tay 30 phút kết thúc lúc bây giờ (việc ở ngày đã qua: 23:59 ngày dự định), gắn subtask của nhóm. Mở từ subtask thì popup cuộn tới nhóm của subtask đó (#17).
@@ -464,16 +464,16 @@ Truy về: NT-TT-14
 
 ## 7. Điểm suy ra khi viết
 
-Chờ người dùng duyệt ở #58.
+Mọi điểm đã duyệt 05/12/2026 ở #58.
 
 **Bốn điểm khác câu chữ của #17, đã quyết 05/12/2026 ở #58:** giữ như đề xuất.
 
 - Điểm 21: chỉ gộp khi cùng subtask (hay cùng ở mức việc); thay câu "bản ghi chồng giờ của cùng việc tự gộp" của #17.
-- Điểm 22: bản ghi phần chênh lùi về trước khi chồng; thay "kết thúc lúc bây giờ" của #17 cho trường hợp đó. Trường hợp lùi tới 00:00 vẫn không đủ chỗ: còn mở.
+- Điểm 22: bản ghi phần chênh lùi về trước khi chồng; thay "kết thúc lúc bây giờ" của #17 cho trường hợp đó. Lùi tới 00:00 mà vẫn không đủ chỗ thì chọn mức đó không có tác dụng.
 - Điểm 36: xong việc ở màn Tập trung không có toast, như FR-VIEC-53; thay "có toast Hoàn tác như cũ" của #17.
 - Điểm 37: ▶ subtask khi chưa có timer đặt timebox theo FR-BL-31; "timebox không đổi" của #17 chỉ áp khi đổi dòng.
 
-Các điểm còn lại dưới đây vẫn chờ duyệt.
+Các điểm còn lại dưới đây được duyệt 05/12/2026 ở #58, giữ như đề xuất.
 
 ### Từ comment kết quả của #17
 
@@ -503,7 +503,7 @@ Tám điểm suy ra ở cuối comment kết quả #17, viết vào FR như đ�
 19. **Chuông:** đang chạy subtask mà tổng của việc chạm Kế hoạch thì kêu; đổi Kế hoạch lên cao hơn trong lúc chạy thì lần chạm mới lại kêu (FR-TT-13).
 20. **Ngưỡng 5 phút với lần chạy qua 00:00** xét trên cả lần chạy; hai mảnh ngắn vẫn lưu (FR-TT-15).
 21. **Bản ghi chồng giờ khác subtask** không gộp: bản ghi vừa thao tác giữ, bản ghi kia bị cắt phần chồng (FR-TT-16). Gộp hai bản ghi khác subtask sẽ làm mất thông tin subtask.
-22. **Bản ghi phần chênh của dropdown chồng bản ghi khác** thì lùi về trước, không qua 00:00 (FR-TT-21). Không lùi thì nó gộp vào bản ghi vừa chạy và Thực tế không tăng như đã chọn. Còn mở: lùi tới 00:00 mà vẫn không đủ chỗ (ví dụ chọn 30p lúc 00:10 khi đã có bản ghi 00:00–00:10) thì làm gì.
+22. **Bản ghi phần chênh của dropdown chồng bản ghi khác** thì lùi về trước, không qua 00:00 (FR-TT-21). Không lùi thì nó gộp vào bản ghi vừa chạy và Thực tế không tăng như đã chọn. Lùi tới 00:00 mà vẫn không đủ chỗ (ví dụ chọn 30p lúc 00:10 khi đã có bản ghi 00:00–00:10) thì chọn mức đó không có tác dụng (duyệt ở #58).
 23. **Chọn mức Thực tế khi timer của việc đang chạy** thì lần chạy dừng và lưu trước (FR-TT-21).
 24. **Lịch của popup mở ở ngày nào:** ngày của bản ghi được bấm, hoặc ngày của bản ghi gần nhất, chưa có thì hôm nay. Bấm một trong 3 bản ghi ở dropdown thì mở popup (FR-TT-20, 23).
 25. **Thứ tự trong nhóm của popup:** bản ghi mới ở trên; nhóm trống vẫn hiện để thêm (FR-TT-22).

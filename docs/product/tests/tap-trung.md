@@ -1,10 +1,10 @@
 # Test case nhóm Chế độ tập trung
 
-Cập nhật: 05/12/2026 · Trạng thái: bản nháp, chờ duyệt điểm suy ra (#58)
+Cập nhật: 05/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#58)
 
 Test case cho [`features/tap-trung.md`](../features/tap-trung.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Test case không ghi đồng hồ thì dùng "Đồng hồ: T3 08/12/2026 09:00". Nguồn quyết định: #17, [ADR-0021](../../adr/0021-subtask-co-ke-hoach-va-timer.md), [ADR-0022](../../adr/0022-timer-tu-dung-khi-roi-may-ban-ghi-khong-qua-0h.md).
 
-Bước nào kiểm một điểm suy ra của `tap-trung.md` mục 7 thì Ghi chú nêu số của điểm đó. Các điểm này chờ duyệt ở #58: duyệt khác đi thì sửa bước tương ứng.
+Bước nào kiểm một điểm suy ra của `tap-trung.md` mục 7 thì Ghi chú nêu số của điểm đó. Các điểm này đã duyệt ở #58.
 
 Âm thanh, khoá màn hình, ngủ máy và thoát từ khay cần Windows thật, nên các test case đó chạy Thủ công với đồng hồ thật; giờ trong bước là giờ gần đúng.
 
@@ -724,6 +724,25 @@ Ghi chú: bước 2 theo điểm 3 của #17; bước 3, 4 theo điểm 34.
 
 Ghi chú: bước 6 theo điểm 44.
 
+## 12. Biên của dropdown Thực tế
+
+#### TC-TT-34 · Bản ghi phần chênh không đủ chỗ trong ngày
+
+| | |
+|---|---|
+| Truy về | FR-TT-21 |
+| Dạng | Biên |
+| Ưu tiên | P2 |
+| Cách chạy | Unit |
+| Tiền điều kiện | MAU-TRONG. Đồng hồ: T3 08/12/2026 00:10 |
+| Dữ liệu | A xếp 08/12, có bản ghi 00:00–00:10 |
+
+| # | Bước | Kết quả mong đợi |
+|---|---|---|
+| 1 | Đặt Thực tế của A thành 30p | Không có tác dụng: không thêm bản ghi, Thực tế vẫn "10p". Không có bản ghi nào trước 00:00 ngày 08/12 |
+
+Ghi chú: điểm 22.
+
 ## Truy vết
 
 | FR / yêu cầu | Test case |
@@ -748,7 +767,7 @@ Ghi chú: bước 6 theo điểm 44.
 | FR-TT-18 | TC-TT-18, TC-TT-19 |
 | FR-TT-19 | TC-TT-20 |
 | FR-TT-20 | TC-TT-21, TC-TT-25 |
-| FR-TT-21 | TC-TT-21, TC-TT-25 |
+| FR-TT-21 | TC-TT-21, TC-TT-25, TC-TT-34 |
 | FR-TT-22 | TC-TT-22 |
 | FR-TT-23 | TC-TT-23 |
 | FR-TT-24 | TC-TT-22, TC-TT-24 |

@@ -133,7 +133,7 @@ Xếp vào hôm nay là đổi ngày dự định của việc thành hôm nay; 
 - bấm nút Bắt đầu trong Chi tiết việc;
 - sửa Kế hoạch hay Thực tế của nó.
 
-Sửa Kế hoạch hay Thực tế chỉ xếp ngầm khi sửa từ danh sách hôm nay: trên dòng việc, hoặc trong Chi tiết việc mở từ danh sách hôm nay. Danh sách hôm nay ở đây gồm màn Hôm nay, cột hôm nay của Bảng (FR-BL-07), ô hôm nay của kiểu xem Tháng (FR-BL-36), tab Hôm nay ở màn Lưu trữ, tab Hôm nay ở màn Lịch, và màn Tập trung khi nó hiện một việc hiện ké (FR-TT-06; điểm 38 của `tap-trung.md`, chờ duyệt ở #58). Sửa cùng việc đó từ Tìm kiếm hay popup chi tiết mục tiêu thì ngày dự định không đổi (#16; sửa điểm 7 ở mục 7).
+Sửa Kế hoạch hay Thực tế chỉ xếp ngầm khi sửa từ danh sách hôm nay: trên dòng việc, hoặc trong Chi tiết việc mở từ danh sách hôm nay. Danh sách hôm nay ở đây gồm màn Hôm nay, cột hôm nay của Bảng (FR-BL-07), ô hôm nay của kiểu xem Tháng (FR-BL-36), tab Hôm nay ở màn Lưu trữ, tab Hôm nay ở màn Lịch, và màn Tập trung khi nó hiện một việc hiện ké (FR-TT-06; điểm 38 của `tap-trung.md`, duyệt ở #58). Sửa cùng việc đó từ Tìm kiếm hay popup chi tiết mục tiêu thì ngày dự định không đổi (#16; sửa điểm 7 ở mục 7).
 
 - Xếp ngầm **không có toast**; Ctrl+Z hoàn tác được. Một lần Ctrl+Z đưa việc về đúng như trước thao tác: ngày dự định hay ngăn và vị trí cũ, cùng giá trị Kế hoạch, Thực tế vừa sửa.
 - Nhật ký ghi "Xếp vào hôm nay".

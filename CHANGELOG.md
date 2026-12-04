@@ -4,7 +4,7 @@ Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi c
 
 ## 2026-12-05 · Features và test case nhóm Chế độ tập trung (#58)
 
-- `features/tap-trung.md`: 33 FR `FR-TT`, 14 dòng nghiệm thu, 45 điểm suy ra chờ duyệt ở #58, trong đó 4 điểm khác câu nguồn cần quyết trước. `tests/tap-trung.md`: 33 test case `TC-TT`.
+- `features/tap-trung.md`: 33 FR `FR-TT`, 14 dòng nghiệm thu, 45 điểm suy ra, đã duyệt ở #58 (4 điểm thay câu chữ của #17: chỉ gộp bản ghi cùng subtask, bản ghi phần chênh lùi về trước, xong việc không toast, ▶ subtask đặt timebox). `tests/tap-trung.md`: 34 test case `TC-TT`.
 - Quét theo #17: `viec.md` (subtask có Kế hoạch, Thực tế, ▶ ở FR-VIEC-76 mới; dropdown Thực tế bỏ Clear; ⏸ kèm tổng Thực tế; Tập trung không toàn màn hình), `hom-nay.md`, `muc-tieu.md` (bản ghi qua 00:00 tách làm hai), `bang-va-lich.md` (tự dừng cắt timebox, FR-BL-32), các file test (TC-VIEC-25–28, 76, 78, mới 82, 83; TC-BL-01, 50; TC-DRIFT-26, 31, 35; TC-MT-43), TC-XN-03, 04, 10, 17 và TC-SRS-04, 16. Review độc lập: 18 phát hiện, 14 đã sửa, 4 chờ người dùng quyết.
 - Glossary, mục Đã bỏ: "Tập trung toàn màn hình", "Che cả taskbar", "Thu nhỏ chế độ tập trung".
 

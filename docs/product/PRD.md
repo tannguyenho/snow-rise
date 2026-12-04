@@ -139,7 +139,7 @@ Flow chốt ở #15; flow chi tiết, FR và test case: [`features/hom-nay.md`](
 
 **5. Bảng và Lịch** ([`features/bang-va-lich.md`](features/bang-va-lich.md))
 
-Flow chốt ở #16; flow chi tiết, FR và test case viết ở ticket riêng. Mọi kiểu xem đều bắt buộc.
+Flow chốt ở #16; flow chi tiết, 38 FR `FR-BL` và test case viết ở #51. Mọi kiểu xem đều bắt buộc.
 
 - **Bảng** ([ADR-0020](../adr/0020-bang-cuon-ngang-lien-tuc-hom-nay-o-cot-dau.md)):
   - các cột ngày cuộn ngang liên tục, tải dần về trước và về sau; mở màn thì hôm nay là cột đầu;

@@ -1,12 +1,14 @@
 # Test case nhóm Hôm nay
 
-Cập nhật: 04/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#46)
+Cập nhật: 04/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#46), sửa theo #16 (#51)
 
 Test case cho [`features/hom-nay.md`](../features/hom-nay.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Test case không ghi đồng hồ thì dùng "Đồng hồ: T3 08/12/2026 09:00".
 
 Lịch tuần tham chiếu để tra nhanh: T2 07/12, T3 08/12, T4 09/12, T5 10/12, T6 11/12, T7 12/12, CN 13/12. Với hôm nay là 08/12: "Hôm qua" là 07/12, "Ngày mai" là 09/12.
 
-Bước nào kiểm một điểm suy ra (đã duyệt ở #46) của `hom-nay.md` mục 7 thì Ghi chú nêu số của điểm đó.
+Bước nào kiểm một điểm suy ra (đã duyệt ở #46) của `hom-nay.md` mục 7 thì Ghi chú nêu số của điểm đó. Điểm suy ra của [`features/bang-va-lich.md`](../features/bang-va-lich.md) mục 7 thì ghi kèm tên file.
+
+Sửa theo #16: ngày mới bắt đầu lúc 00:00, không còn mốc đầu ngày (ADR-0017); ngày đã qua nhận việc thả vào (ADR-0019); bộ lọc là một nút (FR-BL-14); cột hôm nay của Bảng là danh sách hôm nay (ADR-0020).
 
 ---
 
@@ -59,17 +61,18 @@ Danh sách gồm việc của hôm nay và các việc hiện ké; dữ liệu c
 
 | | |
 |---|---|
-| Truy về | FR-HN-13 |
+| Truy về | FR-HN-13, FR-BL-07 |
 | Dạng | Chính |
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | MAU-TRONG |
 | Dữ liệu | F "Báo giá" xếp T5 10/12, hạn chót 08/12 (chỉ có ngày). L "Dọn hộp thư" xếp 07/12, không hạn chót. M "Đóng tiền điện" xếp 07/12, hạn chót 07/12 17:00. L được tạo trước M |
+| Ghi chú | Bước 2: mỗi việc chỉ có một dòng trên Bảng (ADR-0020, #16) |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Mở màn Hôm nay | L, M, F hiện ké ở đầu nhóm chưa xong. F có `Hạn hôm nay` không có màu nhấn; M có tag "Quá hạn"; L không có dấu gì |
-| 2 | Mở màn Bảng | F nằm ở cột 10/12; L và M nằm ở cột 07/12 |
+| 2 | Mở màn Bảng. Mở Chi tiết việc của F từ cột hôm nay, Esc | Cột hôm nay có L, M, F hiện ké, cùng thứ tự như ở Hôm nay. Cột 07/12 không có L, M; cột 10/12 không có F. Chip Ngày của F vẫn là 10/12 |
 | 3 | Về Hôm nay. Hover L, bấm icon lịch, chọn 10/12 | L xếp 10/12, rời danh sách hôm nay. Có toast Hoàn tác |
 | 4 | Hover M, bấm icon lịch, chọn 10/12 | M xếp 10/12 nhưng vẫn hiện ké, vẫn có tag "Quá hạn" |
 | 5 | Chọn M, bấm D | M vào cuối Nháp, vẫn hiện ké với nhãn "Lưu trữ · Nháp" và tag "Quá hạn" |
@@ -84,14 +87,14 @@ Danh sách gồm việc của hôm nay và các việc hiện ké; dữ liệu c
 | Dạng | Biên |
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
-| Tiền điều kiện | MAU-TRONG. Đồng hồ: T4 09/12/2026 03:50 (hôm nay vẫn là 08/12). Màn Hôm nay đang mở |
+| Tiền điều kiện | MAU-TRONG. Đồng hồ: T3 08/12/2026 23:50. Màn Hôm nay đang mở |
 | Dữ liệu | N "Viết tài liệu API" xếp T5 03/12, chưa xong. O "Gửi hợp đồng" xếp T5 03/12, hạn chót T6 04/12 |
-| Ghi chú | Số ngày bị hoãn của N hết ngày thứ 4 vào cuối 08/12 (03, 04, 07, 08/12). Quy tắc trôi: FR-DRIFT-26 đến 28 |
+| Ghi chú | Số ngày bị hoãn của N hết ngày thứ 4 vào cuối 08/12 (03, 04, 07, 08/12). Quy tắc trôi: FR-DRIFT-26 đến 28. Ngày mới bắt đầu lúc 00:00 (FR-BL-01) |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Xem danh sách | N và O hiện ké; O có tag "Quá hạn" |
-| 2 | Đồng hồ tới 04:00 | Hôm nay là 09/12. N không còn trong danh sách: N ở cuối Nháp, nhật ký có dòng "Trôi vào Lưu trữ" lúc 09/12 04:00. Không có thông báo, không có toast. O vẫn hiện ké, có tag "Quá hạn", ngày dự định vẫn 03/12 |
+| 2 | Đồng hồ tới T4 09/12/2026 00:00 | Hôm nay là 09/12. N không còn trong danh sách: N ở cuối Nháp, nhật ký có dòng "Trôi vào Lưu trữ" lúc 09/12 00:00. Không có thông báo, không có toast. O vẫn hiện ké, có tag "Quá hạn", ngày dự định vẫn 03/12 |
 
 #### TC-HN-05 · Lần bỏ lỡ không hiện ké
 
@@ -114,7 +117,7 @@ Danh sách gồm việc của hôm nay và các việc hiện ké; dữ liệu c
 
 | | |
 |---|---|
-| Truy về | FR-HN-18 |
+| Truy về | FR-HN-18, FR-BL-11 |
 | Dạng | Chính |
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
@@ -123,7 +126,7 @@ Danh sách gồm việc của hôm nay và các việc hiện ké; dữ liệu c
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Mở màn Hôm nay | Danh sách trống, không có câu gợi ý. Thanh tiến độ ẩn. Nút `+ Thêm việc` hiện |
-| 2 | Bấm ‹ để xem 07/12 | Danh sách trống, không có câu gợi ý, thanh tiến độ ẩn, nút `+ Thêm việc` ẩn |
+| 2 | Bấm ‹ để xem 07/12 | Danh sách trống, không có câu gợi ý, thanh tiến độ ẩn. Nút `+ Thêm việc` vẫn hiện nhưng bị disable, mờ một bậc như thứ và ngày (FR-BL-11) |
 
 ## 3. Xếp vào hôm nay
 
@@ -152,26 +155,29 @@ Danh sách gồm việc của hôm nay và các việc hiện ké; dữ liệu c
 | 9 | Xem dòng V, rồi hover | Nhãn "Lưu trữ · Nháp", tag "Quá hạn". Không có ▶, không có ô Thực tế, kể cả khi hover |
 | 10 | Bấm Kế hoạch trên dòng V, chọn 45p | V có Kế hoạch 45p, ra khỏi Drift, xếp 08/12. Không có toast |
 
-#### TC-HN-08 · Sửa từ chỗ khác không xếp ngầm; một lần Ctrl+Z hoàn tác cả hai
+#### TC-HN-08 · Chỉ sửa từ danh sách hôm nay mới xếp ngầm; một lần Ctrl+Z hoàn tác cả hai
 
 | | |
 |---|---|
-| Truy về | FR-HN-15 |
+| Truy về | FR-HN-15, FR-BL-07, FR-BL-20 |
 | Dạng | Biên |
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | MAU-TRONG |
-| Dữ liệu | A xếp 08/12, chưa xong. P "Chuẩn bị slide" xếp 07/12, chưa xong, Kế hoạch 30p. Q "Đặt phòng họp" xếp 07/12, chưa xong |
-| Ghi chú | Bước 1–3: điểm 7. Bước 5: điểm 8 |
+| Dữ liệu | A xếp 08/12, chưa xong. P "Chuẩn bị slide" xếp 07/12, chưa xong, Kế hoạch 30p. Q "Đặt phòng họp" xếp 07/12, chưa xong. R "Gọi nhà cung cấp" xếp 07/12, chưa xong, Kế hoạch 30p |
+| Ghi chú | Bước 1–3: điểm 7. Bước 5: điểm 8. Bước 7–9: điểm 12 của `bang-va-lich.md` (#16; trước đây sửa từ Bảng không xếp ngầm) |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Mở màn Bảng, ở cột 07/12 bấm Kế hoạch trên dòng P, chọn 1g | P có Kế hoạch 1g, vẫn xếp 07/12. Ở Hôm nay, P vẫn hiện ké |
-| 2 | Mở tab Tìm kiếm, tìm "Chuẩn bị", mở chi tiết P, bấm Thực tế, chọn 15p | P có Thực tế 15p, vẫn xếp 07/12 |
+| 1 | Mở tab Tìm kiếm, tìm "Chuẩn bị", mở chi tiết P, bấm Kế hoạch, chọn 1g | P có Kế hoạch 1g, vẫn xếp 07/12. Ở Hôm nay, P vẫn hiện ké |
+| 2 | Trong chi tiết P đang mở, bấm Thực tế, chọn 15p | P có Thực tế 15p, vẫn xếp 07/12 |
 | 3 | Esc. Ở màn Hôm nay, hover P, bấm icon cờ, chọn Cao | P có Ưu tiên Cao, vẫn xếp 07/12, vẫn hiện ké |
 | 4 | Ghi nhớ vị trí của P. Bấm Kế hoạch trên dòng P, chọn 45p | P có Kế hoạch 45p, xếp 08/12, đúng vị trí cũ. Không có toast |
 | 5 | Bấm ra ngoài ô nhập, Ctrl+Z | P về 07/12, Kế hoạch 1g, lại hiện ké, đúng vị trí cũ |
 | 6 | Mở màn Lưu trữ, tab Hôm nay. Kéo Q xuống ngay dưới A | Q xếp 08/12, nằm ngay dưới A. Không có toast. Nhật ký của Q có dòng "Xếp vào hôm nay" |
+| 7 | Mở màn Bảng | Cột hôm nay có P, R hiện ké. Cột 07/12 không có P, R |
+| 8 | Ghi nhớ vị trí của R ở cột hôm nay. Bấm Kế hoạch trên dòng R, chọn 1g | R có Kế hoạch 1g, xếp 08/12, đúng vị trí cũ. Không có toast. Nhật ký của R có dòng "Xếp vào hôm nay" |
+| 9 | Mở màn Lịch, mở tab Hôm nay ở thanh bên. Mở chi tiết P từ danh sách của tab, bấm Thực tế, chọn 30p | P có Thực tế 30p, xếp 08/12. Không có toast |
 
 ## 4. Thứ tự và hai nhóm
 
@@ -279,7 +285,7 @@ Danh sách gồm việc của hôm nay và các việc hiện ké; dữ liệu c
 
 | | |
 |---|---|
-| Truy về | FR-HN-11, FR-HN-05 |
+| Truy về | FR-HN-11, FR-HN-05, FR-BL-11 |
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
@@ -290,7 +296,7 @@ Danh sách gồm việc của hôm nay và các việc hiện ké; dữ liệu c
 |---|---|---|
 | 1 | Mở màn Hôm nay | Cuối thanh thêm việc: `04:15 / 01:10` (Kế hoạch 1g + 30p + 2g + 45p; Thực tế 40p của A + 30p Kế hoạch của B; bản ghi 07/12 của C không tính) |
 | 2 | Lọc channel chỉ "Cá nhân" | Chỉ có C. Tổng `02:00`, không có phần Thực tế |
-| 3 | Bỏ lọc. Bấm ‹ để xem 07/12 | Danh sách có C. Tổng `02:00 / 01:00`. Nút `+ Thêm việc` ẩn, tổng vẫn hiện |
+| 3 | Bấm × trên nút bộ lọc. Bấm ‹ để xem 07/12 | Danh sách có C. Tổng `02:00 / 01:00`. Nút `+ Thêm việc` vẫn hiện nhưng bị disable, tổng vẫn hiện |
 | 4 | Bấm nhãn ngày, chọn 10/12 | Tổng `00:30` |
 | 5 | Bấm "Quay lại hôm nay". Bấm ▶ trên D, Esc. Đồng hồ tới 09:20. Bấm ⏸ trên D | D có bản ghi 09:00–09:20. Tổng `04:15 / 01:30` |
 
@@ -340,19 +346,19 @@ Danh sách gồm việc của hôm nay và các việc hiện ké; dữ liệu c
 
 | | |
 |---|---|
-| Truy về | FR-HN-05, FR-HN-21 |
+| Truy về | FR-HN-05, FR-HN-21, FR-BL-11, FR-BL-12 |
 | Dạng | Chính |
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | MAU-TRONG |
-| Dữ liệu | C, G xếp 07/12, chưa xong. Đ xếp 07/12, đã xong. Series hằng ngày S: lần 07/12 chưa xong (lần bỏ lỡ), lần 08/12. E xếp 08/12. R1, R2 ở Nháp. Mục tiêu M1, bắt đầu tuần 07/12, Đang thực hiện |
-| Ghi chú | Bước 2: điểm 9. Bước 4: điểm 3 |
+| Dữ liệu | C, G xếp 07/12, chưa xong. Đ xếp 07/12, xong lúc 07/12 18:00. Series hằng ngày S: lần 07/12 chưa xong (lần bỏ lỡ), lần 08/12. E xếp 08/12. R1, R2 ở Nháp. Mục tiêu M1, bắt đầu tuần 07/12, Đang thực hiện |
+| Ghi chú | Bước 2: điểm 9. Bước 4: điểm 3. Bước 3: ADR-0019 (#16; thay "không nhận việc thả vào"); chi tiết ở TC-HN-38 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Bấm ‹ để xem 07/12 | Chưa xong: C, G, lần 07/12 của S. Đã xong: Đ. Không có E, không có việc hiện ké. `+ Thêm việc` ẩn, tổng vẫn hiện. Cột mục tiêu có M1, không có "+ Mục tiêu" |
-| 2 | Bấm ra ngoài ô nhập, bấm N | Không có popup nào mở |
-| 3 | Mở tab Lưu trữ, kéo R1 vào danh sách | Con trỏ hiện dấu cấm; thả ra không có gì đổi. R1 vẫn ở Nháp |
+| 1 | Bấm ‹ để xem 07/12 | Chưa xong: C, G, lần 07/12 của S. Đã xong: Đ. Không có E, không có việc hiện ké. Chữ, card, thứ và ngày, thanh tiến độ mờ một bậc. `+ Thêm việc` vẫn hiện nhưng bị disable, tổng vẫn hiện. Cột mục tiêu có M1, không có "+ Mục tiêu" |
+| 2 | Bấm ra ngoài ô nhập, bấm N. Bấm `+ Thêm việc` | Không có popup nào mở |
+| 3 | Mở tab Lưu trữ, kéo R1 vào nhóm chưa xong | R1 Hoàn thành ở 07/12, rời Nháp. Đã xong: R1, Đ (R1 xong lúc 23:59, mới hơn Đ). Có toast Hoàn tác |
 | 4 | Chọn Đ, bấm Space. Rồi bấm ô xong của Đ | Space không có tác dụng: Đ vẫn Hoàn thành. Bấm ô xong thì Đ bỏ xong, xếp 07/12, nằm cuối nhóm chưa xong |
 | 5 | Hover G, bấm icon lịch, chọn 09/12 | G xếp 09/12, rời danh sách 07/12. Có toast Hoàn tác |
 | 6 | Bấm ô xong của C | C Hoàn thành, ngày dự định 08/12; rời danh sách 07/12 |
@@ -362,18 +368,20 @@ Danh sách gồm việc của hôm nay và các việc hiện ké; dữ liệu c
 
 | | |
 |---|---|
-| Truy về | FR-HN-06 |
+| Truy về | FR-HN-06, FR-HN-22, FR-BL-13 |
 | Dạng | Chính |
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | MAU-TRONG |
-| Dữ liệu | K1, K2 xếp T5 10/12, chưa xong. V xếp 07/12, chưa xong. R ở Nháp |
+| Dữ liệu | K1, K2 xếp T5 10/12, chưa xong. V xếp 07/12, chưa xong. R ở Nháp. X "Gọi thợ" xếp T5 03/12, Hoàn thành 03/12 |
+| Ghi chú | Bước 4: FR-BL-13 (#16; thay "việc Hoàn thành không được nhận") |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Bấm nhãn ngày, chọn 10/12 | Danh sách: K1, K2. Không có V. Không hover thì không dòng nào có ▶; hover K1 thì ▶ hiện |
 | 2 | Bấm `+ Thêm việc`, gõ "Đặt vé", Enter | Chip Ngày là 10/12. "Đặt vé" xếp 10/12, cuối nhóm chưa xong |
 | 3 | Mở tab Lưu trữ, kéo R thả giữa K1 và K2 | R xếp 10/12: K1, R, K2, "Đặt vé". Có toast Hoàn tác |
+| 4 | Mở tab Tìm kiếm, tìm "Gọi thợ" (không ẩn việc đã xong), kéo X thả ngay dưới K2 | X thành chưa xong (Đã xếp), xếp 10/12: K1, R, K2, X, "Đặt vé". Có toast Hoàn tác |
 
 #### TC-HN-19 · Rời màn thì về hôm nay; thoát Tập trung thì giữ nguyên
 
@@ -394,43 +402,45 @@ Danh sách gồm việc của hôm nay và các việc hiện ké; dữ liệu c
 | 3 | Chọn 10/12. Lọc chỉ "Công việc". Hover K1, bấm ▶ | K1 xếp 08/12; màn Tập trung mở với K1 |
 | 4 | Esc | Về Hôm nay, vẫn xem 10/12, vẫn đang lọc "Công việc"; danh sách chỉ còn K2 |
 
-## 8. Qua mốc đầu ngày
+## 8. Sang ngày mới (00:00)
+
+Ngày mới bắt đầu lúc 00:00 (FR-BL-01, ADR-0017; thay mốc đầu ngày 04:00).
 
 #### TC-HN-20 · Đang xem hôm nay thì màn tự sang ngày mới
 
 | | |
 |---|---|
-| Truy về | FR-HN-07 |
+| Truy về | FR-HN-07, FR-BL-01 |
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
-| Tiền điều kiện | MAU-TRONG. Đồng hồ: T4 09/12/2026 03:58 (hôm nay vẫn là 08/12). Màn Hôm nay đang mở, đang xem hôm nay |
+| Tiền điều kiện | MAU-TRONG. Đồng hồ: T3 08/12/2026 23:58. Màn Hôm nay đang mở, đang xem hôm nay |
 | Dữ liệu | A xếp 08/12, chưa xong. Đ xếp 08/12, đã xong. Series hằng ngày S: lần 08/12 chưa xong, lần 09/12 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Xem danh sách | Chưa xong: A, lần 08/12 của S. Đã xong: Đ |
-| 2 | Mở Chi tiết việc của A. Đồng hồ tới 04:00 | Popup vẫn mở, nội dung không đổi |
+| 2 | Mở Chi tiết việc của A. Đồng hồ tới T4 09/12/2026 00:00 | Popup vẫn mở, nội dung không đổi |
 | 3 | Esc | Header `‹ Hôm nay ›`, phần ngày "Thứ Tư", "09/12". A hiện ké ở đầu nhóm chưa xong, ngày dự định vẫn 08/12; lần 09/12 của S nằm trong danh sách; lần 08/12 của S và Đ không còn. Không có thông báo. Thanh tiến độ hiện ngay ở mức 0/2, không chạy hiệu ứng |
 
-#### TC-HN-21 · Đang xem ngày khác hoặc đang kéo dở khi qua mốc đầu ngày
+#### TC-HN-21 · Đang xem ngày khác hoặc đang kéo dở khi sang ngày mới
 
 | | |
 |---|---|
-| Truy về | FR-HN-07 |
+| Truy về | FR-HN-07, FR-BL-01 |
 | Dạng | Biên |
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
-| Tiền điều kiện | MAU-TRONG. Đồng hồ: T4 09/12/2026 03:58 (hôm nay vẫn là 08/12). Màn Hôm nay đang mở |
+| Tiền điều kiện | MAU-TRONG. Đồng hồ: T3 08/12/2026 23:58. Màn Hôm nay đang mở |
 | Dữ liệu | A, B xếp 08/12, chưa xong. K xếp 09/12, chưa xong. L xếp T5 10/12, chưa xong |
 | Ghi chú | Bước 2: điểm 15 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Bấm › | Nhãn "Ngày mai", danh sách chỉ có K |
-| 2 | Đồng hồ tới 04:00 | Vẫn xem 09/12. Nhãn thành "Hôm nay", không còn "Quay lại hôm nay". Danh sách: A, B hiện ké ở đầu nhóm chưa xong, rồi K |
-| 3 | Đồng hồ tới T5 10/12/2026 03:59. Bắt đầu kéo K, giữ chuột | Đang kéo K |
-| 4 | Đồng hồ tới 04:00, vẫn giữ chuột | Danh sách chưa đổi |
+| 2 | Đồng hồ tới T4 09/12/2026 00:00 | Vẫn xem 09/12. Nhãn thành "Hôm nay", không còn "Quay lại hôm nay". Danh sách: A, B hiện ké ở đầu nhóm chưa xong, rồi K |
+| 3 | Đồng hồ tới T4 09/12/2026 23:59. Bắt đầu kéo K, giữ chuột | Đang kéo K |
+| 4 | Đồng hồ tới T5 10/12/2026 00:00, vẫn giữ chuột | Danh sách chưa đổi |
 | 5 | Thả K lên header của body (chỗ không nhận việc) | K không đổi. Danh sách cập nhật sang 10/12: A, B, K hiện ké, rồi L |
 
 ## 9. Bộ lọc channel
@@ -439,25 +449,27 @@ Danh sách gồm việc của hôm nay và các việc hiện ké; dữ liệu c
 
 | | |
 |---|---|
-| Truy về | FR-HN-08 |
+| Truy về | FR-HN-08, FR-BL-14 |
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
-| Tiền điều kiện | MAU-TRONG, thêm channel "Gia đình" |
+| Tiền điều kiện | MAU-TRONG, thêm channel "Gia đình" (đứng sau Công việc, Cá nhân theo thứ tự channel) |
 | Dữ liệu | A (Công việc) xếp 08/12, Kế hoạch 1g. B (Cá nhân) xếp 08/12, Kế hoạch 30p. Đ (Gia đình) xếp 08/12, Kế hoạch 30p, đã xong, không có bản ghi. V (Cá nhân) xếp 07/12, chưa xong (hiện ké), Kế hoạch 1g. Mục tiêu M1 (Công việc), Đang thực hiện |
+| Ghi chú | Nút bộ lọc theo FR-BL-14 (#16; thay "Đang lọc · Bỏ lọc"). Tên trên nút là channel đứng đầu theo thứ tự channel: điểm 13 của `bang-va-lich.md` |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Mở bộ lọc channel | Ba channel Công việc, Cá nhân, Gia đình, mỗi channel kèm chấm màu của nó |
-| 2 | Chọn Cá nhân và Gia đình | Danh sách: V, B; nhóm đã xong: Đ. Không có A. Hiện "Đang lọc · Bỏ lọc". Cột mục tiêu vẫn có M1. Thanh tiến độ 1/3. Tổng `02:00 / 00:30` |
-| 3 | Bỏ chọn Gia đình | Danh sách: V, B. Thanh tiến độ 0/2. Tổng `01:30` |
-| 4 | Bấm Bỏ lọc | Đủ A, V, B, Đ. Không còn "Đang lọc · Bỏ lọc" |
+| 1 | Xem header, rồi bấm nút `Bộ lọc` | Nút ghi `Bộ lọc`. Danh sách chọn mở: ba channel Công việc, Cá nhân, Gia đình, mỗi channel kèm chấm màu của nó |
+| 2 | Chọn Cá nhân và Gia đình | Danh sách: V, B; nhóm đã xong: Đ. Không có A. Nút thành `#Cá nhân +1 ×`, kèm chấm màu của Cá nhân. Không có dòng "Đang lọc · Bỏ lọc". Cột mục tiêu vẫn có M1. Thanh tiến độ 1/3. Tổng `02:00 / 00:30` |
+| 3 | Bỏ chọn Gia đình | Danh sách: V, B. Nút thành `#Cá nhân ×`. Thanh tiến độ 0/2. Tổng `01:30` |
+| 4 | Đóng danh sách chọn. Bấm phần tên `#Cá nhân` trên nút | Danh sách chọn mở lại, Cá nhân đang được chọn. Esc |
+| 5 | Bấm × trên nút | Đủ A, V, B, Đ. Nút về `Bộ lọc` |
 
 #### TC-HN-23 · Bộ lọc không lưu
 
 | | |
 |---|---|
-| Truy về | FR-HN-09, FR-HN-20 |
+| Truy về | FR-HN-09, FR-HN-20, FR-BL-14 |
 | Dạng | Chính |
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
@@ -468,13 +480,13 @@ Danh sách gồm việc của hôm nay và các việc hiện ké; dữ liệu c
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Lọc chỉ "Cá nhân" | Danh sách: B1, B2 |
-| 2 | Kéo B1 thả xuống dưới B2 | Đang hiện: B2, B1. Bỏ lọc thì thứ tự là A, B2, B1 (A bị ẩn giữ nguyên vị trí). Lọc lại "Cá nhân" |
+| 2 | Kéo B1 thả xuống dưới B2 | Đang hiện: B2, B1. Bấm × trên nút bộ lọc thì thứ tự là A, B2, B1 (A bị ẩn giữ nguyên vị trí). Lọc lại "Cá nhân" |
 | 3 | Bấm nhãn ngày, chọn 10/12 | Vẫn đang lọc; danh sách: K2 |
 | 4 | Bấm "Quay lại hôm nay". Thêm việc "Viết blog" channel Công việc | "Viết blog" vẫn hiện dù không khớp bộ lọc |
 | 5 | Đóng cửa sổ (ẩn xuống khay), mở lại từ khay | Vẫn đang lọc "Cá nhân"; "Viết blog" vẫn hiện |
-| 6 | Sang màn Bảng, rồi về Hôm nay | Không còn lọc; không có "Đang lọc · Bỏ lọc" |
-| 7 | Lọc chỉ "Gia đình" | Danh sách trống, thanh tiến độ ẩn, có "Đang lọc · Bỏ lọc" |
-| 8 | Thoát hẳn app, mở lại | Không còn lọc |
+| 6 | Sang màn Bảng, rồi về Hôm nay | Không còn lọc; nút ghi `Bộ lọc` |
+| 7 | Lọc chỉ "Gia đình" | Danh sách trống, thanh tiến độ ẩn. Nút ghi `#Gia đình ×` |
+| 8 | Thoát hẳn app, mở lại | Không còn lọc; nút ghi `Bộ lọc` |
 
 ## 10. Kéo thả với thanh bên
 
@@ -482,39 +494,42 @@ Danh sách gồm việc của hôm nay và các việc hiện ké; dữ liệu c
 
 | | |
 |---|---|
-| Truy về | FR-HN-22 |
+| Truy về | FR-HN-22, FR-BL-12, FR-BL-13 |
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | MAU-TRONG |
 | Dữ liệu | A, B xếp 08/12, chưa xong. Đ xếp 08/12, đã xong. R1, R2 ở Nháp. T1 "Viết đề xuất" xếp 15/12. Mục tiêu M1 có việc U xếp T6 11/12. X "Gọi thợ" xếp T5 03/12, đã xong |
+| Ghi chú | Bước 4, 5: ADR-0019 (#16; thay "việc Hoàn thành không được nhận" và "ngày đã qua không nhận việc thả vào") |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Mở tab Lưu trữ, kéo R1 thả giữa A và B | R1 xếp 08/12: A, R1, B. Có toast Hoàn tác |
 | 2 | Mở tab Tìm kiếm, tìm "Viết đề xuất", kéo T1 thả lên nhóm đã xong | T1 xếp 08/12, nằm cuối nhóm chưa xong. Có toast Hoàn tác |
 | 3 | Mở tab Mục tiêu, kéo U từ card M1 thả lên đầu danh sách | U xếp 08/12, đầu nhóm chưa xong. Có toast Hoàn tác |
-| 4 | Ở tab Tìm kiếm, tìm "Gọi thợ" (không ẩn việc đã xong), kéo X vào danh sách | Không nhận; X vẫn xếp 03/12 |
-| 5 | Bấm ‹ để xem 07/12. Mở tab Lưu trữ, kéo R2 vào danh sách | Con trỏ hiện dấu cấm; R2 vẫn ở Nháp |
+| 4 | Ở tab Tìm kiếm, tìm "Gọi thợ" (không ẩn việc đã xong), kéo X thả ngay dưới U | X thành chưa xong (Đã xếp), xếp 08/12: U, X, A, R1, B, T1. Có toast Hoàn tác |
+| 5 | Bấm ‹ để xem 07/12. Mở tab Lưu trữ, kéo R2 vào danh sách | R2 Hoàn thành ở 07/12, rời Nháp, nằm trong nhóm đã xong. Có toast Hoàn tác |
 
 #### TC-HN-25 · Kéo việc từ danh sách ra thanh bên
 
 | | |
 |---|---|
-| Truy về | FR-HN-23 |
+| Truy về | FR-HN-23, FR-BL-24 |
 | Dạng | Chính |
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | MAU-TRONG |
-| Dữ liệu | A xếp 08/12, Kế hoạch 1g. B xếp 08/12. Đ xếp 08/12, đã xong. Series hằng ngày S: lần 08/12. Mục tiêu M1, Đang thực hiện |
+| Dữ liệu | A xếp 08/12, Kế hoạch 1g. B xếp 08/12. Đ xếp 08/12, Kế hoạch 30p, xong lúc 08:30. Series hằng ngày S: lần 08/12. Mục tiêu M1, Đang thực hiện |
+| Ghi chú | Bước 6: việc đã xong thả vào giờ của chính ngày nó xong, điểm 8 của `bang-va-lich.md` |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Mở tab Lịch, kéo A thả vào 14:00 | A có timebox 08/12 14:00–15:00; A vẫn trong danh sách |
+| 1 | Mở tab Lịch, kéo A thả vào 14:00 | A có timebox đã đặt 08/12 14:00–15:00; A vẫn trong danh sách |
 | 2 | Mở tab Lưu trữ, kéo B thả vào ngăn Tháng tới | B ở Tháng tới, rời danh sách. Có toast Hoàn tác |
 | 3 | Kéo lần 08/12 của S vào tab Lưu trữ | Con trỏ hiện dấu cấm; S vẫn trong danh sách |
 | 4 | Kéo Đ vào tab Lưu trữ | Không nhận; Đ vẫn Hoàn thành ở 08/12 |
 | 5 | Kéo A thả lên M1 ở cột mục tiêu | A gắn với M1; dòng A hiện mục tiêu M1 |
+| 6 | Mở tab Lịch, kéo Đ thả vào 07:30 | Đ có timebox đã đặt 08/12 07:30–08:00, hiện mờ. Đ vẫn Hoàn thành, thời điểm hoàn thành vẫn 08:30 |
 
 ## 11. Tab Lịch
 
@@ -522,20 +537,20 @@ Danh sách gồm việc của hôm nay và các việc hiện ké; dữ liệu c
 
 | | |
 |---|---|
-| Truy về | FR-HN-24 |
+| Truy về | FR-HN-24, FR-BL-12, FR-BL-22 |
 | Dạng | Chính |
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | MAU-TRONG |
-| Dữ liệu | V xếp 07/12, chưa xong (hiện ké), Kế hoạch 30p. G xếp 07/12, chưa xong. K xếp T5 10/12, Kế hoạch 30p |
-| Ghi chú | Bước 4: điểm 13 |
+| Dữ liệu | V xếp 07/12, chưa xong (hiện ké), Kế hoạch 30p. G xếp 07/12, chưa xong, Kế hoạch 30p. K xếp T5 10/12, Kế hoạch 30p |
+| Ghi chú | Bước 4: điểm 13, đã thay bởi ADR-0019 (#16): tab Lịch ở ngày đã qua nhận việc thả vào. Cách vẽ chi tiết (giờ làm, timebox tạm, khối chồng) kiểm ở [`tests/bang-va-lich.md`](bang-va-lich.md) |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Mở tab Lịch | Tab hiện lịch 08/12, không có ‹ › riêng |
-| 2 | Bấm nhãn ngày, chọn 10/12. Kéo K sang tab Lịch, thả vào 09:00 | Tab hiện lịch 10/12. K có timebox 10/12 09:00–09:30, vẫn xếp 10/12 |
-| 3 | Bấm "Quay lại hôm nay". Kéo V sang tab Lịch, thả vào 15:00 | Tab hiện 08/12. V xếp 08/12, có timebox 15:00–15:30 |
-| 4 | Bấm ‹ để xem 07/12. Kéo G sang tab Lịch, thả vào 10:00 | Tab hiện 07/12. Không nhận; G không có timebox, vẫn xếp 07/12 |
+| 1 | Mở tab Lịch | Tab hiện lịch 08/12 như kiểu xem Ngày của màn Lịch: trục 00:00–24:00, vạch bây giờ ở 09:00. Không có ‹ › riêng |
+| 2 | Bấm nhãn ngày, chọn 10/12. Kéo K sang tab Lịch, thả vào 09:00 | Tab hiện lịch 10/12. K có timebox đã đặt 10/12 09:00–09:30, vẫn xếp 10/12 |
+| 3 | Bấm "Quay lại hôm nay". Kéo V sang tab Lịch, thả vào 15:00 | Tab hiện 08/12. V xếp 08/12, có timebox đã đặt 15:00–15:30 |
+| 4 | Bấm ‹ để xem 07/12. Kéo G sang tab Lịch, thả vào 10:00 | Tab hiện 07/12, mờ một bậc. G có timebox đã đặt 07/12 10:00–10:30; G Hoàn thành ở 07/12, thời điểm hoàn thành 10:30; G rời nhóm chưa xong, vào nhóm đã xong. Có toast Hoàn tác |
 
 #### TC-HN-27 · Menu Hiện lịch khi chưa kết nối Google
 
@@ -676,7 +691,7 @@ Mỗi bước tính lại danh sách 08/12 sau thao tác.
 | Cách chạy | Tích hợp |
 | Tiền điều kiện | MAU-TRONG. Đồng hồ: T3 08/12/2026 09:00 |
 | Dữ liệu | D1 xếp T6 04/12, chưa xong, Kế hoạch 30p. D2 ở Tháng tới từ 01/12, hạn chót T2 07/12, Kế hoạch 30p. D3 xếp T2 07/12, chưa xong, Kế hoạch 30p |
-| Ghi chú | Không xếp ngầm thì D1 trôi vào Drift lúc 10/12 04:00 (đếm 04, 07, 08, 09/12). Bước 2: điểm 8. Bước 5: điểm 7 |
+| Ghi chú | Không xếp ngầm thì D1 trôi vào Drift lúc 10/12 00:00 (đếm 04, 07, 08, 09/12). Bước 2: điểm 8. Bước 5: điểm 7 (sửa theo #16: Bảng không còn là ví dụ, vì cột hôm nay của Bảng xếp ngầm) |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
@@ -684,16 +699,16 @@ Mỗi bước tính lại danh sách 08/12 sau thao tác.
 | 2 | Hoàn tác một lần | D1: ngày dự định 04/12, Kế hoạch 30p, số ngày bị hoãn 2, vị trí như trước bước 1 |
 | 3 | Làm lại bước 1 | Như kết quả bước 1 |
 | 4 | Sửa Kế hoạch của D2 thành 45p, từ danh sách hôm nay | D2 rời Drift: không còn ngăn, thời điểm vào ngăn trống; ngày dự định 08/12, Kế hoạch 45p. Nhật ký có dòng "Xếp vào hôm nay" |
-| 5 | Sửa Kế hoạch của D3 thành 15p, từ Bảng | D3 Kế hoạch 15p, ngày dự định vẫn 07/12. Không có dòng "Xếp vào hôm nay" |
+| 5 | Sửa Kế hoạch của D3 thành 15p, từ Tìm kiếm | D3 Kế hoạch 15p, ngày dự định vẫn 07/12. Không có dòng "Xếp vào hôm nay" |
 | 6 | Phím T trên D3, từ danh sách hôm nay | D3 ngày dự định 08/12; vị trí trong danh sách không đổi |
-| 7 | Đồng hồ tới T5 10/12/2026 04:00, chạy các bước của mốc đầu ngày | Không việc nào trôi vào Drift (D1, D3 mới đếm 08, 09/12) |
-| 8 | Đồng hồ tới T7 12/12/2026 04:00 | D1, D3 ở Nháp, nhật ký "Trôi vào Lưu trữ" lúc 12/12 04:00 (đếm 08, 09, 10, 11/12). D2 không trôi vì có hạn chót đã qua; vẫn xếp 08/12 |
+| 7 | Đồng hồ tới T5 10/12/2026 00:00, chạy các bước của sang ngày mới | Không việc nào trôi vào Drift (D1, D3 mới đếm 08, 09/12) |
+| 8 | Đồng hồ tới T7 12/12/2026 00:00 | D1, D3 ở Nháp, nhật ký "Trôi vào Lưu trữ" lúc 12/12 00:00 (đếm 08, 09, 10, 11/12). D2 không trôi vì có hạn chót đã qua; vẫn xếp 08/12 |
 
-#### TC-HN-34 · Qua mốc đầu ngày thì danh sách tính lại
+#### TC-HN-34 · Sang ngày mới thì danh sách tính lại
 
 | | |
 |---|---|
-| Truy về | FR-HN-07, FR-HN-10, FR-HN-12, FR-HN-14 |
+| Truy về | FR-HN-07, FR-HN-10, FR-HN-12, FR-HN-14, FR-BL-01 |
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Unit |
@@ -704,7 +719,7 @@ Mỗi bước tính lại danh sách 08/12 sau thao tác.
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Tính danh sách 08/12 | Có E1, E2, lần 08/12 của S, E4 (việc dở, đếm 03, 04, 07/12), E6 (hạn chót hôm nay). Không có E3, E5. Thanh tiến độ 1/5 |
-| 2 | Đồng hồ tới T4 09/12/2026 04:00, chạy các bước của mốc đầu ngày. Tính danh sách 09/12 | Nhóm chưa xong: E1 (việc dở), E6 (hạn chót đã qua), E5 (hạn chót hôm nay), rồi E3 và lần 09/12 của S. Không có E2, không có lần 08/12 của S (lần bỏ lỡ), không có E4 (trôi vào Nháp lúc 09/12 04:00). Thanh tiến độ 0/5 |
+| 2 | Đồng hồ tới T4 09/12/2026 00:00, chạy các bước của sang ngày mới. Tính danh sách 09/12 | Nhóm chưa xong: E1 (việc dở), E6 (hạn chót đã qua), E5 (hạn chót hôm nay), rồi E3 và lần 09/12 của S. Không có E2, không có lần 08/12 của S (lần bỏ lỡ), không có E4 (trôi vào Nháp lúc 09/12 00:00). Thanh tiến độ 0/5 |
 
 #### TC-HN-35 · Tổng Kế hoạch / Thực tế và thanh tiến độ
 
@@ -731,12 +746,12 @@ Mỗi bước tính lại danh sách 08/12 sau thao tác.
 
 | | |
 |---|---|
-| Truy về | FR-HN-05, FR-HN-06, FR-HN-12 |
+| Truy về | FR-HN-05, FR-HN-06, FR-HN-12, FR-BL-12 |
 | Dạng | Chính |
 | Ưu tiên | P2 |
 | Cách chạy | Unit |
 | Tiền điều kiện | Đồng hồ: T3 08/12/2026 09:00 |
-| Dữ liệu | G1 xếp T2 07/12, chưa xong. G2 xếp 07/12, Hoàn thành 07/12. Series hằng ngày S: lần 07/12 chưa xong, lần 08/12, lần 09/12. G3 ở Nháp, hạn chót 07/12. G4 xếp T5 10/12, hạn chót 07/12. G5 xếp T4 09/12. G6 xếp 07/12, trong thùng rác. G7 xếp CN 06/12, chưa xong |
+| Dữ liệu | G1 xếp T2 07/12, chưa xong. G2 xếp 07/12, Hoàn thành 07/12 18:00. Series hằng ngày S: lần 07/12 chưa xong, lần 08/12, lần 09/12. G3 ở Nháp, hạn chót 07/12. G4 xếp T5 10/12, hạn chót 07/12. G5 xếp T4 09/12. G6 xếp 07/12, trong thùng rác. G7 xếp CN 06/12, chưa xong |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
@@ -744,6 +759,7 @@ Mỗi bước tính lại danh sách 08/12 sau thao tác.
 | 2 | Tính danh sách 09/12 | G5, lần 09/12 của S. Không có G1, G3, G4 |
 | 3 | Tính danh sách 10/12 | G4 |
 | 4 | Tính danh sách 08/12 | Lần 08/12 của S; G1, G7 (việc dở); G3, G4 (việc tới hạn). Không có lần 07/12 của S (lần bỏ lỡ) |
+| 5 | Thả G3 vào danh sách 07/12 (thao tác thả). Tính danh sách 07/12, rồi 08/12 | G3 Hoàn thành, ngày dự định 07/12, thời điểm hoàn thành 07/12 23:59, không còn ở Nháp. Danh sách 07/12: G1, lần 07/12 của S (nhóm chưa xong); G3, G2 (nhóm đã xong, mới xong ở trên). Danh sách 08/12 không còn G3 |
 
 #### TC-HN-37 · Thứ tự danh sách được lưu
 
@@ -767,6 +783,32 @@ Mỗi bước tính lại danh sách 08/12 sau thao tác.
 | 6 | Xong A, rồi bỏ xong A | Sau khi xong: chưa xong R, B, C; đã xong A. Sau khi bỏ xong: R, B, C, A |
 | 7 | Đóng rồi mở lại cơ sở dữ liệu. Tính lại | R, B, C, A |
 
+## 14. Ghi lại việc đã làm vào ngày đã qua
+
+Ngày đã qua nhận việc thả vào, việc thả vào thành Hoàn thành ở ngày đó (ADR-0019, #16).
+
+#### TC-HN-38 · Thả việc vào danh sách khi xem ngày đã qua
+
+| | |
+|---|---|
+| Truy về | FR-HN-05, FR-HN-11, FR-HN-22, FR-BL-12, FR-BL-13 |
+| Dạng | Chính |
+| Ưu tiên | P1 |
+| Cách chạy | Giao diện |
+| Tiền điều kiện | MAU-TRONG |
+| Dữ liệu | C xếp T2 07/12, chưa xong, Kế hoạch 1g, không có bản ghi. Đ xếp 07/12, Kế hoạch 30p, xong lúc 07/12 18:00, không có bản ghi. R0, R "Viết thư cảm ơn" ở Nháp, theo thứ tự đó; R có Kế hoạch 30p, không có bản ghi. Series hằng tuần W "Báo cáo tuần" vào Thứ Năm: lần 10/12. X "Gọi thợ" xếp T5 03/12, Hoàn thành 03/12 10:00 |
+| Ghi chú | Thời điểm hoàn thành 23:59: điểm 3 của `bang-va-lich.md`. Nhóm đã xong theo thời điểm hoàn thành, không tạo bản ghi: điểm 6 của `bang-va-lich.md` |
+
+| # | Bước | Kết quả mong đợi |
+|---|---|---|
+| 1 | Bấm ‹ để xem 07/12 | Chưa xong: C. Đã xong: Đ. Thanh tiến độ 1/2. Tổng `01:30 / 00:30` |
+| 2 | Mở tab Lưu trữ, kéo R thả ngay dưới C | R Hoàn thành ở 07/12, thời điểm hoàn thành 07/12 23:59, rời Nháp. Chưa xong: C. Đã xong: R, Đ. Có toast Hoàn tác. Thanh tiến độ 2/3. Tổng `02:00 / 01:00` (R chưa có bản ghi nên Kế hoạch 30p tính vào Thực tế của 07/12) |
+| 3 | Bấm Hoàn tác trên toast | R về Nháp, sau R0, chưa xong, không có ngày dự định. Danh sách 07/12 như bước 1 |
+| 4 | Kéo R vào danh sách lần nữa. Mở Chi tiết việc của R, Esc | Như kết quả bước 2. Nhật ký của R có dòng đổi ngày và dòng hoàn thành. R không có bản ghi thời gian nào |
+| 5 | Mở tab Tìm kiếm, tìm "Báo cáo tuần", kéo lần 10/12 của W vào danh sách | Lần đó Hoàn thành ở 07/12, thời điểm hoàn thành 07/12 23:59, nằm trong nhóm đã xong, trên Đ. Có toast Hoàn tác |
+| 6 | Ở tab Tìm kiếm, tìm "Gọi thợ" (không ẩn việc đã xong), kéo X vào danh sách | X vẫn Hoàn thành, ngày dự định 07/12, thời điểm hoàn thành tính lại thành 07/12 23:59; nằm trong nhóm đã xong, trên Đ. Có toast Hoàn tác |
+| 7 | Bấm "Quay lại hôm nay" | C hiện ké (việc dở). R, X và lần của W không có trong danh sách hôm nay |
+
 ## Truy vết
 
 | FR / yêu cầu | Test case |
@@ -775,13 +817,13 @@ Mỗi bước tính lại danh sách 08/12 sau thao tác.
 | FR-HN-02 | TC-HN-01 |
 | FR-HN-03 | TC-HN-16 |
 | FR-HN-04 | TC-HN-19 |
-| FR-HN-05 | TC-HN-17, TC-HN-14, TC-HN-36 |
+| FR-HN-05 | TC-HN-17, TC-HN-14, TC-HN-36, TC-HN-38 |
 | FR-HN-06 | TC-HN-18, TC-HN-36 |
 | FR-HN-07 | TC-HN-20, TC-HN-21, TC-HN-04, TC-HN-34 |
 | FR-HN-08 | TC-HN-22, TC-HN-35 |
 | FR-HN-09 | TC-HN-23 |
 | FR-HN-10 | TC-HN-12, TC-HN-13, TC-HN-34, TC-HN-35 |
-| FR-HN-11 | TC-HN-14, TC-HN-15, TC-HN-35 |
+| FR-HN-11 | TC-HN-14, TC-HN-15, TC-HN-35, TC-HN-38 |
 | FR-HN-12 | TC-HN-02, TC-HN-05, TC-HN-30, TC-HN-34, TC-HN-36 |
 | FR-HN-13 | TC-HN-03, TC-HN-04, TC-HN-31, TC-DRIFT-27 |
 | FR-HN-14 | TC-HN-02, TC-HN-11, TC-HN-32, TC-HN-34, TC-DRIFT-27 |
@@ -792,8 +834,19 @@ Mỗi bước tính lại danh sách 08/12 sau thao tác.
 | FR-HN-19 | TC-HN-09, TC-HN-37 |
 | FR-HN-20 | TC-HN-10, TC-HN-11, TC-HN-23, TC-HN-32, TC-HN-37 |
 | FR-HN-21 | TC-HN-29, TC-HN-17 |
-| FR-HN-22 | TC-HN-24, TC-HN-37 |
+| FR-HN-22 | TC-HN-24, TC-HN-18, TC-HN-37, TC-HN-38 |
 | FR-HN-23 | TC-HN-25 |
 | FR-HN-24 | TC-HN-26 |
 | FR-HN-25 | TC-HN-27, TC-HN-28 |
+| FR-BL-01 | TC-HN-20, TC-HN-21, TC-HN-34 |
+| FR-BL-07 | TC-HN-03, TC-HN-08 |
+| FR-BL-11 | TC-HN-06, TC-HN-14, TC-HN-17 |
+| FR-BL-12 | TC-HN-17, TC-HN-24, TC-HN-26, TC-HN-36, TC-HN-38 |
+| FR-BL-13 | TC-HN-18, TC-HN-24, TC-HN-38 |
+| FR-BL-14 | TC-HN-22, TC-HN-23 |
+| FR-BL-20 | TC-HN-08 |
+| FR-BL-22 | TC-HN-26 |
+| FR-BL-24 | TC-HN-25 |
 | A11Y-03 | TC-HN-13 |
+
+Các dòng FR-BL chỉ ghi test case của file này; test case chính của chúng ở [`tests/bang-va-lich.md`](bang-va-lich.md).

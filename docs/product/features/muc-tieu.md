@@ -1,8 +1,8 @@
 # Nhóm Mục tiêu
 
-Cập nhật: 04/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#39), sửa theo #15
+Cập nhật: 04/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#39), sửa theo #15, sửa theo #16 (#51)
 
-Flow, checklist nghiệm thu và FR của nhóm Mục tiêu. Nguồn là kết quả grilling ở #14, [ADR-0004](../../adr/0004-muc-tieu-hoan-thanh-bang-tay-theo-tuan.md) và [ADR-0005](../../adr/0005-popup-viec-va-muc-tieu-thay-cho-nhau.md). Mô hình dữ liệu và ràng buộc chung nằm ở [`SRS.md`](../SRS.md); mâu thuẫn thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md): Mục tiêu, Tuần bắt đầu, Thời gian thực tế, Tuần. Test case: [`tests/muc-tieu.md`](../tests/muc-tieu.md).
+Flow, checklist nghiệm thu và FR của nhóm Mục tiêu. Nguồn là kết quả grilling ở #14, [ADR-0004](../../adr/0004-muc-tieu-hoan-thanh-bang-tay-theo-tuan.md) và [ADR-0005](../../adr/0005-popup-viec-va-muc-tieu-thay-cho-nhau.md). Ranh giới ngày và quy tắc thả vào ngày đã qua sửa theo #16 ([ADR-0017](../../adr/0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md), [ADR-0019](../../adr/0019-ngay-da-qua-nhan-tha-de-log-viec-thanh-hoan-thanh.md), [`bang-va-lich.md`](bang-va-lich.md)). Mô hình dữ liệu và ràng buộc chung nằm ở [`SRS.md`](../SRS.md); mâu thuẫn thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md): Mục tiêu, Tuần bắt đầu, Thời gian thực tế, Tuần. Test case: [`tests/muc-tieu.md`](../tests/muc-tieu.md).
 
 Cả nhóm là **Bắt buộc**, kể cả kéo thả, xem theo tuần, footer theo ngày và việc nhắc lên kế hoạch (#14).
 
@@ -16,7 +16,7 @@ Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ c
 |---|---|
 | Thuộc tính và trạng thái của mục tiêu | Thuộc tính việc, popup Thêm việc, Chi tiết việc, dropdown Mục tiêu, menu ⋯ Đặt mục tiêu: [`viec.md`](viec.md) |
 | Nội dung, vị trí và kích thước cột mục tiêu ở Hôm nay | Phần còn lại của màn Hôm nay: [`hom-nay.md`](hom-nay.md) |
-| Tab Mục tiêu theo tuần, card mục tiêu | Quy tắc thả việc vào vùng chính của Bảng, Lịch: #16 |
+| Tab Mục tiêu theo tuần, card mục tiêu | Quy tắc thả việc vào vùng chính của Bảng, Lịch (FR-BL-09, FR-BL-24, FR-BL-37) và vào ngày đã qua (FR-BL-12): [`bang-va-lich.md`](bang-va-lich.md) |
 | Popup Thêm mục tiêu, popup Chi tiết mục tiêu, điều hướng việc ↔ mục tiêu | Ngăn và vào Drift: [`drift.md`](drift.md) |
 | Tổng thời gian và Thực tế theo ngày của mục tiêu | Bản ghi thời gian, timer: #17 |
 | Việc nhắc lên kế hoạch, xoá mục tiêu, kéo thả | Điểm lại mục tiêu ở Weekly Settle: #18. Tool MCP: #24 |
@@ -104,7 +104,7 @@ Mới tạo và Đang thực hiện là cùng một hình vòng tròn, chỉ kh�
 - **Hiện**, khi Hôm nay đang xem ngày D (hôm nay hay ngày khác): mục tiêu có tuần bắt đầu không muộn hơn tuần chứa D, và chưa hoàn thành hoặc hoàn thành vào ngày D hay sau ngày D (theo ngày làm việc của thời điểm hoàn thành). Theo thứ tự mục tiêu. Icon luôn là trạng thái **hiện tại**. Với D là hôm nay, quy tắc này nghĩa là mục tiêu chưa hoàn thành hoặc hoàn thành trong ngày làm việc hôm nay (#15, thay quy tắc "như tab Mục tiêu ở tuần W").
 - Bộ lọc channel của Hôm nay không áp cho cột.
 - **Mỗi dòng** chỉ có icon trạng thái và tiêu đề. Bấm icon hay tiêu đề đều mở popup chi tiết mục tiêu. Không đổi trạng thái ở cột, để không bấm nhầm.
-- **Qua mốc đầu ngày:** mục tiêu hoàn thành hôm trước rời cột. Mốc đầu ngày của Thứ Hai đầu tuần bắt đầu thì mục tiêu xuất hiện.
+- **Sang ngày mới (00:00):** mục tiêu hoàn thành hôm trước rời cột. Lúc 00:00 Thứ Hai của tuần bắt đầu thì mục tiêu xuất hiện (ADR-0017; thay "mốc đầu ngày").
 - Cuối cột có "+ Mục tiêu". Chưa có mục tiêu nào thì cột chỉ có nút này. Khi đang xem một ngày đã qua, "+ Mục tiêu" ẩn; khi đang xem một ngày tương lai, tuần bắt đầu mặc định của mục tiêu mới là tuần chứa ngày đó (#15).
 - Cột và tab Mục tiêu cùng có ở Hôm nay: ngoại lệ có chủ đích của nguyên tắc thanh bên (PRD mục 5.1, ADR-0004).
 
@@ -215,7 +215,7 @@ Tính lại mỗi khi cần, không lưu (CLD-10). "Việc của mục tiêu" l�
 | Thực tế của ngày D | Cộng bản ghi thời gian thuộc ngày làm việc D của các việc của mục tiêu. Việc đã xong chưa có bản ghi thì tính Kế hoạch vào ngày dự định của nó (ngày xong) |
 
 - Hiện dạng `HH:MM`, giờ có thể quá 24 ("36:30"). Bằng 0 thì hiện `--:--`.
-- Bản ghi thời gian thuộc ngày làm việc lưu lúc tạo (SRS mục 2.3), nên đổi mốc đầu ngày hay timezone không làm số của ngày cũ đổi.
+- Bản ghi thời gian thuộc ngày làm việc lưu lúc tạo (SRS mục 2.3), nên đổi timezone không làm số của ngày cũ đổi. Bản ghi thuộc ngày lịch lúc nó bắt đầu: bản ghi 23:30–00:30 thuộc ngày bắt đầu (ADR-0017).
 
 ### 3.9 Việc nhắc lên kế hoạch
 
@@ -236,7 +236,7 @@ Tính lại mỗi khi cần, không lưu (CLD-10). "Việc của mục tiêu" l�
 | Một việc | Mục tiêu đang gắn chính nó | Không đổi gì |
 | Một việc | Mục tiêu Hoàn thành | Dấu cấm, không đổi gì |
 | Một việc trong card hoặc popup | Chỗ khác trong nhóm chưa xong của cùng mục tiêu | Đổi thứ tự trong mục tiêu |
-| Một việc từ card | Vùng chính của Hôm nay, Bảng, Lịch | Danh sách Hôm nay: việc nhận ngày đang xem, đúng chỗ thả trong nhóm chưa xong; thả vào nhóm đã xong thì nằm cuối nhóm chưa xong; ngày đã qua không nhận việc thả vào (#15). Bảng, Lịch: theo chỗ thả (#16). Việc vẫn gắn mục tiêu |
+| Một việc từ card | Vùng chính của Hôm nay, Bảng, Lịch | Danh sách Hôm nay: việc nhận ngày đang xem, đúng chỗ thả trong nhóm chưa xong; thả vào nhóm đã xong thì nằm cuối nhóm chưa xong. Bảng, Lịch: theo chỗ thả (FR-BL-09, FR-BL-24, FR-BL-37). Ngày đã qua: việc thành Hoàn thành ở ngày đó (FR-BL-12; thay "ngày đã qua không nhận việc thả vào" của #15). Việc vẫn gắn mục tiêu |
 | Một việc từ card | Tab hoặc màn Lưu trữ | Vào Drift theo FR-DRIFT-02. Việc vẫn gắn mục tiêu |
 | Một mục tiêu (ở cột hoặc card) | Chỗ khác trong cột hoặc tab | Đổi thứ tự mục tiêu; một thứ tự dùng chung cho cột và tab. Không ghi nhật ký, Ctrl+Z hoàn tác được |
 
@@ -331,7 +331,7 @@ Truy về: NT-MT-03
 **FR-MT-12** Bấm icon hay tiêu đề một mục tiêu ở cột đều mở popup chi tiết mục tiêu; cột không đổi trạng thái mục tiêu.
 Truy về: NT-MT-03
 
-**FR-MT-13** Ở mốc đầu ngày, mục tiêu hoàn thành ở ngày làm việc trước rời cột, và mục tiêu có tuần bắt đầu là tuần mới vào cột. Thứ tự các mục tiêu còn lại không đổi.
+**FR-MT-13** Lúc sang ngày mới (00:00), mục tiêu hoàn thành ở ngày làm việc trước rời cột, và mục tiêu có tuần bắt đầu là tuần mới vào cột. Thứ tự các mục tiêu còn lại không đổi (ADR-0017; thay "mốc đầu ngày").
 Truy về: NT-MT-03
 
 ### Tab Mục tiêu
@@ -339,7 +339,7 @@ Truy về: NT-MT-03
 **FR-MT-14** Tab Mục tiêu ở thanh bên của Hôm nay, Bảng, Lịch và Lưu trữ. Đầu tab có "‹ <tuần> ›", mặc định tuần hiện tại, đi được cả hai chiều. Rời màn đang mở rồi quay lại thì tab về tuần hiện tại.
 Truy về: NT-MT-04
 
-**FR-MT-15** Tuần W hiện card của các mục tiêu có tuần bắt đầu không muộn hơn W, và chưa hoàn thành hoặc có thời điểm hoàn thành thuộc tuần W hay sau W, theo thứ tự mục tiêu. Thời điểm hoàn thành thuộc tuần của ngày làm việc chứa nó, ví dụ 02:00 sáng Thứ Hai vẫn thuộc tuần trước. Icon là trạng thái hiện tại của mục tiêu.
+**FR-MT-15** Tuần W hiện card của các mục tiêu có tuần bắt đầu không muộn hơn W, và chưa hoàn thành hoặc có thời điểm hoàn thành thuộc tuần W hay sau W, theo thứ tự mục tiêu. Thời điểm hoàn thành thuộc tuần của ngày làm việc chứa nó. Ngày làm việc là ngày lịch, nên 23:59 Chủ Nhật thuộc tuần đó, còn 00:00 hay 02:00 sáng Thứ Hai thuộc tuần mới (ADR-0017; thay ví dụ "02:00 sáng Thứ Hai vẫn thuộc tuần trước"). Icon là trạng thái hiện tại của mục tiêu.
 Truy về: NT-MT-04
 
 **FR-MT-16** Đầu card có vạch màu theo màu channel của mục tiêu, icon trạng thái (bấm để hoàn thành hoặc mở lại), tiêu đề (bấm để mở popup chi tiết), tên channel của mục tiêu, tổng Kế hoạch và tổng Thực tế của toàn mục tiêu. Thân card có dòng việc của mọi việc chưa xong theo FR-MT-22, và việc xong trong tuần W ở dưới, mờ. Card không có nút thêm việc. Không có việc nào để hiện thì card chỉ có phần đầu, không có câu gợi ý, và vẫn nhận việc thả vào.
@@ -398,7 +398,7 @@ Truy về: NT-MT-08
 **FR-MT-31** Thả một việc lên một mục tiêu chưa hoàn thành ở cột Hôm nay hoặc lên card của nó thì việc gắn mục tiêu đó (đổi nếu đang gắn mục tiêu khác): việc chưa xong vào cuối nhóm chưa xong, việc đã xong vào nhóm đã xong. Không có toast; Ctrl+Z hoàn tác được; nhật ký của việc ghi mục tiêu cũ và mới. Thả lên mục tiêu việc đang gắn thì không đổi gì.
 Truy về: NT-MT-07
 
-**FR-MT-32** Kéo một việc từ card ra danh sách Hôm nay thì việc nhận ngày đang xem, đúng chỗ thả trong nhóm chưa xong, hoặc cuối nhóm chưa xong nếu thả vào nhóm đã xong; ngày đã qua không nhận việc thả vào (#15). Kéo ra vùng chính của Bảng hoặc Lịch thì xếp việc theo chỗ thả (#16); kéo vào tab hoặc màn Lưu trữ thì việc vào Drift theo FR-DRIFT-02. Việc vẫn gắn mục tiêu.
+**FR-MT-32** Kéo một việc từ card ra danh sách Hôm nay thì việc nhận ngày đang xem, đúng chỗ thả trong nhóm chưa xong, hoặc cuối nhóm chưa xong nếu thả vào nhóm đã xong. Kéo ra vùng chính của Bảng hoặc Lịch thì xếp việc theo chỗ thả (FR-BL-09, FR-BL-24, FR-BL-37). Thả vào một ngày đã qua, ở danh sách hay trên lịch, thì việc thành Hoàn thành ở ngày đó theo FR-BL-12 (#16, ADR-0019; thay "ngày đã qua không nhận việc thả vào" của #15). Kéo vào tab hoặc màn Lưu trữ thì việc vào Drift theo FR-DRIFT-02. Việc vẫn gắn mục tiêu.
 Truy về: NT-MT-07
 
 **FR-MT-33** Kéo một mục tiêu ở cột hoặc tab để đổi thứ tự mục tiêu; cột và tab dùng chung một thứ tự. Mục tiêu thả xuống nằm ngay sau mục tiêu đang hiện phía trên chỗ thả, hoặc đầu danh sách nếu không có; mục tiêu đang ẩn giữ nguyên vị trí. Không ghi nhật ký; Ctrl+Z hoàn tác được.
@@ -464,4 +464,4 @@ Những điểm #14 chưa nói thẳng, được suy ra khi viết FR hoặc khi
 - **Tổng bằng 0** hiện `--:--`, giống Thực tế của việc chưa có bản ghi.
 - **Việc nhắc lên kế hoạch:** lịch mở ở tháng hiện tại; việc nằm cuối nhóm chưa xong của ngày đã chọn; nhật ký ghi nguồn "Nhắc lên kế hoạch".
 - **Ctrl+Z hoàn tác được việc tạo mục tiêu**, như tạo việc.
-- **Tuần của thời điểm hoàn thành** tính theo ngày làm việc chứa nó (FR-MT-15), cùng cách với cột Hôm nay: hoàn thành lúc 02:00 sáng Thứ Hai thì vẫn thuộc Chủ Nhật và tuần trước.
+- **Tuần của thời điểm hoàn thành** tính theo ngày làm việc chứa nó (FR-MT-15), cùng cách với cột Hôm nay. Sửa theo #16 (ADR-0017): ngày làm việc nay là ngày lịch, nên hoàn thành lúc 02:00 sáng Thứ Hai thuộc Thứ Hai và tuần mới, không còn thuộc Chủ Nhật và tuần trước.

@@ -1,6 +1,6 @@
 # Khuôn test case
 
-Cập nhật: 04/12/2026 · Trạng thái: bản nháp, chờ duyệt (#10), sửa theo #15
+Cập nhật: 04/12/2026 · Trạng thái: bản nháp, chờ duyệt (#10), sửa theo #15, #16 (#51)
 
 File này quy định cách viết test case cho Snow Rise 1.0. Mọi file trong `tests/` theo khuôn này. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md), mã yêu cầu theo [SRS mục 1.2](../SRS.md#12-quy-ước-mã).
 
@@ -13,7 +13,7 @@ File này quy định cách viết test case cho Snow Rise 1.0. Mọi file trong
 | File | Chứa gì | Ai viết |
 |---|---|---|
 | `tests/<nhóm>.md` | Test case của một nhóm tính năng, cùng tên với `features/<nhóm>.md` | Ticket viết tài liệu của nhóm, sau khi grilling nhóm đó xong (#12–#23) |
-| `tests/xuyen-nhom.md` | Kịch bản đi qua nhiều nhóm: trọn ngày, trọn tuần, mở lần đầu, mở lại sau nhiều ngày, qua mốc đầu ngày, đổi timezone, an toàn dữ liệu | #10 |
+| `tests/xuyen-nhom.md` | Kịch bản đi qua nhiều nhóm: trọn ngày, trọn tuần, mở lần đầu, mở lại sau nhiều ngày, qua nửa đêm, đổi timezone, an toàn dữ liệu | #10 |
 | `tests/chung.md` | Test case `TC-SRS-xx` cho yêu cầu chung của SRS chưa được phủ ở `xuyen-nhom.md`: PERF, A11Y, WIN, SAFE, PRIV, TEST | #29 |
 
 Một file test chia thành nhiều **kịch bản**. Kịch bản là một heading `###` gom các test case quanh một flow, không mang mã. Mỗi kịch bản có một test case cho đường chính, và thêm test case cho từng nhánh biên hay nhánh lỗi.
@@ -76,7 +76,8 @@ Test case không ghi gì thì hiểu theo bảng này.
 |---|---|
 | Máy | Windows 11 x64, bản đã cài bằng installer (UPD-01) với test Thủ công; bản build test với test Giao diện |
 | Timezone | `Asia/Ho_Chi_Minh` (UTC+7, không có giờ mùa hè) |
-| Mốc đầu ngày | 04:00 |
+| Ngày làm việc | Ngày lịch 00:00–24:00 (ADR-0017) |
+| Giờ làm | 09:00–18:00 mọi ngày (giờ làm mặc định, không có giờ làm riêng) |
 | Lịch làm việc | Thứ Hai–Thứ Sáu |
 | Tuần tham chiếu | T2 07/12/2026 – CN 13/12/2026 (ISO 2026-W50) |
 | Giao diện | Sáng, thu phóng 100% |
@@ -86,7 +87,7 @@ Test case không ghi gì thì hiểu theo bảng này.
 
 **Cách ghi ngày giờ:** thứ viết tắt + ngày `vi-VN` + giờ 24h, ví dụ "T3 08/12/2026 09:00". Giờ không ghi timezone thì hiểu theo timezone hiện tại của hồ sơ. Khi test đổi timezone, ghi rõ cả hai, ví dụ "17:00 Hà Nội (19:00 Tokyo)".
 
-**Đồng hồ:** "Đồng hồ: T3 08/12/2026 07:30" ở Tiền điều kiện nghĩa là đặt đồng hồ giả của bản build test (TEST-02). Bước "Đồng hồ tới T4 09/12/2026 04:00" nghĩa là cho đồng hồ chạy tới thời điểm đó, app vẫn mở. Test Thủ công không có đồng hồ giả thì đổi giờ của Windows và ghi điều đó ở Tiền điều kiện.
+**Đồng hồ:** "Đồng hồ: T3 08/12/2026 07:30" ở Tiền điều kiện nghĩa là đặt đồng hồ giả của bản build test (TEST-02). Bước "Đồng hồ tới T4 09/12/2026 00:00" nghĩa là cho đồng hồ chạy tới thời điểm đó, app vẫn mở. Test Thủ công không có đồng hồ giả thì đổi giờ của Windows và ghi điều đó ở Tiền điều kiện.
 
 ## 7. Viết bước và kết quả mong đợi
 

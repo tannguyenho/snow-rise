@@ -1,8 +1,8 @@
 # Test case nhóm Mục tiêu
 
-Cập nhật: 04/12/2026 · Trạng thái: bản nháp, chờ duyệt (#39), sửa theo #15
+Cập nhật: 04/12/2026 · Trạng thái: bản nháp, chờ duyệt (#39), sửa theo #15, sửa theo #16 (#51)
 
-Test case cho [`features/muc-tieu.md`](../features/muc-tieu.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Test case không ghi đồng hồ thì dùng "Đồng hồ: T3 08/12/2026 09:00". Lịch làm việc mặc định T2–T6, mốc đầu ngày 04:00.
+Test case cho [`features/muc-tieu.md`](../features/muc-tieu.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Test case không ghi đồng hồ thì dùng "Đồng hồ: T3 08/12/2026 09:00". Lịch làm việc mặc định T2–T6. Ngày làm việc là ngày lịch, sang ngày mới lúc 00:00 (ADR-0017).
 
 Lịch để tra nhanh: T2 30/11, T3 01/12, T5 03/12, T6 04/12, T2 07/12, T3 08/12, T4 09/12, T5 10/12, T6 11/12, CN 13/12, T2 14/12, T4 16/12, T2 21/12, T2 28/12, T5 31/12, T2 04/01/2027 (Thứ Hai đầu tiên của tháng 1/2027), T2 11/01/2027, T2 01/02/2027. Tuần hiện tại mặc định là 07/12–13/12 (2026-W50).
 
@@ -196,7 +196,7 @@ Ghi chú: ADR-0004; thay quy tắc "tự hoàn thành khi mọi việc xong" c�
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Đồng hồ tới T4 09/12/2026 04:00 | S sinh lần 23/12, gắn M. M vẫn Hoàn thành |
+| 1 | Đồng hồ tới T4 09/12/2026 00:00 | S sinh lần 23/12, gắn M. M vẫn Hoàn thành |
 | 2 | Bỏ hoàn thành D | D về Đã xếp 07/12 (việc dở). M vẫn Hoàn thành |
 | 3 | Khôi phục E từ thùng rác | E về 09/12, gắn M. M vẫn Hoàn thành |
 | 4 | Mở lần 10/12 của S, đổi tiêu đề, ⋯ › Cập nhật mọi lần chưa xong theo việc này | Các lần của S đổi tiêu đề, vẫn gắn M (vốn đã gắn). M vẫn Hoàn thành |
@@ -228,7 +228,7 @@ Cột chỉ hiện mục tiêu đang theo đuổi, mỗi dòng gọn.
 | 7 | Bấm nhãn ngày, chọn T6 04/12 | Cột: M4, M3. M3 có check xanh, là trạng thái hiện tại dù ngày 04/12 M3 chưa hoàn thành. Không có M1 (bắt đầu 07/12). Không có "+ Mục tiêu" |
 | 8 | Bấm "Quay lại hôm nay" | Cột như bước 1; không có M5 (bắt đầu 14/12) |
 
-#### TC-MT-12 · Qua mốc đầu ngày
+#### TC-MT-12 · Sang ngày mới lúc 00:00
 
 | | |
 |---|---|
@@ -242,8 +242,8 @@ Cột chỉ hiện mục tiêu đang theo đuổi, mỗi dòng gọn.
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Mở popup M1, bấm icon trạng thái, đóng popup | M1 vẫn ở cột, icon check xanh |
-| 2 | Đồng hồ tới T2 14/12/2026 03:59 | M1 vẫn ở cột; chưa có M2 |
-| 3 | Đồng hồ tới T2 14/12/2026 04:00 | M1 rời cột; M2 xuất hiện, vòng xám |
+| 2 | Đồng hồ tới CN 13/12/2026 23:59 | M1 vẫn ở cột; chưa có M2 |
+| 3 | Đồng hồ tới T2 14/12/2026 00:00 | M1 rời cột; M2 xuất hiện, vòng xám |
 
 #### TC-MT-13 · Bấm ở cột chỉ mở popup
 
@@ -284,23 +284,25 @@ Mỗi tuần hiện những mục tiêu đang theo đuổi trong tuần đó.
 | 4 | Chuyển sang màn Lịch, mở tab Mục tiêu | Tab về tuần 07/12–13/12 |
 | 5 | Mở màn Lưu trữ và Hôm nay | Thanh bên của cả hai màn có tab Mục tiêu |
 
-#### TC-MT-15 · Hoàn thành trước mốc đầu ngày thuộc tuần trước
+#### TC-MT-15 · Hoàn thành sát nửa đêm: tuần tính theo ngày lịch
 
 | | |
 |---|---|
-| Truy về | FR-MT-15, FR-MT-11 |
+| Truy về | FR-MT-15, FR-MT-11, FR-MT-13 |
 | Dạng | Biên |
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
-| Tiền điều kiện | MAU-TRONG. Đồng hồ: T2 14/12/2026 02:00. App mở |
-| Dữ liệu | Mục tiêu M Đang thực hiện, bắt đầu 07/12 |
+| Tiền điều kiện | MAU-TRONG. Đồng hồ: CN 13/12/2026 23:58. App mở |
+| Dữ liệu | Mục tiêu M và N Đang thực hiện, cùng bắt đầu 07/12 |
+| Ghi chú | Sửa theo #16 (ADR-0017): bỏ mốc đầu ngày, nên 02:00 sáng Thứ Hai không còn thuộc tuần trước |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Mở popup M, bấm icon trạng thái, đóng | M Hoàn thành, thời điểm hoàn thành T2 14/12 02:00. Cột vẫn có M (ngày làm việc CN 13/12) |
+| 1 | Mở popup M, bấm icon trạng thái, đóng | M Hoàn thành, thời điểm hoàn thành CN 13/12 23:58. Cột vẫn có M (ngày làm việc CN 13/12) |
 | 2 | Mở tab Mục tiêu | Tab ở tuần 07/12–13/12, có card M |
 | 3 | Bấm › | Tuần 14/12–20/12 không có card M |
-| 4 | Đồng hồ tới T2 14/12/2026 04:00. Rời màn rồi mở lại tab Mục tiêu | Cột không còn M. Tab ở tuần 14/12–20/12, không có M |
+| 4 | Đồng hồ tới T2 14/12/2026 00:00. Rời màn rồi mở lại tab Mục tiêu | Cột không còn M, vẫn có N. Tab ở tuần 14/12–20/12, có N, không có M |
+| 5 | Đồng hồ tới T2 14/12/2026 02:00. Mở popup N, bấm icon trạng thái, đóng | N Hoàn thành, thời điểm hoàn thành T2 14/12 02:00. Cột vẫn có N (ngày làm việc T2 14/12). Tab tuần 14/12–20/12 vẫn có card N |
 
 #### TC-MT-16 · Card: việc, thời gian và check
 
@@ -489,7 +491,8 @@ Xem và sửa một mục tiêu.
 |---|---|---|
 | 1 | Đồng hồ T5 31/12/2026 10:00; tính ba lựa chọn | Tuần này 28/12/2026; Tuần sau 04/01/2027; Tháng sau 04/01/2027 |
 | 2 | Đồng hồ T2 11/01/2027 10:00 | Tháng sau 01/02/2027 (ngày 1 là Thứ Hai) |
-| 3 | Đồng hồ CN 03/01/2027 03:00 (ngày làm việc T7 02/01) | Tuần này 28/12/2026; Tuần sau 04/01/2027 |
+| 3 | Đồng hồ CN 03/01/2027 23:59 | Tuần này 28/12/2026; Tuần sau 04/01/2027 |
+| 4 | Đồng hồ T2 04/01/2027 00:00 | Tuần này 04/01/2027; Tuần sau 11/01/2027; Tháng sau 01/02/2027 |
 
 #### TC-MT-26 · Thêm việc từ popup mục tiêu
 
@@ -639,19 +642,21 @@ Gắn việc và sắp thứ tự bằng kéo thả.
 
 | | |
 |---|---|
-| Truy về | FR-MT-32 |
+| Truy về | FR-MT-32, FR-BL-12 |
 | Dạng | Chính |
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | MAU-TRONG |
 | Dữ liệu | Mục tiêu M bắt đầu 07/12, gắn A (ngăn Nháp), B (xếp 10/12) và C (ngăn Nháp). Không gắn M: X xếp 08/12 chưa xong, H xong 08/12 |
+| Ghi chú | Bước 3–4 sửa theo #16 (ADR-0019): ngày đã qua nhận việc thả vào, việc thành Hoàn thành |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Ở Hôm nay, mở tab Mục tiêu, kéo A từ card M thả lên trên X trong danh sách Hôm nay | A xếp 08/12, đứng ngay trên X trong nhóm chưa xong, vẫn gắn M; dòng của A trong card hiện "T3" |
 | 2 | Kéo C từ card M thả lên H (nhóm đã xong) | C xếp 08/12, chưa xong, nằm cuối nhóm chưa xong (sau X) |
-| 3 | Bấm nhãn ngày ở header, chọn T2 07/12. Kéo B từ card M vào danh sách | Con trỏ hiện dấu cấm; thả ra không có gì đổi. B vẫn xếp 10/12 |
-| 4 | Mở màn Lưu trữ, mở tab Mục tiêu, kéo B từ card M vào ngăn Tháng tới | B ở Drift, ngăn Tháng tới, vẫn gắn M; dòng của B hiện "Tháng tới" |
+| 3 | Bấm nhãn ngày ở header, chọn T2 07/12. Kéo B từ card M vào danh sách | B Hoàn thành ở 07/12, thời điểm hoàn thành T2 07/12 23:59, nằm trong nhóm đã xong; vẫn gắn M. Trong card, B ở nhóm đã xong, mờ, hiện "T2". Có toast Hoàn tác |
+| 4 | Bấm Hoàn tác trên toast | B về xếp 10/12, chưa xong, đúng vị trí cũ trong card |
+| 5 | Mở màn Lưu trữ, mở tab Mục tiêu, kéo B từ card M vào ngăn Tháng tới | B ở Drift, ngăn Tháng tới, vẫn gắn M; dòng của B hiện "Tháng tới" |
 
 #### TC-MT-34 · Đổi thứ tự mục tiêu khi có mục tiêu ẩn
 
@@ -807,14 +812,15 @@ Quy tắc ngày giờ của nhóm có test Unit riêng (khuôn mục 5), ngoài 
 | Ưu tiên | P2 |
 | Cách chạy | Unit |
 | Tiền điều kiện | Đồng hồ giả theo từng bước |
-| Dữ liệu | M1 bắt đầu 07/12, Hoàn thành lúc T2 14/12/2026 03:30. M2 bắt đầu 14/12, Mới tạo. M3 bắt đầu 07/12, Hoàn thành lúc T3 08/12/2026 10:00 |
+| Dữ liệu | M1 bắt đầu 07/12, Hoàn thành lúc CN 13/12/2026 23:30. M2 bắt đầu 14/12, Mới tạo. M3 bắt đầu 07/12, Hoàn thành lúc T3 08/12/2026 10:00. M4 bắt đầu 07/12, Hoàn thành lúc T2 14/12/2026 00:30 |
+| Ghi chú | Sửa theo #16 (ADR-0017): ngày làm việc là ngày lịch, không còn mốc đầu ngày 04:00 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Đồng hồ T2 14/12/2026 03:30; tính cột Hôm nay | Ngày làm việc là CN 13/12, tuần hiện tại 07/12. Cột có M1 (hoàn thành trong ngày làm việc hôm nay). Không có M2, M3 |
-| 2 | Đồng hồ T2 14/12/2026 04:00; tính cột | Cột có M2. Không có M1, M3 |
-| 3 | Tính tab cho tuần 07/12 | M1, M3 (cả hai hoàn thành trong tuần 07/12, tính theo ngày làm việc) |
-| 4 | Tính tab cho tuần 14/12 | Chỉ M2 |
+| 1 | Đồng hồ T2 14/12/2026 01:00; tính cột Hôm nay | Ngày làm việc là T2 14/12, tuần hiện tại 14/12. Cột có M2, M4 (M4 hoàn thành trong ngày làm việc hôm nay). Không có M1 (hoàn thành CN 13/12), M3 |
+| 2 | Tính tab cho tuần 07/12 | M1, M3, M4 (M1, M3 hoàn thành trong tuần 07/12; M4 hoàn thành sau tuần đó) |
+| 3 | Tính tab cho tuần 14/12 | M2, M4. Không có M1 |
+| 4 | Đồng hồ T3 15/12/2026 00:00; tính cột | Chỉ M2 |
 
 #### TC-MT-42 · Nhãn ngày của dòng việc và lần lặp được hiện
 
@@ -830,10 +836,10 @@ Quy tắc ngày giờ của nhóm có test Unit riêng (khuôn mục 5), ngoài 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Đồng hồ T3 08/12/2026 09:00; tính nhãn cho ngày dự định 07/12, 13/12, 06/12, 14/12 và một việc ở ngăn Quý tới | "T2", "CN", "06/12", "14/12", "Quý tới" |
-| 2 | Đồng hồ T2 14/12/2026 03:00; tính nhãn cho 14/12 | "14/12" (ngày làm việc vẫn là CN 13/12, tuần hiện tại 07/12) |
-| 3 | Đồng hồ T2 14/12/2026 04:00; tính nhãn cho 14/12 | "T2" |
+| 2 | Đồng hồ CN 13/12/2026 23:59; tính nhãn cho 14/12 | "14/12" (tuần hiện tại vẫn là 07/12) |
+| 3 | Đồng hồ T2 14/12/2026 00:00; tính nhãn cho 14/12 | "T2" |
 | 4 | Đồng hồ T3 08/12/2026 09:00; tính các lần được hiện | S1: chỉ lần 08/12. S2: lần 07/12 (lần dở) và lần 14/12 |
-| 5 | Đồng hồ T2 14/12/2026 04:00; tính các lần được hiện | S1: chỉ lần 14/12. S2: chỉ lần 14/12 (lần 07/12 đã thành lần bỏ lỡ) |
+| 5 | Đồng hồ T2 14/12/2026 00:00; tính các lần được hiện | S1: chỉ lần 14/12. S2: chỉ lần 14/12 (lần 07/12 đã thành lần bỏ lỡ) |
 
 #### TC-MT-43 · Thực tế theo ngày tính theo ngày làm việc của bản ghi
 
@@ -845,11 +851,12 @@ Quy tắc ngày giờ của nhóm có test Unit riêng (khuôn mục 5), ngoài 
 | Cách chạy | Unit |
 | Tiền điều kiện | Đồng hồ: T4 09/12/2026 12:00 |
 | Dữ liệu | Mục tiêu M gắn: A có bản ghi T3 08/12 23:30 – T4 09/12 00:30; B có bản ghi T4 09/12 02:00–02:30; C xong lúc T4 09/12 10:00, KH 45p, chưa có bản ghi |
+| Ghi chú | Sửa theo #16 (ADR-0017): bản ghi thuộc ngày lịch lúc bắt đầu; B không còn thuộc 08/12. Bước 2 đổi timezone thay cho đổi mốc đầu ngày (đã bỏ) |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Tính Thực tế theo ngày của tuần 07/12 | T3 "01:30" (A và B đều thuộc ngày làm việc 08/12). T4 "00:45" (C). Các ngày khác "--:--" |
-| 2 | Đổi mốc đầu ngày sang 00:00, tính lại | Không đổi: ngày làm việc của bản ghi đã lưu lúc tạo (SRS mục 2.3) |
+| 1 | Tính Thực tế theo ngày của tuần 07/12 | T3 "01:00" (A thuộc ngày làm việc 08/12, ngày nó bắt đầu). T4 "01:15" (B 30p, C 45p). Các ngày khác "--:--" |
+| 2 | Đổi timezone của hồ sơ sang `Asia/Tokyo` (UTC+9), tính lại | Không đổi, dù A bắt đầu lúc 01:30 ngày 09/12 giờ Tokyo: ngày làm việc của bản ghi đã lưu lúc tạo (SRS mục 2.3) |
 
 ## Truy vết
 
@@ -867,7 +874,7 @@ Quy tắc ngày giờ của nhóm có test Unit riêng (khuôn mục 5), ngoài 
 | FR-MT-10 | TC-MT-05, TC-MT-11 |
 | FR-MT-11 | TC-MT-01, TC-MT-11, TC-MT-12, TC-MT-15, TC-MT-41 |
 | FR-MT-12 | TC-MT-13 |
-| FR-MT-13 | TC-MT-12, TC-MT-41 |
+| FR-MT-13 | TC-MT-12, TC-MT-15, TC-MT-41 |
 | FR-MT-14 | TC-MT-14 |
 | FR-MT-15 | TC-MT-14, TC-MT-15, TC-MT-41 |
 | FR-MT-16 | TC-MT-16 |

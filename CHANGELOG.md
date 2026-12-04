@@ -2,6 +2,14 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-04 · Tài liệu nhóm Bảng và Lịch (#51)
+
+- Thêm `docs/product/features/bang-va-lich.md`: flow, 14 dòng checklist `NT-BL`, 38 FR `FR-BL`, đều Bắt buộc. Mục 7 liệt kê 49 điểm suy ra, chờ duyệt.
+- Thêm `docs/product/tests/bang-va-lich.md`: 60 test case `TC-BL`, bảng truy vết; mỗi FR có ít nhất một test case Dạng Chính.
+- Quét bỏ mốc đầu ngày ở mọi file `features/` và `tests/`: quy tắc theo ngày chạy lúc 00:00; khuôn test có mặc định giờ làm 09:00–18:00; TC-XN-10, TC-XN-13 viết lại.
+- Sửa quy tắc ngày đã qua (FR-HN-05, 22–24, FR-DRIFT-10, 11, FR-VIEC-18, 19), bộ lọc dạng nút (FR-HN-08, FR-DRIFT-19), FR-VIEC-71 (timer và xong việc không đổi Kế hoạch), FR-VIEC-33 (lần dự kiến), FR-HN-15 (cột hôm nay của Bảng xếp ngầm); test case sửa theo.
+- `tests/xuyen-nhom.md` thay "chờ #16" bằng mã FR-BL.
+
 ## 2026-12-04 · Flow nhóm Bảng và Lịch (#16)
 
 - Bỏ mốc đầu ngày: ngày làm việc là ngày lịch 00:00–24:00. Lịch làm việc có giờ làm (bắt đầu – kết thúc), onboarding có màn chọn giờ làm, thêm giờ làm mặc định. ADR-0017.

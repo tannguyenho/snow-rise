@@ -1123,7 +1123,7 @@ Sửa một lần không đụng series; thao tác series chỉ đổi các lầ
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | MAU-TRONG, thêm: việc A xếp 08/12, channel Cá nhân |
-| Ghi chú | Bỏ "Tạo channel «X»" và popup Quản lý channel (#15, ADR-0016). Không hỏi gì khi sang Cài đặt, kể cả khi đang viết (#15, thay điểm suy ra hỏi "Bỏ việc đang viết?"). Bước 8–9 theo điểm suy ra chờ duyệt ở `hom-nay.md` mục 7, điểm 4 |
+| Ghi chú | Bỏ "Tạo channel «X»" và popup Quản lý channel (#15, ADR-0016). Không hỏi gì khi sang Cài đặt, kể cả khi đang viết (#15, thay điểm suy ra hỏi "Bỏ việc đang viết?"). Bước 8–9 theo điểm suy ra đã duyệt ở #46 (`hom-nay.md` mục 7, điểm 4) |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|

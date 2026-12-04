@@ -1,12 +1,12 @@
 # Test case nhóm Hôm nay
 
-Cập nhật: 04/12/2026 · Trạng thái: bản nháp, chờ duyệt (#46)
+Cập nhật: 04/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#46)
 
 Test case cho [`features/hom-nay.md`](../features/hom-nay.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Test case không ghi đồng hồ thì dùng "Đồng hồ: T3 08/12/2026 09:00".
 
 Lịch tuần tham chiếu để tra nhanh: T2 07/12, T3 08/12, T4 09/12, T5 10/12, T6 11/12, T7 12/12, CN 13/12. Với hôm nay là 08/12: "Hôm qua" là 07/12, "Ngày mai" là 09/12.
 
-Bước nào kiểm một điểm "(suy ra, chờ duyệt)" của `hom-nay.md` mục 7 thì Ghi chú nêu số của điểm đó; điểm bị đổi khi duyệt thì sửa bước tương ứng.
+Bước nào kiểm một điểm suy ra (đã duyệt ở #46) của `hom-nay.md` mục 7 thì Ghi chú nêu số của điểm đó.
 
 ---
 
@@ -353,7 +353,7 @@ Danh sách gồm việc của hôm nay và các việc hiện ké; dữ liệu c
 | 1 | Bấm ‹ để xem 07/12 | Chưa xong: C, G, lần 07/12 của S. Đã xong: Đ. Không có E, không có việc hiện ké. `+ Thêm việc` ẩn, tổng vẫn hiện. Cột mục tiêu có M1, không có "+ Mục tiêu" |
 | 2 | Bấm ra ngoài ô nhập, bấm N | Không có popup nào mở |
 | 3 | Mở tab Lưu trữ, kéo R1 vào danh sách | Con trỏ hiện dấu cấm; thả ra không có gì đổi. R1 vẫn ở Nháp |
-| 4 | Chọn Đ, bấm Space | Đ bỏ xong, xếp 07/12, nằm cuối nhóm chưa xong |
+| 4 | Chọn Đ, bấm Space. Rồi bấm ô xong của Đ | Space không có tác dụng: Đ vẫn Hoàn thành. Bấm ô xong thì Đ bỏ xong, xếp 07/12, nằm cuối nhóm chưa xong |
 | 5 | Hover G, bấm icon lịch, chọn 09/12 | G xếp 09/12, rời danh sách 07/12. Có toast Hoàn tác |
 | 6 | Bấm ô xong của C | C Hoàn thành, ngày dự định 08/12; rời danh sách 07/12 |
 | 7 | Bấm "Quay lại hôm nay" | Đ hiện ké trong danh sách hôm nay (việc dở). C nằm trong nhóm đã xong |

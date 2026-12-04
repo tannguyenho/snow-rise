@@ -110,7 +110,7 @@ Người dùng đã tự chọn channel trong popup đang mở thì app không c
 - Phím đổi được ở Cài đặt › Windows. Phím bị app khác chiếm thì báo và cho chọn phím khác (WIN-05, #20).
 - Chuột có phần mềm gán phím (ví dụ Logi Options+) gán một nút cho phím này là dùng được; app không tích hợp gì thêm.
 - App đã thoát hẳn thì phím không có tác dụng.
-- Bấm "Quản lý channel" ở dropdown channel trong cửa sổ Thêm việc nhanh: cửa sổ đóng, nội dung đang viết bị xoá, cửa sổ app mở ở Cài đặt › Channel; không có đường quay lại cửa sổ nhanh (suy ra ở #15, chờ duyệt ở #46).
+- Bấm "Quản lý channel" ở dropdown channel trong cửa sổ Thêm việc nhanh: cửa sổ đóng, nội dung đang viết bị xoá, cửa sổ app mở ở Cài đặt › Channel; không có đường quay lại cửa sổ nhanh (suy ra ở #15, đã duyệt ở #46).
 
 ### 3.3 Chi tiết việc
 
@@ -637,7 +637,7 @@ Truy về: NT-VIEC-15
 **FR-VIEC-60** Channel của việc mới được tự chọn theo ba bước ở mục 3.1. Người dùng đã tự chọn channel trong popup đang mở thì app không chọn đè.
 Truy về: NT-VIEC-16
 
-**FR-VIEC-61** Dropdown channel chỉ để chọn: liệt kê channel theo thứ tự, mỗi channel kèm chấm màu; cuối dropdown có mục "Quản lý channel" mở Cài đặt › Channel. Không tạo channel từ dropdown. Bấm "Quản lý channel" trong popup Thêm việc thì app không hỏi gì, sang Cài đặt › Channel ngay và xoá nội dung đang viết; quay lại bằng nút lùi của chuột hoặc Alt+← thì về màn trước với popup Thêm việc mở lại, trống. Bấm từ Chi tiết việc thì sang Cài đặt ngay, chuỗi popup đóng (#15, thay "Tạo channel «X»" và popup Quản lý channel). Bấm trong cửa sổ Thêm việc nhanh thì cửa sổ đóng, nội dung đang viết bị xoá, cửa sổ app mở ở Cài đặt › Channel, không có đường quay lại cửa sổ nhanh (suy ra, chờ duyệt ở #46).
+**FR-VIEC-61** Dropdown channel chỉ để chọn: liệt kê channel theo thứ tự, mỗi channel kèm chấm màu; cuối dropdown có mục "Quản lý channel" mở Cài đặt › Channel. Không tạo channel từ dropdown. Bấm "Quản lý channel" trong popup Thêm việc thì app không hỏi gì, sang Cài đặt › Channel ngay và xoá nội dung đang viết; quay lại bằng nút lùi của chuột hoặc Alt+← thì về màn trước với popup Thêm việc mở lại, trống. Bấm từ Chi tiết việc thì sang Cài đặt ngay, chuỗi popup đóng (#15, thay "Tạo channel «X»" và popup Quản lý channel). Bấm trong cửa sổ Thêm việc nhanh thì cửa sổ đóng, nội dung đang viết bị xoá, cửa sổ app mở ở Cài đặt › Channel, không có đường quay lại cửa sổ nhanh (suy ra ở #15, đã duyệt ở #46).
 Truy về: NT-VIEC-16
 
 **FR-VIEC-62** Mục Channel trong Cài đặt cho thêm, đổi tên, đổi màu, kéo sắp thứ tự. Tên duy nhất không phân biệt hoa thường, 1–40 ký tự. Channel không có loại. Không có popup Quản lý channel riêng (#15, ADR-0016).
@@ -735,4 +735,4 @@ Những điểm #12 chưa nói thẳng, được suy ra khi viết FR. Đã duy�
 
 FR-VIEC-75 và phần việc hiện ké ở mục 3.15 đã chuyển sang [`hom-nay.md`](hom-nay.md) (#46).
 
-**Suy ra ở #15, chờ duyệt ở #46:** "Quản lý channel" trong cửa sổ Thêm việc nhanh đóng cửa sổ, xoá nội dung đang viết và mở cửa sổ app ở Cài đặt › Channel; không có đường quay lại cửa sổ nhanh (mục 3.2, FR-VIEC-61).
+**Suy ra ở #15, đã duyệt ở #46:** "Quản lý channel" trong cửa sổ Thêm việc nhanh đóng cửa sổ, xoá nội dung đang viết và mở cửa sổ app ở Cài đặt › Channel; không có đường quay lại cửa sổ nhanh (mục 3.2, FR-VIEC-61).

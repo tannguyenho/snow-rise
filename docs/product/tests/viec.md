@@ -1123,7 +1123,7 @@ Sửa một lần không đụng series; thao tác series chỉ đổi các lầ
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | MAU-TRONG, thêm: việc A xếp 08/12, channel Cá nhân |
-| Ghi chú | Bỏ "Tạo channel «X»" và popup Quản lý channel (#15, ADR-0016). Không hỏi gì khi sang Cài đặt, kể cả khi đang viết (#15, thay điểm suy ra hỏi "Bỏ việc đang viết?") |
+| Ghi chú | Bỏ "Tạo channel «X»" và popup Quản lý channel (#15, ADR-0016). Không hỏi gì khi sang Cài đặt, kể cả khi đang viết (#15, thay điểm suy ra hỏi "Bỏ việc đang viết?"). Bước 8–9 theo điểm suy ra chờ duyệt ở `hom-nay.md` mục 7, điểm 4 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
@@ -1134,6 +1134,8 @@ Sửa một lần không đụng series; thao tác series chỉ đổi các lầ
 | 5 | Thêm channel "Sức khoẻ", kéo lên đầu. Đổi tên Cá nhân thành "Riêng tư" | Thứ tự Sức khoẻ, Công việc, Riêng tư. Dòng việc A hiện "#Riêng tư" |
 | 6 | Mở popup Thêm việc, mở dropdown Channel | Thứ tự Sức khoẻ, Công việc, Riêng tư |
 | 7 | Esc. Mở chi tiết A, mở dropdown Channel, chọn mục quản lý channel | Không hỏi gì; popup Chi tiết việc đóng; Cài đặt mở ở mục Channel |
+| 8 | Thu nhỏ cửa sổ app. Bấm Ctrl+Alt+N, gõ "Gọi điện", mở dropdown Channel, chọn mục quản lý channel | Không hỏi gì. Cửa sổ Thêm việc nhanh đóng, không có việc mới. Cửa sổ app hiện lên, mở ở Cài đặt › Channel |
+| 9 | Bấm Alt+← | Về màn trước đó của cửa sổ app. Cửa sổ Thêm việc nhanh không mở lại; không có việc "Gọi điện" ở Nháp |
 
 #### TC-VIEC-63 · Xoá channel còn việc
 
@@ -1479,7 +1481,7 @@ Bắt đầu và dừng timer bằng ▶ và ⏸ trên dòng việc (#15).
 
 #### TC-VIEC-79 · (bỏ) Xếp ngầm việc hiện ké vào hôm nay
 
-Chuyển sang TC-HN-07 ở [`hom-nay.md`](hom-nay.md), cùng FR-VIEC-75 sang FR-HN-15 (#46).
+Chuyển sang TC-HN-07 ở [`hom-nay.md`](hom-nay.md), cùng FR-VIEC-75 sang FR-HN-15 và FR-HN-16 (#46).
 
 ## Truy vết
 

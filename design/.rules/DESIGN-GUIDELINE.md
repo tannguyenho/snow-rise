@@ -140,12 +140,12 @@ Dòng việc dùng chung cho Hôm nay, Bảng, Lưu trữ, Tìm kiếm (spec: `d
 |---|---|
 | Nền | Không viền, không vạch màu. Hover: cả dòng bg-hover. Việc đang chọn bằng phím: bg-selected |
 | Cạnh tiêu đề | Giờ timebox (Caption, object-secondary, tnum, không màu channel), icon lặp, "2/5" (Caption, object-secondary); tag hạn chót |
-| Tag Quá hạn | Badge nền bg-error_subtle, chữ object-error ("Quá hạn"): 4,5:1 sáng, 7,8:1 tối. Là chỗ đỏ duy nhất trên dòng việc |
+| Tag Quá hạn | Badge nền bg-error_subtle, chữ object-error ("Quá hạn"): 4,5:1 sáng, 7,8:1 tối |
 | Nhãn hạn chót chưa qua | `Hạn 17:00`, `Hạn hôm nay`, `Hạn 16/12`: Caption, object-secondary, không có màu nhấn |
-| Ưu tiên | Cờ Bold màu object-priority-{mức}; ẩn khi Trung bình |
+| Ưu tiên | Cờ Bold + tên mức ("Gấp", "Cao", "Thấp"), màu object-priority-{mức}; ẩn khi Trung bình |
 | Mục tiêu | Tên mục tiêu, Caption, object-secondary; ẩn khi chưa gắn |
 | `#Channel` | Dấu `#` object-channel-{màu}, tên object-secondary; luôn hiện |
-| ▶ | IconButton ghost, object-primary. Luôn hiện ở việc chưa xong đầu tiên và việc đã có Thực tế (danh sách hôm nay); việc khác chỉ hiện khi hover |
+| ▶ | IconButton ghost, object-primary. Chỉ có ở việc chưa xong không ở Drift; hiện khi hover. Riêng danh sách hôm nay: luôn hiện ở việc chưa xong đầu tiên và việc đã có Thực tế; khi có việc đang chạy timer thì ▶ của việc chưa xong đầu tiên chỉ hiện khi hover (FR-VIEC-72) |
 | ⏸ đang chạy | Thay chỗ ▶: icon ⏸ + thời gian đang chạy (Caption - B, tnum, object-primary). Trung tính, không cam |
 | Kế hoạch, Thực tế | Caption, tnum, object-secondary; bấm được (hover bg-hover). Thực tế ẩn khi chưa có bản ghi |
 | Icon khi hover | Ở chỗ trống trên dòng: icon lịch, cờ (Ưu tiên), mục tiêu (16 px, object-secondary, hover bg-hover). Mỗi icon có tooltip |
@@ -154,7 +154,7 @@ Dòng việc dùng chung cho Hôm nay, Bảng, Lưu trữ, Tìm kiếm (spec: `d
 ### Thanh tiến độ ngày
 
 - Rãnh bg-layer-4, phần đầy bg-success. Không có chữ số; danh sách trống thì ẩn thanh.
-- Phần đầy đạt 3,0:1 so với nền trang ở chế độ sáng (tối 5,6:1), nhưng chỉ 2,6:1 so với rãnh. Thanh là phần bổ trợ: tiến độ đọc được từ nhóm đã xong; trong code thanh có role progressbar và giá trị cho trình đọc màn hình.
+- Phần đầy so với nền trang ở chế độ sáng: 3,1:1 trên bg-layer-1, 2,998:1 trên bg-layer-2 (tối 5,6:1); so với rãnh chỉ 2,6:1. Thanh là phần bổ trợ: tiến độ đọc được từ nhóm đã xong; trong code thanh có role progressbar và giá trị cho trình đọc màn hình.
 - Chuyển động: mục Chuyển động.
 
 ### Icon trạng thái mục tiêu
@@ -246,7 +246,7 @@ Bản 1.0 chỉ có app Windows: thiết kế ở Desktop 2k (≥ 1441) và Desk
 - Card nhấc khi kéo, thả đúng vạch.
 - Panel / lớp trượt đi vào.
 - Dòng xoá thu lại; Hoàn tác hiện lại tại chỗ.
-- Thanh tiến độ ngày: phần xanh lá đầy lên khi xong một việc, rút lại khi bỏ xong (200 ms). Mở màn hay đổi ngày thì thanh hiện ngay ở mức hiện tại, không chạy từ 0.
+- Thanh tiến độ ngày: phần xanh lá đầy lên khi xong một việc, rút lại khi bỏ xong (200 ms). Mở màn hay đổi ngày thì thanh hiện ngay ở mức hiện tại, không chạy từ 0. Windows tắt hoạt ảnh thì thanh đổi ngay, không fade (A11Y-03).
 - Chúc mừng: ✓ nở nhẹ tại chỗ; xong task cuối của hôm nay thì lớn hơn một lần, không phủ kín màn.
 
 Khi Windows tắt hoạt ảnh: chỉ fade ≤ 120 ms.

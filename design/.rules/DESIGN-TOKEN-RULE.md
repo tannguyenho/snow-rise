@@ -96,7 +96,7 @@ Ghép lại thành `loại-vai trò_mức độ_trạng thái` (bỏ phần nào
   - Phần tử bấm được có màu cho hover và press, và disabled nếu tắt được.
   - Phần tử chọn được có màu cho selected và selected + hover.
   - Ô nhập có màu cho focus (`border-focus`) và lỗi (`border-error`).
-- Tương phản đạt ở cả sáng và tối: chữ ≥ 4,5:1, icon và viền control ≥ 3:1.
+- Tương phản đạt ở cả sáng và tối: chữ ≥ 4,5:1, icon và viền control ≥ 3:1. Ngoại lệ đã chốt: dấu `#` và chấm màu channel ≥ 3,5:1 (tên channel đứng cạnh mang nghĩa).
 
 ### Không được
 

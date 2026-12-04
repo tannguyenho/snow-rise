@@ -168,11 +168,11 @@ Tương phản, đo ngày 04/12/2026 trên cả 12 màu (số là mức thấp n
 
 | Cặp | Sáng | Tối | Mức cần |
 |---|---|---|---|
-| object-channel / bg-channel trên bg-layer-1, bg-layer-2, bg-hover | 3,96:1 (orange trên bg-hover) | 7,53:1 | 3:1 |
+| object-channel / bg-channel trên bg-layer-1, bg-layer-2, bg-hover | 3,96:1 (orange trên bg-hover) | 7,53:1 | 3,5:1 |
 | object-primary trên _subtle, _subtle_hover, _subtle_press | 11,51:1 | 8,86:1 | 4,5:1 |
 | border-channel trên _subtle | 3,99:1 (orange) | 7,08:1 | 3:1 |
 
-Dấu `#` và chấm màu là ký hiệu nhận diện: tên channel đứng cạnh (hoặc nhãn của chấm) mang nghĩa, nên mức cần là 3:1 như icon. Không dùng bậc 11 làm chữ trên nền bậc 3: ở chế độ sáng chỉ đạt 4,0–4,5:1 với orange, amber, lime, jade, cyan, blue. Không dùng bậc 9 làm viền trái: amber, lime chỉ đạt 1,2–1,5:1 trên nền bậc 3.
+Dấu `#` và chấm màu là ký hiệu nhận diện: tên channel đứng cạnh (hoặc nhãn của chấm) mang nghĩa. Mức cần là 3,5:1, không phải 4,5:1 của chữ (PO chốt 04/12/2026, review PR #49). Không dùng bậc 11 làm chữ trên nền bậc 3: ở chế độ sáng chỉ đạt 4,0–4,5:1 với orange, amber, lime, jade, cyan, blue. Không dùng bậc 9 làm viền trái: amber, lime chỉ đạt 1,2–1,5:1 trên nền bậc 3.
 
 ## Cụm khác
 

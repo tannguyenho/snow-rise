@@ -1,6 +1,6 @@
 # Khuôn test case
 
-Cập nhật: 04/12/2026 · Trạng thái: bản nháp, chờ duyệt (#10), sửa theo #15, #16 (#51)
+Cập nhật: 05/12/2026 · Trạng thái: bản nháp, chờ duyệt (#10), sửa theo #15, #16 (#51), #18 (#62)
 
 File này quy định cách viết test case cho Snow Rise 1.0. Mọi file trong `tests/` theo khuôn này. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md), mã yêu cầu theo [SRS mục 1.2](../SRS.md#12-quy-ước-mã).
 
@@ -59,7 +59,7 @@ Mức Bắt buộc hay Nên có không ghi lại ở test case, mà suy ra từ 
 |---|---|---|
 | **Unit** | Logic nghiệp vụ Rust thuần (CLD-06), đồng hồ giả | Ngày làm việc, số ngày bị hoãn, trôi vào Drift, sinh instance, tuần ISO |
 | **Tích hợp** | Tầng repository với SQLite thật, migration, xuất/nhập | Idempotent khi chạy lại (CLD-09), purge thùng rác, nhập file schema mới hơn |
-| **Giao diện** | Tự động hoá trên cửa sổ app thật, đồng hồ giả, agent giả | Trọn một ngày, danh sách hôm nay, Let it snow, Hoàn tác |
+| **Giao diện** | Tự động hoá trên cửa sổ app thật, đồng hồ giả, agent giả | Trọn một ngày, danh sách hôm nay, khối Đã thay đổi, Hoàn tác |
 | **Thủ công** | Phần cần Windows thật hoặc mắt người | Toast, khay, phím tắt toàn cục, tự khởi động, Mica, installer, đo hiệu năng, trình đọc màn hình |
 
 Quy tắc chọn:
@@ -93,7 +93,7 @@ Test case không ghi gì thì hiểu theo bảng này.
 
 - Mỗi bước là một thao tác của người dùng hoặc một lần đồng hồ chạy tới. Mỗi bước có kết quả mong đợi riêng, kiểm được bằng mắt hoặc bằng dữ liệu.
 - Kết quả mong đợi nói trạng thái sau thao tác: việc nằm ở đâu, ở trạng thái nào, ngày dự định là ngày nào, nhật ký ghi gì, bản ghi nào được tạo hay không được tạo. Không viết "hoạt động đúng" hay "hiện hợp lý".
-- Ghi cả điều **không** được xảy ra khi đó là điểm mấu chốt, ví dụ "không có thông báo", "dữ liệu chưa đổi trước khi duyệt thẻ", "không sinh instance thứ hai".
+- Ghi cả điều **không** được xảy ra khi đó là điểm mấu chốt, ví dụ "không có thông báo", "tool trả lỗi, dữ liệu không đổi", "không sinh instance thứ hai".
 - Gọi thành phần giao diện theo vai trò và tên màn trong PRD (danh sách hôm nay, tab Agent, popup việc), không trích câu chữ trên nút cho tới khi UX writing chốt (#25).
 - Dùng thuật ngữ của glossary: Việc, Drift (trên giao diện là "Lưu trữ"), việc dở, danh sách hôm nay, trôi vào Drift, instance, lần bỏ lỡ, ngày gốc, timebox.
 
@@ -121,21 +121,21 @@ File test là đặc tả, không ghi kết quả chạy.
 
 ## 10. Agent trong test
 
-Theo [ADR-0002](../../adr/0002-nhip-chay-bang-agent-claude-code-cua-nguoi-dung.md), test chỉ kiểm phần của app, không kiểm câu chữ của mô hình.
+Theo [ADR-0002](../../adr/0002-nhip-chay-bang-agent-claude-code-cua-nguoi-dung.md), test chỉ kiểm phần của app, không kiểm câu chữ của mô hình. Agent ghi thẳng, không có thẻ duyệt ([ADR-0025](../../adr/0025-agent-ghi-thang-hoan-tac-bang-khoi-da-thay-doi.md), #18).
 
 | Agent | Dùng cho | Cách hoạt động |
 |---|---|---|
-| **Giả** (mặc định) | Unit, Tích hợp, Giao diện | Lệnh thay cho `claude` trả về các lần gọi tool và thẻ đề xuất dựng sẵn theo kịch bản (TEST-03) |
+| **Giả** (mặc định) | Unit, Tích hợp, Giao diện | Lệnh thay cho `claude` (TEST-03) trả luồng stream-json dựng sẵn theo kịch bản: chữ, lần gọi tool, câu hỏi kèm lựa chọn, context, quota, skills, ID phiên, lỗi; chờ được n giây để lượt còn đang chạy. Nó ghi lại tham số dòng lệnh, thư mục làm việc và harness của mỗi lần được gọi. Cách ghi kịch bản: [`agent.md`](agent.md) |
 | **Thật** | Một số test Thủ công, ghi rõ ở Tiền điều kiện | Claude Code đã cài và đăng nhập trên máy test |
 
 Kết quả mong đợi khi có agent chỉ kiểm:
 
-- tool nào được gọi, với dữ liệu nào;
-- trước khi duyệt thẻ thì dữ liệu chưa đổi;
-- thẻ hiện đúng các việc;
-- sau khi duyệt thì thay đổi đúng như thẻ;
+- tool nào được gọi, với dữ liệu nào; tool có từ chối đúng giới hạn cứng không;
+- dữ liệu sau lượt;
+- khối Đã thay đổi hiện đúng các dòng;
 - nhật ký hoạt động ghi tác nhân là agent;
-- Hoàn tác đưa mọi thứ về như trước.
+- Hoàn tác ở khối đưa mọi thứ về như trước;
+- tham số app truyền cho `claude` ([ADR-0024](../../adr/0024-moi-truong-agent-chi-mcp-snow-rise.md)).
 
 ## 11. Bộ dữ liệu mẫu
 

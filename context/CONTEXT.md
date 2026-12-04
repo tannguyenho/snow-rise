@@ -41,7 +41,7 @@ Cập nhật: 05/12/2026 (#18) · Trạng thái: concept và prototype, chưa ph
 
 **Vì sao chọn Snow Rise**
 - Dễ đọc, dễ nhớ, gần với "sunrise".
-- Gợi một buổi sáng tuyết yên tĩnh, đúng với nhịp lập kế hoạch đầu ngày.
+- Gợi một buổi sáng tuyết yên tĩnh, đúng với lúc lập kế hoạch đầu ngày.
 - Chưa tìm thấy app hay thương hiệu nào trùng tên trên web và App Store. Kiểm tra pháp lý vẫn chưa làm.
 
 **Cần tránh**
@@ -53,9 +53,9 @@ Cập nhật: 05/12/2026 (#18) · Trạng thái: concept và prototype, chưa ph
 
 Mỗi ngày là một cánh đồng tuyết mới. Người dùng chỉ bước những bước vừa sức trong hôm đó. Cuối ngày, tuyết mới phủ lên con đường đã đi, nên ngày mai lại bắt đầu từ đầu, không mang theo cảm giác nợ nần.
 
-Concept chạy qua các nhịp của ngày và tuần. **Bản 1.0 bỏ ba nhịp** Morning Rise, Snow Path và Weekly Settle (ADR-0023, #18): tab Agent là khung trò chuyện tự do, agent giúp lập kế hoạch ngày, dời việc chưa xong, dọn Drift và tổng kết tuần khi người dùng nhờ hoặc khi tới lịch chạy. Các mục 4.1, 4.3, 4.4 dưới đây giữ làm ý tưởng cho bản sau; riêng Drift, Keep / Let go và mục tiêu vẫn có ở 1.0.
+Concept chạy qua các khoảnh khắc của ngày và tuần. **Bản 1.0 bỏ ba nhịp** ở mục 4.1, 4.3, 4.4 (ADR-0023, #18): tab Agent là khung trò chuyện tự do, agent giúp lập kế hoạch ngày, dời việc chưa xong, dọn Drift và tổng kết tuần khi người dùng nhờ hoặc khi tới lịch chạy. Các mục 4.1, 4.3, 4.4 dưới đây giữ làm ý tưởng cho bản sau; riêng Drift, Keep / Let go và mục tiêu vẫn có ở 1.0.
 
-### 4.1 Morning Rise — "Catch the snow" (đầu ngày)
+### 4.1 (Bỏ ở 1.0) Morning Rise — "Catch the snow" (đầu ngày)
 - Agent cùng người dùng xem các mục tiêu đang theo đuổi.
 - Đổ hết mọi việc trong đầu ra: agent ghi mỗi ý nghĩ thành một việc, như một bông tuyết rơi xuống.
 - Người dùng chỉ "bắt" những việc vừa với hôm nay. Agent đề xuất kế hoạch ngày; người dùng duyệt, sửa hoặc bỏ.
@@ -71,19 +71,19 @@ Concept chạy qua các nhịp của ngày và tuần. **Bản 1.0 bỏ ba nhị
   - **Sức chứa và quá tải:** thanh sức chứa (mặc định 6 giờ); khi tổng giờ làm vượt ngưỡng (prototype dùng 7 giờ), app hỏi một câu duy nhất: **"Việc nào có thể chờ?"** và người dùng có thể cho một việc trôi sang Drift.
   - **Thanh cân bằng** giữa work và life; cần thêm lại loại channel (`docs/adr/0016-…`).
 
-### 4.3 All Done — "Snow Path" (cuối ngày)
+### 4.3 (Bỏ ở 1.0) All Done — "Snow Path" (cuối ngày)
 - Agent điểm lại những việc đã xong trong ngày.
 - Việc chưa xong không bị gạch đỏ: với từng việc, agent hỏi dời sang lúc nào (ví dụ "Weekly report → Thứ Hai 9:00") hay cho trôi vào Drift.
 - Tóm tắt ngày: số việc đã làm, thời gian kế hoạch và thời gian thực tế.
-- Nút **Let it snow** khép lại ngày.
+- Một nút khép lại ngày (bản ý tưởng trước gọi là **Let it snow**).
 - **Sau 1.0:** bức tranh toàn cảnh với dấu chân đi qua những việc đã làm và các ngôi nhà ấm là phần đời sống; tách giờ làm và giờ sống.
 
-### 4.4 Weekly Settle — "Seven Hills" (cuối tuần)
+### 4.4 (Bỏ ở 1.0) Weekly Settle — "Seven Hills" (cuối tuần)
 - Tóm tắt tuần: giờ của từng ngày trong tuần, kế hoạch và thực tế. Ngày nghỉ hoàn toàn là **Snow Day**.
 - Phần suy ngẫm: người dùng tự chấm mức cân bằng của tuần từ 1 đến 5, và trả lời "Điều gì cho bạn năng lượng?".
 - Dọn Drift bằng hai nút **Keep** hoặc **Let go** cho việc ở các ngăn ngoài Nháp; agent đề xuất ngăn cho từng việc trong Nháp.
 - Điểm lại các mục tiêu đang theo đuổi.
-- Các mốc đời sống của tuần sau được giữ chỗ trước tiên: gym, bữa tối gia đình, Snow Day.
+- Các việc đời sống của tuần sau được giữ chỗ trước tiên: gym, bữa tối gia đình, Snow Day.
 - **Sau 1.0:** cả tuần vẽ thành 7 ngọn đồi, chiều cao đồi là độ đầy của ngày, ngày quá tải được tô đậm.
 
 ## 5. Nguyên tắc thiết kế
@@ -96,7 +96,7 @@ Concept chạy qua các nhịp của ngày và tuần. **Bản 1.0 bỏ ba nhị
 
 ## 6. Tính năng riêng cho Windows
 
-- Cửa sổ có hiệu ứng Mica (Windows 11). Sau 1.0: Morning Rise mở toàn màn hình, kèm vòng tròn thở.
+- Cửa sổ có hiệu ứng Mica (Windows 11). Sau 1.0: màn lập kế hoạch đầu ngày mở toàn màn hình, kèm vòng tròn thở.
 - **Widget nổi trên desktop:** hiển thị việc đang làm và thời gian đã làm, cho bấm xong hoặc chuyển sang việc khác, kèm giờ kết thúc công việc hôm nay.
 - Icon ở khay hệ thống (tray), cộng một phím tắt mở cửa sổ Thêm việc nhanh (mặc định vào Drift) mà không cần mở app.
 
@@ -104,12 +104,12 @@ Concept chạy qua các nhịp của ngày và tuần. **Bản 1.0 bỏ ba nhị
 
 | Thuật ngữ | Nghĩa |
 |---|---|
-| Nhịp | Khoảnh khắc có dẫn dắt để chậm lại, lập kế hoạch hoặc khép lại ngày, tuần. Bản 1.0 bỏ ba nhịp dưới đây (#18) |
-| Morning Rise | Nhịp lập kế hoạch đầu ngày |
+| (Bỏ ở 1.0) Nhịp | Khoảnh khắc có dẫn dắt để chậm lại, lập kế hoạch hoặc khép lại ngày, tuần. Bản 1.0 bỏ ba nhịp dưới đây (#18) |
+| (Bỏ ở 1.0) Morning Rise | Khoảnh khắc lập kế hoạch đầu ngày |
 | Drift | Danh sách chờ cho những việc không làm hôm nay |
 | Hôm nay | Màn hình chính của ngày |
 | Sun Arc | (Sau 1.0) Màn hình ngày hôm nay vẽ thành đường đi của mặt trời |
-| Snow Path | Màn tổng kết cuối ngày |
-| Let it snow | Thao tác khép lại một ngày |
-| Seven Hills / Weekly Settle | Màn tổng kết và lên kế hoạch tuần |
+| (Bỏ ở 1.0) Snow Path | Màn tổng kết cuối ngày |
+| (Bỏ ở 1.0) Let it snow | Thao tác khép lại một ngày |
+| (Bỏ ở 1.0) Seven Hills / Weekly Settle | Màn tổng kết và lên kế hoạch tuần |
 | Snow Day | Một ngày nghỉ trọn vẹn, không có việc làm |

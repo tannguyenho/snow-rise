@@ -583,7 +583,7 @@ Ngày mới bắt đầu lúc 00:00 (FR-BL-01, ADR-0017; thay mốc đầu ngày
 | Ưu tiên | P2 |
 | Cách chạy | Thủ công |
 | Tiền điều kiện | MAU-TRONG. Google Calendar đã kết nối, chọn đồng bộ hai lịch "Cá nhân" và "Công ty", mỗi lịch có một sự kiện hôm nay. Đồng hồ thật |
-| Ghi chú | Thủ công vì cần tài khoản Google thật. Agent vẫn tránh giờ bận của lịch bị ẩn: kiểm ở test của #18 |
+| Ghi chú | Thủ công vì cần tài khoản Google thật. Agent vẫn tránh giờ bận (GC-09, FR-AG-28) kể cả của lịch bị ẩn: TC-AG-28 kiểm với timebox đã đặt; với sự kiện Google cần tài khoản thật, thuộc test của #19 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|

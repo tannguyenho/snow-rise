@@ -20,7 +20,7 @@ Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ c
 | Danh sách hôm nay: thành phần, việc hiện ké, xếp vào hôm nay, thứ tự, hai nhóm | Tab Lưu trữ, tab Hôm nay ở màn Lưu trữ, việc vào Drift: [`drift.md`](drift.md). Bảng, màn Lịch, tab Hôm nay ở màn Lịch: [`bang-va-lich.md`](bang-va-lich.md). Tab Hôm nay ở màn Lưu trữ và ở màn Lịch, cột hôm nay của Bảng hiện đúng danh sách ở file này |
 | Xem ngày khác, sang ngày mới (00:00) khi màn đang mở | Quy tắc chung của ngày đã qua, bộ lọc dạng nút, cách vẽ timebox và sự kiện trên tab Lịch: [`bang-va-lich.md`](bang-va-lich.md) mục 3.6, 3.7, 3.19. Màn Tập trung, timer, bản ghi thời gian: [`tap-trung.md`](tap-trung.md). Kết nối Google, lỗi kết nối: #19 |
 | Kéo thả giữa danh sách và thanh bên; tab Lịch ở Hôm nay và menu `Hiện lịch` | Mục Channel trong Cài đặt: [`viec.md`](viec.md) mục 3.12. Màu và token: #47 |
-| Phím riêng của màn Hôm nay | Thẻ Morning Rise, Snow Path và thao tác hàng loạt của agent: #18 |
+| Phím riêng của màn Hôm nay | Agent, kể cả khi agent đổi nhiều việc trong một lượt: [`agent.md`](agent.md) FR-AG-26, 29 |
 
 ## 2. Bố cục
 

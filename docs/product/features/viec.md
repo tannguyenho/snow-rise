@@ -19,7 +19,7 @@ Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ c
 | Subtask, lặp lại, lập lịch cứng, nhân bản | Màn Bảng, màn Lịch, kéo thả, ngày đã qua, timebox tạm, timebox khi chạy timer, lần dự kiến: [`bang-va-lich.md`](bang-va-lich.md) (#16) |
 | Xoá, thùng rác, Hoàn tác, nhật ký hoạt động | Timer, màn Tập trung, bản ghi thời gian, dropdown Thực tế, popup Thời gian thực tế, widget nổi: [`tap-trung.md`](tap-trung.md) |
 | Channel, tìm kiếm, phím tắt trong app | Cửa sổ Thêm việc nhanh như một cửa sổ Windows (vị trí, focus, đổi phím): #20 |
-| Quy tắc dừng timer khi việc đổi trạng thái | Thẻ của agent, tool MCP: #18, #24. Ghi timebox lên Google: SRS mục 6 |
+| Quy tắc dừng timer khi việc đổi trạng thái | Agent và khối Đã thay đổi: [`agent.md`](agent.md). Tool MCP: #24. Ghi timebox lên Google: SRS mục 6 |
 
 ## 2. Thuộc tính của việc
 
@@ -254,7 +254,7 @@ Dưới dãy dropdown là ô "Vào lúc" (giờ, tuỳ chọn), rồi Lưu và H
 
 **Một lần lặp:**
 
-- **Bỏ lần này** (thay cho "Cho vào Drift" ở menu, phím D và thẻ Snow Path) và **Chuyển vào thùng rác** là cùng một thao tác: lần đó vào thùng rác, ngày gốc thành ngày ngoại lệ. Xoá lần đầu không dừng series.
+- **Bỏ lần này** (thay cho "Cho vào Drift" ở menu và phím D) và **Chuyển vào thùng rác** là cùng một thao tác: lần đó vào thùng rác, ngày gốc thành ngày ngoại lệ. Xoá lần đầu không dừng series.
 - **Không bao giờ vào Drift**, dù bằng đường nào: kéo vào màn hoặc tab Lưu trữ thì không nhận (con trỏ hiện dấu cấm, thả ra không có gì xảy ra); tool MCP trả lỗi (#24); chip Ngày và icon lịch trên dòng việc của một lần không có lựa chọn Lưu trữ. Giao diện không có thao tác đưa hàng loạt vào Drift (#15, bỏ khu Cần xử lý).
 - **Dời:** ngày gốc giữ nguyên. Dời vào ngày đã có lần khác của cùng series vẫn được, kèm cảnh báo "Ngày này đã có «tiêu đề»".
 - **Xong sớm** một lần ở ngày tương lai: ngày dự định thành hôm nay, ngày gốc giữ nguyên; series không sinh lại lần cho ngày gốc đó.
@@ -291,12 +291,13 @@ Chi tiết việc › ⋯ › Nhân bản, hoặc Ctrl+D trên việc đang ch�
 
 ### 3.10 Hoàn tác
 
-- **Toast** 6 giây có nút Hoàn tác sau: dời, cho vào Drift, chuyển vào thùng rác, bỏ lần này, nhân bản, kéo sang ngày khác, áp dụng thẻ agent, thao tác series. Sửa thuộc tính nhỏ và tạo việc không có toast.
+- **Toast** 6 giây có nút Hoàn tác sau: dời, cho vào Drift, chuyển vào thùng rác, bỏ lần này, nhân bản, kéo sang ngày khác, thao tác series. Sửa thuộc tính nhỏ và tạo việc không có toast.
 - **Xong và bỏ xong không có toast** ở mọi chỗ: người dùng xong rất nhiều việc mỗi ngày, và bấm lại ô xong là đảo được ngay. Ctrl+Z vẫn hoàn tác được (#14, thay quyết định có toast ở #12).
 - **Ctrl+Z** (con trỏ không ở ô nhập): hoàn tác thao tác gần nhất còn trong lịch sử, lùi tối đa 20 thao tác. Lịch sử gồm mọi thao tác có toast, xong và bỏ xong, mọi lần sửa thuộc tính, tạo việc (kể cả từ cửa sổ Thêm việc nhanh) và thao tác trên subtask. Không có làm lại.
 - **Trong ô nhập**, Ctrl+Z chỉ hoàn tác chữ đang gõ.
 - **Lịch sử** chỉ nằm trong bộ nhớ: ẩn xuống khay vẫn giữ, thoát hẳn app thì mất.
 - **Không hoàn tác được:** thay đổi do hệ thống (trôi vào Drift, sinh lần, purge, thay đổi từ Google).
+- **Thay đổi của agent** không vào lịch sử này: chúng hoàn tác ở khối Đã thay đổi của cuộc trò chuyện ([`agent.md`](agent.md) mục 3.11, FR-AG-31 đến 34; #18, thay "áp dụng thẻ agent có toast").
 - **Xung đột:** mỗi mục nhớ trạng thái của việc ngay sau thao tác. Nếu sau đó hệ thống, Google hay agent đã đổi việc, Ctrl+Z không hoàn tác mà hiện toast "Việc đã thay đổi sau thao tác này" và bỏ mục đó; Ctrl+Z lần nữa thì lùi tiếp.
 - **Hoàn tác tạo việc:** việc gắn `deleted_at`, không hiện ở thùng rác.
 - Mỗi lần hoàn tác ghi một dòng nhật ký.
@@ -584,7 +585,7 @@ Truy về: NT-VIEC-10
 
 ### Một lần lặp
 
-**FR-VIEC-43** Bỏ lần này và chuyển một lần vào thùng rác là cùng một thao tác: lần đó vào thùng rác, ngày gốc thành ngày ngoại lệ. Xoá lần đầu không dừng series. Với một lần lặp, mọi lựa chọn "Cho vào Drift" (menu, phím D, thẻ Snow Path) được thay bằng Bỏ lần này (#15 bỏ khu Cần xử lý).
+**FR-VIEC-43** Bỏ lần này và chuyển một lần vào thùng rác là cùng một thao tác: lần đó vào thùng rác, ngày gốc thành ngày ngoại lệ. Xoá lần đầu không dừng series. Với một lần lặp, mọi lựa chọn "Cho vào Drift" (menu, phím D) được thay bằng Bỏ lần này (#15 bỏ khu Cần xử lý).
 Truy về: NT-VIEC-11
 
 **FR-VIEC-44** Một lần lặp không bao giờ chuyển sang trạng thái Drift. Logic nghiệp vụ từ chối mọi đường: kéo vào màn hoặc tab Lưu trữ (không nhận, không có thay đổi), tool MCP (trả lỗi); chip Ngày và icon lịch trên dòng việc của một lần không có lựa chọn Lưu trữ. Giao diện không có thao tác đưa hàng loạt vào Drift (#15).
@@ -623,7 +624,7 @@ Truy về: NT-VIEC-13
 **FR-VIEC-53** Toast có nút Hoàn tác hiện 6 giây sau các thao tác liệt kê ở mục 3.10. Xong, bỏ xong, sửa thuộc tính nhỏ và tạo việc không có toast (#14). Bấm Hoàn tác đưa dữ liệu về như trước thao tác, kể cả timebox và sự kiện Google liên quan.
 Truy về: NT-VIEC-14
 
-**FR-VIEC-54** Ctrl+Z (con trỏ không ở ô nhập) hoàn tác thao tác gần nhất trong lịch sử, lùi tối đa 20 thao tác, gồm thao tác có toast, xong và bỏ xong, sửa thuộc tính, tạo việc (kể cả từ cửa sổ Thêm việc nhanh) và thao tác subtask. Không có làm lại. Trong ô nhập, Ctrl+Z chỉ hoàn tác chữ. Hoàn tác tạo việc thì việc gắn `deleted_at`, không hiện ở thùng rác.
+**FR-VIEC-54** Ctrl+Z (con trỏ không ở ô nhập) hoàn tác thao tác gần nhất trong lịch sử, lùi tối đa 20 thao tác, gồm thao tác có toast, xong và bỏ xong, sửa thuộc tính, tạo việc (kể cả từ cửa sổ Thêm việc nhanh) và thao tác subtask. Không có làm lại. Trong ô nhập, Ctrl+Z chỉ hoàn tác chữ. Hoàn tác tạo việc thì việc gắn `deleted_at`, không hiện ở thùng rác. Lịch sử chỉ gồm thao tác của người dùng; thay đổi của agent hoàn tác ở khối Đã thay đổi (FR-AG-34, #18).
 Truy về: NT-VIEC-14
 
 **FR-VIEC-55** Lịch sử Hoàn tác chỉ nằm trong bộ nhớ: còn khi cửa sổ ẩn xuống khay, mất khi thoát hẳn app.

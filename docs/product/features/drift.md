@@ -1,6 +1,6 @@
 # Nhóm Drift
 
-Cập nhật: 04/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#35), sửa theo #15, #46, sửa theo #16 (#51)
+Cập nhật: 05/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#35), sửa theo #15, #46, sửa theo #16 (#51), sửa theo #18 (#62)
 
 Flow, checklist nghiệm thu và FR của nhóm Drift. Nguồn là kết quả grilling ở #13 và vòng đời việc ở #7; chỗ hiện việc tới hạn sửa theo #15 ([ADR-0015](../../adr/0015-viec-do-va-viec-toi-han-hien-ke-trong-danh-sach-hom-nay.md)). Giờ trôi, ngày đã qua và bộ lọc sửa theo #16 ([`bang-va-lich.md`](bang-va-lich.md), [ADR-0017](../../adr/0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md), [ADR-0019](../../adr/0019-ngay-da-qua-nhan-tha-de-log-viec-thanh-hoan-thanh.md)). Mô hình dữ liệu và ràng buộc chung nằm ở [`SRS.md`](../SRS.md); mâu thuẫn thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md): Drift, Ngăn, Nháp, Keep / Let go, Trôi vào Drift, Số ngày bị hoãn. Test case: [`tests/drift.md`](../tests/drift.md).
 
@@ -19,8 +19,8 @@ Trên giao diện, Drift gọi là "Lưu trữ". Câu chữ trên giao diện tr
 | Tab Hôm nay và tab Lịch ở thanh bên của màn Lưu trữ | Quy tắc thả việc vào vùng chính của Bảng và Lịch (FR-BL-09, FR-BL-24, FR-BL-37), lưới 5 phút (FR-BL-18), cách vẽ tab Lịch (FR-BL-22), ngày đã qua (FR-BL-11 đến 13), dạng nút của bộ lọc (FR-BL-14): [`bang-va-lich.md`](bang-va-lich.md) |
 | Đổi ngăn, đổi thứ tự, lọc | Màn Hôm nay và danh sách hôm nay, kể cả việc ở Drift hiện ké và xếp ngầm: [`hom-nay.md`](hom-nay.md). Phần hiện ké của FR-DRIFT-17 và FR-DRIFT-25 đã chuyển sang FR-HN-12 đến 16 (#46) |
 | Việc trong Drift: Chi tiết việc, phím, hạn chót | Màn Tập trung, timer: [`tap-trung.md`](tap-trung.md) |
-| Trôi vào Drift | Thẻ Morning Rise, Weekly Settle: #18. Tool MCP: #24 |
-| Quy tắc chọn việc cho Morning Rise, Keep / Let go, xếp Nháp vào ngăn | Hiệu năng (PERF-08): `tests/chung.md` (#29) |
+| Trôi vào Drift | Tab Agent, quyền của agent, khối Đã thay đổi: [`agent.md`](agent.md). Tool MCP: #24 |
+| Quy tắc chọn việc hỏi Keep / Let go, xếp Nháp vào ngăn khi agent dọn Drift | Hiệu năng (PERF-08): `tests/chung.md` (#29) |
 
 ## 2. Ngăn
 
@@ -106,12 +106,12 @@ Việc vào **Nháp**, trừ khi người dùng tự chọn ngăn.
 
 | Đường vào | Ngăn | Vị trí |
 |---|---|---|
-| Phím D (kể cả trên việc dở hiện ké ở Hôm nay, #15); chip Ngày hoặc icon lịch trên dòng việc chọn "Lưu trữ" mà không chọn ngăn; thẻ Snow Path; Thêm việc nhanh | Nháp | Cuối Nháp |
+| Phím D (kể cả trên việc dở hiện ké ở Hôm nay, #15); chip Ngày hoặc icon lịch trên dòng việc chọn "Lưu trữ" mà không chọn ngăn; Thêm việc nhanh | Nháp | Cuối Nháp |
 | Chip Ngày (popup Thêm việc, Chi tiết việc) hoặc icon lịch trên dòng việc (#15) chọn một ngăn | Ngăn đó | Cuối ngăn |
 | Nút + của một ngăn | Ngăn đó | Cuối ngăn |
 | Kéo thả vào một ngăn đang mở | Ngăn đó | Đúng chỗ thả |
 | Kéo thả lên tiêu đề của một ngăn đang thu gọn | Ngăn đó | Cuối ngăn |
-| Agent tạo việc | Nháp; vào ngăn agent đề xuất khi người dùng duyệt thẻ (mục 3.11) | Cuối ngăn |
+| Agent tạo việc hay chuyển việc vào Drift | Ngăn agent chọn; không chọn thì Nháp (mục 3.11) | Cuối ngăn |
 | Trôi vào Drift | Nháp | Cuối Nháp (mục 3.10) |
 | Khôi phục từ thùng rác | Ngăn trước khi xoá | Cuối ngăn |
 
@@ -220,34 +220,27 @@ Nhờ mốc thứ hai, nhật ký không bao giờ ghi một thời điểm mà 
 
 Nhật ký ghi "Trôi vào Lưu trữ", tác nhân hệ thống. `updated_at` của việc vẫn theo đồng hồ máy (CLD-07).
 
-### 3.11 Nhịp
+### 3.11 Agent dọn Drift
 
-Thẻ và luồng của nhịp do #18 chốt; tool MCP do #24. Nhóm này chốt quy tắc chọn việc và tác dụng.
+Bản 1.0 không có bước cố định nào để dọn Drift ([ADR-0023](../../adr/0023-bo-ba-nhip-o-1-0-agent-la-khung-tro-chuyen.md), #18, thay các bước của Weekly Settle). Agent dọn Drift trong cuộc trò chuyện khi người dùng nhờ hoặc khi tới một lịch chạy, theo hướng dẫn của harness ([`agent.md`](agent.md) mục 3.3). Agent ghi thẳng, không có thẻ duyệt; mỗi việc agent đổi là một dòng trong khối Đã thay đổi, hoàn tác được ở đó ([ADR-0025](../../adr/0025-agent-ghi-thang-hoan-tac-bang-khoi-da-thay-doi.md), FR-AG-29 đến 33). Không có agent thì người dùng tự sắp và xoá việc ở Drift.
 
-**Morning Rise:**
+**Việc đến lượt hỏi Keep / Let go:**
 
-- Việc ứng viên của thẻ kế hoạch ngày: việc dở, việc ở ngăn **Nháp** và ngăn **1–2 tuần tới**. Không lấy các ngăn xa hơn.
-- Ý nghĩ mới agent ghi thành việc thì vào Nháp ngay.
-
-**Agent tạo việc vào Drift** (ở Morning Rise hay bất kỳ lúc nào): việc vào Nháp ngay; agent đề xuất luôn một ngăn trên thẻ; người dùng duyệt thì việc chuyển sang ngăn đó, không duyệt thì việc ở lại Nháp. Tool tạo việc nhận tham số ngăn, mặc định Nháp (#24).
-
-**Weekly Settle, bước Keep / Let go:**
-
-- Hỏi những việc thoả cả ba:
+- Việc thoả cả ba:
   - ở một ngăn khác Nháp;
-  - thời điểm vào ngăn trước 00:00 Thứ Hai của tuần đang tổng kết (ADR-0017);
-  - chưa được Keep ở tuần đang tổng kết và ba tuần trước đó (Keep ở tuần W thì hỏi lại từ tuần W+4, tuần theo ISO).
-- Việc xếp theo ngăn, rồi theo thứ tự trong ngăn. Mỗi việc mặc định là Keep; người dùng chỉ đánh dấu những việc Let go.
-- Áp dụng một lần cho cả bước: Let go chuyển việc vào thùng rác; Keep đặt thời điểm Keep là lúc áp dụng. Một lần Hoàn tác đưa mọi việc về như trước.
-- Bỏ qua bước thì không có gì đổi, không việc nào được tính là Keep.
-- Không có việc nào thoả thì bước không có việc để hỏi; cách hiện do #18 chốt.
+  - thời điểm vào ngăn trước 00:00 Thứ Hai của tuần hiện tại, tức tuần chứa lúc agent đọc (ADR-0017);
+  - chưa được Keep ở tuần hiện tại và ba tuần trước đó (Keep ở tuần W thì hỏi lại từ tuần W+4, tuần theo ISO).
+- App tính danh sách này và đưa cho agent qua tool đọc Drift, xếp theo ngăn rồi theo thứ tự trong ngăn (#24). Harness dặn agent chỉ hỏi những việc này (điểm suy ra ở mục 7).
 
-**Weekly Settle, bước xếp Nháp vào ngăn:**
+**Tác dụng của Keep / Let go:**
 
-- Liệt kê mọi việc ở Nháp. Agent đề xuất một ngăn khác Nháp cho từng việc.
-- Người dùng giữ đề xuất, đổi sang ngăn khác, giữ ở Nháp, hoặc Let go từng việc.
-- Trước khi áp dụng, dữ liệu không đổi. Áp dụng một lần: việc chuyển vào cuối ngăn được chọn, Let go vào thùng rác. Một lần Hoàn tác đưa mọi việc về như trước. Nhật ký ghi tác nhân là agent.
-- Bước bỏ qua được.
+- Let go: agent chuyển việc vào thùng rác.
+- Keep: agent gọi tool Keep, thời điểm Keep của việc thành lúc ghi; việc giữ nguyên ngăn và vị trí.
+- Việc agent không hỏi, hay người dùng không trả lời, thì không đổi và không được tính là Keep.
+
+**Xếp Nháp vào ngăn:** agent chuyển việc ở Nháp sang ngăn nó chọn, khác Nháp, hoặc Let go việc đó. Việc vào cuối ngăn mới; nhật ký ghi tác nhân agent.
+
+**Agent tạo hay chuyển việc vào Drift** (dọn Drift hay bất kỳ lúc nào): việc vào thẳng ngăn agent chọn, cuối ngăn. Tool tạo việc nhận tham số ngăn, mặc định Nháp (#24).
 
 ## 4. Checklist nghiệm thu
 
@@ -258,7 +251,7 @@ Thẻ và luồng của nhịp do #18 chốt; tool MCP do #24. Nhóm này chốt
 - [ ] **NT-DRIFT-05** Xếp được việc từ Drift vào một ngày hay một giờ cụ thể ngay ở màn Lưu trữ, kể cả ghi lại việc đã làm ở một ngày đã qua.
 - [ ] **NT-DRIFT-06** Việc trong Drift gọn: không bắt đầu tập trung được, không có thời gian thực tế; việc tới hạn vẫn hiện ké trong danh sách hôm nay.
 - [ ] **NT-DRIFT-07** Việc dở trôi vào Nháp đúng lúc, lặng lẽ, kể cả khi app tắt nhiều ngày.
-- [ ] **NT-DRIFT-08** Nhịp chỉ hỏi những việc đáng hỏi: Morning Rise lấy ứng viên gần, Keep / Let go không hỏi lại việc vừa Keep, Nháp được xếp vào ngăn theo đề xuất của agent.
+- [ ] **NT-DRIFT-08** Khi agent dọn Drift, nó chỉ hỏi Keep / Let go những việc đáng hỏi, không hỏi lại việc vừa Keep; agent xếp việc ở Nháp và việc nó tạo vào ngăn hợp ý định, xem lại và hoàn tác được.
 
 ## 5. Yêu cầu chức năng
 
@@ -269,7 +262,7 @@ Mọi FR ở đây là **Bắt buộc**.
 **FR-DRIFT-01** Drift có đúng sáu ngăn theo thứ tự: Nháp, 1–2 tuần tới, Tháng tới, Quý tới, Năm tới, Một ngày nào đó. Mỗi việc ở Drift nằm ở đúng một ngăn. Việc không tự chuyển ngăn theo thời gian; ngăn không có nhắc.
 Truy về: NT-DRIFT-01
 
-**FR-DRIFT-02** Việc vào Drift vào ngăn và vị trí theo bảng ở mục 3.5: Nháp, trừ khi người dùng tự chọn ngăn bằng nút + của ngăn, kéo thả, chip Ngày, hoặc duyệt ngăn agent đề xuất. Việc vào cuối ngăn, trừ kéo thả vào một ngăn đang mở thì nằm đúng chỗ thả.
+**FR-DRIFT-02** Việc vào Drift vào ngăn và vị trí theo bảng ở mục 3.5: Nháp, trừ khi người dùng tự chọn ngăn bằng nút + của ngăn, kéo thả, chip Ngày, hoặc agent đặt thẳng một ngăn (FR-DRIFT-33). Việc vào cuối ngăn, trừ kéo thả vào một ngăn đang mở thì nằm đúng chỗ thả.
 Truy về: NT-DRIFT-01
 
 **FR-DRIFT-03** Khôi phục một việc đã xoá khi đang ở Drift thì việc về đúng ngăn cũ, ở cuối ngăn.
@@ -364,28 +357,28 @@ Truy về: NT-DRIFT-07
 **FR-DRIFT-28** Mỗi việc trôi có một dòng nhật ký "Trôi vào Lưu trữ", tác nhân hệ thống, với thời điểm là mốc muộn hơn giữa 00:00 ngay sau ngày thứ 4 của số ngày bị hoãn và 00:00 đầu tiên sau lần chạy trước của bước trôi (ADR-0017); chưa có lần chạy trước thì chỉ dùng mốc thứ nhất. Không có thông báo, không có toast, không hoàn tác được. Timebox chưa diễn ra bị gỡ; timer đang chạy dừng và lưu bản ghi, và timebox đang diễn ra kết thúc lúc trôi, như khi xong việc (FR-BL-32).
 Truy về: NT-DRIFT-07
 
-### Nhịp
+### Agent dọn Drift
 
-**FR-DRIFT-29** Việc ứng viên của thẻ kế hoạch ngày ở Morning Rise gồm việc dở, việc ở ngăn Nháp và ngăn 1–2 tuần tới; không gồm các ngăn xa hơn.
+**FR-DRIFT-29** (bỏ) Ứng viên của thẻ kế hoạch ngày ở Morning Rise. Bỏ cùng ba nhịp ở #18 (ADR-0023): không còn thẻ kế hoạch ngày; agent đọc được mọi việc khi giúp lập kế hoạch (FR-AG-26).
 Truy về: NT-DRIFT-08
 
-**FR-DRIFT-30** Bước Keep / Let go của Weekly Settle chỉ hỏi việc ở ngăn khác Nháp, có thời điểm vào ngăn trước 00:00 Thứ Hai của tuần đang tổng kết (ADR-0017), và chưa được Keep ở tuần đó hay ba tuần ISO trước đó. Việc xếp theo ngăn rồi theo thứ tự trong ngăn.
+**FR-DRIFT-30** Tool đọc Drift trả cho agent danh sách việc đến lượt hỏi Keep / Let go: việc ở ngăn khác Nháp, có thời điểm vào ngăn trước 00:00 Thứ Hai của tuần hiện tại (ADR-0017), và chưa được Keep ở tuần đó hay ba tuần ISO trước đó; xếp theo ngăn rồi theo thứ tự trong ngăn. Harness dặn agent chỉ hỏi những việc này khi dọn Drift (#18, thay "bước Keep / Let go của Weekly Settle").
 Truy về: NT-DRIFT-08
 
-**FR-DRIFT-31** Ở bước Keep / Let go, mỗi việc mặc định là Keep. Áp dụng một lần: Let go chuyển việc vào thùng rác; Keep đặt thời điểm Keep là lúc áp dụng. Một lần Hoàn tác đưa mọi việc về như trước. Bỏ qua bước thì không có gì đổi.
+**FR-DRIFT-31** Let go của agent chuyển việc vào thùng rác. Keep của agent đặt thời điểm Keep của việc là lúc ghi, việc giữ ngăn và vị trí. Mỗi việc Keep hay Let go là một dòng trong khối Đã thay đổi, hoàn tác được theo FR-AG-31 (hoàn tác Keep trả lại thời điểm Keep cũ). Việc không được Keep hay Let go thì không đổi (#18, thay "áp dụng một lần cho cả bước").
 Truy về: NT-DRIFT-08
 
-**FR-DRIFT-32** Bước xếp Nháp vào ngăn của Weekly Settle liệt kê mọi việc ở Nháp kèm một ngăn agent đề xuất; người dùng giữ, đổi ngăn, giữ ở Nháp hoặc Let go từng việc. Trước khi áp dụng, dữ liệu không đổi. Áp dụng một lần, có Hoàn tác; nhật ký ghi tác nhân agent. Bước bỏ qua được.
+**FR-DRIFT-32** Agent chuyển một việc ở Nháp sang ngăn khác thì việc vào cuối ngăn đó ngay, không có thẻ duyệt; nhật ký ghi đổi ngăn, tác nhân agent; thời điểm vào ngăn thành lúc chuyển (FR-DRIFT-04). Việc có dòng trong khối Đã thay đổi (#18, thay "bước xếp Nháp vào ngăn của Weekly Settle").
 Truy về: NT-DRIFT-08
 
-**FR-DRIFT-33** Việc agent tạo vào Drift, ở Morning Rise hay bất kỳ lúc nào, vào Nháp ngay. Thẻ kèm ngăn agent đề xuất cho từng việc mới; duyệt thì việc vào cuối ngăn đó, không duyệt thì việc ở lại Nháp. Tool tạo việc nhận tham số ngăn, mặc định Nháp (#24).
-Truy về: NT-DRIFT-08
+**FR-DRIFT-33** Việc agent tạo vào Drift, hay agent chuyển vào Drift, vào thẳng cuối ngăn agent chọn; không chọn thì vào cuối Nháp. Không có thẻ duyệt. Tool tạo việc nhận tham số ngăn, mặc định Nháp (#24). Instance không vào Drift dù agent chọn ngăn (FR-AG-28) (#18, thay "vào Nháp, duyệt thì chuyển ngăn").
+Truy về: NT-DRIFT-01, NT-DRIFT-08
 
 ## 6. Truy vết checklist → FR
 
 | NT | FR |
 |---|---|
-| NT-DRIFT-01 | FR-DRIFT-01, 02, 03, 04, 13 |
+| NT-DRIFT-01 | FR-DRIFT-01, 02, 03, 04, 13, 33 |
 | NT-DRIFT-02 | FR-DRIFT-05, 06, 07, 08, 12 |
 | NT-DRIFT-03 | FR-DRIFT-14, 15, 16 |
 | NT-DRIFT-04 | FR-DRIFT-18, 19, 20, 21 |
@@ -402,7 +395,7 @@ Những điểm #13 chưa nói thẳng, được suy ra khi viết FR. Đã duy�
 - **Việc chỉ trôi lúc 00:00.** Bỏ hạn chót hay đổi lịch làm việc giữa ngày không làm việc trôi ngay; việc trôi lúc 00:00 kế tiếp. (Trước #16 là "mốc đầu ngày"; mốc này đã bỏ theo ADR-0017.)
 - **Ngày dự định nằm ngoài lịch làm việc** không được đếm; đếm bắt đầu từ ngày làm việc kế tiếp trong lịch.
 - **Keep "4 tuần" đếm theo tuần ISO:** Keep ở tuần W thì không hỏi ở W+1 tới W+3, hỏi lại từ W+4.
-- **Bỏ qua bước Keep / Let go** thì không việc nào được tính là Keep.
+- **Việc không được Keep / Let go** thì không được tính là Keep. (Trước #18 là "bỏ qua bước Keep / Let go"; bước đã bỏ cùng Weekly Settle.)
 - **Rời Drift rồi quay lại** thì thời điểm Keep bị bỏ: việc quay lại là một lần chờ mới.
 - **Khôi phục từ thùng rác** về cuối ngăn cũ, không về vị trí cũ.
 - **Thả vào tab Lịch** tạo timebox đã đặt dài bằng Kế hoạch; Kế hoạch không đổi. (Bỏ "30 phút nếu trống" ở #15: Kế hoạch luôn có, mặc định 30 phút.)
@@ -411,4 +404,11 @@ Những điểm #13 chưa nói thẳng, được suy ra khi viết FR. Đã duy�
 - **Việc mới không khớp bộ lọc** vẫn hiện cho tới khi đổi bộ lọc hoặc rời màn.
 - **Kéo khi đang lọc** đặt việc ngay sau việc đang hiện phía trên chỗ thả.
 - **Nhân bản một việc ở Drift** thì bản sao cùng ngăn, ngay dưới bản gốc.
-- **Bước xếp Nháp vào ngăn** liệt kê mọi việc ở Nháp, kể cả việc vừa vào trong tuần.
+- **Xếp Nháp vào ngăn** xét mọi việc ở Nháp, kể cả việc vừa vào trong tuần.
+
+**Sửa theo #18 (#62), chờ duyệt ở #62:**
+
+- **App tính danh sách việc đến lượt hỏi Keep / Let go** và đưa qua tool đọc Drift (FR-DRIFT-30), thay vì chỉ để harness dặn. #18 giữ quy tắc chọn việc làm "hướng dẫn của harness"; tính ở app thì quy tắc kiểm được bằng test và không phụ thuộc mô hình. Tên tool và tham số do #24 chốt.
+- **"Tuần đang tổng kết" thành tuần hiện tại**, tuần chứa lúc agent đọc Drift (FR-DRIFT-30), vì không còn Weekly Settle.
+- **FR-DRIFT-29 bỏ:** quy tắc ứng viên của thẻ kế hoạch ngày không còn chỗ dùng khi không có thẻ; #18 không nói tới quy tắc này. Nếu muốn giữ thì chuyển thành hướng dẫn của harness khi lập kế hoạch ngày.
+- **Hoàn tác Keep** ở khối Đã thay đổi trả lại thời điểm Keep cũ (FR-DRIFT-31).

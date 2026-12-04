@@ -1,6 +1,6 @@
 # Nhóm Mục tiêu
 
-Cập nhật: 05/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#39), sửa theo #15, sửa theo #16 (#51), sửa theo #17 (#58)
+Cập nhật: 05/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#39), sửa theo #15, sửa theo #16 (#51), sửa theo #17 (#58), sửa theo #18 (#62)
 
 Flow, checklist nghiệm thu và FR của nhóm Mục tiêu. Nguồn là kết quả grilling ở #14, [ADR-0004](../../adr/0004-muc-tieu-hoan-thanh-bang-tay-theo-tuan.md) và [ADR-0005](../../adr/0005-popup-viec-va-muc-tieu-thay-cho-nhau.md). Ranh giới ngày và quy tắc thả vào ngày đã qua sửa theo #16 ([ADR-0017](../../adr/0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md), [ADR-0019](../../adr/0019-ngay-da-qua-nhan-tha-de-log-viec-thanh-hoan-thanh.md), [`bang-va-lich.md`](bang-va-lich.md)). Mô hình dữ liệu và ràng buộc chung nằm ở [`SRS.md`](../SRS.md); mâu thuẫn thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md): Mục tiêu, Tuần bắt đầu, Thời gian thực tế, Tuần. Test case: [`tests/muc-tieu.md`](../tests/muc-tieu.md).
 
@@ -19,7 +19,7 @@ Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ c
 | Tab Mục tiêu theo tuần, card mục tiêu | Quy tắc thả việc vào vùng chính của Bảng, Lịch (FR-BL-09, FR-BL-24, FR-BL-37) và vào ngày đã qua (FR-BL-12): [`bang-va-lich.md`](bang-va-lich.md) |
 | Popup Thêm mục tiêu, popup Chi tiết mục tiêu, điều hướng việc ↔ mục tiêu | Ngăn và vào Drift: [`drift.md`](drift.md) |
 | Tổng thời gian và Thực tế theo ngày của mục tiêu | Bản ghi thời gian, timer: [`tap-trung.md`](tap-trung.md) |
-| Việc nhắc lên kế hoạch, xoá mục tiêu, kéo thả | Điểm lại mục tiêu ở Weekly Settle: #18. Tool MCP: #24 |
+| Việc nhắc lên kế hoạch, xoá mục tiêu, kéo thả | Quyền của agent, khối Đã thay đổi: [`agent.md`](agent.md) FR-AG-26, 29 đến 34. Tool MCP: #24 |
 
 ## 2. Thuộc tính của mục tiêu
 
@@ -83,7 +83,7 @@ Tiêu đề lớn ________________________________________
   - chọn mục tiêu ở dropdown Mục tiêu của popup Thêm việc hoặc ⋯ › Đặt/Đổi mục tiêu;
   - nhân bản một việc của nó (bản sao là việc mới);
   - "Cập nhật mọi lần chưa xong theo việc này" làm những lần trước đó chưa gắn nó thành gắn nó;
-  - duyệt thẻ agent gắn việc vào nó.
+  - agent gắn việc vào nó.
 - **Không mở lại:** series tự sinh lần mới; khôi phục một việc của nó từ thùng rác; bỏ hoàn thành một việc của nó; "Cập nhật mọi lần…" khi các lần vốn đã gắn nó; Hoàn tác.
 - Hoàn thành và mở lại **không có toast**. Ctrl+Z hoàn tác được. Mục tiêu không có nhật ký hoạt động; nhật ký của việc không đổi.
 - **Icon trạng thái:** Mới tạo là vòng xám, Đang thực hiện là vòng tím, Hoàn thành là check xanh lá (cùng họ màu với thanh tiến độ ngày).
@@ -265,16 +265,17 @@ Mục tiêu đã xoá bị purge sau 30 ngày như việc (CLD-04).
 
 ### 3.13 Agent
 
-Thẻ do #18 chốt, tool MCP do #24. Nhóm này chốt ranh giới.
+Quyền chung của agent và khối Đã thay đổi theo [`agent.md`](agent.md) mục 3.10, 3.11; tool MCP do #24. Nhóm này chốt ranh giới với mục tiêu.
 
 - Agent **đọc** được mục tiêu: tiêu đề, channel, tuần bắt đầu, trạng thái, việc của nó, tổng thời gian.
-- Agent **tạo mục tiêu** và **gắn việc** vào mục tiêu qua thẻ duyệt. Trước khi duyệt, dữ liệu không đổi. Sau khi duyệt, nhật ký của việc ghi tác nhân agent; một lần Hoàn tác đưa mọi thứ về như trước.
-- Agent **chỉ đánh dấu Hoàn thành hoặc mở lại** mục tiêu khi người dùng yêu cầu trong cuộc trò chuyện.- Tìm kiếm ở tab Tìm kiếm không tìm mục tiêu, không lọc việc theo mục tiêu.
+- Agent **tạo, sửa mục tiêu** và **gắn việc** vào mục tiêu, ghi thẳng, không có thẻ duyệt ([ADR-0025](../../adr/0025-agent-ghi-thang-hoan-tac-bang-khoi-da-thay-doi.md), #18). Nhật ký của việc ghi tác nhân agent; mỗi mục tiêu, mỗi việc bị đổi là một dòng trong khối Đã thay đổi, hoàn tác được ở đó.
+- Agent **hoàn thành và mở lại** mục tiêu khi người dùng yêu cầu, hoặc đã dặn qua lời nhắn của lịch chạy hay ghi nhớ; app không chặn thêm (#18, thay "chỉ khi người dùng yêu cầu trong cuộc trò chuyện" của #14). Mục tiêu vẫn không tự hoàn thành.
+- Tìm kiếm ở tab Tìm kiếm không tìm mục tiêu, không lọc việc theo mục tiêu.
 
 ## 4. Checklist nghiệm thu
 
 - [ ] **NT-MT-01** Tạo được mục tiêu thật nhanh ở Hôm nay và tab Mục tiêu, đúng channel và tuần bắt đầu.
-- [ ] **NT-MT-02** Mục tiêu chỉ hoàn thành khi người dùng tự bấm, kể cả khi còn việc chưa xong; mở lại được bằng tay hoặc khi gắn thêm việc.
+- [ ] **NT-MT-02** Mục tiêu chỉ hoàn thành khi người dùng tự bấm hay nhờ agent, kể cả khi còn việc chưa xong; mở lại được bằng tay hoặc khi gắn thêm việc.
 - [ ] **NT-MT-03** Cột mục tiêu ở Hôm nay chỉ hiện mục tiêu đang theo đuổi từ tuần bắt đầu; mục tiêu vừa xong còn hiện trong ngày đó.
 - [ ] **NT-MT-04** Xem mục tiêu theo từng tuần ở tab Mục tiêu, mỗi mục tiêu một card có việc và thời gian, đánh dấu xong ngay trên card.
 - [ ] **NT-MT-05** Xem và sửa một mục tiêu ở popup chi tiết: việc, tổng thời gian, thời gian từng ngày trong tuần, ghi chú, tuần bắt đầu.
@@ -283,7 +284,7 @@ Thẻ do #18 chốt, tool MCP do #24. Nhóm này chốt ranh giới.
 - [ ] **NT-MT-08** Thời gian của mục tiêu luôn khớp với việc của nó, không có số đếm hay thanh tiến độ.
 - [ ] **NT-MT-09** Tạo được một việc nhắc lên kế hoạch cho mục tiêu vào một ngày đã chọn.
 - [ ] **NT-MT-10** Xoá mục tiêu không làm mất việc nào và hoàn tác được.
-- [ ] **NT-MT-11** Agent làm việc với mục tiêu trong ranh giới: đọc, tạo và gắn qua thẻ duyệt, chỉ hoàn thành khi người dùng yêu cầu.
+- [ ] **NT-MT-11** Agent làm việc với mục tiêu trong ranh giới: đọc, tạo, gắn việc, hoàn thành hay mở lại khi được nhờ hoặc đã dặn; mọi thay đổi xem lại và hoàn tác được.
 
 ## 5. Yêu cầu chức năng
 
@@ -308,13 +309,13 @@ Truy về: NT-MT-01
 **FR-MT-05** Mục tiêu Mới tạo chuyển sang Đang thực hiện khi có việc đầu tiên, bằng bất kỳ đường nào, kể cả lần lặp do series sinh và việc agent tạo. App ghi mục tiêu đã từng có việc. Mục tiêu mất hết việc vẫn ở Đang thực hiện.
 Truy về: NT-MT-02
 
-**FR-MT-06** Mục tiêu chỉ thành Hoàn thành khi người dùng bấm icon trạng thái ở popup chi tiết hoặc ở card, hoặc khi agent làm theo yêu cầu của người dùng (FR-MT-37). Xong mọi việc không làm mục tiêu tự hoàn thành. Hoàn thành khi còn việc chưa xong thì không hỏi, các việc giữ nguyên. App lưu thời điểm hoàn thành. Không có toast; Ctrl+Z hoàn tác được.
+**FR-MT-06** Mục tiêu chỉ thành Hoàn thành khi người dùng bấm icon trạng thái ở popup chi tiết hoặc ở card, hoặc khi agent làm theo yêu cầu hay lời dặn của người dùng (FR-MT-37). Xong mọi việc không làm mục tiêu tự hoàn thành. Hoàn thành khi còn việc chưa xong thì không hỏi, các việc giữ nguyên. App lưu thời điểm hoàn thành. Không có toast; Ctrl+Z hoàn tác được.
 Truy về: NT-MT-02
 
 **FR-MT-07** Bấm icon trạng thái của mục tiêu Hoàn thành thì mở lại: Đang thực hiện nếu đã từng có việc, Mới tạo nếu chưa; bỏ thời điểm hoàn thành. Không có toast; Ctrl+Z hoàn tác được.
 Truy về: NT-MT-02
 
-**FR-MT-08** Mục tiêu Hoàn thành tự về Đang thực hiện khi người dùng hoặc agent làm một việc trước đó không thuộc nó trở thành việc của nó: chọn nó ở dropdown Mục tiêu (popup Thêm việc, Đặt hoặc Đổi mục tiêu), nhân bản một việc của nó, "Cập nhật mọi lần chưa xong theo việc này" làm những lần chưa gắn nó thành gắn nó, duyệt thẻ agent gắn việc. Không mở lại khi series tự sinh lần mới, khi khôi phục một việc từ thùng rác, khi bỏ hoàn thành một việc, khi "Cập nhật mọi lần…" mà các lần vốn đã gắn nó, hay khi Hoàn tác.
+**FR-MT-08** Mục tiêu Hoàn thành tự về Đang thực hiện khi người dùng hoặc agent làm một việc trước đó không thuộc nó trở thành việc của nó: chọn nó ở dropdown Mục tiêu (popup Thêm việc, Đặt hoặc Đổi mục tiêu), nhân bản một việc của nó, "Cập nhật mọi lần chưa xong theo việc này" làm những lần chưa gắn nó thành gắn nó, agent gắn việc. Không mở lại khi series tự sinh lần mới, khi khôi phục một việc từ thùng rác, khi bỏ hoàn thành một việc, khi "Cập nhật mọi lần…" mà các lần vốn đã gắn nó, hay khi Hoàn tác.
 Truy về: NT-MT-02
 
 **FR-MT-09** Mục tiêu Hoàn thành không có nút "+ Thêm việc" và icon lịch ở popup chi tiết; mục ở cột và card của nó không nhận việc thả vào (con trỏ hiện dấu cấm, thả ra không có gì đổi).
@@ -421,7 +422,7 @@ Truy về: NT-MT-01
 
 ### Agent
 
-**FR-MT-37** Agent đọc được mục tiêu: tiêu đề, channel, tuần bắt đầu, trạng thái, việc và tổng thời gian. Agent tạo mục tiêu và gắn việc vào mục tiêu qua thẻ duyệt; trước khi duyệt, dữ liệu không đổi; sau khi duyệt, nhật ký của việc ghi tác nhân agent, và một lần Hoàn tác đưa mọi thứ về như trước. Agent chỉ đánh dấu Hoàn thành hoặc mở lại mục tiêu khi người dùng yêu cầu trong cuộc trò chuyện. Tool: #24.
+**FR-MT-37** Agent đọc được mục tiêu: tiêu đề, channel, tuần bắt đầu, trạng thái, việc và tổng thời gian. Agent tạo, sửa mục tiêu và gắn việc vào mục tiêu, ghi thẳng không cần duyệt; nhật ký của việc ghi tác nhân agent; mục tiêu và việc bị đổi có dòng trong khối Đã thay đổi, hoàn tác được theo FR-AG-31 đến 33. Agent hoàn thành và mở lại mục tiêu qua tool khi người dùng yêu cầu hay đã dặn (lời nhắn của lịch chạy, ghi nhớ); app không chặn thêm. Hoàn thành, mở lại của agent theo đúng FR-MT-06, 07 (thời điểm hoàn thành, Đang thực hiện hay Mới tạo) nhưng không vào lịch sử Ctrl+Z (ADR-0025, #18). Tool: #24.
 Truy về: NT-MT-11
 
 **FR-MT-38** Nhóm Mục tiêu không có phím tắt riêng. Đường bàn phím để gắn việc vào mục tiêu là ⋯ › Đặt mục tiêu ở Chi tiết việc. Tab Tìm kiếm không tìm mục tiêu và không lọc việc theo mục tiêu.

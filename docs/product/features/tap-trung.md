@@ -155,11 +155,11 @@ Timer dừng mà không cần bấm khi:
 - khoá màn hình, kể cả Windows tự khoá;
 - máy ngủ hoặc ngủ đông;
 - thoát app (Thoát ở menu khay), tắt máy, khởi động lại, đăng xuất;
-- app bị tắt đột ngột hay crash: app ghi nhịp "còn chạy" mỗi phút; lần mở sau, lần chạy kết thúc ở nhịp cuối.
+- app bị tắt đột ngột hay crash: app ghi mốc "còn chạy" mỗi phút; lần mở sau, lần chạy kết thúc ở mốc cuối.
 
 Khi tự dừng:
 
-1. Bản ghi kết thúc đúng lúc dừng (hay ở nhịp cuối, nếu crash). Ngưỡng 5 phút vẫn áp.
+1. Bản ghi kết thúc đúng lúc dừng (hay ở mốc cuối, nếu crash). Ngưỡng 5 phút vẫn áp.
 2. Timebox đang diễn ra của việc **bị cắt** ở đó: cuối làm tròn lên bậc 5 phút, không ngắn hơn 5 phút. Timebox đã đặt chưa bắt đầu giữ nguyên. Kế hoạch không đổi (ngoại lệ của FR-VIEC-71, như FR-BL-32).
 3. Widget ẩn.
 4. Mở khoá hay máy thức dậy thì timer **không** tự chạy lại; không có toast hay câu hỏi.
@@ -388,7 +388,7 @@ Truy về: NT-TT-11
 **FR-TT-18** Timer tự dừng khi khoá màn hình (kể cả Windows tự khoá), máy ngủ hoặc ngủ đông, thoát app, tắt máy, khởi động lại hay đăng xuất. Lần chạy kết thúc đúng lúc đó và theo FR-TT-14. Timebox đang diễn ra của việc bị cắt ở đó, cuối làm tròn lên bậc 5 phút, không ngắn hơn 5 phút; timebox đã đặt chưa bắt đầu giữ nguyên; Kế hoạch không đổi. Widget ẩn. Mở khoá hay máy thức dậy thì timer không tự chạy lại, không có toast. Đóng cửa sổ xuống khay không làm timer dừng (ADR-0022).
 Truy về: NT-TT-10
 
-**FR-TT-19** Timer đang chạy thì app ghi nhịp "còn chạy" mỗi phút. App bị tắt đột ngột hay crash thì lần mở sau, timer đã dừng ở nhịp cuối: lần chạy kết thúc ở nhịp cuối, theo FR-TT-14, và timebox đang diễn ra bị cắt như FR-TT-18 (ADR-0022; thay kết quả cũ của TC-XN-17).
+**FR-TT-19** Timer đang chạy thì app ghi mốc "còn chạy" mỗi phút. App bị tắt đột ngột hay crash thì lần mở sau, timer đã dừng ở mốc cuối: lần chạy kết thúc ở mốc cuối, theo FR-TT-14, và timebox đang diễn ra bị cắt như FR-TT-18 (ADR-0022; thay kết quả cũ của TC-XN-17).
 Truy về: NT-TT-10
 
 ### Sửa Thực tế

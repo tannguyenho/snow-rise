@@ -481,7 +481,7 @@ Dropdown Thực tế: chọn một mức là đặt Thực tế thành mức đ�
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | MAU-TRONG, thêm: việc A xếp 08/12, Kế hoạch 1g, chưa có bản ghi thời gian. Đồng hồ: T3 08/12/2026 17:00 |
-| Ghi chú | Số tổng kết lấy Kế hoạch khi việc đã xong mà chưa có bản ghi, tính 0 khi chưa xong (#14): kiểm ở TC-MT-30 và test của #18. Clear bị bỏ ở #17 |
+| Ghi chú | Số tổng kết lấy Kế hoạch khi việc đã xong mà chưa có bản ghi, tính 0 khi chưa xong (#14): kiểm ở TC-MT-30. Clear bị bỏ ở #17 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|

@@ -60,11 +60,12 @@ Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ c
 - **Ở ngày khác hôm nay** có thêm "Quay lại hôm nay"; bấm thì về hôm nay.
 - Header không có số đếm việc hay tổng thời gian.
 - Ngày đang xem quyết định danh sách việc, cột mục tiêu (FR-MT-11) và tab Lịch (mục 3.12).
-- **Rời màn rồi quay lại** (sang màn khác ở thanh trái, rồi về Hôm nay) thì về hôm nay. Mở và đóng popup không tính là rời màn. Thoát màn Tập trung về Hôm nay thì vẫn xem ngày đang xem trước khi mở Tập trung (suy ra, chờ duyệt).
+- **Rời màn rồi quay lại** (sang màn khác ở thanh trái, rồi về Hôm nay) thì về hôm nay. Mở và đóng popup không tính là rời màn.
+- **Thoát màn Tập trung** (Esc hoặc nút thoát) là quay lại màn trước, không phải rời màn rồi vào lại: Hôm nay hiện lại như lúc rời, kể cả ngày đang xem và bộ lọc channel. Quy tắc "về hôm nay" ở trên chỉ áp khi vào lại màn từ thanh điều hướng.
 
 ### 3.3 Bộ lọc channel
 
-- Nằm cạnh header. Chọn được nhiều channel; mỗi channel trong bộ lọc kèm chấm màu như dropdown channel (suy ra, chờ duyệt).
+- Nằm cạnh header. Chọn được nhiều channel; mỗi channel trong bộ lọc kèm chấm màu như dropdown channel (#15 mục 9, FR-VIEC-74).
 - **Chỉ áp cho danh sách việc**, cả hai nhóm và cả việc hiện ké. Không áp cho cột mục tiêu.
 - Đang lọc thì hiện "Đang lọc · Bỏ lọc"; Bỏ lọc bỏ mọi channel đã chọn.
 - Thanh tiến độ và tổng Kế hoạch / Thực tế tính theo việc đang hiện. Lọc ra không việc nào thì danh sách trống và thanh tiến độ ẩn (mục 3.4).
@@ -245,14 +246,14 @@ Mọi FR ở đây là **Bắt buộc**.
 Truy về: NT-HN-10
 
 **FR-HN-02** Body của màn Hôm nay gồm header ở trên, cột mục tiêu bên trái (rộng cố định, không thu gọn, FR-MT-11) và phần ngày. Phần ngày từ trên xuống: thứ và ngày, thanh tiến độ, thanh thêm việc, danh sách (#15).
-Truy về: NT-HN-10
+Truy về: NT-HN-01
 
 ### Header và ngày khác
 
 **FR-HN-03** Header của body có nút ‹ › lùi hoặc tiến một ngày và nhãn ngày đang xem: "Hôm qua", "Hôm nay", "Ngày mai", hoặc ngày dạng `dd/MM` với ngày xa hơn. Bấm nhãn thì mở lịch để chọn một ngày. Ở ngày khác hôm nay, header có thêm "Quay lại hôm nay"; bấm thì về hôm nay. Header không có số đếm việc hay tổng thời gian. Phần ngày ghi thứ (ví dụ "Thứ Ba") rồi ngày `dd/MM` của ngày đang xem (#15).
 Truy về: NT-HN-06
 
-**FR-HN-04** Rời màn Hôm nay sang một màn khác ở thanh trái rồi quay lại thì màn về hôm nay. Mở và đóng popup không làm đổi ngày đang xem. Thoát màn Tập trung về Hôm nay thì vẫn xem ngày đang xem trước khi mở Tập trung (suy ra, chờ duyệt).
+**FR-HN-04** Rời màn Hôm nay sang một màn khác ở thanh trái rồi quay lại thì màn về hôm nay. Mở và đóng popup không làm đổi ngày đang xem. Thoát màn Tập trung (Esc hoặc nút thoát) là quay lại màn trước, không tính là rời màn: Hôm nay hiện lại như lúc rời, kể cả ngày đang xem và bộ lọc channel (#46).
 Truy về: NT-HN-06
 
 **FR-HN-05** Ở ngày đã qua, danh sách gồm mọi việc có ngày dự định là ngày đó, kể cả việc dở, lần bỏ lỡ và việc đã xong; không có việc hiện ké. Việc trong đó xong, bỏ xong, dời và sửa được; Space vẫn xong / bỏ xong được (suy ra, chờ duyệt). `+ Thêm việc` ẩn nhưng tổng Kế hoạch / Thực tế vẫn hiện; phím N không có tác dụng (suy ra, chờ duyệt). Danh sách không nhận việc thả vào: con trỏ hiện dấu cấm, thả ra không có gì đổi (#15).
@@ -268,7 +269,7 @@ Truy về: NT-HN-08
 
 ### Bộ lọc channel
 
-**FR-HN-08** Bộ lọc channel cạnh header chọn được nhiều channel; mỗi channel kèm chấm màu như dropdown channel (suy ra, chờ duyệt). Đang lọc thì danh sách chỉ hiện việc thuộc các channel đã chọn, ở cả hai nhóm và cả việc hiện ké; cột mục tiêu không bị lọc. Đang lọc thì hiện "Đang lọc · Bỏ lọc"; Bỏ lọc bỏ mọi channel đã chọn. Thanh tiến độ và tổng Kế hoạch / Thực tế tính theo việc đang hiện (#15).
+**FR-HN-08** Bộ lọc channel cạnh header chọn được nhiều channel; mỗi channel kèm chấm màu như dropdown channel (FR-VIEC-74). Đang lọc thì danh sách chỉ hiện việc thuộc các channel đã chọn, ở cả hai nhóm và cả việc hiện ké; cột mục tiêu không bị lọc. Đang lọc thì hiện "Đang lọc · Bỏ lọc"; Bỏ lọc bỏ mọi channel đã chọn. Thanh tiến độ và tổng Kế hoạch / Thực tế tính theo việc đang hiện (#15).
 Truy về: NT-HN-07
 
 **FR-HN-09** Bộ lọc không lưu: rời màn (FR-HN-04) hay thoát hẳn app thì mất. Đổi ngày đang xem và ẩn cửa sổ xuống khay thì bộ lọc giữ nguyên. Việc mới thêm khi đang lọc mà không khớp bộ lọc vẫn hiện cho tới khi đổi bộ lọc hoặc rời màn. Kéo hay Alt+↑ ↓ khi đang lọc: việc nằm ngay sau việc đang hiện phía trên chỗ thả, hoặc đầu nhóm nếu không có việc nào phía trên; việc bị ẩn giữ nguyên vị trí. (Ba câu sau: suy ra, chờ duyệt, theo FR-DRIFT-20, 21.)
@@ -336,7 +337,7 @@ Truy về: NT-HN-11
 
 | NT | FR |
 |---|---|
-| NT-HN-01 | FR-HN-12, 14, 17, 18 |
+| NT-HN-01 | FR-HN-02, 12, 14, 17, 18 |
 | NT-HN-02 | FR-HN-13, 15, 16 |
 | NT-HN-03 | FR-HN-19, 20, 21 |
 | NT-HN-04 | FR-HN-10, 11 |
@@ -345,7 +346,7 @@ Truy về: NT-HN-11
 | NT-HN-07 | FR-HN-08, 09 |
 | NT-HN-08 | FR-HN-07 |
 | NT-HN-09 | FR-HN-22, 23 |
-| NT-HN-10 | FR-HN-01, 02 |
+| NT-HN-10 | FR-HN-01 |
 | NT-HN-11 | FR-HN-24, 25 |
 
 ## 7. Điểm suy ra khi viết
@@ -358,7 +359,11 @@ Ba điểm suy ra của #15 đã được xác nhận ở comment bổ sung sau 
 - Bấm ▶, phím F hay nút Bắt đầu trên một việc của ngày khác hôm nay thì việc được xếp vào hôm nay (FR-VIEC-72, FR-HN-21).
 - Màu mặc định của channel mới (FR-VIEC-74).
 
-Hai điểm khác ở mục 13 của #15 đã có câu chốt ở mục 1 và 12 của cùng comment: phím T trên việc hiện ké xếp vào hôm nay; việc ở Drift hiện ké không có ▶.
+Hai điểm khác ở mục 13 của #15 đã có câu chốt ở mục 1 và 12 của cùng comment: phím T trên việc hiện ké xếp vào hôm nay; việc ở Drift hiện ké không có ▶. Bộ lọc channel dùng chấm màu như dropdown đã chốt ở mục 9 của cùng comment (FR-VIEC-74).
+
+### Chốt khi review PR #50
+
+- **Thoát màn Tập trung** là quay lại màn trước: Hôm nay hiện lại như lúc rời, kể cả ngày đang xem và bộ lọc. Không phải ngoại lệ của "rời màn rồi quay lại thì về hôm nay", vì quy tắc đó chỉ áp khi vào lại màn từ thanh điều hướng (FR-HN-04).
 
 ### Chờ duyệt ở #46
 
@@ -367,21 +372,19 @@ Hai điểm khác ở mục 13 của #15 đã có câu chốt ở mục 1 và 12
 1. **↑ ↓ đi xuyên hai nhóm** chưa xong / đã xong (mục 3.13, FR-HN-21).
 2. **D trên việc dở hiện ké** cho việc vào cuối Nháp; trên một lần lặp là Bỏ lần này (mục 3.13, FR-HN-21).
 3. **Space ở ngày đã qua** vẫn xong / bỏ xong được (mục 3.9, FR-HN-05, 21).
-4. **Bộ lọc channel dùng chấm màu** như dropdown channel (mục 3.3, FR-HN-08).
-5. **"Quản lý channel" trong cửa sổ Thêm việc nhanh:** đóng cửa sổ, nội dung đang viết bị xoá, mở cửa sổ app ở Cài đặt › Channel; không có đường quay lại cửa sổ nhanh. Ghi ở [`viec.md`](viec.md) mục 3.2 và FR-VIEC-61, vì thuộc popup Thêm việc.
+4. **"Quản lý channel" trong cửa sổ Thêm việc nhanh:** đóng cửa sổ, nội dung đang viết bị xoá, mở cửa sổ app ở Cài đặt › Channel; không có đường quay lại cửa sổ nhanh. Ghi ở [`viec.md`](viec.md) mục 3.2 và FR-VIEC-61, vì thuộc popup Thêm việc.
 
 Điểm phát sinh khi viết file này:
 
-6. **Thứ tự giữa các việc hiện ké:** "cũ" theo ngày dự định với việc dở, theo ngày của hạn chót với việc tới hạn không phải việc dở; bằng nhau thì việc tạo trước ở trên (FR-HN-14).
-7. **Việc của hôm nay kéo lên trên việc hiện ké được** và giữ chỗ đó; việc vừa bắt đầu hiện ké thì vào đầu nhóm (FR-HN-20).
-8. **Sửa Kế hoạch hay Thực tế chỉ xếp ngầm khi sửa từ danh sách hôm nay.** Sửa cùng việc dở từ Bảng (ở cột ngày cũ của nó), Tìm kiếm hay popup chi tiết mục tiêu thì ngày dự định không đổi (FR-HN-15). Không có giới hạn này thì sửa Kế hoạch một việc dở ở cột Thứ Hai trên Bảng sẽ kéo nó sang hôm nay.
-9. **Một lần Ctrl+Z** hoàn tác cả xếp ngầm lẫn giá trị vừa sửa (FR-HN-15).
-10. **Phím N ở ngày đã qua** không có tác dụng, như nút `+ Thêm việc` bị ẩn (FR-HN-05).
-11. **Ngày đã qua và ngày tương lai kéo đổi chỗ được** và Alt+↑ ↓ được (FR-HN-20).
-12. **Bộ lọc channel** giữ khi đổi ngày đang xem và khi ẩn xuống khay; việc mới không khớp vẫn hiện; kéo khi đang lọc theo FR-DRIFT-21 (FR-HN-09).
-13. **Thoát Tập trung về Hôm nay** thì giữ ngày đang xem trước đó (FR-HN-04).
-14. **Lần bỏ lỡ có hạn chót đã qua** cũng không hiện ké (FR-HN-12).
-15. **Tab Lịch ở ngày đã qua** không nhận việc thả vào (FR-HN-24).
-16. **Menu `Hiện lịch`** mặc định bật mọi mục (FR-HN-25).
-17. **Qua mốc đầu ngày khi đang xem ngày mai:** ngày đó trở thành hôm nay, màn hiện danh sách hôm nay kèm việc hiện ké (FR-HN-07).
-18. **Thanh tiến độ đếm theo số việc**, không theo thời lượng (FR-HN-10). #15 nói "mỗi lần xong một việc thì phần xanh lá đầy lên" và "mẫu số là mọi việc đang hiện".
+5. **Thứ tự giữa các việc hiện ké:** "cũ" theo ngày dự định với việc dở, theo ngày của hạn chót với việc tới hạn không phải việc dở; bằng nhau thì việc tạo trước ở trên (FR-HN-14).
+6. **Việc của hôm nay kéo lên trên việc hiện ké được** và giữ chỗ đó; việc vừa bắt đầu hiện ké thì vào đầu nhóm (FR-HN-20).
+7. **Sửa Kế hoạch hay Thực tế chỉ xếp ngầm khi sửa từ danh sách hôm nay.** Sửa cùng việc dở từ Bảng (ở cột ngày cũ của nó), Tìm kiếm hay popup chi tiết mục tiêu thì ngày dự định không đổi (FR-HN-15). Không có giới hạn này thì sửa Kế hoạch một việc dở ở cột Thứ Hai trên Bảng sẽ kéo nó sang hôm nay.
+8. **Một lần Ctrl+Z** hoàn tác cả xếp ngầm lẫn giá trị vừa sửa (FR-HN-15).
+9. **Phím N ở ngày đã qua** không có tác dụng, như nút `+ Thêm việc` bị ẩn (FR-HN-05).
+10. **Ngày đã qua và ngày tương lai kéo đổi chỗ được** và Alt+↑ ↓ được (FR-HN-20).
+11. **Bộ lọc channel** giữ khi đổi ngày đang xem và khi ẩn xuống khay; việc mới không khớp vẫn hiện; kéo khi đang lọc theo FR-DRIFT-21 (FR-HN-09).
+12. **Lần bỏ lỡ có hạn chót đã qua** cũng không hiện ké (FR-HN-12).
+13. **Tab Lịch ở ngày đã qua** không nhận việc thả vào (FR-HN-24).
+14. **Menu `Hiện lịch`** mặc định bật mọi mục (FR-HN-25).
+15. **Qua mốc đầu ngày khi đang xem ngày mai:** ngày đó trở thành hôm nay, màn hiện danh sách hôm nay kèm việc hiện ké (FR-HN-07).
+16. **Thanh tiến độ đếm theo số việc**, không theo thời lượng (FR-HN-10). #15 nói "mỗi lần xong một việc thì phần xanh lá đầy lên" và "mẫu số là mọi việc đang hiện".

@@ -104,7 +104,7 @@ Dòng không ghi mức là **bắt buộc**.
 - Lọc theo channel và Priority. Không có số đếm việc, không giới hạn số việc.
 - Ghi nhanh vào Drift: cửa sổ Thêm việc nhanh có ngày mặc định là Drift (#12).
 - Việc dở bị hoãn hết ngày thứ 4 trong lịch làm việc thì tự trôi vào Nháp, không có thông báo, không có nhãn "Dời n ngày". Không áp dụng cho việc quá hạn và instance.
-- Việc ở Drift chưa xong có hạn chót hôm nay hoặc đã qua thì hiện ké trong danh sách hôm nay, giữ nhãn "Lưu trữ · <ngăn>" ([ADR-0015](../adr/0015-viec-do-va-viec-toi-han-hien-ke-trong-danh-sach-hom-nay.md)).
+- Việc ở Drift chưa xong có hạn chót hôm nay hoặc đã qua thì hiện ké trong danh sách hôm nay ([`features/hom-nay.md`](features/hom-nay.md)).
 - Việc trong Drift không có nút Bắt đầu và ô Thực tế (#13).
 - Drift không bao giờ tự xoá việc.
 

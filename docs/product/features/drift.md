@@ -126,12 +126,12 @@ Việc vào **Nháp**, trừ khi người dùng tự chọn ngăn.
 
 - Kéo vào tab Hôm nay hoặc tab Lịch ở màn Lưu trữ (mục 3.2).
 - Kéo từ tab Lưu trữ vào vùng chính của Hôm nay, Bảng, Lịch (mục 3.3).
-- Phím T: vào hôm nay, cuối nhóm chưa xong; trên một việc đang hiện ké ở danh sách hôm nay thì việc giữ nguyên vị trí (#15).
+- Phím T: vào hôm nay, cuối nhóm chưa xong. Trên một việc đang hiện ké ở danh sách hôm nay: [`hom-nay.md`](hom-nay.md) mục 3.6.
 - Việc ở Drift đang hiện ké trong danh sách hôm nay được xếp ngầm vào hôm nay khi người dùng làm việc với nó trên danh sách: [`hom-nay.md`](hom-nay.md) mục 3.6, FR-HN-15.
 - Chip Ngày trong Chi tiết việc, hoặc icon lịch trên dòng việc (#15): chọn một ngày.
 - Bấm ô xong: việc Hoàn thành, ngày dự định thành hôm nay (#7, FR-VIEC-18).
 
-Rời Drift thì việc mất ngăn, thời điểm vào ngăn và thời điểm Keep. Kéo sang một ngày và phím T có toast Hoàn tác; xong và xếp ngầm việc hiện ké không có toast, Ctrl+Z hoàn tác được (viec.md mục 3.10). Nhật ký ghi ra khỏi Drift (viec.md mục 3.11).
+Rời Drift thì việc mất ngăn, thời điểm vào ngăn và thời điểm Keep. Kéo sang một ngày và phím T có toast Hoàn tác; xong không có toast, Ctrl+Z hoàn tác được (viec.md mục 3.10). Xếp ngầm việc hiện ké: [`hom-nay.md`](hom-nay.md) mục 3.6. Nhật ký ghi ra khỏi Drift (viec.md mục 3.11).
 
 ### 3.8 Lọc
 

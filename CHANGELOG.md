@@ -4,8 +4,8 @@ Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi c
 
 ## 2026-12-04 · Tài liệu nhóm Hôm nay (#46)
 
-- Thêm `docs/product/features/hom-nay.md`: flow, 11 dòng checklist `NT-HN`, 25 FR `FR-HN`, đều Bắt buộc. Mục 7 liệt kê 18 điểm suy ra chờ duyệt.
-- Thêm `docs/product/tests/hom-nay.md`: 29 test case `TC-HN`, bảng truy vết; mỗi FR có ít nhất một test case Dạng Chính.
+- Thêm `docs/product/features/hom-nay.md`: flow, 11 dòng checklist `NT-HN`, 25 FR `FR-HN`, đều Bắt buộc. Mục 7 liệt kê 16 điểm suy ra chờ duyệt.
+- Thêm `docs/product/tests/hom-nay.md`: 37 test case `TC-HN`, bảng truy vết; mỗi FR có ít nhất một test case Dạng Chính.
 - Quy tắc hiện ké gom về `hom-nay.md`: FR-VIEC-75 chuyển thành FR-HN-15, 16; phần hiện ké của FR-DRIFT-17, 25 và TC-VIEC-79 chuyển sang; glossary, PRD, `viec.md`, `drift.md` chỉ còn dòng trỏ tới.
 - `tests/xuyen-nhom.md` thay "chờ #46" bằng mã FR-HN.
 

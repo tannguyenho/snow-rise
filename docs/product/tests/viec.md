@@ -1559,4 +1559,4 @@ Chuyển sang TC-HN-07 ở [`hom-nay.md`](hom-nay.md), cùng FR-VIEC-75 sang FR-
 | FR-VIEC-72 | TC-VIEC-76, TC-VIEC-78 |
 | FR-VIEC-73 | TC-VIEC-78 |
 | FR-VIEC-74 | TC-VIEC-75 |
-| FR-VIEC-75 | (bỏ, chuyển sang FR-HN-15) |
+| FR-VIEC-75 | (bỏ, chuyển sang FR-HN-15 và FR-HN-16) |

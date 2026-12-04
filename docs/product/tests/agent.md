@@ -1,6 +1,6 @@
 # Test case nhóm Agent
 
-Cập nhật: 05/12/2026 · Trạng thái: bản nháp, chờ duyệt điểm suy ra (#62)
+Cập nhật: 05/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#62)
 
 Test case cho [`features/agent.md`](../features/agent.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Nguồn quyết định: #18, [ADR-0023](../../adr/0023-bo-ba-nhip-o-1-0-agent-la-khung-tro-chuyen.md), [ADR-0024](../../adr/0024-moi-truong-agent-chi-mcp-snow-rise.md), [ADR-0025](../../adr/0025-agent-ghi-thang-hoan-tac-bang-khoi-da-thay-doi.md), [ADR-0026](../../adr/0026-lich-chay-va-ghi-nho-cua-agent.md).
 

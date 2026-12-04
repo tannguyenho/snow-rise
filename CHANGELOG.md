@@ -4,7 +4,7 @@ Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi c
 
 ## 2026-12-05 · Features và test case nhóm Agent (#62)
 
-- `features/agent.md`: 53 FR `FR-AG` (FR-AG-12 gõ `/` là Nên có), 15 dòng nghiệm thu, 49 điểm suy ra chờ duyệt ở #62 (10 từ comment kết quả #18, 39 phát sinh khi viết). `tests/agent.md`: 53 test case `TC-AG`, chạy bằng agent giả (TEST-03).
+- `features/agent.md`: 53 FR `FR-AG` (FR-AG-12 gõ `/` là Nên có), 15 dòng nghiệm thu, 49 điểm suy ra, đã duyệt theo đề xuất ở #62 (10 từ comment kết quả #18, 39 phát sinh khi viết). `tests/agent.md`: 53 test case `TC-AG`, chạy bằng agent giả (TEST-03).
 - Quét theo #18: `drift.md` mục 3.11 thành "Agent dọn Drift" (FR-DRIFT-29 bỏ, FR-DRIFT-30 đến 33 viết lại: agent ghi thẳng, app tính việc đến lượt hỏi Keep / Let go), `muc-tieu.md` (mục 3.13, NT-MT-11, FR-MT-06, 08, 37), `viec.md` (thay đổi của agent không vào Ctrl+Z), `hom-nay.md`, `bang-va-lich.md`; "nhịp còn chạy" của timer đổi thành "mốc còn chạy" (`tap-trung.md`, SRS). Test: TC-DRIFT-36 bỏ, TC-DRIFT-37 đến 41, TC-MT-40, TC-SRS-22, 23 (PRIV-02 với lịch chạy), TC-XN-02 đến 07 (TC-XN-07 bỏ), 10, 11; `tests/khuon.md` mục 10 (agent giả không còn thẻ). Review độc lập: 18 phát hiện, cả 18 đã sửa; 4 điểm cần chọn (thứ tự hàng chờ giữa các cuộc, câu hỏi làm hàng chờ tạm ngưng, công tắc tắt mọi lịch chạy, FR-DRIFT-29/30) đã duyệt theo đề xuất.
 - SRS: bỏ khoá bản ghi theo ngày, tuần ở CLD-09. Glossary, mục Đã bỏ: "Nhịp", "Morning Rise", "Snow Path", "Weekly Settle", "Let it snow", "Thẻ duyệt", "Duyệt thẻ", "Mốc đời sống", "Bản ghi theo ngày", "Bản ghi theo tuần". CONTEXT giữ ba nhịp làm ý tưởng sau 1.0, ghi rõ là đã bỏ.
 

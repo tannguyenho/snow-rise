@@ -2,6 +2,11 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-04 · graphify chỉ tự chạy khi merge PR vào main
+
+- `graphify-sync.py` chỉ cập nhật đồ thị khi pull `main` mang về ít nhất một PR đã merge (commit `Merge pull request #N` hoặc squash `(#N)` trên nhánh chính). Pull không có PR, commit, checkout nhánh khác thì không chạy.
+- Bỏ hook Claude Code `graphify hook-guard`: không còn chạy mỗi lần agent đọc hay tìm file.
+
 ## 2026-12-04 · Đồ thị tri thức graphify cho agent
 
 - Cài graphify: skill `/graphify`, hook Claude Code nhắc hỏi đồ thị trước khi grep hay đọc file, rule trong `CLAUDE.md`. Đồ thị nằm ở `graphify-out/`, không đưa vào git; mỗi máy tự dựng.

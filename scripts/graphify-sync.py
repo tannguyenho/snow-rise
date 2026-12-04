@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Tự cập nhật đồ thị graphify (graphify-out/) sau khi pull nhánh main.
+"""Tự cập nhật đồ thị graphify (graphify-out/) khi có PR vừa merge vào main.
 
-Git hook post-merge và post-rewrite gọi script này. Script so sánh ORIG_HEAD với HEAD:
+Git hook post-merge và post-rewrite gọi script này sau khi pull main. Chỉ chạy khi các commit
+mới kéo về có ít nhất một PR đã merge (commit "Merge pull request #N" hoặc squash "... (#N)"
+trên nhánh chính); pull không mang PR nào thì bỏ qua. Script so sánh ORIG_HEAD với HEAD:
 - có tài liệu đổi (.md, .txt, .pdf, ảnh…): chạy nền `claude -p "/graphify --update"`,
   agent đọc lại đúng các file đã đổi (tốn token, có trần chi phí);
 - chỉ code đổi: chạy nền `graphify update .` (đọc AST, không tốn token);
@@ -21,6 +23,7 @@ Biến môi trường:
 """
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -40,7 +43,7 @@ DOC_SUFFIXES = {'.md', '.mdx', '.txt', '.rst', '.pdf', '.png', '.jpg', '.jpeg', 
 
 PROMPT = """/graphify --update
 
-Bối cảnh: lượt này chạy tự động, không giao diện, từ git hook sau khi pull nhánh main. Không có ai trả lời.
+Bối cảnh: lượt này chạy tự động, không giao diện, từ git hook sau khi PR được merge vào main. Không có ai trả lời.
 - Không hỏi lại, không dừng chờ xác nhận. Gặp cảnh báo kích thước corpus thì vẫn chạy trên toàn repo.
 - Không commit, không push, không sửa file nào ngoài graphify-out/.
 - Dặn thêm mỗi agent con đọc tài liệu: node đại diện cho một file có ID <stem>_doc (file trong docs/adr/ thì <stem>_adr), với stem là đường dẫn tương đối bỏ đuôi, ký tự không phải chữ/số thành "_" (vd. docs/product/SRS.md -> docs_product_srs_doc). Khi file đang đọc nhắc tới file khác hay một ADR, trỏ cạnh thẳng tới ID đó, không tạo node bản sao.
@@ -67,6 +70,17 @@ def changed_files(base: str) -> list[str]:
         return []
     files = git('diff', '--name-only', base, 'HEAD').splitlines()
     return [f for f in files if f and not f.startswith(f'{OUT.as_posix()}/')]
+
+
+MERGED_PR = re.compile(r'^Merge pull request #\d+|\(#\d+\)$')
+
+
+def merged_prs(base: str) -> list[str]:
+    """Commit trên nhánh chính (first-parent) từ base tới HEAD là một PR đã merge."""
+    if not base:
+        return []
+    subjects = git('log', '--first-parent', '--format=%s', f'{base}..HEAD').splitlines()
+    return [s for s in subjects if MERGED_PR.search(s.strip())]
 
 
 def should_run() -> str | None:
@@ -102,6 +116,8 @@ def launch(base: str) -> int:
         return 0
     # Chốt rev thành mã commit ngay: tiến trình nền chạy sau, lúc đó ORIG_HEAD có thể đã đổi.
     base = git('rev-parse', '--verify', '--quiet', f'{base}^{{commit}}') or base
+    if not merged_prs(base):
+        return 0
     files = changed_files(base)
     if not files:
         return 0
@@ -116,7 +132,7 @@ def launch(base: str) -> int:
             subprocess.Popen(cmd, creationflags=flags, **kw)
     else:
         subprocess.Popen(cmd, start_new_session=True, **kw)
-    print(f'[graphify-sync] {len(files)} file đổi trên main - đang cập nhật đồ thị ở nền (log: {LOG.as_posix()})')
+    print(f'[graphify-sync] PR vừa merge, {len(files)} file đổi trên main - đang cập nhật đồ thị ở nền (log: {LOG.as_posix()})')
     return 0
 
 

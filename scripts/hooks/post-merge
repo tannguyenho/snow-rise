@@ -1,5 +1,5 @@
 #!/bin/sh
-# Post-merge: sau khi pull/merge vào main, cập nhật đồ thị graphify ở nền.
+# Post-merge: sau khi pull/merge vào main, cập nhật đồ thị graphify ở nền nếu có PR vừa merge.
 # Gọi scripts/graphify-sync.py; chi tiết và biến môi trường xem đầu file đó.
 # Bật một lần cho mỗi bản clone: git config core.hooksPath scripts/hooks
 # Bỏ qua một lần: GRAPHIFY_SKIP_HOOK=1 git pull

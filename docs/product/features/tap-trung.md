@@ -56,7 +56,7 @@ Màn Tập trung nằm trong cửa sổ app, không chuyển sang toàn màn hì
 **Vào bằng ▶ (chạy timer):**
 
 1. Người dùng bấm ▶ hay phím F trên một dòng việc, ▶ trên một subtask (màn Tập trung hay Chi tiết việc), hoặc Bắt đầu trong Chi tiết việc.
-2. Timer chạy cho dòng đó (mục 3.6). Việc hiện ké hay việc của ngày khác được xếp vào hôm nay trước (FR-VIEC-72). Timebox theo FR-BL-31, cả khi bấm ▶ trên subtask (điểm 37).
+2. Timer chạy cho dòng đó (mục 3.6). Việc hiện ké hay việc của ngày khác được xếp vào hôm nay trước (FR-VIEC-72). Timebox theo FR-BL-31, cả khi bấm ▶ trên subtask (điểm 37, đã quyết ở #58).
 3. Popup đang mở đóng lại; màn Tập trung mở với việc đó, con trỏ ở dòng đang chạy.
 
 **Vào từ thanh trái hay Ctrl+4 (không chạy timer):**
@@ -111,7 +111,7 @@ Theo ADR-0021. Dưới hàng việc là danh sách subtask:
 ### 3.5 Xong và dòng kế tiếp
 
 - **Xong một subtask** (ô xong, Ctrl+Enter, Xong trên widget): subtask đang chạy thì timer dừng và lưu bản ghi. Con trỏ sang subtask chưa xong kế tiếp phía dưới; không còn thì về hàng việc, không quay lên subtask phía trên (điểm 42). Timer không tự chạy.
-- **Xong việc:** timer của việc (nếu đang chạy) dừng và lưu bản ghi; timebox theo FR-BL-32. Theo FR-VIEC-53 thì không có toast, Ctrl+Z hoàn tác được; comment #17 ghi "có toast Hoàn tác như cũ", chờ duyệt (điểm 36). Màn sang việc chưa xong kế tiếp của danh sách hôm nay, theo quy tắc chọn ở mục 3.1: việc chưa xong đầu tiên đứng sau việc vừa xong; không có thì việc chưa xong đầu tiên của danh sách; không còn việc nào thì một dòng "🎉 Hoàn thành mọi công việc" (điểm 15). Timer không tự chạy.
+- **Xong việc:** timer của việc (nếu đang chạy) dừng và lưu bản ghi; timebox theo FR-BL-32. Không có toast, Ctrl+Z hoàn tác được, như FR-VIEC-53 (điểm 36, đã quyết ở #58). Màn sang việc chưa xong kế tiếp của danh sách hôm nay, theo quy tắc chọn ở mục 3.1: việc chưa xong đầu tiên đứng sau việc vừa xong; không có thì việc chưa xong đầu tiên của danh sách; không còn việc nào thì một dòng "🎉 Hoàn thành mọi công việc" (điểm 15). Timer không tự chạy.
 - Ctrl+Z lần xong việc thì việc chưa xong lại; màn vẫn ở việc đang hiện, không quay lại (điểm 16).
 - Xong việc hay subtask không tự xong cái kia (glossary **Subtask**).
 - Lần chạy kết thúc bằng xong việc hay xong subtask được lưu dù ngắn hơn 5 phút (mục 3.8).
@@ -145,7 +145,7 @@ Theo ADR-0022.
 - **Ngưỡng 5 phút:** lần chạy dưới 5 phút không thành bản ghi, trừ khi kết thúc bằng xong việc hay xong subtask. Ngưỡng áp cho từng lần chạy, kể cả khi đổi giữa việc và subtask của nó: chạy việc 3 phút rồi bấm ▶ ở subtask thì 3 phút đó không được lưu (điểm 4 của #17).
 - **Qua 00:00:** lần chạy qua 00:00 lưu thành hai bản ghi của cùng việc và cùng subtask, mỗi ngày một bản (ví dụ 23:30–00:00 và 00:00–00:30). Ngưỡng 5 phút xét trên cả lần chạy, trước khi tách: hai mảnh ngắn hơn 5 phút vẫn được lưu (điểm 20). Không tạo việc mới. Timebox qua 00:00 vẫn là một khối (FR-BL-23).
 - **Ngày làm việc** của bản ghi lưu lúc tạo, không tính lại khi đổi timezone (SRS mục 2.3).
-- **Gộp:** hai bản ghi của cùng việc và cùng subtask (hay cùng ở mức việc) chồng giờ thì gộp làm một. Khác subtask mà chồng giờ thì bản ghi vừa thao tác giữ nguyên, bản ghi kia bị cắt phần chồng; bị cắt hết thì bản ghi đó bị xoá (điểm 21, khác câu nguồn, chờ duyệt).
+- **Gộp:** hai bản ghi của cùng việc và cùng subtask (hay cùng ở mức việc) chồng giờ thì gộp làm một. Khác subtask mà chồng giờ thì bản ghi vừa thao tác giữ nguyên, bản ghi kia bị cắt phần chồng; bị cắt hết thì bản ghi đó bị xoá (điểm 21, đã quyết ở #58).
 - **Nhật ký:** thêm, sửa, xoá bản ghi ghi vào nhật ký hoạt động của việc. Bản ghi tạo từ timer ghi với tác nhân người dùng; bản ghi kết thúc do tự dừng ghi với tác nhân hệ thống (điểm 8 của #17). Chi tiết việc không có mục Bản ghi riêng.
 
 ### 3.9 Tự dừng
@@ -187,7 +187,7 @@ Sửa bản ghi…
 - **Các mức 5p–8g** như dropdown Kế hoạch. Mức nhỏ hơn hoặc bằng Thực tế hiện tại bị mờ, không chọn được.
 - **Chọn một mức là đặt thành mức đó:** app thêm một bản ghi nhập tay bằng phần chênh (mức đã chọn trừ Thực tế hiện tại), gắn subtask nếu là dropdown của subtask.
   - Bản ghi kết thúc lúc bây giờ; việc ở ngày đã qua thì kết thúc 23:59 của ngày dự định. Việc ở ngày tương lai thì bản ghi ở hôm nay.
-  - Chồng bản ghi khác của việc thì bản ghi mới lùi về trước, kết thúc ở đầu bản ghi chồng, cho tới khi không chồng; không lùi qua 00:00 của ngày đó (điểm 22, khác câu nguồn, chờ duyệt). Lùi tới 00:00 mà vẫn không đủ chỗ thì làm gì: chưa quyết (điểm 22).
+  - Chồng bản ghi khác của việc thì bản ghi mới lùi về trước, kết thúc ở đầu bản ghi chồng, cho tới khi không chồng; không lùi qua 00:00 của ngày đó (điểm 22, đã quyết ở #58). Lùi tới 00:00 mà vẫn không đủ chỗ thì làm gì: còn mở (điểm 22).
   - Timer của việc đang chạy thì lần chạy dừng và lưu trước, phần chênh tính sau đó (điểm 23).
 - **Không còn Clear** và không còn quy tắc "thay mọi bản ghi nhập tay" (#17 thay FR-VIEC-26 cũ). Muốn giảm Thực tế thì sửa hay xoá bản ghi trong popup.
 - **3 bản ghi gần nhất** của việc (hay của subtask): ngày, giờ bắt đầu–kết thúc, thời lượng. Bấm một bản ghi thì mở popup Thời gian thực tế, lịch bên phải ở ngày của bản ghi đó (điểm 24). Chưa có bản ghi thì phần này ẩn.
@@ -352,7 +352,7 @@ Truy về: NT-TT-04
 
 ### Xong
 
-**FR-TT-09** Xong một subtask (ô xong, Ctrl+Enter, Xong trên widget) thì timer đang chạy cho subtask đó dừng và lưu bản ghi; con trỏ sang subtask chưa xong kế tiếp phía dưới, không còn thì về hàng việc. Xong việc thì timer của việc dừng và lưu bản ghi, Ctrl+Z hoàn tác được (FR-VIEC-54; có toast hay không: điểm 36), và màn sang việc chưa xong đầu tiên đứng sau nó trong danh sách hôm nay (bỏ qua việc ở Drift); không có thì việc chưa xong đầu tiên của danh sách; không còn việc nào thì một dòng "🎉 Hoàn thành mọi công việc". Hoàn tác lần xong thì màn không quay lại. Không lần nào timer tự chạy (#17).
+**FR-TT-09** Xong một subtask (ô xong, Ctrl+Enter, Xong trên widget) thì timer đang chạy cho subtask đó dừng và lưu bản ghi; con trỏ sang subtask chưa xong kế tiếp phía dưới, không còn thì về hàng việc. Xong việc thì timer của việc dừng và lưu bản ghi, không có toast, Ctrl+Z hoàn tác được (FR-VIEC-53, 54; điểm 36), và màn sang việc chưa xong đầu tiên đứng sau nó trong danh sách hôm nay (bỏ qua việc ở Drift); không có thì việc chưa xong đầu tiên của danh sách; không còn việc nào thì một dòng "🎉 Hoàn thành mọi công việc". Hoàn tác lần xong thì màn không quay lại. Không lần nào timer tự chạy (#17).
 Truy về: NT-TT-06
 
 ### Timer
@@ -466,12 +466,14 @@ Truy về: NT-TT-14
 
 Chờ người dùng duyệt ở #58.
 
-**Bốn điểm khác câu nguồn, cần người dùng quyết trước** (review độc lập ở #58):
+**Bốn điểm khác câu chữ của #17, đã quyết 05/12/2026 ở #58:** giữ như đề xuất.
 
-- Điểm 21: #17 ghi "bản ghi chồng giờ của cùng việc tự gộp" (SRS mục 2.2 cũng vậy), file này chỉ gộp khi cùng subtask.
-- Điểm 22: #17 ghi bản ghi phần chênh "kết thúc lúc bây giờ", file này lùi về trước khi chồng.
-- Điểm 36: #17 ghi xong việc "có toast Hoàn tác như cũ", file này theo FR-VIEC-53 (không toast).
-- Điểm 37: #17 ghi "▶ subtask là timer của việc … timebox không đổi", file này hiểu câu đó cho lúc đổi dòng; ▶ subtask khi chưa có timer vẫn đặt timebox theo FR-BL-31.
+- Điểm 21: chỉ gộp khi cùng subtask (hay cùng ở mức việc); thay câu "bản ghi chồng giờ của cùng việc tự gộp" của #17.
+- Điểm 22: bản ghi phần chênh lùi về trước khi chồng; thay "kết thúc lúc bây giờ" của #17 cho trường hợp đó. Trường hợp lùi tới 00:00 vẫn không đủ chỗ: còn mở.
+- Điểm 36: xong việc ở màn Tập trung không có toast, như FR-VIEC-53; thay "có toast Hoàn tác như cũ" của #17.
+- Điểm 37: ▶ subtask khi chưa có timer đặt timebox theo FR-BL-31; "timebox không đổi" của #17 chỉ áp khi đổi dòng.
+
+Các điểm còn lại dưới đây vẫn chờ duyệt.
 
 ### Từ comment kết quả của #17
 

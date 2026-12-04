@@ -182,7 +182,7 @@ Ghi chú: bước 8 theo điểm 13.
 | 4 | Đồng hồ tới 09:30. Bấm ▶ ở hàng việc. Đồng hồ tới 09:33. Ctrl+Enter | A Hoàn thành. Bản ghi 09:30–09:33 ở mức việc được lưu dù ngắn hơn 5 phút. Không có toast. Màn hiện B, timer không chạy |
 | 5 | Ctrl+Z | A chưa xong lại; màn vẫn hiện B |
 
-Ghi chú: bước 2 theo điểm 40, 42; bước 4: điểm 36 (không toast, chờ duyệt). Bước 5: điểm 16.
+Ghi chú: bước 2 theo điểm 40, 42; bước 4: điểm 36 (không toast, đã quyết ở #58). Bước 5: điểm 16.
 
 #### TC-TT-09 · Xong việc cuối danh sách thì về đầu; hết việc thì một dòng
 

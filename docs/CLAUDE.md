@@ -15,6 +15,7 @@ Tài liệu và quyết định của cả dự án.
 | `agents/issue-tracker.md` | Cách thao tác GitHub Issues qua `gh` | Tạo, đọc, gắn label, đóng issue |
 | `agents/triage-labels.md` | Năm vai trò triage và label tương ứng; label `subframe` cho task design | Gắn label triage; tạo task design |
 | `agents/domain.md` | Cách agent đọc glossary và ADR | Trước khi khảo sát codebase hoặc viết về domain |
+| `agents/review-tai-lieu.md` | Chỗ cần phán đoán khi review tài liệu sản phẩm: đối chiếu nguồn, một hành vi một kết quả, tính lại số; cách nhận phát hiện review | Review hay tự soát thay đổi trong `product/`; nhận phát hiện của reviewer |
 
 Sửa xong tài liệu trong `product/` thì chạy `python scripts/check-docs.py`; hook pre-commit và CI cũng chạy nó.
 

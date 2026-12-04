@@ -1,0 +1,2 @@
+# Mọi file văn bản lưu LF, cả trong repo lẫn trên máy (ghi đè core.autocrlf).
+* text=auto eol=lf

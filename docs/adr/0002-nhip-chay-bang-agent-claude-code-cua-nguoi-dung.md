@@ -6,11 +6,11 @@ Morning Rise, Snow Path và Weekly Settle không có màn riêng trong app 1.0. 
 
 - **Mỗi nhịp là một luồng màn hình trong app, agent chỉ hỗ trợ** (cách Sunsama làm): bị loại vì phải làm hai lần cùng một nhịp, và phần cá nhân hoá nằm ở agent.
 - **App gọi API Anthropic bằng API key của nhà phát triển**: bị loại vì phải dựng server và trả chi phí mô hình, trái ADR-0001.
-- **Người dùng nhập API key của họ**: giữ làm phương án dự phòng nếu Anthropic không cho dùng gói thuê bao.
+- **Người dùng nhập API key của họ**: từng giữ làm phương án dự phòng nếu Anthropic không cho dùng gói thuê bao. Không cần nữa vì Anthropic đã đồng ý (xem Điều khoản).
 
 ## Hệ quả
 
-- **Điều khoản:** trang legal của Claude Code cấm bên thứ ba "route requests through Free, Pro, Max, or Ultra plan credentials on behalf of their users", nhưng cho phép người dùng tự đăng nhập bản Claude Code gốc. App chỉ gọi bản gốc mà người dùng đã đăng nhập, không giữ hay chuyển token, không dùng chữ "Claude Code" trong tên sản phẩm. Phải hỏi Anthropic bằng văn bản trước khi phát hành.
+- **Điều khoản:** trang legal của Claude Code cấm bên thứ ba "route requests through Free, Pro, Max, or Ultra plan credentials on behalf of their users", nhưng cho phép người dùng tự đăng nhập bản Claude Code gốc. App chỉ gọi bản gốc mà người dùng đã đăng nhập, không giữ hay chuyển token, không dùng chữ "Claude Code" trong tên sản phẩm. Đã hỏi Anthropic và được trả lời là app dùng cách này thoải mái (04/12/2026, nguồn: issue #26).
 - **Cách gọi:** app chạy `claude -p` với `--output-format stream-json` và truyền MCP qua `--mcp-config` cho từng lần chạy, không ghi vào cấu hình Claude Code của người dùng. Quota (khung 5 giờ, 7 ngày), context window, skills và plugin đọc từ luồng stream-json. Các trường này có thật trên bản 2.1.325 nhưng chưa có trong tài liệu chính thức, nên có thể đổi mà không báo trước.
 - **Test** chỉ kiểm tra phần của app (tool được gọi đúng, chưa duyệt thì không đổi dữ liệu, thẻ hiện đúng, Hoàn tác chạy), không kiểm tra câu chữ của mô hình.
 

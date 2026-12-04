@@ -1,6 +1,6 @@
 # Nhóm Mục tiêu
 
-Cập nhật: 04/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#39), sửa theo #15, sửa theo #16 (#51)
+Cập nhật: 05/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#39), sửa theo #15, sửa theo #16 (#51), sửa theo #17 (#58)
 
 Flow, checklist nghiệm thu và FR của nhóm Mục tiêu. Nguồn là kết quả grilling ở #14, [ADR-0004](../../adr/0004-muc-tieu-hoan-thanh-bang-tay-theo-tuan.md) và [ADR-0005](../../adr/0005-popup-viec-va-muc-tieu-thay-cho-nhau.md). Ranh giới ngày và quy tắc thả vào ngày đã qua sửa theo #16 ([ADR-0017](../../adr/0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md), [ADR-0019](../../adr/0019-ngay-da-qua-nhan-tha-de-log-viec-thanh-hoan-thanh.md), [`bang-va-lich.md`](bang-va-lich.md)). Mô hình dữ liệu và ràng buộc chung nằm ở [`SRS.md`](../SRS.md); mâu thuẫn thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md): Mục tiêu, Tuần bắt đầu, Thời gian thực tế, Tuần. Test case: [`tests/muc-tieu.md`](../tests/muc-tieu.md).
 
@@ -18,7 +18,7 @@ Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ c
 | Nội dung, vị trí và kích thước cột mục tiêu ở Hôm nay | Phần còn lại của màn Hôm nay: [`hom-nay.md`](hom-nay.md) |
 | Tab Mục tiêu theo tuần, card mục tiêu | Quy tắc thả việc vào vùng chính của Bảng, Lịch (FR-BL-09, FR-BL-24, FR-BL-37) và vào ngày đã qua (FR-BL-12): [`bang-va-lich.md`](bang-va-lich.md) |
 | Popup Thêm mục tiêu, popup Chi tiết mục tiêu, điều hướng việc ↔ mục tiêu | Ngăn và vào Drift: [`drift.md`](drift.md) |
-| Tổng thời gian và Thực tế theo ngày của mục tiêu | Bản ghi thời gian, timer: #17 |
+| Tổng thời gian và Thực tế theo ngày của mục tiêu | Bản ghi thời gian, timer: [`tap-trung.md`](tap-trung.md) |
 | Việc nhắc lên kế hoạch, xoá mục tiêu, kéo thả | Điểm lại mục tiêu ở Weekly Settle: #18. Tool MCP: #24 |
 
 ## 2. Thuộc tính của mục tiêu
@@ -215,7 +215,7 @@ Tính lại mỗi khi cần, không lưu (CLD-10). "Việc của mục tiêu" l�
 | Thực tế của ngày D | Cộng bản ghi thời gian thuộc ngày làm việc D của các việc của mục tiêu. Việc đã xong chưa có bản ghi thì tính Kế hoạch vào ngày dự định của nó (ngày xong) |
 
 - Hiện dạng `HH:MM`, giờ có thể quá 24 ("36:30"). Bằng 0 thì hiện `--:--`.
-- Bản ghi thời gian thuộc ngày làm việc lưu lúc tạo (SRS mục 2.3), nên đổi timezone không làm số của ngày cũ đổi. Bản ghi thuộc ngày lịch lúc nó bắt đầu: bản ghi 23:30–00:30 thuộc ngày bắt đầu (ADR-0017).
+- Bản ghi thời gian thuộc ngày làm việc lưu lúc tạo (SRS mục 2.3), nên đổi timezone không làm số của ngày cũ đổi. Bản ghi nằm trọn trong một ngày: lần chạy 23:30–00:30 được lưu thành hai bản ghi 23:30–00:00 và 00:00–00:30, mỗi ngày tính 30 phút ([ADR-0022](../../adr/0022-timer-tu-dung-khi-roi-may-ban-ghi-khong-qua-0h.md), FR-TT-15; thay "bản ghi thuộc ngày lịch lúc nó bắt đầu" của #16). Timer đang chạy thì phần đang chạy cũng được cộng (FR-TT-12).
 
 ### 3.9 Việc nhắc lên kế hoạch
 
@@ -465,3 +465,5 @@ Những điểm #14 chưa nói thẳng, được suy ra khi viết FR hoặc khi
 - **Việc nhắc lên kế hoạch:** lịch mở ở tháng hiện tại; việc nằm cuối nhóm chưa xong của ngày đã chọn; nhật ký ghi nguồn "Nhắc lên kế hoạch".
 - **Ctrl+Z hoàn tác được việc tạo mục tiêu**, như tạo việc.
 - **Tuần của thời điểm hoàn thành** tính theo ngày làm việc chứa nó (FR-MT-15), cùng cách với cột Hôm nay. Sửa theo #16 (ADR-0017): ngày làm việc nay là ngày lịch, nên hoàn thành lúc 02:00 sáng Thứ Hai thuộc Thứ Hai và tuần mới, không còn thuộc Chủ Nhật và tuần trước.
+
+**Sửa theo #17 (#58):** lần chạy timer qua 00:00 tách thành hai bản ghi, mỗi ngày một bản (ADR-0022); tổng của mục tiêu cộng phần đang chạy (mục 3.8).

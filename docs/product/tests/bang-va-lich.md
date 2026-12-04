@@ -1,6 +1,6 @@
 # Test case nhóm Bảng và Lịch
 
-Cập nhật: 04/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#51)
+Cập nhật: 05/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#51), sửa theo #17 (#58)
 
 Test case cho [`features/bang-va-lich.md`](../features/bang-va-lich.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Hai mặc định của khuôn hay dùng ở đây:
 
@@ -29,14 +29,14 @@ Bước nào kiểm một điểm suy ra của `bang-va-lich.md` mục 7 thì Gh
 | Cách chạy | Giao diện |
 | Tiền điều kiện | MAU-TRONG. Đồng hồ: T3 08/12/2026 23:50. Màn Hôm nay đang mở |
 | Dữ liệu | A "Viết báo cáo tuần" xếp 08/12, chưa xong, Kế hoạch 30p. B "Gửi hợp đồng" xếp T4 09/12, hạn chót 08/12 (chỉ có ngày) |
-| Ghi chú | Bước 4 theo phần Hệ quả của ADR-0017. Trôi vào Drift, sinh lần, purge lúc 00:00: TC-BL-50 |
+| Ghi chú | Bước 4 theo [ADR-0022](../../adr/0022-timer-tu-dung-khi-roi-may-ban-ghi-khong-qua-0h.md) (#17, thay "bản ghi qua đêm thuộc ngày bắt đầu" của ADR-0017). Trôi vào Drift, sinh lần, purge lúc 00:00: TC-BL-50 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Bấm ▶ trên A, rồi Esc | Timer của A chạy từ 23:50. Danh sách 08/12 có A; không có B (ngày dự định 09/12, sau hôm nay; điểm 54) |
 | 2 | Đồng hồ tới 23:59 | Màn vẫn ở 08/12 |
 | 3 | Đồng hồ tới T4 09/12/2026 00:00 | Màn sang 09/12, nhãn "Hôm nay". A hiện ké (việc dở), ngày dự định vẫn 08/12. B là việc của hôm nay, có tag "Quá hạn" |
-| 4 | Đồng hồ tới 00:10. Bấm ⏸ trên A | Có một bản ghi thời gian 08/12 23:50–09/12 00:10, thuộc 08/12. Tổng của 09/12 không có Thực tế (chỉ hiện Kế hoạch). Bấm ‹ xem 08/12: Thực tế có 00:20 |
+| 4 | Đồng hồ tới 00:10. Bấm ⏸ trên A | Hai bản ghi của A: 23:50–00:00 thuộc 08/12 và 00:00–00:10 thuộc 09/12. Tổng Thực tế của 09/12 có 00:10 của A (A hiện ké). Bấm ‹ xem 08/12: Thực tế có 00:10 |
 | 5 | Mở Cài đặt, xem mục Lịch làm việc và các mục khác | Có thứ làm việc, giờ làm mặc định, giờ làm riêng từng thứ. Không có cài đặt mốc đầu ngày ở bất kỳ mục nào |
 
 #### TC-BL-02 · Onboarding chọn giờ làm, lưu thành giờ làm mặc định
@@ -1126,7 +1126,7 @@ Kiểm các quy tắc ngày giờ và dữ liệu suy ra của nhóm ở tầng 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Tính ngày làm việc của các thời điểm 08/12 00:00, 08/12 03:59, 08/12 23:59, 09/12 00:00, 09/12 01:00 | 08/12, 08/12, 08/12, 09/12, 09/12 |
-| 2 | Tính ngày của bản ghi thời gian 08/12 23:50–09/12 00:10 và của timebox 09/12 01:00–01:30 | Bản ghi thuộc 08/12. Timebox thuộc 09/12 |
+| 2 | Lưu lần chạy timer 08/12 23:50–09/12 00:10; tính ngày của timebox 09/12 01:00–01:30 | Hai bản ghi: 23:50–00:00 thuộc 08/12, 00:00–00:10 thuộc 09/12 (FR-TT-15). Timebox thuộc 09/12 |
 | 3 | Tính thời điểm của lượt sang ngày kế tiếp sau 08/12 09:00 | 09/12 00:00 |
 | 4 | Tính trạng thái hạn chót của H lúc 08/12 23:59, rồi lúc 09/12 00:00 | Lúc 23:59: hạn hôm nay, chưa quá hạn. Lúc 00:00: quá hạn |
 | 5 | Chạy lượt sang ngày lúc 09/12 00:00 | N ở cuối Nháp, nhật ký "Trôi vào Lưu trữ" lúc 09/12 00:00. O vẫn xếp 03/12 (có hạn chót đã qua). S có lần ngày gốc 23/12; không có lần 24/12. T bị xoá hẳn |

@@ -1,6 +1,6 @@
 # Test case cho yêu cầu chung của SRS
 
-Cập nhật: 04/12/2026 · Trạng thái: bản nháp, chờ duyệt (#29), sửa theo #15, #16 (#51)
+Cập nhật: 05/12/2026 · Trạng thái: bản nháp, chờ duyệt (#29), sửa theo #15, #16 (#51), #17 (#58)
 
 Test case cho các yêu cầu chung trong [SRS](../SRS.md) mục 3–5 mà [`xuyen-nhom.md`](xuyen-nhom.md) và test của các nhóm chưa phủ. Viết theo [khuôn test case](khuon.md); môi trường và bộ dữ liệu mẫu theo khuôn mục 6 và 11.
 
@@ -88,8 +88,8 @@ Ghi chú: Thủ công vì cần khay thật. Đóng cửa sổ chỉ ẩn, khôn
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Dùng app 30 phút: mở mọi màn ở thanh trái, mở và đóng popup việc, chạy chế độ tập trung, thu nhỏ thành widget, mở cửa sổ Thêm việc nhanh | |
-| 2 | Đóng widget và cửa sổ chính xuống khay, chờ 10 phút, đo RAM | Dưới 250 MB |
+| 1 | Dùng app 30 phút: mở mọi màn ở thanh trái, mở và đóng popup việc, bấm ▶ trên một việc để chạy timer, chuyển sang app khác cho widget nổi hiện, mở cửa sổ Thêm việc nhanh | |
+| 2 | Bấm ⏸ trên widget, rồi 👁 để ẩn widget. Đóng cửa sổ chính xuống khay, chờ 10 phút, đo RAM | Dưới 250 MB |
 | 3 | Để app ở khay 8 giờ, đo lại | Vẫn dưới 250 MB |
 
 Ghi chú: bước 3 bắt rò rỉ bộ nhớ khi app chạy nền lâu.
@@ -286,15 +286,15 @@ Ghi chú: WIN-07 là Nên có. Bị cắt khi lập milestone code thì test nà
 
 | | |
 |---|---|
-| Truy về | WIN-08. FR: chờ #17, #20 |
+| Truy về | WIN-08, FR-TT-27. FR: chờ #20 |
 | Dạng | Chính |
 | Ưu tiên | P2 |
 | Cách chạy | Thủ công |
-| Tiền điều kiện | MAU-TUAN. Đang ở chế độ tập trung |
+| Tiền điều kiện | MAU-TUAN. Timer đang chạy cho một việc, cửa sổ app đang có focus |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Thu nhỏ chế độ tập trung | Widget hiện, không có viền và thanh tiêu đề của Windows, không có nút trên taskbar |
+| 1 | Thu nhỏ cửa sổ app | Widget tự hiện, không có viền và thanh tiêu đề của Windows, không có nút trên taskbar |
 | 2 | Bấm vào app khác, phóng to app đó | Widget vẫn nằm trên |
 | 3 | Bấm Win+D | Chờ #20 |
 | 4 | Xem nền widget | Nền trong suốt hoặc nền đặc bo góc theo kết quả prototype #20 |

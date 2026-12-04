@@ -1,6 +1,6 @@
 # Test xuyên nhóm
 
-Cập nhật: 04/12/2026 · Trạng thái: bản nháp, chờ duyệt (#10), sửa theo #15, #46, #16 (#51)
+Cập nhật: 05/12/2026 · Trạng thái: bản nháp, chờ duyệt (#10), sửa theo #15, #46, #16 (#51), #17 (#58)
 
 Các kịch bản ở đây đi qua nhiều nhóm tính năng cùng lúc, để bắt lỗi ở chỗ các nhóm nối vào nhau mà test của từng nhóm không thấy. Viết theo [khuôn test case](khuon.md). Quy tắc nền: vòng đời việc (#7), thời gian và tuần (SRS mục 2.3), ràng buộc sẵn sàng cloud (SRS mục 3).
 
@@ -61,7 +61,7 @@ Một ngày làm việc từ Morning Rise, qua làm việc có timer, tới Snow
 
 | | |
 |---|---|
-| Truy về | CLD-10, ADR-0002, FR-HN-03, FR-HN-07, FR-HN-11, FR-HN-12, FR-HN-13, FR-HN-14, FR-BL-01, FR-BL-22, FR-BL-24, FR-BL-31, FR-BL-32. FR: chờ #17, #18, #20 |
+| Truy về | CLD-10, ADR-0002, FR-HN-03, FR-HN-07, FR-HN-11, FR-HN-12, FR-HN-13, FR-HN-14, FR-BL-01, FR-BL-22, FR-BL-24, FR-BL-31, FR-BL-32, FR-TT-01, FR-TT-09, FR-TT-14, FR-TT-27, FR-TT-28, FR-TT-29. FR: chờ #18, #20 |
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
@@ -75,9 +75,9 @@ Một ngày làm việc từ Morning Rise, qua làm việc có timer, tới Snow
 | 3 | Agent đưa thẻ kế hoạch ngày. Chưa duyệt | Thẻ gồm việc dở và các việc trong Drift. Dữ liệu chưa đổi: không việc nào mới vào hôm nay |
 | 4 | Trên thẻ: bắt "Viết báo cáo tuần" và "Đọc tài liệu Tauri" vào hôm nay, dời "Đặt lịch khám răng" sang T5 10/12, để nguyên phần còn lại. Duyệt | Hai việc có ngày dự định 08/12, một việc có ngày dự định 10/12, các việc khác vẫn ở Drift. Không còn việc nào hiện ké trong danh sách hôm nay. Mỗi thay đổi có dòng nhật ký, tác nhân là agent |
 | 5 | Kéo "Đọc tài liệu Tauri" (Kế hoạch 1 giờ) vào 09:00 trên tab Lịch | Timebox đã đặt 09:00–10:00, hiện ở màn Lịch và tab Lịch của thanh bên, nền đặc. Dòng việc hiện giờ 09:00–10:00 |
-| 6 | Đồng hồ tới 09:00. Mở chế độ tập trung với "Đọc tài liệu Tauri" | Timer chạy từ 09:00. Chỉ có một timer chạy. Timebox giữ 09:00–10:00 |
-| 7 | Đồng hồ tới 09:25. Thu nhỏ chế độ tập trung | Widget nổi hiện việc đang làm và timer 25 phút |
-| 8 | Bấm Xong trên widget | Việc Hoàn thành. Có một bản ghi thời gian 09:00–09:25 thuộc ngày 08/12. Không còn timer nào chạy. Timebox cắt còn 09:00–09:25; Kế hoạch vẫn 1 giờ |
+| 6 | Đồng hồ tới 09:00. Bấm ▶ trên "Đọc tài liệu Tauri" | Timer chạy từ 09:00. Chỉ có một timer chạy. Màn Tập trung mở trong cửa sổ app với việc đó. Timebox giữ 09:00–10:00 |
+| 7 | Đồng hồ tới 09:25. Chuyển sang một app khác | Widget nổi tự hiện: tiêu đề "Đọc tài liệu Tauri", `0:25:00 / 1:00`, ⏸ |
+| 8 | Hover ⏸ của widget, bấm Xong | Việc Hoàn thành. Có một bản ghi thời gian 09:00–09:25 thuộc ngày 08/12. Không còn timer nào chạy. Timebox cắt còn 09:00–09:25; Kế hoạch vẫn 1 giờ. Widget vẫn hiện, sang việc chưa xong kế tiếp của danh sách hôm nay, ở trạng thái dừng với ▶ |
 | 9 | Đồng hồ tới 18:00. Bắt đầu Snow Path | Thẻ liệt kê mọi việc chưa xong của 08/12 ("Viết báo cáo tuần", instance "Đọc sách 30 phút"), không có việc đã xong. Mỗi việc có một đề xuất: dời sang ngày khác (có thể kèm giờ) hoặc cho vào Drift |
 | 10 | Đặt "Viết báo cáo tuần" dời sang T4 09/12 lúc 14:00. Bỏ qua instance "Đọc sách 30 phút". Bấm Let it snow | "Viết báo cáo tuần" có ngày dự định 09/12 và một timebox 14:00–15:00 ngày 09/12. Instance vẫn ở ngày 08/12 |
 | 11 | Hoàn tác | Mọi thay đổi ở bước 10 bị gỡ, kể cả timebox vừa tạo |
@@ -91,7 +91,7 @@ Ghi chú: bước 13 theo định nghĩa **Instance** (#7). Tổng Kế hoạch 
 
 | | |
 |---|---|
-| Truy về | ADR-0002, FR-HN-07, FR-HN-16, FR-HN-22, FR-BL-01. FR: chờ #17, #21 |
+| Truy về | ADR-0002, FR-HN-07, FR-HN-16, FR-HN-22, FR-BL-01, FR-TT-01, FR-TT-09. FR: chờ #21 |
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
@@ -228,7 +228,7 @@ Ranh giới của ngày làm việc là 00:00 theo timezone của hồ sơ; khô
 
 | | |
 |---|---|
-| Truy về | CLD-02, SRS mục 2.3, FR-BL-01, FR-BL-23, FR-BL-31, FR-HN-07, FR-HN-12, FR-HN-14, FR-VIEC-18. FR: chờ #17 |
+| Truy về | CLD-02, SRS mục 2.3, FR-BL-01, FR-BL-23, FR-BL-31, FR-HN-07, FR-HN-12, FR-HN-14, FR-VIEC-18, FR-TT-01, FR-TT-11, FR-TT-15 |
 | Dạng | Biên |
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
@@ -237,14 +237,14 @@ Ranh giới của ngày làm việc là 00:00 theo timezone của hồ sơ; khô
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Đồng hồ tới 23:55. Mở chế độ tập trung với X | Timer chạy từ 23:55. X có timebox đã đặt 23:55–00:25, thuộc ngày 08/12 |
+| 1 | Đồng hồ tới 23:55. Bấm ▶ trên X | Timer chạy từ 23:55; màn Tập trung mở với X. X có timebox đã đặt 23:55–00:25, thuộc ngày 08/12 |
 | 2 | Đồng hồ tới T4 09/12 00:00 | Hôm nay tự chuyển sang 09/12 mà không cần mở lại app, không có thông báo. X và Y là việc dở, hiện ké ở đầu nhóm chưa xong của danh sách hôm nay, ngày dự định vẫn 08/12. Timer vẫn chạy |
 | 3 | Đồng hồ tới 00:10. Tạo việc "Đặt vé tàu" cho hôm nay | Ngày dự định 09/12 |
-| 4 | Đồng hồ tới 00:20. Dừng timer (⏸) | Một bản ghi thời gian 23:55–00:20 thuộc ngày 08/12 (ngày của giờ bắt đầu), không bị tách làm hai. Timebox giữ 23:55–00:25 (⏸ không cắt) |
+| 4 | Đồng hồ tới 00:20. Dừng timer (⏸) | Hai bản ghi thời gian của X: 23:55–00:00 thuộc ngày 08/12 và 00:00–00:20 thuộc ngày 09/12. Không có việc mới. Timebox vẫn một khối 23:55–00:25 (⏸ không cắt) |
 | 5 | Xong Y | Y Hoàn thành, ngày dự định 09/12, nằm đầu nhóm đã xong của hôm nay |
-| 6 | Ở Hôm nay, chọn ngày 08/12 | Danh sách 08/12 có X (chưa xong). Không có Y. Tổng Thực tế của 08/12 có 25 phút của X |
+| 6 | Ở Hôm nay, chọn ngày 08/12 | Danh sách 08/12 có X (chưa xong). Không có Y. Tổng Thực tế của 08/12 có 5 phút của X. Quay lại hôm nay: tổng Thực tế của 09/12 có 20 phút của X (X hiện ké) |
 
-Ghi chú: một nhịp bắt đầu trước 00:00 và duyệt thẻ sau 00:00 (ví dụ Snow Path mở lúc 23:50, bấm Let it snow lúc 00:10) áp dụng cho ngày nào: chờ #18; thêm test case khi #18 chốt. Bước 1: điểm suy ra 36 của [`bang-va-lich.md`](../features/bang-va-lich.md). Bước 5 theo FR-VIEC-18: xong thì ngày dự định thành ngày lúc bấm xong.
+Ghi chú: một nhịp bắt đầu trước 00:00 và duyệt thẻ sau 00:00 (ví dụ Snow Path mở lúc 23:50, bấm Let it snow lúc 00:10) áp dụng cho ngày nào: chờ #18; thêm test case khi #18 chốt. Bước 1: điểm suy ra 36 của [`bang-va-lich.md`](../features/bang-va-lich.md). Bước 4 theo [ADR-0022](../../adr/0022-timer-tu-dung-khi-roi-may-ban-ghi-khong-qua-0h.md) (#17, thay "bản ghi thuộc ngày của giờ bắt đầu"): ngưỡng 5 phút xét trên cả lần chạy, nên mảnh 5 phút trước 00:00 vẫn được lưu (điểm 20 của [`tap-trung.md`](../features/tap-trung.md)). Bước 5 theo FR-VIEC-18: xong thì ngày dự định thành ngày lúc bấm xong.
 
 ## 6. Đổi timezone
 
@@ -371,16 +371,17 @@ Sao lưu, khôi phục, cập nhật app và tắt đột ngột. Khôi phục �
 
 | | |
 |---|---|
-| Truy về | SAFE-01, SAFE-02. FR: chờ #17 |
+| Truy về | SAFE-01, SAFE-02, FR-TT-19 |
 | Dạng | Lỗi |
 | Ưu tiên | P1 |
 | Cách chạy | Thủ công |
-| Tiền điều kiện | MAU-TUAN. Timer đang chạy cho một việc từ 09:00 |
+| Tiền điều kiện | MAU-TUAN. Timer đang chạy cho một việc từ 09:00, việc có timebox đã đặt 09:00–10:00 |
+| Ghi chú | Kết quả bước 2 đổi theo ADR-0022 (#17): trước đây timer chạy tiếp qua lần tắt app |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | 09:20, đang sửa tiêu đề một việc khác thì kết thúc tiến trình bằng Task Manager | |
-| 2 | Mở lại app | Kiểm tra DB qua, app mở bình thường. Timer vẫn đang chạy, bắt đầu từ 09:00. Tiêu đề đang sửa dở có thể mất, mọi thao tác đã xong trước đó còn nguyên |
+| 2 | Mở lại app | Kiểm tra DB qua, app mở bình thường. Không có timer nào chạy. Việc có một bản ghi bắt đầu 09:00, kết thúc ở nhịp "còn chạy" cuối (09:19 hoặc 09:20). Timebox bị cắt, kết thúc 09:20. Không có toast hay câu hỏi. Tiêu đề đang sửa dở có thể mất, mọi thao tác đã xong trước đó còn nguyên |
 
 ---
 

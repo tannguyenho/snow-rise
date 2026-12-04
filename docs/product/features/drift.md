@@ -18,7 +18,7 @@ Trên giao diện, Drift gọi là "Lưu trữ". Câu chữ trên giao diện tr
 | Màn Lưu trữ và tab Lưu trữ ở thanh bên | Thanh bên của Bảng và Lịch: [`bang-va-lich.md`](bang-va-lich.md) FR-BL-09, FR-BL-20, FR-BL-21. Màn Lịch có tab Hôm nay, là đúng tab Hôm nay ở đây (FR-BL-20; thay "không có tab Hôm nay" của #15) |
 | Tab Hôm nay và tab Lịch ở thanh bên của màn Lưu trữ | Quy tắc thả việc vào vùng chính của Bảng và Lịch (FR-BL-09, FR-BL-24, FR-BL-37), lưới 5 phút (FR-BL-18), cách vẽ tab Lịch (FR-BL-22), ngày đã qua (FR-BL-11 đến 13), dạng nút của bộ lọc (FR-BL-14): [`bang-va-lich.md`](bang-va-lich.md) |
 | Đổi ngăn, đổi thứ tự, lọc | Màn Hôm nay và danh sách hôm nay, kể cả việc ở Drift hiện ké và xếp ngầm: [`hom-nay.md`](hom-nay.md). Phần hiện ké của FR-DRIFT-17 và FR-DRIFT-25 đã chuyển sang FR-HN-12 đến 16 (#46) |
-| Việc trong Drift: Chi tiết việc, phím, hạn chót | Màn Tập trung, timer: #17 |
+| Việc trong Drift: Chi tiết việc, phím, hạn chót | Màn Tập trung, timer: [`tap-trung.md`](tap-trung.md) |
 | Trôi vào Drift | Thẻ Morning Rise, Weekly Settle: #18. Tool MCP: #24 |
 | Quy tắc chọn việc cho Morning Rise, Keep / Let go, xếp Nháp vào ngăn | Hiệu năng (PERF-08): `tests/chung.md` (#29) |
 

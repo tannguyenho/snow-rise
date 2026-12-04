@@ -1,6 +1,6 @@
 # Test case nhóm Việc
 
-Cập nhật: 04/12/2026 · Trạng thái: bản nháp, chờ duyệt (#31; sửa theo #15, #46; sửa theo #16 (#51))
+Cập nhật: 05/12/2026 · Trạng thái: bản nháp, chờ duyệt (#31; sửa theo #15, #46; sửa theo #16 (#51); sửa theo #17 (#58))
 
 Test case cho [`features/viec.md`](../features/viec.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Test case không ghi đồng hồ thì dùng "Đồng hồ: T3 08/12/2026 09:00".
 
@@ -459,17 +459,20 @@ Hoàn thành, đổi ngày, cho vào Drift và timer theo #7.
 | Dạng | Chính |
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
-| Tiền điều kiện | MAU-TRONG, thêm: việc A xếp 08/12 với subtask "S1", "S2" |
+| Tiền điều kiện | MAU-TRONG, thêm: việc A xếp 08/12 với subtask "S1", "S2"; S2 có một bản ghi thời gian 20 phút, A không có bản ghi nào khác |
+| Ghi chú | Bản ghi của subtask bị xoá thành bản ghi ở mức việc ([ADR-0021](../../adr/0021-subtask-co-ke-hoach-va-timer.md), #17) |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Mở chi tiết A, xoá S2 | Không có hỏi xác nhận; S2 biến mất; Thùng rác không có S2 |
-| 2 | Bấm ra ngoài ô nhập, Ctrl+Z | S2 trở lại, đứng sau S1 |
-| 3 | Xoá S2 lần nữa; kiểm dữ liệu | S2 có `deleted_at`, chưa bị xoá hẳn |
+| 1 | Mở chi tiết A, xoá S2 | Không có hỏi xác nhận; S2 biến mất; Thùng rác không có S2. Thực tế của A vẫn "20p" |
+| 2 | Bấm ra ngoài ô nhập, Ctrl+Z | S2 trở lại, đứng sau S1; Thực tế của S2 là "20p" |
+| 3 | Xoá S2 lần nữa; kiểm dữ liệu | S2 có `deleted_at`, chưa bị xoá hẳn. Bản ghi 20 phút không còn gắn subtask, vẫn thuộc A |
 
 ## 7. Thời gian thực tế nhập tay
 
-#### TC-VIEC-26 · Nhập tay khi chưa có bản ghi, rồi Clear
+Dropdown Thực tế: chọn một mức là đặt Thực tế thành mức đó bằng một bản ghi nhập tay phần chênh; không có Clear (#17, thay quy tắc của #12). Popup Thời gian thực tế và các trường hợp còn lại: [`tap-trung.md`](tap-trung.md).
+
+#### TC-VIEC-26 · Đặt Thực tế bằng một mức khi chưa có bản ghi
 
 | | |
 |---|---|
@@ -478,17 +481,17 @@ Hoàn thành, đổi ngày, cho vào Drift và timer theo #7.
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | MAU-TRONG, thêm: việc A xếp 08/12, Kế hoạch 1g, chưa có bản ghi thời gian. Đồng hồ: T3 08/12/2026 17:00 |
-| Ghi chú | Số tổng kết lấy Kế hoạch khi việc đã xong mà chưa có bản ghi, tính 0 khi chưa xong (#14): kiểm ở TC-MT-30 và test của #17, #18 |
+| Ghi chú | Số tổng kết lấy Kế hoạch khi việc đã xong mà chưa có bản ghi, tính 0 khi chưa xong (#14): kiểm ở TC-MT-30 và test của #18. Clear bị bỏ ở #17 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Mở chi tiết A | Thực tế hiện `--:--`, không kèm chú thích |
-| 2 | Bấm Thực tế | Dropdown có các mức 5p–8g và Clear |
-| 3 | Chọn 45p | Thực tế "45p"; A có đúng một bản ghi nhập tay 45p, thuộc 08/12 |
-| 4 | Chọn 1g30 | Thực tế "1g30"; vẫn đúng một bản ghi nhập tay, 1g30 |
-| 5 | Chọn Clear | Thực tế `--:--`; A không còn bản ghi nào |
+| 2 | Bấm Thực tế | Dropdown có các mức 5p–8g và "Sửa bản ghi…"; không có Clear; không có dòng bản ghi nào |
+| 3 | Chọn 45p | Thực tế "45p"; A có đúng một bản ghi nhập tay 16:15–17:00 ngày 08/12 |
+| 4 | Bấm Thực tế | Các mức 5p–45p mờ; dưới các mức là bản ghi 16:15–17:00 |
+| 5 | Chọn 1g30 | Thực tế "1g30"; A có thêm một bản ghi nhập tay 45 phút, kết thúc 16:15 (lùi về trước để không chồng bản ghi 16:15–17:00); bản ghi cũ giữ nguyên |
 
-#### TC-VIEC-27 · Nhập tay khi đã có bản ghi timer
+#### TC-VIEC-27 · Đặt mức khi đã có bản ghi timer
 
 | | |
 |---|---|
@@ -496,14 +499,14 @@ Hoàn thành, đổi ngày, cho vào Drift và timer theo #7.
 | Dạng | Biên |
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
-| Tiền điều kiện | MAU-TRONG, thêm: việc A xếp 08/12, có một bản ghi timer 20 phút |
+| Tiền điều kiện | MAU-TRONG, thêm: việc A xếp 08/12, có một bản ghi timer 09:00–09:20. Đồng hồ: T3 08/12/2026 17:00 |
+| Ghi chú | Muốn giảm Thực tế thì sửa hay xoá bản ghi trong popup Thời gian thực tế (TC-TT-22) |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Mở chi tiết A, bấm Thực tế | Các mức 5p, 10p, 15p mờ; 20p trở lên chọn được |
-| 2 | Chọn 45p | Thực tế "45p"; bản ghi timer 20 phút giữ nguyên; có một bản ghi nhập tay 25 phút |
-| 3 | Chọn 20p | Thực tế "20p"; không còn bản ghi nhập tay |
-| 4 | Chọn 1g, rồi chọn Clear | Thực tế "20p"; chỉ còn bản ghi timer |
+| 1 | Mở chi tiết A, bấm Thực tế | Các mức 5p, 10p, 15p, 20p mờ; 30p trở lên chọn được |
+| 2 | Chọn 45p | Thực tế "45p"; bản ghi timer giữ nguyên; có thêm một bản ghi nhập tay 16:35–17:00 |
+| 3 | Bấm Thực tế | Các mức tới 45p mờ; không có mức nào nhỏ hơn để chọn, không có Clear |
 
 #### TC-VIEC-28 · Ngày của bản ghi nhập tay
 
@@ -514,13 +517,13 @@ Hoàn thành, đổi ngày, cho vào Drift và timer theo #7.
 | Ưu tiên | P2 |
 | Cách chạy | Unit |
 | Tiền điều kiện | MAU-TRONG. Đồng hồ: T3 08/12/2026 17:00 |
-| Dữ liệu | Việc A xếp T2 07/12 chưa xong. Việc B xếp T5 10/12. Việc C trong Drift |
+| Dữ liệu | Việc A xếp T2 07/12 chưa xong. Việc B xếp T5 10/12. Việc C trong Drift. Chưa việc nào có bản ghi |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Nhập tay 30p cho A | Bản ghi thuộc ngày 07/12 |
-| 2 | Nhập tay 30p cho B | Bản ghi thuộc ngày 08/12, không phải 10/12 |
-| 3 | Nhập tay 30p cho C | Bản ghi thuộc ngày 08/12 |
+| 1 | Đặt Thực tế của A thành 30p | Bản ghi 23:29–23:59 ngày 07/12 |
+| 2 | Đặt Thực tế của B thành 30p | Bản ghi 16:30–17:00 ngày 08/12, không phải 10/12 |
+| 3 | Đặt Thực tế của C thành 30p | Bị từ chối: việc ở Drift không có ô Thực tế; C không có bản ghi |
 
 ## 8. Bật lặp và sinh lần
 
@@ -1422,12 +1425,12 @@ Bắt đầu và dừng timer bằng ▶ và ⏸ trên dòng việc (#15).
 | Cách chạy | Giao diện |
 | Tiền điều kiện | MAU-TRONG |
 | Dữ liệu | Việc A, B xếp 08/12, chưa xong, A đứng trên B, chưa có bản ghi thời gian |
-| Ghi chú | Không có trạng thái tạm dừng. Phần còn lại của màn Tập trung: #17. Timebox khi bấm ▶ và ⏸: TC-VIEC-81 |
+| Ghi chú | Không có trạng thái tạm dừng. Phần còn lại của màn Tập trung: [`tap-trung.md`](tap-trung.md). Timebox khi bấm ▶ và ⏸: TC-VIEC-81 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Ở màn Hôm nay, bấm ▶ trên dòng A | Timer của A chạy từ 09:00; màn Tập trung mở toàn màn hình với A |
-| 2 | Đồng hồ tới 09:20. Esc | Về màn Hôm nay; timer vẫn chạy. Chỗ ▶ của A thành ⏸ kèm thời gian đang chạy. Chưa có bản ghi thời gian |
+| 1 | Ở màn Hôm nay, bấm ▶ trên dòng A | Timer của A chạy từ 09:00; màn Tập trung mở trong cửa sổ app với A |
+| 2 | Đồng hồ tới 09:20. Esc | Về màn Hôm nay; timer vẫn chạy. Chỗ ▶ của A thành ⏸ kèm tổng Thực tế "20p", ô thời gian nền xanh lá. Chưa có bản ghi thời gian |
 | 3 | Bấm ⏸ trên dòng A | Timer dừng; A có đúng một bản ghi 09:00–09:20; màn Tập trung không mở. Dòng A hiện Thực tế "20p" và ▶ |
 | 4 | Đồng hồ tới 09:30. Bấm ▶ trên dòng A | Timer mới của A chạy từ 09:30; bản ghi 09:00–09:20 không đổi; màn Tập trung mở |
 | 5 | Đồng hồ tới 09:40. Esc, hover dòng B, bấm ▶ | Không hỏi xác nhận, không có toast. Timer của A dừng, A có bản ghi thứ hai 09:30–09:40, Thực tế "30p". Timer của B chạy từ 09:40; màn Tập trung mở với B |
@@ -1479,7 +1482,7 @@ Bắt đầu và dừng timer bằng ▶ và ⏸ trên dòng việc (#15).
 | 6 | Bấm mục tiêu M trên dòng B | Popup chi tiết mục tiêu M mở |
 | 7 | Esc. Bấm channel trên dòng A, chọn Cá nhân | Dropdown channel mở; A thuộc Cá nhân |
 | 8 | Bấm Kế hoạch trên dòng A, chọn 1g | Dropdown có các mức 5p–8g; A có Kế hoạch 1g |
-| 9 | Bấm Thực tế trên dòng B | Dropdown thực tế mở: các mức 5p, 10p mờ; có Clear |
+| 9 | Bấm Thực tế trên dòng B | Dropdown Thực tế mở: các mức 5p, 10p, 15p mờ; có bản ghi 15 phút của B và "Sửa bản ghi…"; không có Clear |
 | 10 | Hover C, bấm icon lịch | Ô chọn ngày mở, có lựa chọn Lưu trữ kèm sáu ngăn |
 | 11 | Chọn T5 10/12 | C xếp 10/12, không còn trong danh sách hôm nay; có toast Hoàn tác |
 | 12 | Bấm vào tiêu đề A | Chi tiết việc A mở |
@@ -1539,6 +1542,46 @@ Việc thả vào ngày đã qua thành Hoàn thành; timebox đổi do timer ha
 | 7 | Đồng hồ tới 10:30. Esc, hover dòng C, bấm ▶ | Không có toast. Timebox của B thành 10:15–10:30; B không còn timebox đã đặt chưa bắt đầu. C có timebox đã đặt 10:30–11:00. Kế hoạch B và C vẫn 30p |
 | 8 | Ở màn Lịch kiểu Ngày, xem T4 09/12. Co mép dưới khối tạm của D ngắn đi 10 phút | Kế hoạch D là 20p; dòng việc D hiện "20p". Khối của D vẫn là tạm (nền chấm chấm), dài 20 phút; D không có timebox đã đặt |
 
+## 26. Kế hoạch và timer của subtask
+
+Subtask có Kế hoạch, Thực tế và ▶ (ADR-0021, #17).
+
+#### TC-VIEC-82 · Kế hoạch, Thực tế và ▶ của subtask trong Chi tiết việc
+
+| | |
+|---|---|
+| Truy về | FR-VIEC-76, FR-VIEC-13 |
+| Dạng | Chính |
+| Ưu tiên | P1 |
+| Cách chạy | Giao diện |
+| Tiền điều kiện | MAU-TRONG |
+| Dữ liệu | Việc A xếp 08/12, Kế hoạch 1g, subtask S1, S2, chưa có bản ghi. Việc D ở Drift, Kế hoạch 30p, subtask S3 có Kế hoạch 15p |
+
+| # | Bước | Kết quả mong đợi |
+|---|---|---|
+| 1 | Mở chi tiết A | Mỗi dòng subtask có ô xong, tiêu đề, Thực tế `--:--`, Kế hoạch `--:--`. Không có mục Bản ghi riêng |
+| 2 | Bấm Kế hoạch của S1, chọn 20p | S1 có Kế hoạch 20p; Kế hoạch của A vẫn 1g |
+| 3 | Bấm Kế hoạch của S1, chọn "Bỏ" | S1 về `--:--`; Kế hoạch của A vẫn 1g |
+| 4 | Hover S2 | ▶ hiện ở S2 |
+| 5 | Bấm ▶ ở S2 | Popup đóng; timer chạy cho A, gắn S2; màn Tập trung mở với A, con trỏ ở S2 |
+| 6 | Mở chi tiết D | Subtask S3 có Kế hoạch 15p; không có Thực tế, không có ▶ kể cả khi hover |
+
+#### TC-VIEC-83 · Nhân bản và cập nhật series chép Kế hoạch của subtask
+
+| | |
+|---|---|
+| Truy về | FR-VIEC-48, FR-VIEC-39 |
+| Dạng | Biên |
+| Ưu tiên | P2 |
+| Cách chạy | Tích hợp |
+| Tiền điều kiện | MAU-TRONG |
+| Dữ liệu | Việc A xếp 08/12, subtask S1 Kế hoạch 20p (có bản ghi 25 phút), S2 không có Kế hoạch. Series hằng ngày R, lần 08/12 có subtask S4 Kế hoạch 10p (mẫu: S4 không có Kế hoạch) |
+
+| # | Bước | Kết quả mong đợi |
+|---|---|---|
+| 1 | Nhân bản A | Bản sao có S1 Kế hoạch 20p, Thực tế `--:--`; S2 không có Kế hoạch. Không có bản ghi nào được chép |
+| 2 | Mở lần 08/12 của R, ⋯ › Cập nhật mọi lần chưa xong theo việc này | Mẫu và các lần chưa xong từ 09/12 có S4 với Kế hoạch 10p |
+
 ## Truy vết
 
 | FR | Test case |
@@ -1555,7 +1598,7 @@ Việc thả vào ngày đã qua thành Hoàn thành; timebox đổi do timer ha
 | FR-VIEC-10 | TC-VIEC-10, TC-VIEC-11, TC-VIEC-12 |
 | FR-VIEC-11 | TC-VIEC-12 |
 | FR-VIEC-12 | TC-VIEC-12 |
-| FR-VIEC-13 | TC-VIEC-13 |
+| FR-VIEC-13 | TC-VIEC-13, TC-VIEC-82 |
 | FR-VIEC-14 | TC-VIEC-13 |
 | FR-VIEC-15 | TC-VIEC-14 |
 | FR-VIEC-16 | TC-VIEC-15 |
@@ -1581,7 +1624,7 @@ Việc thả vào ngày đã qua thành Hoàn thành; timebox đổi do timer ha
 | FR-VIEC-36 | TC-VIEC-37 |
 | FR-VIEC-37 | TC-VIEC-38 |
 | FR-VIEC-38 | TC-VIEC-39 |
-| FR-VIEC-39 | TC-VIEC-39 |
+| FR-VIEC-39 | TC-VIEC-39, TC-VIEC-83 |
 | FR-VIEC-40 | TC-VIEC-40 |
 | FR-VIEC-41 | TC-VIEC-41 |
 | FR-VIEC-42 | TC-VIEC-42, TC-VIEC-43 |
@@ -1590,7 +1633,7 @@ Việc thả vào ngày đã qua thành Hoàn thành; timebox đổi do timer ha
 | FR-VIEC-45 | TC-VIEC-46 |
 | FR-VIEC-46 | TC-VIEC-47 |
 | FR-VIEC-47 | TC-VIEC-48 |
-| FR-VIEC-48 | TC-VIEC-49, TC-VIEC-50 |
+| FR-VIEC-48 | TC-VIEC-49, TC-VIEC-50, TC-VIEC-83 |
 | FR-VIEC-49 | TC-VIEC-51, TC-VIEC-52 |
 | FR-VIEC-50 | TC-VIEC-51, TC-VIEC-54 |
 | FR-VIEC-51 | TC-VIEC-51, TC-VIEC-52 |
@@ -1618,6 +1661,7 @@ Việc thả vào ngày đã qua thành Hoàn thành; timebox đổi do timer ha
 | FR-VIEC-73 | TC-VIEC-78 |
 | FR-VIEC-74 | TC-VIEC-75 |
 | FR-VIEC-75 | (bỏ, chuyển sang FR-HN-15 và FR-HN-16) |
+| FR-VIEC-76 | TC-VIEC-82 |
 | FR-BL-11 | TC-VIEC-03 |
 | FR-BL-13 | TC-VIEC-18 |
 | FR-BL-25 | TC-VIEC-03 |

@@ -1,6 +1,6 @@
 # Test case nhóm Drift
 
-Cập nhật: 04/12/2026 · Trạng thái: bản nháp, chờ duyệt (#35), sửa theo #15, #46, sửa theo #16 (#51)
+Cập nhật: 05/12/2026 · Trạng thái: bản nháp, chờ duyệt (#35), sửa theo #15, #46, sửa theo #16 (#51), sửa theo #17 (#58)
 
 Test case cho [`features/drift.md`](../features/drift.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Test case không ghi đồng hồ thì dùng "Đồng hồ: T3 08/12/2026 09:00". Lịch làm việc mặc định T2–T6. Ngày làm việc là ngày lịch, sang ngày mới lúc 00:00 ([ADR-0017](../../adr/0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md)).
 
@@ -466,11 +466,12 @@ Việc vào Nháp, trừ khi người dùng tự chọn ngăn.
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | MAU-TRONG |
-| Dữ liệu | H xếp 08/12. N1 ở Nháp |
+| Dữ liệu | N1 ở Nháp, hạn chót 08/12 (hiện ké, đứng đầu danh sách hôm nay). H xếp 08/12 |
+| Ghi chú | Màn Tập trung không có danh sách đổi việc; chỉ đổi việc qua lịch của hôm nay ở mép phải (FR-TT-02, 32; #17) |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Mở màn Tập trung, mở danh sách đổi việc | Có H; không có N1 |
+| 1 | Ctrl+4. Rê chuột vào mép phải | Màn hiện H, không phải N1. Lịch mép phải không có block của N1 |
 | 2 | Esc. Mở tab Tìm kiếm, tìm "N1"; rồi mở màn Lưu trữ | Dòng việc của N1 ở cả hai chỗ không có ▶, kể cả khi hover. Hover dòng việc của H ở Hôm nay thì có ▶ |
 
 #### TC-DRIFT-27 · Hạn chót của việc trong Drift
@@ -568,7 +569,7 @@ Ghi chú: bước 3 theo quy tắc "thời điểm trôi không sớm hơn lần
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Đồng hồ tới T4 09/12 10:00. Nhập tay 30 phút thực tế cho A; đổi ngày dự định của B thành 09/12 | A vẫn xếp 07/12, có bản ghi 30 phút thuộc 07/12. B xếp 09/12 |
+| 1 | Đồng hồ tới T4 09/12 10:00. Đặt Thực tế của A thành 30p; đổi ngày dự định của B thành 09/12 | A vẫn xếp 07/12, có bản ghi nhập tay 23:29–23:59 ngày 07/12 (FR-TT-21). B xếp 09/12 |
 | 2 | Đồng hồ tới T5 10/12 10:00. Xong một subtask của A | A vẫn là việc dở xếp 07/12, một subtask đã xong |
 | 3 | Đồng hồ tới T6 11/12/2026 00:00 | A trôi. B chưa trôi (đếm lại từ T4: T4, T5) |
 | 4 | Đồng hồ tới T3 15/12/2026 00:00 | B trôi (T4, T5, T6, T2) |
@@ -636,9 +637,9 @@ Ghi chú: bước 3 theo quy tắc "thời điểm trôi không sớm hơn lần
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Bắt đầu tập trung với A lúc 23:30 | Timer của A chạy. A vẫn xếp 07/12 |
+| 1 | Bấm ▶ trên A lúc 23:30 | Timer của A chạy. A vẫn xếp 07/12 |
 | 2 | Đồng hồ tới T5 10/12/2026 23:50, timer vẫn chạy. Đổi Priority của K thành Cao | K có Priority Cao. A là việc dở, ngày dự định vẫn 07/12 |
-| 3 | Đồng hồ tới T6 11/12/2026 00:00 | A ở Nháp. Timer dừng; A có một bản ghi thời gian 07/12 23:30 – 11/12 00:00, thuộc ngày làm việc 07/12. Timebox đã đặt mà ▶ tạo cho A (từ 23:30, dài theo timer) kết thúc lúc 11/12 00:00 (FR-DRIFT-28, FR-BL-32). Không có thông báo Windows, không có toast |
+| 3 | Đồng hồ tới T6 11/12/2026 00:00 | A ở Nháp. Timer dừng; A có bốn bản ghi thời gian, mỗi ngày một bản: 07/12 23:30–00:00, rồi trọn ngày 08/12, 09/12, 10/12 (FR-TT-15; #17 thay "một bản ghi thuộc ngày bắt đầu"). Timebox đã đặt mà ▶ tạo cho A (từ 23:30, dài theo timer) kết thúc lúc 11/12 00:00 (FR-DRIFT-28, FR-BL-32). Không có thông báo Windows, không có toast |
 | 4 | Bấm Ctrl+Z | Priority của K về Trung bình. A vẫn ở Nháp |
 
 ## 9. Nhịp

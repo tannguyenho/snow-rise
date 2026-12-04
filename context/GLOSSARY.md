@@ -15,7 +15,7 @@ Các ngày làm việc trong tuần và **giờ làm** (giờ bắt đầu – g
 _Avoid_: work schedule, giờ hành chính
 
 **Bản ghi thời gian**:
-Một khoảng thời gian thực tế người dùng đã làm cho một việc, từ timer hoặc nhập tay; có thể gắn với một subtask của việc. Mỗi bản ghi nằm trọn trong một ngày làm việc: lần chạy qua 00:00 được tách thành hai bản ghi của cùng việc, mỗi ngày một bản (chốt 04/12/2026, #17, thay "thuộc về ngày làm việc của thời điểm bắt đầu"). Lần chạy timer dưới 5 phút không thành bản ghi, trừ khi nó kết thúc bằng xong việc (chốt 04/12/2026, #17).
+Một khoảng thời gian thực tế người dùng đã làm cho một việc, từ timer hoặc nhập tay; có thể gắn với một subtask của việc. Mỗi bản ghi nằm trọn trong một ngày làm việc: lần chạy qua 00:00 được tách thành hai bản ghi của cùng việc, mỗi ngày một bản (chốt 04/12/2026, #17, thay "thuộc về ngày làm việc của thời điểm bắt đầu"). Lần chạy timer dưới 5 phút không thành bản ghi, trừ khi nó kết thúc bằng xong việc hay xong subtask (chốt 04/12/2026, #17).
 _Avoid_: TimeEntry (trong văn bản nghiệp vụ), log giờ
 
 **Thời lượng dự kiến**:
@@ -215,3 +215,12 @@ Bỏ ngày 04/12/2026 ([ADR-0017](../docs/adr/0017-bo-moc-dau-ngay-ngay-lam-viec
 
 **Đang lọc · Bỏ lọc**:
 Dòng báo đang lọc dưới header, bỏ ngày 04/12/2026 (#16). Mỗi bộ lọc là một nút `#personal +2 ×`, bấm × để bỏ lọc (FR-BL-14).
+
+**Tập trung toàn màn hình**:
+Bỏ ngày 04/12/2026 (#17). Màn Tập trung nằm trong cửa sổ app, thanh trái thu gọn, không có nút thoát; Esc về màn trước (FR-TT-03, 04).
+
+**Che cả taskbar**:
+Cách mở màn Tập trung cũ, bỏ ngày 04/12/2026 (#17). Xem **Tập trung toàn màn hình**.
+
+**Thu nhỏ chế độ tập trung**:
+Bỏ ngày 05/12/2026 (#17). Widget nổi tự hiện khi có timer chạy mà cửa sổ app mất focus, ở bất kỳ màn nào (FR-TT-27).

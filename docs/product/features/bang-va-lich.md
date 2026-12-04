@@ -1,6 +1,6 @@
 # Nhóm Bảng và Lịch
 
-Cập nhật: 04/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#51)
+Cập nhật: 05/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#51), sửa theo #17 (#58)
 
 Flow, checklist nghiệm thu và FR của màn Bảng, màn Lịch, và các quy tắc chung về ngày đã qua, timebox, giờ làm. Nguồn là kết quả grilling ở #16 cùng bốn ADR:
 
@@ -26,7 +26,7 @@ Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ c
 | Ngày đã qua ở mọi chỗ hiện một ngày: hiển thị, nhận việc thả vào để log | Danh sách hôm nay, việc hiện ké, xếp ngầm: [`hom-nay.md`](hom-nay.md) mục 3.5–3.7 |
 | Bộ lọc channel dạng `#personal +2 ×` (quy tắc chung cho mọi bộ lọc) | Bộ lọc của Lưu trữ, tab Hôm nay và tab Lịch ở màn Lưu trữ: [`drift.md`](drift.md) |
 | Màn Lịch: kiểu xem, header, trục giờ, thanh bên có tab Hôm nay | Kết nối Google, chọn lịch, lỗi kết nối, đồng bộ: #19, SRS mục 6 |
-| Timebox đã đặt, timebox tạm, block, khối chồng, timebox khi chạy timer và khi xong việc | Màn Tập trung, danh sách bản ghi thời gian: #17. Nhắc giờ: #21 |
+| Timebox đã đặt, timebox tạm, block, khối chồng, timebox khi chạy timer và khi xong việc | Màn Tập trung, timer, bản ghi thời gian, tự dừng: [`tap-trung.md`](tap-trung.md). Nhắc giờ: #21 |
 | Cách vẽ sự kiện Google trên lịch, popover sự kiện | Agent xếp lịch trong giờ làm, tránh giờ bận: #18, #24 |
 | Kiểu xem Tháng; lần dự kiến trên lịch và danh sách | Design các màn này: ticket design gắn label `subframe` (tạo sau) |
 
@@ -324,6 +324,7 @@ Theo [ADR-0018](../../adr/0018-timebox-tam-la-hang-suy-ra-khong-luu.md). Timebox
   - việc của ngày khác được xếp vào hôm nay trước (FR-VIEC-72), nên timebox chưa diễn ra ở ngày cũ bị gỡ.
 - **Timer chạy quá giờ** (bây giờ vượt cuối timebox đang diễn ra): timebox dài theo bây giờ cho tới khi timer dừng.
 - **⏸ không cắt timebox.** Timebox giữ độ dài lúc bấm ⏸.
+- **Tự dừng cắt timebox** (khoá màn hình, máy ngủ, thoát app, crash; [`tap-trung.md`](tap-trung.md) mục 3.9): timebox đang diễn ra kết thúc lúc dừng, cuối làm tròn lên; timebox đã đặt chưa bắt đầu giữ nguyên. Khác ⏸: tự dừng nghĩa là người dùng đã rời máy ([ADR-0022](../../adr/0022-timer-tu-dung-khi-roi-may-ban-ghi-khong-qua-0h.md), #17).
 - **Xong việc**, dù có chạy timer hay không: timebox đang diễn ra của việc kết thúc lúc bấm xong, và các timebox đã đặt chưa bắt đầu của việc bị gỡ.
 - **▶ ở một việc khác** khi việc này đang chạy timer: timer của việc này dừng; timebox đang diễn ra của nó kết thúc đúng ở đầu timebox của việc mới (cùng giá trị làm tròn xuống), để hai timebox không chồng nhau; các timebox đã đặt chưa bắt đầu của nó bị gỡ.
 - Các cắt, gỡ, dời và kéo dài ở mục này **không đổi Kế hoạch** (ngoại lệ của FR-VIEC-71), không có toast; nhật ký ghi thay đổi timebox với tác nhân hệ thống.
@@ -504,7 +505,7 @@ Truy về: NT-BL-10
 **FR-BL-31** ▶ (hay F, hay Bắt đầu) trên một việc: có timebox đã đặt đang diễn ra thì giữ nguyên; có timebox đã đặt chưa bắt đầu ở hôm nay thì timebox sớm nhất dời về bắt đầu từ bây giờ, giữ độ dài; không có cả hai thì tạo timebox đã đặt từ bây giờ, dài bằng Kế hoạch. Đầu timebox đặt theo bây giờ làm tròn xuống bậc 5 phút. Việc của ngày khác được xếp vào hôm nay trước (FR-VIEC-72) (ADR-0018).
 Truy về: NT-BL-11
 
-**FR-BL-32** Timer chạy quá cuối timebox đang diễn ra thì timebox dài theo bây giờ. ⏸ không cắt timebox. Xong việc, dù có chạy timer hay không, thì timebox đang diễn ra của việc kết thúc lúc bấm xong và các timebox đã đặt chưa bắt đầu của việc bị gỡ. ▶ ở một việc khác khi việc đang chạy timer thì timer của việc dừng, timebox đang diễn ra của nó kết thúc đúng ở đầu timebox của việc mới, và các timebox đã đặt chưa bắt đầu của nó bị gỡ. Đầu timebox đặt theo bây giờ làm tròn xuống, cuối timebox làm tròn lên bậc 5 phút; timebox ngắn nhất 5 phút. Các thay đổi ở FR-BL-31 và FR-BL-32 không đổi Kế hoạch, không có toast, nhật ký ghi với tác nhân hệ thống (ADR-0018; ngoại lệ của FR-VIEC-71).
+**FR-BL-32** Timer chạy quá cuối timebox đang diễn ra thì timebox dài theo bây giờ. ⏸ không cắt timebox. Timer tự dừng (FR-TT-18, 19) thì timebox đang diễn ra kết thúc lúc dừng, timebox chưa bắt đầu giữ nguyên (ADR-0022). Xong việc, dù có chạy timer hay không, thì timebox đang diễn ra của việc kết thúc lúc bấm xong và các timebox đã đặt chưa bắt đầu của việc bị gỡ. ▶ ở một việc khác khi việc đang chạy timer thì timer của việc dừng, timebox đang diễn ra của nó kết thúc đúng ở đầu timebox của việc mới, và các timebox đã đặt chưa bắt đầu của nó bị gỡ. Đầu timebox đặt theo bây giờ làm tròn xuống, cuối timebox làm tròn lên bậc 5 phút; timebox ngắn nhất 5 phút. Các thay đổi ở FR-BL-31 và FR-BL-32 không đổi Kế hoạch, không có toast, nhật ký ghi với tác nhân hệ thống (ADR-0018; ngoại lệ của FR-VIEC-71).
 Truy về: NT-BL-11
 
 ### Khối chồng và sự kiện Google
@@ -643,3 +644,5 @@ Chốt khi review (#51):
 Quyết khi duyệt:
 
 64. **Ô xong ở ngày đã qua** theo FR-VIEC-18: việc Hoàn thành ở ngày bấm xong (hôm nay), không phải ngày đang xem. Vì vậy không có cách đánh dấu một lần bỏ lỡ là xong vào đúng ngày của nó, trừ khi kéo nó sang ngày khác rồi kéo về. Duyệt (#51): giữ như cũ, FR-VIEC-18 không đổi. Muốn ghi việc vào đúng ngày đã qua thì kéo thả (FR-BL-12).
+
+**Sửa theo #17 (#58):** timer tự dừng thì timebox đang diễn ra bị cắt, khác ⏸ (ADR-0022; mục 3.14, FR-BL-32).

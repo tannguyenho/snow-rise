@@ -1,6 +1,6 @@
 # Test case nhóm Mục tiêu
 
-Cập nhật: 04/12/2026 · Trạng thái: bản nháp, chờ duyệt (#39), sửa theo #15, sửa theo #16 (#51)
+Cập nhật: 05/12/2026 · Trạng thái: bản nháp, chờ duyệt (#39), sửa theo #15, sửa theo #16 (#51), sửa theo #17 (#58)
 
 Test case cho [`features/muc-tieu.md`](../features/muc-tieu.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Test case không ghi đồng hồ thì dùng "Đồng hồ: T3 08/12/2026 09:00". Lịch làm việc mặc định T2–T6. Ngày làm việc là ngày lịch, sang ngày mới lúc 00:00 ([ADR-0017](../../adr/0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md)).
 
@@ -850,13 +850,13 @@ Quy tắc ngày giờ của nhóm có test Unit riêng (khuôn mục 5), ngoài 
 | Ưu tiên | P2 |
 | Cách chạy | Unit |
 | Tiền điều kiện | Đồng hồ: T4 09/12/2026 12:00 |
-| Dữ liệu | Mục tiêu M gắn: A có bản ghi T3 08/12 23:30 – T4 09/12 00:30; B có bản ghi T4 09/12 02:00–02:30; C xong lúc T4 09/12 10:00, KH 45p, chưa có bản ghi |
-| Ghi chú | Sửa theo #16 (ADR-0017): bản ghi thuộc ngày lịch lúc bắt đầu; B không còn thuộc 08/12. Bước 2 đổi timezone thay cho đổi mốc đầu ngày (đã bỏ) |
+| Dữ liệu | Mục tiêu M gắn: A có hai bản ghi từ một lần chạy qua 00:00, T3 08/12 23:30–00:00 và T4 09/12 00:00–00:30; B có bản ghi T4 09/12 02:00–02:30; C xong lúc T4 09/12 10:00, KH 45p, chưa có bản ghi |
+| Ghi chú | Sửa theo #16 (ADR-0017): B không còn thuộc 08/12. Sửa theo #17 ([ADR-0022](../../adr/0022-timer-tu-dung-khi-roi-may-ban-ghi-khong-qua-0h.md)): lần chạy qua 00:00 tách làm hai bản ghi, thay "bản ghi thuộc ngày lịch lúc bắt đầu". Bước 2 đổi timezone thay cho đổi mốc đầu ngày (đã bỏ) |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Tính Thực tế theo ngày của tuần 07/12 | T3 "01:00" (A thuộc ngày làm việc 08/12, ngày nó bắt đầu). T4 "01:15" (B 30p, C 45p). Các ngày khác "--:--" |
-| 2 | Đổi timezone của hồ sơ sang `Asia/Tokyo` (UTC+9), tính lại | Không đổi, dù A bắt đầu lúc 01:30 ngày 09/12 giờ Tokyo: ngày làm việc của bản ghi đã lưu lúc tạo (SRS mục 2.3) |
+| 1 | Tính Thực tế theo ngày của tuần 07/12 | T3 "00:30" (phần của A trước 00:00). T4 "01:45" (A 30p, B 30p, C 45p). Các ngày khác "--:--" |
+| 2 | Đổi timezone của hồ sơ sang `Asia/Tokyo` (UTC+9), tính lại | Không đổi, dù bản ghi đầu của A bắt đầu lúc 01:30 ngày 09/12 giờ Tokyo: ngày làm việc của bản ghi đã lưu lúc tạo (SRS mục 2.3) |
 
 ## Truy vết
 

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Post-rewrite: sau git pull --rebase (có commit local) vào main, cập nhật đồ thị graphify ở nền.
+# Post-rewrite: sau git pull --rebase (có commit local) vào main, cập nhật đồ thị graphify ở nền nếu có PR vừa merge.
 # Pull fast-forward, kể cả --rebase, chạy post-merge thay vì hook này.
 # Gọi scripts/graphify-sync.py; chi tiết và biến môi trường xem đầu file đó.
 # Bỏ qua một lần: GRAPHIFY_SKIP_HOOK=1 git pull --rebase

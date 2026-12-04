@@ -1,6 +1,6 @@
 # Test xuyên nhóm
 
-Cập nhật: 04/12/2026 · Trạng thái: bản nháp, chờ duyệt (#10), sửa theo #15
+Cập nhật: 04/12/2026 · Trạng thái: bản nháp, chờ duyệt (#10), sửa theo #15, #46
 
 Các kịch bản ở đây đi qua nhiều nhóm tính năng cùng lúc, để bắt lỗi ở chỗ các nhóm nối vào nhau mà test của từng nhóm không thấy. Viết theo [khuôn test case](khuon.md). Quy tắc nền: vòng đời việc (#7), thời gian và tuần (SRS mục 2.3), ràng buộc sẵn sàng cloud (SRS mục 3).
 
@@ -18,7 +18,7 @@ Từ lúc cài tới lúc có việc đầu tiên, có và không có Claude Cod
 
 | | |
 |---|---|
-| Truy về | UPD-01, UPD-02, CLD-05, WIN-02, WIN-04, FR-VIEC-01, FR-VIEC-03. FR: chờ #20, #22, #46 |
+| Truy về | UPD-01, UPD-02, CLD-05, WIN-02, WIN-04, FR-VIEC-01, FR-VIEC-03, FR-HN-11, FR-HN-12. FR: chờ #20, #22 |
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Thủ công |
@@ -61,7 +61,7 @@ Một ngày làm việc từ Morning Rise, qua làm việc có timer, tới Snow
 
 | | |
 |---|---|
-| Truy về | CLD-10, ADR-0002. FR: chờ #16, #17, #18, #20, #46 |
+| Truy về | CLD-10, ADR-0002, FR-HN-03, FR-HN-07, FR-HN-11, FR-HN-12, FR-HN-13, FR-HN-14. FR: chờ #16, #17, #18, #20 |
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
@@ -91,7 +91,7 @@ Ghi chú: bước 13 theo định nghĩa **Instance** (#7). Tổng Kế hoạch 
 
 | | |
 |---|---|
-| Truy về | ADR-0002. FR: chờ #16, #17, #21, #46 |
+| Truy về | ADR-0002, FR-HN-07, FR-HN-16, FR-HN-22. FR: chờ #16, #17, #21 |
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
@@ -137,7 +137,7 @@ Một tuần ISO đi qua việc dở, trôi vào Drift, mục tiêu và Weekly S
 
 | | |
 |---|---|
-| Truy về | CLD-09, CLD-10, FR-DRIFT-03, FR-DRIFT-26, FR-DRIFT-27, FR-DRIFT-28, FR-DRIFT-30, FR-DRIFT-31, FR-DRIFT-32, FR-MT-06, FR-MT-11, FR-MT-13, FR-MT-15. FR: chờ #18, #21, #46 |
+| Truy về | CLD-09, CLD-10, FR-DRIFT-03, FR-DRIFT-26, FR-DRIFT-27, FR-DRIFT-28, FR-DRIFT-30, FR-DRIFT-31, FR-DRIFT-32, FR-MT-06, FR-MT-11, FR-MT-13, FR-MT-15, FR-HN-12, FR-HN-13, FR-HN-14. FR: chờ #18, #21 |
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
@@ -184,7 +184,7 @@ Mọi dữ liệu tự sinh và quy tắc theo ngày phải đúng khi app khôn
 
 | | |
 |---|---|
-| Truy về | CLD-04, CLD-09, CLD-10, PERF-02, FR-VIEC-32, FR-VIEC-52, FR-DRIFT-26, FR-DRIFT-27, FR-DRIFT-28. FR: chờ #21, #46 |
+| Truy về | CLD-04, CLD-09, CLD-10, PERF-02, FR-VIEC-32, FR-VIEC-52, FR-DRIFT-26, FR-DRIFT-27, FR-DRIFT-28, FR-HN-12, FR-HN-13, FR-HN-14. FR: chờ #21 |
 | Dạng | Biên |
 | Ưu tiên | P1 |
 | Cách chạy | Tích hợp (bước 1–6), Giao diện (bước 7) |
@@ -228,7 +228,7 @@ Ranh giới của ngày làm việc là mốc đầu ngày (mặc định 04:00)
 
 | | |
 |---|---|
-| Truy về | CLD-02, SRS mục 2.3. FR: chờ #17, #22, #46 |
+| Truy về | CLD-02, SRS mục 2.3, FR-HN-07, FR-HN-12, FR-HN-14. FR: chờ #17, #22 |
 | Dạng | Biên |
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |

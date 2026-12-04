@@ -1,6 +1,6 @@
 # Nhóm Drift
 
-Cập nhật: 04/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#35), sửa theo #15
+Cập nhật: 04/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#35), sửa theo #15, #46
 
 Flow, checklist nghiệm thu và FR của nhóm Drift. Nguồn là kết quả grilling ở #13 và vòng đời việc ở #7; chỗ hiện việc tới hạn sửa theo #15 ([ADR-0015](../../adr/0015-viec-do-va-viec-toi-han-hien-ke-trong-danh-sach-hom-nay.md)). Mô hình dữ liệu và ràng buộc chung nằm ở [`SRS.md`](../SRS.md); mâu thuẫn thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md): Drift, Ngăn, Nháp, Keep / Let go, Trôi vào Drift, Số ngày bị hoãn. Test case: [`tests/drift.md`](../tests/drift.md).
 
@@ -17,7 +17,7 @@ Trên giao diện, Drift gọi là "Lưu trữ". Câu chữ trên giao diện tr
 | Sáu ngăn; vào Drift vào ngăn nào, nằm ở đâu | Thuộc tính việc, popup Thêm việc và Chi tiết việc, phím chung: [`viec.md`](viec.md) |
 | Màn Lưu trữ và tab Lưu trữ ở thanh bên | Thanh bên của Bảng và Lịch: #16. Hai màn này không có tab Hôm nay (#15) |
 | Tab Hôm nay và tab Lịch ở thanh bên của màn Lưu trữ | Quy tắc thả việc vào vùng chính của Bảng và Lịch, bước lưới giờ: #16 |
-| Đổi ngăn, đổi thứ tự, lọc | Màn Hôm nay và danh sách hôm nay, kể cả việc ở Drift hiện ké: #15, FR ở `hom-nay.md` (#46). Phần hiện ké trong FR-DRIFT-17 và FR-DRIFT-25 đặt tạm ở đây; #46 chuyển sang `hom-nay.md` |
+| Đổi ngăn, đổi thứ tự, lọc | Màn Hôm nay và danh sách hôm nay, kể cả việc ở Drift hiện ké và xếp ngầm: [`hom-nay.md`](hom-nay.md). Phần hiện ké của FR-DRIFT-17 và FR-DRIFT-25 đã chuyển sang FR-HN-12 đến 16 (#46) |
 | Việc trong Drift: Chi tiết việc, phím, hạn chót | Màn Tập trung, timer: #17 |
 | Trôi vào Drift | Thẻ Morning Rise, Weekly Settle: #18. Tool MCP: #24 |
 | Quy tắc chọn việc cho Morning Rise, Keep / Let go, xếp Nháp vào ngăn | Hiệu năng (PERF-08): `tests/chung.md` (#29) |
@@ -126,12 +126,12 @@ Việc vào **Nháp**, trừ khi người dùng tự chọn ngăn.
 
 - Kéo vào tab Hôm nay hoặc tab Lịch ở màn Lưu trữ (mục 3.2).
 - Kéo từ tab Lưu trữ vào vùng chính của Hôm nay, Bảng, Lịch (mục 3.3).
-- Phím T: vào hôm nay, cuối nhóm chưa xong; trên một việc đang hiện ké ở danh sách hôm nay thì việc giữ nguyên vị trí (#15).
-- Ở danh sách hôm nay, với việc ở Drift đang hiện ké (mục 3.9): kéo đổi chỗ, Alt+↑ ↓ hoặc sửa Kế hoạch thì việc được xếp ngầm vào hôm nay: không có toast, Ctrl+Z hoàn tác được, nhật ký ghi "Xếp vào hôm nay" (#15, ADR-0015, FR-VIEC-75). Việc ở Drift hiện ké không có ▶ và ô Thực tế, nên không có đường xếp bằng ▶, nút Bắt đầu hay sửa Thực tế.
+- Phím T: vào hôm nay, cuối nhóm chưa xong. Trên một việc đang hiện ké ở danh sách hôm nay: [`hom-nay.md`](hom-nay.md) mục 3.6.
+- Việc ở Drift đang hiện ké trong danh sách hôm nay được xếp ngầm vào hôm nay khi người dùng làm việc với nó trên danh sách: [`hom-nay.md`](hom-nay.md) mục 3.6, FR-HN-15.
 - Chip Ngày trong Chi tiết việc, hoặc icon lịch trên dòng việc (#15): chọn một ngày.
 - Bấm ô xong: việc Hoàn thành, ngày dự định thành hôm nay (#7, FR-VIEC-18).
 
-Rời Drift thì việc mất ngăn, thời điểm vào ngăn và thời điểm Keep. Kéo sang một ngày và phím T có toast Hoàn tác; xong và xếp ngầm việc hiện ké không có toast, Ctrl+Z hoàn tác được (viec.md mục 3.10). Nhật ký ghi ra khỏi Drift (viec.md mục 3.11).
+Rời Drift thì việc mất ngăn, thời điểm vào ngăn và thời điểm Keep. Kéo sang một ngày và phím T có toast Hoàn tác; xong không có toast, Ctrl+Z hoàn tác được (viec.md mục 3.10). Xếp ngầm việc hiện ké: [`hom-nay.md`](hom-nay.md) mục 3.6. Nhật ký ghi ra khỏi Drift (viec.md mục 3.11).
 
 ### 3.8 Lọc
 
@@ -162,7 +162,7 @@ Rời Drift thì việc mất ngăn, thời điểm vào ngăn và thời điể
 
   Ô xong trên dòng việc vẫn bấm được.
 - **Màn Tập trung** không cho chọn việc ở Drift. Dòng việc của việc ở Drift không có nút ▶ (FR-VIEC-72), ở mọi chỗ.
-- **Hạn chót:** việc ở Drift có hạn chót hôm nay hoặc đã qua thì vẫn ở Drift, đúng ngăn và vị trí, và **hiện ké** trong danh sách hôm nay, đứng đầu nhóm chưa xong (#15, ADR-0015). Hạn chót đã qua thì dòng việc có tag "Quá hạn", ở mọi chỗ; hạn chót hôm nay chưa qua thì hiện `Hạn 17:00`, hoặc `Hạn hôm nay` nếu hạn chỉ có ngày. Không có gì tự xảy ra: việc chỉ rời Drift khi người dùng xếp nó vào hôm nay (mục 3.7).
+- **Hạn chót:** việc ở Drift có hạn chót hôm nay hoặc đã qua thì vẫn ở Drift, đúng ngăn và vị trí; không có gì tự xảy ra. Hạn chót đã qua thì dòng việc có tag "Quá hạn", ở mọi chỗ. Việc đó hiện ké trong danh sách hôm nay: [`hom-nay.md`](hom-nay.md) mục 3.5 (#15, ADR-0015).
 - **Ngoài Lưu trữ** (Tìm kiếm, danh sách hôm nay), dòng việc hiện nhãn "Lưu trữ · <ngăn>" thay cho ngày dự định (FR-VIEC-69). Popup chi tiết mục tiêu và card ở tab Mục tiêu chỉ hiện tên ngăn (#14).
 
 ### 3.10 Trôi vào Drift
@@ -305,7 +305,7 @@ Truy về: NT-DRIFT-03
 
 ### Ra khỏi Drift
 
-**FR-DRIFT-17** Việc rời Drift khi được kéo vào một ngày (tab Hôm nay, tab Lịch, vùng chính của Hôm nay, Bảng, Lịch), bấm T, chọn một ngày ở chip Ngày hoặc icon lịch trên dòng việc, bấm xong, hoặc khi đang hiện ké trong danh sách hôm nay mà được kéo đổi chỗ, bấm Alt+↑ ↓ hay sửa Kế hoạch (#15). Kéo sang một ngày và T có toast Hoàn tác; T trên một việc hiện ké thì việc giữ nguyên vị trí. Xong không có toast, Ctrl+Z hoàn tác được (#14). Xếp ngầm một việc hiện ké (kéo đổi chỗ, Alt+↑ ↓, sửa Kế hoạch) không có toast, Ctrl+Z hoàn tác được, nhật ký ghi "Xếp vào hôm nay" (FR-VIEC-75). Việc ở Drift hiện ké không có ▶ và ô Thực tế. Nhật ký ghi việc ra khỏi Drift.
+**FR-DRIFT-17** Việc rời Drift khi được kéo vào một ngày (tab Hôm nay, tab Lịch, vùng chính của Hôm nay, Bảng, Lịch), bấm T, chọn một ngày ở chip Ngày hoặc icon lịch trên dòng việc, bấm xong, hoặc khi được xếp ngầm vào hôm nay lúc đang hiện ké (FR-HN-15). Kéo sang một ngày và T có toast Hoàn tác. Xong không có toast, Ctrl+Z hoàn tác được (#14). Nhật ký ghi việc ra khỏi Drift. (Phần hiện ké chuyển sang FR-HN-15, 16 ở #46.)
 Truy về: NT-DRIFT-05
 
 ### Lọc
@@ -333,7 +333,7 @@ Truy về: NT-DRIFT-06
 **FR-DRIFT-24** Màn Tập trung không cho chọn một việc ở Drift để làm. Dòng việc của việc ở Drift không có nút ▶ (FR-VIEC-72).
 Truy về: NT-DRIFT-06
 
-**FR-DRIFT-25** Việc ở Drift có hạn chót hôm nay hoặc đã qua vẫn ở Drift, đúng ngăn và vị trí, và hiện ké trong danh sách hôm nay, ở đầu nhóm chưa xong, với nhãn "Lưu trữ · <ngăn>" và không có nút ▶ (ADR-0015). Hạn chót đã qua thì dòng việc có tag "Quá hạn" ở mọi chỗ; hạn chót hôm nay chưa qua thì hiện `Hạn <giờ>`, hoặc `Hạn hôm nay` nếu hạn chỉ có ngày. Không có thay đổi nào tự xảy ra.
+**FR-DRIFT-25** Việc ở Drift có hạn chót hôm nay hoặc đã qua vẫn ở Drift, đúng ngăn và vị trí; không có thay đổi nào tự xảy ra. Hạn chót đã qua thì dòng việc có tag "Quá hạn" ở mọi chỗ, kể cả màn và tab Lưu trữ (ADR-0015). Việc đó hiện ké trong danh sách hôm nay theo FR-HN-12 đến 14 (phần hiện ké chuyển sang `hom-nay.md` ở #46).
 Truy về: NT-DRIFT-06
 
 ### Trôi vào Drift

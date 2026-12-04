@@ -1,6 +1,6 @@
 # Test case nhóm Drift
 
-Cập nhật: 04/12/2026 · Trạng thái: bản nháp, chờ duyệt (#35), sửa theo #15
+Cập nhật: 04/12/2026 · Trạng thái: bản nháp, chờ duyệt (#35), sửa theo #15, #46
 
 Test case cho [`features/drift.md`](../features/drift.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Test case không ghi đồng hồ thì dùng "Đồng hồ: T3 08/12/2026 09:00". Lịch làm việc mặc định T2–T6, mốc đầu ngày 04:00.
 
@@ -475,7 +475,7 @@ Việc vào Nháp, trừ khi người dùng tự chọn ngăn.
 
 | | |
 |---|---|
-| Truy về | FR-DRIFT-17, FR-DRIFT-25 |
+| Truy về | FR-DRIFT-17, FR-DRIFT-25, FR-HN-13, FR-HN-14, FR-HN-15, FR-HN-16 |
 | Dạng | Chính |
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |

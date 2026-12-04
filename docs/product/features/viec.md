@@ -1,6 +1,6 @@
 # Nhóm Việc
 
-Cập nhật: 04/12/2026 · Trạng thái: bản nháp, chờ duyệt (#31; sửa theo #15)
+Cập nhật: 04/12/2026 · Trạng thái: bản nháp, chờ duyệt (#31; sửa theo #15, #46)
 
 Flow, checklist nghiệm thu và FR của nhóm Việc. Nguồn là kết quả grilling ở #12 cùng comment đính chính sau review, vòng đời việc ở #7, và flow màn Hôm nay ở #15 ([ADR-0015](../../adr/0015-viec-do-va-viec-toi-han-hien-ke-trong-danh-sach-hom-nay.md), [ADR-0016](../../adr/0016-moi-channel-mot-mau-rieng-bo-loai-channel.md)). Mô hình dữ liệu và ràng buộc chung nằm ở [`SRS.md`](../SRS.md); mâu thuẫn thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md). Test case: [`tests/viec.md`](../tests/viec.md).
 
@@ -14,7 +14,7 @@ Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ c
 
 | Thuộc nhóm này | Thuộc nhóm khác |
 |---|---|
-| Thuộc tính của việc; popup Thêm việc và Chi tiết việc | Màn Hôm nay, danh sách hôm nay (việc hiện ké, thứ tự): #46. FR-VIEC-75 (xếp ngầm việc hiện ké) đặt tạm ở đây; #46 chuyển sang `hom-nay.md` |
+| Thuộc tính của việc; popup Thêm việc và Chi tiết việc | Màn Hôm nay, danh sách hôm nay (việc hiện ké, xếp vào hôm nay, thứ tự): [`hom-nay.md`](hom-nay.md). FR-VIEC-75 đã chuyển sang FR-HN-15 (#46) |
 | Hoàn thành, đổi ngày dự định, cho vào Drift từ popup và phím tắt | Ngăn, màn Lưu trữ, trôi vào Drift, Keep / Let go: [`drift.md`](drift.md) |
 | Subtask, lặp lại, lập lịch cứng, nhân bản | Kéo việc trên Bảng và Lịch, lần dự kiến trên Lịch tháng: #16 |
 | Xoá, thùng rác, Hoàn tác, nhật ký hoạt động | Timer, màn Tập trung, danh sách bản ghi thời gian: #17 |
@@ -110,6 +110,7 @@ Người dùng đã tự chọn channel trong popup đang mở thì app không c
 - Phím đổi được ở Cài đặt › Windows. Phím bị app khác chiếm thì báo và cho chọn phím khác (WIN-05, #20).
 - Chuột có phần mềm gán phím (ví dụ Logi Options+) gán một nút cho phím này là dùng được; app không tích hợp gì thêm.
 - App đã thoát hẳn thì phím không có tác dụng.
+- Bấm "Quản lý channel" ở dropdown channel trong cửa sổ Thêm việc nhanh: cửa sổ đóng, nội dung đang viết bị xoá, cửa sổ app mở ở Cài đặt › Channel; không có đường quay lại cửa sổ nhanh (suy ra ở #15, đã duyệt ở #46).
 
 ### 3.3 Chi tiết việc
 
@@ -297,7 +298,7 @@ Chi tiết việc › ⋯ › Nhân bản, hoặc Ctrl+D trên việc đang ch�
 Ghi kèm thời điểm, tác nhân (người dùng, agent, hệ thống), giá trị trước và sau:
 
 - tạo việc, kèm nguồn: popup Thêm việc, Thêm việc nhanh, agent, nhân bản, series;
-- tiêu đề, ngày dự định, vào hoặc ra Drift, trôi vào Drift; việc hiện ké được xếp ngầm vào hôm nay thì ghi "Xếp vào hôm nay" (mục 3.15, #15);
+- tiêu đề, ngày dự định, vào hoặc ra Drift, trôi vào Drift; việc hiện ké được xếp ngầm vào hôm nay thì ghi "Xếp vào hôm nay" ([`hom-nay.md`](hom-nay.md) mục 3.6, #15);
 - xong, bỏ xong, xoá, khôi phục;
 - thời lượng, hạn chót, priority, channel, mục tiêu;
 - timebox thêm, đổi, gỡ, kể cả thay đổi từ Google (nguồn Google Calendar);
@@ -346,7 +347,7 @@ Phím một chữ chỉ chạy khi con trỏ không ở ô nhập. Bản 1.0 kh�
 | Alt+↑ / Alt+↓ | Đổi chỗ việc đang chọn với việc ngay trên / ngay dưới trong cùng nhóm; ở đầu hay cuối nhóm thì không có tác dụng (#15) |
 | Enter | Mở chi tiết việc đang chọn |
 | Space | Xong / bỏ xong. Không có tác dụng ở màn Lưu trữ (#13) |
-| T | Dời vào hôm nay. Trên một việc hiện ké thì xếp việc vào hôm nay, có toast, việc giữ nguyên vị trí trong danh sách (#15) |
+| T | Dời vào hôm nay. Trên một việc hiện ké: xem [`hom-nay.md`](hom-nay.md) mục 3.6 |
 | D | Cho vào Drift; với một lần lặp là Bỏ lần này. Không có tác dụng với việc đã ở Drift |
 | F | Chạy timer cho việc đang chọn và mở màn Tập trung, như nút ▶ (#15). Không có tác dụng với việc ở Drift (#13) |
 | 1 / 2 / 3 / 4 | Priority Gấp / Cao / Trung bình / Thấp |
@@ -360,6 +361,8 @@ Phím một chữ chỉ chạy khi con trỏ không ở ô nhập. Bản 1.0 kh�
 | Alt+← (hoặc nút lùi của chuột) | Quay về popup trước trong chuỗi việc ↔ mục tiêu; ở popup đầu tiên thì đóng popup (ADR-0005, #14) |
 
 Bảng phím tắt là một popup liệt kê các phím theo nhóm, kèm ghi chú phím một chữ không chạy khi đang gõ.
+
+Phím riêng của màn Hôm nay (↑ ↓ xuyên hai nhóm, Space ở ngày đã qua, D, T và F trên việc hiện ké): [`hom-nay.md`](hom-nay.md) mục 3.13.
 
 ### 3.15 Dòng việc
 
@@ -377,11 +380,7 @@ Dùng chung cho mọi danh sách: Hôm nay, Bảng, Lưu trữ (màn và tab), T
   - ở một ngày sau hôm nay: `Hạn 16/12`, không có màu nhấn (#15).
 - **Màu channel:** không còn vạch màu. Màu channel chỉ nằm ở dấu `#` đứng trước tên channel; chữ tên vẫn xám (ADR-0016).
 - **Việc ở Drift:** ngoài màn và tab Lưu trữ (Tìm kiếm, danh sách hôm nay khi việc hiện ké), dòng việc hiện nhãn "Lưu trữ · <ngăn>" (#13).
-- **Xếp ngầm việc hiện ké** (danh sách hôm nay, [ADR-0015](../../adr/0015-viec-do-va-viec-toi-han-hien-ke-trong-danh-sach-hom-nay.md), #15):
-  - kéo đổi chỗ, Alt+↑ ↓, ▶ (hoặc phím F), nút Bắt đầu trong Chi tiết việc, sửa Kế hoạch hay Thực tế trên một việc hiện ké thì việc được xếp vào hôm nay: ngày dự định thành hôm nay, đếm lại từ đầu;
-  - không có toast; Ctrl+Z hoàn tác được; nhật ký ghi "Xếp vào hôm nay";
-  - việc giữ nguyên vị trí đang đứng, trừ khi kéo thì nằm theo chỗ thả; phím T cũng xếp vào hôm nay, giữ vị trí, nhưng có toast;
-  - việc ở Drift hiện ké không có ▶ và ô Thực tế; sửa Kế hoạch của nó cũng xếp nó vào hôm nay.
+- **Việc hiện ké và xếp ngầm vào hôm nay** (danh sách hôm nay): [`hom-nay.md`](hom-nay.md) mục 3.5, 3.6, FR-HN-12 đến 16.
 - **Nút ▶:** chạy timer và mở màn Tập trung toàn màn hình; Esc hoặc nút thoát thì về màn trước đó, timer vẫn chạy (màn Tập trung: #17).
   - Ở mọi danh sách (Hôm nay, kể cả khi xem ngày khác, Bảng, Tìm kiếm, tab Hôm nay ở màn Lưu trữ), ▶ hiện khi hover ở mọi việc chưa xong không ở Drift.
   - Riêng danh sách hôm nay: ▶ luôn hiện, không cần hover, ở việc chưa xong đầu tiên và ở việc đã có Thực tế.
@@ -638,7 +637,7 @@ Truy về: NT-VIEC-15
 **FR-VIEC-60** Channel của việc mới được tự chọn theo ba bước ở mục 3.1. Người dùng đã tự chọn channel trong popup đang mở thì app không chọn đè.
 Truy về: NT-VIEC-16
 
-**FR-VIEC-61** Dropdown channel chỉ để chọn: liệt kê channel theo thứ tự, mỗi channel kèm chấm màu; cuối dropdown có mục "Quản lý channel" mở Cài đặt › Channel. Không tạo channel từ dropdown. Bấm "Quản lý channel" trong popup Thêm việc thì app không hỏi gì, sang Cài đặt › Channel ngay và xoá nội dung đang viết; quay lại bằng nút lùi của chuột hoặc Alt+← thì về màn trước với popup Thêm việc mở lại, trống. Bấm từ Chi tiết việc thì sang Cài đặt ngay, chuỗi popup đóng (#15, thay "Tạo channel «X»" và popup Quản lý channel).
+**FR-VIEC-61** Dropdown channel chỉ để chọn: liệt kê channel theo thứ tự, mỗi channel kèm chấm màu; cuối dropdown có mục "Quản lý channel" mở Cài đặt › Channel. Không tạo channel từ dropdown. Bấm "Quản lý channel" trong popup Thêm việc thì app không hỏi gì, sang Cài đặt › Channel ngay và xoá nội dung đang viết; quay lại bằng nút lùi của chuột hoặc Alt+← thì về màn trước với popup Thêm việc mở lại, trống. Bấm từ Chi tiết việc thì sang Cài đặt ngay, chuỗi popup đóng (#15, thay "Tạo channel «X»" và popup Quản lý channel). Bấm trong cửa sổ Thêm việc nhanh thì cửa sổ đóng, nội dung đang viết bị xoá, cửa sổ app mở ở Cài đặt › Channel, không có đường quay lại cửa sổ nhanh (suy ra ở #15, đã duyệt ở #46).
 Truy về: NT-VIEC-16
 
 **FR-VIEC-62** Mục Channel trong Cài đặt cho thêm, đổi tên, đổi màu, kéo sắp thứ tự. Tên duy nhất không phân biệt hoa thường, 1–40 ký tự. Channel không có loại. Không có popup Quản lý channel riêng (#15, ADR-0016).
@@ -680,8 +679,7 @@ Truy về: NT-VIEC-20
 **FR-VIEC-73** Hover một dòng việc thì cả dòng đổi nền, và ở chỗ trống trên dòng hiện icon lịch (chọn ngày hoặc ngăn Lưu trữ, như chip Ngày), icon cờ (Ưu tiên) và icon mục tiêu (dropdown để gắn). Bấm mục tiêu đã gắn thì mở popup chi tiết mục tiêu; bấm channel thì mở dropdown channel; bấm Kế hoạch thì mở dropdown 5p–8g; bấm Thực tế thì mở dropdown thực tế (mục 3.6). Bấm vào chỗ khác trên dòng (trừ ô xong và các nút) thì mở Chi tiết việc (#15).
 Truy về: NT-VIEC-19
 
-**FR-VIEC-75** Một việc đang hiện ké trong danh sách hôm nay được xếp ngầm vào hôm nay (ngày dự định thành hôm nay) khi người dùng kéo đổi chỗ nó, bấm Alt+↑ ↓, bấm ▶ hoặc F, bấm Bắt đầu trong Chi tiết việc, hay sửa Kế hoạch hoặc Thực tế của nó. Xếp ngầm không có toast, hoàn tác được bằng Ctrl+Z, và nhật ký ghi "Xếp vào hôm nay". Việc giữ nguyên vị trí đang đứng, trừ khi kéo thì nằm theo chỗ thả. Phím T trên việc hiện ké cũng xếp vào hôm nay và giữ vị trí, nhưng có toast. Việc ở Drift hiện ké không có ▶ và ô Thực tế; sửa Kế hoạch của nó cũng xếp nó vào hôm nay (#15, ADR-0015).
-Truy về: NT-VIEC-05
+**FR-VIEC-75** (bỏ) Chuyển sang FR-HN-15 và FR-HN-16 ở [`hom-nay.md`](hom-nay.md) (#46).
 
 ## 6. Truy vết checklist → FR
 
@@ -691,7 +689,7 @@ Truy về: NT-VIEC-05
 | NT-VIEC-02 | FR-VIEC-07 |
 | NT-VIEC-03 | FR-VIEC-13, 14, 15, 16 |
 | NT-VIEC-04 | FR-VIEC-08, 09, 10, 11, 70, 71 |
-| NT-VIEC-05 | FR-VIEC-12, 18, 19, 20, 75 |
+| NT-VIEC-05 | FR-VIEC-12, 18, 19, 20 |
 | NT-VIEC-06 | FR-VIEC-22, 23, 24 |
 | NT-VIEC-07 | FR-VIEC-25, 26, 27 |
 | NT-VIEC-08 | FR-VIEC-28, 29, 30, 31, 32, 33, 34 |
@@ -727,7 +725,7 @@ Những điểm #12 chưa nói thẳng, được suy ra khi viết FR. Đã duy�
 
 - Màu mặc định của channel mới là màu đầu tiên chưa channel nào dùng, theo thứ tự bảng; xám đứng đầu nên "Công việc" là xám; hết màu thì quay vòng; người dùng tự chọn thì được trùng (FR-VIEC-74).
 - Bấm ▶, phím F hay nút Bắt đầu trên một việc của ngày khác hôm nay thì việc được xếp vào hôm nay, như việc hiện ké (FR-VIEC-72).
-- Việc được xếp ngầm giữ nguyên vị trí đang đứng, trừ khi kéo (FR-VIEC-75).
+- Việc được xếp ngầm giữ nguyên vị trí đang đứng, trừ khi kéo (FR-HN-15).
 
 - Thêm từ Lịch sau khi kéo một khoảng giờ thì Kế hoạch giữ bằng độ dài khoảng kéo, thắng quy tắc tiêu đề trùng (mục 3.1, FR-VIEC-70).
 - Chip Kế hoạch đi theo tiêu đề như channel tự chọn: tiêu đề hết trùng thì về 30 phút, cho tới khi người dùng tự đổi chip (mục 3.1, FR-VIEC-70).
@@ -735,4 +733,6 @@ Những điểm #12 chưa nói thẳng, được suy ra khi viết FR. Đã duy�
 
 Điểm suy ra trước đây "hỏi «Bỏ việc đang viết?» khi bấm «Quản lý channel»" bị bỏ: #15 chốt không hỏi gì, sang Cài đặt ngay (mục 3.1).
 
-FR-VIEC-75 và phần việc hiện ké ở mục 3.15 quy định hành vi của danh sách hôm nay. Chúng nằm tạm ở đây; #46 chuyển sang `hom-nay.md` và để lại một dòng trỏ tới.
+FR-VIEC-75 và phần việc hiện ké ở mục 3.15 đã chuyển sang [`hom-nay.md`](hom-nay.md) (#46).
+
+**Suy ra ở #15, đã duyệt ở #46:** "Quản lý channel" trong cửa sổ Thêm việc nhanh đóng cửa sổ, xoá nội dung đang viết và mở cửa sổ app ở Cài đặt › Channel; không có đường quay lại cửa sổ nhanh (mục 3.2, FR-VIEC-61).

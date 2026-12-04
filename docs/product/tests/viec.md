@@ -1,6 +1,6 @@
 # Test case nhóm Việc
 
-Cập nhật: 04/12/2026 · Trạng thái: bản nháp, chờ duyệt (#31; sửa theo #15)
+Cập nhật: 04/12/2026 · Trạng thái: bản nháp, chờ duyệt (#31; sửa theo #15, #46)
 
 Test case cho [`features/viec.md`](../features/viec.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Test case không ghi đồng hồ thì dùng "Đồng hồ: T3 08/12/2026 09:00".
 
@@ -380,12 +380,12 @@ Hoàn thành, đổi ngày, cho vào Drift và timer theo #7.
 
 | | |
 |---|---|
-| Truy về | FR-VIEC-21, FR-VIEC-75 |
+| Truy về | FR-VIEC-21, FR-HN-15 |
 | Dạng | Biên |
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | MAU-TRONG, thêm: việc E xếp T2 07/12, chưa xong (hiện ké đầu danh sách hôm nay) |
-| Ghi chú | Bấm ▶ trên một việc hiện ké thì việc được xếp ngầm vào hôm nay, không có toast (ADR-0015, FR-VIEC-75); quy tắc hiện ké do #46 viết |
+| Ghi chú | Bấm ▶ trên một việc hiện ké thì việc được xếp ngầm vào hôm nay, không có toast (ADR-0015, FR-HN-15) |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
@@ -1123,7 +1123,7 @@ Sửa một lần không đụng series; thao tác series chỉ đổi các lầ
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | MAU-TRONG, thêm: việc A xếp 08/12, channel Cá nhân |
-| Ghi chú | Bỏ "Tạo channel «X»" và popup Quản lý channel (#15, ADR-0016). Không hỏi gì khi sang Cài đặt, kể cả khi đang viết (#15, thay điểm suy ra hỏi "Bỏ việc đang viết?") |
+| Ghi chú | Bỏ "Tạo channel «X»" và popup Quản lý channel (#15, ADR-0016). Không hỏi gì khi sang Cài đặt, kể cả khi đang viết (#15, thay điểm suy ra hỏi "Bỏ việc đang viết?"). Bước 8–9 theo điểm suy ra đã duyệt ở #46 (`hom-nay.md` mục 7, điểm 4) |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
@@ -1134,6 +1134,8 @@ Sửa một lần không đụng series; thao tác series chỉ đổi các lầ
 | 5 | Thêm channel "Sức khoẻ", kéo lên đầu. Đổi tên Cá nhân thành "Riêng tư" | Thứ tự Sức khoẻ, Công việc, Riêng tư. Dòng việc A hiện "#Riêng tư" |
 | 6 | Mở popup Thêm việc, mở dropdown Channel | Thứ tự Sức khoẻ, Công việc, Riêng tư |
 | 7 | Esc. Mở chi tiết A, mở dropdown Channel, chọn mục quản lý channel | Không hỏi gì; popup Chi tiết việc đóng; Cài đặt mở ở mục Channel |
+| 8 | Thu nhỏ cửa sổ app. Bấm Ctrl+Alt+N, gõ "Gọi điện", mở dropdown Channel, chọn mục quản lý channel | Không hỏi gì. Cửa sổ Thêm việc nhanh đóng, không có việc mới. Cửa sổ app hiện lên, mở ở Cài đặt › Channel |
+| 9 | Bấm Alt+← | Về màn trước đó của cửa sổ app. Cửa sổ Thêm việc nhanh không mở lại; không có việc "Gọi điện" ở Nháp |
 
 #### TC-VIEC-63 · Xoá channel còn việc
 
@@ -1433,7 +1435,7 @@ Bắt đầu và dừng timer bằng ▶ và ⏸ trên dòng việc (#15).
 | Cách chạy | Giao diện |
 | Tiền điều kiện | MAU-TRONG |
 | Dữ liệu | Việc A, B, C xếp 08/12, chưa xong, theo thứ tự đó. Việc D, E xếp 08/12, đã xong; E ở đầu nhóm đã xong |
-| Ghi chú | Alt+↑ ↓ trên một việc hiện ké thì xếp việc vào hôm nay: TC-VIEC-79 |
+| Ghi chú | Alt+↑ ↓ trên một việc hiện ké thì xếp việc vào hôm nay: TC-HN-07 ([`hom-nay.md`](hom-nay.md)) |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
@@ -1477,30 +1479,9 @@ Bắt đầu và dừng timer bằng ▶ và ⏸ trên dòng việc (#15).
 | 16 | Esc | Về Bảng (màn trước đó); timer vẫn chạy; E nằm ở cột 08/12 |
 | 17 | Mở màn Hôm nay, chuyển sang xem T5 10/12. Không hover, rồi hover dòng C | Không hover thì không dòng nào có ▶; hover C thì ▶ hiện |
 
-#### TC-VIEC-79 · Xếp ngầm việc hiện ké vào hôm nay
+#### TC-VIEC-79 · (bỏ) Xếp ngầm việc hiện ké vào hôm nay
 
-| | |
-|---|---|
-| Truy về | FR-VIEC-75 |
-| Dạng | Chính |
-| Ưu tiên | P2 |
-| Cách chạy | Giao diện |
-| Tiền điều kiện | MAU-TRONG |
-| Dữ liệu | Việc A xếp 08/12, chưa xong. Việc P, Q, R, S, U xếp T2 07/12, chưa xong (việc dở, hiện ké trong danh sách hôm nay). Việc V trong Drift, ngăn Nháp, hạn chót 07/12 (quá hạn, hiện ké) |
-| Ghi chú | ▶ trên một việc hiện ké: TC-VIEC-21. Quy tắc hiện ké: ADR-0015, `features/hom-nay.md` (#46) |
-
-| # | Bước | Kết quả mong đợi |
-|---|---|---|
-| 1 | Ở màn Hôm nay, kéo P xuống ngay dưới A | P xếp 08/12, nằm ngay dưới A. Không có toast |
-| 2 | Mở chi tiết P, xem nhật ký | Có dòng "Xếp vào hôm nay" |
-| 3 | Esc. Ctrl+Z | P về 07/12, lại hiện ké |
-| 4 | Chọn Q, bấm Alt+↓ | Q xếp 08/12. Không có toast |
-| 5 | Ghi nhớ vị trí của R. Bấm Kế hoạch trên dòng R, chọn 1g | R có Kế hoạch 1g, xếp 08/12, vẫn ở đúng vị trí cũ. Không có toast |
-| 6 | Mở chi tiết U, bấm Thực tế, chọn 15p | U có Thực tế 15p, xếp 08/12. Không có toast |
-| 7 | Esc. Mở chi tiết S, bấm Bắt đầu | Màn Tập trung mở với S; S xếp 08/12. Esc: S vẫn ở đúng vị trí trước khi bấm |
-| 8 | Esc. Chọn P, bấm T | P xếp 08/12; có toast Hoàn tác; P giữ nguyên vị trí trong danh sách |
-| 9 | Xem dòng V, rồi hover | Nhãn "Lưu trữ · Nháp", tag Quá hạn. Không có ▶, không có ô Thực tế, kể cả khi hover |
-| 10 | Bấm Kế hoạch trên dòng V, chọn 45p | V có Kế hoạch 45p, ra khỏi Drift, xếp 08/12. Không có toast |
+Chuyển sang TC-HN-07 ở [`hom-nay.md`](hom-nay.md), cùng FR-VIEC-75 sang FR-HN-15 và FR-HN-16 (#46).
 
 ## Truy vết
 
@@ -1580,4 +1561,4 @@ Bắt đầu và dừng timer bằng ▶ và ⏸ trên dòng việc (#15).
 | FR-VIEC-72 | TC-VIEC-76, TC-VIEC-78 |
 | FR-VIEC-73 | TC-VIEC-78 |
 | FR-VIEC-74 | TC-VIEC-75 |
-| FR-VIEC-75 | TC-VIEC-21, TC-VIEC-79 |
+| FR-VIEC-75 | (bỏ, chuyển sang FR-HN-15 và FR-HN-16) |

@@ -1,6 +1,6 @@
 # Snow Rise 1.0: SRS
 
-Cập nhật: 04/12/2026 · Trạng thái: bản nháp, chờ duyệt (#9)
+Cập nhật: 05/12/2026 · Trạng thái: bản nháp, chờ duyệt (#9)
 
 Tài liệu này ghi các yêu cầu chung cho cả app: quy ước, mô hình dữ liệu khái niệm, ràng buộc sẵn sàng cloud, yêu cầu riêng cho Windows và yêu cầu phi chức năng. Vấn đề, tính năng và màn hình nằm ở [`PRD.md`](PRD.md). Flow, checklist nghiệm thu và FR của từng nhóm nằm ở `features/<nhóm>.md`. Thuật ngữ theo [`context/GLOSSARY.md`](../../context/GLOSSARY.md).
 
@@ -28,7 +28,7 @@ Mâu thuẫn giữa một file nhóm và SRS thì SRS thắng, cho tới khi SRS
 
 | Nhóm | Mã | Nhóm | Mã |
 |---|---|---|---|
-| Việc | VIEC | Agent và ba nhịp | AG |
+| Việc | VIEC | Agent | AG |
 | Drift | DRIFT | Google Calendar | GC |
 | Mục tiêu | MT | Windows | WIN |
 | Hôm nay | HN | Thông báo | TB |
@@ -84,6 +84,9 @@ erDiagram
     Viec ||--o{ Timebox : "xếp giờ"
     Viec ||--o{ BanGhiThoiGian : "đã làm"
     Viec ||--o{ NhatKyHoatDong : "ghi lại"
+    CuocTroChuyen ||--o{ TinNhan : "gồm"
+    CuocTroChuyen ||--o{ ThayDoiCuaAgent : "Đã thay đổi"
+    LichChay |o--o{ CuocTroChuyen : "mỗi lượt một cuộc"
 ```
 
 Cả file dữ liệu thuộc về một Hồ sơ, nên sơ đồ không vẽ quan hệ tới Hồ sơ (CLD-05).
@@ -96,8 +99,8 @@ Mọi thực thể có `id` (UUIDv7), `created_at`, `updated_at`; thực thể x
 |---|---|---|
 | **Hồ sơ** | Cài đặt của hồ sơ (mục 2.4); thời điểm chạy gần nhất của bước trôi vào Drift (dữ liệu hệ thống, không hiện ở giao diện) | Đúng một bản ghi mỗi máy |
 | **Channel** | tên, màu (một trong 12 màu của bảng màu channel), thứ tự | App tạo sẵn "Công việc" và "Cá nhân". Không có loại; màu là dữ liệu của hồ sơ, có trong file xuất, không ghi lên Google (#15, [ADR-0016](../adr/0016-moi-channel-mot-mau-rieng-bo-loai-channel.md)). Channel mới nhận màu đầu tiên trong bảng chưa channel nào dùng; xám đứng đầu bảng; hết màu thì quay vòng |
-| **Mục tiêu** | tiêu đề, ghi chú, channel (đúng một), tuần bắt đầu (ngày Thứ Hai của tuần ISO), trạng thái (Mới tạo / Đang thực hiện / Hoàn thành), đã từng có việc, thời điểm hoàn thành, thứ tự | Chỉ người dùng (hoặc agent theo yêu cầu của người dùng) đặt Hoàn thành; không tự hoàn thành. Gắn việc vào mục tiêu Hoàn thành thì mở lại, trừ lần lặp do series tự sinh. Mở lại thì về Đang thực hiện, hoặc Mới tạo nếu chưa từng có việc. Xoá mục tiêu bằng `deleted_at`, không vào Thùng rác; việc chỉ bỏ liên kết (#14, [ADR-0004](../adr/0004-muc-tieu-hoan-thanh-bang-tay-theo-tuan.md)) |
-| **Việc** | tiêu đề, ghi chú, channel (đúng một), mục tiêu (không hoặc một), thời lượng dự kiến (luôn có, mặc định 30 phút, #15), priority (luôn có, mặc định Trung bình), hạn chót (thời điểm nếu có giờ, ngày nếu chỉ có ngày), trạng thái (Đã xếp / Drift / Hoàn thành / Đã xoá), ngày dự định (trống khi ở Drift), ngăn (chỉ khi ở Drift, mặc định Nháp), thời điểm vào ngăn, thời điểm Keep gần nhất, thứ tự trong danh sách, thứ tự trong mục tiêu, thời điểm hoàn thành, trạng thái trước khi xoá (gồm ngăn) | Ngăn, thời điểm vào ngăn và thời điểm Keep dùng để chọn việc hỏi Keep / Let go ở Weekly Settle (#13). Instance có thêm series và ngày gốc; instance tách khỏi series thì bỏ liên kết series, ngày gốc thành ngày ngoại lệ. Instance không bao giờ ở trạng thái Drift: logic nghiệp vụ từ chối mọi đường chuyển (kéo, agent, kể cả thao tác hàng loạt của agent) (#12, #15). Khôi phục từ thùng rác dùng "trạng thái trước khi xoá" |
+| **Mục tiêu** | tiêu đề, ghi chú, channel (đúng một), tuần bắt đầu (ngày Thứ Hai của tuần ISO), trạng thái (Mới tạo / Đang thực hiện / Hoàn thành), đã từng có việc, thời điểm hoàn thành, thứ tự | Chỉ người dùng hoặc agent đặt Hoàn thành, agent khi người dùng yêu cầu hoặc đã dặn ([ADR-0025](../adr/0025-agent-ghi-thang-hoan-tac-bang-khoi-da-thay-doi.md)); không tự hoàn thành. Gắn việc vào mục tiêu Hoàn thành thì mở lại, trừ lần lặp do series tự sinh. Mở lại thì về Đang thực hiện, hoặc Mới tạo nếu chưa từng có việc. Xoá mục tiêu bằng `deleted_at`, không vào Thùng rác; việc chỉ bỏ liên kết (#14, [ADR-0004](../adr/0004-muc-tieu-hoan-thanh-bang-tay-theo-tuan.md)) |
+| **Việc** | tiêu đề, ghi chú, channel (đúng một), mục tiêu (không hoặc một), thời lượng dự kiến (luôn có, mặc định 30 phút, #15), priority (luôn có, mặc định Trung bình), hạn chót (thời điểm nếu có giờ, ngày nếu chỉ có ngày), trạng thái (Đã xếp / Drift / Hoàn thành / Đã xoá), ngày dự định (trống khi ở Drift), ngăn (chỉ khi ở Drift, mặc định Nháp), thời điểm vào ngăn, thời điểm Keep gần nhất, thứ tự trong danh sách, thứ tự trong mục tiêu, thời điểm hoàn thành, trạng thái trước khi xoá (gồm ngăn) | Ngăn, thời điểm vào ngăn và thời điểm Keep dùng để chọn việc agent hỏi Keep / Let go khi dọn Drift (#13; Weekly Settle bỏ ở #18). Instance có thêm series và ngày gốc; instance tách khỏi series thì bỏ liên kết series, ngày gốc thành ngày ngoại lệ. Instance không bao giờ ở trạng thái Drift: logic nghiệp vụ từ chối mọi đường chuyển (kéo, agent, kể cả thao tác hàng loạt của agent) (#12, #15). Khôi phục từ thùng rác dùng "trạng thái trước khi xoá" |
 | **Subtask** | tiêu đề, đã xong, thứ tự, Kế hoạch (tuỳ chọn, 5 phút–8 giờ) | Thực thể riêng, không phải việc con: một cấp, tối đa 100 mỗi việc, không có ngày, channel hay timebox. Kế hoạch của subtask không cộng vào Kế hoạch của việc; bản ghi thời gian có thể gắn subtask ([ADR-0021](../adr/0021-subtask-co-ke-hoach-va-timer.md), #17). Xoá subtask thì bản ghi của nó thành bản ghi ở mức việc. Xoá subtask vẫn gắn `deleted_at` nhưng không hiện ở thùng rác (CLD-04, #12) |
 | **Series** | quy tắc lặp (loại, mỗi N, các thứ, ngày hoặc thứ n trong tháng, ngày trong năm), mẫu (tiêu đề, ghi chú, channel, mục tiêu, thời lượng, priority, subtask), giờ cố định (tuỳ chọn, lập lịch cứng), đã dừng | Không có điều kiện kết thúc. Dừng lặp bỏ các lần chưa ai đụng tới từ ngày mai; series đã dừng không bật lại, bật lặp trên một lần của nó là tạo series mới. Instance được sinh thật từ hôm nay tới hết 14 ngày sau hôm nay; không sinh bù ngày đã qua (#12) |
 | **Ngày ngoại lệ** | series, ngày gốc | Series không bao giờ sinh lại instance cho ngày này |
@@ -105,14 +108,17 @@ Mọi thực thể có `id` (UUIDv7), `created_at`, `updated_at`; thực thể x
 | **Bản ghi thời gian** | việc, subtask (tuỳ chọn), bắt đầu, kết thúc, nguồn (timer / nhập tay), ngày làm việc | Nằm trọn trong một ngày làm việc: lần chạy qua 00:00 lưu thành hai bản ghi ([ADR-0022](../adr/0022-timer-tu-dung-khi-roi-may-ban-ghi-khong-qua-0h.md), #17). Ngày làm việc lưu lúc tạo, không tính lại. Lần chạy timer dưới 5 phút không thành bản ghi, trừ khi kết thúc bằng xong việc hay xong subtask. Bản ghi chồng giờ của cùng việc và cùng subtask (hay cùng ở mức việc) thì gộp làm một; khác subtask thì bản ghi vừa thao tác giữ nguyên, bản ghi kia bị cắt phần chồng (FR-TT-16, #58) |
 | **Timer đang chạy** | việc, subtask (tuỳ chọn), thời điểm bắt đầu, nhịp "còn chạy" gần nhất | Tối đa một. Nhịp ghi mỗi phút; app tắt đột ngột thì lần mở sau dừng timer ở nhịp cuối. Timer tự dừng khi khoá màn hình, máy ngủ, thoát app hay tắt máy (ADR-0022) |
 | **Nhật ký hoạt động** | việc, thời điểm, loại thay đổi, giá trị trước và sau, tác nhân (người dùng / agent / hệ thống) | Chỉ thêm, không sửa, không dùng cho đồng bộ |
-| **Bản ghi theo ngày / theo tuần** | những gì người dùng tự nhập trong nhịp (câu trả lời suy ngẫm, điểm 1–5) | Nội dung: chờ #18 |
-| **Mốc đời sống** | chờ #18 | Weekly Settle giữ chỗ mốc đời sống của tuần sau |
+| **Cuộc trò chuyện** | tiêu đề (tự đặt theo tin nhắn đầu, đổi được), ID phiên Claude Code để nói tiếp, model, effort, lịch chạy (nếu cuộc do lịch chạy tạo), hàng chờ (các tin chưa gửi, theo thứ tự; tạm ngưng hay không), context window của lượt gần nhất | Giữ tới khi người dùng xoá (`deleted_at`, không vào Thùng rác). Bản ghi theo ngày / tuần và mốc đời sống bỏ cùng ba nhịp ([ADR-0023](../adr/0023-bo-ba-nhip-o-1-0-agent-la-khung-tro-chuyen.md), #18) |
+| **Tin nhắn** | cuộc, vai (người dùng / agent / hệ thống), nội dung, thời điểm, các tool đọc đã gọi, câu hỏi kèm lựa chọn (nếu agent hỏi lại), lỗi (nếu lượt lỗi) | Chỉ thêm |
+| **Thay đổi của agent** | cuộc, lượt, đối tượng (việc, mục tiêu, lịch chạy, ghi nhớ), giá trị trước và sau, đã hoàn tác | Dữ liệu của khối Đã thay đổi; hoàn tác được tới khi đối tượng bị đổi tiếp (ADR-0025) |
+| **Lịch chạy** | tên, giờ trong ngày, các thứ trong tuần, lời nhắn gửi agent, model, effort, bật/tắt, lần chạy gần nhất (thời điểm, kết quả, cuộc) | Tối đa 10. Giờ theo timezone hiện tại ([ADR-0026](../adr/0026-lich-chay-va-ghi-nho-cua-agent.md)) |
+| **Ghi nhớ** | nội dung (tối đa 500 ký tự), tác giả (người dùng / agent) | Tối đa 100. Agent đọc ở mỗi lượt (ADR-0026) |
 | **Kết nối lịch ngoài** | tài khoản Google, trạng thái (đã kết nối / lỗi kết nối), lịch Snow Rise, lịch được chọn | Một tài khoản (GC-01). Phần nào là cài đặt của máy, phần nào của hồ sơ: mục 2.4 |
 | **Sự kiện ngoài** | lịch, tiêu đề, bắt đầu, kết thúc (hoặc ngày, nếu là sự kiện cả ngày), màu, rảnh/bận, phản hồi của mình, loại sự kiện, nguồn + ID ngoài | Bản sao dẫn xuất, không phải dữ liệu nghiệp vụ: không xuất, xoá khi ngắt kết nối (GC-08) |
 
 Chuỗi popup đã đi qua (việc ↔ mục tiêu, [ADR-0005](../adr/0005-popup-viec-va-muc-tieu-thay-cho-nhau.md)) chỉ nằm trong bộ nhớ, mất khi đóng popup, không ghi nhật ký (#14).
 
-Lịch sử Hoàn tác chỉ nằm trong bộ nhớ, tối đa 20 thao tác, mất khi thoát hẳn app; không lưu xuống DB. Lịch sử gồm cả thao tác trên mục tiêu: tạo, sửa trường, hoàn thành, mở lại, đổi thứ tự, xoá (#14), và đổi màu channel (#15). Mỗi mục nhớ trạng thái của việc (hoặc mục tiêu) ngay sau thao tác; nếu sau đó hệ thống, Google hay agent đã đổi việc thì không hoàn tác, chỉ báo và bỏ mục đó (#12). Chờ ticket nhóm: phiên chat và thẻ đề xuất của agent có lưu hay không (#18).
+Lịch sử Hoàn tác chỉ nằm trong bộ nhớ, tối đa 20 thao tác, mất khi thoát hẳn app; không lưu xuống DB. Lịch sử gồm cả thao tác trên mục tiêu: tạo, sửa trường, hoàn thành, mở lại, đổi thứ tự, xoá (#14), và đổi màu channel (#15). Mỗi mục nhớ trạng thái của việc (hoặc mục tiêu) ngay sau thao tác; nếu sau đó hệ thống, Google hay agent đã đổi việc thì không hoàn tác, chỉ báo và bỏ mục đó (#12). Thay đổi của agent không nằm trong lịch sử này: chúng lưu trong DB và hoàn tác ở khối Đã thay đổi (ADR-0025, #18).
 
 ### 2.3 Thời gian
 
@@ -149,7 +155,9 @@ Ba kiểu lưu theo CLD-02:
 | Ngăn nào của Lưu trữ đang thu gọn | của máy | Dùng chung cho màn Lưu trữ và tab Lưu trữ. Bộ lọc của Lưu trữ không lưu: mở lại app thì hết lọc (#13) |
 | Tự hiện widget, tiếng chuông | của máy | Cài đặt › Widget, mở từ nút cài đặt trên widget; cả hai mặc định bật. Chuông kêu khi Thực tế chạm Kế hoạch và khi hết giờ nghỉ (#17) |
 | Thư mục sao lưu | của máy | Đường dẫn chỉ đúng trên máy này |
-| Kết nối Claude Code | của máy | Không lưu gì của Claude Code, chỉ dò lại mỗi lần |
+| Kết nối Claude Code | của máy | Không lưu gì của Claude Code, chỉ dò lại mỗi lần (khi mở app, khi mở Cài đặt › Agent, khi bấm "Kiểm tra lại") |
+| Model và effort gần nhất | của máy | Cuộc mới và lịch chạy mới lấy lựa chọn này (#18) |
+| Tắt mọi lịch chạy | của máy | Công tắc trong danh sách lịch chạy; tắt thì không lượt theo lịch nào chạy trên máy này (#18) |
 | Giao diện sáng / tối / theo hệ thống | của máy | Mỗi máy chọn riêng |
 | Kết nối Google | của máy | Tài khoản và trạng thái; token nằm trong Credential Manager của máy |
 | Lịch Google được chọn để hiển thị | của hồ sơ | GC-06 |
@@ -271,7 +279,7 @@ App cũng tự sao lưu hằng ngày vào thư mục người dùng chọn và g
 ### 5.5 Quyền riêng tư
 
 - **PRIV-01** App không gửi dữ liệu sử dụng ra khỏi máy, không có telemetry. Muốn thêm thì phải mở lại ADR-0001.
-- **PRIV-02** Dữ liệu chỉ rời máy qua hai đường người dùng chủ động bật: Google Calendar (sau khi kết nối) và agent (mỗi lần người dùng bấm chạy, Claude Code của người dùng gửi nội dung lên Anthropic theo điều khoản của họ).
+- **PRIV-02** Dữ liệu chỉ rời máy qua hai đường người dùng chủ động bật: Google Calendar (sau khi kết nối) và agent (khi người dùng chat với agent, hoặc khi một lịch chạy đang bật tới giờ; Claude Code của người dùng gửi nội dung lên Anthropic theo điều khoản của họ, ADR-0026). Thay "mỗi lần người dùng bấm chạy" (#18).
 
 ### 5.6 Khả năng kiểm thử
 
@@ -321,7 +329,7 @@ Nguồn: kết quả issue #11, [ADR-0003](../adr/0003-ket-noi-google-calendar-t
   - Sự kiện người dùng đã từ chối thì không hiện.
   - Sự kiện cả ngày không chặn giờ.
   - Sự kiện có giờ là **bận**, trừ hai loại: sự kiện đánh dấu "Rảnh" (`transparency: transparent`) và sự kiện "nơi làm việc" (`workingLocation`). Sự kiện "Vắng mặt" (`outOfOffice`) là bận.
-  - Agent không đề xuất timebox chồng lên giờ bận (#24). Người dùng tự xếp chồng vẫn được; trên lịch, các khối chồng giờ chia cột cạnh nhau (#16). Lập lịch cứng vẫn tạo timebox đúng giờ cố định.
+  - Agent không xếp timebox chồng lên giờ bận (#24). Người dùng tự xếp chồng vẫn được; trên lịch, các khối chồng giờ chia cột cạnh nhau (#16). Lập lịch cứng vẫn tạo timebox đúng giờ cố định.
   - Timebox tạm không phải giờ bận và né giờ bận khi xếp hàng (ADR-0018).
 - **GC-10 Lịch Snow Rise.** Lần kết nối đầu, app tạo một lịch phụ tên "Snow Rise" và chỉ ghi vào lịch đó. App không bao giờ tạo, sửa hay xoá sự kiện trên lịch nào khác.
 - **GC-11 Ghi timebox.**
@@ -353,6 +361,7 @@ Nguồn: kết quả issue #11, [ADR-0003](../adr/0003-ket-noi-google-calendar-t
 | Danh sách tính năng, nhóm | #6, PRD |
 | Khả năng của Tauri trên Windows | #4 |
 | Agent qua Claude Code | [ADR-0002](../adr/0002-nhip-chay-bang-agent-claude-code-cua-nguoi-dung.md) |
+| Cuộc trò chuyện, thay đổi của agent, lịch chạy, ghi nhớ, PRIV-02 | #18, ADR-0023, [ADR-0024](../adr/0024-moi-truong-agent-chi-mcp-snow-rise.md), ADR-0025, ADR-0026 |
 | Quy ước mã, kiểu lưu hạn chót, tuần, phân loại cài đặt, Windows, NFR | #9 |
 | Mã test case, khả năng kiểm thử | #10 |
 | Cách đo hiệu năng, log thời gian (TEST-04) | #29 |

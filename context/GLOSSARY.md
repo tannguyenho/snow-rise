@@ -7,7 +7,7 @@ Một ngày lịch từ 00:00 tới 24:00 theo timezone của người dùng. M�
 _Avoid_: mốc đầu ngày, day_start_time, ngày bắt đầu lúc 04:00
 
 **Tuần**:
-Bảy ngày làm việc liên tiếp từ Thứ Hai tới Chủ Nhật theo ISO 8601, tính cả những ngày không nằm trong lịch làm việc. Weekly Settle và mọi số liệu "của tuần" đều theo tuần này (chốt 02/12/2026, #9).
+Bảy ngày làm việc liên tiếp từ Thứ Hai tới Chủ Nhật theo ISO 8601, tính cả những ngày không nằm trong lịch làm việc. Mọi số liệu "của tuần" đều theo tuần này (chốt 02/12/2026, #9).
 _Avoid_: tuần bắt đầu Chủ Nhật, 7 ngày gần nhất
 
 **Lịch làm việc**:
@@ -45,11 +45,11 @@ _Avoid_: break, Pomodoro
 ## Nhịp
 
 **Nhịp**:
-Một khoảnh khắc có dẫn dắt để người dùng chậm lại, lập kế hoạch hoặc khép lại ngày hay tuần, ví dụ Morning Rise, Snow Path, Weekly Settle. Tên hiển thị trên giao diện chốt khi viết UX writing (chốt 02/12/2026).
+Một khoảnh khắc có dẫn dắt để người dùng chậm lại, lập kế hoạch hoặc khép lại ngày hay tuần, ví dụ Morning Rise, Snow Path, Weekly Settle. Tên hiển thị trên giao diện chốt khi viết UX writing (chốt 02/12/2026). Bản 1.0 bỏ ba nhịp, agent là khung trò chuyện tự do; nhịp là ý tưởng sau 1.0 (chốt 05/12/2026, #18, [ADR-0023](../docs/adr/0023-bo-ba-nhip-o-1-0-agent-la-khung-tro-chuyen.md)).
 _Avoid_: nghi thức, ritual
 
 **Let it snow**:
-Nút duyệt thẻ việc cần dời của Snow Path: áp dụng cùng lúc mọi lựa chọn dời ngày hoặc cho vào Drift, Hoàn tác được. Không tạo trạng thái "ngày đã khép"; việc bị bỏ qua trên thẻ hôm sau thành việc dở (chốt 02/12/2026, #7).
+Nút duyệt thẻ việc cần dời của Snow Path: áp dụng cùng lúc mọi lựa chọn dời ngày hoặc cho vào Drift, Hoàn tác được. Không tạo trạng thái "ngày đã khép"; việc bị bỏ qua trên thẻ hôm sau thành việc dở (chốt 02/12/2026, #7). Bản 1.0 bỏ cùng ba nhịp (chốt 05/12/2026, #18).
 _Avoid_: khép ngày, shutdown, end of day
 
 ## Việc
@@ -71,7 +71,7 @@ Một bước nhỏ bên trong một việc, có tiêu đề, trạng thái đã
 _Avoid_: việc con, checklist
 
 **Hoàn tác**:
-Đảo ngược một thao tác gần đây của người dùng hoặc agent, bằng nút trên toast hoặc Ctrl+Z. Chỉ giữ trong lúc app đang chạy; thay đổi do hệ thống (trôi vào Drift, thay đổi từ Google) không hoàn tác được, và thao tác mà sau đó việc đã bị hệ thống, Google hay agent đổi thì cũng không hoàn tác được (chốt 03/12/2026, #12).
+Đảo ngược một thao tác gần đây của người dùng, bằng nút trên toast hoặc Ctrl+Z. Chỉ giữ trong lúc app đang chạy. Thay đổi của agent hoàn tác ở khối **Đã thay đổi**, không theo luật này (chốt 05/12/2026, #18); thay đổi do hệ thống (trôi vào Drift, thay đổi từ Google) không hoàn tác được, và thao tác mà sau đó việc đã bị hệ thống, Google hay agent đổi thì cũng không hoàn tác được (chốt 03/12/2026, #12).
 _Avoid_: undo (trong văn bản nghiệp vụ), khôi phục (khôi phục chỉ dùng cho thùng rác)
 
 **Priority**:
@@ -112,11 +112,11 @@ Một phần của Drift, ghi ý định người dùng sẽ làm việc đó kh
 _Avoid_: bucket, folder, nhóm
 
 **Nháp**:
-Ngăn mặc định của Drift. Việc vào Drift (ghi nhanh, cho vào Drift, trôi vào Drift, việc agent tạo) đều vào Nháp, kể cả việc rời Drift rồi quay lại, trừ khi người dùng tự chọn ngăn: nút thêm của một ngăn, kéo thả vào một ngăn, chọn ngăn ở chip Ngày, hoặc duyệt ngăn agent đề xuất. Khôi phục từ thùng rác thì về ngăn cũ. Việc ở Nháp không bị hỏi Keep / Let go (chốt 03/12/2026, #13).
+Ngăn mặc định của Drift. Việc vào Drift (ghi nhanh, cho vào Drift, trôi vào Drift, việc agent tạo) đều vào Nháp, kể cả việc rời Drift rồi quay lại, trừ khi người dùng tự chọn ngăn: nút thêm của một ngăn, kéo thả vào một ngăn, chọn ngăn ở chip Ngày; agent tạo hay chuyển việc vào Drift thì đặt thẳng ngăn nó chọn (chốt 05/12/2026, #18, thay "duyệt ngăn agent đề xuất"). Khôi phục từ thùng rác thì về ngăn cũ. Việc ở Nháp không bị hỏi Keep / Let go (chốt 03/12/2026, #13).
 _Avoid_: draft, inbox, chưa phân loại
 
 **Keep / Let go**:
-Hai lựa chọn cho từng việc trong Drift ở Weekly Settle. Keep giữ nguyên việc trong Drift; Let go chuyển việc vào thùng rác (chốt 02/12/2026, #7). Chỉ hỏi việc ở các ngăn ngoài Nháp, đã ở ngăn đó từ trước Thứ Hai của tuần và chưa được Keep trong 4 tuần gần đây; Keep làm việc không bị hỏi lại trong 4 tuần (chốt 03/12/2026, #13).
+Hai lựa chọn cho từng việc trong Drift khi agent dọn Drift cùng người dùng (chốt 05/12/2026, #18, thay "ở Weekly Settle"). Keep giữ nguyên việc trong Drift; Let go chuyển việc vào thùng rác (chốt 02/12/2026, #7). Chỉ hỏi việc ở các ngăn ngoài Nháp, đã ở ngăn đó từ trước Thứ Hai của tuần và chưa được Keep trong 4 tuần gần đây; Keep làm việc không bị hỏi lại trong 4 tuần (chốt 03/12/2026, #13).
 _Avoid_: lưu trữ, bỏ qua
 
 **Việc dở**:
@@ -199,12 +199,36 @@ _Avoid_: cài đặt local, cài đặt hệ thống
 ## AI
 
 **Trợ lý AI**:
-Agent chạy trên máy người dùng mà app kết nối tới (bản 1.0 chỉ hỗ trợ Claude Code). Agent đọc dữ liệu và tạo việc qua MCP local. Với kế hoạch ngày, agent chỉ đề xuất; người dùng duyệt rồi app mới áp dụng (chốt 02/12/2026).
+Agent chạy trên máy người dùng mà app kết nối tới (bản 1.0 chỉ hỗ trợ Claude Code). Agent đọc và ghi dữ liệu qua MCP local, ghi thẳng không cần duyệt; người dùng xem lại và hoàn tác ở khối Đã thay đổi. Agent không xoá vĩnh viễn, không xoá channel, không đổi Cài đặt hay kết nối, trừ lịch chạy và ghi nhớ của chính nó (chốt 05/12/2026, #18, thay "agent chỉ đề xuất, người dùng duyệt rồi app mới áp dụng").
 _Avoid_: Sunny (tên hiển thị, không dùng trong quy tắc), LLM của app, Planning Agent
 
 **MCP local**:
 Bộ công cụ app mở trên chính máy người dùng để agent đọc dữ liệu và thao tác trong app.
 _Avoid_: API AI, plugin
+
+**Harness**:
+Hướng dẫn app đưa cho agent ở mỗi lượt: cách dùng tool và cách giúp người dùng lập kế hoạch ngày, dời việc chưa xong, dọn Drift, tổng kết tuần. Nằm trong app, không phát hành thành plugin (chốt 05/12/2026, #18).
+_Avoid_: prompt hệ thống, plugin
+
+**Cuộc trò chuyện**:
+Một chuỗi tin nhắn giữa người dùng và agent trong tab Agent, kèm các khối Đã thay đổi của nó. Lưu cho tới khi người dùng xoá; mở lại cuộc cũ thì nói tiếp được (chốt 05/12/2026, #18).
+_Avoid_: session, chat, phiên
+
+**Lượt**:
+Một lần agent chạy để trả lời một tin nhắn của người dùng hoặc một lần tới giờ của lịch chạy (chốt 05/12/2026, #18).
+_Avoid_: run, turn
+
+**Đã thay đổi**:
+Khối cuối một lượt có ghi dữ liệu, liệt kê từng thay đổi agent đã làm; mỗi dòng có Hoàn tác, cả khối có Hoàn tác cả lượt. Lưu cùng cuộc trò chuyện; một dòng hoàn tác được cho tới khi việc đó bị đổi tiếp (chốt 05/12/2026, #18).
+_Avoid_: thẻ duyệt, diff, change log
+
+**Ghi nhớ**:
+Ghi chú văn bản ngắn về thói quen của người dùng, do agent tự viết từ dữ liệu app đã có (bản ghi thời gian, nhật ký hoạt động, timebox, việc bị dời) và đọc ở mỗi lượt. Lưu trong DB của app; người dùng xem, sửa, xoá được (chốt 05/12/2026, #18).
+_Avoid_: memory, hồ sơ thói quen
+
+**Lịch chạy**:
+Một lịch lặp (giờ trong ngày, các thứ trong tuần) kèm lời nhắn gửi agent, do agent tạo khi người dùng đồng ý. Tới giờ mà app đang chạy thì agent chạy một lượt trong một cuộc trò chuyện mới; lỡ giờ thì bỏ qua, không chạy bù (chốt 05/12/2026, #18).
+_Avoid_: cron, cronjob, nhắc nhịp
 
 ## Đã bỏ
 

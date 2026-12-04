@@ -1,6 +1,6 @@
 # Test case nhóm Mục tiêu
 
-Cập nhật: 05/12/2026 · Trạng thái: bản nháp, chờ duyệt (#39), sửa theo #15, sửa theo #16 (#51), sửa theo #17 (#58)
+Cập nhật: 05/12/2026 · Trạng thái: bản nháp, chờ duyệt (#39), sửa theo #15, sửa theo #16 (#51), sửa theo #17 (#58), sửa theo #18 (#62)
 
 Test case cho [`features/muc-tieu.md`](../features/muc-tieu.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Test case không ghi đồng hồ thì dùng "Đồng hồ: T3 08/12/2026 09:00". Lịch làm việc mặc định T2–T6. Ngày làm việc là ngày lịch, sang ngày mới lúc 00:00 ([ADR-0017](../../adr/0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md)).
 
@@ -779,25 +779,26 @@ Mục tiêu và việc có channel riêng.
 
 Agent làm việc với mục tiêu trong ranh giới.
 
-#### TC-MT-40 · Agent tạo mục tiêu, gắn việc, hoàn thành theo yêu cầu
+#### TC-MT-40 · Agent tạo mục tiêu, gắn việc, hoàn thành khi được nhờ, ghi thẳng
 
 | | |
 |---|---|
-| Truy về | FR-MT-37, FR-MT-05 |
+| Truy về | FR-MT-37, FR-MT-05, FR-MT-06 |
 | Dạng | Chính |
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | MAU-TRONG. Agent giả, đã kết nối |
-| Dữ liệu | Việc A xếp 08/12. Kịch bản agent giả: đọc mục tiêu, rồi vẽ thẻ tạo mục tiêu N "Học tiếng Nhật" và gắn A vào N; khi người dùng nhắn "đánh dấu N xong" thì gọi tool hoàn thành N |
+| Dữ liệu | Việc A xếp 08/12. Lượt 1 của agent giả: đọc mục tiêu, tạo mục tiêu N "Học tiếng Nhật", gắn A vào N. Lượt 2 (người dùng nhắn "đánh dấu N xong"): gọi tool hoàn thành N |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Nhắn cho agent ở tab Agent | Agent gọi tool đọc mục tiêu. Thẻ hiện N và A. Chưa có N trong dữ liệu; A chưa gắn mục tiêu |
-| 2 | Duyệt thẻ | Có N, Đang thực hiện (có A). Nhật ký của A: mục tiêu (trống → N), tác nhân agent |
-| 3 | Hoàn tác | Không còn N; A không gắn mục tiêu |
-| 4 | Nhắn lại, duyệt thẻ. Nhắn "đánh dấu N xong" | N Hoàn thành; có Hoàn tác |
+| 1 | Nhắn cho agent ở tab Agent, lượt 1 xong | Không có thẻ duyệt. Có N, Đang thực hiện (có A). Nhật ký của A: mục tiêu (trống → N), tác nhân agent. Khối Đã thay đổi có hai dòng N, A |
+| 2 | Bấm Hoàn tác cả lượt | A không gắn mục tiêu; N gắn `deleted_at`, không còn hiện ở đâu |
+| 3 | Nhắn lại, lượt 1 chạy lại. Nhắn "đánh dấu N xong" | N Hoàn thành, có thời điểm hoàn thành. Khối của lượt 2 có dòng N |
+| 4 | Ctrl+Z (con trỏ ngoài ô nhập) | N vẫn Hoàn thành |
+| 5 | Hoàn tác dòng N ở khối lượt 2 | N về Đang thực hiện, không còn thời điểm hoàn thành |
 
-Ghi chú: agent chỉ hoàn thành mục tiêu khi người dùng yêu cầu là hành vi của harness và mô tả tool (#18, #24), không kiểm được bằng agent giả (khuôn mục 10).
+Ghi chú: agent chỉ hoàn thành mục tiêu khi người dùng yêu cầu hay đã dặn là hướng dẫn của harness (#18, [ADR-0025](../../adr/0025-agent-ghi-thang-hoan-tac-bang-khoi-da-thay-doi.md)), không kiểm được bằng agent giả (khuôn mục 10); app không chặn tool hoàn thành.
 
 ## 14. Quy tắc ngày giờ
 
@@ -867,7 +868,7 @@ Quy tắc ngày giờ của nhóm có test Unit riêng (khuôn mục 5), ngoài 
 | FR-MT-03 | TC-MT-03 |
 | FR-MT-04 | TC-MT-01, TC-MT-04, TC-MT-11 |
 | FR-MT-05 | TC-MT-05, TC-MT-26, TC-MT-40 |
-| FR-MT-06 | TC-MT-06, TC-MT-07, TC-MT-16 |
+| FR-MT-06 | TC-MT-06, TC-MT-07, TC-MT-16, TC-MT-40 |
 | FR-MT-07 | TC-MT-08 |
 | FR-MT-08 | TC-MT-09, TC-MT-10 |
 | FR-MT-09 | TC-MT-07, TC-MT-32, TC-MT-37 |

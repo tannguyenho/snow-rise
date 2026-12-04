@@ -19,7 +19,7 @@ Tài liệu này mô tả Snow Rise 1.0 ở mức tổng quan: vấn đề, ngư
 
 Sunsama đã chiếm hình ảnh "calm productivity" và đã có planning, shutdown, weekly planning, review. Snow Rise không khác biệt nhờ luồng màn hình. Bản 1.0 khác biệt ở bốn điểm:
 
-1. **Agent lập kế hoạch cùng người dùng, học theo thói quen.** Người dùng trò chuyện với agent trong tab Agent; agent ghi thẳng dữ liệu, ghi nhớ thói quen và tự chạy theo lịch chạy hợp với người dùng. Agent là Claude Code mà người dùng tự cài và tự đăng nhập, nên app không trả chi phí mô hình ([ADR-0002](../adr/0002-nhip-chay-bang-agent-claude-code-cua-nguoi-dung.md)). Ba nhịp Morning Rise, Snow Path, Weekly Settle bị bỏ ở bản 1.0 ([ADR-0023](../adr/0023-bo-ba-nhip-o-1-0-agent-la-khung-tro-chuyen.md)). Không có agent, app vẫn dùng đủ.
+1. **Agent lập kế hoạch cùng người dùng, học theo thói quen.** Người dùng trò chuyện với agent trong tab Agent; agent ghi thẳng dữ liệu, ghi nhớ thói quen và tự chạy theo lịch chạy hợp với người dùng. Agent là Claude Code mà người dùng tự cài và tự đăng nhập, nên app không trả chi phí mô hình ([ADR-0002](../adr/0002-nhip-chay-bang-agent-claude-code-cua-nguoi-dung.md)). Bản 1.0 bỏ ba nhịp Morning Rise, Snow Path, Weekly Settle ([ADR-0023](../adr/0023-bo-ba-nhip-o-1-0-agent-la-khung-tro-chuyen.md)). Không có agent, app vẫn dùng đủ.
 2. **App Windows native, dữ liệu nằm trên máy** ([ADR-0001](../adr/0001-ban-1-0-local-kien-truc-san-sang-cloud.md)). Chưa app "calm" nào vừa native Windows vừa local-first.
 3. **Mục tiêu đứng đầu ngày.** Mục tiêu có thể kéo dài nhiều tuần, luôn thấy được danh sách việc phục vụ nó. Mỗi việc thuộc một channel, tức một mảng trong đời.
 4. **Không có cảm giác tội lỗi.** Việc chưa xong không bị gạch đỏ; nó thành việc dở, vẫn hiện trong danh sách hôm nay, hoặc trôi vào Drift sau 4 ngày làm việc.
@@ -100,7 +100,7 @@ Dòng không ghi mức là **bắt buộc**.
 
 - Drift là danh sách chờ duy nhất cho việc chưa xếp vào ngày nào; trên giao diện gọi là "Lưu trữ". Drift có màn riêng trên thanh điều hướng trái, và một tab dạng gọn ở thanh bên của Hôm nay, Bảng, Lịch (#13).
 - Drift chia thành sáu ngăn: Nháp, 1–2 tuần tới, Tháng tới, Quý tới, Năm tới, Một ngày nào đó. Ngăn chỉ ghi ý định: không gắn ngày, không tự chuyển, không nhắc (#13).
-- Việc vào Drift thì vào Nháp, trừ khi người dùng tự chọn ngăn (nút + của ngăn, kéo thả, chip Ngày, duyệt ngăn agent đề xuất). Kéo để đổi chỗ trong ngăn và sang ngăn khác.
+- Việc vào Drift thì vào Nháp, trừ khi người dùng tự chọn ngăn (nút + của ngăn, kéo thả, chip Ngày) hoặc agent đặt thẳng một ngăn (#18). Kéo để đổi chỗ trong ngăn và sang ngăn khác.
 - Lọc theo channel và Priority. Không có số đếm việc, không giới hạn số việc.
 - Ghi nhanh vào Drift: cửa sổ Thêm việc nhanh có ngày mặc định là Drift (#12).
 - Việc dở bị hoãn hết ngày thứ 4 trong lịch làm việc thì tự trôi vào Nháp, không có thông báo, không có nhãn "Dời n ngày". Không áp dụng cho việc quá hạn và instance.
@@ -113,7 +113,7 @@ Dòng không ghi mức là **bắt buộc**.
 - Mục tiêu có thể kéo dài nhiều tuần. Một việc gắn với không hoặc một mục tiêu. Luôn xem được danh sách việc của một mục tiêu.
 - Mục tiêu có tiêu đề, channel (việc của nó có thể thuộc channel khác), tuần bắt đầu (Tuần này, Tuần sau, Tháng sau) và ghi chú. Không có hạn chót hay ngày đích ([ADR-0004](../adr/0004-muc-tieu-hoan-thanh-bang-tay-theo-tuan.md)).
 - Tổng Kế hoạch và Thực tế của mục tiêu cộng từ các việc của nó. Popup chi tiết có thêm Thực tế theo từng ngày từ Thứ Hai tới Chủ Nhật. Không có số đếm việc hay thanh tiến độ.
-- Ba trạng thái: Mới tạo; Đang thực hiện (khi có việc đầu tiên); Hoàn thành (**chỉ khi người dùng bấm**, kể cả khi còn việc chưa xong). Bấm lại thì mục tiêu mở lại. Gắn một việc vào mục tiêu đã hoàn thành thì mục tiêu tự mở lại, trừ lần lặp do series tự sinh (#14).
+- Ba trạng thái: Mới tạo; Đang thực hiện (khi có việc đầu tiên); Hoàn thành (**chỉ khi người dùng bấm**, hoặc agent làm khi người dùng yêu cầu hay đã dặn, #18; kể cả khi còn việc chưa xong). Bấm lại thì mục tiêu mở lại. Gắn một việc vào mục tiêu đã hoàn thành thì mục tiêu tự mở lại, trừ lần lặp do series tự sinh (#14).
 - Mục tiêu hiện ở màn Hôm nay từ tuần bắt đầu. Mục tiêu đã hoàn thành chỉ còn hiện ở Hôm nay trong ngày nó được hoàn thành.
 - Tab Mục tiêu xem theo tuần, mỗi mục tiêu là một card có việc của nó. Kéo việc vào mục tiêu để gắn, kéo để sắp thứ tự mục tiêu và việc trong mục tiêu.
 - Từ card, tạo được một việc nhắc lên kế hoạch cho mục tiêu vào một ngày đã chọn.
@@ -211,7 +211,7 @@ Flow chốt ở #17; flow chi tiết, FR và test case: [`features/tap-trung.md`
 
 **10. Thông báo** ([`features/thong-bao.md`](features/thong-bao.md))
 
-- Nhắc khi tới giờ của việc, nhắc trước sự kiện Google Calendar, báo kết quả lượt của agent (xong hoặc cần trả lời). Toast nhắc nhịp bỏ cùng ba nhịp (#18).
+- Nhắc khi tới giờ của việc, nhắc trước sự kiện Google Calendar, báo kết quả lượt của agent (xong hoặc cần trả lời). Không còn toast nhắc nhịp: bỏ cùng các nhịp (#18).
 - Mỗi loại bật/tắt và chỉnh được trong cài đặt.
 - Bấm thông báo của agent thì mở tab Agent ở đúng cuộc đó.
 
@@ -318,7 +318,7 @@ Dialog xác nhận, menu và toast không liệt kê ở đây; chúng nằm tro
 | Mục tiêu | Theo đuổi mục tiêu theo tuần | Thanh "‹ tuần ›", mặc định tuần hiện tại. Mỗi mục tiêu của tuần là một card: check mục tiêu, tiêu đề, channel, tổng Kế hoạch / Thực tế; việc chưa xong và việc xong trong tuần đó (mờ, ở dưới), check được. Hover card hiện icon lịch để tạo việc nhắc lên kế hoạch. Kéo việc vào card để gắn; kéo sắp thứ tự. Nút "+ Mục tiêu" ở cuối (ẩn ở tuần đã qua). Chi tiết: #14, [ADR-0004](../adr/0004-muc-tieu-hoan-thanh-bang-tay-theo-tuan.md) | Có mục tiêu; tuần chưa có mục tiêu; đang xem tuần khác tuần hiện tại; danh sách việc dài (tải dần khi cuộn) | **Vào:** thanh bên ở Hôm nay, Bảng, Lịch, Lưu trữ. **Ra:** popup chi tiết mục tiêu, chi tiết việc, Thêm mục tiêu; kéo việc ra vùng chính |
 | Lưu trữ (Drift) | Kéo việc chưa xếp ngày vào một ngày | Bản gọn của màn Lưu trữ: sáu ngăn thu gọn được, bộ lọc, nút "+ Thêm việc", nút + của ngăn, kéo đổi chỗ. Trạng thái thu gọn và bộ lọc dùng chung với màn Lưu trữ | Như màn Lưu trữ. Chi tiết: #13 | **Vào:** thanh bên ở Hôm nay, Bảng, Lịch. **Ra:** popup chi tiết việc; kéo việc vào vùng chính |
 | Tìm kiếm | Tìm việc | Ô tìm theo tiêu đề (không phân biệt hoa thường và dấu); lọc channel, ưu tiên, ngày; nút "Ẩn việc đã xong"; tối đa 50 kết quả | Chưa gõ, chưa lọc; có kết quả; không có kết quả | **Vào:** thanh bên, Ctrl+F. **Ra:** popup chi tiết việc |
-| Agent | Lập kế hoạch cùng agent | Header (tiêu đề cuộc, +, ☰); cuộc trò chuyện với khối Đã thay đổi và nút hỏi lại; hàng chờ; ô chat, vòng context (hover hiện quota 5 giờ, 7 ngày), dropdown model và effort. Ba mục trong ☰: Cuộc trò chuyện (danh sách), Lịch chạy (danh sách, công tắc từng lịch và tắt tất cả), Ghi nhớ (danh sách, thêm, sửa, xoá). Chi tiết: #18 | Ẩn (chưa cài, chưa đăng nhập, phiên bản cũ); cuộc trống (câu gợi ý); đang chạy; có hàng chờ; hàng chờ tạm ngưng; chờ trả lời; lỗi (Thử lại); hết quota; mất đăng nhập khi đang dùng (tab vẫn hiện, báo lỗi kèm hướng dẫn) | **Vào:** thanh bên, thông báo của agent. **Ra:** bấm dòng của khối Đã thay đổi mở việc |
+| Agent | Lập kế hoạch cùng agent | Header (tiêu đề cuộc, +, ☰); cuộc trò chuyện với khối Đã thay đổi và nút hỏi lại; hàng chờ; ô chat, vòng context (hover hiện quota 5 giờ, 7 ngày), dropdown model và effort. Ba mục trong ☰: Cuộc trò chuyện (danh sách), Lịch chạy (danh sách, công tắc từng lịch và tắt tất cả), Ghi nhớ (danh sách, thêm, sửa, xoá). Chi tiết: [`features/agent.md`](features/agent.md) | Ẩn (chưa cài, chưa đăng nhập, phiên bản cũ); cuộc trống (câu gợi ý); đang chạy; có hàng chờ; hàng chờ tạm ngưng; chờ trả lời; lỗi (Thử lại); hết quota; mất đăng nhập khi đang dùng (tab vẫn hiện, báo lỗi kèm hướng dẫn) | **Vào:** thanh bên, thông báo của agent. **Ra:** bấm dòng của khối Đã thay đổi mở việc |
 
 ### 6.3 Popup
 
@@ -344,7 +344,7 @@ Chỉ liệt kê, không có flow, FR hay test case ở bản 1.0.
 
 - **Drift:** phím tắt đổi ngăn; chọn nhiều việc và xoá hàng loạt trong Lưu trữ.
 - **Việc:** đọc ngày trong tiêu đề khi thêm việc ("mai", "thứ 2"); đổi subtask thành việc; màn quản lý việc lặp; đổi phím tắt trong app; xoá vĩnh viễn bằng tay khỏi thùng rác.
-- **Giao diện:** Sun Arc; sức chứa (mặc định 6 giờ) và quá tải, kèm câu hỏi "Việc nào có thể chờ?"; thanh cân bằng work/life (cần thêm lại loại channel và hỏi người dùng gán loại cho từng channel đang có, [ADR-0016](../adr/0016-moi-channel-mot-mau-rieng-bo-loai-channel.md)); ba nhịp Morning Rise, Snow Path, Weekly Settle do agent dẫn dắt (bỏ ở 1.0, ADR-0023), kèm Morning Rise toàn màn hình và vòng tròn thở, Snow Path vẽ dấu chân, Seven Hills vẽ hình đồi; command palette; sắp xếp theo nhiều tiêu chí.
+- **Giao diện:** Sun Arc; sức chứa (mặc định 6 giờ) và quá tải, kèm câu hỏi "Việc nào có thể chờ?"; thanh cân bằng work/life (cần thêm lại loại channel và hỏi người dùng gán loại cho từng channel đang có, [ADR-0016](../adr/0016-moi-channel-mot-mau-rieng-bo-loai-channel.md)); các khoảnh khắc có dẫn dắt đầu ngày, cuối ngày, cuối tuần do agent dẫn (bỏ ở 1.0, ADR-0023; ý tưởng ở `context/CONTEXT.md` mục 4), kèm màn đầu ngày toàn màn hình và vòng tròn thở, cuối ngày vẽ dấu chân, Seven Hills vẽ hình đồi; command palette; sắp xếp theo nhiều tiêu chí.
 - **Theo dõi:** Pomodoro, theo dõi thói quen, nhắc uống nước, analytics và tracking chỉ số sử dụng (cần mở lại ADR-0001), xuất CSV, khôi phục chọn lọc, khung giờ riêng của channel.
 - **Agent:** hỗ trợ agent khác ngoài Claude Code, plugin Claude Code của Snow Rise, gợi ý thời lượng. Học từ thói quen chuyển vào 1.0 (#18).
 - **Kết nối ngoài:** Outlook; tích hợp Gmail, Jira, Notion, Slack, Teams; chia sẻ và recap qua email.

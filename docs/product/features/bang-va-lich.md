@@ -27,7 +27,7 @@ Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ c
 | Bộ lọc channel dạng `#personal +2 ×` (quy tắc chung cho mọi bộ lọc) | Bộ lọc của Lưu trữ, tab Hôm nay và tab Lịch ở màn Lưu trữ: [`drift.md`](drift.md) |
 | Màn Lịch: kiểu xem, header, trục giờ, thanh bên có tab Hôm nay | Kết nối Google, chọn lịch, lỗi kết nối, đồng bộ: #19, SRS mục 6 |
 | Timebox đã đặt, timebox tạm, block, khối chồng, timebox khi chạy timer và khi xong việc | Màn Tập trung, timer, bản ghi thời gian, tự dừng: [`tap-trung.md`](tap-trung.md). Nhắc giờ: #21 |
-| Cách vẽ sự kiện Google trên lịch, popover sự kiện | Agent xếp lịch trong giờ làm, tránh giờ bận: #18, #24 |
+| Cách vẽ sự kiện Google trên lịch, popover sự kiện | Agent xếp lịch trong giờ làm, tránh giờ bận: [`agent.md`](agent.md) FR-AG-06, 28; tool MCP: #24 |
 | Kiểu xem Tháng; lần dự kiến trên lịch và danh sách | Design các màn này: ticket design gắn label `subframe` (tạo sau) |
 
 ## 2. Bố cục
@@ -93,7 +93,7 @@ Theo [ADR-0017](../../adr/0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md).
 - **Onboarding** có một màn riêng để chọn một khoảng giờ làm, áp cho mọi ngày. Khoảng này lưu thành giờ làm mặc định. Vị trí của màn trong onboarding: #22.
 - **Cài đặt › Lịch làm việc:** chọn thứ làm việc; chỉnh giờ làm mặc định; chỉnh giờ làm riêng của từng thứ, hoặc bỏ giờ riêng để về giờ làm mặc định.
 - Giờ làm nằm trong một ngày: kết thúc sau bắt đầu, không quá 24:00. Ô chọn giờ kết thúc chỉ cho chọn giờ sau giờ bắt đầu, nên không có giá trị sai để báo lỗi.
-- Giờ làm dùng cho: tô nhạt phần ngoài giờ làm trên lịch (mục 3.9), xếp hàng timebox tạm (mục 3.13), và agent lập kế hoạch (#18, #24). Giờ làm không chặn thao tác nào của người dùng: kéo việc ra ngoài giờ làm vẫn được.
+- Giờ làm dùng cho: tô nhạt phần ngoài giờ làm trên lịch (mục 3.9), xếp hàng timebox tạm (mục 3.13), và agent lập kế hoạch ([`agent.md`](agent.md) FR-AG-06, #24). Giờ làm không chặn thao tác nào của người dùng: kéo việc ra ngoài giờ làm vẫn được.
 
 ### 3.2 Bảng: cuộn và header
 

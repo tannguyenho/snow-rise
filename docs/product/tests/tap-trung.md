@@ -409,7 +409,7 @@ Tự dừng ghi với tác nhân hệ thống: TC-TT-18.
 | 4 | Bấm ▶, 10 phút sau cho máy ngủ (Sleep), đánh thức | Bản ghi 10 phút; không có timer; timer không tự chạy lại |
 | 5 | Bấm ▶, 6 phút sau bấm Nghỉ, 2 phút sau bấm Win+L, mở khoá sau 5 phút | Bản ghi 6 phút. Nghỉ đã kết thúc, không có chuông lúc khoá hay lúc mở; A ở trạng thái dừng |
 
-#### TC-TT-20 · App tắt đột ngột: timer dừng ở nhịp cuối
+#### TC-TT-20 · App tắt đột ngột: timer dừng ở mốc cuối
 
 | | |
 |---|---|
@@ -422,9 +422,9 @@ Tự dừng ghi với tác nhân hệ thống: TC-TT-18.
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Bấm ▶ trên A lúc 09:00. Cho đồng hồ chạy tới 09:20:30 | Nhịp "còn chạy" gần nhất là 09:20 |
+| 1 | Bấm ▶ trên A lúc 09:00. Cho đồng hồ chạy tới 09:20:30 | Mốc "còn chạy" gần nhất là 09:20 |
 | 2 | Giết tiến trình. Đồng hồ: 09:40. Mở lại app | Không có timer chạy. Bản ghi 09:00–09:20. Timebox thành 09:00–09:20. Không có toast |
-| 3 | Bấm ▶ lúc 09:45. Đồng hồ tới 09:48:30. Giết tiến trình, mở lại | Không có bản ghi mới (nhịp cuối 09:48, lần chạy 3 phút) |
+| 3 | Bấm ▶ lúc 09:45. Đồng hồ tới 09:48:30. Giết tiến trình, mở lại | Không có bản ghi mới (mốc cuối 09:48, lần chạy 3 phút) |
 
 Phần an toàn dữ liệu của cùng tình huống: TC-XN-17.
 

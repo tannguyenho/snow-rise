@@ -1,6 +1,6 @@
 # Test case nhóm Drift
 
-Cập nhật: 05/12/2026 · Trạng thái: bản nháp, chờ duyệt (#35), sửa theo #15, #46, sửa theo #16 (#51), sửa theo #17 (#58)
+Cập nhật: 05/12/2026 · Trạng thái: bản nháp, chờ duyệt (#35), sửa theo #15, #46, sửa theo #16 (#51), sửa theo #17 (#58), sửa theo #18 (#62)
 
 Test case cho [`features/drift.md`](../features/drift.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Test case không ghi đồng hồ thì dùng "Đồng hồ: T3 08/12/2026 09:00". Lịch làm việc mặc định T2–T6. Ngày làm việc là ngày lịch, sang ngày mới lúc 00:00 ([ADR-0017](../../adr/0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md)).
 
@@ -642,24 +642,13 @@ Ghi chú: bước 3 theo quy tắc "thời điểm trôi không sớm hơn lần
 | 3 | Đồng hồ tới T6 11/12/2026 00:00 | A ở Nháp. Timer dừng; A có bốn bản ghi thời gian, mỗi ngày một bản: 07/12 23:30–00:00, rồi trọn ngày 08/12, 09/12, 10/12 (FR-TT-15; #17 thay "một bản ghi thuộc ngày bắt đầu"). Timebox đã đặt mà ▶ tạo cho A (từ 23:30, dài theo timer) kết thúc lúc 11/12 00:00 (FR-DRIFT-28, FR-BL-32). Không có thông báo Windows, không có toast |
 | 4 | Bấm Ctrl+Z | Priority của K về Trung bình. A vẫn ở Nháp |
 
-## 9. Nhịp
+## 9. Agent dọn Drift
 
-Agent giả (khuôn mục 10). Thẻ và luồng nhịp do #18 chốt; test case ở đây chỉ kiểm việc nào được chọn và tác dụng.
+Agent giả (khuôn mục 10). Agent ghi thẳng, không có thẻ duyệt (#18); test case ở đây kiểm việc nào đến lượt hỏi và tác dụng. Khối Đã thay đổi kiểm ở [`tests/agent.md`](agent.md).
 
-#### TC-DRIFT-36 · Ứng viên của Morning Rise
+#### TC-DRIFT-36 · (bỏ) Ứng viên của Morning Rise
 
-| | |
-|---|---|
-| Truy về | FR-DRIFT-29 |
-| Dạng | Chính |
-| Ưu tiên | P2 |
-| Cách chạy | Giao diện |
-| Tiền điều kiện | MAU-TRONG. Agent giả, đã kết nối |
-| Dữ liệu | Việc dở V xếp T2 07/12. N1 ở Nháp. W1 ở 1–2 tuần tới. M1 ở Tháng tới. Y1 ở Năm tới. S1 ở Một ngày nào đó |
-
-| # | Bước | Kết quả mong đợi |
-|---|---|---|
-| 1 | Bắt đầu Morning Rise, tới thẻ kế hoạch ngày | Ứng viên gồm V, N1, W1; không có M1, Y1, S1. Agent giả nhận đúng danh sách này qua tool đọc |
+Bỏ cùng FR-DRIFT-29 ở #18 ([ADR-0023](../../adr/0023-bo-ba-nhip-o-1-0-agent-la-khung-tro-chuyen.md)): không còn thẻ kế hoạch ngày.
 
 #### TC-DRIFT-37 · Keep / Let go chỉ hỏi đúng việc
 
@@ -670,12 +659,14 @@ Agent giả (khuôn mục 10). Thẻ và luồng nhịp do #18 chốt; test case
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | MAU-TRONG. Agent giả, đã kết nối. Đồng hồ: CN 13/12/2026 20:00 |
-| Dữ liệu | N1 ở Nháp từ 01/12. P "Đi khám mắt" ở Tháng tới từ 01/12. Q "Học vẽ" ở Năm tới từ T4 09/12. R "Sửa xe đạp" ở 1–2 tuần tới từ 20/11, Keep CN 29/11 (W48). S "Đọc sách X" ở Một ngày nào đó từ 01/11, Keep CN 08/11 (W45) |
+| Dữ liệu | N1 ở Nháp từ 01/12. P "Đi khám mắt" ở Tháng tới từ 01/12. Q "Học vẽ" ở Năm tới từ T4 09/12. R "Sửa xe đạp" ở 1–2 tuần tới từ 20/11, Keep CN 29/11 (W48). S "Đọc sách X" ở Một ngày nào đó từ 01/11, Keep CN 08/11 (W45). Agent giả: tool đọc việc đến lượt hỏi Keep / Let go; rồi Keep P, Let go S |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Bắt đầu Weekly Settle, tới bước Keep / Let go | Bước hỏi P rồi S, mỗi việc mặc định Keep. Không hỏi N1 (Nháp), Q (vào ngăn trong tuần này), R (Keep ở W48) |
-| 2 | Đánh dấu S là Let go, áp dụng | S ở thùng rác. P vẫn ở Tháng tới, thời điểm Keep là lúc áp dụng. N1, Q, R không đổi |
+| 1 | Nhắn agent "Dọn Drift" | Tool đọc trả P rồi S. Không có N1 (Nháp), Q (vào ngăn trong tuần này), R (Keep ở W48) |
+| 2 | Lượt xong | Không có thẻ duyệt. S ở thùng rác. P vẫn ở Tháng tới, đúng vị trí, thời điểm Keep là lúc tool Keep chạy. N1, Q, R không đổi. Khối Đã thay đổi có hai dòng P, S |
+
+Ghi chú: tuần hiện tại là 2026-W50 (07/12–13/12); Keep ở W45 thì hỏi lại từ W49.
 
 #### TC-DRIFT-38 · Keep thì không hỏi lại trong 4 tuần, kể cả qua năm
 
@@ -690,10 +681,10 @@ Agent giả (khuôn mục 10). Thẻ và luồng nhịp do #18 chốt; test case
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Tính danh sách Keep / Let go cho 2026-W51, 2026-W52, 2026-W53 | Không có P |
-| 2 | Tính cho 2027-W01 | Có P |
+| 1 | Tính danh sách việc đến lượt hỏi Keep / Let go với tuần hiện tại là 2026-W51, 2026-W52, 2026-W53 | Không có P |
+| 2 | Tính với tuần hiện tại 2027-W01 | Có P |
 
-#### TC-DRIFT-39 · Hoàn tác bước Keep / Let go; bỏ qua bước
+#### TC-DRIFT-39 · Hoàn tác Keep / Let go; việc không được trả lời thì không đổi
 
 | | |
 |---|---|
@@ -705,10 +696,10 @@ Agent giả (khuôn mục 10). Thẻ và luồng nhịp do #18 chốt; test case
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Làm như TC-DRIFT-37 bước 1–2. Bấm Hoàn tác | S về Một ngày nào đó, đúng vị trí cũ, thời điểm Keep vẫn là 08/11. Thời điểm Keep của P trống như trước |
-| 2 | Chạy lại Weekly Settle, bỏ qua bước Keep / Let go | P và S không đổi; thời điểm Keep không đổi |
+| 1 | Làm như TC-DRIFT-37 bước 1–2. Bấm Hoàn tác cả lượt ở khối | S về Một ngày nào đó, đúng vị trí cũ, thời điểm Keep vẫn là 08/11. Thời điểm Keep của P trống như trước |
+| 2 | Nhắn "Dọn Drift"; agent giả chỉ đọc rồi hỏi bằng tool hỏi; không trả lời | P và S không đổi; thời điểm Keep không đổi; không có khối Đã thay đổi |
 
-#### TC-DRIFT-40 · Xếp Nháp vào ngăn theo đề xuất của agent
+#### TC-DRIFT-40 · Agent xếp Nháp vào ngăn, ghi thẳng
 
 | | |
 |---|---|
@@ -716,16 +707,15 @@ Agent giả (khuôn mục 10). Thẻ và luồng nhịp do #18 chốt; test case
 | Dạng | Chính |
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
-| Tiền điều kiện | MAU-TRONG. Agent giả, đã kết nối, đề xuất N1 → 1–2 tuần tới, N2 → Năm tới, N3 → Tháng tới. Đồng hồ: CN 13/12/2026 20:00 |
-| Dữ liệu | N1, N2, N3, N4 ở Nháp. M1 ở Tháng tới |
+| Tiền điều kiện | MAU-TRONG. Agent giả, đã kết nối. Đồng hồ: CN 13/12/2026 20:00 |
+| Dữ liệu | N1, N2, N3, N4 ở Nháp theo thứ tự đó. M1 ở Tháng tới. Agent giả, một lượt: chuyển N1 sang 1–2 tuần tới, N3 sang Tháng tới, N4 sang Quý tới; Let go N2 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Bắt đầu Weekly Settle, tới bước xếp Nháp vào ngăn | Bước liệt kê N1–N4 kèm ngăn agent đề xuất cho N1, N2, N3. Dữ liệu chưa đổi |
-| 2 | Đổi N2 thành Let go, đổi N4 sang Quý tới, áp dụng | N1 ở 1–2 tuần tới; N3 ở Tháng tới sau M1; N4 ở Quý tới; N2 ở thùng rác. Nhật ký của N1, N3, N4 ghi chuyển ngăn, tác nhân agent |
-| 3 | Bấm Hoàn tác | N1–N4 về Nháp, đúng thứ tự cũ |
+| 1 | Nhắn agent "Xếp Nháp giúp tôi", lượt xong | Không có thẻ duyệt. N1 ở 1–2 tuần tới; N3 ở Tháng tới sau M1; N4 ở Quý tới; N2 ở thùng rác. Nhật ký của N1, N3, N4 ghi chuyển ngăn, tác nhân agent; thời điểm vào ngăn của chúng là lúc chuyển |
+| 2 | Bấm Hoàn tác cả lượt ở khối | N1–N4 về Nháp, đúng thứ tự cũ |
 
-#### TC-DRIFT-41 · Agent tạo việc kèm ngăn đề xuất
+#### TC-DRIFT-41 · Agent tạo hay chuyển việc vào ngăn nó chọn
 
 | | |
 |---|---|
@@ -734,13 +724,11 @@ Agent giả (khuôn mục 10). Thẻ và luồng nhịp do #18 chốt; test case
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | MAU-TRONG. Agent giả, đã kết nối |
-| Dữ liệu | Agent giả ghi hai ý nghĩ thành việc "Đổi nhà mạng" (đề xuất Tháng tới) và "Học tiếng Nhật" (đề xuất Năm tới) |
+| Dữ liệu | Việc A "Gia hạn hộ chiếu" xếp 08/12. Series hằng ngày S có lần 08/12. Agent giả, một lượt: tạo "Đổi nhà mạng" ngăn Tháng tới; tạo "Học tiếng Nhật" không chọn ngăn; chuyển A vào Drift ngăn Năm tới; chuyển lần 08/12 của S vào Drift ngăn Tháng tới |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Bắt đầu Morning Rise, nhập hai ý nghĩ | Hai việc ở cuối Nháp; nhật ký ghi tác nhân agent. Thẻ hiện ngăn đề xuất cho từng việc |
-| 2 | Bỏ đề xuất của "Học tiếng Nhật", duyệt thẻ | "Đổi nhà mạng" ở cuối Tháng tới. "Học tiếng Nhật" vẫn ở Nháp |
-| 3 | Ngoài nhịp, nhắn agent ghi việc "Gia hạn hộ chiếu"; agent giả tạo việc và đề xuất Năm tới. Duyệt thẻ | Việc vào Nháp ngay khi tạo; sau khi duyệt thì ở cuối Năm tới |
+| 1 | Nhắn agent, lượt xong | Không có thẻ duyệt. "Đổi nhà mạng" ở cuối Tháng tới; "Học tiếng Nhật" ở cuối Nháp; A ở cuối Năm tới, không còn ngày dự định. Tool chuyển lần của S trả lỗi; lần vẫn ở 08/12. Nhật ký của ba việc ghi tác nhân agent |
 
 #### TC-DRIFT-42 · Lần chạy đầu tiên của bước trôi
 
@@ -813,7 +801,6 @@ Agent giả (khuôn mục 10). Thẻ và luồng nhịp do #18 chốt; test case
 | FR-DRIFT-26 | TC-DRIFT-28, TC-DRIFT-29, TC-DRIFT-30, TC-DRIFT-31, TC-DRIFT-32, TC-DRIFT-34 |
 | FR-DRIFT-27 | TC-DRIFT-28, TC-DRIFT-33, TC-DRIFT-34, TC-DRIFT-42 |
 | FR-DRIFT-28 | TC-DRIFT-28, TC-DRIFT-30, TC-DRIFT-33, TC-DRIFT-34, TC-DRIFT-35, TC-DRIFT-42 |
-| FR-DRIFT-29 | TC-DRIFT-36 |
 | FR-DRIFT-30 | TC-DRIFT-37, TC-DRIFT-38 |
 | FR-DRIFT-31 | TC-DRIFT-37, TC-DRIFT-39 |
 | FR-DRIFT-32 | TC-DRIFT-40 |

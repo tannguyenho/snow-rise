@@ -1,6 +1,6 @@
 # Test case cho yêu cầu chung của SRS
 
-Cập nhật: 05/12/2026 · Trạng thái: bản nháp, chờ duyệt (#29), sửa theo #15, #16 (#51), #17 (#58)
+Cập nhật: 05/12/2026 · Trạng thái: bản nháp, chờ duyệt (#29), sửa theo #15, #16 (#51), #17 (#58), #18 (#62)
 
 Test case cho các yêu cầu chung trong [SRS](../SRS.md) mục 3–5 mà [`xuyen-nhom.md`](xuyen-nhom.md) và test của các nhóm chưa phủ. Viết theo [khuôn test case](khuon.md); môi trường và bộ dữ liệu mẫu theo khuôn mục 6 và 11.
 
@@ -397,7 +397,7 @@ Ghi chú: WIN-07 là Nên có. Bị cắt khi lập milestone code thì test nà
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Chạy Morning Rise. Trong lúc agent chạy, liệt kê các cổng đang lắng nghe của tiến trình app và tiến trình MCP local | Không có cổng nào lắng nghe trên địa chỉ khác `127.0.0.1` hay `::1`. Có cổng loopback hay không: chờ #24 |
+| 1 | Nhắn agent "Lập kế hoạch hôm nay". Trong lúc agent chạy, liệt kê các cổng đang lắng nghe của tiến trình app và tiến trình MCP local | Không có cổng nào lắng nghe trên địa chỉ khác `127.0.0.1` hay `::1`. Có cổng loopback hay không: chờ #24 |
 | 2 | Agent tạo một việc | Việc được ghi qua tiến trình chính, hiện trong app ngay mà không cần tải lại |
 | 3 | Thoát hẳn app, chạy lại `claude` với cấu hình MCP của lần trước | Agent không gọi được tool nào của app, không có dữ liệu nào bị ghi |
 
@@ -407,7 +407,7 @@ Ghi chú: cổng loopback ngẫu nhiên lúc đăng nhập Google (GC-02) chỉ 
 
 | | |
 |---|---|
-| Truy về | PRIV-01, PRIV-02 |
+| Truy về | PRIV-01, PRIV-02, FR-AG-07 |
 | Dạng | Chính |
 | Ưu tiên | P2 |
 | Cách chạy | Thủ công |
@@ -417,7 +417,12 @@ Ghi chú: cổng loopback ngẫu nhiên lúc đăng nhập Google (GC-02) chỉ 
 |---|---|---|
 | 1 | Dùng app 30 phút ở mọi màn, rồi để ở khay 1 giờ | Tiến trình app và các tiến trình WebView2 con không mở kết nối nào ra ngoài máy |
 | 2 | Kết nối Google Calendar, dùng thêm 30 phút | Chỉ có kết nối tới máy chủ của Google |
-| 3 | Kết nối Claude Code, chạy Morning Rise | Kết nối ra ngoài chỉ đến từ tiến trình `claude`, không từ tiến trình app |
+| 3 | Kết nối Claude Code, nhắn agent "Lập kế hoạch hôm nay" | Kết nối ra ngoài chỉ đến từ tiến trình `claude`, không từ tiến trình app |
+| 4 | Không có lịch chạy nào. Để app ở khay 1 giờ, không nhắn gì | Không có tiến trình `claude` nào chạy, không có kết nối mới tới Anthropic |
+| 5 | Nhờ agent đặt một lịch chạy 10 phút sau. Để app ở khay qua giờ đó, không nhắn gì | Có tiến trình `claude` cho lượt chat đặt lịch, rồi đúng giờ của lịch có một tiến trình `claude` nữa; ngoài hai lần đó thì không |
+| 6 | Bật công tắc tắt mọi lịch chạy, đợi qua giờ của lịch ở ngày hôm sau (đổi giờ Windows) | Không có tiến trình `claude` nào |
+
+Ghi chú: bước 4–6 theo PRIV-02 sửa ở #18 ([ADR-0026](../../adr/0026-lich-chay-va-ghi-nho-cua-agent.md)): dữ liệu rời máy khi người dùng chat với agent, hoặc khi một lịch chạy đang bật tới giờ.
 
 ## 5. Bản phát hành
 

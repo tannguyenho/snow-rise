@@ -42,16 +42,6 @@ _Avoid_: FocusBar, thanh tập trung, mini player
 Khoảng nghỉ 5 phút người dùng bật ở widget hoặc màn Tập trung: timer dừng và lưu bản ghi, app đếm ngược 5 phút, hết giờ thì báo bằng tiếng chuông và chờ người dùng bấm chạy lại. Thời gian nghỉ không thành bản ghi (chốt 05/12/2026, #17).
 _Avoid_: break, Pomodoro
 
-## Nhịp
-
-**Nhịp**:
-Một khoảnh khắc có dẫn dắt để người dùng chậm lại, lập kế hoạch hoặc khép lại ngày hay tuần, ví dụ Morning Rise, Snow Path, Weekly Settle. Tên hiển thị trên giao diện chốt khi viết UX writing (chốt 02/12/2026). Bản 1.0 bỏ ba nhịp, agent là khung trò chuyện tự do; nhịp là ý tưởng sau 1.0 (chốt 05/12/2026, #18, [ADR-0023](../docs/adr/0023-bo-ba-nhip-o-1-0-agent-la-khung-tro-chuyen.md)).
-_Avoid_: nghi thức, ritual
-
-**Let it snow**:
-Nút duyệt thẻ việc cần dời của Snow Path: áp dụng cùng lúc mọi lựa chọn dời ngày hoặc cho vào Drift, Hoàn tác được. Không tạo trạng thái "ngày đã khép"; việc bị bỏ qua trên thẻ hôm sau thành việc dở (chốt 02/12/2026, #7). Bản 1.0 bỏ cùng ba nhịp (chốt 05/12/2026, #18).
-_Avoid_: khép ngày, shutdown, end of day
-
 ## Việc
 
 **Việc**:
@@ -84,7 +74,7 @@ Một mảng trong đời người dùng mà việc thuộc về, ví dụ "Côn
 _Avoid_: context, folder, dự án; loại channel, việc làm / việc đời sống (đã bỏ)
 
 **Mục tiêu**:
-Điều người dùng muốn đạt được, gom các việc phục vụ nó; có thể kéo dài nhiều tuần. Mỗi mục tiêu thuộc đúng một channel; việc của nó có thể thuộc channel khác. Một việc gắn với không hoặc một mục tiêu, và người dùng luôn xem được danh sách việc của một mục tiêu. Thời gian kế hoạch và thực tế của mục tiêu là tổng của các việc gắn với nó, không nhập riêng. Có ba trạng thái: Mới tạo, Đang thực hiện, Hoàn thành; không có trạng thái "Chưa đạt" (chốt 02/12/2026). Chỉ người dùng mới đánh dấu được mục tiêu Hoàn thành, kể cả khi mọi việc đã xong hay còn việc chưa xong; bấm lại thì mục tiêu mở lại (chốt 03/12/2026, #14, thay quyết định "tự hoàn thành khi mọi việc đã xong").
+Điều người dùng muốn đạt được, gom các việc phục vụ nó; có thể kéo dài nhiều tuần. Mỗi mục tiêu thuộc đúng một channel; việc của nó có thể thuộc channel khác. Một việc gắn với không hoặc một mục tiêu, và người dùng luôn xem được danh sách việc của một mục tiêu. Thời gian kế hoạch và thực tế của mục tiêu là tổng của các việc gắn với nó, không nhập riêng. Có ba trạng thái: Mới tạo, Đang thực hiện, Hoàn thành; không có trạng thái "Chưa đạt" (chốt 02/12/2026). Mục tiêu không tự hoàn thành: người dùng tự bấm, hoặc agent làm khi người dùng yêu cầu hay đã dặn, kể cả khi mọi việc đã xong hay còn việc chưa xong; bấm lại thì mục tiêu mở lại (chốt 03/12/2026, #14, thay quyết định "tự hoàn thành khi mọi việc đã xong"; agent chốt 05/12/2026, #18).
 _Avoid_: objective, goal, mục tiêu tuần
 
 **Tuần bắt đầu**:
@@ -164,7 +154,7 @@ Khoảng giờ người dùng dành cho một việc trên lịch; được lưu
 _Avoid_: block (trong văn bản nghiệp vụ), lịch hẹn
 
 **Timebox đã đặt**:
-Timebox có giờ do người dùng chọn: kéo thả trên lịch, kéo một khoảng giờ, chip Ngày kèm giờ, bấm ▶, lập lịch cứng, hay duyệt đề xuất của agent. Được lưu, ghi lên lịch Snow Rise trên Google và tính là giờ bận. Trên lịch vẽ nền đặc màu channel (chốt 04/12/2026, #16).
+Timebox có giờ do người dùng chọn: kéo thả trên lịch, kéo một khoảng giờ, chip Ngày kèm giờ, bấm ▶, lập lịch cứng, hay agent đặt (chốt 05/12/2026, #18, thay "duyệt đề xuất của agent"). Được lưu, ghi lên lịch Snow Rise trên Google và tính là giờ bận. Trên lịch vẽ nền đặc màu channel (chốt 04/12/2026, #16).
 _Avoid_: timebox đã set, timebox chốt
 
 **Timebox tạm**:
@@ -189,7 +179,7 @@ Người dùng của Snow Rise trên một máy, chủ của toàn bộ dữ li�
 _Avoid_: tài khoản, user, workspace (khi nói về bản 1.0)
 
 **Cài đặt của hồ sơ**:
-Lựa chọn đi theo người dùng và sẽ được đồng bộ khi có cloud, ví dụ timezone, lịch làm việc, sức chứa, mốc đời sống.
+Lựa chọn đi theo người dùng và sẽ được đồng bộ khi có cloud, ví dụ timezone, lịch làm việc.
 _Avoid_: preferences, tuỳ chọn chung
 
 **Cài đặt của máy**:
@@ -248,3 +238,33 @@ Cách mở màn Tập trung cũ, bỏ ngày 04/12/2026 (#17). Xem **Tập trung 
 
 **Thu nhỏ chế độ tập trung**:
 Bỏ ngày 05/12/2026 (#17). Widget nổi tự hiện khi có timer chạy mà cửa sổ app mất focus, ở bất kỳ màn nào (FR-TT-27).
+
+**Nhịp**:
+Khoảnh khắc có dẫn dắt (Morning Rise, Snow Path, Weekly Settle), bỏ khỏi bản 1.0 ngày 05/12/2026 (#18, [ADR-0023](../docs/adr/0023-bo-ba-nhip-o-1-0-agent-la-khung-tro-chuyen.md)); là ý tưởng sau 1.0. Tab Agent là khung trò chuyện tự do; agent giúp lập kế hoạch ngày, dời việc, dọn Drift, tổng kết tuần khi người dùng nhờ hoặc khi tới một **Lịch chạy** (FR-AG-06, FR-AG-49). Dấu mỗi phút của timer gọi là mốc "còn chạy" (FR-TT-19).
+
+**Morning Rise**:
+Nhịp lập kế hoạch đầu ngày, bỏ ở 1.0 (#18, ADR-0023). Xem **Nhịp**.
+
+**Snow Path**:
+Nhịp cuối ngày, bỏ ở 1.0 (#18, ADR-0023). Xem **Nhịp**.
+
+**Weekly Settle**:
+Nhịp cuối tuần, bỏ ở 1.0 (#18, ADR-0023). Keep / Let go và xếp Nháp vào ngăn thành việc agent làm khi dọn Drift (FR-DRIFT-30 đến 33).
+
+**Let it snow**:
+Nút duyệt thẻ dời việc của Snow Path, bỏ cùng ba nhịp ngày 05/12/2026 (#18, ADR-0023).
+
+**Thẻ duyệt**:
+Thẻ agent đề xuất để người dùng duyệt rồi app mới áp dụng, bỏ ngày 05/12/2026 (#18, [ADR-0025](../docs/adr/0025-agent-ghi-thang-hoan-tac-bang-khoi-da-thay-doi.md)). Agent ghi thẳng; xem lại và hoàn tác ở khối **Đã thay đổi** (FR-AG-26, FR-AG-29 đến 34). Chỗ "duyệt" duy nhất là tool hỏi (FR-AG-35).
+
+**Duyệt thẻ**:
+Xem **Thẻ duyệt**.
+
+**Mốc đời sống**:
+Việc đời sống giữ chỗ trước ở Weekly Settle, bỏ cùng ba nhịp ngày 05/12/2026 (#18, ADR-0023).
+
+**Bản ghi theo ngày**:
+Bản ghi điểm cân bằng và suy ngẫm của ngày, bỏ cùng ba nhịp ngày 05/12/2026 (#18, ADR-0023).
+
+**Bản ghi theo tuần**:
+Bản ghi điểm cân bằng 1–5 và suy ngẫm của Weekly Settle, bỏ cùng ba nhịp ngày 05/12/2026 (#18, ADR-0023).

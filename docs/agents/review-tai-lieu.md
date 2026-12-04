@@ -33,6 +33,6 @@ Dùng khi review, hay tự soát trước khi mở PR, một thay đổi trong `
 ## Nhận phát hiện review
 
 Người sửa tài liệu xử lý từng phát hiện như sau:
-1. Đối chiếu phát hiện với nguồn, rồi xếp vào một trong ba loại: **đúng**, **bác**, hoặc **cần người dùng quyết** (đổi hành vi sản phẩm mà nguồn không nói tới).
+1. Đối chiếu phát hiện với nguồn, rồi xếp vào một trong ba loại: **đúng**, **bác**, hoặc **cần người dùng quyết** (trái câu nguồn, hoặc đổi hành vi sản phẩm mà nguồn không nói tới).
 2. Chỉ sửa phát hiện đúng. Phát hiện bị bác thì ghi lý do, ví dụ tiền lệ TC-XN-08 cho phép một test ghi hai cách chạy.
 3. Báo người dùng cả ba nhóm, nặng nhất trước.

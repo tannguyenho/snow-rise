@@ -17,6 +17,7 @@ Chạy skill `grill-with-docs` trên nhánh `grill/flow-<nhóm>`.
    - gắn ticket làm sub-issue của #1, chặn bởi issue grilling.
 4. **Comment "Kết quả"** lên issue grilling:
    - mỗi chủ đề một mục, mục nào có ADR thì ghi mã ADR;
+   - giữ một hành vi đã có thì trích mã FR của nó (vd. "như FR-VIEC-53"); không tìm ra FR thì ghi "chưa có FR". Ở #17, câu "có toast Hoàn tác như cũ" trái với FR-VIEC-53 ngay lúc viết;
    - mục cuối là "Điểm suy ra (#<ticket> duyệt)";
    - xong thì đóng issue và nối con trỏ vào mục "Các quyết định đã chốt" của #1.
 
@@ -25,11 +26,12 @@ Chạy skill `grill-with-docs` trên nhánh `grill/flow-<nhóm>`.
 ## Issue viết tài liệu
 
 1. **Bắt đầu một phiên mới** (`/clear`), không viết tiếp trong phiên grilling. Phiên viết đọc lại comment "Kết quả" và các ADR từ đầu file, kể cả các dòng ghi chú ở cuối. Ở #51, một ghi chú ADR viết trước lần compact đã bị quên, và features viết ngược lại nó.
-2. **Tạo nhánh** `task/<nhóm>-docs`. Nếu PR grilling chưa merge thì tách nhánh từ nhánh grilling.
+2. **Tạo nhánh** `task/<nhóm>-docs`. Nếu PR grilling chưa merge thì tách nhánh từ nhánh grilling, nhưng vẫn mở PR vào `main`: PR có base là nhánh grilling sẽ bị GitHub đóng khi nhánh đó bị xoá lúc merge (đã xảy ra ở #53, #60).
 3. **Viết hai file:**
    - `features/<nhóm>.md` theo [`features/khuon.md`](../product/features/khuon.md);
    - `tests/<nhóm>.md` theo [`tests/khuon.md`](../product/tests/khuon.md).
    - Chỗ nào nguồn không nói tới thì ghi vào mục 7 "Điểm suy ra", không tự quyết.
+   - Viết theo một câu nguồn mà ra kết quả hỏng hay mâu thuẫn thì hỏi người dùng trước khi viết. Chưa hỏi được thì FR ghi theo câu nguồn, đề xuất khác ghi ở đầu mục 7, nhóm "Khác câu nguồn, cần quyết". Điểm suy ra chỉ lấp chỗ nguồn không nói tới ([`review-tai-lieu.md`](review-tai-lieu.md) mục Đối chiếu nguồn).
 4. **Quét các file đã viết** theo quyết định mới:
    - sửa FR, test và bảng truy vết;
    - thay "chờ #<grilling>" ở `tests/xuyen-nhom.md` bằng mã FR thật;
@@ -39,6 +41,6 @@ Chạy skill `grill-with-docs` trên nhánh `grill/flow-<nhóm>`.
    - subagent chỉ đọc, không sửa;
    - đưa subagent nguồn (comment kết quả, ADR), không đưa kết luận của mình.
    - Xử lý phát hiện theo mục "Nhận phát hiện review" trong file đó.
-7. **Mở PR**, comment link PR lên ticket. Ticket để mở tới khi người dùng duyệt xong các điểm suy ra.
+7. **Mở PR** vào `main`, thân PR có `Closes #<ticket>`, comment link PR lên ticket. Ticket để mở và PR chưa merge tới khi người dùng duyệt xong các điểm suy ra.
 
 **Xong khi:** `check-docs.py --gh` báo "ổn", mọi phát hiện review đã được xếp loại, PR đã mở, và các điểm cần người dùng quyết được liệt kê trong comment trên ticket.

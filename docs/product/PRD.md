@@ -133,7 +133,7 @@ Flow chốt ở #15; flow chi tiết, FR và test case: [`features/hom-nay.md`](
   - Không có khu Cần xử lý và không có thao tác hàng loạt trên giao diện; chỉ agent làm hàng loạt. Instance của hôm nay vào thẳng danh sách; lần bỏ lỡ không hiện ké.
   - Hai nhóm: chưa xong ở trên; đã xong ở dưới, mờ, luôn hiện. Thứ tự do người dùng kéo trong từng nhóm, hoặc Alt+↑ / Alt+↓; việc có timebox không tự sắp theo giờ. Danh sách trống thì để trống, không có câu gợi ý.
 - **Dòng việc** mới, dùng cho mọi danh sách (Hôm nay, Bảng, Lưu trữ, Tìm kiếm): ô xong, tiêu đề, Ưu tiên, Mục tiêu, `#Channel`, ▶, Kế hoạch, Thực tế. Ưu tiên Trung bình, mục tiêu chưa gắn và Thực tế chưa có bản ghi thì ẩn. Cạnh tiêu đề có tag "Quá hạn", `Hạn 17:00` / `Hạn hôm nay` khi hạn là hôm nay, hoặc `Hạn 16/12` khi hạn ở một ngày sau, hai dạng sau không có màu nhấn. Không còn vạch màu: màu channel nằm ở dấu `#`. Hover hiện icon lịch, cờ và mục tiêu để sửa nhanh; bấm chỗ khác trên dòng thì mở Chi tiết việc (#15).
-- **▶ và ⏸:** ▶ (hoặc phím F) chạy timer và mở màn Tập trung; thoát Tập trung thì về màn trước đó. Ở mọi danh sách (Hôm nay kể cả khi xem ngày khác, Bảng, Tìm kiếm), ▶ hiện khi hover ở mọi việc chưa xong không ở Drift; riêng danh sách hôm nay, ▶ luôn hiện ở việc chưa xong đầu tiên và việc đã có Thực tế. Không có ▶ ở việc đã xong và việc ở Drift. Bấm ▶ trên một việc ở ngày khác hôm nay thì việc được xếp vào hôm nay. Việc đang chạy timer thì ▶ thành ⏸ kèm thời gian đang chạy; bấm ⏸ là dừng và lưu một bản ghi thời gian, không có tạm dừng (#15).
+- **▶ và ⏸:** ▶ (hoặc phím F) chạy timer và mở màn Tập trung; thoát Tập trung thì về màn trước đó. Ở mọi danh sách (Hôm nay kể cả khi xem ngày khác, Bảng, Tìm kiếm), ▶ hiện khi hover ở mọi việc chưa xong không ở Drift; riêng danh sách hôm nay, ▶ luôn hiện ở việc chưa xong đầu tiên và việc đã có Thực tế. Không có ▶ ở việc đã xong và việc ở Drift. Bấm ▶ trên một việc ở ngày khác hôm nay thì việc được xếp vào hôm nay. Việc đang chạy timer thì ▶ thành ⏸ kèm tổng Thực tế của việc, đổ nền xanh lá; bấm ⏸ là dừng và lưu một bản ghi thời gian, không có tạm dừng (#15, #17).
 - **Xem ngày khác:** ngày đã qua hiện mọi việc có ngày dự định là ngày đó, kể cả lần bỏ lỡ và việc dở; xem và sửa được (xong, bỏ xong, dời); phần ngày mờ một bậc, `+ Thêm việc` hiện nhưng bị disable; thả một việc vào thì việc thành Hoàn thành ở ngày đó, để log ([ADR-0019](../adr/0019-ngay-da-qua-nhan-tha-de-log-viec-thanh-hoan-thanh.md)); ngày tương lai thêm được việc. Việc hiện ké chỉ có ở hôm nay. Cột mục tiêu khi xem ngày D hiện mục tiêu có tuần bắt đầu không muộn hơn tuần chứa D, chưa hoàn thành hoặc hoàn thành vào hay sau ngày D; "+ Mục tiêu" ẩn ở ngày đã qua; ở ngày tương lai, tuần bắt đầu mặc định là tuần chứa ngày đó. Rời màn rồi quay lại thì về hôm nay; sang ngày mới (00:00, [ADR-0017](../adr/0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md)) lúc đang xem hôm nay thì màn tự sang ngày mới (#15).
 - Thanh bên với các tab Lịch, Mục tiêu, Lưu trữ, Tìm kiếm, Agent (xem [mục 5](#5-kiến-trúc-thông-tin)). Tab Lịch đi theo ngày đang xem.
 
@@ -160,9 +160,19 @@ Flow chốt ở #16; flow chi tiết, 38 FR `FR-BL` và test case viết ở #51
 
 **6. Chế độ tập trung** ([`features/tap-trung.md`](features/tap-trung.md))
 
-- Chế độ tập trung có timer; mỗi lúc chỉ một timer chạy, dừng thì tạo một bản ghi thời gian.
-- Mở toàn màn hình, chỉ hiện một việc. Thu nhỏ thì thành widget nổi (nhóm 9).
-- Nhập và sửa thời gian thực tế bằng tay.
+Flow chốt ở #17; flow chi tiết, FR và test case: [`features/tap-trung.md`](features/tap-trung.md) (chưa viết). Cả nhóm Bắt buộc.
+
+- **Màn Tập trung** nằm trong cửa sổ app, không toàn màn hình: thanh trái thu gọn (icon ở header mở lại được), thanh bên ẩn; rê chuột vào mép phải (hoặc phím H) thì trượt ra **lịch của hôm nay**, chỉ có timebox và việc, không đổi ngày.
+  - ▶ hay F trên một việc thì chạy timer và mở màn; vào từ thanh trái thì hiện việc đang chạy, hoặc việc chưa xong đầu tiên của hôm nay mà chưa chạy. Hết việc chưa xong thì chỉ một dòng "🎉 Hoàn thành mọi công việc".
+  - Esc về màn trước, hiện lại như lúc rời; timer vẫn chạy.
+  - Hàng việc: ô xong, tiêu đề, Thực tế, Kế hoạch, ▶ / ⏸, Nghỉ. Bên dưới là subtask (ô xong, tiêu đề, Thực tế, Kế hoạch, ▶ khi hover; kéo đổi chỗ; thêm tại chỗ) và ghi chú sửa tại chỗ.
+  - Bấm một block ở lịch bên phải thì màn đổi sang việc đó, timer cũ vẫn chạy; bấm ▶ thì việc cũ dừng, việc mới chạy. Việc không có block trên lịch thì không chọn được ở đây: lập kế hoạch rồi mới tracking.
+  - Xong subtask hay xong việc thì con trỏ sang dòng kế tiếp, sẵn ▶, không tự chạy.
+- **Timer:** mỗi lúc một timer; ⏸ dừng và lưu bản ghi, không cắt timebox. Mọi chỗ hiện tổng Thực tế của việc; việc đang chạy có ô thời gian nền xanh lá. Chạm Kế hoạch thì kêu một tiếng chuông, không toast.
+- **Bản ghi** ([ADR-0022](../adr/0022-timer-tu-dung-khi-roi-may-ban-ghi-khong-qua-0h.md)): lần chạy dưới 5 phút không lưu, trừ khi kết thúc bằng xong việc. Qua 00:00 thì tách thành hai bản ghi. Timer **tự dừng** khi khoá màn hình, máy ngủ, thoát app, tắt máy hay app crash; bản ghi kết thúc lúc đó và timebox đang diễn ra bị cắt.
+- **Subtask** có Kế hoạch (không cộng vào việc), Thực tế và ▶ ở màn Tập trung và Chi tiết việc ([ADR-0021](../adr/0021-subtask-co-ke-hoach-va-timer.md)). Thực tế của việc là tổng mọi bản ghi, kể cả bản ghi gắn subtask.
+- **Sửa Thực tế:** dropdown 5p–8g ở việc và subtask, chọn một mức là đặt thành mức đó; dropdown hiện 3 bản ghi gần nhất và "Sửa bản ghi…" mở popup Thời gian thực tế (bản ghi theo subtask, sửa giờ, xoá, thêm; lịch một ngày bên phải).
+- **Widget nổi:** tự hiện khi có timer chạy mà cửa sổ app mất focus, ẩn khi quay lại app. Hiện việc hoặc subtask đang làm, `0:00:00 / Kế hoạch` nhảy giây, ⏸ / ▶; hover hiện Xong, Nghỉ 5 phút, Cài đặt, ẩn widget.
 - Mọi số liệu hiện cả kế hoạch lẫn thực tế. Việc đã xong mà chưa có bản ghi thời gian thì lấy thời lượng dự kiến; việc chưa xong mà chưa có bản ghi thì tính 0 (#14).
 
 **7. Agent và ba nhịp** ([`features/agent.md`](features/agent.md))
@@ -192,7 +202,7 @@ Flow chốt ở #16; flow chi tiết, 38 FR `FR-BL` và test case viết ở #51
 
 - Icon khay hệ thống, chạy nền khi đóng cửa sổ, tự khởi động cùng Windows (tắt được).
 - Phím tắt toàn cục mở cửa sổ Thêm việc nhanh (ngày mặc định là Drift), kể cả khi cửa sổ app đang đóng.
-- Widget nổi hiện việc đang làm, timer, nút Xong và nút chuyển việc; xuất hiện khi thu nhỏ chế độ tập trung. Nâng từ *Nên có* lên *Bắt buộc* ở #8. Phải prototype kỹ thuật trước khi viết flow (#20); nếu nền trong suốt không ổn thì dùng nền đặc bo góc.
+- Widget nổi: nội dung và nút chốt ở #17 (nhóm 6); #20 chốt hành vi cửa sổ (vị trí, kéo, luôn trên, nền, nhiều màn hình). Tự hiện khi có timer chạy mà cửa sổ app mất focus. Nâng từ *Nên có* lên *Bắt buộc* ở #8. Phải prototype kỹ thuật trước khi viết flow (#20); nếu nền trong suốt không ổn thì dùng nền đặc bo góc.
 - *Nên có:* hiệu ứng Mica (chỉ Windows 11).
 - *Nên có:* phím tắt toàn cục bật/dừng timer.
 
@@ -234,7 +244,7 @@ Flow chốt ở #16; flow chi tiết, 38 FR `FR-BL` và test case viết ở #51
 
 - **Thanh điều hướng trái** có năm mục chính: Hôm nay, Bảng, Lịch, Tập trung, Lưu trữ (Drift, #13). Cuối thanh có Thùng rác và Cài đặt.
 - **Vùng chính** hiện màn đang chọn.
-- **Thanh bên phải** có ở bốn màn Hôm nay, Bảng, Lịch và Lưu trữ. Tập trung, Thùng rác và Cài đặt không có thanh bên.
+- **Thanh bên phải** có ở bốn màn Hôm nay, Bảng, Lịch và Lưu trữ. Thùng rác và Cài đặt không có thanh bên. Tập trung không có thanh bên, chỉ có lịch của hôm nay trượt ra khi rê chuột vào mép phải (#17).
 - **Nguyên tắc thanh bên** (#13): thanh bên của một màn hiện bản gọn của các màn khác để nối các màn với nhau, không bao giờ lặp lại màn đang mở. Kéo việc từ vùng chính vào tab, hoặc từ tab vào vùng chính.
 
   | Màn | Các tab của thanh bên |
@@ -259,9 +269,9 @@ Flow chốt ở #16; flow chi tiết, 38 FR `FR-BL` và test case viết ở #51
 
 ### 5.3 Tập trung và widget nổi
 
-- Tập trung mở toàn màn hình (che cả taskbar) và chỉ hiện một việc.
-- Bấm Esc hoặc nút thoát thì về màn trước đó; timer vẫn chạy.
-- Thu nhỏ thì Tập trung thành widget nổi, ghim trên màn hình của người dùng.
+- Tập trung nằm trong cửa sổ app và chỉ hiện một việc; thanh trái thu gọn, thanh bên ẩn (#17, thay "mở toàn màn hình, che cả taskbar").
+- Bấm Esc thì về màn trước đó, hiện lại như lúc rời; timer vẫn chạy. Không có nút thoát.
+- Có timer chạy mà người dùng rời cửa sổ app (sang app khác, thu nhỏ, đóng xuống khay) thì widget nổi tự hiện, ở bất kỳ màn nào; quay lại app thì widget ẩn (#17).
 
 ### 5.4 Điểm vào app
 
@@ -271,7 +281,7 @@ Flow chốt ở #16; flow chi tiết, 38 FR `FR-BL` và test case viết ở #51
 | Mở app những lần sau, kể cả từ icon khay hay phím tắt | Hôm nay |
 | Bấm toast nhắc buổi sáng, cuối ngày, cuối tuần | Hôm nay, tab Agent mở sẵn nút bắt đầu Morning Rise, Snow Path hoặc Weekly Settle. Agent chưa chạy cho tới khi người dùng bấm. Tab Agent đang ẩn thì chỉ mở Hôm nay |
 | Phím tắt toàn cục thêm việc nhanh, hoặc mục Thêm việc nhanh ở menu khay | Cửa sổ Thêm việc nhanh, không mở cửa sổ app |
-| Thu nhỏ Tập trung | Widget nổi |
+| Rời cửa sổ app khi timer đang chạy | Widget nổi |
 
 ## 6. Danh mục màn hình
 
@@ -294,7 +304,7 @@ Dialog xác nhận, menu và toast không liệt kê ở đây; chúng nằm tro
 | Bảng | Xếp việc trên nhiều ngày | Các cột ngày cuộn ngang liên tục, hôm nay ở cột đầu (ADR-0020); header `‹ Hôm nay ›` và bộ lọc channel; mỗi cột: thứ và ngày, thanh tiến độ, `+ Thêm việc` kèm `Kế hoạch / Thực tế`, nhóm chưa xong, nhóm đã xong; thanh bên (Lịch · Mục tiêu · Lưu trữ · Tìm kiếm · Agent). Chi tiết: #16 | Có việc; cột trống; đang lọc; cột hôm nay có việc hiện ké; cột ngày đã qua (mờ, `+ Thêm việc` disable, nhận thả để log); cột ngày tương lai; đang kéo tới mép (tự cuộn); cột hôm nay không ở đầu ("Quay lại hôm nay") | **Vào:** thanh trái, thoát Tập trung. **Ra:** các mục của thanh trái, popup việc |
 | Lịch | Xếp việc theo giờ | Kiểu xem Ngày, 5 ngày (Thứ Hai–Thứ Sáu), Tuần, Tháng; header theo kiểu xem, bộ lọc channel, chọn kiểu xem, menu `Hiện lịch`; trục 00:00–24:00, ngoài giờ làm tô nhạt, vạch bây giờ, lưới 5 phút; timebox đã đặt và timebox tạm (ADR-0018); sự kiện Google (cả ngày ở dải trên cùng, chỉ đọc, popover); Tháng: ô ngày là danh sách sự kiện rồi việc; thanh bên (Hôm nay · Mục tiêu · Lưu trữ · Tìm kiếm · Agent, không có tab Lịch). Chi tiết: #16 | Từng kiểu xem; chưa kết nối Google Calendar; đã kết nối; lỗi kết nối (#19); khối chồng giờ; đang kéo hay co timebox; ngày đã qua; offline với ngày ngoài phạm vi bản sao (dòng báo cần mạng, GC-08); đang lọc | **Vào:** thanh trái, thoát Tập trung. **Ra:** các mục của thanh trái, popup việc |
 | Lưu trữ | Giữ và sắp việc chưa xếp ngày (Drift) | Sáu ngăn (Nháp, 1–2 tuần tới, Tháng tới, Quý tới, Năm tới, Một ngày nào đó) luôn hiện đủ, thu gọn được; nút "+ Thêm việc" ở đầu màn và nút + của từng ngăn; lọc channel và Priority; kéo đổi chỗ và đổi ngăn; thanh bên. Không có số đếm | Có việc; Drift trống; ngăn trống; đang lọc (nút bộ lọc thành `#personal +2 ×`, #16); lọc không ra việc nào. Chi tiết: #13 | **Vào:** thanh trái, Ctrl+5. **Ra:** các mục của thanh trái, popup thêm việc, chi tiết việc; kéo việc vào tab Hôm nay hoặc Lịch |
-| Tập trung | Làm một việc duy nhất | Toàn màn hình: một việc, timer, nút Xong, nút đổi việc (chọn từ danh sách hôm nay) | Đang chạy timer; chưa chạy; hôm nay không còn việc chưa xong (trạng thái rỗng, mời chọn việc). Chi tiết chờ #17 | **Vào:** mục Tập trung trên thanh trái (có timer đang chạy thì mở việc đó, không thì mở việc chưa xong đầu tiên của hôm nay); nút ▶ hoặc phím F trên dòng việc (chạy timer và mở toàn màn hình, #15); từ widget nổi. **Ra:** Esc hoặc nút thoát về màn trước, timer vẫn chạy; thu nhỏ thành widget nổi |
+| Tập trung | Làm một việc duy nhất | Trong cửa sổ app, thanh trái thu gọn (icon ở header mở lại), không có thanh bên. Hàng việc: ô xong, tiêu đề, Thực tế (dropdown, số nhảy giây khi đang chạy), Kế hoạch (dropdown), ▶ / ⏸, Nghỉ 5 phút; subtask (ô xong, tiêu đề, Thực tế, Kế hoạch, ▶ khi hover, kéo đổi chỗ, thêm tại chỗ); ghi chú sửa tại chỗ. Mép phải: lịch của hôm nay (timebox và việc, không đổi ngày) trượt ra khi rê chuột hoặc phím H. Chi tiết: #17 | Đang chạy timer; chưa chạy; đang hiện một việc trong khi timer của việc khác chạy; đang nghỉ; hết việc chưa xong (một dòng "🎉 Hoàn thành mọi công việc") | **Vào:** mục Tập trung trên thanh trái hoặc Ctrl+4 (có timer thì hiện việc đó, không thì việc chưa xong đầu tiên của hôm nay, chưa chạy); ▶ hoặc F trên dòng việc, ▶ trên subtask hay Bắt đầu trong Chi tiết việc (chạy timer); bấm widget nổi. **Ra:** Esc về màn trước, hiện lại như lúc rời; Ctrl+1/2/3/5; timer vẫn chạy |
 | Thùng rác | Khôi phục việc đã xoá | Việc ở trạng thái Đã xoá trong 30 ngày, mới xoá ở trên. Mỗi dòng: tiêu đề, channel, ngày xoá, "còn n ngày", nút Khôi phục. Không có xoá vĩnh viễn | Có việc; trống | **Vào:** cuối thanh trái. **Ra:** các mục của thanh trái; bấm một việc thì mở popup chi tiết việc chỉ đọc |
 | Cài đặt | Chỉnh app | Lịch làm việc (ngày làm việc, giờ làm từng ngày, giờ làm mặc định, #16), giao diện, thông báo, Channel (thêm, đổi tên, đổi màu từ bảng 12 màu, kéo sắp thứ tự, xoá kèm chọn channel nhận việc; chỉ còn một channel thì không xoá được; #15), Agent (dò và kết nối Claude Code, nút "Kiểm tra lại"), Google Calendar, dữ liệu (xuất, nhập, sao lưu), Windows (tự khởi động, phím tắt thêm việc nhanh) | Chờ #22 | **Vào:** cuối thanh trái; mục "Quản lý channel" ở dropdown channel mở thẳng mục Channel; "Quản lý lịch…" ở tab Lịch mở thẳng mục Google Calendar (#15). **Ra:** các mục của thanh trái |
 
@@ -314,10 +324,11 @@ Dialog xác nhận, menu và toast không liệt kê ở đây; chúng nằm tro
 | Popup | Mục đích | Nội dung chính | Trạng thái | Vào / ra |
 |---|---|---|---|---|
 | Thêm việc | Tạo một việc thật nhanh | Tiêu đề lớn; chip Ngày, Kế hoạch, Channel, Mục tiêu, Ưu tiên. Kế hoạch mặc định 30 phút; gõ tiêu đề trùng hẳn với một việc chưa xoá thì chip Kế hoạch tự lấy Kế hoạch của việc đó, trừ khi người dùng đã tự đổi chip (#15). Dropdown channel chỉ để chọn, cuối có mục "Quản lý channel". Không có hạn chót, ghi chú, subtask, lặp lại hay menu ⋯. Giống nhau ở mọi chỗ, chỉ giá trị mặc định đổi theo chỗ bấm | Trống; đang gõ; hỏi "Bỏ việc đang viết?" | **Vào:** nút thêm việc ở các màn và tab, nút + của từng ngăn ở Lưu trữ, phím N, cửa sổ Thêm việc nhanh. **Ra:** Enter lưu rồi đóng; Ctrl+Enter lưu rồi thêm tiếp; Esc huỷ; "Quản lý channel" mở Cài đặt › Channel ngay, không hỏi, nội dung đang viết bị xoá; lùi thì popup mở lại, trống (#15) |
-| Chi tiết việc | Xem và sửa một việc | **Header:** channel, priority, cụm ngày dự định (kèm giờ timebox) và hạn chót, nút + Subtask, menu ⋯ (Lặp lại, Đặt mục tiêu, Nhân bản, Chuyển vào thùng rác), nút đóng. **Body:** dòng mục tiêu và dòng lặp (ẩn khi không có), ô xong và tiêu đề, nút Bắt đầu, Kế hoạch và Thực tế (`--:--` khi chưa có bản ghi), subtask, ghi chú, lịch sử chỉnh sửa. Tự lưu từng trường | Đã xếp; Drift (không có Bắt đầu và Thực tế, chip Ngày hiện "Lưu trữ · <ngăn>", #13); Hoàn thành; một lần lặp; đang cài đặt lặp; chỉ đọc (trong thùng rác) | **Vào:** bấm một việc ở mọi màn, tab, kết quả tìm kiếm, Thùng rác và popup chi tiết mục tiêu. **Ra:** đóng; Bắt đầu mở màn Tập trung; bấm dòng mục tiêu thì popup chi tiết mục tiêu thay chỗ (ADR-0005) |
+| Chi tiết việc | Xem và sửa một việc | **Header:** channel, priority, cụm ngày dự định (kèm giờ timebox) và hạn chót, nút + Subtask, menu ⋯ (Lặp lại, Đặt mục tiêu, Nhân bản, Chuyển vào thùng rác), nút đóng. **Body:** dòng mục tiêu và dòng lặp (ẩn khi không có), ô xong và tiêu đề, nút Bắt đầu, Kế hoạch và Thực tế (`--:--` khi chưa có bản ghi), subtask (ô xong, tiêu đề, Thực tế, Kế hoạch, ▶ khi hover, ADR-0021), ghi chú, lịch sử chỉnh sửa. Tự lưu từng trường | Đã xếp; Drift (không có Bắt đầu và Thực tế, chip Ngày hiện "Lưu trữ · <ngăn>", #13); Hoàn thành; một lần lặp; đang cài đặt lặp; chỉ đọc (trong thùng rác) | **Vào:** bấm một việc ở mọi màn, tab, kết quả tìm kiếm, Thùng rác và popup chi tiết mục tiêu. **Ra:** đóng; Bắt đầu mở màn Tập trung; bấm dòng mục tiêu thì popup chi tiết mục tiêu thay chỗ (ADR-0005) |
 | Bảng phím tắt | Xem phím tắt trong app | Danh sách phím tắt theo nhóm; ghi chú phím một chữ không chạy khi đang gõ | Một trạng thái | **Vào:** phím ?. **Ra:** Esc |
 | Thêm mục tiêu | Tạo một mục tiêu thật nhanh | Tiêu đề lớn và chip Channel (tự chọn theo tiêu đề). Tuần bắt đầu mặc định là tuần này, hoặc tuần đang xem ở tab nếu là tuần tương lai, hoặc tuần chứa ngày đang xem ở Hôm nay nếu là ngày tương lai (#15). "Quản lý channel" như popup Thêm việc | Trống; đang gõ; hỏi "Bỏ mục tiêu đang viết?" | **Vào:** nút "+ Mục tiêu" ở cột mục tiêu của Hôm nay và ở tab Mục tiêu. **Ra:** Enter lưu rồi đóng; Ctrl+Enter lưu rồi thêm tiếp; Esc huỷ |
 | Chi tiết mục tiêu | Xem và sửa mục tiêu và việc của nó | **Header:** channel, Bắt đầu (Tuần này / Tuần sau / Tháng sau), icon lịch (việc nhắc lên kế hoạch), menu ⋯ (Xoá mục tiêu), nút đóng. **Body:** icon trạng thái (bấm để hoàn thành hoặc mở lại), tiêu đề, tổng Kế hoạch, tổng Thực tế; danh sách việc một dòng (check, tiêu đề, ngày hoặc ngăn, Kế hoạch, Thực tế), kéo sắp được, việc đã xong mờ ở dưới; nút "+ Thêm việc" (ẩn khi Hoàn thành); ghi chú. **Footer:** Thứ Hai–Chủ Nhật, Thực tế của từng ngày, ‹ › hiện khi hover. Tự lưu từng trường. Chi tiết: #14 | Mới tạo; Đang thực hiện; Hoàn thành; chưa có việc | **Vào:** cột mục tiêu ở Hôm nay, tab Mục tiêu, dòng mục tiêu trong Chi tiết việc. **Ra:** đóng; bấm một việc thì popup chi tiết việc thay chỗ, nút lùi quay lại (ADR-0005); "+ Thêm việc" chồng popup Thêm việc |
+| Thời gian thực tế | Xem và sửa bản ghi thời gian của một việc | Header: tên việc. Trái: bản ghi nhóm theo subtask (nhóm riêng cho bản ghi ở mức việc), mỗi nhóm có tổng; dòng gồm ngày, bắt đầu, kết thúc, thời lượng (sửa được), đổi ngày, xoá; "+ Thêm khoảng thời gian" ở mỗi nhóm. Phải: lịch một ngày, bản ghi của việc này kéo và co được, bản ghi việc khác mờ, không có timebox. Chi tiết: #17 | Có bản ghi; chưa có bản ghi | **Vào:** "Sửa bản ghi…" ở dropdown Thực tế của việc hay subtask (Chi tiết việc, màn Tập trung, dòng việc); bấm Thực tế của subtask. **Ra:** đóng |
 
 ### 6.4 Thẻ
 
@@ -331,7 +342,7 @@ Dialog xác nhận, menu và toast không liệt kê ở đây; chúng nằm tro
 
 | Cửa sổ | Mục đích | Nội dung chính | Trạng thái | Vào / ra |
 |---|---|---|---|---|
-| Widget nổi | Theo dõi việc đang làm khi không mở app | Việc đang làm, timer, nút Xong, nút chuyển việc | Chờ prototype kỹ thuật và #20 | **Vào:** thu nhỏ Tập trung. **Ra:** mở lại Tập trung, Xong. Chi tiết chờ #20 |
+| Widget nổi | Theo dõi việc đang làm khi rời cửa sổ app | Tiêu đề là việc hoặc subtask đang làm (không cả hai), `0:00:00 / Kế hoạch` nhảy giây, ⏸ / ▶; hover hiện Xong, Nghỉ 5 phút, Cài đặt (mở Cài đặt › Widget), ẩn widget. Chi tiết: #17; hành vi cửa sổ: #20 | Đang chạy; đã dừng; đang nghỉ (đếm ngược 5 phút, hover hiện "Tiếp tục công việc") | **Vào:** tự hiện khi có timer chạy mà cửa sổ app mất focus. **Ra:** quay lại app; bấm widget (mở màn Tập trung); ẩn widget (tới lần timer chạy kế tiếp); timer tự dừng |
 | Thêm việc nhanh | Thêm việc mà không mở app | Popup Thêm việc trong một cửa sổ riêng ở giữa màn hình; ngày mặc định là Drift | Như popup Thêm việc. Hành vi cửa sổ chờ #20 | **Vào:** phím tắt toàn cục (mặc định Ctrl+Alt+N), kể cả khi app thu nhỏ hay ẩn. **Ra:** Enter lưu, cửa sổ đóng, app vẫn ẩn; Esc huỷ |
 
 ## 7. Sau 1.0

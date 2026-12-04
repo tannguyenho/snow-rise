@@ -2,6 +2,15 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-05 · Flow nhóm Chế độ tập trung (#17)
+
+- Màn Tập trung nằm trong cửa sổ app, không toàn màn hình: thanh trái thu gọn, thanh bên ẩn, lịch của hôm nay trượt ra ở mép phải. Vào từ thanh trái thì chưa chạy timer; Esc về màn trước.
+- Subtask có Kế hoạch (không cộng vào việc), Thực tế và ▶ ở màn Tập trung và Chi tiết việc. ADR-0021, thay một phần ADR-0012.
+- Timer tự dừng khi khoá màn hình, máy ngủ, thoát app, tắt máy hay crash, và cắt timebox; ⏸ vẫn không cắt. Lần chạy dưới 5 phút không lưu, trừ khi kết thúc bằng xong việc. Bản ghi qua 00:00 tách làm hai. ADR-0022.
+- Dropdown Thực tế đặt thành một mức, hiện 3 bản ghi gần nhất và mở popup Thời gian thực tế (sửa, xoá, thêm bản ghi; lịch một ngày). Bỏ Clear.
+- Widget nổi tự hiện khi có timer chạy mà rời cửa sổ app; có Xong, Nghỉ 5 phút, ẩn widget, Cài đặt › Widget. Chuông khi chạm Kế hoạch và hết giờ nghỉ.
+- Glossary: sửa **Chế độ tập trung**, **Bản ghi thời gian**, **Thời gian thực tế**, **Subtask**; thêm **Tự dừng**, **Widget nổi**, **Nghỉ**. PRD nhóm 6, 9, mục 5.3 và danh mục màn hình (thêm popup Thời gian thực tế); SRS mô hình dữ liệu và cài đặt.
+
 ## 2026-12-04 · graphify chỉ tự chạy khi merge PR vào main
 
 - `graphify-sync.py` chỉ cập nhật đồ thị khi pull `main` mang về ít nhất một PR đã merge (commit `Merge pull request #N` hoặc squash `(#N)` trên nhánh chính). Pull không có PR, commit, checkout nhánh khác thì không chạy.

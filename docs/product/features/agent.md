@@ -529,7 +529,7 @@ Truy về: NT-AG-14
 
 ## 7. Điểm suy ra khi viết
 
-Chờ người dùng duyệt ở #62.
+Chờ người dùng duyệt ở #62. Điểm 21, 23, 24 đã chọn theo đề xuất 05/12/2026.
 
 ### Từ comment kết quả của #18
 
@@ -558,10 +558,10 @@ Mười điểm suy ra ở cuối comment kết quả #18, viết vào FR như �
 18. **WebSearch, WebFetch tính là tool đọc**, gộp vào "Đã xem n nguồn"; tool ghi không để lại dòng vì thay đổi đã ở khối Đã thay đổi (FR-AG-16).
 19. **Không nói tiếp được phiên cũ** (Claude Code không còn phiên đó) là một loại lỗi, gợi ý mở cuộc mới (FR-AG-18).
 20. **Thử lại là một tin mới**: xếp hàng nếu có lượt khác chạy, không làm hàng chờ tạm ngưng chạy tiếp (FR-AG-20).
-21. **Thứ tự chạy giữa các cuộc:** lượt xong thì ưu tiên cuộc khác cuộc vừa chạy (cuộc chờ lâu nhất trước), để khớp câu của #18 "chạy sau lượt đang chạy của A (không chờ hết hàng chờ của A)" cả khi A có tin vào hàng trước tin của B. Cách khác là xếp chung theo thời điểm vào hàng, nhưng khi đó tin của A vào trước sẽ chạy trước tin của B, trái câu nguồn. **Cần bạn chọn** (FR-AG-21).
+21. **Thứ tự chạy giữa các cuộc:** lượt xong thì ưu tiên cuộc khác cuộc vừa chạy (cuộc chờ lâu nhất trước), để khớp câu của #18 "chạy sau lượt đang chạy của A (không chờ hết hàng chờ của A)" cả khi A có tin vào hàng trước tin của B. Cách khác là xếp chung theo thời điểm vào hàng, nhưng khi đó tin của A vào trước sẽ chạy trước tin của B, trái câu nguồn. đã chọn theo đề xuất 05/12/2026 ở #62 (FR-AG-21).
 22. **Sửa tin trong hàng chờ** tại chỗ, tin giữ chỗ cũ (FR-AG-22).
-23. **Câu hỏi của agent làm hàng chờ tạm ngưng**, để tin đang chờ không bị gửi đi như câu trả lời; #18 chỉ nói Dừng và lỗi. **Cần bạn chọn** (FR-AG-23, 35).
-24. **Agent không đổi được công tắc tắt mọi lịch chạy**: đây là cái phanh của người dùng, và là cài đặt của máy. Câu "trừ lịch chạy và ghi nhớ của chính nó" của #18 cũng đọc được là cho phép. **Cần bạn chọn** (FR-AG-27).
+23. **Câu hỏi của agent làm hàng chờ tạm ngưng**, để tin đang chờ không bị gửi đi như câu trả lời; #18 chỉ nói Dừng và lỗi. đã chọn theo đề xuất 05/12/2026 ở #62 (FR-AG-23, 35).
+24. **Agent không đổi được công tắc tắt mọi lịch chạy**: đây là cái phanh của người dùng, và là cài đặt của máy. Câu "trừ lịch chạy và ghi nhớ của chính nó" của #18 cũng đọc được là cho phép. đã chọn theo đề xuất 05/12/2026 ở #62 (FR-AG-27).
 25. **Bấm dòng channel, lịch chạy, ghi nhớ** trong khối mở Cài đặt › Channel hay mục tương ứng của ☰; #18 chỉ nói dòng việc (FR-AG-30).
 26. **Hoàn tác ở khối không có làm lại và không vào Ctrl+Z** (FR-AG-31, 34).
 27. **"Bị đổi sau đó" đo bằng lần lưu sau lượt** (`updated_at`): với việc tính cả thứ tự, subtask, timebox, bản ghi thời gian, xếp ngầm, trôi vào Drift. Nhật ký hoạt động không đủ vì không ghi subtask và thứ tự (FR-AG-32).

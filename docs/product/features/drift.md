@@ -406,7 +406,7 @@ Những điểm #13 chưa nói thẳng, được suy ra khi viết FR. Đã duy�
 - **Nhân bản một việc ở Drift** thì bản sao cùng ngăn, ngay dưới bản gốc.
 - **Xếp Nháp vào ngăn** xét mọi việc ở Nháp, kể cả việc vừa vào trong tuần.
 
-**Sửa theo #18 (#62), chờ duyệt ở #62:**
+**Sửa theo #18 (#62), đã duyệt theo đề xuất 05/12/2026 ở #62:**
 
 - **App tính danh sách việc đến lượt hỏi Keep / Let go** và đưa qua tool đọc Drift (FR-DRIFT-30), thay vì chỉ để harness dặn. #18 giữ quy tắc chọn việc làm "hướng dẫn của harness"; tính ở app thì quy tắc kiểm được bằng test và không phụ thuộc mô hình. Tên tool và tham số do #24 chốt.
 - **"Tuần đang tổng kết" thành tuần hiện tại**, tuần chứa lúc agent đọc Drift (FR-DRIFT-30), vì không còn Weekly Settle.

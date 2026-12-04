@@ -3,19 +3,15 @@
 ## Thời gian
 
 **Ngày làm việc**:
-Khoảng thời gian từ mốc đầu ngày của một ngày tới mốc đầu ngày hôm sau, theo timezone của người dùng. Mọi khái niệm "hôm nay", "ngày mai", "ngày của việc" đều chỉ ngày làm việc, không chỉ ngày lịch.
-_Avoid_: ngày lịch, ngày dương lịch (khi nói về việc)
-
-**Mốc đầu ngày**:
-Giờ mà một ngày làm việc bắt đầu; mặc định 04:00, người dùng chỉnh trong khoảng 00:00–06:00. Thay đổi có hiệu lực từ ngày làm việc kế tiếp.
-_Avoid_: day_start_time (trong văn bản nghiệp vụ), nửa đêm
+Một ngày lịch từ 00:00 tới 24:00 theo timezone của người dùng. Mọi khái niệm "hôm nay", "ngày mai", "ngày của việc" đều chỉ ngày làm việc. Bỏ mốc đầu ngày: việc làm quá nửa đêm thuộc ngày mới, timebox lúc 01:00 nằm ở ngày hôm sau (chốt 04/12/2026, #16, thay định nghĩa "từ mốc đầu ngày tới mốc đầu ngày hôm sau").
+_Avoid_: mốc đầu ngày, day_start_time, ngày bắt đầu lúc 04:00
 
 **Tuần**:
 Bảy ngày làm việc liên tiếp từ Thứ Hai tới Chủ Nhật theo ISO 8601, tính cả những ngày không nằm trong lịch làm việc. Weekly Settle và mọi số liệu "của tuần" đều theo tuần này (chốt 02/12/2026, #9).
 _Avoid_: tuần bắt đầu Chủ Nhật, 7 ngày gần nhất
 
 **Lịch làm việc**:
-Các ngày làm việc trong tuần và giờ làm của từng ngày do người dùng chọn; mặc định Thứ Hai–Thứ Sáu. "Ngày làm việc kế tiếp" bỏ qua các ngày không nằm trong lịch làm việc.
+Các ngày làm việc trong tuần và **giờ làm** (giờ bắt đầu – giờ kết thúc) của từng ngày do người dùng chọn; mặc định Thứ Hai–Thứ Sáu. Onboarding hỏi một khoảng giờ làm áp cho mọi ngày, Cài đặt chỉnh riêng từng ngày. Giờ làm là khoảng người dùng và agent lập kế hoạch: lịch tô nhạt phần ngoài giờ làm, timebox tạm chỉ xếp trong giờ làm. "Ngày làm việc kế tiếp" bỏ qua các ngày không nằm trong lịch làm việc (giờ làm chốt 04/12/2026, #16).
 _Avoid_: work schedule, giờ hành chính
 
 **Bản ghi thời gian**:
@@ -128,7 +124,7 @@ Số ngày nằm trong lịch làm việc, tính cả ngày dự định, mà m�
 _Avoid_: rolloverCount, số lần rollover, ngày dự định đầu tiên
 
 **Trôi vào Drift**:
-Hệ thống tự chuyển một việc dở vào Nháp của Drift khi hết ngày thứ 4 của số ngày bị hoãn; ví dụ việc xếp Thứ Hai, hết Thứ Năm chưa xong thì sáng Thứ Sáu đã nằm trong Drift. Không áp dụng cho việc có hạn chót đã qua và cho instance. Chỉ dựa vào số ngày bị hoãn, không miễn cho việc vừa có hoạt động. Việc chỉ trôi ở một mốc đầu ngày. Không có thông báo; nhật ký hoạt động ghi "Trôi vào Lưu trữ" với thời điểm lẽ ra việc trôi, dù app có chạy lúc đó hay không, nhưng không sớm hơn lần chạy trước của bước trôi (chốt 02/12/2026, #7; chốt thêm 03/12/2026, #13, #35).
+Hệ thống tự chuyển một việc dở vào Nháp của Drift khi hết ngày thứ 4 của số ngày bị hoãn; ví dụ việc xếp Thứ Hai, hết Thứ Năm chưa xong thì sáng Thứ Sáu đã nằm trong Drift. Không áp dụng cho việc có hạn chót đã qua và cho instance. Chỉ dựa vào số ngày bị hoãn, không miễn cho việc vừa có hoạt động. Việc chỉ trôi lúc sang ngày mới (00:00). Không có thông báo; nhật ký hoạt động ghi "Trôi vào Lưu trữ" với thời điểm lẽ ra việc trôi, dù app có chạy lúc đó hay không, nhưng không sớm hơn lần chạy trước của bước trôi (chốt 02/12/2026, #7; chốt thêm 03/12/2026, #13, #35).
 _Avoid_: tự lưu trữ, stale, archive
 
 **Series**:
@@ -142,7 +138,7 @@ Instance không bao giờ vào Drift, dù bằng đường nào; thay vào đó 
 _Avoid_: bản sao, occurrence, "instance" (trên giao diện)
 
 **Lần dự kiến**:
-Lần của series ở xa hơn 14 ngày tới, chưa được sinh thành việc: chỉ hiện mờ trên lịch, không thao tác được, không tính vào tổng (chốt 02/12/2026, #12).
+Lần của series ở xa hơn 14 ngày tới, chưa được sinh thành việc: suy ra lúc vẽ, không lưu, nhưng hiện giống hệt lần đã sinh và tính vào tổng của ngày. Thao tác lên nó thì app sinh ngay lần đó thành việc (chốt 02/12/2026, #12; sửa 04/12/2026, #16, thay "chỉ hiện mờ, không thao tác được").
 _Avoid_: projection, instance ảo
 
 **Ngày ngoại lệ**:
@@ -152,8 +148,16 @@ _Avoid_: bia mộ, skip date
 ## Lịch
 
 **Timebox**:
-Khoảng giờ người dùng dành cho một việc trên lịch; được lưu như một thời điểm tuyệt đối và có thể đồng bộ thành sự kiện trên lịch ngoài. Khi việc đổi ngày dự định hoặc trôi vào Drift, timebox chưa diễn ra bị gỡ (kèm sự kiện đã đồng bộ), timebox đã qua giữ lại làm dấu vết (chốt 02/12/2026, #7).
+Khoảng giờ người dùng dành cho một việc trên lịch; được lưu như một thời điểm tuyệt đối và có thể đồng bộ thành sự kiện trên lịch ngoài. Timebox chưa diễn ra luôn nằm trong ngày dự định của việc: kéo timebox sang ngày khác là dời việc. Khi việc đổi ngày dự định hoặc trôi vào Drift, timebox chưa diễn ra bị gỡ (kèm sự kiện đã đồng bộ), timebox đã qua giữ lại làm dấu vết (chốt 02/12/2026, #7; chốt thêm 04/12/2026, #16). Khi nói chung chung, "timebox" là **timebox đã đặt**.
 _Avoid_: block (trong văn bản nghiệp vụ), lịch hẹn
+
+**Timebox đã đặt**:
+Timebox có giờ do người dùng chọn: kéo thả trên lịch, kéo một khoảng giờ, chip Ngày kèm giờ, bấm ▶, lập lịch cứng, hay duyệt đề xuất của agent. Được lưu, ghi lên lịch Snow Rise trên Google và tính là giờ bận. Trên lịch vẽ nền đặc màu channel (chốt 04/12/2026, #16).
+_Avoid_: timebox đã set, timebox chốt
+
+**Timebox tạm**:
+Giờ app gợi ý cho một việc chưa có timebox đã đặt: các việc chưa xong của một ngày xếp nối đuôi nhau theo thứ tự danh sách, mỗi khối dài bằng thời lượng dự kiến, né timebox đã đặt và giờ bận, trong giờ làm; hôm nay xếp từ bây giờ, ngày tương lai từ đầu giờ làm, ngày đã qua không có. Chỉ suy ra lúc vẽ, không lưu, không ghi lên Google, không phải giờ bận; chỉ hiện trên lịch, nền mờ chấm chấm. Kéo nó đi hoặc bấm ▶ thì nó thành timebox đã đặt (chốt 04/12/2026, #16, ADR-0018).
+_Avoid_: nháp, draft (trùng ngăn Nháp của Drift), timebox gợi ý
 
 **Lập lịch cứng**:
 Tuỳ chọn của series: mỗi instance sinh ra kèm một timebox vào một giờ cố định ở ngày gốc, kể cả khi trùng giờ bận (chốt 02/12/2026, #12).
@@ -173,7 +177,7 @@ Người dùng của Snow Rise trên một máy, chủ của toàn bộ dữ li�
 _Avoid_: tài khoản, user, workspace (khi nói về bản 1.0)
 
 **Cài đặt của hồ sơ**:
-Lựa chọn đi theo người dùng và sẽ được đồng bộ khi có cloud, ví dụ timezone, mốc đầu ngày, sức chứa, mốc đời sống.
+Lựa chọn đi theo người dùng và sẽ được đồng bộ khi có cloud, ví dụ timezone, lịch làm việc, sức chứa, mốc đời sống.
 _Avoid_: preferences, tuỳ chọn chung
 
 **Cài đặt của máy**:

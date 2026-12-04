@@ -34,7 +34,7 @@ Issue nằm trên GitHub Issues của `tannguyenho/snow-rise`, thao tác qua `gh
 
 ### Triage labels
 
-Dùng năm label chuẩn: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. Xem `docs/agents/triage-labels.md`.
+Dùng năm label chuẩn: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. Task chỉnh design trên Subframe gắn `subframe` thay cho `ready-for-human`. Xem `docs/agents/triage-labels.md`.
 
 ### Domain docs
 

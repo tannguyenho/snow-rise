@@ -13,7 +13,7 @@ Tài liệu và quyết định của cả dự án.
 | `product/tests/chung.md` | Test case `TC-SRS-xx` cho yêu cầu chung của SRS (PERF, A11Y, WIN, CLD, SAFE, PRIV, TEST), cách đo hiệu năng, bảng truy vết mọi yêu cầu chung | Đo hiệu năng; kiểm một yêu cầu chung của SRS đã có test case chưa |
 | `product/tests/xuyen-nhom.md` | Test case xuyên nhóm `TC-XN-xx`: mở lần đầu, trọn ngày, trọn tuần, mở lại sau nhiều ngày, qua mốc đầu ngày, đổi timezone, an toàn dữ liệu | Viết FR của một nhóm (cập nhật "chờ #xx" ở đây); kiểm chỗ các nhóm nối nhau |
 | `agents/issue-tracker.md` | Cách thao tác GitHub Issues qua `gh` | Tạo, đọc, gắn label, đóng issue |
-| `agents/triage-labels.md` | Năm vai trò triage và label tương ứng | Gắn label triage |
+| `agents/triage-labels.md` | Năm vai trò triage và label tương ứng; label `subframe` cho task design | Gắn label triage; tạo task design |
 | `agents/domain.md` | Cách agent đọc glossary và ADR | Trước khi khảo sát codebase hoặc viết về domain |
 
 Quyết định kiến trúc chỉ thuộc code của app thì ghi ở `apps/docs/adr/`. Mô tả sản phẩm và thuật ngữ nằm ở `context/`.

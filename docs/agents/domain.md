@@ -17,4 +17,4 @@ Nếu khái niệm bạn cần chưa có trong glossary, đó là một tín hi�
 
 Nếu output của bạn đi ngược một ADR đang có, nêu ra rõ ràng:
 
-> _Mâu thuẫn với ADR-0018 (timebox tạm không lưu), nhưng đáng mở lại vì…_
+> _Mâu thuẫn với [ADR-0018](../adr/0018-timebox-tam-la-hang-suy-ra-khong-luu.md) (timebox tạm không lưu), nhưng đáng mở lại vì…_

@@ -26,3 +26,5 @@ Quyết định kiến trúc chỉ thuộc code của app thì ghi ở `apps/doc
 ## Ghi ADR
 
 Một quyết định một file, đặt tên `NNNN-ten-ngan.md` với số thứ tự tăng dần. Output đi ngược một ADR đang có thì nêu rõ mâu thuẫn, theo `agents/domain.md`.
+
+Nhắc một ADR trong `docs/` hay `context/`: lần nhắc đầu tiên trong mỗi file viết thành link tới file ADR, đường dẫn tương đối từ file đang viết, vd. từ file này: `[ADR-0017](adr/0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md)`; các lần sau ghi mã trơn. `check-docs.py` bắt lỗi này (luật `adr-link`), và đồ thị graphify dựa vào link để nối cạnh.

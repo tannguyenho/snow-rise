@@ -68,7 +68,7 @@ Nhãn của trường này trên giao diện là "Ưu tiên" (chip, tiêu đề 
 _Avoid_: độ ưu tiên; Urgent / Priority / Normal / Low, Khẩn cấp / Bình thường (tên mức trên giao diện)
 
 **Channel**:
-Một mảng trong đời người dùng mà việc thuộc về, ví dụ "Công ty A", "Dự án cá nhân", "Gia đình". Danh sách phẳng, không có tầng trên; mỗi việc thuộc đúng một channel. App tạo sẵn "Công việc" và "Cá nhân" (chốt 02/12/2026). Xoá một channel thì mọi việc của nó chuyển sang channel người dùng chọn; luôn còn ít nhất một channel (chốt 02/12/2026, #12). Mỗi channel có một màu riêng, chọn từ bảng 12 màu cố định; màu của việc là màu channel của nó. Channel không có loại: bỏ hai loại việc làm / việc đời sống (chốt 04/12/2026, #15, ADR-0016, thay quyết định "màu theo loại channel").
+Một mảng trong đời người dùng mà việc thuộc về, ví dụ "Công ty A", "Dự án cá nhân", "Gia đình". Danh sách phẳng, không có tầng trên; mỗi việc thuộc đúng một channel. App tạo sẵn "Công việc" và "Cá nhân" (chốt 02/12/2026). Xoá một channel thì mọi việc của nó chuyển sang channel người dùng chọn; luôn còn ít nhất một channel (chốt 02/12/2026, #12). Mỗi channel có một màu riêng, chọn từ bảng 12 màu cố định; màu của việc là màu channel của nó. Channel không có loại: bỏ hai loại việc làm / việc đời sống (chốt 04/12/2026, #15, [ADR-0016](../docs/adr/0016-moi-channel-mot-mau-rieng-bo-loai-channel.md), thay quyết định "màu theo loại channel").
 _Avoid_: context, folder, dự án; loại channel, việc làm / việc đời sống (đã bỏ)
 
 **Mục tiêu**:
@@ -112,7 +112,7 @@ Việc Đã xếp, chưa xong, có ngày dự định trước hôm nay. Không 
 _Avoid_: Rollover, carry-over, việc trễ, việc quá hạn (quá hạn chỉ dùng cho hạn chót)
 
 **Danh sách hôm nay**:
-Danh sách việc ở màn Hôm nay: việc có ngày dự định hôm nay, cộng các việc hiện ké. Không có khu riêng cho việc dở (chốt 04/12/2026, #15, ADR-0015, thay khu **Cần xử lý** của #7).
+Danh sách việc ở màn Hôm nay: việc có ngày dự định hôm nay, cộng các việc hiện ké. Không có khu riêng cho việc dở (chốt 04/12/2026, #15, [ADR-0015](../docs/adr/0015-viec-do-va-viec-toi-han-hien-ke-trong-danh-sach-hom-nay.md), thay khu **Cần xử lý** của #7).
 _Avoid_: Cần xử lý (đã bỏ), inbox, overdue, việc tồn
 
 **Hiện ké**:
@@ -156,7 +156,7 @@ Timebox có giờ do người dùng chọn: kéo thả trên lịch, kéo một 
 _Avoid_: timebox đã set, timebox chốt
 
 **Timebox tạm**:
-Giờ app gợi ý cho một việc chưa có timebox đã đặt: các việc chưa xong của một ngày xếp nối đuôi nhau theo thứ tự danh sách, mỗi khối dài bằng thời lượng dự kiến, né timebox đã đặt và giờ bận, trong giờ làm; hôm nay xếp từ bây giờ, ngày tương lai từ đầu giờ làm, ngày đã qua không có. Chỉ suy ra lúc vẽ, không lưu, không ghi lên Google, không phải giờ bận; chỉ hiện trên lịch, nền mờ chấm chấm. Kéo nó đi hoặc bấm ▶ thì nó thành timebox đã đặt (chốt 04/12/2026, #16, ADR-0018).
+Giờ app gợi ý cho một việc chưa có timebox đã đặt: các việc chưa xong của một ngày xếp nối đuôi nhau theo thứ tự danh sách, mỗi khối dài bằng thời lượng dự kiến, né timebox đã đặt và giờ bận, trong giờ làm; hôm nay xếp từ bây giờ, ngày tương lai từ đầu giờ làm, ngày đã qua không có. Chỉ suy ra lúc vẽ, không lưu, không ghi lên Google, không phải giờ bận; chỉ hiện trên lịch, nền mờ chấm chấm. Kéo nó đi hoặc bấm ▶ thì nó thành timebox đã đặt (chốt 04/12/2026, #16, [ADR-0018](../docs/adr/0018-timebox-tam-la-hang-suy-ra-khong-luu.md)).
 _Avoid_: nháp, draft (trùng ngăn Nháp của Drift), timebox gợi ý
 
 **Lập lịch cứng**:

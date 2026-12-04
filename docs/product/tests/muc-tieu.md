@@ -2,7 +2,7 @@
 
 Cập nhật: 04/12/2026 · Trạng thái: bản nháp, chờ duyệt (#39), sửa theo #15, sửa theo #16 (#51)
 
-Test case cho [`features/muc-tieu.md`](../features/muc-tieu.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Test case không ghi đồng hồ thì dùng "Đồng hồ: T3 08/12/2026 09:00". Lịch làm việc mặc định T2–T6. Ngày làm việc là ngày lịch, sang ngày mới lúc 00:00 (ADR-0017).
+Test case cho [`features/muc-tieu.md`](../features/muc-tieu.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Test case không ghi đồng hồ thì dùng "Đồng hồ: T3 08/12/2026 09:00". Lịch làm việc mặc định T2–T6. Ngày làm việc là ngày lịch, sang ngày mới lúc 00:00 ([ADR-0017](../../adr/0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md)).
 
 Lịch để tra nhanh: T2 30/11, T3 01/12, T5 03/12, T6 04/12, T2 07/12, T3 08/12, T4 09/12, T5 10/12, T6 11/12, CN 13/12, T2 14/12, T4 16/12, T2 21/12, T2 28/12, T5 31/12, T2 04/01/2027 (Thứ Hai đầu tiên của tháng 1/2027), T2 11/01/2027, T2 01/02/2027. Tuần hiện tại mặc định là 07/12–13/12 (2026-W50).
 
@@ -129,7 +129,7 @@ Mục tiêu chỉ hoàn thành khi người dùng tự bấm.
 | 1 | Xong A ở Hôm nay | M Đang thực hiện |
 | 2 | Xong B | M vẫn Đang thực hiện, vòng tím. Không có toast hay thông báo nào, cả về việc lẫn về mục tiêu |
 
-Ghi chú: ADR-0004; thay quy tắc "tự hoàn thành khi mọi việc xong" của #6.
+Ghi chú: [ADR-0004](../../adr/0004-muc-tieu-hoan-thanh-bang-tay-theo-tuan.md); thay quy tắc "tự hoàn thành khi mọi việc xong" của #6.
 
 #### TC-MT-07 · Hoàn thành khi còn việc chưa xong
 
@@ -533,7 +533,7 @@ Xem và sửa một mục tiêu.
 
 ## 7. Đi giữa việc và mục tiêu
 
-Popup thay chỗ nhau, quay lại bằng nút lùi (ADR-0005).
+Popup thay chỗ nhau, quay lại bằng nút lùi ([ADR-0005](../../adr/0005-popup-viec-va-muc-tieu-thay-cho-nhau.md)).
 
 #### TC-MT-28 · Việc và mục tiêu thay chỗ nhau
 
@@ -648,7 +648,7 @@ Gắn việc và sắp thứ tự bằng kéo thả.
 | Cách chạy | Giao diện |
 | Tiền điều kiện | MAU-TRONG |
 | Dữ liệu | Mục tiêu M bắt đầu 07/12, gắn A (ngăn Nháp), B (xếp 10/12) và C (ngăn Nháp). Không gắn M: X xếp 08/12 chưa xong, H xong 08/12 |
-| Ghi chú | Bước 3–4 sửa theo #16 (ADR-0019): ngày đã qua nhận việc thả vào, việc thành Hoàn thành |
+| Ghi chú | Bước 3–4 sửa theo #16 ([ADR-0019](../../adr/0019-ngay-da-qua-nhan-tha-de-log-viec-thanh-hoan-thanh.md)): ngày đã qua nhận việc thả vào, việc thành Hoàn thành |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|

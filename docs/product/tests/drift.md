@@ -2,7 +2,7 @@
 
 Cập nhật: 04/12/2026 · Trạng thái: bản nháp, chờ duyệt (#35), sửa theo #15, #46, sửa theo #16 (#51)
 
-Test case cho [`features/drift.md`](../features/drift.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Test case không ghi đồng hồ thì dùng "Đồng hồ: T3 08/12/2026 09:00". Lịch làm việc mặc định T2–T6. Ngày làm việc là ngày lịch, sang ngày mới lúc 00:00 (ADR-0017).
+Test case cho [`features/drift.md`](../features/drift.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Test case không ghi đồng hồ thì dùng "Đồng hồ: T3 08/12/2026 09:00". Lịch làm việc mặc định T2–T6. Ngày làm việc là ngày lịch, sang ngày mới lúc 00:00 ([ADR-0017](../../adr/0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md)).
 
 Lịch để tra nhanh: T2 30/11, T2 07/12, T3 08/12, T4 09/12, T5 10/12, T6 11/12, T7 12/12, CN 13/12, T2 14/12, T3 15/12, T4 16/12, T5 17/12, T6 18/12. Tuần ISO: 07/12–13/12 là 2026-W50; 2026 có 53 tuần, 28/12/2026–03/01/2027 là 2026-W53, 04/01–10/01/2027 là 2027-W01.
 
@@ -265,7 +265,7 @@ Việc vào Nháp, trừ khi người dùng tự chọn ngăn.
 | Cách chạy | Giao diện |
 | Tiền điều kiện | MAU-TRONG |
 | Dữ liệu | "Đọc tài liệu Tauri" ở 1–2 tuần tới. Việc K1, K2 xếp T5 10/12 chưa xong, K3 xếp T5 10/12 đã xong. Việc H xếp 08/12 chưa xong. Việc dở V0 xếp T2 07/12, chưa xong |
-| Ghi chú | Xem hôm nay thì tab Hôm nay hiện đúng danh sách hôm nay, kể cả việc hiện ké (#15, ADR-0015) |
+| Ghi chú | Xem hôm nay thì tab Hôm nay hiện đúng danh sách hôm nay, kể cả việc hiện ké (#15, [ADR-0015](../../adr/0015-viec-do-va-viec-toi-han-hien-ke-trong-danh-sach-hom-nay.md)) |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
@@ -303,7 +303,7 @@ Việc vào Nháp, trừ khi người dùng tự chọn ngăn.
 | Cách chạy | Giao diện |
 | Tiền điều kiện | MAU-TRONG |
 | Dữ liệu | Việc W xếp T2 07/12, đã xong |
-| Ghi chú | Sửa theo #16 (ADR-0019): ngày đã qua nhận việc thả vào; phần thả kiểm ở TC-DRIFT-43 |
+| Ghi chú | Sửa theo #16 ([ADR-0019](../../adr/0019-ngay-da-qua-nhan-tha-de-log-viec-thanh-hoan-thanh.md)): ngày đã qua nhận việc thả vào; phần thả kiểm ở TC-DRIFT-43 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|

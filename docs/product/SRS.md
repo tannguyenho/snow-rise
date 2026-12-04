@@ -4,7 +4,7 @@ Cập nhật: 04/12/2026 · Trạng thái: bản nháp, chờ duyệt (#9)
 
 Tài liệu này ghi các yêu cầu chung cho cả app: quy ước, mô hình dữ liệu khái niệm, ràng buộc sẵn sàng cloud, yêu cầu riêng cho Windows và yêu cầu phi chức năng. Vấn đề, tính năng và màn hình nằm ở [`PRD.md`](PRD.md). Flow, checklist nghiệm thu và FR của từng nhóm nằm ở `features/<nhóm>.md`. Thuật ngữ theo [`context/GLOSSARY.md`](../../context/GLOSSARY.md).
 
-SRS chỉ mô tả hành vi và dữ liệu, không viết API hay hợp đồng IPC. Ngoại lệ duy nhất là [`mcp-local.md`](mcp-local.md), hợp đồng tool cho agent.
+SRS chỉ mô tả hành vi và dữ liệu, không viết API hay hợp đồng IPC. Ngoại lệ duy nhất là [`mcp-local.md`](mcp-local.md), hợp đồng tool cho agent (chưa viết, #24).
 
 Ô ghi "chờ #xx" do ticket đó điền.
 
@@ -110,7 +110,7 @@ Mọi thực thể có `id` (UUIDv7), `created_at`, `updated_at`; thực thể x
 | **Kết nối lịch ngoài** | tài khoản Google, trạng thái (đã kết nối / lỗi kết nối), lịch Snow Rise, lịch được chọn | Một tài khoản (GC-01). Phần nào là cài đặt của máy, phần nào của hồ sơ: mục 2.4 |
 | **Sự kiện ngoài** | lịch, tiêu đề, bắt đầu, kết thúc (hoặc ngày, nếu là sự kiện cả ngày), màu, rảnh/bận, phản hồi của mình, loại sự kiện, nguồn + ID ngoài | Bản sao dẫn xuất, không phải dữ liệu nghiệp vụ: không xuất, xoá khi ngắt kết nối (GC-08) |
 
-Chuỗi popup đã đi qua (việc ↔ mục tiêu, ADR-0005) chỉ nằm trong bộ nhớ, mất khi đóng popup, không ghi nhật ký (#14).
+Chuỗi popup đã đi qua (việc ↔ mục tiêu, [ADR-0005](../adr/0005-popup-viec-va-muc-tieu-thay-cho-nhau.md)) chỉ nằm trong bộ nhớ, mất khi đóng popup, không ghi nhật ký (#14).
 
 Lịch sử Hoàn tác chỉ nằm trong bộ nhớ, tối đa 20 thao tác, mất khi thoát hẳn app; không lưu xuống DB. Lịch sử gồm cả thao tác trên mục tiêu: tạo, sửa trường, hoàn thành, mở lại, đổi thứ tự, xoá (#14), và đổi màu channel (#15). Mỗi mục nhớ trạng thái của việc (hoặc mục tiêu) ngay sau thao tác; nếu sau đó hệ thống, Google hay agent đã đổi việc thì không hoàn tác, chỉ báo và bỏ mục đó (#12). Chờ ticket nhóm: phiên chat và thẻ đề xuất của agent có lưu hay không (#18).
 
@@ -205,7 +205,7 @@ Nguồn: [ADR-0001](../adr/0001-ban-1-0-local-kien-truc-san-sang-cloud.md), kế
 
 ## 4. Yêu cầu riêng cho Windows
 
-Nguồn: kết quả issue #4 (Tauri 2.13, plugin chính thức 2.x). Flow chi tiết ở [`features/windows.md`](features/windows.md) (#20).
+Nguồn: kết quả issue #4 (Tauri 2.13, plugin chính thức 2.x). Flow chi tiết sẽ ở [`features/windows.md`](features/windows.md) (chưa viết, #20).
 
 - **WIN-01 Một phiên bản app.** Mở app lần hai thì đưa cửa sổ đang có lên trước, không mở tiến trình mới (`single-instance`).
 - **WIN-02 Chạy nền.** Đóng cửa sổ thì ẩn xuống khay, app vẫn chạy. Thoát hẳn chỉ từ menu khay.
@@ -283,7 +283,7 @@ Cần để viết và chạy test theo [`tests/khuon.md`](tests/khuon.md) (#10)
 
 ## 6. Tích hợp Google Calendar
 
-Nguồn: kết quả issue #11, [ADR-0003](../adr/0003-ket-noi-google-calendar-tren-may-lich-rieng.md). Tài liệu Google đọc ngày 02/12/2026. Flow, màn hình và trạng thái lỗi nằm ở [`features/lich-google.md`](features/lich-google.md) (#19).
+Nguồn: kết quả issue #11, [ADR-0003](../adr/0003-ket-noi-google-calendar-tren-may-lich-rieng.md). Tài liệu Google đọc ngày 02/12/2026. Flow, màn hình và trạng thái lỗi sẽ nằm ở [`features/lich-google.md`](features/lich-google.md) (chưa viết, #19).
 
 - **GC-01 Một tài khoản.** App kết nối đúng một tài khoản Google. Muốn xem lịch của tài khoản khác thì chia sẻ lịch đó sang tài khoản đã kết nối. Nhiều tài khoản để sau 1.0.
 - **GC-02 Đăng nhập.**
@@ -346,11 +346,11 @@ Nguồn: kết quả issue #11, [ADR-0003](../adr/0003-ket-noi-google-calendar-t
 | Vòng đời việc, thùng rác, trôi vào Drift | #7 |
 | Thuộc tính việc, subtask, series và lập lịch cứng, Hoàn tác, tìm kiếm, phím tắt thêm việc nhanh | #12 |
 | Ngăn của Drift, màn Lưu trữ, Keep / Let go, thời điểm ghi trôi vào Drift | #13 |
-| Bỏ mốc đầu ngày, giờ làm, timebox tạm và đã đặt, kiểu xem Lịch, ngày đã qua nhận thả để log | #16, ADR-0017, ADR-0018, ADR-0019 |
+| Bỏ mốc đầu ngày, giờ làm, timebox tạm và đã đặt, kiểu xem Lịch, ngày đã qua nhận thả để log | #16, ADR-0017, ADR-0018, [ADR-0019](../adr/0019-ngay-da-qua-nhan-tha-de-log-viec-thanh-hoan-thanh.md) |
 | Danh sách hôm nay, màu channel, thời lượng dự kiến mặc định 30 phút, cài đặt thu gọn thanh và ẩn hiện lịch | #15, ADR-0015, ADR-0016 |
 | Danh sách tính năng, nhóm | #6, PRD |
 | Khả năng của Tauri trên Windows | #4 |
-| Agent qua Claude Code | ADR-0002 |
+| Agent qua Claude Code | [ADR-0002](../adr/0002-nhip-chay-bang-agent-claude-code-cua-nguoi-dung.md) |
 | Quy ước mã, kiểu lưu hạn chót, tuần, phân loại cài đặt, Windows, NFR | #9 |
 | Mã test case, khả năng kiểm thử | #10 |
 | Cách đo hiệu năng, log thời gian (TEST-04) | #29 |

@@ -251,11 +251,14 @@ Bản 1.0 chỉ có app Windows: thiết kế ở Desktop 2k (≥ 1441) và Desk
 
 Khi Windows tắt hoạt ảnh: chỉ fade ≤ 120 ms.
 
-## Khả năng truy cập (WCAG 2.1 AA)
+## Khả năng truy cập (WCAG 2.2 AA)
+
+Chuẩn theo SRS mục A11Y-01…05 (`docs/product/SRS.md`). Ngưỡng tương phản của 2.2 AA giống 2.1 AA.
 
 - Tương phản ở cả sáng và tối: chữ ≥ 4,5:1; chữ lớn, icon, viền control ≥ 3:1.
 - Mọi thao tác làm được bằng phím, kể cả kéo thả.
-- Bố cục không vỡ ở text scaling 150% của Windows.
+- Giao diện không vỡ ở scale 100–200% của Windows (SRS A11Y-04).
+- Bố cục không vỡ khi bật text scaling 150% của Windows (cài đặt Text size, chỉ phóng to chữ).
 - Tôn trọng cài đặt tắt hoạt ảnh của Windows (xem Chuyển động).
 
 ## Giọng văn

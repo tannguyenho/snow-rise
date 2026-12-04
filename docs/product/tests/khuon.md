@@ -76,7 +76,7 @@ Test case không ghi gì thì hiểu theo bảng này.
 |---|---|
 | Máy | Windows 11 x64, bản đã cài bằng installer (UPD-01) với test Thủ công; bản build test với test Giao diện |
 | Timezone | `Asia/Ho_Chi_Minh` (UTC+7, không có giờ mùa hè) |
-| Ngày làm việc | Ngày lịch 00:00–24:00 (ADR-0017) |
+| Ngày làm việc | Ngày lịch 00:00–24:00 ([ADR-0017](../../adr/0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md)) |
 | Giờ làm | 09:00–18:00 mọi ngày (giờ làm mặc định, không có giờ làm riêng) |
 | Lịch làm việc | Thứ Hai–Thứ Sáu |
 | Tuần tham chiếu | T2 07/12/2026 – CN 13/12/2026 (ISO 2026-W50) |
@@ -121,7 +121,7 @@ File test là đặc tả, không ghi kết quả chạy.
 
 ## 10. Agent trong test
 
-Theo ADR-0002, test chỉ kiểm phần của app, không kiểm câu chữ của mô hình.
+Theo [ADR-0002](../../adr/0002-nhip-chay-bang-agent-claude-code-cua-nguoi-dung.md), test chỉ kiểm phần của app, không kiểm câu chữ của mô hình.
 
 | Agent | Dùng cho | Cách hoạt động |
 |---|---|---|

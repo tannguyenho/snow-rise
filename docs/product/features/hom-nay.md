@@ -118,7 +118,7 @@ Hai loại sau chỉ **hiện ké**: ngày dự định hay ngăn Drift giữ ng
   - việc ở Drift giữ nhãn "Lưu trữ · <ngăn>", không có ▶ và ô Thực tế, kể cả khi hover (#13).
 - **Việc hiện ké rời danh sách** khi được xếp vào hôm nay (thành việc của hôm nay, mục 3.6), xong, bị xoá, hoặc hết điều kiện hiện ké:
   - việc tới hạn: đổi hạn chót sang sau hôm nay, bỏ hạn chót, hay dời sang một ngày sau hôm nay (#51; thay "bị dời sang ngày sau thì vẫn hiện ké" của #15). Việc tới hạn cho vào Drift thì **vẫn hiện ké**;
-  - việc dở không tới hạn: dời sang ngày khác, cho vào Drift, hoặc trôi vào Drift. Trôi vào Drift không có thông báo, nên việc lặng lẽ biến khỏi danh sách (ADR-0007).
+  - việc dở không tới hạn: dời sang ngày khác, cho vào Drift, hoặc trôi vào Drift. Trôi vào Drift không có thông báo, nên việc lặng lẽ biến khỏi danh sách ([ADR-0007](../../adr/0007-viec-do-troi-vao-drift-o-moc-dau-ngay.md)).
 - **Không có thao tác hàng loạt** trên giao diện (không có "Đưa tất cả vào hôm nay / vào Drift"); chỉ agent làm hàng loạt.
 - Tab Hôm nay ở màn Lưu trữ (FR-DRIFT-10) và tab Hôm nay ở màn Lịch (FR-BL-20), khi đang xem hôm nay, hiện đúng danh sách này và có cùng hành vi. Cột hôm nay của Bảng cũng hiện đúng danh sách này, cùng thứ tự (FR-BL-07).
 

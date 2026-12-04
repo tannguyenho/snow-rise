@@ -78,7 +78,7 @@ Sunsama đã chiếm hình ảnh "calm productivity" và đã có planning, shut
 | 11 | Cài đặt và onboarding | [`features/cai-dat-va-onboarding.md`](features/cai-dat-va-onboarding.md) | Bắt buộc | #22 |
 | 12 | Dữ liệu | [`features/du-lieu.md`](features/du-lieu.md) | Bắt buộc | #23 |
 
-Ngoài 12 nhóm còn [`mcp-local.md`](mcp-local.md): hợp đồng tool đầy đủ cho agent (tên, tham số, kết quả, lỗi, ví dụ), tên và mô tả tool viết bằng tiếng Anh (#24).
+Ngoài 12 nhóm còn [`mcp-local.md`](mcp-local.md): hợp đồng tool đầy đủ cho agent (tên, tham số, kết quả, lỗi, ví dụ), tên và mô tả tool viết bằng tiếng Anh (chưa viết, #24).
 
 ### Chi tiết từng nhóm
 

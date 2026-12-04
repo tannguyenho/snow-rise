@@ -410,9 +410,3 @@ Sao lưu, khôi phục, cập nhật app và tắt đột ngột. Khôi phục �
 | SAFE-02 | TC-XN-15, TC-XN-17 |
 | PRIV-02 | TC-XN-05 |
 | ADR-0002 | TC-XN-02, TC-XN-03, TC-XN-04, TC-XN-05 |
-| FR-BL-01 | TC-XN-03, TC-XN-04, TC-XN-10, TC-XN-11, TC-XN-13 |
-| FR-BL-02 | TC-XN-01 |
-| FR-BL-22, FR-BL-24 | TC-XN-03 |
-| FR-BL-23 | TC-XN-10, TC-XN-11 |
-| FR-BL-31 | TC-XN-03, TC-XN-10 |
-| FR-BL-32 | TC-XN-03 |

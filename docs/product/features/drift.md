@@ -361,7 +361,7 @@ Truy về: NT-DRIFT-07
 **FR-DRIFT-27** Bước trôi chạy khi mở app và lúc sang ngày mới (00:00) khi app đang chạy, kể cả ở khay. Nó chuyển vào cuối Nháp mọi việc đủ điều kiện có thời điểm trôi (FR-DRIFT-28) không muộn hơn hiện tại, nên việc chỉ trôi lúc 00:00; xếp theo ngày dự định cũ rồi thứ tự cũ. Chạy lại cho cùng kết quả (CLD-09) (ADR-0017; thay "mốc đầu ngày").
 Truy về: NT-DRIFT-07
 
-**FR-DRIFT-28** Mỗi việc trôi có một dòng nhật ký "Trôi vào Lưu trữ", tác nhân hệ thống, với thời điểm là mốc muộn hơn giữa 00:00 ngay sau ngày thứ 4 của số ngày bị hoãn và 00:00 đầu tiên sau lần chạy trước của bước trôi (ADR-0017); chưa có lần chạy trước thì chỉ dùng mốc thứ nhất. Không có thông báo, không có toast, không hoàn tác được. Timebox chưa diễn ra bị gỡ; timer đang chạy dừng và lưu bản ghi.
+**FR-DRIFT-28** Mỗi việc trôi có một dòng nhật ký "Trôi vào Lưu trữ", tác nhân hệ thống, với thời điểm là mốc muộn hơn giữa 00:00 ngay sau ngày thứ 4 của số ngày bị hoãn và 00:00 đầu tiên sau lần chạy trước của bước trôi (ADR-0017); chưa có lần chạy trước thì chỉ dùng mốc thứ nhất. Không có thông báo, không có toast, không hoàn tác được. Timebox chưa diễn ra bị gỡ; timer đang chạy dừng và lưu bản ghi, và timebox đang diễn ra kết thúc lúc trôi, như khi xong việc (FR-BL-32).
 Truy về: NT-DRIFT-07
 
 ### Nhịp

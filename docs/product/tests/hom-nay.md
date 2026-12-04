@@ -738,7 +738,7 @@ Mỗi bước tính lại danh sách 08/12 sau thao tác.
 | 1 | Tính tổng và tiến độ của 08/12, không lọc | Danh sách F1, F2, F3, F4, F5. Kế hoạch 04:20 (60 + 30 + 20 + 120 + 30 phút). Thực tế 01:55: 45 phút của F1 (không tính bản ghi 07/12), 30 phút Kế hoạch của F2 (xong, không có bản ghi), 10 phút của F3 (có bản ghi nên không lấy Kế hoạch), 30 phút của F4 (chỉ bản ghi 08/12). Tiến độ 2/5 |
 | 2 | Lọc chỉ Cá nhân | F3, F4. Kế hoạch 02:20, Thực tế 00:40, tiến độ 1/2 |
 | 3 | Lọc chỉ Công việc | F1, F2, F5. Kế hoạch 02:00, Thực tế 01:15, tiến độ 1/3 |
-| 4 | Bỏ lọc. Tính cho 07/12 | Chỉ F4. Kế hoạch 02:00, Thực tế 01:00, tiến độ 0/1 |
+| 4 | Bấm × trên nút bộ lọc. Tính cho 07/12 | Chỉ F4. Kế hoạch 02:00, Thực tế 01:00, tiến độ 0/1 |
 | 5 | Tính cho 09/12 | Chỉ F6. Kế hoạch 00:15, Thực tế 0, tiến độ 0/1 |
 | 6 | Tính cho 10/12 | Danh sách trống; mẫu số 0, thanh tiến độ ẩn |
 
@@ -797,16 +797,16 @@ Ngày đã qua nhận việc thả vào, việc thả vào thành Hoàn thành �
 | Cách chạy | Giao diện |
 | Tiền điều kiện | MAU-TRONG |
 | Dữ liệu | C xếp T2 07/12, chưa xong, Kế hoạch 1g, không có bản ghi. Đ xếp 07/12, Kế hoạch 30p, xong lúc 07/12 18:00, không có bản ghi. R0, R "Viết thư cảm ơn" ở Nháp, theo thứ tự đó; R có Kế hoạch 30p, không có bản ghi. Series hằng tuần W "Báo cáo tuần" vào Thứ Năm: lần 10/12. X "Gọi thợ" xếp T5 03/12, Hoàn thành 03/12 10:00 |
-| Ghi chú | Thời điểm hoàn thành 23:59: điểm 3 của `bang-va-lich.md`. Nhóm đã xong theo thời điểm hoàn thành, không tạo bản ghi: điểm 6 của `bang-va-lich.md` |
+| Ghi chú | Thời điểm hoàn thành 23:59: điểm 3 của `bang-va-lich.md`. Nhóm đã xong theo thời điểm hoàn thành, không tạo bản ghi: điểm 6 của `bang-va-lich.md`. Cùng 23:59 thì việc thả sau ở trên: điểm 49 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Bấm ‹ để xem 07/12 | Chưa xong: C. Đã xong: Đ. Thanh tiến độ 1/2. Tổng `01:30 / 00:30` |
 | 2 | Mở tab Lưu trữ, kéo R thả ngay dưới C | R Hoàn thành ở 07/12, thời điểm hoàn thành 07/12 23:59, rời Nháp. Chưa xong: C. Đã xong: R, Đ. Có toast Hoàn tác. Thanh tiến độ 2/3. Tổng `02:00 / 01:00` (R chưa có bản ghi nên Kế hoạch 30p tính vào Thực tế của 07/12) |
 | 3 | Bấm Hoàn tác trên toast | R về Nháp, sau R0, chưa xong, không có ngày dự định. Danh sách 07/12 như bước 1 |
-| 4 | Kéo R vào danh sách lần nữa. Mở Chi tiết việc của R, Esc | Như kết quả bước 2. Nhật ký của R có dòng đổi ngày và dòng hoàn thành. R không có bản ghi thời gian nào |
-| 5 | Mở tab Tìm kiếm, tìm "Báo cáo tuần", kéo lần 10/12 của W vào danh sách | Lần đó Hoàn thành ở 07/12, thời điểm hoàn thành 07/12 23:59, nằm trong nhóm đã xong, trên Đ. Có toast Hoàn tác |
-| 6 | Ở tab Tìm kiếm, tìm "Gọi thợ" (không ẩn việc đã xong), kéo X vào danh sách | X vẫn Hoàn thành, ngày dự định 07/12, thời điểm hoàn thành tính lại thành 07/12 23:59; nằm trong nhóm đã xong, trên Đ. Có toast Hoàn tác |
+| 4 | Kéo R vào danh sách lần nữa. Mở Chi tiết việc của R, Esc | Như kết quả bước 2. Nhật ký của R có dòng ra khỏi Lưu trữ (nhận ngày 07/12) và dòng hoàn thành, như TC-DRIFT-43. R không có bản ghi thời gian nào |
+| 5 | Mở tab Tìm kiếm, tìm "Báo cáo tuần", kéo lần 10/12 của W vào danh sách | Lần đó Hoàn thành ở 07/12, thời điểm hoàn thành 07/12 23:59. Nhóm đã xong: lần của W, R, Đ (cùng 23:59 thì việc thả sau ở trên). Có toast Hoàn tác |
+| 6 | Ở tab Tìm kiếm, tìm "Gọi thợ" (không ẩn việc đã xong), kéo X vào danh sách | X vẫn Hoàn thành, ngày dự định 07/12, thời điểm hoàn thành tính lại thành 07/12 23:59. Nhóm đã xong: X, lần của W, R, Đ. Có toast Hoàn tác |
 | 7 | Bấm "Quay lại hôm nay" | C hiện ké (việc dở). R, X và lần của W không có trong danh sách hôm nay |
 
 ## Truy vết

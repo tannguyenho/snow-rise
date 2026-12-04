@@ -209,7 +209,7 @@ Dưới dãy dropdown là ô "Vào lúc" (giờ, tuỳ chọn), rồi Lưu và H
 
 - Lần thật được sinh cho mọi ngày gốc từ hôm nay tới hết 14 ngày sau hôm nay, trừ ngày ngoại lệ và ngày đã có lần của series.
 - Sinh khi mở app, lúc sang ngày mới (00:00), và ngay sau mỗi thao tác bật lặp hay sửa series. Không sinh bù cho ngày đã qua. Chạy lại bao nhiêu lần cũng cho cùng kết quả (CLD-09).
-- Ngày gốc xa hơn 14 ngày sau hôm nay là **lần dự kiến**: hiện giống hệt lần đã sinh ở Bảng, Lịch và Tháng (không mờ, tính vào tổng và thanh tiến độ, có timebox tạm). Thao tác lên nó (xong, kéo, sửa trường, ▶) thì app sinh ngay lần đó thành việc thật rồi áp thao tác; mở Chi tiết việc chỉ để xem thì không sinh. Không lưu, không có trong file xuất cho tới khi được sinh ([`bang-va-lich.md`](bang-va-lich.md) mục 3.18, FR-BL-38; ghi chú 04/12/2026 ở ADR-0010; #16, thay "mờ, không bấm được, không tính vào tổng").
+- Ngày gốc xa hơn 14 ngày sau hôm nay là **lần dự kiến**: hiện giống hệt lần đã sinh ở Bảng, Lịch và Tháng (không mờ, tính vào tổng và thanh tiến độ, có timebox tạm). Thao tác lên nó (mở Chi tiết việc, xong, kéo, sửa trường, ▶) thì app sinh ngay lần đó thành việc thật rồi áp thao tác. Không lưu, không có trong file xuất cho tới khi được sinh ([`bang-va-lich.md`](bang-va-lich.md) mục 3.18, FR-BL-38; ghi chú 04/12/2026 ở ADR-0010; #16, thay "mờ, không bấm được, không tính vào tổng").
 - Lần mới nằm cuối nhóm việc chưa xong của ngày gốc, priority và các thuộc tính khác lấy theo mẫu.
 
 **Lập lịch cứng ("Vào lúc"):**
@@ -358,7 +358,7 @@ Phím một chữ chỉ chạy khi con trỏ không ở ô nhập. Bản 1.0 kh�
 | F | Chạy timer cho việc đang chọn và mở màn Tập trung, như nút ▶ (#15). Không có tác dụng với việc ở Drift (#13) |
 | 1 / 2 / 3 / 4 | Priority Gấp / Cao / Trung bình / Thấp |
 | Ctrl+D | Nhân bản |
-| Delete | Chuyển vào thùng rác |
+| Delete | Chuyển vào thùng rác. Khi một timebox trên lịch đang chọn: gỡ timebox, việc không vào thùng rác (FR-BL-27) |
 | Ctrl+Z | Hoàn tác |
 | Ctrl+F | Tìm kiếm |
 | Ctrl+1 / 2 / 3 / 4 / 5 | Hôm nay / Bảng / Lịch / Tập trung / Lưu trữ |
@@ -394,7 +394,7 @@ Dùng chung cho mọi danh sách: Hôm nay, Bảng, Lưu trữ (màn và tab), T
   - Bấm ▶, phím F hay nút Bắt đầu trong Chi tiết việc trên một việc của ngày khác hôm nay thì việc được xếp vào hôm nay, như việc hiện ké (#15).
   - Việc đang chạy timer thì chỗ ▶ thành **⏸** kèm thời gian đang chạy; khi đó ▶ của việc chưa xong đầu tiên chỉ hiện lúc hover.
   - **⏸ là dừng:** timer dừng và lưu một bản ghi thời gian, không mở Tập trung. Bản ghi đã lưu sửa được qua ô Thực tế.
-  - **Timebox:** ▶ tạo hoặc dời một timebox đã đặt về bây giờ; ⏸ không cắt timebox; xong việc hay ▶ ở việc khác thì timebox đang diễn ra kết thúc lúc đó. Các thay đổi này không đổi Kế hoạch ([`bang-va-lich.md`](bang-va-lich.md) mục 3.14, FR-BL-31, 32).
+  - **Timebox:** ▶ tạo hoặc dời một timebox đã đặt về bây giờ; ⏸ không cắt timebox; xong việc thì timebox đang diễn ra kết thúc lúc đó; ▶ ở việc khác thì nó kết thúc đúng ở đầu timebox của việc mới. Các thay đổi này không đổi Kế hoạch ([`bang-va-lich.md`](bang-va-lich.md) mục 3.14, FR-BL-31, 32).
 - **Hover:** cả dòng đổi nền. Ở chỗ trống hiện icon lịch (chọn ngày hoặc ngăn Lưu trữ, như chip Ngày), cờ (Ưu tiên), mục tiêu (dropdown để gắn).
 - **Bấm trên dòng:**
   - mục tiêu đã gắn: mở popup chi tiết mục tiêu;
@@ -475,7 +475,7 @@ Truy về: NT-VIEC-04
 **FR-VIEC-11** Hạn chót sớm hơn ngày dự định vẫn lưu được, kèm cảnh báo nhẹ ngay trong popup.
 Truy về: NT-VIEC-04
 
-**FR-VIEC-12** Ô chọn ngày dự định không cho chọn ngày đã qua và có lựa chọn Drift kèm sáu ngăn; không chọn ngăn thì vào Nháp (#13). Việc dở giữ ngày cũ cho tới khi người dùng đổi. Việc chỉ vào một ngày đã qua bằng kéo thả, và thành Hoàn thành ở ngày đó (FR-VIEC-18).
+**FR-VIEC-12** Ô chọn ngày dự định không cho chọn ngày đã qua và có lựa chọn Drift kèm sáu ngăn; không chọn ngăn thì vào Nháp (#13). Việc dở giữ ngày cũ cho tới khi người dùng đổi. Người dùng chỉ đưa được việc vào một ngày đã qua bằng kéo thả, và việc thành Hoàn thành ở ngày đó (FR-BL-12).
 Truy về: NT-VIEC-05
 
 ### Chi tiết việc
@@ -548,7 +548,7 @@ Truy về: NT-VIEC-08
 **FR-VIEC-32** App sinh lần thật cho mọi ngày gốc từ hôm nay tới hết 14 ngày sau hôm nay, trừ ngày ngoại lệ và ngày gốc đã có lần. Sinh khi mở app, lúc sang ngày mới (00:00), và ngay sau mỗi thao tác bật lặp hay sửa series. Không sinh cho ngày đã qua. Chạy lại cho cùng kết quả; mỗi (series, ngày gốc) có nhiều nhất một lần (CLD-09). (#16, ADR-0017; thay "khi qua mốc đầu ngày".)
 Truy về: NT-VIEC-08
 
-**FR-VIEC-33** Ngày gốc xa hơn 14 ngày sau hôm nay hiện là lần dự kiến. Lần dự kiến hiện giống hệt lần đã sinh ở Bảng, Lịch và Tháng: không mờ, tính vào tổng và thanh tiến độ, có timebox tạm; series có "Vào lúc" thì vẽ thành block đặc ở giờ đó. Thao tác lên nó (xong, kéo, sửa trường, ▶) thì app sinh ngay lần đó thành việc thật rồi áp thao tác; mở Chi tiết việc chỉ để xem thì không sinh. Lần dự kiến không được lưu, không có trong file xuất cho tới khi được sinh (FR-BL-38, ghi chú 04/12/2026 ở ADR-0010) (#16; thay "mờ, không bấm được, không tính vào tổng").
+**FR-VIEC-33** Ngày gốc xa hơn 14 ngày sau hôm nay hiện là lần dự kiến. Cách hiện và cách sinh lần dự kiến theo FR-BL-38: hiện giống hệt lần đã sinh, thao tác lên nó (kể cả mở Chi tiết việc) thì app sinh ngay lần đó (ghi chú 04/12/2026 ở ADR-0010) (#16; thay "mờ, không bấm được, không tính vào tổng").
 Truy về: NT-VIEC-08
 
 **FR-VIEC-34** Dòng việc của một lần lặp có biểu tượng lặp. Chi tiết việc của một lần có dòng quy tắc kèm giờ "Vào lúc" nếu có; bấm thì mở phần cài đặt lặp. Lần của series đã dừng hiện "Đã dừng lặp".
@@ -680,7 +680,7 @@ Truy về: NT-VIEC-18
 **FR-VIEC-69** Dòng việc ở Hôm nay, Bảng, Lưu trữ và Tìm kiếm có các cột theo thứ tự: ô xong, tiêu đề, Ưu tiên, Mục tiêu, `#`Channel, ▶, Kế hoạch, Thực tế. Ưu tiên ẩn khi là Trung bình (mức khác có màu nhấn theo mức); Mục tiêu ẩn khi chưa gắn; Thực tế ẩn khi chưa có bản ghi; Channel và Kế hoạch luôn hiện. Cạnh tiêu đề, khi có: giờ timebox đã đặt (giờ tạm chỉ hiện trên lịch, FR-BL-29; #16), biểu tượng lặp, số subtask, tag hạn chót. Hạn chót đã qua hiện tag "Quá hạn"; hạn chót hôm nay chưa qua hiện `Hạn <giờ>`, hoặc `Hạn hôm nay` nếu hạn chỉ có ngày, không có màu nhấn; hạn chót ở một ngày sau hôm nay hiện `Hạn <dd/MM>`, không có màu nhấn; không gạch đỏ, không nhãn đếm ngày bị hoãn. Dòng việc không có vạch màu; màu channel chỉ ở dấu `#`, chữ tên channel xám. Ngoài màn và tab Lưu trữ, việc ở Drift hiện nhãn "Lưu trữ · <ngăn>" (#13). Chỗ hẹp thì design rút bớt cột. Không áp dụng cho popup chi tiết mục tiêu và card ở tab Mục tiêu, nơi dùng dòng việc riêng (#14). (#15, thay vạch màu theo loại channel và quy tắc "hạn chót quá hạn chỉ đổi màu chữ".)
 Truy về: NT-VIEC-19
 
-**FR-VIEC-72** Nút ▶ trên dòng việc chạy timer cho việc đó và mở màn Tập trung toàn màn hình; phím F làm giống vậy. Thoát Tập trung thì về màn trước đó, timer vẫn chạy. Ở mọi danh sách (Hôm nay kể cả khi xem ngày khác, Bảng, Tìm kiếm, tab Hôm nay ở màn Lưu trữ), ▶ hiện khi hover ở mọi việc chưa xong không ở Drift; riêng danh sách hôm nay, ▶ luôn hiện ở việc chưa xong đầu tiên và ở việc đã có Thực tế. Không có ▶ ở việc đã xong và việc ở Drift. Bấm ▶, phím F hay nút Bắt đầu trên một việc của ngày khác hôm nay thì việc được xếp vào hôm nay, như việc hiện ké. Việc đang chạy timer thì chỗ ▶ thành ⏸ kèm thời gian đang chạy, và ▶ của việc chưa xong đầu tiên chỉ hiện khi hover. Bấm ⏸ thì timer dừng và lưu một bản ghi thời gian, không mở Tập trung (#15). Timebox đi theo timer theo FR-BL-31, 32: ▶ tạo timebox đã đặt từ bây giờ hoặc dời timebox đã đặt chưa bắt đầu về bây giờ; ⏸ không cắt timebox (#16).
+**FR-VIEC-72** Nút ▶ trên dòng việc chạy timer cho việc đó và mở màn Tập trung toàn màn hình; phím F làm giống vậy. Thoát Tập trung thì về màn trước đó, timer vẫn chạy. Ở mọi danh sách (Hôm nay kể cả khi xem ngày khác, Bảng, Tìm kiếm, tab Hôm nay ở màn Lưu trữ và màn Lịch), ▶ hiện khi hover ở mọi việc chưa xong không ở Drift; riêng màn Hôm nay khi xem hôm nay, ▶ luôn hiện ở việc chưa xong đầu tiên và ở việc đã có Thực tế. Cột hôm nay của Bảng và tab Hôm nay chỉ hiện ▶ khi hover (FR-BL-06). Không có ▶ ở việc đã xong và việc ở Drift. Bấm ▶, phím F hay nút Bắt đầu trên một việc của ngày khác hôm nay thì việc được xếp vào hôm nay, như việc hiện ké. Việc đang chạy timer thì chỗ ▶ thành ⏸ kèm thời gian đang chạy, và ▶ của việc chưa xong đầu tiên chỉ hiện khi hover. Bấm ⏸ thì timer dừng và lưu một bản ghi thời gian, không mở Tập trung (#15). Timebox đi theo timer theo FR-BL-31, 32: ▶ tạo timebox đã đặt từ bây giờ hoặc dời timebox đã đặt chưa bắt đầu về bây giờ; ⏸ không cắt timebox (#16).
 Truy về: NT-VIEC-20
 
 **FR-VIEC-73** Hover một dòng việc thì cả dòng đổi nền, và ở chỗ trống trên dòng hiện icon lịch (chọn ngày hoặc ngăn Lưu trữ, như chip Ngày), icon cờ (Ưu tiên) và icon mục tiêu (dropdown để gắn). Bấm mục tiêu đã gắn thì mở popup chi tiết mục tiêu; bấm channel thì mở dropdown channel; bấm Kế hoạch thì mở dropdown 5p–8g; bấm Thực tế thì mở dropdown thực tế (mục 3.6). Bấm vào chỗ khác trên dòng (trừ ô xong và các nút) thì mở Chi tiết việc (#15).

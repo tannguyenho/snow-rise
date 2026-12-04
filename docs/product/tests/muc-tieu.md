@@ -900,3 +900,4 @@ Quy tắc ngày giờ của nhóm có test Unit riêng (khuôn mục 5), ngoài 
 | FR-MT-36 | TC-MT-23, TC-MT-39 |
 | FR-MT-37 | TC-MT-40 |
 | FR-MT-38 | TC-MT-35 |
+| FR-BL-12 | TC-MT-33 |

@@ -363,7 +363,7 @@ Việc vào Nháp, trừ khi người dùng tự chọn ngăn.
 | 1 | Ở màn Lưu trữ, bấm nút bộ lọc Channel, chọn Công việc và Dự án cá nhân | Hiện L1, L3, L4. Nút Channel ghi `#Công việc +1 ×`, kèm chấm màu của Công việc. Nút Ưu tiên vẫn ghi `Ưu tiên`. Không có dòng "Đang lọc · Bỏ lọc". Năm tới vẫn hiện tiêu đề, không có việc |
 | 2 | Bấm nút bộ lọc Ưu tiên, chọn Gấp | Hiện L1, L4. Nút Ưu tiên ghi `Gấp ×` |
 | 3 | Bấm × trên nút Ưu tiên | Hiện L1, L3, L4. Nút Ưu tiên về `Ưu tiên`; nút Channel vẫn `#Công việc +1 ×` |
-| 4 | Bấm phần tên `Công việc` trên nút Channel | Danh sách chọn mở lại, Công việc và Dự án cá nhân đang được chọn |
+| 4 | Bấm phần tên `#Công việc` trên nút Channel | Danh sách chọn mở lại, Công việc và Dự án cá nhân đang được chọn |
 | 5 | Esc. Bấm × trên nút Channel | Hiện đủ L1–L5; hai nút ghi `Channel` và `Ưu tiên` |
 
 #### TC-DRIFT-21 · Lọc không ra việc nào
@@ -378,7 +378,7 @@ Việc vào Nháp, trừ khi người dùng tự chọn ngăn.
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Lọc Channel Cá nhân, Ưu tiên Gấp | Không việc nào khớp. Có câu trạng thái kèm nút bỏ lọc; sáu tiêu đề ngăn vẫn hiện. Hai nút ghi `Cá nhân ×` và `Gấp ×` |
+| 1 | Lọc Channel Cá nhân, Ưu tiên Gấp | Không việc nào khớp. Có câu trạng thái kèm nút bỏ lọc; sáu tiêu đề ngăn vẫn hiện. Hai nút ghi `#Cá nhân ×` và `Gấp ×` |
 | 2 | Bấm nút bỏ lọc trong câu trạng thái | Hiện đủ L1–L5; hai nút bộ lọc ghi `Channel` và `Ưu tiên` |
 
 #### TC-DRIFT-22 · Bộ lọc dùng chung, giữ khi ẩn, mất khi thoát
@@ -638,7 +638,7 @@ Ghi chú: bước 3 theo quy tắc "thời điểm trôi không sớm hơn lần
 |---|---|---|
 | 1 | Bắt đầu tập trung với A lúc 23:30 | Timer của A chạy. A vẫn xếp 07/12 |
 | 2 | Đồng hồ tới T5 10/12/2026 23:50, timer vẫn chạy. Đổi Priority của K thành Cao | K có Priority Cao. A là việc dở, ngày dự định vẫn 07/12 |
-| 3 | Đồng hồ tới T6 11/12/2026 00:00 | A ở Nháp. Timer dừng; A có một bản ghi thời gian 07/12 23:30 – 11/12 00:00, thuộc ngày làm việc 07/12. Không có thông báo Windows, không có toast |
+| 3 | Đồng hồ tới T6 11/12/2026 00:00 | A ở Nháp. Timer dừng; A có một bản ghi thời gian 07/12 23:30 – 11/12 00:00, thuộc ngày làm việc 07/12. Timebox đã đặt mà ▶ tạo cho A (từ 23:30, dài theo timer) kết thúc lúc 11/12 00:00 (FR-DRIFT-28, FR-BL-32). Không có thông báo Windows, không có toast |
 | 4 | Bấm Ctrl+Z | Priority của K về Trung bình. A vẫn ở Nháp |
 
 ## 9. Nhịp
@@ -817,3 +817,4 @@ Agent giả (khuôn mục 10). Thẻ và luồng nhịp do #18 chốt; test case
 | FR-DRIFT-31 | TC-DRIFT-37, TC-DRIFT-39 |
 | FR-DRIFT-32 | TC-DRIFT-40 |
 | FR-DRIFT-33 | TC-DRIFT-41 |
+| FR-BL-12 | TC-DRIFT-43 |

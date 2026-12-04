@@ -52,7 +52,7 @@ Popup Thêm việc giống nhau ở mọi chỗ, chỉ giá trị mặc định 
 
 | | |
 |---|---|
-| Truy về | FR-VIEC-03 |
+| Truy về | FR-VIEC-03, FR-BL-11, FR-BL-25 |
 | Dạng | Chính |
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
@@ -209,7 +209,7 @@ Priority, Kế hoạch, hạn chót và ngày dự định.
 | Cách chạy | Unit |
 | Tiền điều kiện | MAU-TRONG. Đồng hồ: T5 10/12/2026 10:00 Hà Nội |
 | Dữ liệu | Việc A hạn chót T6 11/12 không có giờ. Việc B hạn chót T6 11/12 17:00 Hà Nội. Cả hai chưa xong |
-| Ghi chú | Hạn chót chỉ có ngày quá hạn lúc 00:00 ngày lịch hôm sau theo timezone hiện tại (#16, ADR-0017; bỏ phần đổi mốc đầu ngày). Đổi timezone ngược về sau khi đã quá hạn không làm việc hết quá hạn, vì ngày làm việc không đi lùi (TC-XN-12, chờ #22) |
+| Ghi chú | Hạn chót chỉ có ngày quá hạn lúc 00:00 ngày lịch hôm sau theo timezone hiện tại (#16, ADR-0017; bỏ phần đổi mốc đầu ngày). Không kiểm đổi timezone ngược về sau khi đã quá hạn: timezone mới chỉ có hiệu lực từ ngày làm việc kế tiếp (SRS mục 2.4), và lúc ngày kết thúc khi đổi timezone chờ #22 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
@@ -331,7 +331,7 @@ Hoàn thành, đổi ngày, cho vào Drift và timer theo #7.
 
 | | |
 |---|---|
-| Truy về | FR-VIEC-19 |
+| Truy về | FR-VIEC-19, FR-BL-13 |
 | Dạng | Chính |
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
@@ -648,8 +648,8 @@ Hoàn thành, đổi ngày, cho vào Drift và timer theo #7.
 | 2 | Đổi sang kiểu xem Tuần, xem tuần 21–27/12 | Lần 23/12 của S có khối timebox tạm (nền chấm chấm) như việc thường. Lần 24/12 của R là block nền đặc 08:00–08:30, như timebox đã đặt |
 | 3 | Ở Bảng, chọn ngày 23/12 làm cột đầu | Cột 23/12 có lần của S như việc thường, có ▶ khi hover; tổng Kế hoạch của cột là 1g; thanh tiến độ hiện |
 | 4 | Kiểm dữ liệu | Không có bản ghi việc nào cho ngày gốc 23/12, 30/12 của S hay 24/12, 31/12 của R; không có timebox nào lúc 24/12 08:00 |
-| 5 | Bấm lần 23/12 của S trên Bảng, xem Chi tiết việc, rồi Esc | Popup Chi tiết việc mở như việc thường. Sau khi đóng, vẫn không có bản ghi việc nào cho ngày gốc 23/12 |
-| 6 | Mở lại Chi tiết việc lần 23/12, đổi Ưu tiên sang Cao | App sinh lần 23/12 thành việc thật: thuộc S, ngày gốc 23/12, xếp 23/12, Ưu tiên Cao. Lần 30/12 vẫn không có bản ghi |
+| 5 | Bấm lần 23/12 của S trên Bảng, xem Chi tiết việc, rồi Esc | Popup Chi tiết việc mở như việc thường. Mở là thao tác, nên app sinh lần 23/12 thành việc thật: thuộc S, ngày gốc 23/12, xếp 23/12 (FR-BL-38, ghi chú ADR-0010). Lần 30/12 vẫn không có bản ghi |
+| 6 | Mở lại Chi tiết việc lần 23/12, đổi Ưu tiên sang Cao | Lần 23/12 (đã sinh ở bước 5) có Ưu tiên Cao; không sinh thêm lần nào cho ngày gốc 23/12. Lần 30/12 vẫn không có bản ghi |
 | 7 | Cuộn Bảng tới cột 30/12, bấm ô xong của lần 30/12 | App sinh lần 30/12 rồi xong nó: Hoàn thành, ngày dự định 08/12, ngày gốc 30/12 (xong sớm, FR-VIEC-46) |
 
 ## 9. Lập lịch cứng
@@ -687,7 +687,7 @@ Hoàn thành, đổi ngày, cho vào Drift và timer theo #7.
 |---|---|---|
 | 1 | Trên lần 09/12, ⋯ › Đổi quy tắc lặp, đổi Vào lúc sang 07:00, Lưu | Lần 08/12 giữ 06:30. Các lần ngày gốc 09/12 và 11/12–22/12 có timebox 07:00–07:30. Lần ngày gốc 10/12 (đang ở 11/12) không có timebox |
 | 2 | Đổi quy tắc lần nữa, bỏ trống Vào lúc, Lưu | Timebox của mọi lần ngày gốc từ 09/12 bị gỡ. Lần 08/12 giữ 06:30 |
-| 3 | Đổi quy tắc, đặt Vào lúc 07:00, Lưu. Đổi timezone sang `Asia/Tokyo`. Đồng hồ tới T4 09/12 00:00 Tokyo | Timebox của các lần đã sinh (ngày gốc 09/12 và 11/12–22/12) vẫn 07:00 Hà Nội, hiện 09:00 Tokyo. Lần mới ngày gốc 23/12 có timebox 07:00 Tokyo |
+| 3 | Đổi quy tắc, đặt Vào lúc 07:00, Lưu. Đổi timezone sang `Asia/Tokyo`. Đồng hồ tới T4 09/12 08:00 Tokyo | Timebox của các lần đã sinh (ngày gốc 09/12 và 11/12–22/12) vẫn 07:00 Hà Nội, hiện 09:00 Tokyo. Lần mới ngày gốc 23/12 có timebox 07:00 Tokyo |
 
 ## 10. Sửa series
 
@@ -1526,12 +1526,12 @@ Việc thả vào ngày đã qua thành Hoàn thành; timebox đổi do timer ha
 | Cách chạy | Giao diện |
 | Tiền điều kiện | MAU-TRONG |
 | Dữ liệu | Việc A xếp 08/12, Kế hoạch 1g, chưa có timebox đã đặt. Việc B xếp 08/12, Kế hoạch 30p, timebox đã đặt 11:00–11:30 và 15:00–15:30. Việc C xếp 08/12, Kế hoạch 30p, chưa có timebox đã đặt. Việc D xếp T4 09/12, Kế hoạch 30p, chưa có timebox đã đặt |
-| Ghi chú | Ngoại lệ của FR-VIEC-71 theo FR-BL-30, 31, 32 (#16, ADR-0018). Cắt timebox làm tròn tới bậc 5 phút gần nhất: 09:22 thành 09:20. Các trường hợp khác của timebox khi chạy timer: test của `bang-va-lich.md` |
+| Ghi chú | Ngoại lệ của FR-VIEC-71 theo FR-BL-30, 31, 32 (#16, ADR-0018). Cuối timebox đặt theo bây giờ làm tròn lên bậc 5 phút: 09:22 thành 09:25 (FR-BL-32). Các trường hợp khác của timebox khi chạy timer: test của `bang-va-lich.md` |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Ở màn Hôm nay, bấm ▶ trên dòng A | Timer của A chạy từ 09:00. A có timebox đã đặt 09:00–10:00. Kế hoạch A vẫn 1g |
-| 2 | Đồng hồ tới 09:22. Esc, xong A | Timer dừng. Timebox của A thành 09:00–09:20. Kế hoạch A vẫn 1g. Không có toast. Nhật ký của A có dòng đổi timebox, tác nhân hệ thống |
+| 2 | Đồng hồ tới 09:22. Esc, xong A | Timer dừng. Timebox của A thành 09:00–09:25. Kế hoạch A vẫn 1g. Không có toast. Nhật ký của A có dòng đổi timebox, tác nhân hệ thống |
 | 3 | Đồng hồ tới 09:25. Bấm ▶ trên dòng B | Timebox 11:00–11:30 của B dời về 09:25–09:55; timebox 15:00–15:30 giữ nguyên. Kế hoạch B vẫn 30p |
 | 4 | Đồng hồ tới 10:10 | Timebox đang diễn ra của B dài theo bây giờ: 09:25–10:10. Kế hoạch B vẫn 30p |
 | 5 | Esc, bấm ⏸ trên dòng B | Timer dừng. Timebox của B giữ 09:25–10:10. Kế hoạch B vẫn 30p |
@@ -1618,3 +1618,6 @@ Việc thả vào ngày đã qua thành Hoàn thành; timebox đổi do timer ha
 | FR-VIEC-73 | TC-VIEC-78 |
 | FR-VIEC-74 | TC-VIEC-75 |
 | FR-VIEC-75 | (bỏ, chuyển sang FR-HN-15 và FR-HN-16) |
+| FR-BL-11 | TC-VIEC-03 |
+| FR-BL-13 | TC-VIEC-18 |
+| FR-BL-25 | TC-VIEC-03 |

@@ -80,7 +80,7 @@ Tuần mà một mục tiêu bắt đầu được theo đuổi; nhãn trên gia
 _Avoid_: ngày bắt đầu, start date, hạn chót (mục tiêu không có hạn chót)
 
 **Hạn chót**:
-Lúc việc cần xong: một thời điểm (ngày và giờ), hoặc chỉ một ngày làm việc. Khác ngày dự định: ngày dự định là ngày định làm, hạn chót là lúc phải xong. Việc chưa xong có hạn chót đã qua là **quá hạn**: không tự trôi vào Drift, và hiện ké trong danh sách hôm nay (chốt 02/12/2026, #7; đổi chỗ hiện 04/12/2026, #15). Hạn chót có thể chỉ có ngày, không có giờ: khi đó việc thành quá hạn lúc hết ngày làm việc đó (chốt 02/12/2026, #12).
+Lúc việc cần xong: một thời điểm (ngày và giờ), hoặc chỉ một ngày làm việc. Khác ngày dự định: ngày dự định là ngày định làm, hạn chót là lúc phải xong. Việc chưa xong có hạn chót đã qua là **quá hạn**: không tự trôi vào Drift, và hiện ké trong danh sách hôm nay, trừ khi có ngày dự định sau hôm nay (chốt 02/12/2026, #7; đổi chỗ hiện 04/12/2026, #15; ngoại lệ 04/12/2026, #51). Hạn chót có thể chỉ có ngày, không có giờ: khi đó việc thành quá hạn lúc hết ngày làm việc đó (chốt 02/12/2026, #12).
 _Avoid_: due date, deadline (trong văn bản nghiệp vụ)
 
 **Nhật ký hoạt động**:
@@ -116,7 +116,7 @@ Danh sách việc ở màn Hôm nay: việc có ngày dự định hôm nay, c�
 _Avoid_: Cần xử lý (đã bỏ), inbox, overdue, việc tồn
 
 **Hiện ké**:
-Cách một việc dở, hoặc một việc chưa xong có hạn chót hôm nay hay đã qua mà chưa xếp vào hôm nay (**việc tới hạn**), nằm trong danh sách hôm nay mà ngày dự định hay ngăn Drift của nó giữ nguyên. Người dùng làm việc với nó ngay trên danh sách thì nó được **xếp ngầm** vào hôm nay (chốt 04/12/2026, #15, ADR-0015).
+Cách một việc dở, hoặc một việc chưa xong có hạn chót hôm nay hay đã qua mà chưa xếp vào hôm nay (**việc tới hạn**), nằm trong danh sách hôm nay mà ngày dự định hay ngăn Drift của nó giữ nguyên. Việc tới hạn có ngày dự định sau hôm nay thì không hiện ké (chốt 04/12/2026, #51). Người dùng làm việc với nó ngay trên danh sách thì nó được **xếp ngầm** vào hôm nay (chốt 04/12/2026, #15, ADR-0015).
 _Avoid_: Rollover, carry-over, tự dời
 
 **Số ngày bị hoãn**:

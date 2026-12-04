@@ -744,4 +744,4 @@ FR-VIEC-75 và phần việc hiện ké ở mục 3.15 đã chuyển sang [`hom-
 
 **Suy ra ở #15, đã duyệt ở #46:** "Quản lý channel" trong cửa sổ Thêm việc nhanh đóng cửa sổ, xoá nội dung đang viết và mở cửa sổ app ở Cài đặt › Channel; không có đường quay lại cửa sổ nhanh (mục 3.2, FR-VIEC-61).
 
-**Sửa theo #16 (#51):** bỏ mốc đầu ngày, mọi quy tắc "qua mốc đầu ngày" chạy lúc 00:00 (ADR-0017); "timebox" ở file này là timebox đã đặt, timebox tạm chỉ hiện trên lịch (ADR-0018); ngày đã qua nhận việc thả vào và việc đã xong kéo được sang ngày khác (ADR-0019); lần dự kiến hiện như lần đã sinh (FR-BL-38). Các điểm #16 chưa nói thẳng nằm ở [`bang-va-lich.md`](bang-va-lich.md) mục 7, chờ duyệt ở #51.
+**Sửa theo #16 (#51):** bỏ mốc đầu ngày, mọi quy tắc "qua mốc đầu ngày" chạy lúc 00:00 (ADR-0017); "timebox" ở file này là timebox đã đặt, timebox tạm chỉ hiện trên lịch (ADR-0018); ngày đã qua nhận việc thả vào và việc đã xong kéo được sang ngày khác (ADR-0019); lần dự kiến hiện như lần đã sinh (FR-BL-38). Các điểm #16 chưa nói thẳng nằm ở [`bang-va-lich.md`](bang-va-lich.md) mục 7, đã duyệt ở #51.

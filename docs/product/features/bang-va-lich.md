@@ -1,6 +1,6 @@
 # Nhóm Bảng và Lịch
 
-Cập nhật: 04/12/2026 · Trạng thái: bản nháp, chờ duyệt điểm suy ra (#51)
+Cập nhật: 04/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#51)
 
 Flow, checklist nghiệm thu và FR của màn Bảng, màn Lịch, và các quy tắc chung về ngày đã qua, timebox, giờ làm. Nguồn là kết quả grilling ở #16 cùng bốn ADR:
 
@@ -13,7 +13,7 @@ Mô hình dữ liệu và ràng buộc chung nằm ở [`SRS.md`](../SRS.md); m�
 
 Cả nhóm là **Bắt buộc**, kể cả bốn kiểu xem của Lịch và timebox tạm. Không có phần Nên có.
 
-Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ cuối cùng do #25 chốt. Các điểm #16 chưa nói thẳng nằm ở mục 7, chờ duyệt.
+Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ cuối cùng do #25 chốt. Các điểm #16 chưa nói thẳng nằm ở mục 7, đã duyệt (#51).
 
 ---
 
@@ -122,10 +122,10 @@ Từ trên xuống, giống phần ngày của màn Hôm nay ([`hom-nay.md`](hom
 
 - **Dòng việc** là dòng chung ([`viec.md`](viec.md) mục 3.15), rút gọn vì cột hẹp: design chọn cột nào ẩn (FR-VIEC-69). ▶ chỉ hiện khi hover, kể cả ở cột hôm nay; "▶ luôn hiện ở việc chưa xong đầu tiên" chỉ có ở màn Hôm nay (FR-VIEC-72).
 - **Cột hôm nay** là đúng danh sách hôm nay ([`hom-nay.md`](hom-nay.md) mục 3.5), kể cả việc hiện ké, cùng thứ tự, cùng quy tắc xếp ngầm.
-- **Mỗi việc chỉ có một dòng trên Bảng.** Việc dở hay việc tới hạn đang hiện ké ở cột hôm nay thì không hiện ở cột ngày dự định của nó.
-- **Kéo một việc tới hạn** (hạn chót hôm nay hay đã qua) từ cột hôm nay sang một cột sau: ngày dự định đổi, có toast Hoàn tác, nhưng dòng việc vẫn nằm ở cột hôm nay, vì việc tới hạn luôn hiện ké (FR-HN-13). Cột đích không có dòng của nó và không tính nó vào tổng.
+- **Mỗi việc chỉ có một dòng trên Bảng.** Việc dở đang hiện ké ở cột hôm nay thì không hiện ở cột ngày dự định của nó.
+- **Kéo một việc tới hạn** (hạn chót hôm nay hay đã qua) từ cột hôm nay sang một cột sau: ngày dự định đổi, có toast Hoàn tác; việc rời cột hôm nay và nằm ở cột đích, tính vào tổng của cột đích, vì việc tới hạn có ngày dự định sau hôm nay không hiện ké (FR-HN-12, 13; điểm 54).
 - **Cột ngày đã qua:** theo mục 3.6. Danh sách gồm mọi việc có ngày dự định là ngày đó, trừ việc dở đang hiện ké ở cột hôm nay.
-- **Cột ngày tương lai:** việc có ngày dự định là ngày đó, trừ việc đang hiện ké ở cột hôm nay (việc tới hạn).
+- **Cột ngày tương lai:** việc có ngày dự định là ngày đó, kể cả việc tới hạn (việc này không hiện ké ở cột hôm nay).
 - Lần dự kiến hiện như việc thường (mục 3.18).
 
 ### 3.4 Bảng: kéo thả
@@ -417,7 +417,7 @@ Truy về: NT-BL-02
 **FR-BL-06** Mỗi cột từ trên xuống: thứ và ngày `dd/MM`; thanh tiến độ theo FR-HN-10 (cột trống thì ẩn); `+ Thêm việc` kèm tổng `Kế hoạch / Thực tế` tính như FR-HN-11 (Thực tế bằng 0 thì chỉ hiện Kế hoạch), bấm thì mở popup Thêm việc với ngày của cột; nhóm chưa xong; nhóm đã xong (mờ, mới xong ở trên, luôn hiện). Cột trống thì ẩn thanh tiến độ, tổng vẫn hiện (FR-HN-18). Dòng việc là dòng chung, rút gọn (FR-VIEC-69); ▶ chỉ hiện khi hover, kể cả ở cột hôm nay (ADR-0020).
 Truy về: NT-BL-03
 
-**FR-BL-07** Cột hôm nay là đúng danh sách hôm nay (FR-HN-12), kể cả việc hiện ké, cùng thứ tự và cùng quy tắc xếp ngầm (FR-HN-15, 16). Mỗi việc chỉ có một dòng trên Bảng: việc đang hiện ké ở cột hôm nay không hiện ở cột ngày dự định của nó. Cột khác hôm nay gồm việc có ngày dự định là ngày đó, trừ việc đang hiện ké ở cột hôm nay. Kéo một việc tới hạn từ cột hôm nay sang cột sau thì ngày dự định đổi (toast Hoàn tác) nhưng dòng việc vẫn ở cột hôm nay, vì nó vẫn hiện ké (FR-HN-13) (ADR-0020).
+**FR-BL-07** Cột hôm nay là đúng danh sách hôm nay (FR-HN-12), kể cả việc hiện ké, cùng thứ tự và cùng quy tắc xếp ngầm (FR-HN-15, 16). Mỗi việc chỉ có một dòng trên Bảng: việc đang hiện ké ở cột hôm nay không hiện ở cột ngày dự định của nó. Cột khác hôm nay gồm việc có ngày dự định là ngày đó, trừ việc đang hiện ké ở cột hôm nay. Kéo một việc tới hạn từ cột hôm nay sang cột sau thì ngày dự định đổi (toast Hoàn tác), việc rời cột hôm nay và nằm ở cột đích, vì việc tới hạn có ngày dự định sau hôm nay không hiện ké (FR-HN-12, 13) (ADR-0020).
 Truy về: NT-BL-03
 
 **FR-BL-08** Kéo trong một cột thì đổi chỗ, chỉ trong nhóm của việc. Kéo sang cột khác là dời có chủ đích: ngày dự định đổi, số ngày bị hoãn đếm lại, timebox chưa diễn ra bị gỡ, có toast Hoàn tác; việc nằm đúng chỗ thả trong nhóm chưa xong, thả vào nhóm đã xong thì nằm cuối nhóm chưa xong. Kéo tới mép trái hay phải thì Bảng tự cuộn (#16).
@@ -552,7 +552,7 @@ Truy về: NT-BL-14
 
 ## 7. Điểm suy ra khi viết
 
-Chờ duyệt (#51). Mỗi điểm ghi câu đề xuất và FR chứa nó.
+Duyệt 04/12/2026 (#51): giữ mọi điểm như đề xuất, kể cả điểm 12; điểm 54 đổi khi duyệt; điểm 64 giữ như cũ. Mỗi điểm ghi câu đề xuất và FR chứa nó.
 
 ### Từ mục 9 của comment kết quả #16
 
@@ -575,7 +575,7 @@ Bảng:
 9. **Cuộn dừng khớp mép trái một cột**, để nhãn header luôn đúng cột đầu (FR-BL-03).
 10. **Sang ngày mới khi Bảng mở:** cột đầu là hôm nay thì dời theo; khác thì giữ (FR-BL-05). Lịch làm giống vậy với ngày neo (FR-BL-17).
 11. **← → khi cột kề trống** thì chọn chính cột đó, để N thêm được việc vào ngày trống bằng phím (FR-BL-10).
-12. **Cột hôm nay xếp ngầm như danh sách hôm nay** (đổi một điểm đã duyệt ở #46, cần duyệt lại), kể cả sửa Kế hoạch hay Thực tế trên cột hôm nay của Bảng (FR-BL-07). Điểm 7 của #46 nói sửa từ Bảng không xếp ngầm, vì lúc đó việc dở còn nằm ở cột ngày cũ; nay việc dở chỉ còn ở cột hôm nay. FR-HN-15 sửa theo.
+12. **Cột hôm nay xếp ngầm như danh sách hôm nay** (đổi một điểm đã duyệt ở #46; duyệt lại ở #51), kể cả sửa Kế hoạch hay Thực tế trên cột hôm nay của Bảng (FR-BL-07). Điểm 7 của #46 nói sửa từ Bảng không xếp ngầm, vì lúc đó việc dở còn nằm ở cột ngày cũ; nay việc dở chỉ còn ở cột hôm nay. FR-HN-15 sửa theo.
 
 Bộ lọc:
 
@@ -629,7 +629,7 @@ Chốt khi review (#51):
 51. **Kéo một timebox sang ngày đã qua giữ độ dài** của nó; thả một việc thì dài bằng Kế hoạch (FR-BL-12, 27).
 52. **Xong việc không cần đang chạy timer:** xong lúc nào thì timebox đang diễn ra kết thúc lúc đó và timebox chưa bắt đầu bị gỡ (FR-BL-32), đúng câu chữ ADR-0018.
 53. **Kéo một timebox vào tab Hôm nay đang xem ngày đã qua** theo FR-BL-12; việc đã xong theo FR-BL-13 (FR-BL-21).
-54. **Kéo một việc tới hạn từ cột hôm nay sang cột sau** thì ngày dự định đổi nhưng dòng việc vẫn ở cột hôm nay, vì việc tới hạn luôn hiện ké (FR-HN-13, FR-BL-07). Cần duyệt: người dùng có thể thấy như không có gì xảy ra.
+54. **Kéo một việc tới hạn từ cột hôm nay sang cột sau** thì việc rời cột hôm nay và nằm ở cột đích. Đổi khi duyệt (#51): bản đề xuất giữ dòng việc ở cột hôm nay vì việc tới hạn luôn hiện ké (ADR-0015), nên người dùng thấy như không có gì xảy ra. Nay việc tới hạn có ngày dự định sau hôm nay không hiện ké, ở mọi chỗ và bất kể dời bằng cách nào; việc tới hạn ở Drift vẫn hiện ké (FR-HN-12, 13, FR-BL-07; ghi chú ở ADR-0015).
 55. **Block timebox của ngày đã qua cũng mờ một bậc** (FR-BL-11). ADR-0019 chỉ liệt kê chữ, card, thứ và ngày, thanh tiến độ.
 56. **Delete khi một timebox đang chọn** gỡ timebox, không chuyển việc vào thùng rác (FR-BL-27); `viec.md` mục 3.14 ghi ngoại lệ này.
 57. **▶ trên Bảng chỉ hiện khi hover**, kể cả ở cột hôm nay; "▶ luôn hiện ở việc chưa xong đầu tiên" chỉ có ở màn Hôm nay (FR-BL-06, FR-VIEC-72).
@@ -640,6 +640,6 @@ Chốt khi review (#51):
 62. **Kéo một timebox từ tab Lịch ở Bảng vào một cột** như kéo nó vào tab Hôm nay của ngày đó (FR-BL-21).
 63. **Kế hoạch có thể tăng vọt** khi việc có nhiều timebox: thả thêm timebox không đổi Kế hoạch, nhưng lần co hay kéo dài sau đó tính Kế hoạch bằng tổng mọi timebox (FR-VIEC-71). Đây là hệ quả, không phải quy tắc mới.
 
-Cần bạn quyết, chưa đưa vào FR:
+Quyết khi duyệt:
 
-64. **Ô xong ở ngày đã qua** theo FR-VIEC-18: việc Hoàn thành ở ngày bấm xong (hôm nay), không phải ngày đang xem. Vì vậy không có cách đánh dấu một lần bỏ lỡ là xong vào đúng ngày của nó, trừ khi kéo nó sang ngày khác rồi kéo về. Giữ như cũ, hay cho ô xong ở ngày đã qua tính Hoàn thành ở ngày đó (23:59) như khi thả vào?
+64. **Ô xong ở ngày đã qua** theo FR-VIEC-18: việc Hoàn thành ở ngày bấm xong (hôm nay), không phải ngày đang xem. Vì vậy không có cách đánh dấu một lần bỏ lỡ là xong vào đúng ngày của nó, trừ khi kéo nó sang ngày khác rồi kéo về. Duyệt (#51): giữ như cũ, FR-VIEC-18 không đổi. Muốn ghi việc vào đúng ngày đã qua thì kéo thả (FR-BL-12).

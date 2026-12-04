@@ -4,7 +4,8 @@ Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi c
 
 ## 2026-12-04 · Tài liệu nhóm Bảng và Lịch (#51)
 
-- Thêm `docs/product/features/bang-va-lich.md`: flow, 14 dòng checklist `NT-BL`, 38 FR `FR-BL`, đều Bắt buộc. Mục 7 liệt kê 64 điểm suy ra (điểm 28 gộp vào 42, điểm 34 bỏ), chờ duyệt; điểm 54 và 64 cần người dùng quyết.
+- Thêm `docs/product/features/bang-va-lich.md`: flow, 14 dòng checklist `NT-BL`, 38 FR `FR-BL`, đều Bắt buộc. Mục 7 liệt kê 64 điểm suy ra (điểm 28 gộp vào 42, điểm 34 bỏ), đã duyệt; điểm 54 đổi khi duyệt, điểm 64 giữ như cũ.
+- Việc tới hạn có ngày dự định sau hôm nay không còn hiện ké (điểm 54): kéo nó từ cột hôm nay sang cột sau thì nó rời cột hôm nay. Ghi chú ở ADR-0015; sửa glossary (**Hạn chót**, **Hiện ké**), PRD, FR-HN-12, 13, FR-BL-07; test sửa theo: TC-BL-01, 09, 51, 53, TC-HN-03, 30, 31, 32, 36.
 - Thêm `docs/product/tests/bang-va-lich.md`: 60 test case `TC-BL`, bảng truy vết; mỗi FR có ít nhất một test case Dạng Chính.
 - Quét bỏ mốc đầu ngày ở mọi file `features/` và `tests/`: quy tắc theo ngày chạy lúc 00:00; khuôn test có mặc định giờ làm 09:00–18:00; TC-XN-10, TC-XN-13 viết lại.
 - Sửa quy tắc ngày đã qua (FR-HN-05, 22–24, FR-DRIFT-10, 11, FR-VIEC-18, 19), bộ lọc dạng nút (FR-HN-08, FR-DRIFT-19), FR-VIEC-71 (timer và xong việc không đổi Kế hoạch), FR-VIEC-33 (mở Chi tiết việc là sinh lần dự kiến, theo ADR-0010), FR-HN-15 (cột hôm nay của Bảng và ô hôm nay của Tháng xếp ngầm); test case sửa theo.

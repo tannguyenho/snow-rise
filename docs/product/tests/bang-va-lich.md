@@ -1,6 +1,6 @@
 # Test case nhóm Bảng và Lịch
 
-Cập nhật: 04/12/2026 · Trạng thái: bản nháp, chờ duyệt điểm suy ra (#51)
+Cập nhật: 04/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#51)
 
 Test case cho [`features/bang-va-lich.md`](../features/bang-va-lich.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Hai mặc định của khuôn hay dùng ở đây:
 
@@ -33,8 +33,8 @@ Bước nào kiểm một điểm suy ra của `bang-va-lich.md` mục 7 thì Gh
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Bấm ▶ trên A, rồi Esc | Timer của A chạy từ 23:50. Danh sách 08/12 có B (hiện ké, `Hạn hôm nay`) và A |
-| 2 | Đồng hồ tới 23:59 | Màn vẫn ở 08/12. B chưa có tag "Quá hạn" |
+| 1 | Bấm ▶ trên A, rồi Esc | Timer của A chạy từ 23:50. Danh sách 08/12 có A; không có B (ngày dự định 09/12, sau hôm nay; điểm 54) |
+| 2 | Đồng hồ tới 23:59 | Màn vẫn ở 08/12 |
 | 3 | Đồng hồ tới T4 09/12/2026 00:00 | Màn sang 09/12, nhãn "Hôm nay". A hiện ké (việc dở), ngày dự định vẫn 08/12. B là việc của hôm nay, có tag "Quá hạn" |
 | 4 | Đồng hồ tới 00:10. Bấm ⏸ trên A | Có một bản ghi thời gian 08/12 23:50–09/12 00:10, thuộc 08/12. Tổng của 09/12 không có Thực tế (chỉ hiện Kế hoạch). Bấm ‹ xem 08/12: Thực tế có 00:20 |
 | 5 | Mở Cài đặt, xem mục Lịch làm việc và các mục khác | Có thứ làm việc, giờ làm mặc định, giờ làm riêng từng thứ. Không có cài đặt mốc đầu ngày ở bất kỳ mục nào |
@@ -196,19 +196,19 @@ Bước nào kiểm một điểm suy ra của `bang-va-lich.md` mục 7 thì Gh
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | MAU-TRONG |
-| Dữ liệu | A "Viết báo cáo tuần" xếp 08/12, chưa xong. P "Gọi khách hàng" xếp T2 07/12, chưa xong (việc dở). Q "Nộp thuế" xếp 07/12, Hoàn thành 07/12. F "Báo giá" xếp T5 10/12, hạn chót 08/12 (việc tới hạn), Kế hoạch 30p. G "Gia hạn tên miền" ở Nháp, hạn chót 07/12. I "Họp nhóm" xếp 10/12. Series hằng ngày S "Đọc sách" bắt đầu 07/12: lần 07/12 chưa xong, các lần 08/12 tới 22/12 chưa xong. Việc tạo theo thứ tự ghi ở đây; mỗi lần của S đứng cuối danh sách ngày gốc của nó |
-| Ghi chú | Lần 07/12 của S là lần bỏ lỡ, không hiện ké nên vẫn ở cột 07/12. Bước 1: thứ tự hiện ké theo FR-HN-14 (P và G cùng mốc 07/12, P tạo trước). Bước 3, 4: cột 07/12 và 10/12 có thể nằm ngoài khung nên cuộn tới. Bước 6: điểm 12. Bước 7: điểm 54 |
+| Dữ liệu | A "Viết báo cáo tuần" xếp 08/12, chưa xong. P "Gọi khách hàng" xếp T2 07/12, chưa xong (việc dở). Q "Nộp thuế" xếp 07/12, Hoàn thành 07/12. F "Báo giá" xếp T5 10/12, hạn chót 08/12, Kế hoạch 30p. G "Gia hạn tên miền" ở Nháp, hạn chót 07/12. I "Họp nhóm" xếp 10/12. Series hằng ngày S "Đọc sách" bắt đầu 07/12: lần 07/12 chưa xong, các lần 08/12 tới 22/12 chưa xong. Việc tạo theo thứ tự ghi ở đây; mỗi lần của S đứng cuối danh sách ngày gốc của nó |
+| Ghi chú | Lần 07/12 của S là lần bỏ lỡ, không hiện ké nên vẫn ở cột 07/12. Bước 1: thứ tự hiện ké theo FR-HN-14 (P và G cùng mốc 07/12, P tạo trước); F có ngày dự định sau hôm nay nên không hiện ké (điểm 54). Bước 3, 4: cột 07/12 và 10/12 có thể nằm ngoài khung nên cuộn tới. Bước 6: điểm 12. Bước 7: điểm 54 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Mở màn Hôm nay, ghi lại hai nhóm và thứ tự | Nhóm chưa xong: P, G, F (hiện ké), rồi A, lần 08/12 của S |
+| 1 | Mở màn Hôm nay, ghi lại hai nhóm và thứ tự | Nhóm chưa xong: P, G (hiện ké), rồi A, lần 08/12 của S. Không có F |
 | 2 | Mở Bảng, xem cột 08/12 | Cùng các việc, cùng thứ tự, cùng hai nhóm như bước 1. G có nhãn "Lưu trữ · Nháp" |
 | 3 | Bấm ‹ (cột đầu 07/12), xem cột 07/12 | Nhóm chưa xong: lần 07/12 của S. Nhóm đã xong: Q. Không có P |
-| 4 | Bấm "Quay lại hôm nay" (cột đầu 08/12), xem cột 10/12 | I và lần 10/12 của S. Không có F |
+| 4 | Bấm "Quay lại hôm nay" (cột đầu 08/12), xem cột 10/12 | F, I và lần 10/12 của S |
 | 5 | Kéo P xuống ngay dưới A trong cột 08/12 | P xếp 08/12, nằm ngay dưới A. Không có toast. Nhật ký của P có dòng "Xếp vào hôm nay" |
-| 6 | Bấm Kế hoạch trên dòng F ở cột 08/12, chọn 45p | F có Kế hoạch 45p, xếp 08/12, giữ vị trí. Không có toast. Cột 10/12 vẫn chỉ có I và lần 10/12 của S |
-| 7 | Kéo F từ cột 08/12 sang cột 10/12 | F xếp 10/12, có toast Hoàn tác. Dòng F vẫn ở cột 08/12, là việc hiện ké ngay dưới G (hạn chót 08/12 chưa qua, FR-HN-13). Cột 10/12 vẫn chỉ có I và lần 10/12 của S; tổng của cột 10/12 không tính F |
-| 8 | Mở màn Hôm nay | Thứ tự giống hệt cột 08/12 của Bảng sau bước 7: G, F, A, P, lần 08/12 của S |
+| 6 | Bấm Kế hoạch trên dòng G ở cột 08/12, chọn 45p | G có Kế hoạch 45p, xếp 08/12, rời Nháp, giữ vị trí, không còn nhãn "Lưu trữ · Nháp". Không có toast |
+| 7 | Kéo G từ cột 08/12 thả vào cuối nhóm chưa xong của cột 10/12 | G xếp 10/12, có toast Hoàn tác. G rời cột 08/12. Cột 10/12: F, I, lần 10/12 của S, G; G có tag "Quá hạn"; tổng của cột 10/12 tính G |
+| 8 | Mở màn Hôm nay | Thứ tự giống hệt cột 08/12 của Bảng sau bước 7: A, P, lần 08/12 của S. Không có G, F |
 
 ## 4. Bảng: kéo thả
 
@@ -1142,15 +1142,15 @@ Kiểm các quy tắc ngày giờ và dữ liệu suy ra của nhóm ở tầng 
 | Cách chạy | Unit |
 | Tiền điều kiện | Đồng hồ: T3 08/12/2026 09:00 |
 | Dữ liệu | A xếp 08/12, chưa xong. P xếp T2 07/12, chưa xong. J xếp T6 04/12, chưa xong. Q xếp 07/12, Hoàn thành 07/12. F xếp T5 10/12, hạn chót 08/12. I xếp 10/12. G ở Nháp, hạn chót 07/12. Series hằng ngày S bắt đầu 07/12: lần 07/12 chưa xong, các lần 08/12 tới 22/12. Series hằng tuần W vào Thứ Hai: lần 07/12 chưa xong. Thứ tự tạo: J, A, P, lần 07/12 của W, Q, F, I, G, rồi các lần của S; mỗi lần của S đứng cuối danh sách ngày gốc của nó |
-| Ghi chú | Lần 07/12 của S là lần bỏ lỡ; lần 07/12 của W là việc dở. J đếm 04, 07, 08/12 nên chưa trôi. Thứ tự theo FR-HN-14: việc hiện ké đứng đầu, cũ nhất ở trên (ngày dự định với việc dở, ngày của hạn chót với việc tới hạn); bằng nhau thì việc tạo trước ở trên; rồi tới việc của hôm nay |
+| Ghi chú | Lần 07/12 của S là lần bỏ lỡ; lần 07/12 của W là việc dở. J đếm 04, 07, 08/12 nên chưa trôi. Thứ tự theo FR-HN-14: việc hiện ké đứng đầu, cũ nhất ở trên (ngày dự định với việc dở, ngày của hạn chót với việc tới hạn); bằng nhau thì việc tạo trước ở trên; rồi tới việc của hôm nay. F có ngày dự định sau hôm nay nên không hiện ké (điểm 54) |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Tính cột 08/12 | Giống hệt danh sách hôm nay, cùng thứ tự: J (mốc 04/12); P, lần 07/12 của W, G (cùng mốc 07/12, theo thứ tự tạo); F (hạn 08/12); rồi việc của hôm nay A, lần 08/12 của S |
+| 1 | Tính cột 08/12 | Giống hệt danh sách hôm nay, cùng thứ tự: J (mốc 04/12); P, lần 07/12 của W, G (cùng mốc 07/12, theo thứ tự tạo); rồi việc của hôm nay A, lần 08/12 của S. Không có F |
 | 2 | Tính cột 07/12 | Nhóm chưa xong: lần 07/12 của S. Nhóm đã xong: Q. Không có P, lần 07/12 của W |
-| 3 | Tính cột 04/12 và 10/12 | 04/12: trống. 10/12: I và lần 10/12 của S; không có F |
-| 4 | Tính mọi cột từ 01/12 tới 15/12, đếm số lần mỗi việc xuất hiện | Mỗi việc trên và mỗi lần của S, W xuất hiện đúng một lần; G chỉ ở cột 08/12; lần 07/12 tới 15/12 của S mỗi lần ở cột ngày gốc của nó |
-| 5 | Đồng hồ tới T4 09/12/2026 00:00. Tính cột 08/12 và 09/12 | 08/12: lần 08/12 của S (thành lần bỏ lỡ); không có A. 09/12: J; P, lần 07/12 của W, G; A, F (cùng mốc 08/12, theo thứ tự tạo; F quá hạn); rồi lần 09/12 của S. J đếm 04, 07, 08/12 nên chưa trôi |
+| 3 | Tính cột 04/12 và 10/12 | 04/12: trống. 10/12: F, I và lần 10/12 của S |
+| 4 | Tính mọi cột từ 01/12 tới 15/12, đếm số lần mỗi việc xuất hiện | Mỗi việc trên và mỗi lần của S, W xuất hiện đúng một lần; G chỉ ở cột 08/12; F chỉ ở cột 10/12; lần 07/12 tới 15/12 của S mỗi lần ở cột ngày gốc của nó |
+| 5 | Đồng hồ tới T4 09/12/2026 00:00. Tính cột 08/12 và 09/12 | 08/12: lần 08/12 của S (thành lần bỏ lỡ); không có A. 09/12: J; P, lần 07/12 của W, G; A (mốc 08/12); rồi lần 09/12 của S. Không có F: F quá hạn nhưng vẫn xếp 10/12, sau hôm nay. J đếm 04, 07, 08/12 nên chưa trôi |
 
 #### TC-BL-52 · Khoảng ngày, nhãn, ngày neo và lưới 5 phút của Lịch
 
@@ -1184,15 +1184,15 @@ Kiểm các quy tắc ngày giờ và dữ liệu suy ra của nhóm ở tầng 
 | Ưu tiên | P1 |
 | Cách chạy | Unit |
 | Tiền điều kiện | Giờ làm mặc định 09:00–18:00. Lịch làm việc T2–T6 |
-| Dữ liệu | Danh sách 08/12 theo thứ tự: P (xếp 07/12, việc dở), F (xếp 10/12, hạn chót 08/12), A 30p, B 45p, E 30p (timebox đã đặt 10:00–10:30), C 1g. Đ Hoàn thành 08/12, timebox đã đặt 11:30–11:45. I xếp 10/12, Kế hoạch 1g. X xếp T7 12/12, Kế hoạch 1g. Series hằng ngày S bắt đầu 07/12, Kế hoạch 30p, không có "Vào lúc": lần 07/12 chưa xong (lần bỏ lỡ); các lần 08/12 tới 22/12 chưa xong, chưa có timebox; mỗi lần đứng cuối danh sách ngày gốc của nó, nên danh sách 08/12 kết thúc bằng lần 08/12 của S, danh sách 10/12 là I rồi lần 10/12 của S, danh sách 12/12 là X rồi lần 12/12 của S |
-| Ghi chú | F hiện ké ở 08/12 nên không có khối ở cả 08/12 lẫn 10/12 |
+| Dữ liệu | Danh sách 08/12 theo thứ tự: P (xếp 07/12, việc dở), F (ở Nháp, hạn chót 08/12), A 30p, B 45p, E 30p (timebox đã đặt 10:00–10:30), C 1g. Đ Hoàn thành 08/12, timebox đã đặt 11:30–11:45. I xếp 10/12, Kế hoạch 1g. X xếp T7 12/12, Kế hoạch 1g. Series hằng ngày S bắt đầu 07/12, Kế hoạch 30p, không có "Vào lúc": lần 07/12 chưa xong (lần bỏ lỡ); các lần 08/12 tới 22/12 chưa xong, chưa có timebox; mỗi lần đứng cuối danh sách ngày gốc của nó, nên danh sách 08/12 kết thúc bằng lần 08/12 của S, danh sách 10/12 là I rồi lần 10/12 của S, danh sách 12/12 là X rồi lần 12/12 của S |
+| Ghi chú | F ở Drift, hiện ké ở 08/12, nên không có khối |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Tính hàng tạm 08/12, bây giờ 08/12 09:02 | A 09:05–09:35, B 10:30–11:15, C 11:45–12:45, lần 08/12 của S 12:45–13:15. P, F, E, Đ không có khối |
 | 2 | Như bước 1, bây giờ 07:40 | A 09:00–09:30, B 10:30–11:15, C 11:45–12:45, S 12:45–13:15 |
 | 3 | Như bước 1, đặt B lên trên A | B 09:05–09:50, A 10:30–11:00, C 11:45–12:45, S 12:45–13:15 |
-| 4 | Tính hàng tạm 10/12, bây giờ 08/12 09:02 | I 09:00–10:00, lần 10/12 của S 10:00–10:30. F không có khối |
+| 4 | Tính hàng tạm 10/12, bây giờ 08/12 09:02 | I 09:00–10:00, lần 10/12 của S 10:00–10:30 |
 | 5 | Đặt giờ riêng Thứ Năm 10:00–19:00. Tính lại hàng 10/12 | I 10:00–11:00, S 11:00–11:30 |
 | 6 | Tính hàng tạm 12/12 (ngoài lịch làm việc) | X 09:00–10:00, lần 12/12 của S 10:00–10:30 |
 | 7 | Tính hàng tạm 07/12 | Rỗng, kể cả lần 07/12 của S |

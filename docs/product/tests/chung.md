@@ -1,6 +1,6 @@
 # Test case cho yêu cầu chung của SRS
 
-Cập nhật: 04/12/2026 · Trạng thái: bản nháp, chờ duyệt (#29), sửa theo #15
+Cập nhật: 04/12/2026 · Trạng thái: bản nháp, chờ duyệt (#29), sửa theo #15, #16 (#51)
 
 Test case cho các yêu cầu chung trong [SRS](../SRS.md) mục 3–5 mà [`xuyen-nhom.md`](xuyen-nhom.md) và test của các nhóm chưa phủ. Viết theo [khuôn test case](khuon.md); môi trường và bộ dữ liệu mẫu theo khuôn mục 6 và 11.
 
@@ -108,7 +108,8 @@ Ghi chú: bước 3 bắt rò rỉ bộ nhớ khi app chạy nền lâu.
 |---|---|---|
 | 1 | Làm TC-SRS-02 | Đạt ngưỡng 2 giây |
 | 2 | Làm TC-SRS-03 | Đạt ngưỡng 100 ms |
-| 3 | Mở màn Lịch kiểu xem tháng, chuyển qua 12 tháng | Mỗi lần chuyển, tháng mới hiện dưới 100 ms (chờ #16 xác nhận ngưỡng cho kiểu xem tháng) |
+| 3 | Mở màn Lịch kiểu xem Tháng, bấm › qua 12 tháng | Mỗi lần chuyển, tháng mới hiện đủ việc và sự kiện dưới 100 ms (PERF-03; #16 không đặt ngưỡng riêng cho kiểu xem Tháng) |
+| 4 | Mở màn Bảng, cuộn ngang liên tục về sau 60 ngày rồi về trước 60 ngày | Cột mới tải kịp khi cuộn, không có cột trống chờ tải quá 100 ms; cuộn không giật (ADR-0020) |
 
 #### TC-SRS-06 · Màn Lưu trữ với 1.000 việc trong Drift
 
@@ -360,12 +361,12 @@ Ghi chú: WIN-07 là Nên có. Bị cắt khi lập milestone code thì test nà
 | Ưu tiên | P2 |
 | Cách chạy | Tích hợp |
 | Tiền điều kiện | Máy A và máy B (hoặc hai thư mục dữ liệu riêng), cả hai từ MAU-TRONG |
-| Dữ liệu | Máy A: mốc đầu ngày 05:00, lịch làm việc Thứ Hai–Chủ Nhật, giao diện tối, tự khởi động tắt, thư mục sao lưu `D:\SaoLuu`. Máy B: giao diện sáng, tự khởi động bật, thư mục sao lưu `E:\Backup` |
+| Dữ liệu | Máy A: giờ làm mặc định 08:00–17:00, giờ làm riêng Thứ Bảy 09:00–12:00, lịch làm việc Thứ Hai–Chủ Nhật, kiểu xem Lịch là Tháng, giao diện tối, tự khởi động tắt, thư mục sao lưu `D:\SaoLuu`. Máy B: giao diện sáng, tự khởi động bật, thư mục sao lưu `E:\Backup` |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Ở máy A, xuất JSON | File có mốc đầu ngày và lịch làm việc. File không có giao diện, tự khởi động, thư mục sao lưu, phím tắt toàn cục, vị trí cửa sổ |
-| 2 | Nhập file vào máy B | Máy B có mốc đầu ngày 05:00 và lịch làm việc Thứ Hai–Chủ Nhật. Máy B giữ giao diện sáng, tự khởi động bật, thư mục `E:\Backup` |
+| 1 | Ở máy A, xuất JSON | File có lịch làm việc, giờ làm mặc định và giờ làm riêng. File không có giao diện, kiểu xem Lịch, tự khởi động, thư mục sao lưu, phím tắt toàn cục, vị trí cửa sổ |
+| 2 | Nhập file vào máy B | Máy B có lịch làm việc Thứ Hai–Chủ Nhật, giờ làm mặc định 08:00–17:00, Thứ Bảy 09:00–12:00. Máy B giữ kiểu xem Lịch của nó, giao diện sáng, tự khởi động bật, thư mục `E:\Backup` |
 
 #### TC-SRS-21 · Log không chứa nội dung việc và có xoay vòng
 

@@ -145,7 +145,7 @@ Ba kiểu lưu theo CLD-02:
 | Mica | của máy | Chỉ Windows 11 |
 | Vị trí cửa sổ, widget; thanh điều hướng trái và thanh bên mở hay thu | của máy | Mỗi thanh một trạng thái (#15) |
 | Lịch nào đang hiện ở tab Lịch và màn Lịch | của máy | Menu `Hiện lịch`: Snow Rise, từng lịch Google đang đồng bộ, Việc đã hoàn thành. Dùng chung cho tab Lịch ở mọi màn và màn Lịch. Chỉ ảnh hưởng chỗ xem, agent vẫn tránh giờ bận; khác với lịch được chọn để đồng bộ ở GC-06 (#15) |
-| Kiểu xem của màn Lịch | của máy | Ngày, 5 ngày, Tuần hoặc Tháng; mở lại app vẫn giữ (#16) |
+| Kiểu xem của màn Lịch | của máy | Ngày, 5 ngày, Tuần hoặc Tháng; mở lại app vẫn giữ (#16). Mặc định Tuần là điểm suy ra, đã duyệt ở #51 (FR-BL-16) |
 | Ngăn nào của Lưu trữ đang thu gọn | của máy | Dùng chung cho màn Lưu trữ và tab Lưu trữ. Bộ lọc của Lưu trữ không lưu: mở lại app thì hết lọc (#13) |
 | Thư mục sao lưu | của máy | Đường dẫn chỉ đúng trên máy này |
 | Kết nối Claude Code | của máy | Không lưu gì của Claude Code, chỉ dò lại mỗi lần |

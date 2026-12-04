@@ -20,3 +20,5 @@ Chọn vậy vì người dùng muốn một danh sách duy nhất, không phả
 Chốt 04/12/2026 (nguồn: issue #15, Q4–Q7, Q17, Q18).
 
 Ghi chú 04/12/2026 (#16, [ADR-0020](0020-bang-cuon-ngang-lien-tuc-hom-nay-o-cot-dau.md)): trên Bảng, cột hôm nay là danh sách hôm nay và mỗi việc chỉ có một dòng. Vì vậy việc dở hiện ké ở cột hôm nay **không** hiện ở cột ngày dự định cũ, thay ý "xuất hiện ở hai chỗ" ở mục Hệ quả. Màn Hôm nay khi xem ngày đã qua vẫn hiện việc dở ở ngày của nó. "Mốc đầu ngày" nay là 00:00 ([ADR-0017](0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md)).
+
+Ghi chú 04/12/2026 (#51, điểm 54 của `docs/product/features/bang-va-lich.md`): việc tới hạn có ngày dự định sau hôm nay **không** hiện ké; nó chỉ nằm ở ngày đó. Lý do: trên Bảng, kéo một việc tới hạn từ cột hôm nay sang cột sau mà dòng việc vẫn đứng yên ở cột hôm nay thì người dùng thấy như không có gì xảy ra. Ghi chú này thay ý "hay ở một ngày sau" ở đoạn đầu và ý "bị dời sang ngày sau … vẫn hiện ké" ở mục Hệ quả. Việc tới hạn ở Drift vẫn hiện ké.

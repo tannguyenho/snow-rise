@@ -1,8 +1,8 @@
 # Test case nhóm Drift
 
-Cập nhật: 04/12/2026 · Trạng thái: bản nháp, chờ duyệt (#35), sửa theo #15, #46
+Cập nhật: 04/12/2026 · Trạng thái: bản nháp, chờ duyệt (#35), sửa theo #15, #46, sửa theo #16 (#51)
 
-Test case cho [`features/drift.md`](../features/drift.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Test case không ghi đồng hồ thì dùng "Đồng hồ: T3 08/12/2026 09:00". Lịch làm việc mặc định T2–T6, mốc đầu ngày 04:00.
+Test case cho [`features/drift.md`](../features/drift.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Test case không ghi đồng hồ thì dùng "Đồng hồ: T3 08/12/2026 09:00". Lịch làm việc mặc định T2–T6. Ngày làm việc là ngày lịch, sang ngày mới lúc 00:00 (ADR-0017).
 
 Lịch để tra nhanh: T2 30/11, T2 07/12, T3 08/12, T4 09/12, T5 10/12, T6 11/12, T7 12/12, CN 13/12, T2 14/12, T3 15/12, T4 16/12, T5 17/12, T6 18/12. Tuần ISO: 07/12–13/12 là 2026-W50; 2026 có 53 tuần, 28/12/2026–03/01/2027 là 2026-W53, 04/01–10/01/2027 là 2027-W01.
 
@@ -112,7 +112,7 @@ Việc vào Nháp, trừ khi người dùng tự chọn ngăn.
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Chạy bước trôi và mọi bước tự sinh của mốc đầu ngày, cho đồng hồ chạy tới T2 01/03/2027 04:00 | Y vẫn ở Năm tới, W vẫn ở 1–2 tuần tới. Thời điểm vào ngăn không đổi. Không có thông báo hay dòng nhật ký nào mới |
+| 1 | Chạy bước trôi và mọi bước tự chạy lúc sang ngày mới, cho đồng hồ chạy tới T2 01/03/2027 00:00 | Y vẫn ở Năm tới, W vẫn ở 1–2 tuần tới. Thời điểm vào ngăn không đổi. Không có thông báo hay dòng nhật ký nào mới |
 
 #### TC-DRIFT-07 · Lưu trữ không nhận lần lặp và việc Hoàn thành
 
@@ -136,7 +136,7 @@ Việc vào Nháp, trừ khi người dùng tự chọn ngăn.
 
 | | |
 |---|---|
-| Truy về | FR-DRIFT-05, FR-DRIFT-06, FR-DRIFT-09 |
+| Truy về | FR-DRIFT-05, FR-DRIFT-06, FR-DRIFT-09, FR-DRIFT-19 |
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
@@ -145,7 +145,7 @@ Việc vào Nháp, trừ khi người dùng tự chọn ngăn.
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Xem thanh điều hướng trái | Thứ tự Hôm nay, Bảng, Lịch, Tập trung, Lưu trữ |
-| 2 | Bấm Ctrl+5 | Màn Lưu trữ mở. Đầu màn có bộ lọc Channel, Ưu tiên và nút thêm việc. Sáu ngăn hiện đủ, ngăn trống cũng có tiêu đề; mỗi ngăn có nút + |
+| 2 | Bấm Ctrl+5 | Màn Lưu trữ mở. Đầu màn có hai nút bộ lọc, ghi `Channel` và `Ưu tiên`, và nút thêm việc. Không có dòng "Đang lọc". Sáu ngăn hiện đủ, ngăn trống cũng có tiêu đề; mỗi ngăn có nút + |
 | 3 | Tìm mọi con số đếm | Tab, đầu màn và tiêu đề ngăn không có số việc. Dòng việc không có nhãn ngăn, ngày dự định hay thời gian đã ở Drift |
 | 4 | Xem thanh bên phải | Có các tab Hôm nay, Lịch, Mục tiêu, Tìm kiếm, Agent; không có tab Lưu trữ |
 
@@ -289,28 +289,28 @@ Việc vào Nháp, trừ khi người dùng tự chọn ngăn.
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Ở màn Lưu trữ, mở tab Lịch, bấm › | Tab Lịch hiện 09/12 |
-| 2 | Kéo R thả vào 14:00 | R xếp 09/12, có timebox 14:00–15:30. Kế hoạch vẫn 1g30 |
-| 3 | Kéo S thả vào 16:00 | S xếp 09/12, timebox 16:00–16:30. Kế hoạch vẫn 30p |
+| 2 | Kéo R thả vào 14:00 | R xếp 09/12, có timebox đã đặt 14:00–15:30 (block nền đặc). Kế hoạch vẫn 1g30. Có toast Hoàn tác |
+| 3 | Kéo S thả vào 16:00 | S xếp 09/12, timebox đã đặt 16:00–16:30. Kế hoạch vẫn 30p |
 | 4 | Mở tab Hôm nay | Tab cũng đang hiện 09/12, có R và S |
 
-#### TC-DRIFT-17 · Ngày đã qua không nhận việc; quay lại màn thì về hôm nay
+#### TC-DRIFT-17 · Ngày đã qua hiện mờ; quay lại màn thì về hôm nay
 
 | | |
 |---|---|
-| Truy về | FR-DRIFT-10, FR-DRIFT-11 |
+| Truy về | FR-DRIFT-10 |
 | Dạng | Biên |
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | MAU-TRONG |
-| Dữ liệu | R ở Nháp |
+| Dữ liệu | Việc W xếp T2 07/12, đã xong |
+| Ghi chú | Sửa theo #16 (ADR-0019): ngày đã qua nhận việc thả vào; phần thả kiểm ở TC-DRIFT-43 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Ở màn Lưu trữ, mở tab Hôm nay, bấm ‹ | Tab hiện 07/12 |
-| 2 | Kéo R vào tab | Con trỏ hiện dấu cấm; thả ra không có gì đổi. R vẫn ở Nháp |
-| 3 | Mở tab Lịch, kéo R vào 10:00 | Tab Lịch cũng hiện 07/12; không nhận, R vẫn ở Nháp |
-| 4 | Dùng ô chọn ngày chọn 18/12 | Cả hai tab hiện 18/12 |
-| 5 | Sang Hôm nay, rồi quay lại màn Lưu trữ | Hai tab hiện 08/12 |
+| 1 | Ở màn Lưu trữ, mở tab Hôm nay, bấm ‹ | Tab hiện 07/12, mờ một bậc: chữ, thứ và ngày, thanh tiến độ. Layout như khi xem hôm nay; W ở nhóm đã xong |
+| 2 | Mở tab Lịch | Tab Lịch cũng hiện 07/12, mờ một bậc. Không có vạch bây giờ |
+| 3 | Dùng ô chọn ngày chọn 18/12 | Cả hai tab hiện 18/12, không mờ |
+| 4 | Sang Hôm nay, rồi quay lại màn Lưu trữ | Hai tab hiện 08/12 |
 
 #### TC-DRIFT-18 · Phím T, chip Ngày và ô xong
 
@@ -360,9 +360,11 @@ Việc vào Nháp, trừ khi người dùng tự chọn ngăn.
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Ở màn Lưu trữ, bộ lọc Channel chọn Công việc và Dự án cá nhân | Hiện L1, L3, L4. Đầu màn có "Đang lọc · Bỏ lọc". Năm tới vẫn hiện tiêu đề, không có việc |
-| 2 | Bộ lọc Ưu tiên chọn Gấp | Hiện L1, L4 |
-| 3 | Bấm Bỏ lọc | Hiện đủ L1–L5; cả hai bộ lọc trống; dòng "Đang lọc" biến mất |
+| 1 | Ở màn Lưu trữ, bấm nút bộ lọc Channel, chọn Công việc và Dự án cá nhân | Hiện L1, L3, L4. Nút Channel ghi `#Công việc +1 ×`, kèm chấm màu của Công việc. Nút Ưu tiên vẫn ghi `Ưu tiên`. Không có dòng "Đang lọc · Bỏ lọc". Năm tới vẫn hiện tiêu đề, không có việc |
+| 2 | Bấm nút bộ lọc Ưu tiên, chọn Gấp | Hiện L1, L4. Nút Ưu tiên ghi `Gấp ×` |
+| 3 | Bấm × trên nút Ưu tiên | Hiện L1, L3, L4. Nút Ưu tiên về `Ưu tiên`; nút Channel vẫn `#Công việc +1 ×` |
+| 4 | Bấm phần tên `#Công việc` trên nút Channel | Danh sách chọn mở lại, Công việc và Dự án cá nhân đang được chọn |
+| 5 | Esc. Bấm × trên nút Channel | Hiện đủ L1–L5; hai nút ghi `Channel` và `Ưu tiên` |
 
 #### TC-DRIFT-21 · Lọc không ra việc nào
 
@@ -376,8 +378,8 @@ Việc vào Nháp, trừ khi người dùng tự chọn ngăn.
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Lọc Channel Cá nhân, Ưu tiên Gấp | Không việc nào khớp. Có câu trạng thái kèm Bỏ lọc; sáu tiêu đề ngăn vẫn hiện |
-| 2 | Bấm Bỏ lọc trong câu trạng thái | Hiện đủ L1–L5 |
+| 1 | Lọc Channel Cá nhân, Ưu tiên Gấp | Không việc nào khớp. Có câu trạng thái kèm nút bỏ lọc; sáu tiêu đề ngăn vẫn hiện. Hai nút ghi `#Cá nhân ×` và `Gấp ×` |
+| 2 | Bấm nút bỏ lọc trong câu trạng thái | Hiện đủ L1–L5; hai nút bộ lọc ghi `Channel` và `Ưu tiên` |
 
 #### TC-DRIFT-22 · Bộ lọc dùng chung, giữ khi ẩn, mất khi thoát
 
@@ -392,7 +394,7 @@ Việc vào Nháp, trừ khi người dùng tự chọn ngăn.
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Ở màn Lưu trữ, lọc Ưu tiên Gấp | Hiện L1, L4 |
-| 2 | Sang Hôm nay, mở tab Lưu trữ | Tab cũng đang lọc Gấp: L1, L4, có "Đang lọc · Bỏ lọc" |
+| 2 | Sang Hôm nay, mở tab Lưu trữ | Tab cũng đang lọc Gấp: L1, L4; nút Ưu tiên ghi `Gấp ×` |
 | 3 | Bấm nút + của Nháp, thêm "L6" (Cá nhân, Trung bình) | L6 hiện trong Nháp dù không khớp bộ lọc |
 | 4 | Sang Bảng rồi quay lại Hôm nay | Tab Lưu trữ lọc Gấp, không còn hiện L6 |
 | 5 | Đóng cửa sổ xuống khay, mở lại | Vẫn lọc Gấp |
@@ -413,9 +415,9 @@ Việc vào Nháp, trừ khi người dùng tự chọn ngăn.
 |---|---|---|
 | 1 | Lọc Ưu tiên Gấp | Hiện A1, A2, A3 |
 | 2 | Kéo A3 thả giữa A1 và A2 | Hiện A1, A3, A2 |
-| 3 | Bỏ lọc | Thứ tự đầy đủ: A1, A3, B1, A2, B2. B1, B2 giữ vị trí tương đối |
+| 3 | Bấm × trên nút Ưu tiên | Thứ tự đầy đủ: A1, A3, B1, A2, B2. B1, B2 giữ vị trí tương đối |
 | 4 | Lọc lại Gấp, kéo A2 lên trên A1 | Hiện A2, A1, A3 |
-| 5 | Bỏ lọc | A2 ở đầu Nháp: A2, A1, A3, B1, B2 |
+| 5 | Bấm × trên nút Ưu tiên | A2 ở đầu Nháp: A2, A1, A3, B1, B2 |
 
 ## 7. Việc trong Drift
 
@@ -486,7 +488,7 @@ Việc vào Nháp, trừ khi người dùng tự chọn ngăn.
 |---|---|---|
 | 1 | Mở Hôm nay | Z1 và Z2 hiện ké ở đầu nhóm chưa xong, không có Z3. Z1 có "Hạn hôm nay", không có màu nhấn; Z2 có tag "Quá hạn". Cả hai có nhãn "Lưu trữ · <ngăn>" và không có ▶, kể cả khi hover |
 | 2 | Mở màn Lưu trữ | Z1 vẫn ở Tháng tới, Z2 ở Năm tới, đúng vị trí. Z2 có tag "Quá hạn". Z3 ở Nháp có `Hạn 18/12`, không có màu nhấn |
-| 3 | Đồng hồ tới T4 09/12/2026 04:00 | Z1 quá hạn, vẫn ở Tháng tới, vẫn hiện ké ở Hôm nay, có tag "Quá hạn". Không có thay đổi nào khác của Z1, Z2, Z3 |
+| 3 | Đồng hồ tới T4 09/12/2026 00:00 | Z1 quá hạn, vẫn ở Tháng tới, vẫn hiện ké ở Hôm nay, có tag "Quá hạn". Không có thay đổi nào khác của Z1, Z2, Z3 |
 | 4 | Ở Hôm nay, kéo Z2 sang một chỗ khác trong nhóm chưa xong | Z2 xếp vào hôm nay: ngày dự định 09/12, không còn ở Năm tới, vẫn có tag "Quá hạn". Không có toast. Z1 vẫn ở Tháng tới |
 | 5 | Mở chi tiết Z2, xem nhật ký | Có dòng "Xếp vào hôm nay" |
 | 6 | Esc. Ctrl+Z | Z2 về Năm tới, đúng vị trí cũ, lại hiện ké ở đầu nhóm chưa xong |
@@ -511,8 +513,8 @@ Logic nghiệp vụ Rust thuần, đồng hồ giả. Một test case Giao diệ
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Đồng hồ tới T6 11/12/2026 03:59 | A là việc dở, ngày dự định 07/12, chưa trôi |
-| 2 | Đồng hồ tới T6 11/12/2026 04:00 | A ở Nháp, sau "Gọi thợ". Ngày dự định trống. Nhật ký của A có một dòng "Trôi vào Lưu trữ" lúc 11/12 04:00, tác nhân hệ thống |
+| 1 | Đồng hồ tới T5 10/12/2026 23:59 | A là việc dở, ngày dự định 07/12, chưa trôi |
+| 2 | Đồng hồ tới T6 11/12/2026 00:00 | A ở Nháp, sau "Gọi thợ". Ngày dự định trống. Nhật ký của A có một dòng "Trôi vào Lưu trữ" lúc 11/12 00:00, tác nhân hệ thống |
 | 3 | Chạy lại bước trôi | Không có gì đổi, không có dòng nhật ký mới |
 
 #### TC-DRIFT-29 · Đếm theo lịch làm việc
@@ -528,10 +530,10 @@ Logic nghiệp vụ Rust thuần, đồng hồ giả. Một test case Giao diệ
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Đồng hồ tới T3 15/12/2026 04:00 | B1 chưa trôi (đã đếm T5, T6, T2) |
-| 2 | Đồng hồ tới T4 16/12/2026 04:00 | B1 trôi, nhật ký lúc 16/12 04:00. B2 chưa trôi (đã đếm T2, T3) |
-| 3 | Đồng hồ tới T6 18/12/2026 04:00 | B2 trôi, nhật ký lúc 18/12 04:00 |
-| 4 | Làm lại từ đầu với lịch làm việc cả tuần. Đồng hồ tới T2 14/12/2026 04:00 | B1 trôi (T5, T6, T7, CN), nhật ký lúc 14/12 04:00 |
+| 1 | Đồng hồ tới T3 15/12/2026 00:00 | B1 chưa trôi (đã đếm T5, T6, T2) |
+| 2 | Đồng hồ tới T4 16/12/2026 00:00 | B1 trôi, nhật ký lúc 16/12 00:00. B2 chưa trôi (đã đếm T2, T3) |
+| 3 | Đồng hồ tới T6 18/12/2026 00:00 | B2 trôi, nhật ký lúc 18/12 00:00 |
+| 4 | Làm lại từ đầu với lịch làm việc cả tuần. Đồng hồ tới T2 14/12/2026 00:00 | B1 trôi (T5, T6, T7, CN), nhật ký lúc 14/12 00:00 |
 
 #### TC-DRIFT-30 · Đổi lịch làm việc giữa chừng
 
@@ -548,7 +550,7 @@ Logic nghiệp vụ Rust thuần, đồng hồ giả. Một test case Giao diệ
 |---|---|---|
 | 1 | Đồng hồ tới T2 14/12/2026 09:00 | B1 chưa trôi (đã đếm T5, T6) |
 | 2 | Đổi lịch làm việc thành cả tuần | B1 chưa trôi ngay, dù theo lịch mới đã đủ bốn ngày từ CN |
-| 3 | Đồng hồ tới T3 15/12/2026 04:00 | B1 trôi. Nhật ký lúc 15/12 04:00, không phải 14/12 04:00 |
+| 3 | Đồng hồ tới T3 15/12/2026 00:00 | B1 trôi. Nhật ký lúc 15/12 00:00, không phải 14/12 00:00 |
 | 4 | Đổi lịch làm việc về T2–T6 | B1 vẫn ở Nháp, không quay ra lại |
 
 Ghi chú: bước 3 theo quy tắc "thời điểm trôi không sớm hơn lần chạy trước" (features/drift.md mục 7, SRS mục 2.5).
@@ -568,8 +570,8 @@ Ghi chú: bước 3 theo quy tắc "thời điểm trôi không sớm hơn lần
 |---|---|---|
 | 1 | Đồng hồ tới T4 09/12 10:00. Nhập tay 30 phút thực tế cho A; đổi ngày dự định của B thành 09/12 | A vẫn xếp 07/12, có bản ghi 30 phút thuộc 07/12. B xếp 09/12 |
 | 2 | Đồng hồ tới T5 10/12 10:00. Xong một subtask của A | A vẫn là việc dở xếp 07/12, một subtask đã xong |
-| 3 | Đồng hồ tới T6 11/12/2026 04:00 | A trôi. B chưa trôi (đếm lại từ T4: T4, T5) |
-| 4 | Đồng hồ tới T3 15/12/2026 04:00 | B trôi (T4, T5, T6, T2) |
+| 3 | Đồng hồ tới T6 11/12/2026 00:00 | A trôi. B chưa trôi (đếm lại từ T4: T4, T5) |
+| 4 | Đồng hồ tới T3 15/12/2026 00:00 | B trôi (T4, T5, T6, T2) |
 
 #### TC-DRIFT-32 · Việc quá hạn và instance không trôi
 
@@ -584,8 +586,8 @@ Ghi chú: bước 3 theo quy tắc "thời điểm trôi không sớm hơn lần
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Đồng hồ tới T6 11/12/2026 04:00 | B không trôi, vẫn là việc dở quá hạn. E trôi vào Nháp. Không instance nào của C vào Drift |
-| 2 | Đồng hồ tới T7 19/12/2026 04:00 | E vẫn ở Nháp, đã quá hạn. B vẫn là việc dở |
+| 1 | Đồng hồ tới T6 11/12/2026 00:00 | B không trôi, vẫn là việc dở quá hạn. E trôi vào Nháp. Không instance nào của C vào Drift |
+| 2 | Đồng hồ tới T7 19/12/2026 00:00 | E vẫn ở Nháp, đã quá hạn. B vẫn là việc dở |
 
 #### TC-DRIFT-33 · Mở app sau nhiều ngày: nhiều việc trôi một lần
 
@@ -600,10 +602,10 @@ Ghi chú: bước 3 theo quy tắc "thời điểm trôi không sớm hơn lần
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Đồng hồ tới T5 17/12/2026 09:00. Mở app | Nháp: "Gọi thợ", A2, A, C. Nhật ký: A2 và A lúc 11/12 04:00; C lúc 15/12 04:00 |
+| 1 | Đồng hồ tới T5 17/12/2026 09:00. Mở app | Nháp: "Gọi thợ", A2, A, C. Nhật ký: A2 và A lúc 11/12 00:00; C lúc 15/12 00:00 |
 | 2 | Thoát hẳn, mở lại app | Không có gì đổi, không có dòng nhật ký mới |
 
-#### TC-DRIFT-34 · Bỏ hạn chót đã qua thì trôi ở mốc kế tiếp
+#### TC-DRIFT-34 · Bỏ hạn chót đã qua thì trôi lúc 00:00 kế tiếp
 
 | | |
 |---|---|
@@ -617,8 +619,8 @@ Ghi chú: bước 3 theo quy tắc "thời điểm trôi không sớm hơn lần
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Đồng hồ tới T2 14/12/2026 10:00. Bỏ hạn chót của B | B là việc dở, chưa trôi |
-| 2 | Đồng hồ tới 15:00. Thoát hẳn app, mở lại | Bước trôi chạy khi mở app, nhưng B chưa trôi: thời điểm trôi của B là 15/12 04:00, còn ở phía trước |
-| 3 | Đồng hồ tới T3 15/12/2026 04:00 | B trôi vào Nháp. Nhật ký lúc 15/12 04:00, không phải 11/12 04:00 hay 14/12 15:00 |
+| 2 | Đồng hồ tới 15:00. Thoát hẳn app, mở lại | Bước trôi chạy khi mở app, nhưng B chưa trôi: thời điểm trôi của B là 15/12 00:00, còn ở phía trước |
+| 3 | Đồng hồ tới T3 15/12/2026 00:00 | B trôi vào Nháp. Nhật ký lúc 15/12 00:00, không phải 11/12 00:00 hay 14/12 15:00 |
 
 #### TC-DRIFT-35 · Trôi lặng lẽ: không thông báo, không hoàn tác, timer dừng
 
@@ -628,14 +630,15 @@ Ghi chú: bước 3 theo quy tắc "thời điểm trôi không sớm hơn lần
 | Dạng | Biên |
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
-| Tiền điều kiện | MAU-TRONG. Đồng hồ: T5 10/12/2026 23:00 |
-| Dữ liệu | A xếp T2 07/12. Việc K xếp 10/12 |
+| Tiền điều kiện | MAU-TRONG. Đồng hồ: T2 07/12/2026 23:00 |
+| Dữ liệu | A xếp T2 07/12. Việc K xếp T5 10/12 |
+| Ghi chú | Timer phải bắt đầu khi A còn là việc của hôm nay: ▶ hay Bắt đầu trên một việc dở thì xếp nó vào hôm nay (FR-VIEC-72), và nó sẽ không trôi. Vì vậy timer chạy qua nhiều ngày; đây là kịch bản biên, chỉ để kiểm timer dừng khi trôi. Sửa theo #51 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Bắt đầu tập trung với A lúc 23:30 | Timer của A chạy |
-| 2 | Đổi Priority của K thành Cao | K có Priority Cao |
-| 3 | Đồng hồ tới T6 11/12/2026 04:00 | A ở Nháp. Timer dừng; A có một bản ghi thời gian 23:30–04:00, thuộc ngày làm việc 10/12. Không có thông báo Windows, không có toast |
+| 1 | Bắt đầu tập trung với A lúc 23:30 | Timer của A chạy. A vẫn xếp 07/12 |
+| 2 | Đồng hồ tới T5 10/12/2026 23:50, timer vẫn chạy. Đổi Priority của K thành Cao | K có Priority Cao. A là việc dở, ngày dự định vẫn 07/12 |
+| 3 | Đồng hồ tới T6 11/12/2026 00:00 | A ở Nháp. Timer dừng; A có một bản ghi thời gian 07/12 23:30 – 11/12 00:00, thuộc ngày làm việc 07/12. Timebox đã đặt mà ▶ tạo cho A (từ 23:30, dài theo timer) kết thúc lúc 11/12 00:00 (FR-DRIFT-28, FR-BL-32). Không có thông báo Windows, không có toast |
 | 4 | Bấm Ctrl+Z | Priority của K về Trung bình. A vẫn ở Nháp |
 
 ## 9. Nhịp
@@ -751,8 +754,31 @@ Agent giả (khuôn mục 10). Thẻ và luồng nhịp do #18 chốt; test case
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Nhập file, rồi chạy bước trôi | A ở Nháp. Nhật ký lúc 11/12 04:00 (chỉ dùng mốc sau ngày thứ 4, vì chưa có lần chạy trước) |
+| 1 | Nhập file, rồi chạy bước trôi | A ở Nháp. Nhật ký lúc 11/12 00:00 (chỉ dùng 00:00 ngay sau ngày thứ 4, vì chưa có lần chạy trước) |
 | 2 | Chạy lại bước trôi | Không có gì đổi |
+
+## 10. Thả vào ngày đã qua
+
+#### TC-DRIFT-43 · Thả từ Drift vào ngày đã qua để ghi lại việc đã làm
+
+| | |
+|---|---|
+| Truy về | FR-DRIFT-11, FR-DRIFT-17, FR-BL-12 |
+| Dạng | Chính |
+| Ưu tiên | P2 |
+| Cách chạy | Giao diện |
+| Tiền điều kiện | MAU-TRONG |
+| Dữ liệu | Ở Nháp theo thứ tự: "Gọi thợ", R "Gọi ngân hàng" (Kế hoạch 30p), R2 "Viết đề xuất" (Kế hoạch 1g30). Việc W xếp T2 07/12, Hoàn thành lúc 07/12 17:00 |
+| Ghi chú | #16, ADR-0019: thay "ngày đã qua không nhận việc thả vào" của TC-DRIFT-17 cũ |
+
+| # | Bước | Kết quả mong đợi |
+|---|---|---|
+| 1 | Ở màn Lưu trữ, mở tab Hôm nay, bấm ‹ | Tab hiện 07/12, mờ một bậc; W ở nhóm đã xong |
+| 2 | Kéo R thả vào tab | R rời Nháp, Hoàn thành ở 07/12, thời điểm hoàn thành T2 07/12 23:59. R nằm trong nhóm đã xong, trên W. Không có bản ghi thời gian mới. Có toast Hoàn tác |
+| 3 | Bấm Hoàn tác trên toast | R về Nháp, giữa "Gọi thợ" và R2, chưa xong. Tab 07/12 chỉ còn W |
+| 4 | Kéo R thả vào tab lần nữa, rồi mở Chi tiết việc của R, xem nhật ký | R Hoàn thành ở 07/12 như bước 2. Nhật ký có dòng ra khỏi Drift sang 07/12 và dòng hoàn thành |
+| 5 | Esc. Mở tab Lịch, kéo R2 thả vào 10:00 | Tab Lịch hiện 07/12. R2 rời Nháp, Hoàn thành ở 07/12, có timebox đã đặt 10:00–11:30; thời điểm hoàn thành T2 07/12 11:30. Kế hoạch vẫn 1g30. Có toast Hoàn tác |
+| 6 | Mở tab Hôm nay | Nhóm đã xong của 07/12, mới ở trên: R (23:59), W (17:00), R2 (11:30). Nhóm chưa xong trống. Nháp chỉ còn "Gọi thợ" |
 
 ## Truy vết
 
@@ -768,15 +794,15 @@ Agent giả (khuôn mục 10). Thẻ và luồng nhịp do #18 chốt; test case
 | FR-DRIFT-08 | TC-DRIFT-10 |
 | FR-DRIFT-09 | TC-DRIFT-08 |
 | FR-DRIFT-10 | TC-DRIFT-15, TC-DRIFT-17 |
-| FR-DRIFT-11 | TC-DRIFT-15, TC-DRIFT-16, TC-DRIFT-17 |
+| FR-DRIFT-11 | TC-DRIFT-15, TC-DRIFT-16, TC-DRIFT-43 |
 | FR-DRIFT-12 | TC-DRIFT-03, TC-DRIFT-09, TC-DRIFT-11, TC-DRIFT-19 |
 | FR-DRIFT-13 | TC-DRIFT-02, TC-DRIFT-12 |
 | FR-DRIFT-14 | TC-DRIFT-02, TC-DRIFT-13, TC-DRIFT-14 |
 | FR-DRIFT-15 | TC-DRIFT-13, TC-DRIFT-14 |
 | FR-DRIFT-16 | TC-DRIFT-07 |
-| FR-DRIFT-17 | TC-DRIFT-15, TC-DRIFT-18, TC-DRIFT-19, TC-DRIFT-27 |
+| FR-DRIFT-17 | TC-DRIFT-15, TC-DRIFT-18, TC-DRIFT-19, TC-DRIFT-27, TC-DRIFT-43 |
 | FR-DRIFT-18 | TC-DRIFT-20, TC-DRIFT-22 |
-| FR-DRIFT-19 | TC-DRIFT-20, TC-DRIFT-21 |
+| FR-DRIFT-19 | TC-DRIFT-08, TC-DRIFT-20, TC-DRIFT-21 |
 | FR-DRIFT-20 | TC-DRIFT-22 |
 | FR-DRIFT-21 | TC-DRIFT-23 |
 | FR-DRIFT-22 | TC-DRIFT-24 |
@@ -791,3 +817,4 @@ Agent giả (khuôn mục 10). Thẻ và luồng nhịp do #18 chốt; test case
 | FR-DRIFT-31 | TC-DRIFT-37, TC-DRIFT-39 |
 | FR-DRIFT-32 | TC-DRIFT-40 |
 | FR-DRIFT-33 | TC-DRIFT-41 |
+| FR-BL-12 | TC-DRIFT-43 |

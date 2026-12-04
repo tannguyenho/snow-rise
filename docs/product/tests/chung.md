@@ -32,7 +32,7 @@ Không nằm ở file này:
 
 | | |
 |---|---|
-| Truy về | PERF-01 |
+| Truy về | PERF-01, TEST-04 |
 | Dạng | Chính |
 | Ưu tiên | P2 |
 | Cách chạy | Thủ công |
@@ -49,7 +49,7 @@ Ghi chú: Thủ công vì cần khay thật. Đóng cửa sổ chỉ ẩn, khôn
 
 | | |
 |---|---|
-| Truy về | PERF-02 |
+| Truy về | PERF-02, TEST-04 |
 | Dạng | Chính |
 | Ưu tiên | P2 |
 | Cách chạy | Thủ công |
@@ -63,7 +63,7 @@ Ghi chú: Thủ công vì cần khay thật. Đóng cửa sổ chỉ ẩn, khôn
 
 | | |
 |---|---|
-| Truy về | PERF-03 |
+| Truy về | PERF-03, TEST-04 |
 | Dạng | Chính |
 | Ưu tiên | P2 |
 | Cách chạy | Thủ công |
@@ -98,7 +98,7 @@ Ghi chú: bước 3 bắt rò rỉ bộ nhớ khi app chạy nền lâu.
 
 | | |
 |---|---|
-| Truy về | PERF-06, PERF-02, PERF-03 |
+| Truy về | PERF-06, PERF-02, PERF-03, TEST-04 |
 | Dạng | Biên |
 | Ưu tiên | P2 |
 | Cách chạy | Thủ công |
@@ -115,7 +115,7 @@ Ghi chú: bước 3 bắt rò rỉ bộ nhớ khi app chạy nền lâu.
 
 | | |
 |---|---|
-| Truy về | PERF-08 |
+| Truy về | PERF-08, TEST-04 |
 | Dạng | Biên |
 | Ưu tiên | P2 |
 | Cách chạy | Thủ công |
@@ -303,7 +303,7 @@ Ghi chú: WIN-07 là Nên có. Bị cắt khi lập milestone code thì test nà
 
 | | |
 |---|---|
-| Truy về | WIN-09. FR: chờ #20 |
+| Truy về | WIN-09, PERF-04. FR: chờ #20 |
 | Dạng | Chính |
 | Ưu tiên | P2 |
 | Cách chạy | Thủ công |
@@ -494,4 +494,4 @@ Yêu cầu chung của SRS mục 3–5 và test case phủ nó, gồm cả test 
 | PRIV-02 | TC-XN-05, TC-SRS-23 |
 | TEST-01 | Không có test case, kiểm khi review code |
 | TEST-02, TEST-03 | TC-SRS-24 |
-| TEST-04 | TC-SRS-01 đến TC-SRS-06 (dùng log thời gian để đo) |
+| TEST-04 | TC-SRS-01, TC-SRS-02, TC-SRS-03, TC-SRS-05, TC-SRS-06 (dùng log thời gian để đo; bài đo RAM không đọc log) |

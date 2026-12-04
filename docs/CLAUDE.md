@@ -16,6 +16,8 @@ Tài liệu và quyết định của cả dự án.
 | `agents/triage-labels.md` | Năm vai trò triage và label tương ứng; label `subframe` cho task design | Gắn label triage; tạo task design |
 | `agents/domain.md` | Cách agent đọc glossary và ADR | Trước khi khảo sát codebase hoặc viết về domain |
 
+Sửa xong tài liệu trong `product/` thì chạy `python scripts/check-docs.py`; hook pre-commit và CI cũng chạy nó.
+
 Quyết định kiến trúc chỉ thuộc code của app thì ghi ở `apps/docs/adr/`. Mô tả sản phẩm và thuật ngữ nằm ở `context/`.
 
 ## Ghi ADR

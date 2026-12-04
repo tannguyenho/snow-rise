@@ -1621,3 +1621,4 @@ Việc thả vào ngày đã qua thành Hoàn thành; timebox đổi do timer ha
 | FR-BL-11 | TC-VIEC-03 |
 | FR-BL-13 | TC-VIEC-18 |
 | FR-BL-25 | TC-VIEC-03 |
+| FR-HN-15 | TC-VIEC-21 |

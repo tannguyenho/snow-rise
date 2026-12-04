@@ -209,7 +209,7 @@ Dưới dãy dropdown là ô "Vào lúc" (giờ, tuỳ chọn), rồi Lưu và H
 
 - Lần thật được sinh cho mọi ngày gốc từ hôm nay tới hết 14 ngày sau hôm nay, trừ ngày ngoại lệ và ngày đã có lần của series.
 - Sinh khi mở app, lúc sang ngày mới (00:00), và ngay sau mỗi thao tác bật lặp hay sửa series. Không sinh bù cho ngày đã qua. Chạy lại bao nhiêu lần cũng cho cùng kết quả (CLD-09).
-- Ngày gốc xa hơn 14 ngày sau hôm nay là **lần dự kiến**: hiện giống hệt lần đã sinh ở Bảng, Lịch và Tháng (không mờ, tính vào tổng và thanh tiến độ, có timebox tạm). Thao tác lên nó (mở Chi tiết việc, xong, kéo, sửa trường, ▶) thì app sinh ngay lần đó thành việc thật rồi áp thao tác. Không lưu, không có trong file xuất cho tới khi được sinh ([`bang-va-lich.md`](bang-va-lich.md) mục 3.18, FR-BL-38; ghi chú 04/12/2026 ở ADR-0010; #16, thay "mờ, không bấm được, không tính vào tổng").
+- Ngày gốc xa hơn 14 ngày sau hôm nay là **lần dự kiến**: hiện giống hệt lần đã sinh ở Bảng, Lịch và Tháng (không mờ, tính vào tổng và thanh tiến độ, có timebox tạm). Thao tác lên nó (mở Chi tiết việc, xong, kéo, sửa trường, ▶) thì app sinh ngay lần đó thành việc thật rồi áp thao tác. Không lưu, không có trong file xuất cho tới khi được sinh ([`bang-va-lich.md`](bang-va-lich.md) mục 3.18, FR-BL-38; ghi chú 04/12/2026 ở [ADR-0010](../../adr/0010-series-sinh-truoc-14-ngay-khong-bu-khong-ket-thuc.md); #16, thay "mờ, không bấm được, không tính vào tổng").
 - Lần mới nằm cuối nhóm việc chưa xong của ngày gốc, priority và các thuộc tính khác lấy theo mẫu.
 
 **Lập lịch cứng ("Vào lúc"):**

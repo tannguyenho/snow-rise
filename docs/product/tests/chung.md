@@ -109,7 +109,7 @@ Ghi chú: bước 3 bắt rò rỉ bộ nhớ khi app chạy nền lâu.
 | 1 | Làm TC-SRS-02 | Đạt ngưỡng 2 giây |
 | 2 | Làm TC-SRS-03 | Đạt ngưỡng 100 ms |
 | 3 | Mở màn Lịch kiểu xem Tháng, bấm › qua 12 tháng | Mỗi lần chuyển, tháng mới hiện đủ việc và sự kiện dưới 100 ms (PERF-03; #16 không đặt ngưỡng riêng cho kiểu xem Tháng) |
-| 4 | Mở màn Bảng, cuộn ngang liên tục về sau 60 ngày rồi về trước 60 ngày | Cột mới tải kịp khi cuộn, không có cột trống chờ tải quá 100 ms; cuộn không giật (ADR-0020) |
+| 4 | Mở màn Bảng, cuộn ngang liên tục về sau 60 ngày rồi về trước 60 ngày | Cột mới tải kịp khi cuộn, không có cột trống chờ tải quá 100 ms; cuộn không giật ([ADR-0020](../../adr/0020-bang-cuon-ngang-lien-tuc-hom-nay-o-cot-dau.md)) |
 
 #### TC-SRS-06 · Màn Lưu trữ với 1.000 việc trong Drift
 
@@ -174,7 +174,7 @@ Ghi chú: Thủ công vì "thấy rõ" cần mắt người. Phím tắt trong a
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Đo bằng công cụ đo tương phản: chữ gợi ý trong ô nhập, ô được chọn, trạng thái hover, dấu `#` và chấm màu của từng màu channel, chữ trên nền block timebox của từng màu channel (ADR-0016), màu Priority, chữ trên widget nổi | Đạt mức AA như TC-SRS-08. Nút bị vô hiệu hoá được miễn theo WCAG |
+| 1 | Đo bằng công cụ đo tương phản: chữ gợi ý trong ô nhập, ô được chọn, trạng thái hover, dấu `#` và chấm màu của từng màu channel, chữ trên nền block timebox của từng màu channel ([ADR-0016](../../adr/0016-moi-channel-mot-mau-rieng-bo-loai-channel.md)), màu Priority, chữ trên widget nổi | Đạt mức AA như TC-SRS-08. Nút bị vô hiệu hoá được miễn theo WCAG |
 | 2 | Lặp bước 1 với nền Mica khi cửa sổ có focus (nếu có WIN-07) | Đạt mức AA |
 
 Ghi chú: công cụ quét tự động không đo được chữ trên nền trong suốt và các trạng thái chỉ hiện khi rê chuột.

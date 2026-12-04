@@ -38,7 +38,7 @@ Popup Thêm việc giống nhau ở mọi chỗ, chỉ giá trị mặc định 
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | MAU-TRONG, thêm: mục tiêu M "Ra mắt bản thử" Đang thực hiện; mục tiêu H "Học xong khoá A" Hoàn thành |
-| Ghi chú | Bước 2 theo FR-BL-11 (#16, ADR-0019, thay "cột ngày đã qua thì mặc định hôm nay"). Phím N ở cột ngày đã qua: test của `bang-va-lich.md` |
+| Ghi chú | Bước 2 theo FR-BL-11 (#16, [ADR-0019](../../adr/0019-ngay-da-qua-nhan-tha-de-log-viec-thanh-hoan-thanh.md), thay "cột ngày đã qua thì mặc định hôm nay"). Phím N ở cột ngày đã qua: test của `bang-va-lich.md` |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
@@ -191,7 +191,7 @@ Priority, Kế hoạch, hạn chót và ngày dự định.
 | Cách chạy | Unit |
 | Tiền điều kiện | MAU-TRONG. Đồng hồ: T6 11/12/2026 23:00 |
 | Dữ liệu | Việc A xếp T5 10/12, hạn chót T6 11/12 không có giờ, chưa xong |
-| Ghi chú | T7 không nằm trong lịch làm việc nhưng vẫn được tính: quá hạn không chờ tới T2 14/12. Ranh giới là 00:00, không còn mốc đầu ngày (#16, ADR-0017) |
+| Ghi chú | T7 không nằm trong lịch làm việc nhưng vẫn được tính: quá hạn không chờ tới T2 14/12. Ranh giới là 00:00, không còn mốc đầu ngày (#16, [ADR-0017](../../adr/0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md)) |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
@@ -287,7 +287,7 @@ Xem và sửa một việc trong popup Chi tiết việc.
 |---|---|---|
 | 1 | Mở chi tiết A, mở menu ⋯ | Có Lặp lại…, Đặt mục tiêu, Nhân bản, Chuyển vào thùng rác |
 | 2 | Chọn Đặt mục tiêu, chọn M | Dòng mục tiêu M hiện ở đầu body. Menu ⋯ giờ có Đổi mục tiêu và Bỏ mục tiêu thay cho Đặt mục tiêu |
-| 3 | Bấm dòng mục tiêu M | Popup chi tiết mục tiêu M thay chỗ popup A, không chồng lên trên. Bấm Alt+← (hoặc nút lùi của chuột) thì về popup A; bấm Alt+← lần nữa thì popup đóng (ADR-0005) |
+| 3 | Bấm dòng mục tiêu M | Popup chi tiết mục tiêu M thay chỗ popup A, không chồng lên trên. Bấm Alt+← (hoặc nút lùi của chuột) thì về popup A; bấm Alt+← lần nữa thì popup đóng ([ADR-0005](../../adr/0005-popup-viec-va-muc-tieu-thay-cho-nhau.md)) |
 | 4 | Bấm Bắt đầu | Màn Tập trung mở với A |
 
 #### TC-VIEC-16 · Việc trong thùng rác mở chỉ đọc
@@ -357,7 +357,7 @@ Hoàn thành, đổi ngày, cho vào Drift và timer theo #7.
 | Cách chạy | Tích hợp |
 | Tiền điều kiện | MAU-TRONG. Đồng hồ: T3 08/12/2026 10:00 |
 | Dữ liệu | Việc A xếp 08/12, timebox đã đặt 08/12 08:00–08:30 và 08/12 15:00–16:00. Việc B xếp 08/12, chưa có timebox đã đặt |
-| Ghi chú | Sự kiện trên Google tương ứng: TC-VIEC-52. Timebox tạm không phải dữ liệu nên không có gì để gỡ (#16, ADR-0018) |
+| Ghi chú | Sự kiện trên Google tương ứng: TC-VIEC-52. Timebox tạm không phải dữ liệu nên không có gì để gỡ (#16, [ADR-0018](../../adr/0018-timebox-tam-la-hang-suy-ra-khong-luu.md)) |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
@@ -392,7 +392,7 @@ Hoàn thành, đổi ngày, cho vào Drift và timer theo #7.
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | MAU-TRONG, thêm: việc E xếp T2 07/12, chưa xong (hiện ké đầu danh sách hôm nay) |
-| Ghi chú | Bấm ▶ trên một việc hiện ké thì việc được xếp ngầm vào hôm nay, không có toast (ADR-0015, FR-HN-15) |
+| Ghi chú | Bấm ▶ trên một việc hiện ké thì việc được xếp ngầm vào hôm nay, không có toast ([ADR-0015](../../adr/0015-viec-do-va-viec-toi-han-hien-ke-trong-danh-sach-hom-nay.md), FR-HN-15) |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
@@ -648,7 +648,7 @@ Hoàn thành, đổi ngày, cho vào Drift và timer theo #7.
 | 2 | Đổi sang kiểu xem Tuần, xem tuần 21–27/12 | Lần 23/12 của S có khối timebox tạm (nền chấm chấm) như việc thường. Lần 24/12 của R là block nền đặc 08:00–08:30, như timebox đã đặt |
 | 3 | Ở Bảng, chọn ngày 23/12 làm cột đầu | Cột 23/12 có lần của S như việc thường, có ▶ khi hover; tổng Kế hoạch của cột là 1g; thanh tiến độ hiện |
 | 4 | Kiểm dữ liệu | Không có bản ghi việc nào cho ngày gốc 23/12, 30/12 của S hay 24/12, 31/12 của R; không có timebox nào lúc 24/12 08:00 |
-| 5 | Bấm lần 23/12 của S trên Bảng, xem Chi tiết việc, rồi Esc | Popup Chi tiết việc mở như việc thường. Mở là thao tác, nên app sinh lần 23/12 thành việc thật: thuộc S, ngày gốc 23/12, xếp 23/12 (FR-BL-38, ghi chú ADR-0010). Lần 30/12 vẫn không có bản ghi |
+| 5 | Bấm lần 23/12 của S trên Bảng, xem Chi tiết việc, rồi Esc | Popup Chi tiết việc mở như việc thường. Mở là thao tác, nên app sinh lần 23/12 thành việc thật: thuộc S, ngày gốc 23/12, xếp 23/12 (FR-BL-38, ghi chú [ADR-0010](../../adr/0010-series-sinh-truoc-14-ngay-khong-bu-khong-ket-thuc.md)). Lần 30/12 vẫn không có bản ghi |
 | 6 | Mở lại Chi tiết việc lần 23/12, đổi Ưu tiên sang Cao | Lần 23/12 (đã sinh ở bước 5) có Ưu tiên Cao; không sinh thêm lần nào cho ngày gốc 23/12. Lần 30/12 vẫn không có bản ghi |
 | 7 | Cuộn Bảng tới cột 30/12, bấm ô xong của lần 30/12 | App sinh lần 30/12 rồi xong nó: Hoàn thành, ngày dự định 08/12, ngày gốc 30/12 (xong sớm, FR-VIEC-46) |
 
@@ -1133,7 +1133,7 @@ Sửa một lần không đụng series; thao tác series chỉ đổi các lầ
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | MAU-TRONG, thêm: việc A xếp 08/12, channel Cá nhân |
-| Ghi chú | Bỏ "Tạo channel «X»" và popup Quản lý channel (#15, ADR-0016). Không hỏi gì khi sang Cài đặt, kể cả khi đang viết (#15, thay điểm suy ra hỏi "Bỏ việc đang viết?"). Bước 8–9 theo điểm suy ra đã duyệt ở #46 (`hom-nay.md` mục 7, điểm 4) |
+| Ghi chú | Bỏ "Tạo channel «X»" và popup Quản lý channel (#15, [ADR-0016](../../adr/0016-moi-channel-mot-mau-rieng-bo-loai-channel.md)). Không hỏi gì khi sang Cài đặt, kể cả khi đang viết (#15, thay điểm suy ra hỏi "Bỏ việc đang viết?"). Bước 8–9 theo điểm suy ra đã duyệt ở #46 (`hom-nay.md` mục 7, điểm 4) |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|

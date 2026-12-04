@@ -629,7 +629,7 @@ Chốt khi review (#51):
 51. **Kéo một timebox sang ngày đã qua giữ độ dài** của nó; thả một việc thì dài bằng Kế hoạch (FR-BL-12, 27).
 52. **Xong việc không cần đang chạy timer:** xong lúc nào thì timebox đang diễn ra kết thúc lúc đó và timebox chưa bắt đầu bị gỡ (FR-BL-32), đúng câu chữ ADR-0018.
 53. **Kéo một timebox vào tab Hôm nay đang xem ngày đã qua** theo FR-BL-12; việc đã xong theo FR-BL-13 (FR-BL-21).
-54. **Kéo một việc tới hạn từ cột hôm nay sang cột sau** thì việc rời cột hôm nay và nằm ở cột đích. Đổi khi duyệt (#51): bản đề xuất giữ dòng việc ở cột hôm nay vì việc tới hạn luôn hiện ké (ADR-0015), nên người dùng thấy như không có gì xảy ra. Nay việc tới hạn có ngày dự định sau hôm nay không hiện ké, ở mọi chỗ và bất kể dời bằng cách nào; việc tới hạn ở Drift vẫn hiện ké (FR-HN-12, 13, FR-BL-07; ghi chú ở ADR-0015).
+54. **Kéo một việc tới hạn từ cột hôm nay sang cột sau** thì việc rời cột hôm nay và nằm ở cột đích. Đổi khi duyệt (#51): bản đề xuất giữ dòng việc ở cột hôm nay vì việc tới hạn luôn hiện ké ([ADR-0015](../../adr/0015-viec-do-va-viec-toi-han-hien-ke-trong-danh-sach-hom-nay.md)), nên người dùng thấy như không có gì xảy ra. Nay việc tới hạn có ngày dự định sau hôm nay không hiện ké, ở mọi chỗ và bất kể dời bằng cách nào; việc tới hạn ở Drift vẫn hiện ké (FR-HN-12, 13, FR-BL-07; ghi chú ở ADR-0015).
 55. **Block timebox của ngày đã qua cũng mờ một bậc** (FR-BL-11). ADR-0019 chỉ liệt kê chữ, card, thứ và ngày, thanh tiến độ.
 56. **Delete khi một timebox đang chọn** gỡ timebox, không chuyển việc vào thùng rác (FR-BL-27); `viec.md` mục 3.14 ghi ngoại lệ này.
 57. **▶ trên Bảng chỉ hiện khi hover**, kể cả ở cột hôm nay; "▶ luôn hiện ở việc chưa xong đầu tiên" chỉ có ở màn Hôm nay (FR-BL-06, FR-VIEC-72).

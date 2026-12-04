@@ -4,7 +4,7 @@ Cập nhật: 04/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duy�
 
 Test case cho [`features/bang-va-lich.md`](../features/bang-va-lich.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Hai mặc định của khuôn hay dùng ở đây:
 
-- ngày làm việc là ngày lịch 00:00–24:00, không có mốc đầu ngày (ADR-0017);
+- ngày làm việc là ngày lịch 00:00–24:00, không có mốc đầu ngày ([ADR-0017](../../adr/0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md));
 - giờ làm mặc định 09:00–18:00, không thứ nào có giờ làm riêng.
 
 Test case không ghi đồng hồ thì dùng "Đồng hồ: T3 08/12/2026 09:00". Google Calendar chưa kết nối, trừ test case ghi khác; khi đó không có gì được ghi lên Google.
@@ -324,7 +324,7 @@ Bước nào kiểm một điểm suy ra của `bang-va-lich.md` mục 7 thì Gh
 
 ## 6. Ngày đã qua
 
-Ngày đã qua hiện mờ, giữ layout, và nhận việc thả vào để log (ADR-0019).
+Ngày đã qua hiện mờ, giữ layout, và nhận việc thả vào để log ([ADR-0019](../../adr/0019-ngay-da-qua-nhan-tha-de-log-viec-thanh-hoan-thanh.md)).
 
 #### TC-BL-15 · Ngày đã qua hiện mờ, giữ layout, không mở Thêm việc
 
@@ -822,7 +822,7 @@ Ngày đã qua hiện mờ, giữ layout, và nhận việc thả vào để log
 
 ## 12. Timebox tạm
 
-Timebox tạm là hàng suy ra từ danh sách của ngày, không lưu (ADR-0018).
+Timebox tạm là hàng suy ra từ danh sách của ngày, không lưu ([ADR-0018](../../adr/0018-timebox-tam-la-hang-suy-ra-khong-luu.md)).
 
 #### TC-BL-37 · Hàng tạm của hôm nay xếp từ bây giờ và tính lại theo thao tác
 

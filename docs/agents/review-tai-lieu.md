@@ -12,7 +12,7 @@ Dùng khi review, hay tự soát trước khi mở PR, một thay đổi trong `
   3. glossary;
   4. FR đã có ở nhóm khác.
 - Với mỗi FR và mỗi điểm suy ra, tìm câu nguồn tương ứng. Trái nguồn là lỗi, kể cả khi đã ghi là "điểm suy ra": điểm suy ra chỉ lấp chỗ nguồn không nói tới.
-- Ví dụ (#51): features ghi "chỉ mở Chi tiết việc để xem thì không sinh lần dự kiến", trong khi ghi chú 04/12 ở ADR-0010 nói mở cũng sinh lần.
+- Ví dụ (#51): features ghi "chỉ mở Chi tiết việc để xem thì không sinh lần dự kiến", trong khi ghi chú 04/12 ở [ADR-0010](../adr/0010-series-sinh-truoc-14-ngay-khong-bu-khong-ket-thuc.md) nói mở cũng sinh lần.
 
 ## Một hành vi, một kết quả
 

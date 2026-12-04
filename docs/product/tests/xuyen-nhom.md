@@ -41,7 +41,7 @@ Ghi chú: Thủ công vì cần installer, khay và khởi động lại Windows
 
 | | |
 |---|---|
-| Truy về | ADR-0002. FR: chờ #18, #22 |
+| Truy về | [ADR-0002](../../adr/0002-nhip-chay-bang-agent-claude-code-cua-nguoi-dung.md). FR: chờ #18, #22 |
 | Dạng | Chính |
 | Ưu tiên | P2 |
 | Cách chạy | Thủ công |
@@ -149,7 +149,7 @@ Một tuần ISO đi qua việc dở, trôi vào Drift, mục tiêu và Weekly S
 | 1 | Đồng hồ tới 08:00 các ngày T3, T4, T5. Không đụng vào A, B, C | Mỗi ngày: A và B hiện ké trong danh sách hôm nay, ngày dự định vẫn 07/12. Từ 17:00 T3, B là quá hạn, có tag "Quá hạn". Mỗi ngày có đúng một instance C trong danh sách hôm nay; instance của ngày trước thành lần bỏ lỡ |
 | 2 | Đồng hồ tới T6 11/12/2026 00:00 | A đã trôi vào ngăn Nháp của Drift (đủ 4 ngày T2–T5); nhật ký của A có một dòng "Trôi vào Lưu trữ" lúc 11/12 00:00. Không có thông báo. A không còn trong danh sách hôm nay. B vẫn hiện ké, có tag "Quá hạn". Không instance nào của C vào Drift |
 | 3 | Xong M1 | M ở trạng thái Đang thực hiện |
-| 4 | Xong M2 | M vẫn ở trạng thái Đang thực hiện: mục tiêu không tự hoàn thành (ADR-0004) |
+| 4 | Xong M2 | M vẫn ở trạng thái Đang thực hiện: mục tiêu không tự hoàn thành ([ADR-0004](../../adr/0004-muc-tieu-hoan-thanh-bang-tay-theo-tuan.md)) |
 | 5 | Mở popup chi tiết M, bấm icon trạng thái | M ở trạng thái Hoàn thành, icon check. M vẫn hiện ở cột mục tiêu của Hôm nay trong ngày làm việc 11/12 |
 | 6 | Đồng hồ tới giờ nhắc cuối tuần | Có nhắc cuối tuần. Bấm vào thì mở Hôm nay, tab Agent mở sẵn nút bắt đầu Weekly Settle |
 | 7 | Bắt đầu Weekly Settle | Tóm tắt tính trên tuần 07/12–13/12 (ISO 2026-W50), tính cả T7 và CN. Số liệu có cả kế hoạch lẫn thực tế |

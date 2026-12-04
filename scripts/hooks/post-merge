@@ -1,0 +1,20 @@
+#!/bin/sh
+# Post-merge: sau khi pull/merge vào main, cập nhật đồ thị graphify ở nền.
+# Gọi scripts/graphify-sync.py; chi tiết và biến môi trường xem đầu file đó.
+# Bật một lần cho mỗi bản clone: git config core.hooksPath scripts/hooks
+# Bỏ qua một lần: GRAPHIFY_SKIP_HOOK=1 git pull
+
+[ "${GRAPHIFY_SKIP_HOOK:-0}" = "1" ] && exit 0
+[ -f graphify-out/graph.json ] || exit 0
+
+py=""
+[ -f graphify-out/.graphify_python ] && py=$(cat graphify-out/.graphify_python)
+for cand in "$py" python python3; do
+  [ -n "$cand" ] || continue
+  if "$cand" -c "import sys; sys.exit(sys.version_info < (3, 10))" >/dev/null 2>&1; then
+    PYTHONUTF8=1 "$cand" scripts/graphify-sync.py launch ORIG_HEAD
+    exit 0
+  fi
+done
+echo "post-merge: không tìm thấy Python 3.10+, bỏ qua cập nhật graphify" >&2
+exit 0

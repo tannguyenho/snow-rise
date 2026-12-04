@@ -8,7 +8,7 @@ Lịch tuần tham chiếu để tra nhanh: T2 07/12, T3 08/12, T4 09/12, T5 10/
 
 Bước nào kiểm một điểm suy ra (đã duyệt ở #46) của `hom-nay.md` mục 7 thì Ghi chú nêu số của điểm đó. Điểm suy ra của [`features/bang-va-lich.md`](../features/bang-va-lich.md) mục 7 thì ghi kèm tên file.
 
-Sửa theo #16: ngày mới bắt đầu lúc 00:00, không còn mốc đầu ngày (ADR-0017); ngày đã qua nhận việc thả vào (ADR-0019); bộ lọc là một nút (FR-BL-14); cột hôm nay của Bảng là danh sách hôm nay (ADR-0020).
+Sửa theo #16: ngày mới bắt đầu lúc 00:00, không còn mốc đầu ngày ([ADR-0017](../../adr/0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md)); ngày đã qua nhận việc thả vào ([ADR-0019](../../adr/0019-ngay-da-qua-nhan-tha-de-log-viec-thanh-hoan-thanh.md)); bộ lọc là một nút (FR-BL-14); cột hôm nay của Bảng là danh sách hôm nay ([ADR-0020](../../adr/0020-bang-cuon-ngang-lien-tuc-hom-nay-o-cot-dau.md)).
 
 ---
 
@@ -35,7 +35,7 @@ Sửa theo #16: ngày mới bắt đầu lúc 00:00, không còn mốc đầu ng
 
 ## 2. Danh sách hôm nay
 
-Danh sách gồm việc của hôm nay và các việc hiện ké; dữ liệu của việc hiện ké giữ nguyên (ADR-0015).
+Danh sách gồm việc của hôm nay và các việc hiện ké; dữ liệu của việc hiện ké giữ nguyên ([ADR-0015](../../adr/0015-viec-do-va-viec-toi-han-hien-ke-trong-danh-sach-hom-nay.md)).
 
 #### TC-HN-02 · Danh sách gồm việc của hôm nay, việc dở và việc tới hạn
 

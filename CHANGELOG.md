@@ -2,6 +2,14 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-04 · Đồ thị tri thức graphify cho agent
+
+- Cài graphify: skill `/graphify`, hook Claude Code nhắc hỏi đồ thị trước khi grep hay đọc file, rule trong `CLAUDE.md`. Đồ thị nằm ở `graphify-out/`, không đưa vào git; mỗi máy tự dựng.
+- Tự cập nhật đồ thị khi pull `main`: hook `post-merge`, `post-rewrite` gọi `scripts/graphify-sync.py` ở nền (tài liệu đổi thì `claude -p "/graphify --update"`, trần $10; chỉ code đổi thì `graphify update .`). `scripts/graphify-normalize.py` nối node bản sao về node gốc và biến link markdown thành cạnh.
+- `check-docs.py` thêm luật `adr-link`: lần nhắc đầu tiên của mỗi ADR trong một file ở `docs/`, `context/` phải là link tới file ADR. Sửa 41 chỗ.
+- Link tới tài liệu chưa viết trong SRS và PRD ghi rõ "chưa viết, #N".
+- `DESIGN-GUIDELINE.md`: khả năng truy cập theo WCAG 2.2 AA như SRS A11Y-02; thêm yêu cầu không vỡ ở scale 100–200% (A11Y-04), tách khỏi text scaling 150%.
+
 ## 2026-12-04 · Môi trường cho agent sau retro phiên #16, #51
 
 - `.gitattributes`: mọi file văn bản lưu LF, cả trên máy.

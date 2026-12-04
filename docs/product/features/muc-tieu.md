@@ -33,7 +33,7 @@ Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ c
 | Thời điểm hoàn thành | | Thời điểm, chỉ có khi Hoàn thành | |
 | Thứ tự | | Một thứ tự cho mọi mục tiêu, dùng chung giữa cột và tab | Cuối danh sách |
 
-- Mục tiêu **không** có hạn chót, ngày đích, màu hay icon riêng (ADR-0004). Màu của mục tiêu là màu channel của nó (ADR-0016): vạch màu trên card và popup.
+- Mục tiêu **không** có hạn chót, ngày đích, màu hay icon riêng (ADR-0004). Màu của mục tiêu là màu channel của nó ([ADR-0016](../../adr/0016-moi-channel-mot-mau-rieng-bo-loai-channel.md)): vạch màu trên card và popup.
 - Việc của mục tiêu có thể thuộc channel khác channel của mục tiêu. Đổi channel của mục tiêu không đổi channel của việc.
 - App ghi thêm mục tiêu **đã từng có việc** hay chưa, để biết mở lại về trạng thái nào (mục 3.2).
 - **Tổng Kế hoạch, tổng Thực tế và Thực tế theo ngày** chỉ suy ra từ việc, không lưu (CLD-10, mục 3.8).

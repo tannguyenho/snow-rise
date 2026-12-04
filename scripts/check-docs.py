@@ -1,5 +1,9 @@
 """Kiểm tài liệu sản phẩm: truy vết FR/NT/TC, từ đã bỏ, link và mã ADR, "chờ #N".
 
+Luật ADR (docs/ trừ docs/adr/, và context/): ADR-NNNN phải có trong docs/adr/, và lần
+nhắc đầu tiên của mỗi ADR trong một file phải là link tới đúng file ADR đó. Các lần nhắc
+sau được ghi mã trơn.
+
 Cách chạy (từ gốc repo):
     python scripts/check-docs.py           # kiểm hết, không gọi mạng
     python scripts/check-docs.py --gh      # thêm: "chờ #N" mà issue #N đã đóng (cần gh)
@@ -33,6 +37,7 @@ TC_RANGE = re.compile(r"\b(TC-[A-Z]+-)(\d+) đến TC-[A-Z]+-(\d+)\b")
 TC_REF = re.compile(r"\b(TC-[A-Z]+-\d+)\b")
 LINK = re.compile(r"\]\(([^)\s]+)\)")
 ADR_REF = re.compile(r"\bADR-(\d{4})\b")
+LINK_OR_CODE = re.compile(r"\[([^\]]*)\]\(([^)\s]*)\)|`[^`]*`")
 PENDING = re.compile(r"chờ ((?:#\d+(?:,\s*|\s+và\s+)?)+)")
 ALLOW_RETIRED = ("thay", "bỏ", "không còn", "không có", "trước", "ban đầu")
 
@@ -242,6 +247,8 @@ def check_links(root):
         if not path.exists():
             continue
         fence = False
+        adr_seen = set()  # ADR đã nhắc trong file này
+        check_adr_link = name.startswith(("docs/", "context/")) and not name.startswith("docs/adr/")
         for i, line in enumerate(read_lines(path), 1):
             if line.lstrip().startswith("```"):
                 fence = not fence
@@ -262,6 +269,25 @@ def check_links(root):
                 for num in ADR_REF.findall(line):
                     if num not in adr_nums:
                         err(name, i, "adr", f"ADR-{num} không có trong docs/adr/")
+            if check_adr_link:
+                check_adr_first_link(name, i, line, adr_seen, adr_nums)
+
+
+def check_adr_first_link(name, i, line, seen, adr_nums):
+    """Lần nhắc đầu tiên của ADR-NNNN trong file phải là link tới docs/adr/NNNN-*.md."""
+    spans = [(m.start(), m.end(), m.group(1), m.group(2)) for m in LINK_OR_CODE.finditer(line)]
+    for m in ADR_REF.finditer(line):
+        num = m.group(1)
+        if num in seen or num not in adr_nums:
+            continue
+        seen.add(num)
+        span = next((s for s in spans if s[0] <= m.start() < s[1]), None)
+        if span and span[3] is not None and re.search(rf"(^|/)adr/{num}-[^/]*\.md(#|$)", span[3]):
+            continue
+        if span and span[3] is None:  # trong `code`: không bắt buộc link
+            continue
+        err(name, i, "adr-link",
+            f"lần nhắc đầu tiên của ADR-{num} trong file phải là link tới docs/adr/{num}-….md")
 
 
 def check_pending(root):

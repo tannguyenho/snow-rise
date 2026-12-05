@@ -285,7 +285,7 @@ Flow chốt ở #17; flow chi tiết, FR và test case: [`features/tap-trung.md`
 | Điểm vào | Mở ra |
 |---|---|
 | Mở app lần đầu tiên | Onboarding, xong thì sang Hôm nay |
-| Mở app những lần sau, kể cả từ icon khay hay phím tắt | Hôm nay |
+| Mở app bằng tay những lần sau (Start, shortcut, mở lần hai), hay bấm icon khay khi cửa sổ đang ẩn | Hôm nay. Bấm icon khay khi cửa sổ đang hiện thì chỉ đưa lên trước, giữ màn đang xem (#20) |
 | Windows khởi động, app tự chạy | Chỉ icon khay, không mở cửa sổ (#20) |
 | Bấm thông báo của agent (lượt xong hoặc cần trả lời) | Hôm nay, tab Agent mở đúng cuộc đó |
 | Phím tắt toàn cục thêm việc nhanh, hoặc mục Thêm việc nhanh ở menu khay | Cửa sổ Thêm việc nhanh, không mở cửa sổ app |

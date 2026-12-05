@@ -1,6 +1,6 @@
 # Test case nhóm Agent
 
-Cập nhật: 05/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#62)
+Cập nhật: 05/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#62); thêm TC-AG-54 theo #20 (#68)
 
 Test case cho [`features/agent.md`](../features/agent.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Nguồn quyết định: #18, [ADR-0023](../../adr/0023-bo-ba-nhip-o-1-0-agent-la-khung-tro-chuyen.md), [ADR-0024](../../adr/0024-moi-truong-agent-chi-mcp-snow-rise.md), [ADR-0025](../../adr/0025-agent-ghi-thang-hoan-tac-bang-khoi-da-thay-doi.md), [ADR-0026](../../adr/0026-lich-chay-va-ghi-nho-cua-agent.md).
 
@@ -1028,6 +1028,27 @@ Ghi chú: bước 4, 5 theo điểm 42; bước 6 theo điểm 43.
 
 Ghi chú: Thủ công vì thông báo Windows cần Windows thật. Bước 3 không đánh giá agent có hỏi hay không, chỉ kiểm thông báo khớp kết quả của lượt.
 
+## 14. Thoát hẳn khi lượt đang chạy
+
+#### TC-AG-54 · Thoát hẳn giữa lượt thì lượt bị ngắt, có Thử lại khi mở lại
+
+| | |
+|---|---|
+| Truy về | FR-AG-54, FR-AG-18, FR-AG-20 |
+| Dạng | Chính |
+| Ưu tiên | P2 |
+| Cách chạy | Giao diện |
+| Tiền điều kiện | Mặc định, thêm việc A, B xếp 08/12 |
+| Dữ liệu | Lượt 1: chữ "Mình dời A trước", gọi tool dời A sang 09/12, chờ 60 giây, rồi dời B. Lượt sau: chạy bình thường, chỉ chữ |
+| Ghi chú | Thoát hẳn bằng mục `Thoát` ở menu khay (FR-WIN-06); bản build test gọi được thao tác này. Bước 3: điểm 50, 52. "Không có thông báo Windows" chỉ kiểm được ở bản cài (WIN-06), nên không kiểm ở đây |
+
+| # | Bước | Kết quả mong đợi |
+|---|---|---|
+| 1 | Gửi "Dời A và B sang mai", chờ tới khi A đã dời | Lượt đang chạy; A ở 09/12 |
+| 2 | Thoát hẳn app từ khay | App không hỏi gì, tiến trình tắt. Agent giả bị dừng giữa lượt |
+| 3 | Mở lại app, mở cuộc đó | Chữ "Mình dời A trước" còn. Khối Đã thay đổi có đúng một dòng A, có Hoàn tác. Dưới đó là dòng lỗi "Lượt bị ngắt vì app đã thoát" kèm Thử lại. A ở 09/12, B vẫn ở 08/12. Không có toast |
+| 4 | Bấm Thử lại | Lượt mới chạy; agent giả nhận lại đúng tin "Dời A và B sang mai" |
+
 ---
 
 ## Truy vết
@@ -1051,9 +1072,9 @@ Ghi chú: Thủ công vì thông báo Windows cần Windows thật. Bước 3 kh
 | FR-AG-15 | TC-AG-15 |
 | FR-AG-16 | TC-AG-16 |
 | FR-AG-17 | TC-AG-17 |
-| FR-AG-18 | TC-AG-04, TC-AG-18, TC-AG-19, TC-AG-20 |
+| FR-AG-18 | TC-AG-04, TC-AG-18, TC-AG-19, TC-AG-20, TC-AG-54 |
 | FR-AG-19 | TC-AG-19 |
-| FR-AG-20 | TC-AG-18 |
+| FR-AG-20 | TC-AG-18, TC-AG-54 |
 | FR-AG-21 | TC-AG-21, TC-AG-22 |
 | FR-AG-22 | TC-AG-21 |
 | FR-AG-23 | TC-AG-23, TC-AG-35 |
@@ -1087,6 +1108,7 @@ Ghi chú: Thủ công vì thông báo Windows cần Windows thật. Bước 3 kh
 | FR-AG-51 | TC-AG-47, TC-AG-50 |
 | FR-AG-52 | TC-AG-52, TC-AG-53, TC-AG-50 |
 | FR-AG-53 | TC-AG-52, TC-AG-53 |
+| FR-AG-54 | TC-AG-54 |
 | FR-VIEC-52 | TC-AG-41 |
 | FR-VIEC-56 | TC-AG-33 |
 | PRIV-02 | TC-AG-08 |

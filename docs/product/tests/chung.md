@@ -1,6 +1,6 @@
 # Test case cho yêu cầu chung của SRS
 
-Cập nhật: 05/12/2026 · Trạng thái: bản nháp, chờ duyệt (#29), sửa theo #15, #16 (#51), #17 (#58), #18 (#62)
+Cập nhật: 05/12/2026 · Trạng thái: bản nháp, chờ duyệt (#29), sửa theo #15, #16 (#51), #17 (#58), #18 (#62), #20 (#68)
 
 Test case cho các yêu cầu chung trong [SRS](../SRS.md) mục 3–5 mà [`xuyen-nhom.md`](xuyen-nhom.md) và test của các nhóm chưa phủ. Viết theo [khuôn test case](khuon.md); môi trường và bộ dữ liệu mẫu theo khuôn mục 6 và 11.
 
@@ -175,7 +175,7 @@ Ghi chú: Thủ công vì "thấy rõ" cần mắt người. Phím tắt trong a
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Đo bằng công cụ đo tương phản: chữ gợi ý trong ô nhập, ô được chọn, trạng thái hover, dấu `#` và chấm màu của từng màu channel, chữ trên nền block timebox của từng màu channel ([ADR-0016](../../adr/0016-moi-channel-mot-mau-rieng-bo-loai-channel.md)), màu Priority, chữ trên widget nổi | Đạt mức AA như TC-SRS-08. Nút bị vô hiệu hoá được miễn theo WCAG |
-| 2 | Lặp bước 1 với nền Mica khi cửa sổ có focus (nếu có WIN-07) | Đạt mức AA |
+| 2 | (bỏ) Lặp bước 1 với nền Mica | Bỏ: Mica sang sau 1.0 (WIN-07, #20) |
 
 Ghi chú: công cụ quét tự động không đo được chữ trên nền trong suốt và các trạng thái chỉ hiện khi rê chuột.
 
@@ -207,8 +207,8 @@ Ghi chú: công cụ quét tự động không đo được chữ trên nền tr
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Đặt tỉ lệ hiển thị của Windows lần lượt 100%, 125%, 150%, 175%, 200%. Ở mỗi mức, cửa sổ phóng to toàn màn hình, mở mọi màn và popup | Không chữ nào bị cắt, không thành phần nào chồng lên nhau, mọi nút bấm được. Màn chính không có thanh cuộn ngang |
-| 2 | Ở 200%, thu cửa sổ về kích thước nhỏ nhất cho phép (chờ #20) | Như bước 1 |
+| 1 | Đặt tỉ lệ hiển thị của Windows lần lượt 100%, 125%, 150%, 175%, 200%. Ở mỗi mức, cửa sổ phóng to (vẫn thấy taskbar, FR-WIN-11), mở mọi màn và popup | Không chữ nào bị cắt, không thành phần nào chồng lên nhau, mọi nút bấm được. Màn chính không có thanh cuộn ngang |
+| 2 | Ở 150%, thu cửa sổ về kích thước nhỏ nhất 960×600 đơn vị logic (FR-WIN-13) | Như bước 1 |
 | 3 | Nếu có hai màn hình khác tỉ lệ, kéo cửa sổ chính và widget từ màn này sang màn kia | Giao diện vẽ lại đúng tỉ lệ của màn mới, không mờ |
 
 #### TC-SRS-12 · Narrator đọc được màn chính
@@ -263,30 +263,15 @@ Ghi chú: chỉ kiểm sơ bộ. Bản 1.0 chưa kiểm trọn flow với Narrat
 | 3 | Lần nhắc sau, để toast tự trôi vào Trung tâm thông báo rồi bấm nút ở đó | Không có tác dụng, app không báo lỗi (cách xử lý chờ #21) |
 | 4 | Thoát hẳn app trước giờ nhắc kế tiếp | Tới giờ không có toast |
 
-#### TC-SRS-15 · Mica ở các trạng thái của Windows
+#### TC-SRS-15 · (bỏ) Mica ở các trạng thái của Windows
 
-| | |
-|---|---|
-| Truy về | WIN-07 |
-| Dạng | Chính |
-| Ưu tiên | P2 |
-| Cách chạy | Thủ công |
-| Tiền điều kiện | MAU-TUAN. Làm ở cả giao diện sáng và tối |
-
-| # | Bước | Kết quả mong đợi |
-|---|---|---|
-| 1 | Cửa sổ app có focus | Nền có hiệu ứng Mica |
-| 2 | Bấm sang app khác | Nền về màu đặc. Chữ vẫn đọc được |
-| 3 | Tắt Hiệu ứng trong suốt trong Windows | Nền màu đặc, chữ đọc được |
-| 4 | Bật Tiết kiệm pin | Nền màu đặc, chữ đọc được |
-
-Ghi chú: WIN-07 là Nên có. Bị cắt khi lập milestone code thì test này "(tạm hoãn)".
+Bỏ ở #20: hiệu ứng Mica sang sau 1.0 (WIN-07), không có FR, không có công tắc.
 
 #### TC-SRS-16 · Thuộc tính cửa sổ widget nổi
 
 | | |
 |---|---|
-| Truy về | WIN-08, FR-TT-27. FR: chờ #20 |
+| Truy về | WIN-08, FR-TT-27, FR-WIN-36, FR-WIN-40, FR-WIN-41 |
 | Dạng | Chính |
 | Ưu tiên | P2 |
 | Cách chạy | Thủ công |
@@ -296,14 +281,16 @@ Ghi chú: WIN-07 là Nên có. Bị cắt khi lập milestone code thì test nà
 |---|---|---|
 | 1 | Thu nhỏ cửa sổ app | Widget tự hiện, không có viền và thanh tiêu đề của Windows, không có nút trên taskbar |
 | 2 | Bấm vào app khác, phóng to app đó | Widget vẫn nằm trên |
-| 3 | Bấm Win+D | Chờ #20 |
-| 4 | Xem nền widget | Nền trong suốt hoặc nền đặc bo góc theo kết quả prototype #20 |
+| 3 | Bấm Win+D | Desktop hiện; widget vẫn hiện, không ẩn |
+| 4 | Xem nền widget | Nền đặc bo góc, không trong suốt; kích thước cố định |
+
+Ghi chú: test chi tiết của hành vi cửa sổ widget ở TC-WIN-27 đến TC-WIN-32 ([`windows.md`](windows.md)).
 
 #### TC-SRS-17 · Cửa sổ phụ chỉ tạo khi cần
 
 | | |
 |---|---|
-| Truy về | WIN-09, PERF-04. FR: chờ #20 |
+| Truy về | WIN-09, PERF-04, FR-WIN-23 |
 | Dạng | Chính |
 | Ưu tiên | P2 |
 | Cách chạy | Thủ công |
@@ -313,7 +300,10 @@ Ghi chú: WIN-07 là Nên có. Bị cắt khi lập milestone code thì test nà
 |---|---|---|
 | 1 | Đếm tiến trình WebView2 con của app trong Task Manager | Chưa có renderer cho widget hay cửa sổ Thêm việc nhanh |
 | 2 | Mở cửa sổ Thêm việc nhanh bằng phím tắt toàn cục | Thêm một renderer. Cửa sổ vẫn hiện dưới 300 ms (PERF-04) |
-| 3 | Đóng cửa sổ Thêm việc nhanh | Renderer được giữ hay huỷ: chờ #20 |
+| 3 | Đóng cửa sổ Thêm việc nhanh (Esc) | Cửa sổ ẩn; số renderer không đổi: renderer được giữ |
+| 4 | Bấm lại phím tắt toàn cục | Cửa sổ hiện dưới 300 ms; không thêm renderer |
+| 5 | Esc. Mở cửa sổ app, chạy timer cho một việc, bấm sang app khác | Widget hiện; thêm một renderer |
+| 6 | Bấm vào cửa sổ app (widget ẩn), rồi bấm sang app khác | Widget hiện lại; số renderer không đổi |
 
 #### TC-SRS-18 · Token chỉ nằm trong Credential Manager
 
@@ -466,20 +456,22 @@ Yêu cầu chung của SRS mục 3–5 và test case phủ nó, gồm cả test 
 | CLD-11 | TC-SRS-18 |
 | CLD-12 | TC-XN-15, TC-XN-16 |
 | CLD-13 | TC-XN-15, TC-SRS-20 |
-| WIN-01 | TC-SRS-13 |
-| WIN-02 | TC-XN-01, TC-XN-09 |
-| WIN-03, WIN-05 | TC-XN-14 |
-| WIN-04 | TC-XN-01 |
+| WIN-01 | TC-SRS-13, TC-WIN-02 |
+| WIN-02 | TC-XN-01, TC-XN-09, TC-WIN-04, TC-WIN-06 |
+| WIN-03 | TC-XN-14, TC-WIN-07, TC-WIN-08 |
+| WIN-04 | TC-XN-01, TC-WIN-01, TC-WIN-25, TC-WIN-26 |
+| WIN-05 | TC-XN-14, TC-WIN-06, TC-WIN-21, TC-WIN-23 |
 | WIN-06 | TC-SRS-14 |
-| WIN-07 | TC-SRS-15 |
-| WIN-08 | TC-SRS-16 |
+| WIN-07 | Bỏ khỏi 1.0, sang sau 1.0 (#20); không có test case |
+| WIN-08 | TC-SRS-16, TC-WIN-27, TC-WIN-28, TC-WIN-31, TC-WIN-32 |
 | WIN-09 | TC-SRS-04, TC-SRS-17 |
 | WIN-10 | TC-SRS-18 |
 | WIN-11 | TC-XN-01 (Windows 11 x64). Windows 10 không kiểm thử |
+| WIN-12 | TC-WIN-12, TC-WIN-13 |
 | PERF-01 | TC-SRS-01 |
 | PERF-02 | TC-SRS-02, TC-SRS-05, TC-XN-08 |
 | PERF-03 | TC-SRS-03, TC-SRS-05 |
-| PERF-04 | TC-XN-14, TC-SRS-17 |
+| PERF-04 | TC-XN-14, TC-SRS-17, TC-WIN-14 |
 | PERF-05 | TC-SRS-04 |
 | PERF-06 | TC-SRS-05 |
 | PERF-07 | TC-XN-05 |
@@ -487,7 +479,7 @@ Yêu cầu chung của SRS mục 3–5 và test case phủ nó, gồm cả test 
 | A11Y-01 | TC-SRS-07 |
 | A11Y-02 | TC-SRS-08, TC-SRS-09 |
 | A11Y-03 | TC-SRS-10 |
-| A11Y-04 | TC-SRS-11 |
+| A11Y-04 | TC-SRS-11, TC-WIN-11 |
 | A11Y-05 | TC-SRS-08, TC-SRS-12 |
 | UPD-01, UPD-02 | TC-XN-01 |
 | UPD-03, UPD-04 | TC-XN-16 |

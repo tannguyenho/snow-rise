@@ -2,6 +2,11 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-05 · Features và test case nhóm Windows (#68)
+
+- `features/windows.md`: 41 FR `FR-WIN` (FR-WIN-32 Nên có), 9 dòng nghiệm thu, mục Prototype kỹ thuật, 23 điểm suy ra chờ duyệt ở #68 (2 khác câu nguồn: kích thước nhỏ nhất ở tỉ lệ hiển thị cao, ô phím nhận Alt+F4 và phím trong app). `tests/windows.md`: 32 test case `TC-WIN`.
+- Quét theo #20: `agent.md` thêm FR-AG-54 (thoát hẳn giữa lượt thì lượt bị ngắt, có Thử lại), FR-AG-52 không báo lượt bị ngắt; `viec.md` mục 3.2 (giữa màn hình chính, bấm ra ngoài giữ nội dung, onboarding, Cài đặt › Windows); `tap-trung.md` trỏ hành vi cửa sổ widget sang FR-WIN; `tests/chung.md` bỏ test Mica, đo 960×600; "chờ #20" ở `tests/xuyen-nhom.md` thay bằng FR-WIN. PRD mục 5.4: bấm icon khay khi cửa sổ đang hiện thì giữ màn đang xem. SRS mục 2.2 nhớ dòng chạy gần nhất cho phím timer; `docs/CLAUDE.md` thêm hai file.
+
 ## 2026-12-05 · Flow nhóm Windows (#20)
 
 - Đóng cửa sổ (×, Alt+F4) là chạy nền, không báo gì; thoát hẳn chỉ từ menu khay, không hỏi, kể cả khi timer chạy hay agent đang chạy lượt. Khay: bấm trái mở app, menu Mở Snow Rise · Thêm việc nhanh · Thoát. Tự khởi động thì chỉ nằm ở khay.

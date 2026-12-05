@@ -1,6 +1,6 @@
 # Khuôn test case
 
-Cập nhật: 05/12/2026 · Trạng thái: bản nháp, chờ duyệt (#10), sửa theo #15, #16 (#51), #18 (#62)
+Cập nhật: 05/12/2026 · Trạng thái: bản nháp, chờ duyệt (#10), sửa theo #15, #16 (#51), #18 (#62), #20 (#68)
 
 File này quy định cách viết test case cho Snow Rise 1.0. Mọi file trong `tests/` theo khuôn này. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md), mã yêu cầu theo [SRS mục 1.2](../SRS.md#12-quy-ước-mã).
 
@@ -60,7 +60,7 @@ Mức Bắt buộc hay Nên có không ghi lại ở test case, mà suy ra từ 
 | **Unit** | Logic nghiệp vụ Rust thuần (CLD-06), đồng hồ giả | Ngày làm việc, số ngày bị hoãn, trôi vào Drift, sinh instance, tuần ISO |
 | **Tích hợp** | Tầng repository với SQLite thật, migration, xuất/nhập | Idempotent khi chạy lại (CLD-09), purge thùng rác, nhập file schema mới hơn |
 | **Giao diện** | Tự động hoá trên cửa sổ app thật, đồng hồ giả, agent giả | Trọn một ngày, danh sách hôm nay, khối Đã thay đổi, Hoàn tác |
-| **Thủ công** | Phần cần Windows thật hoặc mắt người | Toast, khay, phím tắt toàn cục, tự khởi động, Mica, installer, đo hiệu năng, trình đọc màn hình |
+| **Thủ công** | Phần cần Windows thật hoặc mắt người | Toast, khay, phím tắt toàn cục, tự khởi động, installer, đo hiệu năng, trình đọc màn hình |
 
 Quy tắc chọn:
 

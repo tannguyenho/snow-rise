@@ -1,6 +1,6 @@
 # Nhóm Agent
 
-Cập nhật: 05/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#62)
+Cập nhật: 05/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#62); thêm FR-AG-54 theo #20, chờ duyệt điểm 50–52 (#68)
 
 Flow, checklist nghiệm thu và FR của tab Agent: dò Claude Code, cách chạy một lượt, cuộc trò chuyện, hàng chờ, quyền của agent, khối Đã thay đổi, hỏi lại, ghi nhớ, lịch chạy và thông báo kết quả lượt. Nguồn là comment kết quả grilling ở #18, [ADR-0023](../../adr/0023-bo-ba-nhip-o-1-0-agent-la-khung-tro-chuyen.md) (bỏ ba nhịp, agent là khung trò chuyện), [ADR-0024](../../adr/0024-moi-truong-agent-chi-mcp-snow-rise.md) (môi trường chỉ có MCP của Snow Rise), [ADR-0025](../../adr/0025-agent-ghi-thang-hoan-tac-bang-khoi-da-thay-doi.md) (ghi thẳng, hoàn tác bằng khối Đã thay đổi), [ADR-0026](../../adr/0026-lich-chay-va-ghi-nho-cua-agent.md) (lịch chạy và ghi nhớ), cùng phần còn đúng của [ADR-0002](../../adr/0002-nhip-chay-bang-agent-claude-code-cua-nguoi-dung.md) (Claude Code của người dùng, cách gọi `claude -p`, app vẫn dùng đủ khi không có agent). Mô hình dữ liệu và ràng buộc chung nằm ở [`SRS.md`](../SRS.md) (mục 2.2, 2.4, PRIV-02, TEST-03); mâu thuẫn thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md): Trợ lý AI, MCP local, Harness, Cuộc trò chuyện, Lượt, Đã thay đổi, Ghi nhớ, Lịch chạy, Hoàn tác. Test case: [`tests/agent.md`](../tests/agent.md).
 
@@ -21,7 +21,7 @@ Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ c
 | Quyền và ba giới hạn cứng; khối Đã thay đổi; hỏi lại; ghi đồng thời | Nhật ký hoạt động: FR-VIEC-57. Luật nghiệp vụ mà thao tác của agent vẫn chịu: file của từng nhóm (mục 3.10) |
 | Cuộc trò chuyện: lịch sử, tiêu đề, nói tiếp, xoá | Quy tắc chọn việc hỏi Keep / Let go và xếp Nháp vào ngăn khi agent dọn Drift: [`drift.md`](drift.md) mục 3.11, FR-DRIFT-30 đến 33 |
 | Ghi nhớ; lịch chạy và lượt theo lịch | Agent hoàn thành, mở lại mục tiêu: [`muc-tieu.md`](muc-tieu.md) mục 3.13, FR-MT-37 |
-| Khi nào báo kết quả lượt, báo ở đâu, bấm vào mở đâu | Bật/tắt loại thông báo ở Cài đặt › Thông báo: #21. Khay và chạy nền: #20 |
+| Khi nào báo kết quả lượt, báo ở đâu, bấm vào mở đâu | Bật/tắt loại thông báo ở Cài đặt › Thông báo: #21. Khay, chạy nền, thoát hẳn: [`windows.md`](windows.md) FR-WIN-04, 06, 07 |
 | | Xuất, nhập, sao lưu cuộc trò chuyện, lịch chạy, ghi nhớ: #23. Hiệu năng khi agent chạy (PERF-07): [`tests/chung.md`](../tests/chung.md) |
 
 ## 2. Bố cục
@@ -159,6 +159,7 @@ Không giới hạn thời gian một lượt (#18).
   - Mất đăng nhập: dòng lỗi kèm hướng dẫn chạy `claude` để đăng nhập lại.
   - Hết quota: "Hết quota tới 14:30" theo giờ reset của khung đã hết.
   - Không nói tiếp được phiên cũ (Claude Code không còn phiên đó): dòng lỗi gợi ý mở cuộc mới (điểm 19).
+- **Thoát hẳn khi lượt đang chạy** (#20): lượt bị ngắt; những gì đã ghi vẫn giữ, có khối Đã thay đổi. Mở lại app thì cuộc có dòng lỗi "Lượt bị ngắt vì app đã thoát" kèm Thử lại, như các lỗi trên. Chữ agent đã hiện trước lúc thoát vẫn giữ. Tắt máy, đăng xuất hay app bị tắt đột ngột cũng vậy (điểm 50). Lượt bị ngắt là lượt theo lịch thì lần chạy gần nhất của lịch ghi Lỗi; không có thông báo (điểm 51, 52).
 - **Thử lại** gửi lại tin cuối của người dùng trong cuộc (với cuộc của lịch chạy là lời nhắn của lịch), như gửi một tin mới: có lượt khác đang chạy thì nó xếp hàng (mục 3.9). Thử lại không làm hàng chờ đang tạm ngưng chạy tiếp (điểm 20).
 
 ### 3.9 Gửi và hàng chờ
@@ -390,6 +391,9 @@ Truy về: NT-AG-04, NT-AG-05
 **FR-AG-20** Thử lại gửi lại tin cuối của người dùng trong cuộc (cuộc của lịch chạy chưa có tin của người dùng thì gửi lời nhắn của lịch) như một tin mới theo FR-AG-21. Thử lại không làm hàng chờ đang tạm ngưng chạy tiếp.
 Truy về: NT-AG-05
 
+**FR-AG-54** Thoát hẳn (FR-WIN-06), tắt máy, đăng xuất hay app bị tắt đột ngột khi một lượt đang chạy thì lượt bị ngắt; dữ liệu agent đã ghi giữ nguyên, có khối Đã thay đổi; chữ agent đã hiện giữ nguyên. Mở lại app thì cuộc đó có dòng lỗi "Lượt bị ngắt vì app đã thoát" kèm Thử lại, như FR-AG-18 và FR-AG-20; hàng chờ của cuộc tạm ngưng như mọi hàng chờ sau khi mở lại app. Lượt bị ngắt là lượt theo lịch thì lần chạy gần nhất của lịch ghi Lỗi. Không có thông báo Windows hay toast cho lượt bị ngắt (#20).
+Truy về: NT-AG-05
+
 ### Gửi và hàng chờ
 
 **FR-AG-21** Cả app chạy tối đa một lượt mỗi lúc. Gửi khi không có lượt nào chạy và hàng chờ của cuộc đang trống thì lượt chạy ngay. Gửi khi có lượt đang chạy, ở cuộc này hay cuộc khác, thì tin vào cuối hàng chờ của cuộc đang mở. Lượt kết thúc thì tự chạy tin đầu hàng của một cuộc khác cuộc vừa chạy (cuộc có tin đầu hàng chờ lâu nhất); không cuộc khác nào có tin chờ thì chạy tin đầu hàng của cuộc vừa chạy. Hàng tạm ngưng bị bỏ qua.
@@ -501,7 +505,7 @@ Truy về: NT-AG-13
 
 ### Thông báo
 
-**FR-AG-52** Lượt kết thúc xong hay cần trả lời, khi loại thông báo này đang bật (#21): cửa sổ app không có focus thì bật thông báo Windows "Agent đã xong · n thay đổi" (n là số dòng của khối; không có khối thì "Agent đã xong") hay "Agent cần bạn trả lời"; cửa sổ có focus mà tab Agent không mở hay đang mở cuộc khác thì hiện toast 6 giây cùng nội dung; đang xem đúng cuộc thì không báo. Lượt theo lịch thất bại cũng báo theo luật này, nội dung "Agent gặp lỗi". Lượt người dùng gửi mà dừng hay lỗi thì không báo.
+**FR-AG-52** Lượt kết thúc xong hay cần trả lời, khi loại thông báo này đang bật (#21): cửa sổ app không có focus thì bật thông báo Windows "Agent đã xong · n thay đổi" (n là số dòng của khối; không có khối thì "Agent đã xong") hay "Agent cần bạn trả lời"; cửa sổ có focus mà tab Agent không mở hay đang mở cuộc khác thì hiện toast 6 giây cùng nội dung; đang xem đúng cuộc thì không báo. Lượt theo lịch thất bại cũng báo theo luật này, nội dung "Agent gặp lỗi", trừ lượt bị ngắt vì thoát app (FR-AG-54). Lượt người dùng gửi mà dừng hay lỗi thì không báo.
 Truy về: NT-AG-14
 
 **FR-AG-53** Bấm thông báo Windows của agent thì cửa sổ app hiện ở Hôm nay, tab Agent mở đúng cuộc của lượt. Bấm toast thì tab Agent của màn đang xem mở đúng cuộc; màn không có thanh bên (Tập trung, Thùng rác, Cài đặt) thì sang Hôm nay. Không có toast hay thông báo nhắc nhịp.
@@ -515,7 +519,7 @@ Truy về: NT-AG-14
 | NT-AG-02 | FR-AG-04, 07 |
 | NT-AG-03 | FR-AG-05, 08, 09, 10, 11, 15 |
 | NT-AG-04 | FR-AG-13, 14, 19 |
-| NT-AG-05 | FR-AG-03, 16, 17, 18, 19, 20 |
+| NT-AG-05 | FR-AG-03, 16, 17, 18, 19, 20, 54 |
 | NT-AG-06 | FR-AG-21, 22, 23, 24, 25 |
 | NT-AG-07 | FR-AG-06, 26, 27, 28 |
 | NT-AG-08 | FR-AG-29, 30, 31, 32, 33, 34 |
@@ -587,3 +591,11 @@ Mười điểm suy ra ở cuối comment kết quả #18, viết vào FR như �
 47. **Hai lịch cùng giờ** vào hàng theo thứ tự tạo lịch (FR-AG-49).
 48. **Hoàn tác ở khối trả đúng vị trí cũ** trong ngày hay ngăn, khác khôi phục bằng tay vốn về cuối ngăn (FR-AG-31).
 49. **Công tắc tắt mọi lịch chạy có ở hai chỗ** (mục Lịch chạy và mục Agent trong Cài đặt) theo PRD; là một cài đặt (FR-AG-48).
+
+### Từ #20 (chờ duyệt ở #68)
+
+Comment kết quả #20 chốt: thoát hẳn khi agent đang chạy lượt thì lượt bị ngắt, thay đổi đã ghi giữ; mở lại app thì cuộc có dòng lỗi "Lượt bị ngắt vì app đã thoát" kèm Thử lại (dạng của FR-AG-18). Các điểm dưới đây nguồn không nói tới.
+
+50. **Chữ agent đã hiện trước lúc thoát vẫn giữ trong cuộc**, như Dừng (FR-AG-17). **Tắt máy, đăng xuất hay app bị tắt đột ngột** cũng cho cùng dòng lỗi, vì timer cũng gộp các trường hợp này với thoát app (FR-TT-18, FR-TT-19) (FR-AG-54).
+51. **Lượt theo lịch bị ngắt** thì lần chạy gần nhất của lịch ghi Lỗi, như lượt thất bại (FR-AG-51) (FR-AG-54).
+52. **Không báo lượt bị ngắt**: lúc thoát thì app không còn chạy để báo; mở lại app thì dòng lỗi trong cuộc là đủ. Khác lượt theo lịch thất bại khi app đang chạy, vốn có thông báo (FR-AG-52) (FR-AG-54).

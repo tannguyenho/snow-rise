@@ -4,7 +4,7 @@ Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi c
 
 ## 2026-12-05 · Features và test case nhóm Windows (#68)
 
-- `features/windows.md`: 41 FR `FR-WIN` (FR-WIN-32 Nên có), 9 dòng nghiệm thu, mục Prototype kỹ thuật, 24 điểm suy ra; 23 điểm đã duyệt theo đề xuất ở #68, gồm 2 điểm khác câu nguồn: nhỏ nhất 960×600, vùng làm việc nhỏ hơn thì bằng vùng làm việc (FR-WIN-13, PRD mục 5.1); ô phím không nhận Alt+F4, Alt+Space và phím trong app (FR-WIN-27). Điểm 24 (ô phím đang chờ nuốt mọi tổ hợp) chờ duyệt. `tests/windows.md`: 32 test case `TC-WIN`.
+- `features/windows.md`: 41 FR `FR-WIN` (FR-WIN-32 Nên có), 9 dòng nghiệm thu, mục Prototype kỹ thuật, 24 điểm suy ra, đã duyệt theo đề xuất ở #68, gồm 2 điểm khác câu nguồn: nhỏ nhất 960×600, vùng làm việc nhỏ hơn thì bằng vùng làm việc (FR-WIN-13, PRD mục 5.1); ô phím không nhận Alt+F4, Alt+Space và phím trong app (FR-WIN-27). `tests/windows.md`: 32 test case `TC-WIN`.
 - Quét theo #20: `agent.md` thêm FR-AG-54 (thoát hẳn giữa lượt thì lượt bị ngắt, có Thử lại), FR-AG-52 không báo lượt bị ngắt; `viec.md` mục 3.2 (giữa màn hình chính, bấm ra ngoài giữ nội dung, onboarding, Cài đặt › Windows); `tap-trung.md` trỏ hành vi cửa sổ widget sang FR-WIN; `tests/chung.md` bỏ test Mica, đo 960×600; "chờ #20" ở `tests/xuyen-nhom.md` thay bằng FR-WIN. PRD mục 5.4: bấm icon khay khi cửa sổ đang hiện thì giữ màn đang xem. SRS mục 2.2 nhớ dòng chạy gần nhất cho phím timer; `docs/CLAUDE.md` thêm hai file.
 
 ## 2026-12-05 · Flow nhóm Windows (#20)

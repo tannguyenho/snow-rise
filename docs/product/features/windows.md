@@ -1,6 +1,6 @@
 # Nhóm Windows
 
-Cập nhật: 05/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#68), trừ điểm 24 chờ duyệt
+Cập nhật: 05/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#68)
 
 Flow, checklist nghiệm thu và FR của phần app chạm vào Windows: mở app, đóng xuống khay, thoát hẳn, icon khay, khung cửa sổ app, cửa sổ Thêm việc nhanh, phím tắt toàn cục, Cài đặt › Windows, tự khởi động và hành vi cửa sổ của widget nổi. Nguồn là comment kết quả grilling ở #20 (không có ADR mới), cùng [ADR-0014](../../adr/0014-mot-popup-them-viec-toi-gian-cho-moi-diem-vao.md) (một popup Thêm việc cho mọi điểm vào, kể cả cửa sổ Thêm việc nhanh) và [ADR-0022](../../adr/0022-timer-tu-dung-khi-roi-may-ban-ghi-khong-qua-0h.md) (timer tự dừng khi thoát app). Yêu cầu WIN-01 đến WIN-12 nằm ở [SRS mục 4](../SRS.md#4-yêu-cầu-riêng-cho-windows); cài đặt ở SRS mục 2.4; chỉ tiêu PERF-01, PERF-04, PERF-05, A11Y-04 ở SRS mục 5. Mâu thuẫn với SRS thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md): Thêm việc nhanh, Chạy nền, Thoát hẳn, Widget nổi. Test case: [`tests/windows.md`](../tests/windows.md).
 
@@ -490,4 +490,4 @@ Hai điểm dưới đây khác câu nguồn của #20; người dùng duyệt t
 
 23. **Alt+F4 khi cửa sổ Thêm việc nhanh có focus** như bấm ra ngoài: đóng, giữ nội dung. #20 không nói tới; theo tinh thần × hay Alt+F4 ở cửa sổ app chỉ ẩn, không làm mất gì (FR-WIN-04) (FR-WIN-20).
 
-24. **Ô phím đang chờ nuốt mọi tổ hợp**, kể cả phím trong app (Ctrl+3 không đổi màn), Alt+F4 (cửa sổ app không ẩn) và Alt+Space (menu hệ thống không mở). Phát sinh khi áp điểm 2, chờ duyệt ở #68 (FR-WIN-26).
+24. **Ô phím đang chờ nuốt mọi tổ hợp**, kể cả phím trong app (Ctrl+3 không đổi màn), Alt+F4 (cửa sổ app không ẩn) và Alt+Space (menu hệ thống không mở). Phát sinh khi áp điểm 2, đã duyệt ở #68 (FR-WIN-26).

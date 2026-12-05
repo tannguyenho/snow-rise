@@ -2,6 +2,14 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-05 · Flow nhóm Google Calendar (#19)
+
+- Kết nối, ngắt kết nối, chọn lịch ở mục **Lịch** trong Cài đặt (gộp với lịch làm việc). Trình duyệt luôn hiện màn chọn tài khoản; chờ trình duyệt có nút Huỷ; từ chối thì về lại nút kết nối, không chữ. Nhận ra tài khoản bằng ID lịch chính, không thêm scope.
+- Vòng đời lịch Snow Rise: ngắt kết nối thì xoá lịch trên Google, không hỏi; lịch bị xoá bên Google thì app tạo lại, không gỡ timebox; kết nối lại cùng hay khác tài khoản; nhập dữ liệu thì đối chiếu một lần lấy dữ liệu nhập làm chuẩn. ADR-0027, ghi chú vào ADR-0003.
+- Lỗi kết nối gồm token chết, quyền bị thu hồi và thiếu scope: dòng báo đầu lịch kèm "Kết nối lại", không thông báo Windows; 5xx, 429 xử lý như offline.
+- Có mạng thì đẩy ngay sau mỗi thay đổi; timebox chưa đồng bộ có nút ↻ trên khối, bấm là chạy một lượt; kéo thêm khi có mạng lại. Sửa bên Google dính tới ngày đã qua thì app không dời việc.
+- SRS mục 6: sửa GC-02, 05, 06, 07, 10, 12, 13; thêm GC-14 đến GC-17. PRD nhóm 8, danh mục màn (Lịch, tab Lịch, Cài đặt). Glossary: thêm **Lịch Snow Rise**, **Lỗi kết nối**, **Chưa đồng bộ**.
+
 ## 2026-12-05 · Features và test case nhóm Agent (#62)
 
 - `features/agent.md`: 53 FR `FR-AG` (FR-AG-12 gõ `/` là Nên có), 15 dòng nghiệm thu, 49 điểm suy ra, đã duyệt theo đề xuất ở #62 (10 từ comment kết quả #18, 39 phát sinh khi viết). `tests/agent.md`: 53 test case `TC-AG`, chạy bằng agent giả (TEST-03).

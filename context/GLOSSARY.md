@@ -195,8 +195,22 @@ Lựa chọn đi theo người dùng và sẽ được đồng bộ khi có clou
 _Avoid_: preferences, tuỳ chọn chung
 
 **Cài đặt của máy**:
-Lựa chọn chỉ thuộc một thiết bị và không bao giờ đồng bộ, ví dụ phím tắt toàn cục, tự khởi động, Mica, vị trí cửa sổ và widget.
+Lựa chọn chỉ thuộc một thiết bị và không bao giờ đồng bộ, ví dụ phím tắt toàn cục, tự khởi động, vị trí cửa sổ và widget.
 _Avoid_: cài đặt local, cài đặt hệ thống
+
+## Chạy trên Windows
+
+**Thêm việc nhanh**:
+Cửa sổ riêng mở bằng phím tắt toàn cục hay menu khay, để ghi một việc vào Drift mà không mở cửa sổ app. Luôn hiện giữa màn hình; bấm ra ngoài thì đóng mà vẫn giữ nội dung đang viết cho lần mở sau (chốt 05/12/2026, #20).
+_Avoid_: quick capture, ô ghi nhanh
+
+**Chạy nền**:
+Trạng thái cửa sổ app đã ẩn xuống khay mà app vẫn chạy: timer, bước trôi, lịch chạy và nhắc vẫn hoạt động. Đóng cửa sổ là chạy nền, không phải thoát (chốt 05/12/2026, #20).
+_Avoid_: thu nhỏ (thu nhỏ là nút –, cửa sổ vẫn có nút trên taskbar)
+
+**Thoát hẳn**:
+Tắt tiến trình app, chỉ làm được từ mục Thoát ở menu khay, không hỏi lại. Sau khi thoát hẳn, phím tắt toàn cục, toast và lịch chạy không còn tác dụng (chốt 05/12/2026, #20).
+_Avoid_: đóng app (đóng là ẩn xuống khay)
 
 ## AI
 

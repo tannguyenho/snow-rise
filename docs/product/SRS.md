@@ -146,10 +146,9 @@ Ba kiểu lưu theo CLD-02:
 | Lịch làm việc | của hồ sơ | Ngày làm việc trong tuần và giờ làm (bắt đầu – kết thúc) từng ngày; mặc định Thứ Hai–Thứ Sáu. Onboarding hỏi một khoảng giờ làm áp cho mọi ngày (#16, #22) |
 | Giờ làm mặc định | của hồ sơ | Khoảng giờ nhập ở onboarding, chỉnh trong Cài đặt; dùng cho ngày chưa có giờ làm riêng, kể cả ngày ngoài lịch làm việc (#16). Không còn mốc đầu ngày (ADR-0017) |
 | Giờ và bật/tắt từng loại nhắc | của hồ sơ | #21 |
-| Phím tắt toàn cục | của máy | Gồm phím mở cửa sổ Thêm việc nhanh, mặc định Ctrl+Alt+N, đổi được (#12) |
-| Tự khởi động | của máy | |
-| Mica | của máy | Chỉ Windows 11 |
-| Vị trí cửa sổ, widget; thanh điều hướng trái và thanh bên mở hay thu | của máy | Mỗi thanh một trạng thái (#15) |
+| Phím tắt toàn cục | của máy | Phím mở cửa sổ Thêm việc nhanh, mặc định Ctrl+Alt+N (#12); phím bật/dừng timer (*Nên có*), mặc định Ctrl+Alt+Space. Đổi ở Cài đặt › Windows, hai phím không trùng nhau (#20) |
+| Tự khởi động | của máy | Mặc định bật, đăng ký với Windows ngay lần chạy đầu; Cài đặt › Windows đọc trạng thái thật của Windows (WIN-04, #20) |
+| Vị trí cửa sổ, widget; thanh điều hướng trái và thanh bên mở hay thu | của máy | Mỗi thanh một trạng thái (#15). Cửa sổ app: vị trí, kích thước, phóng to hay không; widget: vị trí theo từng màn hình (#20) |
 | Lịch nào đang hiện ở tab Lịch và màn Lịch | của máy | Menu `Hiện lịch`: Snow Rise, từng lịch Google đang đồng bộ, Việc đã hoàn thành. Dùng chung cho tab Lịch ở mọi màn và màn Lịch. Chỉ ảnh hưởng chỗ xem, agent vẫn tránh giờ bận; khác với lịch được chọn để đồng bộ ở GC-06 (#15) |
 | Kiểu xem của màn Lịch | của máy | Ngày, 5 ngày, Tuần hoặc Tháng; mở lại app vẫn giữ (#16). Mặc định Tuần là điểm suy ra, đã duyệt ở #51 (FR-BL-16) |
 | Ngăn nào của Lưu trữ đang thu gọn | của máy | Dùng chung cho màn Lưu trữ và tab Lưu trữ. Bộ lọc của Lưu trữ không lưu: mở lại app thì hết lọc (#13) |
@@ -213,19 +212,20 @@ Nguồn: [ADR-0001](../adr/0001-ban-1-0-local-kien-truc-san-sang-cloud.md), kế
 
 ## 4. Yêu cầu riêng cho Windows
 
-Nguồn: kết quả issue #4 (Tauri 2.13, plugin chính thức 2.x). Flow chi tiết sẽ ở [`features/windows.md`](features/windows.md) (chưa viết, #20).
+Nguồn: kết quả issue #4 (Tauri 2.13, plugin chính thức 2.x). Flow chi tiết sẽ ở [`features/windows.md`](features/windows.md) (chưa viết). Flow chốt ở #20.
 
 - **WIN-01 Một phiên bản app.** Mở app lần hai thì đưa cửa sổ đang có lên trước, không mở tiến trình mới (`single-instance`).
-- **WIN-02 Chạy nền.** Đóng cửa sổ thì ẩn xuống khay, app vẫn chạy. Thoát hẳn chỉ từ menu khay.
-- **WIN-03 Khay.** Icon khay có menu: mở app, Thêm việc nhanh (mở cửa sổ Thêm việc nhanh, #12), thoát.
-- **WIN-04 Tự khởi động.** Bật mặc định, tắt được trong Cài đặt. Người dùng tắt trong Windows Settings hay Task Manager thì Cài đặt phản ánh đúng.
+- **WIN-02 Chạy nền.** Đóng cửa sổ (×, Alt+F4) thì ẩn xuống khay, app vẫn chạy, không báo gì. Thoát hẳn chỉ từ menu khay, không hỏi (#20).
+- **WIN-03 Khay.** Bấm trái icon khay thì mở cửa sổ app. Menu chuột phải: Mở Snow Rise, Thêm việc nhanh (mở cửa sổ Thêm việc nhanh, #12), Thoát (#20).
+- **WIN-04 Tự khởi động.** Bật mặc định, tắt được trong Cài đặt. Tự chạy cùng Windows thì app chỉ nằm ở khay, không mở cửa sổ (#20). Người dùng tắt trong Windows Settings hay Task Manager thì Cài đặt phản ánh đúng.
 - **WIN-05 Phím tắt toàn cục.** Chạy khi app còn ở khay. Phím bị app khác chiếm thì báo và cho chọn phím khác. App thoát hẳn thì phím không còn tác dụng.
 - **WIN-06 Toast.** Toast chỉ gửi được khi app đang chạy, vì Windows không lên lịch toast cho app desktop và không đánh thức app đã tắt. Nút trên toast chỉ nhận bấm khi toast còn trên màn hình. Toast cần app đã cài đặt, không chạy từ bản build thô.
-- **WIN-07 Mica** (*Nên có*). Chỉ trên Windows 11. Windows tự về màu đặc khi cửa sổ mất focus, tắt hiệu ứng trong suốt hoặc bật tiết kiệm pin; giao diện phải đọc được ở cả hai trạng thái.
-- **WIN-08 Widget nổi.** Cửa sổ phụ không viền, luôn nằm trên, không hiện ở taskbar. Nền trong suốt chỉ dùng nếu prototype #20 ổn; không thì dùng nền đặc bo góc.
-- **WIN-09 Nhiều cửa sổ.** Mỗi cửa sổ (chính, widget, Thêm việc nhanh) thêm một renderer WebView2. Cửa sổ chỉ tạo khi cần.
+- **WIN-07 Mica** (bỏ, sau 1.0, #20). Chỉ trên Windows 11. Windows tự về màu đặc khi cửa sổ mất focus, tắt hiệu ứng trong suốt hoặc bật tiết kiệm pin; giao diện phải đọc được ở cả hai trạng thái.
+- **WIN-08 Widget nổi.** Cửa sổ phụ không viền, luôn nằm trên, không hiện ở taskbar. Nền đặc bo góc; không dùng nền trong suốt ở 1.0 (#20).
+- **WIN-09 Nhiều cửa sổ.** Mỗi cửa sổ (chính, widget, Thêm việc nhanh) thêm một renderer WebView2. Cửa sổ chỉ tạo khi cần; đã tạo thì đóng chỉ ẩn đi, giữ renderer cho lần sau (#20).
 - **WIN-10 Bí mật.** Token và khoá chỉ nằm trong Windows Credential Manager.
 - **WIN-11 Phiên bản Windows.** Bản 1.0 chính thức hỗ trợ Windows 11 x64. Windows 10 không được kiểm thử nhưng cũng không bị chặn cài. ARM64 là việc sau 1.0.
+- **WIN-12 Khung cửa sổ tự vẽ.** Cửa sổ app không có thanh tiêu đề của Windows; nút thu nhỏ, phóng to và đóng do app vẽ. Vẫn giữ các hành vi của Windows: kéo để di chuyển, bấm đúp để phóng to, kéo lên mép trên để phóng to, Snap Layouts khi rê lên nút phóng to, menu hệ thống khi bấm chuột phải (#20).
 
 ## 5. Yêu cầu phi chức năng
 

@@ -18,3 +18,5 @@ Agent không chỉ chạy khi người dùng bấm. Agent tự đặt **lịch c
 - Bỏ toast nhắc nhịp; #21 chỉ còn thông báo kết quả của lượt.
 
 Chốt 05/12/2026 (nguồn: issue #18, Q15–Q18, Q28, Q29, Q35, Q40, Q41).
+
+Ghi chú 05/12/2026: #21 không chỉ có thông báo kết quả của lượt. Nhóm Thông báo có sáu loại: Nhắc đầu ngày, Nhắc cuối ngày, Nhắc cuối tuần, Việc tới giờ, Sự kiện Google, Agent ([ADR-0028](0028-nhac-dau-ngay-cuoi-ngay-cuoi-tuan-tong-ket-bang-agent.md)). Lịch chạy vẫn đúng như trên; bật cùng giờ với một lời nhắc thì có hai thông báo.

@@ -14,3 +14,5 @@ Bản 1.0 không có Morning Rise, Snow Path hay Weekly Settle: không có nút 
 - Tool đánh dấu Keep và trường "thời điểm Keep" vẫn giữ, để agent không hỏi lại việc vừa Keep trong 4 tuần.
 
 Chốt 05/12/2026 (nguồn: issue #18, Q10, Q11). Thay phần "ba nhịp" của [ADR-0002](0002-nhip-chay-bang-agent-claude-code-cua-nguoi-dung.md).
+
+Ghi chú 05/12/2026: Nhắc đầu ngày, Nhắc cuối ngày, Nhắc cuối tuần quay lại ở 1.0 dưới dạng thông báo, không phải nhịp; bấm Nhắc cuối ngày hay cuối tuần thì agent tổng kết trong một cuộc mới ([ADR-0028](0028-nhac-dau-ngay-cuoi-ngay-cuoi-tuan-tong-ket-bang-agent.md), #21). Câu "toast nhắc nhịp" trong phần Hệ quả chỉ còn đúng theo nghĩa không có nhịp.

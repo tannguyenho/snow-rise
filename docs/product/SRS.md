@@ -145,7 +145,7 @@ Ba kiểu lưu theo CLD-02:
 | Timezone | của hồ sơ | Theo Windows, tự cập nhật; hiệu lực từ ngày làm việc kế tiếp |
 | Lịch làm việc | của hồ sơ | Ngày làm việc trong tuần và giờ làm (bắt đầu – kết thúc) từng ngày; mặc định Thứ Hai–Thứ Sáu. Onboarding hỏi một khoảng giờ làm áp cho mọi ngày (#16, #22) |
 | Giờ làm mặc định | của hồ sơ | Khoảng giờ nhập ở onboarding, chỉnh trong Cài đặt; dùng cho ngày chưa có giờ làm riêng, kể cả ngày ngoài lịch làm việc (#16). Không còn mốc đầu ngày (ADR-0017) |
-| Giờ và bật/tắt từng loại nhắc | của hồ sơ | #21 |
+| Giờ và bật/tắt từng loại nhắc | của hồ sơ | Cài đặt › Thông báo, mỗi loại một công tắc, mặc định bật (#21, [ADR-0028](../adr/0028-nhac-dau-ngay-cuoi-ngay-cuoi-tuan-tong-ket-bang-agent.md)). Nhắc đầu ngày: lúc bắt đầu giờ làm, trước 15 phút, 30 phút hay 1 giờ, mặc định trước 15 phút. Nhắc cuối ngày: tương tự với giờ kết thúc, mặc định trước 15 phút. Nhắc cuối tuần: Thứ Sáu, Thứ Bảy hay Chủ Nhật và một giờ (bước 15 phút), mặc định Chủ Nhật 20:00. Việc tới giờ và Sự kiện Google: đúng giờ, trước 5, 10, 15, 30 phút hay 1 giờ, mặc định trước 15 phút. Agent: chỉ công tắc. Tắt thì giữ giá trị đã chọn |
 | Phím tắt toàn cục | của máy | Phím mở cửa sổ Thêm việc nhanh, mặc định Ctrl+Alt+N (#12); phím bật/dừng timer (*Nên có*), mặc định Ctrl+Alt+Space. Đổi ở Cài đặt › Windows, hai phím không trùng nhau (#20) |
 | Tự khởi động | của máy | Mặc định bật, đăng ký với Windows ngay lần chạy đầu; Cài đặt › Windows đọc trạng thái thật của Windows (WIN-04, #20) |
 | Vị trí cửa sổ, widget; thanh điều hướng trái và thanh bên mở hay thu | của máy | Mỗi thanh một trạng thái (#15). Cửa sổ app: vị trí, kích thước, phóng to hay không; widget: vị trí theo từng màn hình (#20) |
@@ -219,7 +219,7 @@ Nguồn: kết quả issue #4 (Tauri 2.13, plugin chính thức 2.x). Flow chi t
 - **WIN-03 Khay.** Bấm trái icon khay thì mở cửa sổ app. Menu chuột phải: Mở Snow Rise, Thêm việc nhanh (mở cửa sổ Thêm việc nhanh, #12), Thoát (#20).
 - **WIN-04 Tự khởi động.** Bật mặc định, tắt được trong Cài đặt. Tự chạy cùng Windows thì app chỉ nằm ở khay, không mở cửa sổ (#20). Người dùng tắt trong Windows Settings hay Task Manager thì Cài đặt phản ánh đúng.
 - **WIN-05 Phím tắt toàn cục.** Chạy khi app còn ở khay. Phím bị app khác chiếm thì báo và cho chọn phím khác. App thoát hẳn thì phím không còn tác dụng.
-- **WIN-06 Toast.** Toast chỉ gửi được khi app đang chạy, vì Windows không lên lịch toast cho app desktop và không đánh thức app đã tắt. Nút trên toast chỉ nhận bấm khi toast còn trên màn hình. Toast cần app đã cài đặt, không chạy từ bản build thô.
+- **WIN-06 Toast.** Toast chỉ gửi được khi app đang chạy, vì Windows không lên lịch toast cho app desktop và không đánh thức app đã tắt. Nút trên toast chỉ nhận bấm khi toast còn trên màn hình. Toast cần app đã cài đặt, không chạy từ bản build thô. Vì vậy mọi lời nhắc lỡ giờ (app thoát hẳn, máy ngủ, máy tắt) đều bỏ, không nhắc bù; bấm thông báo đã vào Trung tâm thông báo thì không có tác dụng, app không báo lỗi. Prototype kỹ thuật ở milestone code kiểm thêm hạn hết (expiration) để thông báo tự mất khi timebox hay sự kiện đã bắt đầu (#21).
 - **WIN-07 Mica** (bỏ, sau 1.0, #20). Chỉ trên Windows 11. Windows tự về màu đặc khi cửa sổ mất focus, tắt hiệu ứng trong suốt hoặc bật tiết kiệm pin; giao diện phải đọc được ở cả hai trạng thái.
 - **WIN-08 Widget nổi.** Cửa sổ phụ không viền, luôn nằm trên, không hiện ở taskbar. Nền đặc bo góc; không dùng nền trong suốt ở 1.0 (#20).
 - **WIN-09 Nhiều cửa sổ.** Mỗi cửa sổ (chính, widget, Thêm việc nhanh) thêm một renderer WebView2. Cửa sổ chỉ tạo khi cần; đã tạo thì đóng chỉ ẩn đi, giữ renderer cho lần sau (#20).
@@ -278,7 +278,7 @@ App cũng tự sao lưu hằng ngày vào thư mục người dùng chọn và g
 ### 5.5 Quyền riêng tư
 
 - **PRIV-01** App không gửi dữ liệu sử dụng ra khỏi máy, không có telemetry. Muốn thêm thì phải mở lại ADR-0001.
-- **PRIV-02** Dữ liệu chỉ rời máy qua hai đường người dùng chủ động bật: Google Calendar (sau khi kết nối) và agent (khi người dùng chat với agent, hoặc khi một lịch chạy đang bật tới giờ; Claude Code của người dùng gửi nội dung lên Anthropic theo điều khoản của họ, ADR-0026). Thay "mỗi lần người dùng bấm chạy" (#18).
+- **PRIV-02** Dữ liệu chỉ rời máy qua hai đường người dùng chủ động bật: Google Calendar (sau khi kết nối) và agent (khi người dùng chat với agent, kể cả khi bấm Nhắc cuối ngày hay Nhắc cuối tuần để app gửi lời nhắn tổng kết (ADR-0028), hoặc khi một lịch chạy đang bật tới giờ; Claude Code của người dùng gửi nội dung lên Anthropic theo điều khoản của họ, ADR-0026). Thay "mỗi lần người dùng bấm chạy" (#18).
 
 ### 5.6 Khả năng kiểm thử
 
@@ -385,3 +385,4 @@ Nguồn: kết quả issue #11 và #19, [ADR-0003](../adr/0003-ket-noi-google-ca
 | Quy ước mã, kiểu lưu hạn chót, tuần, phân loại cài đặt, Windows, NFR | #9 |
 | Mã test case, khả năng kiểm thử | #10 |
 | Cách đo hiệu năng, log thời gian (TEST-04) | #29 |
+| Loại nhắc, giờ nhắc, giới hạn toast | #21, ADR-0028 |

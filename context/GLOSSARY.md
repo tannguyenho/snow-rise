@@ -212,6 +212,32 @@ _Avoid_: thu nhỏ (thu nhỏ là nút –, cửa sổ vẫn có nút trên task
 Tắt tiến trình app, chỉ làm được từ mục Thoát ở menu khay, không hỏi lại. Sau khi thoát hẳn, phím tắt toàn cục, toast và lịch chạy không còn tác dụng (chốt 05/12/2026, #20).
 _Avoid_: đóng app (đóng là ẩn xuống khay)
 
+## Thông báo
+
+**Thông báo Windows**:
+Thông báo của hệ thống hiện ở góc màn hình rồi vào Trung tâm thông báo; app dùng nó khi cửa sổ app không có focus. Chỉ gửi được khi app đang chạy, và chỉ nhận bấm khi còn trên màn hình (chốt 05/12/2026, #21).
+_Avoid_: notification, push
+
+**Toast**:
+Ô báo ngắn hiện trong cửa sổ app khoảng 6 giây, dùng thay thông báo Windows khi người dùng đang ở trong app (chốt 05/12/2026, #21).
+_Avoid_: thông báo (khi nói về ô báo trong app), snackbar
+
+**Việc tới giờ**:
+Loại nhắc trước giờ bắt đầu của một timebox đã đặt, cho việc chưa xong. Không nhắc timebox tạm, không nhắc khi đang có timer chạy (chốt 05/12/2026, #21).
+_Avoid_: nhắc hạn chót, nhắc việc (khi nói chung chung)
+
+**Nhắc đầu ngày**:
+Lời nhắc bắt đầu ngày, trước giờ bắt đầu của giờ làm, vào mỗi ngày làm việc (chốt 05/12/2026, #21).
+_Avoid_: Morning Rise, nhắc nhịp
+
+**Nhắc cuối ngày**:
+Lời nhắc tổng kết ngày, trước giờ kết thúc của giờ làm; chỉ nhắc khi hôm đó có dữ liệu để tổng kết. Bấm vào thì agent tổng kết cùng người dùng (chốt 05/12/2026, #21).
+_Avoid_: Snow Path, nhắc nhịp
+
+**Nhắc cuối tuần**:
+Lời nhắc tổng kết tuần vừa rồi rồi lên kế hoạch tuần mới, vào Thứ Sáu, Thứ Bảy hoặc Chủ Nhật; chỉ nhắc khi tuần đó có dữ liệu để tổng kết (chốt 05/12/2026, #21).
+_Avoid_: Weekly Settle, nhắc nhịp
+
 ## AI
 
 **Trợ lý AI**:
@@ -266,7 +292,7 @@ Cách mở màn Tập trung cũ, bỏ ngày 04/12/2026 (#17). Xem **Tập trung 
 Bỏ ngày 05/12/2026 (#17). Widget nổi tự hiện khi có timer chạy mà cửa sổ app mất focus, ở bất kỳ màn nào (FR-TT-27).
 
 **Nhịp**:
-Khoảnh khắc có dẫn dắt (Morning Rise, Snow Path, Weekly Settle), bỏ khỏi bản 1.0 ngày 05/12/2026 (#18, [ADR-0023](../docs/adr/0023-bo-ba-nhip-o-1-0-agent-la-khung-tro-chuyen.md)); là ý tưởng sau 1.0. Tab Agent là khung trò chuyện tự do; agent giúp lập kế hoạch ngày, dời việc, dọn Drift, tổng kết tuần khi người dùng nhờ hoặc khi tới một **Lịch chạy** (FR-AG-06, FR-AG-49). Dấu mỗi phút của timer gọi là mốc "còn chạy" (FR-TT-19).
+Khoảnh khắc có dẫn dắt (Morning Rise, Snow Path, Weekly Settle), bỏ khỏi bản 1.0 ngày 05/12/2026 (#18, [ADR-0023](../docs/adr/0023-bo-ba-nhip-o-1-0-agent-la-khung-tro-chuyen.md)); là ý tưởng sau 1.0. Tab Agent là khung trò chuyện tự do; agent giúp lập kế hoạch ngày, dời việc, dọn Drift, tổng kết tuần khi người dùng nhờ hoặc khi tới một **Lịch chạy** (FR-AG-06, FR-AG-49). **Nhắc đầu ngày**, **Nhắc cuối ngày**, **Nhắc cuối tuần** chỉ là thông báo, không phải nhịp: không có bước, không có thẻ (#21). Dấu mỗi phút của timer gọi là mốc "còn chạy" (FR-TT-19).
 
 **Morning Rise**:
 Nhịp lập kế hoạch đầu ngày, bỏ ở 1.0 (#18, ADR-0023). Xem **Nhịp**.

@@ -3,7 +3,7 @@
 > **Every morning, a fresh start.**
 > Ứng dụng lập kế hoạch ngày và tuần giúp người bận rộn chậm lại, lên kế hoạch bình tĩnh và giữ cân bằng giữa công việc với cuộc sống.
 
-Cập nhật: 05/12/2026 (#20) · Trạng thái: concept và prototype, chưa phát triển
+Cập nhật: 05/12/2026 (#21) · Trạng thái: concept và prototype, chưa phát triển
 
 ---
 
@@ -53,7 +53,7 @@ Cập nhật: 05/12/2026 (#20) · Trạng thái: concept và prototype, chưa ph
 
 Mỗi ngày là một cánh đồng tuyết mới. Người dùng chỉ bước những bước vừa sức trong hôm đó. Cuối ngày, tuyết mới phủ lên con đường đã đi, nên ngày mai lại bắt đầu từ đầu, không mang theo cảm giác nợ nần.
 
-Concept chạy qua các khoảnh khắc của ngày và tuần. **Bản 1.0 bỏ ba nhịp** ở mục 4.1, 4.3, 4.4 (ADR-0023, #18): tab Agent là khung trò chuyện tự do, agent giúp lập kế hoạch ngày, dời việc chưa xong, dọn Drift và tổng kết tuần khi người dùng nhờ hoặc khi tới lịch chạy. Các mục 4.1, 4.3, 4.4 dưới đây giữ làm ý tưởng cho bản sau; riêng Drift, Keep / Let go và mục tiêu vẫn có ở 1.0.
+Concept chạy qua các khoảnh khắc của ngày và tuần. **Bản 1.0 bỏ ba nhịp** ở mục 4.1, 4.3, 4.4 (ADR-0023, #18): tab Agent là khung trò chuyện tự do, agent giúp lập kế hoạch ngày, dời việc chưa xong, dọn Drift và tổng kết tuần khi người dùng nhờ hoặc khi tới lịch chạy. Các mục 4.1, 4.3, 4.4 dưới đây giữ làm ý tưởng cho bản sau; riêng Drift, Keep / Let go và mục tiêu vẫn có ở 1.0. Đầu ngày, cuối ngày, cuối tuần vẫn có lời nhắc: **Nhắc đầu ngày** gọi người dùng bắt đầu ngày; **Nhắc cuối ngày** và **Nhắc cuối tuần** mời tổng kết, bấm vào thì agent tổng kết cùng người dùng ([ADR-0028](../docs/adr/0028-nhac-dau-ngay-cuoi-ngay-cuoi-tuan-tong-ket-bang-agent.md), #21).
 
 ### 4.1 (Bỏ ở 1.0) Morning Rise — "Catch the snow" (đầu ngày)
 - Agent cùng người dùng xem các mục tiêu đang theo đuổi.

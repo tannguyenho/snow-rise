@@ -215,9 +215,17 @@ Flow chốt ở #17; flow chi tiết, FR và test case: [`features/tap-trung.md`
 
 **10. Thông báo** ([`features/thong-bao.md`](features/thong-bao.md))
 
-- Nhắc khi tới giờ của việc, nhắc trước sự kiện Google Calendar, báo kết quả lượt của agent (xong hoặc cần trả lời). Không còn toast nhắc nhịp: bỏ cùng các nhịp (#18).
-- Mỗi loại bật/tắt và chỉnh được trong cài đặt.
-- Bấm thông báo của agent thì mở tab Agent ở đúng cuộc đó.
+- Sáu loại (#21): **Nhắc đầu ngày**, **Nhắc cuối ngày**, **Nhắc cuối tuần**, **Việc tới giờ**, **Sự kiện Google**, **Agent** (kết quả lượt). Ba lời nhắc ngày và tuần chỉ là thông báo, bản 1.0 vẫn bỏ nhịp ([ADR-0028](../adr/0028-nhac-dau-ngay-cuoi-ngay-cuoi-tuan-tong-ket-bang-agent.md)). Không nhắc hạn chót.
+- **Báo ở đâu:** cửa sổ app không có focus thì thông báo Windows; đang ở trong app thì toast 6 giây. Thông báo Windows dùng âm của Windows, toast im lặng; Không làm phiền của Windows do Windows xử lý. Bấm ở Trung tâm thông báo không có tác dụng (WIN-06).
+- **Nhắc đầu ngày:** mỗi ngày làm việc, trước giờ bắt đầu của giờ làm; "Bạn đã sẵn sàng? / Bắt đầu ngày mới nào!". Bấm thì mở Hôm nay.
+- **Nhắc cuối ngày:** ngày làm việc, trước giờ kết thúc của giờ làm, chỉ khi hôm đó có bản ghi thời gian, việc xếp hôm nay hay việc xong hôm nay; "Tổng kết ngày thôi! / Xem hôm nay của bạn thế nào?".
+- **Nhắc cuối tuần:** Thứ Sáu, Thứ Bảy hoặc Chủ Nhật, chỉ khi tuần ISO đó có dữ liệu như trên; "Tổng kết tuần vừa rồi của bạn đã sẵn sàng!" kèm khoảng của tuần.
+- **Bấm Nhắc cuối ngày hay cuối tuần:** tab Agent mở một cuộc mới và app tự gửi lời nhắn nhờ tổng kết (cuối tuần: tổng kết rồi lên kế hoạch tuần tới). Không có Claude Code thì mở Hôm nay (cuối ngày) hoặc màn Lịch, kiểu xem Tuần, ở tuần vừa rồi (cuối tuần).
+- **Việc tới giờ:** trước giờ bắt đầu của timebox đã đặt, việc chưa xong; không nhắc timebox tạm. Nút **Bắt đầu** chạy timer; bấm thân mở Hôm nay kèm popup việc.
+- **Sự kiện Google:** trước giờ bắt đầu của sự kiện có giờ, đọc từ bản sao nên chạy cả khi offline; không nhắc sự kiện cả ngày, nơi làm việc, đã từ chối, thuộc lịch đang ẩn. Bấm thì mở Hôm nay.
+- **Khi đang có timer chạy:** không nhắc Việc tới giờ (kể cả khi việc đang làm đã lố giờ); ba lời nhắc ngày và tuần lùi tới lúc timer dừng, nếu vẫn trong ngày; Sự kiện Google và Agent vẫn báo.
+- Không nhắc bù: lúc tới giờ mà app đã thoát hẳn hay máy ngủ thì bỏ. Mỗi cái một thông báo, không gộp.
+- **Cài đặt › Thông báo:** mỗi loại một công tắc, mặc định bật; Nhắc đầu ngày và cuối ngày chọn Lúc bắt đầu (kết thúc) giờ làm, Trước 15 phút, 30 phút, 1 giờ, mặc định Trước 15 phút; Nhắc cuối tuần chọn thứ và giờ, mặc định Chủ Nhật 20:00; Việc tới giờ và Sự kiện Google chọn Đúng giờ, Trước 5, 10, 15, 30 phút, 1 giờ, mặc định Trước 15 phút.
 
 **11. Cài đặt và onboarding** ([`features/cai-dat-va-onboarding.md`](features/cai-dat-va-onboarding.md))
 
@@ -288,6 +296,9 @@ Flow chốt ở #17; flow chi tiết, FR và test case: [`features/tap-trung.md`
 | Mở app bằng tay những lần sau (Start, shortcut, mở lần hai), hay bấm icon khay khi cửa sổ đang ẩn | Hôm nay. Bấm icon khay khi cửa sổ đang hiện thì chỉ đưa lên trước, giữ màn đang xem (#20) |
 | Windows khởi động, app tự chạy | Chỉ icon khay, không mở cửa sổ (#20) |
 | Bấm thông báo của agent (lượt xong hoặc cần trả lời) | Hôm nay, tab Agent mở đúng cuộc đó |
+| Bấm Nhắc đầu ngày, Sự kiện Google | Hôm nay (#21) |
+| Bấm Việc tới giờ | Hôm nay, popup chi tiết việc mở sẵn; nút Bắt đầu chỉ chạy timer, không mở cửa sổ app (#21) |
+| Bấm Nhắc cuối ngày, Nhắc cuối tuần | Hôm nay, tab Agent ở một cuộc mới, lời nhắn tổng kết đã gửi. Không có Claude Code: Hôm nay (cuối ngày) hoặc màn Lịch, kiểu xem Tuần, ở tuần vừa rồi (cuối tuần) (#21) |
 | Phím tắt toàn cục thêm việc nhanh, hoặc mục Thêm việc nhanh ở menu khay | Cửa sổ Thêm việc nhanh, không mở cửa sổ app |
 | Rời cửa sổ app khi timer đang chạy | Widget nổi |
 
@@ -313,7 +324,7 @@ Dialog xác nhận, menu và toast không liệt kê ở đây; chúng nằm tro
 | Lưu trữ | Giữ và sắp việc chưa xếp ngày (Drift) | Sáu ngăn (Nháp, 1–2 tuần tới, Tháng tới, Quý tới, Năm tới, Một ngày nào đó) luôn hiện đủ, thu gọn được; nút "+ Thêm việc" ở đầu màn và nút + của từng ngăn; lọc channel và Priority; kéo đổi chỗ và đổi ngăn; thanh bên. Không có số đếm | Có việc; Drift trống; ngăn trống; đang lọc (nút bộ lọc thành `#personal +2 ×`, #16); lọc không ra việc nào. Chi tiết: #13 | **Vào:** thanh trái, Ctrl+5. **Ra:** các mục của thanh trái, popup thêm việc, chi tiết việc; kéo việc vào tab Hôm nay hoặc Lịch |
 | Tập trung | Làm một việc duy nhất | Trong cửa sổ app, thanh trái thu gọn (icon ở header mở lại), không có thanh bên. Hàng việc: ô xong, tiêu đề, Thực tế (dropdown, số nhảy giây khi đang chạy), Kế hoạch (dropdown), ▶ / ⏸, Nghỉ 5 phút; subtask (ô xong, tiêu đề, Thực tế, Kế hoạch, ▶ khi hover, kéo đổi chỗ, thêm tại chỗ); ghi chú sửa tại chỗ. Mép phải: lịch của hôm nay (timebox và việc, không đổi ngày) trượt ra khi rê chuột hoặc phím H. Chi tiết: [`features/tap-trung.md`](features/tap-trung.md) | Đang chạy timer; chưa chạy; đang hiện một việc trong khi timer của việc khác chạy; đang nghỉ; hết việc chưa xong (một dòng "🎉 Hoàn thành mọi công việc") | **Vào:** mục Tập trung trên thanh trái hoặc Ctrl+4 (có timer thì hiện việc đó, không thì việc chưa xong đầu tiên của hôm nay, chưa chạy); ▶ hoặc F trên dòng việc, ▶ trên subtask hay Bắt đầu trong Chi tiết việc (chạy timer); bấm widget nổi. **Ra:** Esc về màn trước, hiện lại như lúc rời; Ctrl+1/2/3/5; timer vẫn chạy |
 | Thùng rác | Khôi phục việc đã xoá | Việc ở trạng thái Đã xoá trong 30 ngày, mới xoá ở trên. Mỗi dòng: tiêu đề, channel, ngày xoá, "còn n ngày", nút Khôi phục. Không có xoá vĩnh viễn | Có việc; trống | **Vào:** cuối thanh trái. **Ra:** các mục của thanh trái; bấm một việc thì mở popup chi tiết việc chỉ đọc |
-| Cài đặt | Chỉnh app | Mục **Lịch** (#19): phần lịch làm việc (ngày làm việc, giờ làm từng ngày, giờ làm mặc định, #16) ở trên, phần kết nối Google ở dưới (chưa kết nối: nút "Kết nối Google Calendar"; đang chờ trình duyệt: "Đang chờ trình duyệt…" và Huỷ; đã kết nối: tên tài khoản, "Ngắt kết nối", "Đồng bộ ngay", danh sách lịch có ô chọn; lỗi kết nối: "Kết nối lại"; GC-02, GC-05, GC-06, GC-14); giao diện, thông báo, Channel (thêm, đổi tên, đổi màu từ bảng 12 màu, kéo sắp thứ tự, xoá kèm chọn channel nhận việc; chỉ còn một channel thì không xoá được; #15), Agent (dò và kết nối Claude Code, nút "Kiểm tra lại"), dữ liệu (xuất, nhập, sao lưu), Windows (tự khởi động, phím Thêm việc nhanh, phím bật/dừng timer; phím bị chiếm hay trùng thì dòng đỏ dưới ô, #20) | Chờ #22 | **Vào:** cuối thanh trái; mục "Quản lý channel" ở dropdown channel mở thẳng mục Channel; `Quản lý lịch…` hoặc `Kết nối Google Calendar…` ở dòng cuối menu `Hiện lịch` (header tab Lịch và màn Lịch) mở thẳng phần kết nối của mục Lịch (#15, #19). **Ra:** các mục của thanh trái |
+| Cài đặt | Chỉnh app | Mục **Lịch** (#19): phần lịch làm việc (ngày làm việc, giờ làm từng ngày, giờ làm mặc định, #16) ở trên, phần kết nối Google ở dưới (chưa kết nối: nút "Kết nối Google Calendar"; đang chờ trình duyệt: "Đang chờ trình duyệt…" và Huỷ; đã kết nối: tên tài khoản, "Ngắt kết nối", "Đồng bộ ngay", danh sách lịch có ô chọn; lỗi kết nối: "Kết nối lại"; GC-02, GC-05, GC-06, GC-14); giao diện, Thông báo (sáu dòng chia hai nhóm: Nhắc đầu ngày, Nhắc cuối ngày, Nhắc cuối tuần · Việc tới giờ, Sự kiện Google, Agent; mỗi dòng một công tắc kèm ô chọn giờ, tắt thì ô disable mà giữ giá trị; không có "Tắt tất cả", #21), Channel (thêm, đổi tên, đổi màu từ bảng 12 màu, kéo sắp thứ tự, xoá kèm chọn channel nhận việc; chỉ còn một channel thì không xoá được; #15), Agent (dò và kết nối Claude Code, nút "Kiểm tra lại"), dữ liệu (xuất, nhập, sao lưu), Windows (tự khởi động, phím Thêm việc nhanh, phím bật/dừng timer; phím bị chiếm hay trùng thì dòng đỏ dưới ô, #20) | Chờ #22 | **Vào:** cuối thanh trái; mục "Quản lý channel" ở dropdown channel mở thẳng mục Channel; `Quản lý lịch…` hoặc `Kết nối Google Calendar…` ở dòng cuối menu `Hiện lịch` (header tab Lịch và màn Lịch) mở thẳng phần kết nối của mục Lịch (#15, #19). **Ra:** các mục của thanh trái |
 
 ### 6.2 Tab thanh bên
 
@@ -356,6 +367,7 @@ Chỉ liệt kê, không có flow, FR hay test case ở bản 1.0.
 - **Kết nối ngoài:** Outlook; tích hợp Gmail, Jira, Notion, Slack, Teams; chia sẻ và recap qua email.
 - **Google Calendar:** nhiều tài khoản Google; chọn lịch đích để ghi timebox, kể cả lịch chính; kéo sự kiện thành việc (timebox liên kết sự kiện); xác minh app với Google, bắt buộc trước khi vượt 100 người dùng (cần trang chủ và chính sách quyền riêng tư trên domain đã xác minh, giải trình scope, video demo).
 - **Windows:** hiệu ứng Mica (#20).
+- **Tổng kết và thông báo:** màn Tổng kết ngày, ưu tiên cho bản kế tiếp; agent đặt chữ thông báo thay chữ mặc định (#21).
 - **Tài khoản và ngôn ngữ:** tài khoản, đồng bộ cloud, thanh toán, giao diện tiếng Anh, mobile.
 
 ### Đã bỏ, không làm ở bản nào

@@ -1,6 +1,6 @@
 # Test case nhóm Agent
 
-Cập nhật: 05/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#62); thêm TC-AG-54 theo #20 (#68)
+Cập nhật: 05/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#62); thêm TC-AG-54 theo #20 (#68); sửa TC-AG-07, 08, 52 theo #21 (#72)
 
 Test case cho [`features/agent.md`](../features/agent.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Nguồn quyết định: #18, [ADR-0023](../../adr/0023-bo-ba-nhip-o-1-0-agent-la-khung-tro-chuyen.md), [ADR-0024](../../adr/0024-moi-truong-agent-chi-mcp-snow-rise.md), [ADR-0025](../../adr/0025-agent-ghi-thang-hoan-tac-bang-khoi-da-thay-doi.md), [ADR-0026](../../adr/0026-lich-chay-va-ghi-nho-cua-agent.md).
 
@@ -131,7 +131,7 @@ Ghi chú: Thủ công vì cần Claude Code thật. Không bước nào đọc c
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Gửi một tin | Harness agent giả nhận có G1 và G2 đầy đủ, thời điểm 08/12/2026 09:00, timezone `Asia/Ho_Chi_Minh`, giờ làm 09:00–18:00, và các phần hướng dẫn: dùng tool, giới hạn cứng, lập kế hoạch ngày, dời việc, dọn Drift, tổng kết tuần, hỏi lại, lịch chạy, ghi nhớ |
+| 1 | Gửi một tin | Harness agent giả nhận có G1 và G2 đầy đủ, thời điểm 08/12/2026 09:00, timezone `Asia/Ho_Chi_Minh`, giờ làm 09:00–18:00, và các phần hướng dẫn: dùng tool, giới hạn cứng, lập kế hoạch ngày, dời việc, dọn Drift, tổng kết tuần, tổng kết ngày, hỏi lại, lịch chạy, ghi nhớ |
 | 2 | Xoá G2 trong mục Ghi nhớ, gửi tin nữa | Harness có G1, không có G2 |
 | 3 | Đồng hồ tới 09:30 | Lượt theo lịch chạy; harness có tên "Kế hoạch sáng" và lời nhắn của L |
 
@@ -141,7 +141,7 @@ Ghi chú: chỉ kiểm app có đưa các phần đó vào lượt, không kiể
 
 | | |
 |---|---|
-| Truy về | FR-AG-07, PRIV-02 |
+| Truy về | FR-AG-07, PRIV-02, FR-TB-15 |
 | Dạng | Chính |
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
@@ -153,6 +153,8 @@ Ghi chú: chỉ kiểm app có đưa các phần đó vào lượt, không kiể
 | 2 | Đồng hồ tới 11:00 | Đúng một lần gọi, của L |
 | 3 | Bật công tắc tắt mọi lịch chạy. Đồng hồ tới 11:00 ngày hôm sau | Không có lần gọi nào |
 | 4 | Bấm câu gợi ý "Dọn Drift" ở một cuộc trống | Một lần gọi |
+| 5 | Tạo một việc xếp hôm nay. Đồng hồ tới 17:46 (toast Nhắc cuối ngày hiện lúc 17:45 rồi tự ẩn, không bấm) | Không có lần gọi nào |
+| 6 | Tạo một việc xếp ngày mai. Đồng hồ tới 17:45 ngày mai, bấm toast Nhắc cuối ngày | Một lần gọi, tin đầu là lời nhắn tổng kết ngày (FR-TB-15) |
 
 ## 3. Tab Agent
 
@@ -991,7 +993,7 @@ Ghi chú: Thủ công vì cần khoá màn hình và ngủ máy thật. Bước 
 
 | | |
 |---|---|
-| Truy về | FR-AG-52, FR-AG-53 |
+| Truy về | FR-AG-52, FR-AG-53, FR-TB-36 |
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
@@ -1006,7 +1008,7 @@ Ghi chú: Thủ công vì cần khoá màn hình và ngủ máy thật. Bước 
 | 4 | Ở C1 gửi tin (lượt e), chuyển sang màn Tập trung | Toast "Agent đã xong · 4 thay đổi". Bấm toast thì sang Hôm nay, tab Agent mở C1 |
 | 5 | Ở C1 gửi tin (lượt c), sang màn Bảng, đóng tab Agent (mở tab Lịch) | Toast "Agent đã xong". Bấm toast thì tab Agent của màn Bảng mở C1 |
 | 6 | Ở C1 gửi tin (lượt d), mở C2 | Không có toast |
-| 7 | Tắt loại thông báo của agent ở Cài đặt › Thông báo. Ở C1 gửi tin (lượt c), mở C2 | Không có toast |
+| 7 | Tắt công tắc Agent ở Cài đặt › Thông báo. Ở C1 gửi tin (lượt c), mở C2 | Không có toast |
 
 Ghi chú: bước 4, 5 theo điểm 42; bước 6 theo điểm 43.
 
@@ -1109,6 +1111,8 @@ Ghi chú: Thủ công vì thông báo Windows cần Windows thật. Bước 3 kh
 | FR-AG-52 | TC-AG-52, TC-AG-53, TC-AG-50 |
 | FR-AG-53 | TC-AG-52, TC-AG-53 |
 | FR-AG-54 | TC-AG-54 |
+| FR-TB-15 | TC-AG-08 |
+| FR-TB-36 | TC-AG-52 |
 | FR-VIEC-52 | TC-AG-41 |
 | FR-VIEC-56 | TC-AG-33 |
 | PRIV-02 | TC-AG-08 |

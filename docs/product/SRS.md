@@ -313,7 +313,7 @@ Nguồn: kết quả issue #11 và #19, [ADR-0003](../adr/0003-ket-noi-google-ca
   - Không dùng chế độ Testing, vì ở chế độ đó refresh token hết hạn sau 7 ngày.
   - Xác minh với Google là việc sau 1.0, làm trước khi số người dùng chạm giới hạn.
 - **GC-05 Token chết.** Google từ chối refresh token (`invalid_grant`) khi người dùng thu hồi quyền, khi token 6 tháng không dùng, hoặc khi một tài khoản có quá 100 token cho cùng một client. Lúc đó kết nối chuyển sang "lỗi kết nối" và app ngừng kéo, ngừng đẩy cho tới khi người dùng kết nối lại. Dữ liệu của hồ sơ không bị ảnh hưởng. Lỗi thiếu quyền (403 do quyền bị thu hồi) và kết nối thiếu scope (GC-02) cũng là lỗi kết nối (#19):
-  - Mục Lịch trong Cài đặt hiện "Lỗi kết nối" và nút "Kết nối lại" thay chỗ "Đồng bộ ngay". Màn Lịch và tab Lịch có một dòng báo ở đầu lịch, cùng kiểu dòng báo của GC-08, kèm nút "Kết nối lại"; thiếu scope thì câu là "Thiếu quyền truy cập lịch". Không có thông báo Windows, không có toast.
+  - Mục Lịch trong Cài đặt hiện "Lỗi kết nối" và nút "Kết nối lại" thay chỗ "Đồng bộ ngay". Màn Lịch và tab Lịch có một dòng báo ở đầu lịch, cùng kiểu dòng báo của GC-08, kèm nút "Kết nối lại"; thiếu scope thì câu là "Thiếu quyền truy cập lịch". Không có thông báo Windows hay toast về lỗi; lời nhắc Sự kiện Google vẫn có vì đọc bản sao (#21).
   - Bản sao sự kiện ngoài vẫn hiện, agent vẫn tránh giờ bận theo bản sao đó. Timebox đổi trong lúc này mang cờ "cần đẩy".
   - Google trả 5xx, hết hạn mức (429) hay mạng đứt giữa lượt thì không phải lỗi kết nối: xử lý như offline, bỏ qua lượt, không báo; phần chưa đẩy được giữ cờ "cần đẩy".
 - **GC-06 Chọn lịch.**

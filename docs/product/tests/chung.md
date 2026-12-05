@@ -250,18 +250,19 @@ Ghi chú: chỉ kiểm sơ bộ. Bản 1.0 chưa kiểm trọn flow với Narrat
 
 | | |
 |---|---|
-| Truy về | WIN-06. FR: chờ #21 |
+| Truy về | WIN-06, FR-TB-05, FR-TB-06, FR-TB-20 |
 | Dạng | Biên |
 | Ưu tiên | P2 |
 | Cách chạy | Thủ công |
-| Tiền điều kiện | MAU-TUAN. Nhắc cuối ngày đang bật, giờ nhắc cách hiện tại 2 phút. Đồng hồ thật |
+| Tiền điều kiện | MAU-TUAN. Việc tới giờ đặt Đúng giờ. Đồng hồ thật. Gọi H là giờ lúc bắt đầu test |
+| Dữ liệu | Ba việc xếp hôm nay, Kế hoạch 30 phút, timebox đặt lúc H: A bắt đầu H+3 phút, B bắt đầu H+6 phút, C bắt đầu H+9 phút |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Đóng cửa sổ xuống khay, chờ tới giờ nhắc | Toast hiện |
-| 2 | Bấm nút trên toast khi toast còn trên màn hình | Hành động của nút chạy (nội dung chờ #21) |
-| 3 | Lần nhắc sau, để toast tự trôi vào Trung tâm thông báo rồi bấm nút ở đó | Không có tác dụng, app không báo lỗi (cách xử lý chờ #21) |
-| 4 | Thoát hẳn app trước giờ nhắc kế tiếp | Tới giờ không có toast |
+| 1 | Đóng cửa sổ xuống khay, chờ tới giờ của A | Thông báo Windows của A, có nút Bắt đầu |
+| 2 | Bấm Bắt đầu khi thông báo còn trên màn hình | Timer chạy cho A; cửa sổ app không hiện; widget hiện (FR-TB-20) |
+| 3 | Bấm ⏸ trên widget. Tới giờ của B, để thông báo tự trôi vào Trung tâm thông báo rồi bấm Bắt đầu ở đó | Không có tác dụng: không có timer chạy, cửa sổ app không hiện, app không báo lỗi (FR-TB-06) |
+| 4 | Thoát hẳn app trước giờ của C. Mở lại app sau giờ đó | Tới giờ của C không có thông báo; mở lại cũng không có (FR-TB-05) |
 
 #### TC-SRS-15 · (bỏ) Mica ở các trạng thái của Windows
 

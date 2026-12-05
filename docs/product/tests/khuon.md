@@ -1,6 +1,6 @@
 # Khuôn test case
 
-Cập nhật: 05/12/2026 · Trạng thái: bản nháp, chờ duyệt (#10), sửa theo #15, #16 (#51), #18 (#62), #20 (#68)
+Cập nhật: 05/12/2026 · Trạng thái: bản nháp, chờ duyệt (#10), sửa theo #15, #16 (#51), #18 (#62), #20 (#68), #21 (#72)
 
 File này quy định cách viết test case cho Snow Rise 1.0. Mọi file trong `tests/` theo khuôn này. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md), mã yêu cầu theo [SRS mục 1.2](../SRS.md#12-quy-ước-mã).
 
@@ -83,7 +83,7 @@ Test case không ghi gì thì hiểu theo bảng này.
 | Giao diện | Sáng, thu phóng 100% |
 | Claude Code | Chưa kết nối; tab Agent ẩn |
 | Google Calendar | Chưa kết nối |
-| Nhắc | Theo mặc định của #21 |
+| Nhắc | Theo mặc định của Cài đặt › Thông báo ([`thong-bao.md`](../features/thong-bao.md) FR-TB-32 đến 36): mọi loại bật; với giờ làm mặc định, Nhắc đầu ngày 08:45 và Nhắc cuối ngày 17:45 ở Thứ Hai–Thứ Sáu; Nhắc cuối tuần Chủ Nhật 20:00; Việc tới giờ và Sự kiện Google trước 15 phút. Cửa sổ app có focus thì lời nhắc là toast trong app |
 
 **Cách ghi ngày giờ:** thứ viết tắt + ngày `vi-VN` + giờ 24h, ví dụ "T3 08/12/2026 09:00". Giờ không ghi timezone thì hiểu theo timezone hiện tại của hồ sơ. Khi test đổi timezone, ghi rõ cả hai, ví dụ "17:00 Hà Nội (19:00 Tokyo)".
 

@@ -22,7 +22,7 @@ Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ c
 | Bản sao sự kiện ngoài, giờ bận | Agent tránh giờ bận: [`agent.md`](agent.md) FR-AG-28; tool đọc giờ bận: #24. Hàng timebox tạm né giờ bận: [`bang-va-lich.md`](bang-va-lich.md) FR-BL-28 |
 | Ghi timebox lên lịch Snow Rise, sửa bên Google, lỗi kết nối, ngắt kết nối | Việc nào có timebox, khi nào timebox bị gỡ: [`bang-va-lich.md`](bang-va-lich.md) FR-BL-23, 32, [`viec.md`](viec.md) FR-VIEC-20, 49, 51 |
 | Lịch Snow Rise bị xoá bên Google, kết nối lại, đối chiếu sau khi nhập dữ liệu | Flow nhập dữ liệu (chọn file, thay thế toàn bộ): #23, gọi FR-GC-28 sau khi nhập |
-| | Nhắc trước sự kiện Google: #21 |
+| | Nhắc trước sự kiện Google: [`thong-bao.md`](thong-bao.md) FR-TB-23, 24 |
 
 ## 2. Bố cục
 
@@ -203,7 +203,7 @@ Theo GC-05, GC-16.
 - App ngừng kéo, ngừng đẩy. Dữ liệu của hồ sơ không bị ảnh hưởng.
 - Phần kết nối của mục Lịch: tên tài khoản và "Ngắt kết nối"; chữ "Lỗi kết nối" và nút "Kết nối lại"; không có danh sách lịch (điểm 3).
 - Màn Lịch (mọi kiểu xem) và tab Lịch (mọi màn), không kể lịch mép phải màn Tập trung, có **một dòng báo ở đầu lịch**, cùng kiểu dòng báo cần mạng của FR-BL-19, kèm nút "Kết nối lại". Câu là "Lỗi kết nối Google Calendar"; thiếu scope thì "Thiếu quyền truy cập lịch" (điểm 21). Dòng báo không có nút đóng; nó mất khi kết nối lại thành công hay khi ngắt kết nối. Hai dòng báo cùng hiện (offline và lỗi kết nối) thì dòng lỗi kết nối ở trên; có mạng thì ngày ngoài phạm vi bản sao không có dòng báo cần mạng, vì lý do thiếu sự kiện là lỗi kết nối (điểm 21).
-- Không có thông báo Windows, không có toast.
+- Không có thông báo Windows hay toast về lỗi. Lời nhắc Sự kiện Google vẫn có, vì đọc bản sao ([`thong-bao.md`](thong-bao.md) FR-TB-23).
 - Bản sao sự kiện ngoài vẫn hiện; menu `Hiện lịch` vẫn liệt kê các lịch được chọn; agent vẫn tránh giờ bận theo bản sao. Timebox đổi trong lúc này mang cờ "cần đẩy" và hiện ↻.
 
 **Kết nối lại** (nút ở phần kết nối, ở dòng báo, hay ↻) chạy như kết nối lần đầu (mục 3.2): trình duyệt, màn chọn tài khoản, "Đang chờ trình duyệt…" kèm Huỷ, xin lại đủ ba scope. Trong lúc chờ, dòng báo đầu lịch vẫn nằm đó (điểm 27). Huỷ, từ chối hay đổi mã thất bại thì về lại lỗi kết nối; vẫn thiếu scope thì vẫn lỗi kết nối với câu "Thiếu quyền truy cập lịch".

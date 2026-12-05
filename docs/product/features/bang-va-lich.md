@@ -26,7 +26,7 @@ Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ c
 | Ngày đã qua ở mọi chỗ hiện một ngày: hiển thị, nhận việc thả vào để log | Danh sách hôm nay, việc hiện ké, xếp ngầm: [`hom-nay.md`](hom-nay.md) mục 3.5–3.7 |
 | Bộ lọc channel dạng `#personal +2 ×` (quy tắc chung cho mọi bộ lọc) | Bộ lọc của Lưu trữ, tab Hôm nay và tab Lịch ở màn Lưu trữ: [`drift.md`](drift.md) |
 | Màn Lịch: kiểu xem, header, trục giờ, thanh bên có tab Hôm nay | Kết nối Google, chọn lịch, lỗi kết nối, đồng bộ, nút ↻ của timebox chưa đồng bộ: [`lich-google.md`](lich-google.md) FR-GC-01 đến 09, 14 đến 16, 21 đến 26; SRS mục 6 |
-| Timebox đã đặt, timebox tạm, block, khối chồng, timebox khi chạy timer và khi xong việc | Màn Tập trung, timer, bản ghi thời gian, tự dừng: [`tap-trung.md`](tap-trung.md). Nhắc giờ: #21 |
+| Timebox đã đặt, timebox tạm, block, khối chồng, timebox khi chạy timer và khi xong việc | Màn Tập trung, timer, bản ghi thời gian, tự dừng: [`tap-trung.md`](tap-trung.md). Nhắc trước giờ bắt đầu của timebox đã đặt (Việc tới giờ): [`thong-bao.md`](thong-bao.md) FR-TB-18 đến 22 |
 | Cách vẽ sự kiện Google trên lịch, popover sự kiện | Agent xếp lịch trong giờ làm, tránh giờ bận: [`agent.md`](agent.md) FR-AG-06, 28; tool MCP: #24 |
 | Kiểu xem Tháng; lần dự kiến trên lịch và danh sách | Design các màn này: ticket design gắn label `subframe` (tạo sau) |
 

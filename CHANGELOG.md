@@ -2,6 +2,11 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-05 · Features và test case nhóm Google Calendar (#65)
+
+- `features/lich-google.md`: 28 FR `FR-GC`, 9 dòng nghiệm thu, 33 điểm suy ra chờ duyệt ở #65 (9 từ comment kết quả #19, 3 khác câu nguồn cần quyết, còn lại phát sinh khi viết và review). `tests/lich-google.md`: 36 test case `TC-GC`, phủ cả GC-01 đến GC-17; test Giao diện chạy bằng Google giả, chờ duyệt thêm TEST-05 (điểm 29).
+- Quét theo #19: mục Cài đặt tên "Lịch" ở `hom-nay.md` (mục 3.12, FR-HN-24, 25) và `tests/hom-nay.md`; `bang-va-lich.md` thêm nút ↻ trên block (FR-BL-26, 27), ngày đã qua nhận thả để log không áp cho sửa bên Google (mục 3.6, FR-BL-12); FR-TT-31 không có ↻ và dòng báo lỗi kết nối; "#19" thay bằng mã FR/TC ở `tests/agent.md`, `tests/viec.md`, `tests/chung.md` (TC-SRS-18). SRS mục 6 trỏ tới hai file mới; `docs/CLAUDE.md` thêm hai file.
+
 ## 2026-12-05 · Flow nhóm Google Calendar (#19)
 
 - Kết nối, ngắt kết nối, chọn lịch ở mục **Lịch** trong Cài đặt (gộp với lịch làm việc). Trình duyệt luôn hiện màn chọn tài khoản; chờ trình duyệt có nút Huỷ; từ chối thì về lại nút kết nối, không chữ. Nhận ra tài khoản bằng ID lịch chính, không thêm scope.

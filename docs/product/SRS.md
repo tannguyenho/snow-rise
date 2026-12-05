@@ -291,7 +291,7 @@ Cần để viết và chạy test theo [`tests/khuon.md`](tests/khuon.md) (#10)
 
 ## 6. Tích hợp Google Calendar
 
-Nguồn: kết quả issue #11 và #19, [ADR-0003](../adr/0003-ket-noi-google-calendar-tren-may-lich-rieng.md), [ADR-0027](../adr/0027-vong-doi-lich-snow-rise.md). Tài liệu Google đọc ngày 02/12/2026 và 05/12/2026. Flow, màn hình và trạng thái lỗi sẽ nằm ở [`features/lich-google.md`](features/lich-google.md) (chưa viết, #65).
+Nguồn: kết quả issue #11 và #19, [ADR-0003](../adr/0003-ket-noi-google-calendar-tren-may-lich-rieng.md), [ADR-0027](../adr/0027-vong-doi-lich-snow-rise.md). Tài liệu Google đọc ngày 02/12/2026 và 05/12/2026. Flow, màn hình và trạng thái lỗi nằm ở [`features/lich-google.md`](features/lich-google.md), test case ở [`tests/lich-google.md`](tests/lich-google.md) (#65).
 
 - **GC-01 Một tài khoản.** App kết nối đúng một tài khoản Google. Muốn xem lịch của tài khoản khác thì chia sẻ lịch đó sang tài khoản đã kết nối. Nhiều tài khoản để sau 1.0.
 - **GC-02 Đăng nhập.**

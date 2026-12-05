@@ -573,7 +573,7 @@ Ghi chú: công tắc tắt mọi lịch chạy theo điểm 24.
 | 4 | Hoàn tác dòng B | B về 08/12, không còn ở thùng rác |
 | 5 | Ctrl+Z (con trỏ ngoài ô nhập) | Không hoàn tác lại các dòng; dữ liệu không đổi |
 
-Ghi chú: bước 5 theo điểm 26. Gỡ sự kiện đã ghi lên Google khi hoàn tác đi theo GC-11; kiểm với Google ở test của nhóm Google Calendar (#19).
+Ghi chú: bước 5 theo điểm 26. Gỡ và ghi lại sự kiện trên Google khi hoàn tác đi theo GC-11; kiểm ở TC-GC-16.
 
 #### TC-AG-31 · Dòng đã đổi sau đó không hoàn tác được
 

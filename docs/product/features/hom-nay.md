@@ -1,6 +1,6 @@
 # Nhóm Hôm nay
 
-Cập nhật: 05/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#46), sửa theo #16 (#51), sửa theo #17 (#58)
+Cập nhật: 05/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#46), sửa theo #16 (#51), sửa theo #17 (#58), sửa theo #19 (#65)
 
 Flow, checklist nghiệm thu và FR của màn Hôm nay. Nguồn là kết quả grilling ở #15 cùng comment bổ sung sau review PR #48, [ADR-0014](../../adr/0014-mot-popup-them-viec-toi-gian-cho-moi-diem-vao.md) (popup Thêm việc), [ADR-0015](../../adr/0015-viec-do-va-viec-toi-han-hien-ke-trong-danh-sach-hom-nay.md) (danh sách hôm nay, hiện ké) và [ADR-0016](../../adr/0016-moi-channel-mot-mau-rieng-bo-loai-channel.md) (màu channel). Các quy tắc do #16 thay (sang ngày lúc 00:00, ngày đã qua, bộ lọc dạng nút, cột hôm nay của Bảng) theo [`bang-va-lich.md`](bang-va-lich.md), [ADR-0017](../../adr/0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md), [ADR-0019](../../adr/0019-ngay-da-qua-nhan-tha-de-log-viec-thanh-hoan-thanh.md) và [ADR-0020](../../adr/0020-bang-cuon-ngang-lien-tuc-hom-nay-o-cot-dau.md); danh sách ở mục 7. Mô hình dữ liệu và ràng buộc chung nằm ở [`SRS.md`](../SRS.md); mâu thuẫn thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md): Danh sách hôm nay, Hiện ké, Việc dở, Hạn chót, Thời lượng dự kiến, Channel. Test case: [`tests/hom-nay.md`](../tests/hom-nay.md).
 
@@ -18,7 +18,7 @@ Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ c
 | Header của body: xem ngày khác, bộ lọc channel | Cột mục tiêu (nội dung, theo ngày đang xem): [`muc-tieu.md`](muc-tieu.md) mục 3.3, FR-MT-11 đến 13 |
 | Phần ngày: thứ và ngày, thanh tiến độ, thanh thêm việc và tổng Kế hoạch / Thực tế | Popup Thêm việc, Chi tiết việc, ngày mặc định khi thêm: [`viec.md`](viec.md) mục 3.1, 3.3 |
 | Danh sách hôm nay: thành phần, việc hiện ké, xếp vào hôm nay, thứ tự, hai nhóm | Tab Lưu trữ, tab Hôm nay ở màn Lưu trữ, việc vào Drift: [`drift.md`](drift.md). Bảng, màn Lịch, tab Hôm nay ở màn Lịch: [`bang-va-lich.md`](bang-va-lich.md). Tab Hôm nay ở màn Lưu trữ và ở màn Lịch, cột hôm nay của Bảng hiện đúng danh sách ở file này |
-| Xem ngày khác, sang ngày mới (00:00) khi màn đang mở | Quy tắc chung của ngày đã qua, bộ lọc dạng nút, cách vẽ timebox và sự kiện trên tab Lịch: [`bang-va-lich.md`](bang-va-lich.md) mục 3.6, 3.7, 3.19. Màn Tập trung, timer, bản ghi thời gian: [`tap-trung.md`](tap-trung.md). Kết nối Google, lỗi kết nối: #19 |
+| Xem ngày khác, sang ngày mới (00:00) khi màn đang mở | Quy tắc chung của ngày đã qua, bộ lọc dạng nút, cách vẽ timebox và sự kiện trên tab Lịch: [`bang-va-lich.md`](bang-va-lich.md) mục 3.6, 3.7, 3.19. Màn Tập trung, timer, bản ghi thời gian: [`tap-trung.md`](tap-trung.md). Kết nối Google, lỗi kết nối, timebox chưa đồng bộ: [`lich-google.md`](lich-google.md) FR-GC-02, 15, 16, 22 |
 | Kéo thả giữa danh sách và thanh bên; tab Lịch ở Hôm nay và menu `Hiện lịch` | Mục Channel trong Cài đặt: [`viec.md`](viec.md) mục 3.12. Màu và token: #47 |
 | Phím riêng của màn Hôm nay | Agent, kể cả khi agent đổi nhiều việc trong một lượt: [`agent.md`](agent.md) FR-AG-26, 29 |
 
@@ -213,9 +213,9 @@ Ngày làm việc là ngày lịch, nên ngày mới bắt đầu lúc 00:00 (FR
   - Snow Rise (timebox);
   - từng lịch Google đang đồng bộ;
   - `Việc đã hoàn thành`: bật thì timebox của việc đã xong hiện mờ, tắt thì ẩn;
-  - cuối menu là `Quản lý lịch…`, mở mục Google Calendar trong Cài đặt; chưa kết nối Google thì là `Kết nối Google Calendar…`.
+  - cuối menu là `Quản lý lịch…`, mở phần kết nối Google của mục Lịch trong Cài đặt; chưa kết nối Google thì là `Kết nối Google Calendar…` (FR-GC-02).
 - Ẩn một lịch chỉ ảnh hưởng chỗ xem; agent vẫn tránh giờ bận. Lựa chọn ẩn / hiện là cài đặt của máy (SRS mục 2.4), dùng chung cho tab Lịch ở mọi màn và màn Lịch. Mặc định mọi mục đều bật.
-- Chưa kết nối, lỗi kết nối và đồng bộ Google: #19.
+- Chưa kết nối, lỗi kết nối (dòng báo đầu lịch) và timebox chưa đồng bộ (nút ↻ trên block): [`lich-google.md`](lich-google.md) FR-GC-02, 15, 16, 22.
 
 ### 3.13 Phím ở màn Hôm nay
 
@@ -336,10 +336,10 @@ Truy về: NT-HN-09
 
 ### Tab Lịch
 
-**FR-HN-24** Tab Lịch ở Hôm nay không có ‹ › riêng, luôn hiện ngày đang xem của body, và vẽ ngày đó như kiểu xem Ngày của màn Lịch (FR-BL-22). Thả một việc vào một giờ thì tạo timebox đã đặt bắt đầu ở giờ thả, dài bằng Kế hoạch (FR-BL-24); ngày đang xem khác ngày dự định của việc thì việc dời sang ngày đó (FR-BL-23). Ở ngày đã qua, tab nhận việc thả vào: việc thành Hoàn thành ở ngày đó, thời điểm hoàn thành là cuối timebox nhưng không muộn hơn 23:59 (FR-BL-12); việc đã xong ở chính ngày đó thì thêm timebox và giữ thời điểm hoàn thành (FR-BL-24). Chưa kết nối, lỗi kết nối Google: #19 (#15; #16, ADR-0019 thay "ngày đã qua không nhận việc thả vào").
+**FR-HN-24** Tab Lịch ở Hôm nay không có ‹ › riêng, luôn hiện ngày đang xem của body, và vẽ ngày đó như kiểu xem Ngày của màn Lịch (FR-BL-22). Thả một việc vào một giờ thì tạo timebox đã đặt bắt đầu ở giờ thả, dài bằng Kế hoạch (FR-BL-24); ngày đang xem khác ngày dự định của việc thì việc dời sang ngày đó (FR-BL-23). Ở ngày đã qua, tab nhận việc thả vào: việc thành Hoàn thành ở ngày đó, thời điểm hoàn thành là cuối timebox nhưng không muộn hơn 23:59 (FR-BL-12); việc đã xong ở chính ngày đó thì thêm timebox và giữ thời điểm hoàn thành (FR-BL-24). Lỗi kết nối Google có dòng báo đầu tab (FR-GC-22); timebox chưa đồng bộ có nút ↻ (FR-GC-15) (#15; #16, ADR-0019 thay "ngày đã qua không nhận việc thả vào").
 Truy về: NT-HN-11
 
-**FR-HN-25** Header của tab Lịch có menu `Hiện lịch` gồm Snow Rise (timebox), từng lịch Google đang đồng bộ và `Việc đã hoàn thành` (bật thì timebox của việc đã xong hiện mờ, tắt thì ẩn); cuối menu là `Quản lý lịch…` mở mục Google Calendar trong Cài đặt, hoặc `Kết nối Google Calendar…` khi chưa kết nối. Ẩn một lịch chỉ ảnh hưởng chỗ xem, agent vẫn tránh giờ bận. Lựa chọn là cài đặt của máy, dùng chung cho tab Lịch ở mọi màn và màn Lịch; mặc định mọi mục bật (#15).
+**FR-HN-25** Header của tab Lịch có menu `Hiện lịch` gồm Snow Rise (timebox), từng lịch Google đang đồng bộ và `Việc đã hoàn thành` (bật thì timebox của việc đã xong hiện mờ, tắt thì ẩn); cuối menu là `Quản lý lịch…` mở phần kết nối Google của mục Lịch trong Cài đặt, hoặc `Kết nối Google Calendar…` khi chưa kết nối (FR-GC-02). Ẩn một lịch chỉ ảnh hưởng chỗ xem, agent vẫn tránh giờ bận. Lựa chọn là cài đặt của máy, dùng chung cho tab Lịch ở mọi màn và màn Lịch; mặc định mọi mục bật (#15).
 Truy về: NT-HN-11
 
 ## 6. Truy vết checklist → FR

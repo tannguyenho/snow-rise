@@ -667,7 +667,7 @@ Dropdown Thực tế: chọn một mức là đặt Thực tế thành mức đ�
 | Cách chạy | Giao diện |
 | Tiền điều kiện | MAU-TRONG. Đồng hồ: T3 08/12/2026 05:00 |
 | Dữ liệu | Việc A "Tập thể dục" xếp 08/12, Kế hoạch 30p. Việc B "Đọc sách" xếp 08/12, Kế hoạch 15p |
-| Ghi chú | Timebox trùng giờ bận của Google: test của #19 |
+| Ghi chú | Timebox trùng giờ bận của Google: TC-GC-13 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
@@ -1372,7 +1372,7 @@ Kế hoạch luôn có, mặc định 30 phút, tự lấy theo việc trùng ti
 | Cách chạy | Giao diện |
 | Tiền điều kiện | MAU-TRONG. Đồng hồ: T3 08/12/2026 09:00 |
 | Dữ liệu | Mọi timebox dưới đây là timebox đã đặt. Việc A xếp 08/12, Kế hoạch 30p, timebox 14:00–14:30. Việc C xếp 08/12, Kế hoạch 1g, timebox 15:00–15:30 và 16:00–16:30. Việc D xếp 08/12, Kế hoạch 30p, timebox 09:30–10:00. Việc G xếp 08/12, Kế hoạch 30p, timebox 08:00–08:30 (đã qua) và 13:00–13:30. Việc H xếp 08/12, Kế hoạch 30p, timebox 08:45–09:15 (đã bắt đầu) |
-| Ghi chú | Kế hoạch tính cả timebox đã qua, làm tròn tới bậc 5 phút gần nhất, 5p–8g. Đổi Kế hoạch chỉ chỉnh timebox khi việc có đúng một timebox chưa bắt đầu (#15). Đổi giờ sự kiện bên Google không đổi Kế hoạch: cần Google Calendar, kiểm ở test của #19. Ngoại lệ do timer, xong việc và co timebox tạm: TC-VIEC-81 |
+| Ghi chú | Kế hoạch tính cả timebox đã qua, làm tròn tới bậc 5 phút gần nhất, 5p–8g. Đổi Kế hoạch chỉ chỉnh timebox khi việc có đúng một timebox chưa bắt đầu (#15). Đổi giờ sự kiện bên Google không đổi Kế hoạch: TC-GC-22. Ngoại lệ do timer, xong việc và co timebox tạm: TC-VIEC-81 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|

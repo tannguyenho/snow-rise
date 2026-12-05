@@ -572,7 +572,7 @@ Ngày mới bắt đầu lúc 00:00 (FR-BL-01, ADR-0017; thay mốc đầu ngày
 | 4 | Tắt Snow Rise | Tab Lịch không còn timebox nào |
 | 5 | Mở màn Lịch | Không có timebox nào (lựa chọn dùng chung) |
 | 6 | Thoát hẳn app, mở lại, mở menu `Hiện lịch` ở tab Lịch | Hai mục vẫn tắt |
-| 7 | Bấm `Kết nối Google Calendar…` | Mở Cài đặt ở mục Google Calendar |
+| 7 | Bấm `Kết nối Google Calendar…` | Mở Cài đặt ở mục Lịch, cuộn tới phần kết nối Google (FR-GC-02) |
 
 #### TC-HN-28 · Ẩn một lịch Google chỉ đổi chỗ xem
 
@@ -583,14 +583,14 @@ Ngày mới bắt đầu lúc 00:00 (FR-BL-01, ADR-0017; thay mốc đầu ngày
 | Ưu tiên | P2 |
 | Cách chạy | Thủ công |
 | Tiền điều kiện | MAU-TRONG. Google Calendar đã kết nối, chọn đồng bộ hai lịch "Cá nhân" và "Công ty", mỗi lịch có một sự kiện hôm nay. Đồng hồ thật |
-| Ghi chú | Thủ công vì cần tài khoản Google thật. Agent vẫn tránh giờ bận (GC-09, FR-AG-28) kể cả của lịch bị ẩn: TC-AG-28 kiểm với timebox đã đặt; với sự kiện Google cần tài khoản thật, thuộc test của #19 |
+| Ghi chú | Thủ công vì cần tài khoản Google thật. Agent vẫn tránh giờ bận (GC-09, FR-AG-28) kể cả của lịch bị ẩn: TC-AG-28 kiểm với timebox đã đặt; với sự kiện Google: TC-GC-13 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Ở Hôm nay, mở tab Lịch, mở menu `Hiện lịch` | Snow Rise, Cá nhân, Công ty, `Việc đã hoàn thành`, đều bật; cuối menu là `Quản lý lịch…` |
 | 2 | Tắt Công ty | Sự kiện của lịch Công ty ẩn ở tab Lịch; sự kiện của Cá nhân vẫn hiện |
 | 3 | Mở màn Bảng, mở tab Lịch; rồi mở màn Lịch | Sự kiện của Công ty cũng ẩn ở cả hai chỗ |
-| 4 | Về Hôm nay, mở menu, bấm `Quản lý lịch…` | Mở Cài đặt ở mục Google Calendar; lịch Công ty vẫn đang được chọn để đồng bộ |
+| 4 | Về Hôm nay, mở menu, bấm `Quản lý lịch…` | Mở Cài đặt ở mục Lịch, cuộn tới phần kết nối Google; lịch Công ty vẫn đang được chọn để đồng bộ |
 
 ## 12. Phím
 

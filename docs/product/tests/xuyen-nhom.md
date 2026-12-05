@@ -1,6 +1,6 @@
 # Test xuyên nhóm
 
-Cập nhật: 05/12/2026 · Trạng thái: bản nháp, chờ duyệt (#10), sửa theo #15, #46, #16 (#51), #17 (#58), #18 (#62)
+Cập nhật: 05/12/2026 · Trạng thái: bản nháp, chờ duyệt (#10), sửa theo #15, #46, #16 (#51), #17 (#58), #18 (#62), #20 (#68)
 
 Các kịch bản ở đây đi qua nhiều nhóm tính năng cùng lúc, để bắt lỗi ở chỗ các nhóm nối vào nhau mà test của từng nhóm không thấy. Viết theo [khuôn test case](khuon.md). Quy tắc nền: vòng đời việc (#7), thời gian và tuần (SRS mục 2.3), ràng buộc sẵn sàng cloud (SRS mục 3).
 
@@ -18,7 +18,7 @@ Từ lúc cài tới lúc có việc đầu tiên, có và không có Claude Cod
 
 | | |
 |---|---|
-| Truy về | UPD-01, UPD-02, CLD-05, WIN-02, WIN-04, FR-VIEC-01, FR-VIEC-03, FR-HN-11, FR-HN-12, FR-BL-02. FR: chờ #20, #22 |
+| Truy về | UPD-01, UPD-02, CLD-05, WIN-02, WIN-04, FR-VIEC-01, FR-VIEC-03, FR-HN-11, FR-HN-12, FR-BL-02, FR-WIN-01, FR-WIN-03, FR-WIN-04, FR-WIN-09, FR-WIN-33. FR: chờ #22 |
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Thủ công |
@@ -26,16 +26,16 @@ Từ lúc cài tới lúc có việc đầu tiên, có và không có Claude Cod
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Chạy installer | Cài xong mà không hỏi quyền admin. Nếu SmartScreen cảnh báo, chọn vẫn chạy thì cài tiếp được |
-| 2 | Mở app | Onboarding chạy (nội dung chờ #22). Tạo đúng một hồ sơ |
+| 1 | Chạy installer | Cài xong mà không hỏi quyền admin. Nếu SmartScreen cảnh báo, chọn vẫn chạy thì cài tiếp được. Bước cuối có ô "Chạy Snow Rise" đang được chọn |
+| 2 | Bấm Xong ở installer | App chạy, cửa sổ app phóng to ở onboarding (nội dung chờ #22). Tạo đúng một hồ sơ |
 | 3 | Đi hết onboarding: ở màn chọn giờ làm, chọn 08:30–17:30; bỏ qua bước giới thiệu agent | Vào màn Hôm nay. Tab Agent không hiện ở thanh bên |
 | 4 | Mở Cài đặt | Timezone theo Windows, lịch làm việc Thứ Hai–Thứ Sáu, giờ làm mặc định 08:30–17:30 và không thứ nào có giờ làm riêng, không có cài đặt mốc đầu ngày, tự khởi động đang bật. Có hai channel "Công việc" và "Cá nhân" |
 | 5 | Tạo một việc cho hôm nay | Việc hiện trong danh sách hôm nay, ngày dự định là hôm nay |
-| 6 | Đóng cửa sổ | Cửa sổ ẩn, icon vẫn ở khay, tiến trình vẫn chạy |
+| 6 | Đóng cửa sổ bằng × | Cửa sổ ẩn, không có nút trên taskbar, không có toast hay thông báo nào; icon vẫn ở khay, tiến trình vẫn chạy |
 | 7 | Khởi động lại Windows, đăng nhập | App tự chạy ở khay, không tự mở cửa sổ |
 | 8 | Mở app từ khay | Mở lại màn Hôm nay, việc ở bước 5 vẫn còn. Onboarding không chạy lại |
 
-Ghi chú: Thủ công vì cần installer, khay và khởi động lại Windows. Bước 7 theo WIN-04; bước 8 "không tự mở cửa sổ" chờ #20 xác nhận.
+Ghi chú: Thủ công vì cần installer, khay và khởi động lại Windows. Bước 2 theo FR-WIN-03; bước 7 theo WIN-04 và FR-WIN-01 (tự chạy thì chỉ có icon khay, #20); bước 8 theo FR-WIN-09.
 
 #### TC-XN-02 · Mở app lần đầu khi đã có Claude Code
 
@@ -61,7 +61,7 @@ Một ngày làm việc từ lúc nhờ agent lập kế hoạch buổi sáng, q
 
 | | |
 |---|---|
-| Truy về | CLD-10, ADR-0002, FR-AG-26, FR-AG-29, FR-AG-33, FR-DRIFT-33, FR-HN-03, FR-HN-07, FR-HN-11, FR-HN-12, FR-HN-13, FR-HN-14, FR-BL-01, FR-BL-22, FR-BL-24, FR-BL-31, FR-BL-32, FR-TT-01, FR-TT-09, FR-TT-14, FR-TT-27, FR-TT-28, FR-TT-29. FR: chờ #20 |
+| Truy về | CLD-10, ADR-0002, FR-AG-26, FR-AG-29, FR-AG-33, FR-DRIFT-33, FR-HN-03, FR-HN-07, FR-HN-11, FR-HN-12, FR-HN-13, FR-HN-14, FR-BL-01, FR-BL-22, FR-BL-24, FR-BL-31, FR-BL-32, FR-TT-01, FR-TT-09, FR-TT-14, FR-TT-27, FR-TT-28, FR-TT-29, FR-WIN-35 |
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
@@ -189,7 +189,7 @@ Ghi chú: đo thêm thời gian từ lúc mở app tới khi dùng được Hôm
 
 | | |
 |---|---|
-| Truy về | CLD-09, WIN-02, FR-DRIFT-27. FR: chờ #20 |
+| Truy về | CLD-09, WIN-02, FR-DRIFT-27, FR-WIN-04 |
 | Dạng | Biên |
 | Ưu tiên | P2 |
 | Cách chạy | Thủ công |
@@ -296,7 +296,7 @@ Cửa sổ Thêm việc nhanh, khay và agent cùng ghi qua một tiến trình 
 
 | | |
 |---|---|
-| Truy về | WIN-03, WIN-05, PERF-04, CLD-07, FR-VIEC-07, FR-DRIFT-02. FR: chờ #20 |
+| Truy về | WIN-03, WIN-05, PERF-04, CLD-07, FR-VIEC-07, FR-DRIFT-02, FR-WIN-10, FR-WIN-16, FR-WIN-31 |
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Thủ công |

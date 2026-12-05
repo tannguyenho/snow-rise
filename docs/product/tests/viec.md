@@ -1,6 +1,6 @@
 # Test case nhóm Việc
 
-Cập nhật: 05/12/2026 · Trạng thái: bản nháp, chờ duyệt (#31; sửa theo #15, #46; sửa theo #16 (#51); sửa theo #17 (#58))
+Cập nhật: 05/12/2026 · Trạng thái: bản nháp, chờ duyệt (#31; sửa theo #15, #46; sửa theo #16 (#51); sửa theo #17 (#58); sửa theo #20 (#68))
 
 Test case cho [`features/viec.md`](../features/viec.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Test case không ghi đồng hồ thì dùng "Đồng hồ: T3 08/12/2026 09:00".
 
@@ -133,7 +133,7 @@ Thêm việc khi app đang ẩn, bằng phím tắt toàn cục hoặc menu khay
 | Ưu tiên | P2 |
 | Cách chạy | Thủ công |
 | Tiền điều kiện | MAU-TRONG. App đang mở |
-| Ghi chú | Báo khi phím bị app khác chiếm: test của #20 |
+| Ghi chú | Ô phím, phím bị app khác chiếm, trùng phím bật/dừng timer: TC-WIN-20 đến TC-WIN-23 ở [`windows.md`](windows.md). Cửa sổ Thêm việc nhanh như một cửa sổ Windows (vị trí, focus, bấm ra ngoài): TC-WIN-14 đến TC-WIN-18 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
@@ -1149,6 +1149,7 @@ Sửa một lần không đụng series; thao tác series chỉ đổi các lầ
 | 7 | Esc. Mở chi tiết A, mở dropdown Channel, chọn mục quản lý channel | Không hỏi gì; popup Chi tiết việc đóng; Cài đặt mở ở mục Channel |
 | 8 | Thu nhỏ cửa sổ app. Bấm Ctrl+Alt+N, gõ "Gọi điện", mở dropdown Channel, chọn mục quản lý channel | Không hỏi gì. Cửa sổ Thêm việc nhanh đóng, không có việc mới. Cửa sổ app hiện lên, mở ở Cài đặt › Channel |
 | 9 | Bấm Alt+← | Về màn trước đó của cửa sổ app. Cửa sổ Thêm việc nhanh không mở lại; không có việc "Gọi điện" ở Nháp |
+| 10 | Bấm Ctrl+Alt+N | Cửa sổ Thêm việc nhanh mở, ô tiêu đề trống: "Gọi điện" không được giữ (ngoại lệ của FR-WIN-20) |
 
 #### TC-VIEC-63 · Xoá channel còn việc
 

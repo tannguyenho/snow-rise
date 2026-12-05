@@ -106,7 +106,7 @@ Mọi thực thể có `id` (UUIDv7), `created_at`, `updated_at`; thực thể x
 | **Ngày ngoại lệ** | series, ngày gốc | Series không bao giờ sinh lại instance cho ngày này |
 | **Timebox** | việc, bắt đầu, kết thúc, sự kiện đã ghi trên lịch Snow Rise (nguồn + ID ngoài, nếu có), cần đẩy lên Google | Chỉ lưu timebox đã đặt; timebox tạm suy ra lúc vẽ, không lưu (mục 2.5, [ADR-0018](../adr/0018-timebox-tam-la-hang-suy-ra-khong-luu.md)). Timebox chưa diễn ra luôn nằm trong ngày dự định của việc (#16). Ghi và nhận thay đổi từ Google: GC-11 đến GC-13 |
 | **Bản ghi thời gian** | việc, subtask (tuỳ chọn), bắt đầu, kết thúc, nguồn (timer / nhập tay), ngày làm việc | Nằm trọn trong một ngày làm việc: lần chạy qua 00:00 lưu thành hai bản ghi ([ADR-0022](../adr/0022-timer-tu-dung-khi-roi-may-ban-ghi-khong-qua-0h.md), #17). Ngày làm việc lưu lúc tạo, không tính lại. Lần chạy timer dưới 5 phút không thành bản ghi, trừ khi kết thúc bằng xong việc hay xong subtask. Bản ghi chồng giờ của cùng việc và cùng subtask (hay cùng ở mức việc) thì gộp làm một; khác subtask thì bản ghi vừa thao tác giữ nguyên, bản ghi kia bị cắt phần chồng (FR-TT-16, #58) |
-| **Timer đang chạy** | việc, subtask (tuỳ chọn), thời điểm bắt đầu, mốc "còn chạy" gần nhất | Tối đa một. Mốc ghi mỗi phút; app tắt đột ngột thì lần mở sau dừng timer ở mốc cuối. Timer tự dừng khi khoá màn hình, máy ngủ, thoát app hay tắt máy (ADR-0022) |
+| **Timer đang chạy** | việc, subtask (tuỳ chọn), thời điểm bắt đầu, mốc "còn chạy" gần nhất | Tối đa một. Mốc ghi mỗi phút; app tắt đột ngột thì lần mở sau dừng timer ở mốc cuối. Timer tự dừng khi khoá màn hình, máy ngủ, thoát app hay tắt máy (ADR-0022). App nhớ thêm dòng chạy gần nhất (việc, subtask), kể cả lần chạy dưới 5 phút, cho phím bật/dừng timer (FR-WIN-32, #68) |
 | **Nhật ký hoạt động** | việc, thời điểm, loại thay đổi, giá trị trước và sau, tác nhân (người dùng / agent / hệ thống) | Chỉ thêm, không sửa, không dùng cho đồng bộ |
 | **Cuộc trò chuyện** | tiêu đề (tự đặt theo tin nhắn đầu, đổi được), ID phiên Claude Code để nói tiếp, model, effort, lịch chạy (nếu cuộc do lịch chạy tạo), hàng chờ (các tin chưa gửi, theo thứ tự; tạm ngưng hay không), context window của lượt gần nhất | Giữ tới khi người dùng xoá (`deleted_at`, không vào Thùng rác). Bản 1.0 bỏ các nhịp, bỏ cả bản ghi theo ngày / tuần và mốc đời sống ([ADR-0023](../adr/0023-bo-ba-nhip-o-1-0-agent-la-khung-tro-chuyen.md), #18) |
 | **Tin nhắn** | cuộc, vai (người dùng / agent / hệ thống), nội dung, thời điểm, các tool đọc đã gọi, câu hỏi kèm lựa chọn (nếu agent hỏi lại), lỗi (nếu lượt lỗi) | Chỉ thêm |
@@ -212,7 +212,7 @@ Nguồn: [ADR-0001](../adr/0001-ban-1-0-local-kien-truc-san-sang-cloud.md), kế
 
 ## 4. Yêu cầu riêng cho Windows
 
-Nguồn: kết quả issue #4 (Tauri 2.13, plugin chính thức 2.x). Flow chi tiết sẽ ở [`features/windows.md`](features/windows.md) (chưa viết). Flow chốt ở #20.
+Nguồn: kết quả issue #4 (Tauri 2.13, plugin chính thức 2.x). Flow chi tiết ở [`features/windows.md`](features/windows.md), test case ở [`tests/windows.md`](tests/windows.md). Flow chốt ở #20.
 
 - **WIN-01 Một phiên bản app.** Mở app lần hai thì đưa cửa sổ đang có lên trước, không mở tiến trình mới (`single-instance`).
 - **WIN-02 Chạy nền.** Đóng cửa sổ (×, Alt+F4) thì ẩn xuống khay, app vẫn chạy, không báo gì. Thoát hẳn chỉ từ menu khay, không hỏi (#20).

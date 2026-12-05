@@ -1,6 +1,6 @@
 # Nhóm Chế độ tập trung
 
-Cập nhật: 05/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#58)
+Cập nhật: 05/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#58); sửa theo #20 (#68)
 
 Flow, checklist nghiệm thu và FR của màn Tập trung, timer, bản ghi thời gian, popup Thời gian thực tế và nội dung của widget nổi. Nguồn là comment kết quả grilling ở #17, [ADR-0021](../../adr/0021-subtask-co-ke-hoach-va-timer.md) (subtask có Kế hoạch và timer, thay một phần [ADR-0012](../../adr/0012-subtask-la-thuc-the-rieng-mot-cap.md)) và [ADR-0022](../../adr/0022-timer-tu-dung-khi-roi-may-ban-ghi-khong-qua-0h.md) (tự dừng, bản ghi không qua 00:00). Timebox đi theo timer theo [`bang-va-lich.md`](bang-va-lich.md) mục 3.14 và [ADR-0018](../../adr/0018-timebox-tam-la-hang-suy-ra-khong-luu.md). Mô hình dữ liệu và ràng buộc chung nằm ở [`SRS.md`](../SRS.md); mâu thuẫn thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md): Chế độ tập trung, Bản ghi thời gian, Thời gian thực tế, Tự dừng, Widget nổi, Nghỉ, Subtask. Test case: [`tests/tap-trung.md`](../tests/tap-trung.md).
 
@@ -19,7 +19,7 @@ Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ c
 | Bản ghi thời gian: ngưỡng 5 phút, qua 00:00, gộp, tự dừng | Timebox khi ▶, ⏸, xong việc, chạy quá giờ: [`bang-va-lich.md`](bang-va-lich.md) mục 3.14, FR-BL-31, 32 |
 | Dropdown Thực tế và popup Thời gian thực tế | Subtask trong Chi tiết việc (Kế hoạch, Thực tế, ▶): [`viec.md`](viec.md) mục 3.5, FR-VIEC-22, 76 |
 | Nghỉ 5 phút | Tổng Thực tế của ngày: [`hom-nay.md`](hom-nay.md) FR-HN-11. Thực tế của mục tiêu theo ngày: [`muc-tieu.md`](muc-tieu.md) mục 3.8 |
-| Nội dung và nút của widget nổi; Cài đặt › Widget | Hành vi cửa sổ của widget (vị trí, kéo, luôn trên, nền, nhiều màn hình), phím tắt toàn cục bật/dừng timer: #20, WIN-08 |
+| Nội dung và nút của widget nổi; Cài đặt › Widget | Hành vi cửa sổ của widget (vị trí, kéo, luôn trên, nền, nhiều màn hình): [`windows.md`](windows.md) mục 3.8, FR-WIN-35 đến 41, WIN-08. Phím tắt toàn cục bật/dừng timer: FR-WIN-32 |
 
 ## 2. Bố cục
 
@@ -239,7 +239,7 @@ Có ở nút Nghỉ của màn Tập trung và "Nghỉ 5 phút" khi hover ⏸ c�
 
 ### 3.13 Widget nổi
 
-Nội dung và nút. Hành vi cửa sổ (vị trí, kéo, luôn trên, nền, nhiều màn hình): #20.
+Nội dung và nút. Hành vi cửa sổ (vị trí, kéo, luôn trên, nền, nhiều màn hình, focus): [`windows.md`](windows.md) mục 3.8, FR-WIN-35 đến 41. Cửa sổ Thêm việc nhanh lấy focus cũng là cửa sổ app mất focus (FR-WIN-35).
 
 - **Hiện** khi có timer chạy và cửa sổ app mất focus: sang app khác, thu nhỏ, đóng xuống khay; từ bất kỳ màn nào. Đang nghỉ cũng hiện như khi timer chạy (điểm 30).
 - Đã hiện thì **ở lại** sau ⏸ hay Xong, ở trạng thái dừng với ▶.

@@ -1,6 +1,6 @@
 # Nhóm Việc
 
-Cập nhật: 05/12/2026 · Trạng thái: bản nháp, chờ duyệt (#31; sửa theo #15, #46; sửa theo #16 (#51); sửa theo #17 (#58))
+Cập nhật: 05/12/2026 · Trạng thái: bản nháp, chờ duyệt (#31; sửa theo #15, #46; sửa theo #16 (#51); sửa theo #17 (#58); sửa theo #20 (#68))
 
 Flow, checklist nghiệm thu và FR của nhóm Việc. Nguồn là kết quả grilling ở #12 cùng comment đính chính sau review, vòng đời việc ở #7, flow màn Hôm nay ở #15 ([ADR-0015](../../adr/0015-viec-do-va-viec-toi-han-hien-ke-trong-danh-sach-hom-nay.md), [ADR-0016](../../adr/0016-moi-channel-mot-mau-rieng-bo-loai-channel.md)), flow Chế độ tập trung ở #17 ([`tap-trung.md`](tap-trung.md); [ADR-0021](../../adr/0021-subtask-co-ke-hoach-va-timer.md), [ADR-0022](../../adr/0022-timer-tu-dung-khi-roi-may-ban-ghi-khong-qua-0h.md)), và flow Bảng, Lịch ở #16 ([`bang-va-lich.md`](bang-va-lich.md); [ADR-0017](../../adr/0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md), [ADR-0018](../../adr/0018-timebox-tam-la-hang-suy-ra-khong-luu.md), [ADR-0019](../../adr/0019-ngay-da-qua-nhan-tha-de-log-viec-thanh-hoan-thanh.md)). Mô hình dữ liệu và ràng buộc chung nằm ở [`SRS.md`](../SRS.md); mâu thuẫn thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md). Test case: [`tests/viec.md`](../tests/viec.md).
 
@@ -18,7 +18,7 @@ Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ c
 | Hoàn thành, đổi ngày dự định, cho vào Drift từ popup và phím tắt | Ngăn, màn Lưu trữ, trôi vào Drift, Keep / Let go: [`drift.md`](drift.md) |
 | Subtask, lặp lại, lập lịch cứng, nhân bản | Màn Bảng, màn Lịch, kéo thả, ngày đã qua, timebox tạm, timebox khi chạy timer, lần dự kiến: [`bang-va-lich.md`](bang-va-lich.md) (#16) |
 | Xoá, thùng rác, Hoàn tác, nhật ký hoạt động | Timer, màn Tập trung, bản ghi thời gian, dropdown Thực tế, popup Thời gian thực tế, widget nổi: [`tap-trung.md`](tap-trung.md) |
-| Channel, tìm kiếm, phím tắt trong app | Cửa sổ Thêm việc nhanh như một cửa sổ Windows (vị trí, focus, đổi phím): #20 |
+| Channel, tìm kiếm, phím tắt trong app | Cửa sổ Thêm việc nhanh như một cửa sổ Windows (vị trí, lớp, focus, bấm ra ngoài, giữ nội dung): [`windows.md`](windows.md) mục 3.5, FR-WIN-16 đến 24. Đổi phím toàn cục ở Cài đặt › Windows: FR-WIN-25 đến 31 |
 | Quy tắc dừng timer khi việc đổi trạng thái | Agent và khối Đã thay đổi: [`agent.md`](agent.md). Tool MCP: #24. Ghi timebox lên Google: SRS mục 6 |
 
 ## 2. Thuộc tính của việc
@@ -107,13 +107,16 @@ Người dùng đã tự chọn channel trong popup đang mở thì app không c
 
 ### 3.2 Thêm việc nhanh
 
-1. Người dùng bấm phím tắt toàn cục (mặc định Ctrl+Alt+N) hoặc chọn "Thêm việc nhanh" ở menu khay, khi app đang mở, thu nhỏ hay ẩn ở khay.
-2. Cửa sổ Thêm việc nhanh hiện popup Thêm việc, chip Ngày là "Lưu trữ · Nháp".
-3. Enter: việc được lưu, cửa sổ đóng, app giữ nguyên trạng thái trước đó (ẩn thì vẫn ẩn), không có toast. Esc: huỷ như mục 3.1.
+1. Người dùng bấm phím tắt toàn cục (mặc định Ctrl+Alt+N) hoặc chọn "Thêm việc nhanh" ở menu khay, khi app đang mở, thu nhỏ hay ẩn ở khay. Cửa sổ app đang có focus thì vẫn mở cửa sổ riêng (FR-WIN-16).
+2. Cửa sổ Thêm việc nhanh hiện ở giữa màn hình chính, nằm trên mọi cửa sổ trừ widget (FR-WIN-17, 18). Trong đó là popup Thêm việc, chip Ngày là "Lưu trữ · Nháp".
+3. Enter: việc được lưu, cửa sổ đóng, app giữ nguyên trạng thái trước đó (ẩn thì vẫn ẩn), không có toast; lần mở sau trống. Esc: huỷ như mục 3.1.
 
-- Phím đổi được ở Cài đặt › Windows. Phím bị app khác chiếm thì báo và cho chọn phím khác (WIN-05, #20).
+- **Bấm ra ngoài** (cửa sổ mất focus): cửa sổ đóng, việc không được lưu, nội dung đang viết được giữ cho lần mở sau, kể cả khi đang hỏi "Bỏ việc đang viết?" (FR-WIN-20, #20).
+- Bấm phím khi cửa sổ đang mở thì cửa sổ lên trước, con trỏ về ô tiêu đề, nội dung giữ (FR-WIN-19).
+- Chưa xong onboarding thì phím và mục khay mở cửa sổ app ở onboarding, không mở cửa sổ Thêm việc nhanh (FR-WIN-24).
+- Phím đổi được ở Cài đặt › Windows (FR-WIN-26, 27). Phím bị app khác chiếm hay trùng phím bật/dừng timer thì giữ phím cũ, dòng đỏ dưới ô (WIN-05, FR-WIN-28, 30).
 - Chuột có phần mềm gán phím (ví dụ Logi Options+) gán một nút cho phím này là dùng được; app không tích hợp gì thêm.
-- App đã thoát hẳn thì phím không có tác dụng.
+- App đã thoát hẳn thì phím không có tác dụng, và nội dung đang giữ trong cửa sổ Thêm việc nhanh mất (FR-WIN-07, 31).
 - Bấm "Quản lý channel" ở dropdown channel trong cửa sổ Thêm việc nhanh: cửa sổ đóng, nội dung đang viết bị xoá, cửa sổ app mở ở Cài đặt › Channel; không có đường quay lại cửa sổ nhanh (suy ra ở #15, đã duyệt ở #46).
 
 ### 3.3 Chi tiết việc
@@ -457,7 +460,7 @@ Truy về: NT-VIEC-01
 **FR-VIEC-06** Việc mới (từ popup, Thêm việc nhanh, agent, nhân bản ngoại trừ vị trí ở FR-VIEC-48, lần do series sinh) nằm cuối nhóm việc chưa xong của ngày dự định, hoặc cuối Drift.
 Truy về: NT-VIEC-01
 
-**FR-VIEC-07** Phím tắt toàn cục (mặc định Ctrl+Alt+N, đổi được ở Cài đặt) và mục "Thêm việc nhanh" ở menu khay mở popup Thêm việc trong cửa sổ Thêm việc nhanh, kể cả khi app thu nhỏ hay ẩn ở khay. Chip Ngày mặc định là Drift. Enter lưu, đóng cửa sổ, giữ app ở trạng thái trước đó, không hiện toast.
+**FR-VIEC-07** Phím tắt toàn cục (mặc định Ctrl+Alt+N, đổi được ở Cài đặt › Windows) và mục "Thêm việc nhanh" ở menu khay mở popup Thêm việc trong cửa sổ Thêm việc nhanh, kể cả khi app thu nhỏ hay ẩn ở khay. Chip Ngày mặc định là Drift. Enter lưu, đóng cửa sổ, giữ app ở trạng thái trước đó, không hiện toast. Vị trí, lớp, focus, bấm ra ngoài giữ nội dung và đổi phím theo FR-WIN-16 đến 31.
 Truy về: NT-VIEC-02
 
 ### Thuộc tính

@@ -3,7 +3,7 @@
 > **Every morning, a fresh start.**
 > Ứng dụng lập kế hoạch ngày và tuần giúp người bận rộn chậm lại, lên kế hoạch bình tĩnh và giữ cân bằng giữa công việc với cuộc sống.
 
-Cập nhật: 05/12/2026 (#18) · Trạng thái: concept và prototype, chưa phát triển
+Cập nhật: 05/12/2026 (#20) · Trạng thái: concept và prototype, chưa phát triển
 
 ---
 
@@ -96,8 +96,8 @@ Concept chạy qua các khoảnh khắc của ngày và tuần. **Bản 1.0 bỏ
 
 ## 6. Tính năng riêng cho Windows
 
-- Cửa sổ có hiệu ứng Mica (Windows 11). Sau 1.0: màn lập kế hoạch đầu ngày mở toàn màn hình, kèm vòng tròn thở.
-- **Widget nổi trên desktop:** hiển thị việc đang làm và thời gian đã làm, cho bấm xong hoặc chuyển sang việc khác, kèm giờ kết thúc công việc hôm nay.
+- Cửa sổ không có thanh tiêu đề của Windows, nút thu nhỏ, phóng to, đóng cùng tông với app. Sau 1.0: hiệu ứng Mica (Windows 11); màn lập kế hoạch đầu ngày mở toàn màn hình, kèm vòng tròn thở.
+- **Widget nổi trên desktop:** hiển thị việc đang làm, Thực tế / Kế hoạch, cho dừng, chạy, xong và nghỉ 5 phút; không có nút chuyển việc (#17, #20).
 - Icon ở khay hệ thống (tray), cộng một phím tắt mở cửa sổ Thêm việc nhanh (mặc định vào Drift) mà không cần mở app.
 
 ## 9. Thuật ngữ

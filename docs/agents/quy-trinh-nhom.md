@@ -14,6 +14,7 @@ Chạy skill `grill-with-docs` trên nhánh `grill/flow-<nhóm>`.
 3. **Tạo ticket viết tài liệu** (`wayfinder:task`):
    - tiêu đề `Viết features/<nhóm>.md và tests/<nhóm>.md`;
    - thân ticket gồm nguồn (comment kết quả, ADR mới) và danh sách file đã viết cần quét theo quyết định mới;
+   - thân ticket có mục **checklist bắt buộc**: mỗi quyết định đã chốt trong phiên là một ô `- [ ]`, gom theo chủ đề, ghi đủ số liệu (phím, kích thước, vị trí) để dò được mà không cần mở lại phiên. Ví dụ: #68;
    - gắn ticket làm sub-issue của #1, chặn bởi issue grilling.
 4. **Comment "Kết quả"** lên issue grilling:
    - mỗi chủ đề một mục, mục nào có ADR thì ghi mã ADR;
@@ -36,11 +37,12 @@ Chạy skill `grill-with-docs` trên nhánh `grill/flow-<nhóm>`.
    - sửa FR, test và bảng truy vết;
    - thay "chờ #<grilling>" ở `tests/xuyen-nhom.md` bằng mã FR thật;
    - thêm file mới vào bảng của `docs/CLAUDE.md`.
-5. **Chạy `python scripts/check-docs.py --gh`** cho tới khi báo "ổn".
-6. **Cho subagent review độc lập** theo [`review-tai-lieu.md`](review-tai-lieu.md):
+5. **Dò checklist của ticket:** với mỗi ô, tìm FR trong file vừa viết hay file đã quét, ghi mã FR cạnh ô rồi tick trên ticket. Ô chưa có FR thì sửa file cho có, không tick suông.
+6. **Chạy `python scripts/check-docs.py --gh`** cho tới khi báo "ổn".
+7. **Cho subagent review độc lập** theo [`review-tai-lieu.md`](review-tai-lieu.md):
    - subagent chỉ đọc, không sửa;
    - đưa subagent nguồn (comment kết quả, ADR), không đưa kết luận của mình.
    - Xử lý phát hiện theo mục "Nhận phát hiện review" trong file đó.
-7. **Mở PR** vào `main`, thân PR có `Closes #<ticket>`, comment link PR lên ticket. Ticket để mở và PR chưa merge tới khi người dùng duyệt xong các điểm suy ra.
+8. **Mở PR** vào `main`, thân PR có `Closes #<ticket>`, comment link PR lên ticket. Ticket để mở và PR chưa merge tới khi người dùng duyệt xong các điểm suy ra.
 
-**Xong khi:** `check-docs.py --gh` báo "ổn", mọi phát hiện review đã được xếp loại, PR đã mở, và các điểm cần người dùng quyết được liệt kê trong comment trên ticket.
+**Xong khi:** mọi ô checklist của ticket đã tick kèm mã FR, `check-docs.py --gh` báo "ổn", mọi phát hiện review đã được xếp loại, PR đã mở, và các điểm cần người dùng quyết được liệt kê trong comment trên ticket.

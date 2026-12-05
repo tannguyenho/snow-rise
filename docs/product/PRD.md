@@ -205,11 +205,13 @@ Flow chốt ở #17; flow chi tiết, FR và test case: [`features/tap-trung.md`
 
 **9. Windows** ([`features/windows.md`](features/windows.md))
 
-- Icon khay hệ thống, chạy nền khi đóng cửa sổ, tự khởi động cùng Windows (tắt được).
-- Phím tắt toàn cục mở cửa sổ Thêm việc nhanh (ngày mặc định là Drift), kể cả khi cửa sổ app đang đóng.
-- Widget nổi: nội dung và nút chốt ở #17 (nhóm 6); #20 chốt hành vi cửa sổ (vị trí, kéo, luôn trên, nền, nhiều màn hình). Tự hiện khi có timer chạy mà cửa sổ app mất focus. Nâng từ *Nên có* lên *Bắt buộc* ở #8. Phải prototype kỹ thuật trước khi viết flow (#20); nếu nền trong suốt không ổn thì dùng nền đặc bo góc.
-- *Nên có:* hiệu ứng Mica (chỉ Windows 11).
-- *Nên có:* phím tắt toàn cục bật/dừng timer.
+- Icon khay hệ thống: bấm trái mở cửa sổ app; menu `Mở Snow Rise` · `Thêm việc nhanh` · `Thoát`. Đóng cửa sổ (×, Alt+F4) là **chạy nền**, không báo gì; **thoát hẳn** chỉ từ menu khay, không hỏi, kể cả khi timer đang chạy (#20).
+- Tự khởi động cùng Windows, mặc định bật, tắt được: tự chạy thì app nằm ở khay, không mở cửa sổ (#20).
+- Cửa sổ app không có thanh tiêu đề của Windows: ba nút – □ × do app vẽ ở góc phải trên; kéo cửa sổ ở vùng trống của header. Lần đầu mở phóng to (#20).
+- Phím tắt toàn cục mở cửa sổ Thêm việc nhanh (ngày mặc định là Drift), kể cả khi cửa sổ app đang đóng. Cửa sổ hiện giữa màn hình chính; bấm ra ngoài thì đóng mà giữ nội dung đang viết (#20).
+- Widget nổi: nội dung và nút chốt ở #17 (nhóm 6), hành vi cửa sổ ở #20: nền đặc bo góc, lần đầu ở góc phải trên màn hình chính, kéo thả được, nhớ vị trí, nằm trên mọi cửa sổ, không giành focus. Tự hiện khi có timer chạy mà cửa sổ app mất focus. Nâng từ *Nên có* lên *Bắt buộc* ở #8. Prototype kỹ thuật làm ở milestone code, không chặn flow (#20).
+- *Nên có:* phím tắt toàn cục bật/dừng timer, mặc định Ctrl+Alt+Space (#20).
+- Hiệu ứng Mica chuyển sang sau 1.0 (#20).
 
 **10. Thông báo** ([`features/thong-bao.md`](features/thong-bao.md))
 
@@ -262,6 +264,7 @@ Flow chốt ở #17; flow chi tiết, FR và test case: [`features/tap-trung.md`
   - Bảng không có tab Hôm nay (#15). Lịch có tab Hôm nay để kéo việc vào giờ, thay quyết định của #15 (#16). Màn Lưu trữ giữ tab Hôm nay (#13). Tab Lịch ở Bảng hiện lịch của hôm nay (#15).
   - **Ngoại lệ có chủ đích** (#14, [ADR-0004](../adr/0004-muc-tieu-hoan-thanh-bang-tay-theo-tuan.md)): Hôm nay có cả cột mục tiêu lẫn tab Mục tiêu. Cột chỉ hiện tên và trạng thái, còn tab hiện card có việc và thời gian, nên hai chỗ không lặp nhau.
 - Thanh điều hướng trái và thanh bên phải đều thu gọn được thành một dải icon, mặc định mở, không có phím tắt. Trạng thái đóng/mở của mỗi thanh là cài đặt của máy (#15). Quy tắc cho cửa sổ hẹp do design chốt.
+- **Không có thanh tiêu đề** của Windows (#20): ba nút – □ × do app vẽ, nằm trong một khối ở góc phải trên cửa sổ, cùng tông với app. Vùng trống ở header của mỗi màn dùng để kéo cửa sổ, bấm đúp để phóng to hay khôi phục, bấm chuột phải để mở menu hệ thống; rê chuột lên □ hiện Snap Layouts. Design phải chừa vùng trống ở header mọi màn, kể cả Tập trung. Cửa sổ nhỏ nhất 960×600.
 - Mục tiêu không có màn riêng: nó là một tab trong thanh bên của Hôm nay, Bảng, Lịch và Lưu trữ.
 
 ### 5.2 Popup
@@ -283,6 +286,7 @@ Flow chốt ở #17; flow chi tiết, FR và test case: [`features/tap-trung.md`
 |---|---|
 | Mở app lần đầu tiên | Onboarding, xong thì sang Hôm nay |
 | Mở app những lần sau, kể cả từ icon khay hay phím tắt | Hôm nay |
+| Windows khởi động, app tự chạy | Chỉ icon khay, không mở cửa sổ (#20) |
 | Bấm thông báo của agent (lượt xong hoặc cần trả lời) | Hôm nay, tab Agent mở đúng cuộc đó |
 | Phím tắt toàn cục thêm việc nhanh, hoặc mục Thêm việc nhanh ở menu khay | Cửa sổ Thêm việc nhanh, không mở cửa sổ app |
 | Rời cửa sổ app khi timer đang chạy | Widget nổi |
@@ -309,7 +313,7 @@ Dialog xác nhận, menu và toast không liệt kê ở đây; chúng nằm tro
 | Lưu trữ | Giữ và sắp việc chưa xếp ngày (Drift) | Sáu ngăn (Nháp, 1–2 tuần tới, Tháng tới, Quý tới, Năm tới, Một ngày nào đó) luôn hiện đủ, thu gọn được; nút "+ Thêm việc" ở đầu màn và nút + của từng ngăn; lọc channel và Priority; kéo đổi chỗ và đổi ngăn; thanh bên. Không có số đếm | Có việc; Drift trống; ngăn trống; đang lọc (nút bộ lọc thành `#personal +2 ×`, #16); lọc không ra việc nào. Chi tiết: #13 | **Vào:** thanh trái, Ctrl+5. **Ra:** các mục của thanh trái, popup thêm việc, chi tiết việc; kéo việc vào tab Hôm nay hoặc Lịch |
 | Tập trung | Làm một việc duy nhất | Trong cửa sổ app, thanh trái thu gọn (icon ở header mở lại), không có thanh bên. Hàng việc: ô xong, tiêu đề, Thực tế (dropdown, số nhảy giây khi đang chạy), Kế hoạch (dropdown), ▶ / ⏸, Nghỉ 5 phút; subtask (ô xong, tiêu đề, Thực tế, Kế hoạch, ▶ khi hover, kéo đổi chỗ, thêm tại chỗ); ghi chú sửa tại chỗ. Mép phải: lịch của hôm nay (timebox và việc, không đổi ngày) trượt ra khi rê chuột hoặc phím H. Chi tiết: [`features/tap-trung.md`](features/tap-trung.md) | Đang chạy timer; chưa chạy; đang hiện một việc trong khi timer của việc khác chạy; đang nghỉ; hết việc chưa xong (một dòng "🎉 Hoàn thành mọi công việc") | **Vào:** mục Tập trung trên thanh trái hoặc Ctrl+4 (có timer thì hiện việc đó, không thì việc chưa xong đầu tiên của hôm nay, chưa chạy); ▶ hoặc F trên dòng việc, ▶ trên subtask hay Bắt đầu trong Chi tiết việc (chạy timer); bấm widget nổi. **Ra:** Esc về màn trước, hiện lại như lúc rời; Ctrl+1/2/3/5; timer vẫn chạy |
 | Thùng rác | Khôi phục việc đã xoá | Việc ở trạng thái Đã xoá trong 30 ngày, mới xoá ở trên. Mỗi dòng: tiêu đề, channel, ngày xoá, "còn n ngày", nút Khôi phục. Không có xoá vĩnh viễn | Có việc; trống | **Vào:** cuối thanh trái. **Ra:** các mục của thanh trái; bấm một việc thì mở popup chi tiết việc chỉ đọc |
-| Cài đặt | Chỉnh app | Mục **Lịch** (#19): phần lịch làm việc (ngày làm việc, giờ làm từng ngày, giờ làm mặc định, #16) ở trên, phần kết nối Google ở dưới (chưa kết nối: nút "Kết nối Google Calendar"; đang chờ trình duyệt: "Đang chờ trình duyệt…" và Huỷ; đã kết nối: tên tài khoản, "Ngắt kết nối", "Đồng bộ ngay", danh sách lịch có ô chọn; lỗi kết nối: "Kết nối lại"; GC-02, GC-05, GC-06, GC-14); giao diện, thông báo, Channel (thêm, đổi tên, đổi màu từ bảng 12 màu, kéo sắp thứ tự, xoá kèm chọn channel nhận việc; chỉ còn một channel thì không xoá được; #15), Agent (dò và kết nối Claude Code, nút "Kiểm tra lại"), dữ liệu (xuất, nhập, sao lưu), Windows (tự khởi động, phím tắt thêm việc nhanh) | Chờ #22 | **Vào:** cuối thanh trái; mục "Quản lý channel" ở dropdown channel mở thẳng mục Channel; `Quản lý lịch…` hoặc `Kết nối Google Calendar…` ở dòng cuối menu `Hiện lịch` (header tab Lịch và màn Lịch) mở thẳng phần kết nối của mục Lịch (#15, #19). **Ra:** các mục của thanh trái |
+| Cài đặt | Chỉnh app | Mục **Lịch** (#19): phần lịch làm việc (ngày làm việc, giờ làm từng ngày, giờ làm mặc định, #16) ở trên, phần kết nối Google ở dưới (chưa kết nối: nút "Kết nối Google Calendar"; đang chờ trình duyệt: "Đang chờ trình duyệt…" và Huỷ; đã kết nối: tên tài khoản, "Ngắt kết nối", "Đồng bộ ngay", danh sách lịch có ô chọn; lỗi kết nối: "Kết nối lại"; GC-02, GC-05, GC-06, GC-14); giao diện, thông báo, Channel (thêm, đổi tên, đổi màu từ bảng 12 màu, kéo sắp thứ tự, xoá kèm chọn channel nhận việc; chỉ còn một channel thì không xoá được; #15), Agent (dò và kết nối Claude Code, nút "Kiểm tra lại"), dữ liệu (xuất, nhập, sao lưu), Windows (tự khởi động, phím Thêm việc nhanh, phím bật/dừng timer; phím bị chiếm hay trùng thì dòng đỏ dưới ô, #20) | Chờ #22 | **Vào:** cuối thanh trái; mục "Quản lý channel" ở dropdown channel mở thẳng mục Channel; `Quản lý lịch…` hoặc `Kết nối Google Calendar…` ở dòng cuối menu `Hiện lịch` (header tab Lịch và màn Lịch) mở thẳng phần kết nối của mục Lịch (#15, #19). **Ra:** các mục của thanh trái |
 
 ### 6.2 Tab thanh bên
 
@@ -337,8 +341,8 @@ Dialog xác nhận, menu và toast không liệt kê ở đây; chúng nằm tro
 
 | Cửa sổ | Mục đích | Nội dung chính | Trạng thái | Vào / ra |
 |---|---|---|---|---|
-| Widget nổi | Theo dõi việc đang làm khi rời cửa sổ app | Tiêu đề là việc hoặc subtask đang làm (không cả hai), `0:00:00 / Kế hoạch` nhảy giây, ⏸ / ▶; hover hiện Xong, Nghỉ 5 phút, Cài đặt (mở Cài đặt › Widget), ẩn widget. Chi tiết: [`features/tap-trung.md`](features/tap-trung.md); hành vi cửa sổ: #20 | Đang chạy; đã dừng; đang nghỉ (đếm ngược 5 phút, hover hiện "Tiếp tục công việc") | **Vào:** tự hiện khi có timer chạy mà cửa sổ app mất focus. **Ra:** quay lại app; bấm widget (mở màn Tập trung); ẩn widget (tới lần timer chạy kế tiếp); timer tự dừng |
-| Thêm việc nhanh | Thêm việc mà không mở app | Popup Thêm việc trong một cửa sổ riêng ở giữa màn hình; ngày mặc định là Drift | Như popup Thêm việc. Hành vi cửa sổ chờ #20 | **Vào:** phím tắt toàn cục (mặc định Ctrl+Alt+N), kể cả khi app thu nhỏ hay ẩn. **Ra:** Enter lưu, cửa sổ đóng, app vẫn ẩn; Esc huỷ |
+| Widget nổi | Theo dõi việc đang làm khi rời cửa sổ app | Tiêu đề là việc hoặc subtask đang làm (không cả hai), `0:00:00 / Kế hoạch` nhảy giây, ⏸ / ▶; hover hiện Xong, Nghỉ 5 phút, Cài đặt (mở Cài đặt › Widget), ẩn widget. Nền đặc bo góc, kích thước cố định; lần đầu ở góc phải trên màn hình chính (cách mép phải 40 px, mép trên 56 px), kéo thả được, nhớ vị trí theo màn hình; nằm trên mọi cửa sổ, không giành focus, không có ở taskbar và Alt+Tab (#20). Chi tiết: [`features/tap-trung.md`](features/tap-trung.md) | Đang chạy; đã dừng; đang nghỉ (đếm ngược 5 phút, hover hiện "Tiếp tục công việc") | **Vào:** tự hiện khi có timer chạy mà cửa sổ app mất focus. **Ra:** quay lại app; bấm widget (mở màn Tập trung); ẩn widget (tới lần timer chạy kế tiếp); timer tự dừng |
+| Thêm việc nhanh | Thêm việc mà không mở app | Popup Thêm việc trong một cửa sổ riêng ở giữa màn hình chính, nằm trên mọi cửa sổ trừ widget, không kéo được, không có ở taskbar; ngày mặc định là Drift | Như popup Thêm việc; mở lại sau khi bấm ra ngoài thì còn nội dung đang viết (#20) | **Vào:** phím tắt toàn cục (mặc định Ctrl+Alt+N) hay mục Thêm việc nhanh ở menu khay, kể cả khi app thu nhỏ hay ẩn; chưa xong onboarding thì mở cửa sổ app ở onboarding. **Ra:** Enter lưu, cửa sổ đóng, app vẫn ẩn; Esc huỷ; bấm ra ngoài thì đóng, giữ nội dung (#20) |
 
 ## 7. Sau 1.0
 
@@ -351,6 +355,7 @@ Chỉ liệt kê, không có flow, FR hay test case ở bản 1.0.
 - **Agent:** hỗ trợ agent khác ngoài Claude Code, plugin Claude Code của Snow Rise, gợi ý thời lượng. Học từ thói quen chuyển vào 1.0 (#18).
 - **Kết nối ngoài:** Outlook; tích hợp Gmail, Jira, Notion, Slack, Teams; chia sẻ và recap qua email.
 - **Google Calendar:** nhiều tài khoản Google; chọn lịch đích để ghi timebox, kể cả lịch chính; kéo sự kiện thành việc (timebox liên kết sự kiện); xác minh app với Google, bắt buộc trước khi vượt 100 người dùng (cần trang chủ và chính sách quyền riêng tư trên domain đã xác minh, giải trình scope, video demo).
+- **Windows:** hiệu ứng Mica (#20).
 - **Tài khoản và ngôn ngữ:** tài khoản, đồng bộ cloud, thanh toán, giao diện tiếng Anh, mobile.
 
 ### Đã bỏ, không làm ở bản nào

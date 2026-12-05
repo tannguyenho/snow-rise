@@ -2,6 +2,15 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-05 · Flow nhóm Windows (#20)
+
+- Đóng cửa sổ (×, Alt+F4) là chạy nền, không báo gì; thoát hẳn chỉ từ menu khay, không hỏi, kể cả khi timer chạy hay agent đang chạy lượt. Khay: bấm trái mở app, menu Mở Snow Rise · Thêm việc nhanh · Thoát. Tự khởi động thì chỉ nằm ở khay.
+- Cửa sổ app không có thanh tiêu đề của Windows, ba nút – □ × do app vẽ ở góc phải trên, kéo ở vùng trống của header (WIN-12 mới). Lần đầu mở phóng to; nhỏ nhất 960×600.
+- Cửa sổ Thêm việc nhanh ở giữa màn hình chính, nằm trên mọi cửa sổ trừ widget; bấm ra ngoài thì đóng, giữ nội dung đang viết; đóng chỉ ẩn, giữ renderer (WIN-09).
+- Widget nền đặc bo góc (WIN-08), lần đầu ở góc phải trên màn hình chính, kéo thả được, nhớ vị trí theo màn hình, không giành focus. Prototype kỹ thuật làm ở milestone code, không chặn flow.
+- Cài đặt › Windows: tự khởi động, phím Thêm việc nhanh, phím bật/dừng timer (*Nên có*, Ctrl+Alt+Space); phím bị chiếm hay trùng thì dòng đỏ dưới ô. Mica (WIN-07) chuyển sang sau 1.0.
+- SRS mục 2.4 và 4, PRD nhóm 9, khung cửa sổ, điểm vào, danh mục màn; CONTEXT mục 6. Glossary: thêm **Thêm việc nhanh**, **Chạy nền**, **Thoát hẳn**.
+
 ## 2026-12-05 · Features và test case nhóm Google Calendar (#65)
 
 - `features/lich-google.md`: 28 FR `FR-GC`, 9 dòng nghiệm thu, 33 điểm suy ra, đã duyệt theo đề xuất ở #65 (9 từ comment kết quả #19, 3 khác câu nguồn, còn lại phát sinh khi viết và review). `tests/lich-google.md`: 36 test case `TC-GC`, phủ cả GC-01 đến GC-17; test Giao diện chạy bằng Google giả (TEST-05 mới, điểm 29).

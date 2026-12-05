@@ -430,7 +430,7 @@ Ghi chú: bước 4–6 theo PRIV-02 sửa ở #18 ([ADR-0026](../../adr/0026-li
 
 | | |
 |---|---|
-| Truy về | TEST-02, TEST-03 |
+| Truy về | TEST-02, TEST-03, TEST-05 |
 | Dạng | Lỗi |
 | Ưu tiên | P1 |
 | Cách chạy | Thủ công |
@@ -441,7 +441,8 @@ Ghi chú: bước 4–6 theo PRIV-02 sửa ở #18 ([ADR-0026](../../adr/0026-li
 | 1 | Thử từng cửa để đặt đồng hồ giả và timezone giả | Không có tác dụng. App dùng giờ và timezone của Windows |
 | 2 | Thử cửa nạp bộ dữ liệu mẫu | Không có tác dụng. Dữ liệu không đổi |
 | 3 | Thử cửa đổi đường dẫn lệnh `claude` | Không có tác dụng. App vẫn dò Claude Code theo cách thường |
-| 4 | Thử cửa bật bộ đếm khung hình | Không có tác dụng |
+| 4 | Thử cửa đổi địa chỉ OAuth và Calendar API của Google | Không có tác dụng. Bấm "Kết nối Google Calendar" vẫn mở trang đăng nhập thật của Google |
+| 5 | Thử cửa bật bộ đếm khung hình | Không có tác dụng |
 
 Ghi chú: chạy với mỗi bản cài thử. Khi có CI thì tự động hoá.
 
@@ -498,5 +499,5 @@ Yêu cầu chung của SRS mục 3–5 và test case phủ nó, gồm cả test 
 | PRIV-01 | TC-SRS-23 |
 | PRIV-02 | TC-XN-05, TC-SRS-23 |
 | TEST-01 | Không có test case, kiểm khi review code |
-| TEST-02, TEST-03 | TC-SRS-24 |
+| TEST-02, TEST-03, TEST-05 | TC-SRS-24 |
 | TEST-04 | TC-SRS-01, TC-SRS-02, TC-SRS-03, TC-SRS-05, TC-SRS-06 (dùng log thời gian để đo; bài đo RAM không đọc log) |

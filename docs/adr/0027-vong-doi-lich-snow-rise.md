@@ -21,3 +21,5 @@ Lịch Snow Rise là lịch phụ app tạo để ghi timebox ([ADR-0003](0003-k
 - Google khuyên không tạo quá 60 lịch trong thời gian ngắn. App chỉ tạo lại lịch tối đa một lần mỗi lượt kéo.
 
 Chốt 05/12/2026 (nguồn: issue #19, Q4, R2-Q4 đến R2-Q7, R4-Q1).
+
+Ghi chú 05/12/2026: "Đang lỗi kết nối thì chỉ dọn trên máy" áp cho `invalid_grant` và 403. Lỗi kết nối do thiếu scope thì token vẫn còn hiệu lực, nên ngắt kết nối vẫn thu hồi token và xoá lịch Snow Rise nếu còn quyền. Ở lần kết nối đầu, lịch tên "Snow Rise" không được chọn dù cờ `selected` là có, vì app chưa có ID nào để nhận ra lịch cũ (#65).

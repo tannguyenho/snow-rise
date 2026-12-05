@@ -1,12 +1,12 @@
 # Test case nhóm Google Calendar
 
-Cập nhật: 05/12/2026 · Trạng thái: bản nháp, chờ duyệt điểm suy ra (#65)
+Cập nhật: 05/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#65)
 
 Test case cho [`features/lich-google.md`](../features/lich-google.md) và cho GC-01 đến GC-17 của [SRS mục 6](../SRS.md#6-tích-hợp-google-calendar), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Nguồn quyết định: #11, #19, [ADR-0003](../../adr/0003-ket-noi-google-calendar-tren-may-lich-rieng.md), [ADR-0027](../../adr/0027-vong-doi-lich-snow-rise.md).
 
 Bước nào kiểm một điểm suy ra của `lich-google.md` mục 7 thì Ghi chú nêu số của điểm đó.
 
-**Google giả.** Test Giao diện, Unit và Tích hợp dùng một Google giả chạy trên máy thay cho OAuth và Calendar API của Google (điểm 29, chờ duyệt). Google giả:
+**Google giả.** Test Giao diện, Unit và Tích hợp dùng một Google giả chạy trên máy thay cho OAuth và Calendar API của Google (TEST-05, điểm 29). Google giả:
 
 - có trang đồng ý giả: chọn tài khoản, bỏ tick từng scope, từ chối, đóng trang;
 - giữ danh sách lịch (cờ `primary`, `selected`, màu) và sự kiện của từng tài khoản; test sửa được sự kiện như người dùng sửa bên Google, kèm `updated`;
@@ -14,7 +14,7 @@ Bước nào kiểm một điểm suy ra của `lich-google.md` mục 7 thì Ghi
 - giả được **mất mạng** và **có mạng lại**;
 - ghi lại mọi request app gửi, để test đếm và đọc lại.
 
-Điểm 29 chưa được duyệt thì test Giao diện ở file này chạy Thủ công với tài khoản Google thật, bỏ các bước cần lỗi dựng sẵn. Ba test Thủ công (TC-GC-05, TC-GC-31, và bước điện thoại của TC-GC-14) luôn dùng tài khoản thật.
+Ba test Thủ công (TC-GC-05, TC-GC-31, và bước điện thoại của TC-GC-14) luôn dùng tài khoản thật.
 
 **Mặc định riêng của file này** (khác khuôn mục 6): MAU-TRONG; "Đồng hồ: T3 08/12/2026 09:00"; Google Calendar **đã kết nối** với tài khoản Google giả `tk-a@example.com`, có ba lịch:
 
@@ -110,7 +110,7 @@ Ghi chú: bước 5 theo GC-11 ("không ghi bù") và FR-BL-29 (timebox tạm kh
 | 3 | Mở màn Lịch | Dòng báo đầu lịch "Thiếu quyền truy cập lịch" kèm "Kết nối lại". Không có toast, không có thông báo Windows |
 | 4 | Bấm "Kết nối lại" ở dòng báo | Trang đồng ý xin lại đủ ba scope |
 | 5 | Đồng ý đủ ba scope | Dòng báo biến mất. Phần kết nối thành đã kết nối, có danh sách lịch: `tk-a@example.com` và Công ty được chọn theo cờ `selected` (điểm 33). Lịch Snow Rise được tạo, có sự kiện của A |
-| 6 | Ngắt kết nối. Bấm kết nối, chọn `tk-a@example.com`, bỏ tick `calendar.calendarlist.readonly`, đồng ý | Lỗi kết nối, câu "Thiếu quyền truy cập lịch"; phần kết nối không có tên tài khoản (điểm 31, cần quyết) |
+| 6 | Ngắt kết nối. Bấm kết nối, chọn `tk-a@example.com`, bỏ tick `calendar.calendarlist.readonly`, đồng ý | Lỗi kết nối, câu "Thiếu quyền truy cập lịch"; phần kết nối không có tên tài khoản (điểm 31) |
 
 #### TC-GC-05 · Kết nối với tài khoản Google thật
 
@@ -139,7 +139,7 @@ Ghi chú: bước 5 theo GC-11 ("không ghi bù") và FR-BL-29 (timebox tạm kh
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | Chưa kết nối. Tài khoản `tk-a@example.com` trên Google giả có thêm lịch "Snow Rise" (gọi là SR0) với hai sự kiện cũ, `selected` có |
-| Ghi chú | Bước 1: điểm 30, cần quyết |
+| Ghi chú | Bước 1: điểm 30 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
@@ -520,7 +520,7 @@ Ghi chú: bước 9 theo điểm 7 và FR-BL-24. Bước 8: timebox đã qua gi�
 | Cách chạy | Giao diện |
 | Tiền điều kiện | Đồng hồ: T3 08/12/2026 11:00 |
 | Dữ liệu | Việc A xếp 08/12, đã xong lúc 10:00, có thêm timebox 08/12 16:00–17:00 (thả vào sau khi xong) có sự kiện |
-| Ghi chú | Điểm 19, chờ duyệt |
+| Ghi chú | Điểm 19 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
@@ -653,7 +653,7 @@ Ghi chú: bước 9 theo điểm 7 và FR-BL-24. Bước 8: timebox đã qua gi�
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
 | Dữ liệu | Việc A xếp T4 09/12, timebox 10:00–11:00 có sự kiện trên SR1 |
-| Ghi chú | Bước 3: điểm 5. Bước 4: điểm 24 |
+| Ghi chú | Bước 3: điểm 5. Bước 4: điểm 24. Bước 5, 6: điểm 32 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
@@ -661,6 +661,8 @@ Ghi chú: bước 9 theo điểm 7 và FR-BL-24. Bước 8: timebox đã qua gi�
 | 2 | Có mạng. Google giả trả `invalid_grant`, bấm "Đồng bộ ngay"; rồi bấm "Ngắt kết nối" | Phần kết nối về nút kết nối. Google giả không nhận request xoá lịch hay thu hồi token; SR1 còn nguyên. DB và Credential Manager đã dọn như TC-GC-32 bước 3 |
 | 3 | Kết nối lại. Google giả trả chậm 10 giây; bấm "Đồng bộ ngay", trong lúc xoay bấm "Ngắt kết nối" | Lượt dừng; lịch Snow Rise bị xoá; phần kết nối về nút kết nối |
 | 4 | Kết nối lại. Google giả mất mạng ngay khi nhận request xoá lịch; bấm "Ngắt kết nối" | Phần kết nối về nút kết nối; DB và Credential Manager đã dọn; lịch Snow Rise vẫn nằm trên Google giả |
+| 5 | Kết nối với `tk-a@example.com`, đủ ba scope (lịch Snow Rise mới, gọi là SR2). Google giả trả `invalid_grant`, bấm "Đồng bộ ngay". Bấm "Kết nối lại", bỏ tick `calendar.events.readonly`, đồng ý | Lỗi kết nối, câu "Thiếu quyền truy cập lịch" |
+| 6 | Bấm "Ngắt kết nối" | Google giả nhận request thu hồi token và request xoá SR2; SR2 không còn. Phần kết nối về nút kết nối; DB và Credential Manager đã dọn như TC-GC-32 bước 3 |
 
 ## 9. Vòng đời lịch Snow Rise
 

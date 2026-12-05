@@ -1,12 +1,12 @@
 # Nhóm Google Calendar
 
-Cập nhật: 05/12/2026 · Trạng thái: bản nháp, chờ duyệt điểm suy ra (#65)
+Cập nhật: 05/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#65)
 
 Flow, checklist nghiệm thu và FR của kết nối Google Calendar: phần kết nối của mục Lịch trong Cài đặt, kết nối và kết nối lại, chọn lịch, kéo sự kiện về, ghi timebox lên lịch Snow Rise, timebox chưa đồng bộ, sửa bên Google, lỗi kết nối, ngắt kết nối, vòng đời lịch Snow Rise. Nguồn là comment kết quả grilling ở #19 và #11, [ADR-0003](../../adr/0003-ket-noi-google-calendar-tren-may-lich-rieng.md) (kết nối chạy trên máy, ghi vào lịch riêng; kể cả ghi chú 05/12/2026 ở cuối) và [ADR-0027](../../adr/0027-vong-doi-lich-snow-rise.md) (vòng đời lịch Snow Rise). Yêu cầu GC-01 đến GC-17 nằm ở [SRS mục 6](../SRS.md#6-tích-hợp-google-calendar); mô hình dữ liệu ở SRS mục 2.2, 2.4, CLD-11, CLD-13. Mâu thuẫn với SRS thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md): Sự kiện ngoài, Lịch Snow Rise, Lỗi kết nối, Chưa đồng bộ, Timebox, Timebox đã đặt, Timebox tạm. Test case: [`tests/lich-google.md`](../tests/lich-google.md).
 
 Cả nhóm là **Bắt buộc**. Không có phần Nên có.
 
-Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ cuối cùng do #25 chốt. Các điểm nguồn chưa nói thẳng nằm ở mục 7, chờ duyệt ở #65.
+Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ cuối cùng do #25 chốt. Các điểm nguồn chưa nói thẳng nằm ở mục 7, đã duyệt ở #65.
 
 ---
 
@@ -107,9 +107,9 @@ Theo GC-02, GC-03, GC-06, GC-10, GC-11.
 - **Huỷ** trong lúc chờ, hoặc thoát hẳn app trong lúc chờ (điểm 4): phần kết nối về lại nút "Kết nối Google Calendar". Cổng loopback đóng; người dùng đi tiếp trong trình duyệt thì trang báo lỗi của trình duyệt, app không nhận.
 - **Từ chối** trên màn của Google: phần kết nối về lại nút kết nối, không kèm chữ nào.
 - **Đổi mã thất bại** (mạng đứt sau khi người dùng đồng ý): như từ chối (điểm 22).
-- **Bỏ tick một scope:** kết nối ở trạng thái lỗi kết nối với câu "Thiếu quyền truy cập lịch" (mục 3.8). App không tạo lịch, không kéo, không đẩy. Token đã cấp được giữ, không thu hồi (điểm 2). Thiếu `calendar.calendarlist.readonly` thì app không đọc được lịch chính, nên phần kết nối không có tên tài khoản (điểm 31, cần quyết).
+- **Bỏ tick một scope:** kết nối ở trạng thái lỗi kết nối với câu "Thiếu quyền truy cập lịch" (mục 3.8). App không tạo lịch, không kéo, không đẩy. Token đã cấp được giữ, không thu hồi (điểm 2). Thiếu `calendar.calendarlist.readonly` thì app không đọc được lịch chính, nên phần kết nối không có tên tài khoản (điểm 31).
 - **Offline:** nút "Kết nối Google Calendar" không bị disable; trình duyệt tự báo không có mạng, app ở "Đang chờ trình duyệt…" cho tới khi người dùng Huỷ (điểm 22).
-- Kết nối lần đầu bằng tài khoản đang có sẵn một lịch "Snow Rise" cũ (ví dụ của một lần kết nối trước, lúc ngắt đang lỗi kết nối): app vẫn tạo lịch mới; lịch cũ hiện trong danh sách như lịch thường, không được chọn (GC-16). Ở lần đầu app chưa có ID nào để so, nên nhận lịch cũ theo tên "Snow Rise" (điểm 30, cần quyết).
+- Kết nối lần đầu bằng tài khoản đang có sẵn một lịch "Snow Rise" cũ (ví dụ của một lần kết nối trước, lúc ngắt đang lỗi kết nối): app vẫn tạo lịch mới; lịch cũ hiện trong danh sách như lịch thường, không được chọn (GC-16). Ở lần đầu app chưa có ID nào để so, nên nhận lịch cũ theo tên "Snow Rise" (điểm 30).
 
 ### 3.3 Chọn lịch
 
@@ -261,7 +261,8 @@ Theo GC-14, ADR-0027.
 
 - Timebox trong app giữ nguyên. Kết nối lần sau là lần đầu: lịch Snow Rise mới, ghi lại timebox chưa diễn ra.
 - **Offline:** nút "Ngắt kết nối" bị disable.
-- **Đang lỗi kết nối:** chỉ dọn trên máy (bước 3, xoá token); lịch Snow Rise nằm lại trên Google vì app không còn quyền.
+- **Đang lỗi kết nối** do `invalid_grant` hay 403: chỉ dọn trên máy (bước 3, xoá token); lịch Snow Rise nằm lại trên Google vì app không còn quyền.
+- **Đang lỗi kết nối do thiếu scope:** token vẫn còn hiệu lực, nên app vẫn thu hồi token và xoá lịch Snow Rise nếu có và còn quyền; không xoá được thì lịch nằm lại. Rồi dọn trên máy như bước 3 (điểm 32).
 - **Đang chạy lượt:** lượt dừng; phần đã ghi lên Google nằm trên lịch sắp bị xoá (điểm 5).
 - **Xoá lịch trên Google thất bại giữa chừng** (mạng đứt sau khi bấm): app vẫn dọn trên máy như khi lỗi kết nối; lịch nằm lại (điểm 24).
 - Đang chờ trình duyệt thì không có nút "Ngắt kết nối".
@@ -386,7 +387,7 @@ Truy về: NT-GC-07
 **FR-GC-25** Bấm "Ngắt kết nối" thì app không hỏi, xoá lịch Snow Rise trên Google, thu hồi token với Google, xoá token trong Credential Manager, xoá bản sao sự kiện ngoài, ID sự kiện và cờ "cần đẩy" trên timebox, lựa chọn lịch và ID lịch Snow Rise. Timebox trong app giữ nguyên. Phần kết nối về nút "Kết nối Google Calendar"; menu `Hiện lịch` theo FR-GC-02 khi chưa kết nối; mọi ↻ và dòng báo lỗi kết nối biến mất. Lần kết nối sau là lần đầu (FR-GC-06) (GC-14, ADR-0027).
 Truy về: NT-GC-08
 
-**FR-GC-26** Offline thì nút "Ngắt kết nối" bị disable. Đang lỗi kết nối thì app chỉ dọn trên máy (mọi thứ ở FR-GC-25 trừ xoá lịch và thu hồi token); lịch Snow Rise nằm lại trên Google. Đang chạy lượt thì lượt dừng. Xoá lịch trên Google thất bại giữa chừng thì app vẫn dọn trên máy như khi lỗi kết nối (GC-14, ADR-0027).
+**FR-GC-26** Offline thì nút "Ngắt kết nối" bị disable. Đang lỗi kết nối do `invalid_grant` hay 403 thì app chỉ dọn trên máy (mọi thứ ở FR-GC-25 trừ xoá lịch và thu hồi token); lịch Snow Rise nằm lại trên Google. Đang lỗi kết nối do thiếu scope thì app vẫn thu hồi token và xoá lịch Snow Rise nếu có và còn quyền (không xoá được thì lịch nằm lại), rồi dọn trên máy như FR-GC-25. Đang chạy lượt thì lượt dừng. Xoá lịch trên Google thất bại giữa chừng thì app vẫn dọn trên máy như khi lỗi kết nối (GC-14, ADR-0027).
 Truy về: NT-GC-08
 
 ### Vòng đời lịch Snow Rise
@@ -413,15 +414,15 @@ Truy về: NT-GC-09
 
 ## 7. Điểm suy ra khi viết
 
-Chờ duyệt ở #65. Mỗi điểm ghi câu đề xuất và FR chứa nó.
+Mọi điểm đã duyệt theo đề xuất 05/12/2026 ở #65. Mỗi điểm ghi câu đề xuất và FR chứa nó.
 
-### Khác câu nguồn, cần quyết
+### Khác câu nguồn
 
-Phát hiện khi review. FR viết theo câu nguồn; đề xuất ghi ở từng điểm, đánh số tiếp theo danh sách bên dưới.
+Phát hiện khi review, đánh số tiếp theo danh sách bên dưới. Đã duyệt theo đề xuất; FR và SRS sửa theo (GC-02, GC-06, GC-14).
 
-30. **Lịch "Snow Rise" cũ ở lần kết nối đầu.** GC-06 chọn sẵn theo cờ `selected` ở lần kết nối đầu; GC-16 và ADR-0027 nói lịch Snow Rise cũ còn sót "mặc định không được chọn". Lúc đó app chưa lưu ID nào, nên chỉ nhận ra lịch cũ bằng tên. FR theo GC-16 (FR-GC-06, 07). **Đề xuất:** ở lần kết nối đầu, lịch tên đúng "Snow Rise" không được chọn dù cờ `selected` là có; điểm 9 (nhận bằng ID, không bằng tên) chỉ áp cho lịch Snow Rise đang dùng. Phương án khác: lần đầu theo `selected`, lịch cũ có thể được chọn và sự kiện cũ của nó thành giờ bận.
-31. **Thiếu scope `calendar.calendarlist.readonly`.** GC-02 nhận ra tài khoản bằng lịch chính "trong danh sách lịch", mà đọc danh sách lịch cần đúng scope này. **Đề xuất:** thiếu scope này thì phần kết nối không có tên tài khoản, chỉ "Lỗi kết nối", "Ngắt kết nối", "Kết nối lại"; dòng báo vẫn là "Thiếu quyền truy cập lịch"; "Kết nối lại" thành công mới so cùng hay khác tài khoản. Nếu trước đó đã có tài khoản (kết nối lại mà bỏ tick) thì giữ tên cũ (FR-GC-01, 05).
-32. **Ngắt kết nối khi lỗi kết nối do thiếu scope.** GC-14: "Đang lỗi kết nối thì chỉ dọn trên máy; lịch Snow Rise nằm lại trên Google vì app không còn quyền". Với thiếu scope thì token vẫn còn hiệu lực và có thể vẫn còn quyền xoá lịch. FR theo câu nguồn (FR-GC-26), nên token hợp lệ nằm lại trên Google. **Đề xuất:** thiếu scope thì vẫn thu hồi token, và xoá lịch Snow Rise nếu có và còn quyền; chỉ `invalid_grant` và 403 mới chỉ dọn trên máy.
+30. **Lịch "Snow Rise" cũ ở lần kết nối đầu.** GC-06 chọn sẵn theo cờ `selected` ở lần kết nối đầu; GC-16 và ADR-0027 nói lịch Snow Rise cũ còn sót "mặc định không được chọn". Lúc đó app chưa lưu ID nào, nên chỉ nhận ra lịch cũ bằng tên. **Đề xuất:** ở lần kết nối đầu, lịch tên đúng "Snow Rise" không được chọn dù cờ `selected` là có; điểm 9 (nhận bằng ID, không bằng tên) chỉ áp cho lịch Snow Rise đang dùng. Phương án khác: lần đầu theo `selected`, lịch cũ có thể được chọn và sự kiện cũ của nó thành giờ bận (FR-GC-06, 07; GC-06).
+31. **Thiếu scope `calendar.calendarlist.readonly`.** GC-02 nhận ra tài khoản bằng lịch chính "trong danh sách lịch", mà đọc danh sách lịch cần đúng scope này. **Đề xuất:** thiếu scope này thì phần kết nối không có tên tài khoản, chỉ "Lỗi kết nối", "Ngắt kết nối", "Kết nối lại"; dòng báo vẫn là "Thiếu quyền truy cập lịch"; "Kết nối lại" thành công mới so cùng hay khác tài khoản. Nếu trước đó đã có tài khoản (kết nối lại mà bỏ tick) thì giữ tên cũ (FR-GC-01, 05; GC-02).
+32. **Ngắt kết nối khi lỗi kết nối do thiếu scope.** GC-14: "Đang lỗi kết nối thì chỉ dọn trên máy; lịch Snow Rise nằm lại trên Google vì app không còn quyền". Với thiếu scope thì token vẫn còn hiệu lực và có thể vẫn còn quyền xoá lịch. Theo câu nguồn thì token hợp lệ nằm lại trên Google. **Đề xuất:** thiếu scope thì vẫn thu hồi token, và xoá lịch Snow Rise nếu có và còn quyền; chỉ `invalid_grant` và 403 mới chỉ dọn trên máy (FR-GC-26; GC-14, ghi chú vào ADR-0027).
 
 ### Từ comment kết quả của #19
 
@@ -473,4 +474,4 @@ Lỗi kết nối và kết nối:
 
 Test:
 
-29. **Google giả cho test Giao diện.** Đề xuất thêm vào SRS một yêu cầu TEST-05: bản build test trỏ được địa chỉ OAuth và API của Google sang một Google giả chạy trên máy (như TEST-03 với lệnh `claude`), giả được mất mạng và có mạng lại. Không có nó thì mọi test Giao diện ở `tests/lich-google.md` phải chạy Thủ công với tài khoản Google thật, và các nhánh 5xx, 429, `invalid_grant`, 410 khó dựng tay. Chưa sửa SRS; chờ duyệt.
+29. **Google giả cho test Giao diện.** Đề xuất thêm vào SRS một yêu cầu TEST-05: bản build test trỏ được địa chỉ OAuth và API của Google sang một Google giả chạy trên máy (như TEST-03 với lệnh `claude`), giả được mất mạng và có mạng lại. Không có nó thì mọi test Giao diện ở `tests/lich-google.md` phải chạy Thủ công với tài khoản Google thật, và các nhánh 5xx, 429, `invalid_grant`, 410 khó dựng tay. Đã thêm TEST-05 vào SRS mục 5.6.

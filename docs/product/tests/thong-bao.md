@@ -1,6 +1,6 @@
 # Test case nhóm Thông báo
 
-Cập nhật: 05/12/2026 · Trạng thái: bản nháp, chờ duyệt điểm suy ra (#72)
+Cập nhật: 05/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#72)
 
 Test case cho [`features/thong-bao.md`](../features/thong-bao.md), theo khuôn [`khuon.md`](khuon.md). Môi trường và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Nguồn quyết định: #21, [ADR-0028](../../adr/0028-nhac-dau-ngay-cuoi-ngay-cuoi-tuan-tong-ket-bang-agent.md), WIN-06. Giới hạn thông báo Windows ở Trung tâm thông báo kiểm thêm ở TC-SRS-14 ([`chung.md`](chung.md)).
 

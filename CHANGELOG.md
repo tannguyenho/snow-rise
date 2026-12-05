@@ -4,7 +4,7 @@ Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi c
 
 ## 2026-12-05 · Features và test case nhóm Thông báo (#72)
 
-- `features/thong-bao.md`: 38 FR `FR-TB`, 9 dòng nghiệm thu, mục Prototype kỹ thuật (hạn hết của thông báo), 29 điểm suy ra chờ duyệt ở #72, gồm 1 điểm khác câu nguồn đã quyết: đường agent hay đường lui theo tab Agent đang hiện hay ẩn (FR-TB-17). `tests/thong-bao.md`: 35 test case `TC-TB`.
+- `features/thong-bao.md`: 38 FR `FR-TB`, 9 dòng nghiệm thu, mục Prototype kỹ thuật (hạn hết của thông báo), 29 điểm suy ra, đã duyệt theo đề xuất ở #72 (điểm 14: model, effort của cuộc tổng kết là lựa chọn gần nhất), gồm 1 điểm khác câu nguồn đã quyết: đường agent hay đường lui theo tab Agent đang hiện hay ẩn (FR-TB-17). `tests/thong-bao.md`: 35 test case `TC-TB`.
 - Quét theo #21: `agent.md` FR-AG-06 thêm tổng kết ngày vào harness, FR-AG-07 thêm lời nhắn tổng kết, FR-AG-52, 53 trỏ sang FR-TB; `bang-va-lich.md`, `lich-google.md`, `windows.md` trỏ phần nhắc sang FR-TB; `tests/chung.md` TC-SRS-14 kiểm nút Bắt đầu; `tests/khuon.md` ghi mặc định của nhắc; `tests/agent.md` TC-AG-07, 08, 52; "chờ #21" ở `tests/xuyen-nhom.md` thay bằng FR-TB, các test trọn ngày, trọn tuần có lời nhắc. `lich-google.md` và SRS GC-05: lỗi kết nối không báo về lỗi, lời nhắc Sự kiện Google vẫn có. `docs/CLAUDE.md` thêm hai file.
 
 ## 2026-12-05 · Features và test case nhóm Windows (#68)

@@ -1,6 +1,6 @@
 # Nhóm Thông báo
 
-Cập nhật: 05/12/2026 · Trạng thái: bản nháp, chờ duyệt điểm suy ra (#72)
+Cập nhật: 05/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#72)
 
 Flow, checklist nghiệm thu và FR của sáu loại thông báo: Nhắc đầu ngày, Nhắc cuối ngày, Nhắc cuối tuần, Việc tới giờ, Sự kiện Google, Agent; chỗ báo (thông báo Windows hay toast), giờ nhắc, khi nào không nhắc, bấm vào thì mở đâu, tổng kết bằng agent và Cài đặt › Thông báo. Nguồn là comment kết quả grilling ở #21 và [ADR-0028](../../adr/0028-nhac-dau-ngay-cuoi-ngay-cuoi-tuan-tong-ket-bang-agent.md) (ba lời nhắc ngày, tuần quay lại, tổng kết bằng agent), cùng dòng ghi chú 05/12/2026 ở cuối [ADR-0023](../../adr/0023-bo-ba-nhip-o-1-0-agent-la-khung-tro-chuyen.md) và [ADR-0026](../../adr/0026-lich-chay-va-ghi-nho-cua-agent.md). Cài đặt ở [SRS mục 2.4](../SRS.md#24-cài-đặt); giới hạn thông báo của Windows ở WIN-06; dữ liệu rời máy khi tổng kết ở PRIV-02. Mâu thuẫn với SRS thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md) mục **Thông báo**: Thông báo Windows, Toast, Việc tới giờ, Nhắc đầu ngày, Nhắc cuối ngày, Nhắc cuối tuần. Test case: [`tests/thong-bao.md`](../tests/thong-bao.md).
 
@@ -437,7 +437,7 @@ Truy về: NT-TB-09
 
 ## 7. Điểm suy ra khi viết
 
-Chờ người dùng duyệt ở #72. Mỗi điểm ghi câu đề xuất in đậm và FR chứa nó.
+Mọi điểm đã duyệt theo đề xuất 05/12/2026 ở #72. Mỗi điểm ghi câu đề xuất in đậm và FR chứa nó.
 
 ### Khác câu nguồn, đã quyết
 
@@ -462,7 +462,7 @@ Năm điểm suy ra ở cuối comment kết quả #21, viết vào FR như đ�
 11. **Bắt đầu không làm gì khi việc ở Drift, trong thùng rác, hay đang chạy timer** của chính việc đó, như việc đã xong; ▶ không có ở việc đã xong và việc ở Drift (FR-VIEC-72) (FR-TB-22).
 12. **Giờ nhắc ngày kẹp vào trong ngày đó**: Nhắc đầu ngày hay cuối ngày rơi vào ngày hôm trước (vd. giờ làm từ 00:30, nhắc trước 1 giờ) thì nhắc lúc 00:00; Nhắc cuối ngày rơi vào 24:00 (giờ làm kết thúc 24:00, "Lúc kết thúc giờ làm") thì nhắc 23:59. Để lời nhắc vẫn thuộc đúng ngày làm việc (FR-TB-08, 10).
 13. **Điều kiện có dữ liệu xét lúc báo**, kể cả khi lời nhắc bị lùi; không đạt thì hôm đó (tuần đó) không nhắc, kể cả khi sau đó mới có dữ liệu. Việc trong thùng rác không tính (FR-TB-10, 12, 26).
-14. **Cần người dùng quyết.** **"Model và effort mặc định của tab Agent" đọc là lựa chọn gần nhất của máy**, vì FR-AG-15 cho mọi cuộc mới lấy lựa chọn đó. Cách đọc khác là "Mặc định của Claude Code" và "Mặc định" (không truyền tham số), vì "Mặc định" cũng là tên một lựa chọn ở dropdown. FR đang viết theo cách đọc thứ nhất (FR-TB-15).
+14. **"Model và effort mặc định của tab Agent" đọc là lựa chọn gần nhất của máy**, vì FR-AG-15 cho mọi cuộc mới lấy lựa chọn đó. Cách đọc khác là "Mặc định của Claude Code" và "Mặc định" (không truyền tham số), vì "Mặc định" cũng là tên một lựa chọn ở dropdown. Người dùng chọn lựa chọn gần nhất 05/12/2026 ở #72 (FR-TB-15).
 15. **Lời nhắn tổng kết nằm ở hàng chờ thì không sửa được, chỉ bỏ được bằng ×**, theo "Chữ cố định, không sửa được" của #21; khác tin chờ thường ở FR-AG-22. Cho bỏ vì nếu không, người dùng không có cách gỡ một lời nhắn bấm nhầm (FR-TB-15).
 16. **Bấm lại khi cuộc đã tạo đã bị xoá** thì chỉ mở tab Agent ở cuộc đang mở, không tạo, không gửi; vẫn giữ "không gửi lần hai" của #21 (FR-TB-16).
 17. **Đường lui của Nhắc cuối tuần đổi kiểu xem đã lưu của màn Lịch thành Tuần**, như người dùng tự chọn (FR-BL-16). "Tuần vừa rồi" là tuần tổng kết, kể cả khi bấm sau 00:00 sang tuần mới (FR-TB-17).

@@ -1,6 +1,6 @@
 # Nhóm Windows
 
-Cập nhật: 05/12/2026 · Trạng thái: bản nháp, chờ duyệt điểm suy ra (#68)
+Cập nhật: 05/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#68), trừ điểm 24 chờ duyệt
 
 Flow, checklist nghiệm thu và FR của phần app chạm vào Windows: mở app, đóng xuống khay, thoát hẳn, icon khay, khung cửa sổ app, cửa sổ Thêm việc nhanh, phím tắt toàn cục, Cài đặt › Windows, tự khởi động và hành vi cửa sổ của widget nổi. Nguồn là comment kết quả grilling ở #20 (không có ADR mới), cùng [ADR-0014](../../adr/0014-mot-popup-them-viec-toi-gian-cho-moi-diem-vao.md) (một popup Thêm việc cho mọi điểm vào, kể cả cửa sổ Thêm việc nhanh) và [ADR-0022](../../adr/0022-timer-tu-dung-khi-roi-may-ban-ghi-khong-qua-0h.md) (timer tự dừng khi thoát app). Yêu cầu WIN-01 đến WIN-12 nằm ở [SRS mục 4](../SRS.md#4-yêu-cầu-riêng-cho-windows); cài đặt ở SRS mục 2.4; chỉ tiêu PERF-01, PERF-04, PERF-05, A11Y-04 ở SRS mục 5. Mâu thuẫn với SRS thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md): Thêm việc nhanh, Chạy nền, Thoát hẳn, Widget nổi. Test case: [`tests/windows.md`](../tests/windows.md).
 
@@ -133,7 +133,7 @@ Theo WIN-12, PRD mục 5.1.
 1. Lần đầu mở (chưa có vị trí lưu), cửa sổ **phóng to**: chiếm vùng làm việc, vẫn thấy taskbar. Không phải toàn màn hình che taskbar.
 2. Bấm khôi phục lần đầu: cửa sổ **1280×800**, ở giữa màn hình (điểm 7).
 3. Từ đó app nhớ vị trí, kích thước và trạng thái phóng to; mở lại app thì dùng lại. Màn hình đã lưu không còn (rút màn hình phụ) thì cửa sổ ra giữa màn hình chính (điểm 8).
-4. Kích thước nhỏ nhất **960×600** đơn vị logic (theo tỉ lệ hiển thị của Windows). Ở tỉ lệ cao trên màn hình nhỏ, số này lớn hơn vùng làm việc: xem điểm 1.
+4. Kích thước nhỏ nhất **960×600** đơn vị logic (theo tỉ lệ hiển thị của Windows). Vùng làm việc nhỏ hơn (tỉ lệ cao trên màn hình nhỏ) thì chiều đó nhỏ nhất bằng vùng làm việc (điểm 1).
 
 **Khung:**
 
@@ -202,7 +202,7 @@ Hai phím không trùng phím trong app ở [`viec.md`](viec.md) mục 3.14, vì
 2. Nhấn một tổ hợp hợp lệ: lưu và đăng ký ngay, không có nút Lưu.
 3. Esc: huỷ, ô về phím cũ. Bấm ra ngoài ô cũng huỷ (điểm 14).
 
-- **Hợp lệ:** có Ctrl hoặc Alt (kèm Shift, Win được), cộng đúng một phím chính là chữ A–Z, số 0–9, F1–F12 hay Space. Không hợp lệ (chỉ có phím bổ trợ, không có Ctrl hay Alt, phím chính khác) thì ô không nhận, vẫn chờ, không báo. Riêng Alt+F4 và Alt+Space: xem điểm 2.
+- **Hợp lệ:** có Ctrl hoặc Alt (kèm Shift, Win được), cộng đúng một phím chính là chữ A–Z, số 0–9, F1–F12 hay Space. Alt+F4, Alt+Space và các tổ hợp đã có trong bảng phím trong app (Ctrl+D, Ctrl+Z, Ctrl+F, Ctrl+1 đến Ctrl+5) cũng không hợp lệ (điểm 2). Không hợp lệ thì ô không nhận, vẫn chờ, không báo.
 - Trong lúc ô đang chờ, hai phím toàn cục của app tạm không có tác dụng, để ô nhận được tổ hợp. Nhấn đúng phím đang có của ô thì ô giữ nguyên, không báo (điểm 14).
 - **Bị app khác chiếm** (Windows từ chối đăng ký): giữ phím cũ, dòng đỏ dưới ô "<phím> đang được app khác dùng", ví dụ "Ctrl+Alt+K đang được app khác dùng".
 - **Trùng phím kia:** giữ phím cũ, dòng đỏ "Đang dùng cho Thêm việc nhanh" hay "Đang dùng cho bật/dừng timer".
@@ -328,7 +328,7 @@ Truy về: NT-WIN-04
 **FR-WIN-12** App nhớ vị trí, kích thước (khi không phóng to) và trạng thái phóng to của cửa sổ app, là cài đặt của máy; mở lại app thì dùng lại. Trạng thái thu nhỏ không được nhớ. Màn hình đã lưu không còn, hay vị trí đã lưu nằm ngoài mọi màn hình hiện có, thì cửa sổ ra giữa vùng làm việc của màn hình chính và giữ trạng thái phóng to. Mọi lần mở lại: chiều nào của kích thước đã lưu lớn hơn vùng làm việc thì chiều đó bằng vùng làm việc, nhưng không nhỏ hơn 960×600 (FR-WIN-13); cửa sổ nằm một phần ngoài vùng làm việc thì được đẩy vào trong (SRS mục 2.4, #20).
 Truy về: NT-WIN-04
 
-**FR-WIN-13** Cửa sổ app nhỏ nhất 960×600 đơn vị logic (theo tỉ lệ hiển thị của Windows); kéo mép hay góc không làm cửa sổ nhỏ hơn. Giao diện không vỡ ở kích thước này với tỉ lệ 100–200% (A11Y-04, PRD mục 5.1, #20).
+**FR-WIN-13** Cửa sổ app nhỏ nhất 960×600 đơn vị logic (theo tỉ lệ hiển thị của Windows). Chiều nào của vùng làm việc của màn hình đang chứa cửa sổ nhỏ hơn thì chiều đó nhỏ nhất bằng vùng làm việc; ví dụ 1920×1080 ở 200% (vùng làm việc 960×492) thì nhỏ nhất 960×492. Kéo mép hay góc không làm cửa sổ nhỏ hơn mức này. Giao diện không vỡ ở kích thước nhỏ nhất đó với tỉ lệ 100–200% (A11Y-04, PRD mục 5.1, #20).
 Truy về: NT-WIN-04
 
 **FR-WIN-14** Cửa sổ app không có thanh tiêu đề của Windows. Ba nút – □ × do app vẽ, trong một khối ở góc phải trên cửa sổ, cùng tông với app, có ở mọi màn (kể cả Tập trung, Thùng rác, Cài đặt). Đang phóng to thì □ là biểu tượng khôi phục; bấm □ thì phóng to hay khôi phục (WIN-12, #20).
@@ -371,10 +371,10 @@ Truy về: NT-WIN-05
 **FR-WIN-25** Cài đặt › Windows có ba dòng theo thứ tự: Tự khởi động (công tắc, mặc định bật), Phím Thêm việc nhanh (ô phím, mặc định Ctrl+Alt+N), Phím bật/dừng timer (ô phím, mặc định Ctrl+Alt+Space). Cả ba là cài đặt của máy. Phím bật/dừng timer bị cắt khi lập milestone code thì không có dòng thứ ba (SRS mục 2.4, #20).
 Truy về: NT-WIN-06, NT-WIN-07
 
-**FR-WIN-26** Ô phím hiện tổ hợp đang dùng. Bấm vào ô thì ô ghi "Nhấn tổ hợp phím…" và chờ; nhấn một tổ hợp hợp lệ thì lưu và đăng ký ngay, không có nút Lưu; Esc hay bấm ra ngoài ô thì huỷ, ô về phím cũ. Trong lúc ô chờ, hai phím toàn cục của app không có tác dụng; nhấn đúng phím đang có của ô thì ô giữ nguyên, không báo (#20).
+**FR-WIN-26** Ô phím hiện tổ hợp đang dùng. Bấm vào ô thì ô ghi "Nhấn tổ hợp phím…" và chờ; nhấn một tổ hợp hợp lệ thì lưu và đăng ký ngay, không có nút Lưu; Esc hay bấm ra ngoài ô thì huỷ, ô về phím cũ. Trong lúc ô chờ, hai phím toàn cục của app, phím trong app, Alt+F4 và Alt+Space không có tác dụng: tổ hợp nhấn vào chỉ để ô xét (điểm 24); nhấn đúng phím đang có của ô thì ô giữ nguyên, không báo (#20).
 Truy về: NT-WIN-06
 
-**FR-WIN-27** Tổ hợp hợp lệ có Ctrl hoặc Alt (kèm Shift, Win được) cộng đúng một phím chính là chữ A–Z, số 0–9, F1–F12 hay Space. Tổ hợp không hợp lệ (chỉ có phím bổ trợ, không có Ctrl hay Alt, phím chính khác) thì ô không nhận, vẫn chờ, không báo (#20).
+**FR-WIN-27** Tổ hợp hợp lệ có Ctrl hoặc Alt (kèm Shift, Win được) cộng đúng một phím chính là chữ A–Z, số 0–9, F1–F12 hay Space. Alt+F4, Alt+Space và các tổ hợp đã có trong bảng phím trong app ở [`viec.md`](viec.md) mục 3.14 (Ctrl+D, Ctrl+Z, Ctrl+F, Ctrl+1 đến Ctrl+5) không hợp lệ. Tổ hợp không hợp lệ (chỉ có phím bổ trợ, không có Ctrl hay Alt, phím chính khác, hay thuộc danh sách vừa nêu) thì ô không nhận, vẫn chờ, không báo (#20).
 Truy về: NT-WIN-06
 
 **FR-WIN-28** Nhấn một tổ hợp hợp lệ mà Windows từ chối đăng ký vì app khác đang dùng thì ô giữ phím cũ, dưới ô có dòng đỏ "<phím> đang được app khác dùng"; phím cũ giữ nguyên trạng thái đăng ký. Nhấn tổ hợp đang dùng cho ô kia thì ô giữ phím cũ, dòng đỏ "Đang dùng cho Thêm việc nhanh" hay "Đang dùng cho bật/dừng timer". Dòng đỏ của lần đổi mất khi đổi được phím hay khi rời Cài đặt › Windows (WIN-05, #20).
@@ -439,13 +439,13 @@ Truy về: NT-WIN-08
 
 ## 7. Điểm suy ra khi viết
 
-Chờ người dùng duyệt ở #68. Comment kết quả #20 ghi không có điểm suy ra từ phiên grilling; mọi điểm dưới đây phát sinh khi viết file này. Mỗi điểm ghi câu đề xuất in đậm và FR chứa nó. Điểm phát sinh ở nhóm Agent (lượt bị ngắt khi thoát hẳn) ghi ở [`agent.md`](agent.md) mục 7, điểm 50–52.
+Đã duyệt theo đề xuất ở #68. Comment kết quả #20 ghi không có điểm suy ra từ phiên grilling; mọi điểm dưới đây phát sinh khi viết file này. Mỗi điểm ghi câu đề xuất in đậm và FR chứa nó. Điểm phát sinh ở nhóm Agent (lượt bị ngắt khi thoát hẳn) ghi ở [`agent.md`](agent.md) mục 7, điểm 50–52.
 
-### Khác câu nguồn, cần quyết
+### Khác câu nguồn, đã quyết
 
-FR viết theo câu nguồn; đề xuất khác nằm ở đây.
+Hai điểm dưới đây khác câu nguồn của #20; người dùng duyệt theo đề xuất ở #68, FR đã viết theo đề xuất.
 
-1. **Kích thước nhỏ nhất ở tỉ lệ hiển thị cao.** #20 chốt "nhỏ nhất 960×600 (đơn vị logic)". Màn hình 1920×1080 ở tỉ lệ 175% chỉ có khoảng 1097×617 đơn vị logic, trừ taskbar 48 còn 1097×569; ở 200% còn 960×492. Cửa sổ 960×600 khi đó cao hơn vùng làm việc, mà A11Y-04 đòi giao diện không vỡ tới 200%. **Đề xuất:** nhỏ nhất là 960×600, hoặc bằng vùng làm việc của màn hình đang chứa cửa sổ nếu vùng đó nhỏ hơn; giao diện không vỡ ở kích thước đó. FR-WIN-13 viết theo câu nguồn; TC-SRS-11 bước 2 đo ở 150% (vùng làm việc 1280×672) để không phụ thuộc điểm này (FR-WIN-13).
+1. **Kích thước nhỏ nhất ở tỉ lệ hiển thị cao.** #20 chốt "nhỏ nhất 960×600 (đơn vị logic)". Màn hình 1920×1080 ở tỉ lệ 175% chỉ có khoảng 1097×617 đơn vị logic, trừ taskbar 48 còn 1097×569; ở 200% còn 960×492. Cửa sổ 960×600 khi đó cao hơn vùng làm việc, mà A11Y-04 đòi giao diện không vỡ tới 200%. **Đề xuất:** nhỏ nhất là 960×600, hoặc bằng vùng làm việc của màn hình đang chứa cửa sổ nếu vùng đó nhỏ hơn; giao diện không vỡ ở kích thước đó. TC-WIN-11 bước 4 kiểm ở 200% (FR-WIN-13).
 2. **Alt+F4 và Alt+Space làm phím tắt toàn cục.** Luật hợp lệ của #20 ("có Ctrl hoặc Alt… cộng chữ, số, F1–F12 hoặc Space") nhận cả Alt+F4 và Alt+Space. Đặt Alt+F4 làm phím Thêm việc nhanh thì Alt+F4 ở cửa sổ app vừa là chạy nền (FR-WIN-04) vừa mở Thêm việc nhanh (FR-WIN-16), và mọi app khác mất phím đóng cửa sổ; Alt+Space thì mất menu hệ thống (FR-WIN-15). Tương tự, luật nhận Ctrl+Z, Ctrl+F, Ctrl+D, Ctrl+1 đến Ctrl+5 của bảng phím trong app ([`viec.md`](viec.md) mục 3.14): đặt làm phím toàn cục thì phím trong app mất tác dụng; ADR-0014 cũng nêu lý do này khi bỏ Ctrl+T ("phím toàn cục chiếm phím đó ở mọi app"). **Đề xuất:** ô phím không nhận Alt+F4, Alt+Space và các tổ hợp đã có trong bảng phím trong app, như tổ hợp không hợp lệ. Các tổ hợp khác (kể cả Ctrl+C) theo đúng luật nguồn; người dùng tự đổi lại nếu chọn nhầm (FR-WIN-27).
 
 ### Mở app và khay
@@ -489,3 +489,5 @@ FR viết theo câu nguồn; đề xuất khác nằm ở đây.
 ### Bổ sung sau review
 
 23. **Alt+F4 khi cửa sổ Thêm việc nhanh có focus** như bấm ra ngoài: đóng, giữ nội dung. #20 không nói tới; theo tinh thần × hay Alt+F4 ở cửa sổ app chỉ ẩn, không làm mất gì (FR-WIN-04) (FR-WIN-20).
+
+24. **Ô phím đang chờ nuốt mọi tổ hợp**, kể cả phím trong app (Ctrl+3 không đổi màn), Alt+F4 (cửa sổ app không ẩn) và Alt+Space (menu hệ thống không mở). Phát sinh khi áp điểm 2, chờ duyệt ở #68 (FR-WIN-26).

@@ -264,7 +264,7 @@ Flow chốt ở #17; flow chi tiết, FR và test case: [`features/tap-trung.md`
   - Bảng không có tab Hôm nay (#15). Lịch có tab Hôm nay để kéo việc vào giờ, thay quyết định của #15 (#16). Màn Lưu trữ giữ tab Hôm nay (#13). Tab Lịch ở Bảng hiện lịch của hôm nay (#15).
   - **Ngoại lệ có chủ đích** (#14, [ADR-0004](../adr/0004-muc-tieu-hoan-thanh-bang-tay-theo-tuan.md)): Hôm nay có cả cột mục tiêu lẫn tab Mục tiêu. Cột chỉ hiện tên và trạng thái, còn tab hiện card có việc và thời gian, nên hai chỗ không lặp nhau.
 - Thanh điều hướng trái và thanh bên phải đều thu gọn được thành một dải icon, mặc định mở, không có phím tắt. Trạng thái đóng/mở của mỗi thanh là cài đặt của máy (#15). Quy tắc cho cửa sổ hẹp do design chốt.
-- **Không có thanh tiêu đề** của Windows (#20): ba nút – □ × do app vẽ, nằm trong một khối ở góc phải trên cửa sổ, cùng tông với app. Vùng trống ở header của mỗi màn dùng để kéo cửa sổ, bấm đúp để phóng to hay khôi phục, bấm chuột phải để mở menu hệ thống; rê chuột lên □ hiện Snap Layouts. Design phải chừa vùng trống ở header mọi màn, kể cả Tập trung. Cửa sổ nhỏ nhất 960×600.
+- **Không có thanh tiêu đề** của Windows (#20): ba nút – □ × do app vẽ, nằm trong một khối ở góc phải trên cửa sổ, cùng tông với app. Vùng trống ở header của mỗi màn dùng để kéo cửa sổ, bấm đúp để phóng to hay khôi phục, bấm chuột phải để mở menu hệ thống; rê chuột lên □ hiện Snap Layouts. Design phải chừa vùng trống ở header mọi màn, kể cả Tập trung. Cửa sổ nhỏ nhất 960×600; vùng làm việc nhỏ hơn thì nhỏ nhất bằng vùng làm việc (#68).
 - Mục tiêu không có màn riêng: nó là một tab trong thanh bên của Hôm nay, Bảng, Lịch và Lưu trữ.
 
 ### 5.2 Popup

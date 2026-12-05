@@ -1,6 +1,6 @@
 # Test case nhóm Windows
 
-Cập nhật: 05/12/2026 · Trạng thái: bản nháp, chờ duyệt điểm suy ra (#68)
+Cập nhật: 05/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#68)
 
 Test case cho [`features/windows.md`](../features/windows.md) và cho WIN-01 đến WIN-12 của [SRS mục 4](../SRS.md#4-yêu-cầu-riêng-cho-windows), theo khuôn [`khuon.md`](khuon.md). Môi trường và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Nguồn quyết định: #20, [ADR-0014](../../adr/0014-mot-popup-them-viec-toi-gian-cho-moi-diem-vao.md), [ADR-0022](../../adr/0022-timer-tu-dung-khi-roi-may-ban-ghi-khong-qua-0h.md).
 
@@ -208,13 +208,14 @@ Phần lớn test ở đây là **Thủ công**: khay, focus giữa các app, ph
 | Dạng | Chính |
 | Ưu tiên | P2 |
 | Cách chạy | Thủ công |
-| Ghi chú | Thủ công vì cần đổi tỉ lệ hiển thị của Windows. Ở 175% và 200% trên màn 1920×1080, vùng làm việc nhỏ hơn 960×600 đơn vị logic: xem điểm 1, chưa kiểm ở đây |
+| Ghi chú | Thủ công vì cần đổi tỉ lệ hiển thị của Windows. Bước 4: điểm 1 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Khôi phục cửa sổ. Kéo góc phải dưới vào trong hết cỡ | Cửa sổ dừng ở 960×600, không nhỏ hơn |
 | 2 | Ở 960×600, mở lần lượt Hôm nay, Bảng, Lịch, Tập trung, Lưu trữ, Thùng rác, Cài đặt, popup Chi tiết việc | Không chữ nào bị cắt, không thành phần nào chồng nhau, khối – □ × và vùng trống của header vẫn có ở mọi màn |
 | 3 | Đổi tỉ lệ hiển thị sang 150%. Kéo góc vào trong hết cỡ | Cửa sổ dừng ở 1440×900 pixel thật (960×600 đơn vị logic). Như bước 2 |
+| 4 | Đổi tỉ lệ hiển thị sang 200% (vùng làm việc 960×492 đơn vị logic). Khôi phục cửa sổ, kéo góc vào trong hết cỡ | Cửa sổ dừng ở 960×492 đơn vị logic (1920×984 pixel thật), không tràn ra ngoài vùng làm việc. Như bước 2 |
 
 #### TC-WIN-12 · Khối nút tự vẽ và vùng kéo ở mọi màn
 
@@ -376,12 +377,12 @@ Phần lớn test ở đây là **Thủ công**: khay, focus giữa các app, ph
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | Cài đặt › Windows đang mở |
-| Ghi chú | Bước 3, 7: điểm 14. Alt+F4 và Alt+Space chưa kiểm ở đây: chờ người dùng quyết điểm 2 |
+| Ghi chú | Bước 3, 7: điểm 14. Bước 2, các tổ hợp từ Alt+F4 trở đi: điểm 2 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Bấm vào ô Phím Thêm việc nhanh | Ô ghi "Nhấn tổ hợp phím…" |
-| 2 | Lần lượt nhấn: J; Shift+J; Shift+F9; Ctrl; Ctrl+Alt; Ctrl+Enter; Ctrl+Alt+↑; Ctrl+Alt+Home | Ô không nhận tổ hợp nào, vẫn "Nhấn tổ hợp phím…", không có dòng đỏ |
+| 2 | Lần lượt nhấn: J; Shift+J; Shift+F9; Ctrl; Ctrl+Alt; Ctrl+Enter; Ctrl+Alt+↑; Ctrl+Alt+Home; Alt+F4; Alt+Space; Ctrl+Z; Ctrl+F; Ctrl+D; Ctrl+3 | Ô không nhận tổ hợp nào, vẫn "Nhấn tổ hợp phím…", không có dòng đỏ |
 | 3 | Nhấn Ctrl+Alt+N | Ô về "Ctrl+Alt+N", không có dòng đỏ. Không có cửa sổ Thêm việc nhanh nào mở |
 | 4 | Bấm vào ô, nhấn Esc | Ô về "Ctrl+Alt+N" |
 | 5 | Bấm vào ô, nhấn Ctrl+Shift+F5 | Ô thành "Ctrl+Shift+F5" ngay, không có nút Lưu |

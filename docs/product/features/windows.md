@@ -16,7 +16,7 @@ Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ c
 |---|---|
 | Mở app: Windows tự chạy, mở bằng tay, mở lần hai, ô "Chạy Snow Rise" của installer | Nội dung và các bước của onboarding: #22. Installer NSIS, cài theo user, cài đè: UPD-01, UPD-03 |
 | Đóng (×, Alt+F4) là chạy nền; thu nhỏ; thoát hẳn và những gì mất khi thoát | Timer tự dừng khi thoát: [`tap-trung.md`](tap-trung.md) FR-TT-18. Lượt agent bị ngắt khi thoát: [`agent.md`](agent.md) FR-AG-54. Lượt theo lịch đang chờ bị bỏ: FR-AG-50 |
-| Icon khay, tooltip, bấm trái, menu chuột phải | Toast và thông báo Windows: #21 |
+| Icon khay, tooltip, bấm trái, menu chuột phải | Toast và thông báo Windows: [`thong-bao.md`](thong-bao.md) FR-TB-02 đến 06 |
 | Khung cửa sổ app: lần đầu phóng to, nhớ vị trí, kích thước nhỏ nhất, ba nút – □ × tự vẽ, vùng kéo ở header | Bố cục từng màn, thanh trái, thanh bên: [`hom-nay.md`](hom-nay.md), [`bang-va-lich.md`](bang-va-lich.md), [`tap-trung.md`](tap-trung.md), PRD mục 5.1 |
 | Cửa sổ Thêm việc nhanh như một cửa sổ Windows: vị trí, lớp, focus, bấm ra ngoài, giữ nội dung | Popup Thêm việc bên trong (chip, ngày mặc định Drift, Enter, Esc, "Quản lý channel"): [`viec.md`](viec.md) mục 3.1, 3.2, FR-VIEC-07 |
 | Phím tắt toàn cục; Cài đặt › Windows (ba dòng); tự khởi động | Bố cục các mục khác của Cài đặt: #22 |

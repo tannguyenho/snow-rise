@@ -2,6 +2,11 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-05 · Features và test case nhóm Thông báo (#72)
+
+- `features/thong-bao.md`: 38 FR `FR-TB`, 9 dòng nghiệm thu, mục Prototype kỹ thuật (hạn hết của thông báo), 29 điểm suy ra chờ duyệt ở #72, gồm 1 điểm khác câu nguồn đã quyết: đường agent hay đường lui theo tab Agent đang hiện hay ẩn (FR-TB-17). `tests/thong-bao.md`: 35 test case `TC-TB`.
+- Quét theo #21: `agent.md` FR-AG-06 thêm tổng kết ngày vào harness, FR-AG-07 thêm lời nhắn tổng kết, FR-AG-52, 53 trỏ sang FR-TB; `bang-va-lich.md`, `lich-google.md`, `windows.md` trỏ phần nhắc sang FR-TB; `tests/chung.md` TC-SRS-14 kiểm nút Bắt đầu; `tests/khuon.md` ghi mặc định của nhắc; `tests/agent.md` TC-AG-07, 08, 52; "chờ #21" ở `tests/xuyen-nhom.md` thay bằng FR-TB, các test trọn ngày, trọn tuần có lời nhắc. `lich-google.md` và SRS GC-05: lỗi kết nối không báo về lỗi, lời nhắc Sự kiện Google vẫn có. `docs/CLAUDE.md` thêm hai file.
+
 ## 2026-12-05 · Features và test case nhóm Windows (#68)
 
 - `features/windows.md`: 41 FR `FR-WIN` (FR-WIN-32 Nên có), 9 dòng nghiệm thu, mục Prototype kỹ thuật, 24 điểm suy ra, đã duyệt theo đề xuất ở #68, gồm 2 điểm khác câu nguồn: nhỏ nhất 960×600, vùng làm việc nhỏ hơn thì bằng vùng làm việc (FR-WIN-13, PRD mục 5.1); ô phím không nhận Alt+F4, Alt+Space và phím trong app (FR-WIN-27). `tests/windows.md`: 32 test case `TC-WIN`.

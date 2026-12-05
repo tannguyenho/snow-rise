@@ -1,6 +1,6 @@
 # Test xuyên nhóm
 
-Cập nhật: 05/12/2026 · Trạng thái: bản nháp, chờ duyệt (#10), sửa theo #15, #46, #16 (#51), #17 (#58), #18 (#62), #20 (#68)
+Cập nhật: 05/12/2026 · Trạng thái: bản nháp, chờ duyệt (#10), sửa theo #15, #46, #16 (#51), #17 (#58), #18 (#62), #20 (#68), #21 (#72)
 
 Các kịch bản ở đây đi qua nhiều nhóm tính năng cùng lúc, để bắt lỗi ở chỗ các nhóm nối vào nhau mà test của từng nhóm không thấy. Viết theo [khuôn test case](khuon.md). Quy tắc nền: vòng đời việc (#7), thời gian và tuần (SRS mục 2.3), ràng buộc sẵn sàng cloud (SRS mục 3).
 
@@ -61,7 +61,7 @@ Một ngày làm việc từ lúc nhờ agent lập kế hoạch buổi sáng, q
 
 | | |
 |---|---|
-| Truy về | CLD-10, ADR-0002, FR-AG-26, FR-AG-29, FR-AG-33, FR-DRIFT-33, FR-HN-03, FR-HN-07, FR-HN-11, FR-HN-12, FR-HN-13, FR-HN-14, FR-BL-01, FR-BL-22, FR-BL-24, FR-BL-31, FR-BL-32, FR-TT-01, FR-TT-09, FR-TT-14, FR-TT-27, FR-TT-28, FR-TT-29, FR-WIN-35 |
+| Truy về | CLD-10, ADR-0002, FR-AG-26, FR-AG-29, FR-AG-33, FR-DRIFT-33, FR-HN-03, FR-HN-07, FR-HN-11, FR-HN-12, FR-HN-13, FR-HN-14, FR-BL-01, FR-BL-22, FR-BL-24, FR-BL-31, FR-BL-32, FR-TT-01, FR-TT-09, FR-TT-14, FR-TT-27, FR-TT-28, FR-TT-29, FR-WIN-35, FR-TB-04, FR-TB-08, FR-TB-10, FR-TB-18 |
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
@@ -74,10 +74,10 @@ Một ngày làm việc từ lúc nhờ agent lập kế hoạch buổi sáng, q
 | 2 | Ở tab Agent nhắn "Lập kế hoạch hôm nay, thêm: gọi điện cho mẹ, tìm hiểu bảo hiểm". Lượt 1 chạy xong | Không có thẻ duyệt. Hai việc mới ở cuối Nháp. "Viết báo cáo tuần" và "Đọc tài liệu Tauri" có ngày dự định 08/12; "Đặt lịch khám răng" có ngày dự định 10/12; "Mua quà sinh nhật" vẫn ở Drift. Không còn việc nào hiện ké. Mỗi thay đổi có dòng nhật ký, tác nhân agent |
 | 3 | Xem khối Đã thay đổi | Năm dòng: hai việc mới, ba việc đổi ngày |
 | 4 | Kéo "Đọc tài liệu Tauri" vào 09:00 trên tab Lịch | Timebox đã đặt 09:00–10:00, hiện ở màn Lịch và tab Lịch của thanh bên, nền đặc. Dòng việc hiện giờ 09:00–10:00 |
-| 5 | Đồng hồ tới 09:00. Bấm ▶ trên "Đọc tài liệu Tauri" | Timer chạy từ 09:00. Chỉ có một timer chạy. Màn Tập trung mở trong cửa sổ app với việc đó. Timebox giữ 09:00–10:00 |
+| 5 | Đồng hồ tới 09:00. Bấm ▶ trên "Đọc tài liệu Tauri" | Lúc 08:45 có hai toast riêng: Nhắc đầu ngày, và Việc tới giờ "Đọc tài liệu Tauri" / "09:00 – 10:00 · sau 15 phút"; không bấm. Timer chạy từ 09:00. Chỉ có một timer chạy. Màn Tập trung mở trong cửa sổ app với việc đó. Timebox giữ 09:00–10:00 |
 | 6 | Đồng hồ tới 09:25. Chuyển sang một app khác | Widget nổi tự hiện: tiêu đề "Đọc tài liệu Tauri", `0:25:00 / 1:00`, ⏸ |
 | 7 | Hover ⏸ của widget, bấm Xong | Việc Hoàn thành. Có một bản ghi thời gian 09:00–09:25 thuộc ngày 08/12. Không còn timer nào chạy. Timebox cắt còn 09:00–09:25; Kế hoạch vẫn 1 giờ. Widget vẫn hiện, sang việc chưa xong kế tiếp của danh sách hôm nay, ở trạng thái dừng với ▶ |
-| 8 | Đồng hồ tới 18:00. Nhắn agent "Dời việc chưa xong hôm nay". Lượt 2 chạy xong | "Viết báo cáo tuần" có ngày dự định 09/12 và một timebox đã đặt 14:00–16:00 ngày 09/12. Instance "Đọc sách 30 phút" vẫn ở ngày 08/12. Khối của lượt 2 có một dòng |
+| 8 | Đồng hồ tới 18:00. Nhắn agent "Dời việc chưa xong hôm nay". Lượt 2 chạy xong | Lúc 17:45 có toast Nhắc cuối ngày; không bấm. "Viết báo cáo tuần" có ngày dự định 09/12 và một timebox đã đặt 14:00–16:00 ngày 09/12. Instance "Đọc sách 30 phút" vẫn ở ngày 08/12. Khối của lượt 2 có một dòng |
 | 9 | Bấm Hoàn tác cả lượt ở khối của lượt 2 | "Viết báo cáo tuần" về 08/12, không còn timebox 09/12 |
 | 10 | Nhắn lại, lượt 2 chạy lại | Kết quả như bước 8 |
 | 11 | Đồng hồ tới T4 09/12/2026 00:00 | Hôm nay chuyển sang 09/12 mà không cần mở lại app. "Viết báo cáo tuần" nằm trong danh sách hôm nay. Instance 08/12 thành lần bỏ lỡ khi instance 09/12 tới: không hiện trong danh sách hôm nay, không vào Drift |
@@ -89,7 +89,7 @@ Ghi chú: agent ghi thẳng, không có thẻ duyệt ([ADR-0025](../../adr/0025
 
 | | |
 |---|---|
-| Truy về | ADR-0002, FR-AG-02, FR-HN-07, FR-HN-16, FR-HN-22, FR-BL-01, FR-TT-01, FR-TT-09 |
+| Truy về | ADR-0002, FR-AG-02, FR-HN-07, FR-HN-16, FR-HN-22, FR-BL-01, FR-TT-01, FR-TT-09, FR-TB-08, FR-TB-11, FR-TB-17 |
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
@@ -101,10 +101,11 @@ Ghi chú: agent ghi thẳng, không có thẻ duyệt ([ADR-0025](../../adr/0025
 | 2 | Trong danh sách hôm nay, chọn "Viết báo cáo tuần" (đang hiện ké), bấm T | Việc có ngày dự định 08/12, không còn hiện ké |
 | 3 | Mở tab Lưu trữ, kéo "Đọc tài liệu Tauri" vào hôm nay, dời "Đặt lịch khám răng" sang T5 10/12 | Ngày dự định lần lượt 08/12 và 10/12 |
 | 4 | Làm bước 4–7 của TC-XN-03 | Kết quả như TC-XN-03 |
-| 5 | Đồng hồ tới 18:00. Tự dời "Viết báo cáo tuần" sang 09/12, để nguyên instance | Ngày dự định 09/12 |
-| 6 | Đồng hồ tới T4 09/12/2026 00:00 | Như bước 11 của TC-XN-03 |
+| 5 | Đồng hồ tới 17:45. Mở màn Lịch, bấm toast Nhắc cuối ngày | Màn Hôm nay. Không có cuộc nào được tạo |
+| 6 | Đồng hồ tới 18:00. Tự dời "Viết báo cáo tuần" sang 09/12, để nguyên instance | Ngày dự định 09/12 |
+| 7 | Đồng hồ tới T4 09/12/2026 00:00 | Như bước 11 của TC-XN-03 |
 
-Ghi chú: kiểm rằng app dùng đủ khi không có agent (ADR-0002). Không có nhắc buổi sáng hay cuối ngày vì đã bỏ toast nhắc nhịp (#18).
+Ghi chú: kiểm rằng app dùng đủ khi không có agent (ADR-0002). Nhắc đầu ngày và Nhắc cuối ngày vẫn có khi không có agent, vì chúng là thông báo của app; bản 1.0 vẫn bỏ nhịp; bấm Nhắc cuối ngày thì về Hôm nay ([ADR-0028](../../adr/0028-nhac-dau-ngay-cuoi-ngay-cuoi-tuan-tong-ket-bang-agent.md), FR-TB-17). Bước 4 có hai toast lúc 08:45 như bước 5 của TC-XN-03.
 
 #### TC-XN-05 · Trọn một ngày với Claude Code thật
 
@@ -134,7 +135,7 @@ Một tuần ISO đi qua việc dở, trôi vào Drift, mục tiêu và một l�
 
 | | |
 |---|---|
-| Truy về | CLD-09, CLD-10, FR-DRIFT-03, FR-DRIFT-26, FR-DRIFT-27, FR-DRIFT-28, FR-DRIFT-30, FR-DRIFT-31, FR-DRIFT-32, FR-MT-06, FR-MT-11, FR-MT-13, FR-MT-15, FR-HN-12, FR-HN-13, FR-HN-14, FR-AG-49, FR-AG-51, FR-AG-52. FR: chờ #24 |
+| Truy về | CLD-09, CLD-10, FR-DRIFT-03, FR-DRIFT-26, FR-DRIFT-27, FR-DRIFT-28, FR-DRIFT-30, FR-DRIFT-31, FR-DRIFT-32, FR-MT-06, FR-MT-11, FR-MT-13, FR-MT-15, FR-HN-12, FR-HN-13, FR-HN-14, FR-AG-49, FR-AG-51, FR-AG-52, FR-TB-12, FR-TB-13. FR: chờ #24 |
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
@@ -150,7 +151,7 @@ Một tuần ISO đi qua việc dở, trôi vào Drift, mục tiêu và một l�
 | 5 | Mở popup chi tiết M, bấm icon trạng thái | M ở trạng thái Hoàn thành, icon check. M vẫn hiện ở cột mục tiêu của Hôm nay trong ngày làm việc 11/12 |
 | 6 | Mở màn Hôm nay, tab Lịch ở thanh bên. Đồng hồ tới CN 13/12/2026 19:00 | Có cuộc mới "Tổng kết tuần · CN 13/12" chạy lượt của L. Tool đọc bản ghi trả khoảng 07/12–13/12 (ISO 2026-W50), gồm T7 và CN. Tool đọc Drift trả đúng D, không có A vì A ở Nháp |
 | 7 | Lượt xong | D ở thùng rác, trạng thái Đã xoá. A ở ngăn 1–2 tuần tới. Khối Đã thay đổi có hai dòng D, A. Có toast "Agent đã xong · 2 thay đổi". Lần chạy gần nhất của L là 13/12 19:00, Xong |
-| 8 | Đồng hồ tới T2 14/12/2026 08:00. Khôi phục D từ thùng rác | D về lại ngăn Một ngày nào đó của Drift, trạng thái trước khi xoá. M không còn ở cột mục tiêu của Hôm nay; ở tab Mục tiêu, tuần 14/12 không có M, bấm ‹ về tuần 07/12 thì thấy card M |
+| 8 | Đồng hồ tới T2 14/12/2026 08:00. Khôi phục D từ thùng rác | Lúc CN 13/12 20:00 có toast Nhắc cuối tuần "07 – 13/12", riêng với toast của lượt theo lịch L lúc 19:00. D về lại ngăn Một ngày nào đó của Drift, trạng thái trước khi xoá. M không còn ở cột mục tiêu của Hôm nay; ở tab Mục tiêu, tuần 14/12 không có M, bấm ‹ về tuần 07/12 thì thấy card M |
 
 Ghi chú: bước 2 theo định nghĩa **Trôi vào Drift** (#7): hết Thứ Năm chưa xong thì sáng Thứ Sáu đã nằm trong Drift. Bước 6 theo **Keep / Let go** và **Nháp** (#13): việc ở Nháp không bị hỏi Keep / Let go. Cách tool trả dữ liệu của tuần do #24 chốt.
 
@@ -166,7 +167,7 @@ Mọi dữ liệu tự sinh và quy tắc theo ngày phải đúng khi app khôn
 
 | | |
 |---|---|
-| Truy về | CLD-04, CLD-09, CLD-10, PERF-02, FR-VIEC-32, FR-VIEC-52, FR-DRIFT-26, FR-DRIFT-27, FR-DRIFT-28, FR-HN-12, FR-HN-13, FR-HN-14. FR: chờ #21 |
+| Truy về | CLD-04, CLD-09, CLD-10, PERF-02, FR-VIEC-32, FR-VIEC-52, FR-DRIFT-26, FR-DRIFT-27, FR-DRIFT-28, FR-HN-12, FR-HN-13, FR-HN-14, FR-TB-05 |
 | Dạng | Biên |
 | Ưu tiên | P1 |
 | Cách chạy | Tích hợp (bước 1–6), Giao diện (bước 7) |
@@ -181,7 +182,7 @@ Mọi dữ liệu tự sinh và quy tắc theo ngày phải đúng khi app khôn
 | 4 | Xem series C | Hôm nay có đúng một instance C. Mỗi ngày gốc có nhiều nhất một instance. Instance 08–16/12 đã được sinh trước lúc thoát (sinh trước 14 ngày) nên nằm lại ở ngày của chúng như lần bỏ lỡ, không hiện trong danh sách hôm nay. Instance có tới hết 31/12; không ngày nào đã qua được sinh bù |
 | 5 | Xem thùng rác | E đã bị xoá hẳn (quá 30 ngày) |
 | 6 | Thoát hẳn, mở lại app | Không có gì đổi so với bước 1–5: không dòng nhật ký nào mới, không instance nào mới |
-| 7 | Theo dõi thông báo trong 1 phút đầu | Không có nhắc bù cho các ngày đã qua |
+| 7 | Theo dõi thông báo trong 1 phút đầu | Không có lời nhắc nào: Nhắc đầu ngày của 17/12 (08:45) đã qua lúc mở app, và các ngày 08/12–16/12 không được nhắc bù (FR-TB-05) |
 
 Ghi chú: đo thêm thời gian từ lúc mở app tới khi dùng được Hôm nay ở bước 1 với MAU-5NAM; phải đạt PERF-02.
 
@@ -236,7 +237,7 @@ Ngày làm việc đứng yên, thời điểm tuyệt đối đổi giờ hiể
 
 | | |
 |---|---|
-| Truy về | CLD-02, CLD-03, CLD-09, FR-VIEC-10, FR-VIEC-32, FR-VIEC-35, FR-BL-01, FR-BL-23, FR-AG-45, FR-AG-47. FR: chờ #21, #22 |
+| Truy về | CLD-02, CLD-03, CLD-09, FR-VIEC-10, FR-VIEC-32, FR-VIEC-35, FR-BL-01, FR-BL-23, FR-AG-45, FR-AG-47, FR-TB-07, FR-TB-18. FR: chờ #22 |
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện. Chạy thêm một lần Thủ công bằng cách đổi timezone của Windows |
@@ -250,8 +251,9 @@ Ngày làm việc đứng yên, thời điểm tuyệt đối đổi giờ hiể
 | 3 | Xem A | Ngày dự định vẫn 09/12. Hạn chót hiện 19:00 ngày 09/12. Timebox hiện 16:00–17:00 ngày 09/12 |
 | 4 | Xem bản ghi thời gian | Vẫn thuộc ngày 08/12, hiện 11:00–11:30 |
 | 5 | Đồng hồ tới T4 09/12 08:00 Tokyo | Hôm nay là 09/12. Instance S ngày 09/12 đã sinh trước khi đổi timezone nên timebox giữ 07:00 Hà Nội, hiện 09:00 Tokyo. Instance S ngày gốc 23/12, sinh sau khi đổi, có timebox 07:00 Tokyo |
-| 6 | Mở ☰ › Lịch chạy ở tab Agent | Lần chạy kế tiếp của L là T5 10/12 07:30 giờ Tokyo |
-| 7 | Đổi timezone về `Asia/Ho_Chi_Minh` | Mỗi ngày gốc của S vẫn chỉ có một instance |
+| 6 | Đồng hồ tới 08:45 Tokyo | Hai toast riêng lúc 08:45 Tokyo: Nhắc đầu ngày (giờ làm 09:00–18:00 tính theo giờ Tokyo), và Việc tới giờ của instance S ngày 09/12 (timebox bắt đầu 09:00 Tokyo) |
+| 7 | Mở ☰ › Lịch chạy ở tab Agent | Lần chạy kế tiếp của L là T5 10/12 07:30 giờ Tokyo |
+| 8 | Đổi timezone về `Asia/Ho_Chi_Minh` | Mỗi ngày gốc của S vẫn chỉ có một instance |
 
 #### TC-XN-12 · Đổi sang timezone lùi nhiều giờ
 

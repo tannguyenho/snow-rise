@@ -274,7 +274,7 @@ Cả hai là cài đặt của máy (SRS mục 2.4).
 
 - Rê chuột vào mép phải của màn thì lịch của hôm nay trượt ra; rời chuột khỏi lịch thì ẩn. Phím H bật hay tắt lịch; mở bằng H thì ẩn khi bấm H lần nữa hay Esc (điểm 33).
 - Lịch luôn là **hôm nay**: không có tiêu đề ngày, không có ‹ ›, không đổi ngày.
-- Vẽ như tab Lịch kiểu xem Ngày (FR-BL-22): timebox đã đặt, timebox tạm, sự kiện Google; bấm sự kiện Google mở popover (điểm 3 của #17). Không kéo, co hay thả gì trên lịch này (điểm 34).
+- Vẽ như tab Lịch kiểu xem Ngày (FR-BL-22): timebox đã đặt, timebox tạm, sự kiện Google; bấm sự kiện Google mở popover (điểm 3 của #17). Không kéo, co hay thả gì trên lịch này (điểm 34). Không có nút ↻ trên block chưa đồng bộ, không có dòng báo lỗi kết nối ([`lich-google.md`](lich-google.md) FR-GC-15, 22; #65).
 - **Bấm một block** (timebox đã đặt hay tạm):
   - màn đổi sang việc đó;
   - timer đang chạy cho việc khác thì **vẫn chạy**; không có chip báo; widget vẫn theo việc cũ;
@@ -432,7 +432,7 @@ Truy về: NT-TT-08, NT-TT-12, NT-TT-13
 
 ### Lịch của hôm nay ở mép phải
 
-**FR-TT-31** Ở màn Tập trung, rê chuột vào mép phải thì lịch của hôm nay trượt ra, rời chuột thì ẩn; phím H bật hay tắt lịch, mở bằng H thì Esc cũng ẩn. Lịch luôn là hôm nay, không có tiêu đề ngày hay ‹ ›, vẽ như tab Lịch kiểu xem Ngày (FR-BL-22) gồm timebox đã đặt, timebox tạm và sự kiện Google (bấm mở popover); không kéo, co hay thả được (#17).
+**FR-TT-31** Ở màn Tập trung, rê chuột vào mép phải thì lịch của hôm nay trượt ra, rời chuột thì ẩn; phím H bật hay tắt lịch, mở bằng H thì Esc cũng ẩn. Lịch luôn là hôm nay, không có tiêu đề ngày hay ‹ ›, vẽ như tab Lịch kiểu xem Ngày (FR-BL-22) gồm timebox đã đặt, timebox tạm và sự kiện Google (bấm mở popover); không kéo, co hay thả được (#17). Lịch này không có nút ↻ của timebox chưa đồng bộ và không có dòng báo lỗi kết nối (FR-GC-15, 22).
 Truy về: NT-TT-05
 
 **FR-TT-32** Bấm một block timebox (đã đặt hay tạm) ở lịch mép phải thì màn đổi sang việc đó; timer đang chạy cho việc khác vẫn chạy, không có chip báo, widget vẫn theo việc cũ. Bấm ▶ trên việc đang hiện thì lần chạy cũ dừng và lưu bản ghi, việc mới chạy. Việc không có block trên lịch hôm nay không chọn được ở đây (#17).

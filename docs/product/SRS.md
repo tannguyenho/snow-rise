@@ -113,7 +113,7 @@ Mọi thực thể có `id` (UUIDv7), `created_at`, `updated_at`; thực thể x
 | **Thay đổi của agent** | cuộc, lượt, thứ tự trong lượt, đối tượng (việc, mục tiêu, channel, lịch chạy, ghi nhớ), giá trị trước và sau, đã hoàn tác | Dữ liệu của khối Đã thay đổi; hoàn tác được tới khi đối tượng bị đổi tiếp (ADR-0025) |
 | **Lịch chạy** | tên, giờ trong ngày, các thứ trong tuần, lời nhắn gửi agent, model, effort, bật/tắt, lần chạy gần nhất (thời điểm, kết quả, cuộc) | Tối đa 10. Giờ theo timezone hiện tại ([ADR-0026](../adr/0026-lich-chay-va-ghi-nho-cua-agent.md)) |
 | **Ghi nhớ** | nội dung (tối đa 500 ký tự), tác giả (người dùng / agent) | Tối đa 100. Agent đọc ở mỗi lượt (ADR-0026) |
-| **Kết nối lịch ngoài** | tài khoản Google, trạng thái (đã kết nối / lỗi kết nối), lịch Snow Rise, lịch được chọn | Một tài khoản (GC-01). Phần nào là cài đặt của máy, phần nào của hồ sơ: mục 2.4 |
+| **Kết nối lịch ngoài** | tài khoản Google (ID lịch chính), trạng thái (đã kết nối / lỗi kết nối), lịch Snow Rise, lịch được chọn | Một tài khoản (GC-01). Thiếu scope cũng là lỗi kết nối (GC-02, GC-05). Phần nào là cài đặt của máy, phần nào của hồ sơ: mục 2.4 |
 | **Sự kiện ngoài** | lịch, tiêu đề, bắt đầu, kết thúc (hoặc ngày, nếu là sự kiện cả ngày), màu, rảnh/bận, phản hồi của mình, loại sự kiện, nguồn + ID ngoài | Bản sao dẫn xuất, không phải dữ liệu nghiệp vụ: không xuất, xoá khi ngắt kết nối (GC-08) |
 
 Chuỗi popup đã đi qua (việc ↔ mục tiêu, [ADR-0005](../adr/0005-popup-viec-va-muc-tieu-thay-cho-nhau.md)) chỉ nằm trong bộ nhớ, mất khi đóng popup, không ghi nhật ký (#14).
@@ -159,7 +159,7 @@ Ba kiểu lưu theo CLD-02:
 | Model và effort gần nhất | của máy | Cuộc mới và lịch chạy mới lấy lựa chọn này (#18) |
 | Tắt mọi lịch chạy | của máy | Công tắc trong danh sách lịch chạy; tắt thì không lượt theo lịch nào chạy trên máy này (#18) |
 | Giao diện sáng / tối / theo hệ thống | của máy | Mỗi máy chọn riêng |
-| Kết nối Google | của máy | Tài khoản và trạng thái; token nằm trong Credential Manager của máy |
+| Kết nối Google | của máy | Tài khoản (ID lịch chính, GC-02) và trạng thái; token nằm trong Credential Manager của máy |
 | Lịch Google được chọn để hiển thị | của hồ sơ | GC-06 |
 | Lịch Snow Rise trên Google | của hồ sơ | ID của lịch app đã tạo để ghi timebox (GC-10) |
 
@@ -288,15 +288,19 @@ Cần để viết và chạy test theo [`tests/khuon.md`](tests/khuon.md) (#10)
 - **TEST-02** Có một bản build test, không phát hành, cho phép đặt và cho chạy đồng hồ giả, đặt timezone giả, nạp bộ dữ liệu mẫu. Bản phát hành không có các cửa này.
 - **TEST-03** Đường dẫn tới lệnh `claude` thay được trong bản build test, để test dùng agent giả trả về kịch bản dựng sẵn thay cho Claude Code.
 - **TEST-04** Bản phát hành ghi vào log thời gian của các phép đo PERF-01 đến PERF-04 và PERF-08, tính từ lúc nhận thao tác tới khung hình đầu tiên hiện kết quả. Log chỉ có tên phép đo và số mili giây, không có nội dung việc (SAFE-04). Cách đo ở [`tests/chung.md`](tests/chung.md) (#29).
+- **TEST-05** Địa chỉ OAuth và Calendar API của Google thay được trong bản build test, để test dùng một Google giả chạy trên máy thay cho Google thật: giả được trang đồng ý, lỗi theo kịch bản (`invalid_grant`, 403, 404, 410, 5xx, 429), mất mạng và có mạng lại. Mô tả ở [`tests/lich-google.md`](tests/lich-google.md) (#65).
 
 ## 6. Tích hợp Google Calendar
 
-Nguồn: kết quả issue #11, [ADR-0003](../adr/0003-ket-noi-google-calendar-tren-may-lich-rieng.md). Tài liệu Google đọc ngày 02/12/2026. Flow, màn hình và trạng thái lỗi sẽ nằm ở [`features/lich-google.md`](features/lich-google.md) (chưa viết, #19).
+Nguồn: kết quả issue #11 và #19, [ADR-0003](../adr/0003-ket-noi-google-calendar-tren-may-lich-rieng.md), [ADR-0027](../adr/0027-vong-doi-lich-snow-rise.md). Tài liệu Google đọc ngày 02/12/2026 và 05/12/2026. Flow, màn hình và trạng thái lỗi nằm ở [`features/lich-google.md`](features/lich-google.md), test case ở [`tests/lich-google.md`](tests/lich-google.md) (#65).
 
 - **GC-01 Một tài khoản.** App kết nối đúng một tài khoản Google. Muốn xem lịch của tài khoản khác thì chia sẻ lịch đó sang tài khoản đã kết nối. Nhiều tài khoản để sau 1.0.
 - **GC-02 Đăng nhập.**
   - Client loại "Desktop app" thuộc project Google Cloud của Snow Rise. Client ID nằm sẵn trong app; không cho người dùng nhập client ID riêng.
-  - App mở trình duyệt mặc định (không dùng WebView), nhận mã qua redirect loopback `http://127.0.0.1:<cổng ngẫu nhiên>` và đổi mã bằng PKCE `S256`.
+  - App mở trình duyệt mặc định (không dùng WebView), nhận mã qua redirect loopback `http://127.0.0.1:<cổng ngẫu nhiên>` và đổi mã bằng PKCE `S256`. Trình duyệt luôn hiện màn chọn tài khoản (`prompt=select_account`), để người dùng không kết nối nhầm tài khoản đang đăng nhập sẵn (#19).
+  - Nút "Kết nối Google Calendar" nằm ở mục Lịch trong Cài đặt. Dòng cuối menu `Hiện lịch` (ở header tab Lịch và màn Lịch) là `Kết nối Google Calendar…` hoặc `Quản lý lịch…`, mở thẳng phần kết nối của mục đó. Trong lúc chờ trình duyệt, mục ghi "Đang chờ trình duyệt…" kèm nút Huỷ, không giới hạn thời gian. Người dùng từ chối trên màn của Google thì mục về lại nút kết nối, không kèm chữ nào (#19).
+  - Màn đồng ý của Google cho bỏ tick từng scope. App đọc trường `scope` của phản hồi token; thiếu một trong ba scope của GC-03 thì kết nối ở trạng thái "lỗi kết nối" (GC-05), không tạo lịch, không kéo, không đẩy, cho tới khi người dùng kết nối lại và cấp đủ (#19).
+  - App nhận ra tài khoản bằng ID của lịch chính (`primary: true`) trong danh sách lịch, và hiện tên của lịch đó (thường là email). Không xin thêm scope (#19). Thiếu scope `calendar.calendarlist.readonly` thì app không đọc được lịch chính: phần kết nối không có tên tài khoản, hoặc giữ tên đã đọc được trước đó (#65).
   - Không có server của Snow Rise ở giữa. Refresh token nằm trong Credential Manager (CLD-11, WIN-10).
 - **GC-03 Scope.** App xin ba scope và không xin scope ghi trên lịch khác:
   - `calendar.calendarlist.readonly`: đọc danh sách lịch;
@@ -308,18 +312,24 @@ Nguồn: kết quả issue #11, [ADR-0003](../adr/0003-ket-noi-google-calendar-t
   - Tối đa 100 người dùng trong cả vòng đời project, không đặt lại được.
   - Không dùng chế độ Testing, vì ở chế độ đó refresh token hết hạn sau 7 ngày.
   - Xác minh với Google là việc sau 1.0, làm trước khi số người dùng chạm giới hạn.
-- **GC-05 Token chết.** Google từ chối refresh token (`invalid_grant`) khi người dùng thu hồi quyền, khi token 6 tháng không dùng, hoặc khi một tài khoản có quá 100 token cho cùng một client. Lúc đó kết nối chuyển sang "lỗi kết nối" và app ngừng kéo, ngừng đẩy cho tới khi người dùng kết nối lại. Dữ liệu của hồ sơ không bị ảnh hưởng.
+- **GC-05 Token chết.** Google từ chối refresh token (`invalid_grant`) khi người dùng thu hồi quyền, khi token 6 tháng không dùng, hoặc khi một tài khoản có quá 100 token cho cùng một client. Lúc đó kết nối chuyển sang "lỗi kết nối" và app ngừng kéo, ngừng đẩy cho tới khi người dùng kết nối lại. Dữ liệu của hồ sơ không bị ảnh hưởng. Lỗi thiếu quyền (403 do quyền bị thu hồi) và kết nối thiếu scope (GC-02) cũng là lỗi kết nối (#19):
+  - Mục Lịch trong Cài đặt hiện "Lỗi kết nối" và nút "Kết nối lại" thay chỗ "Đồng bộ ngay". Màn Lịch và tab Lịch có một dòng báo ở đầu lịch, cùng kiểu dòng báo của GC-08, kèm nút "Kết nối lại"; thiếu scope thì câu là "Thiếu quyền truy cập lịch". Không có thông báo Windows, không có toast.
+  - Bản sao sự kiện ngoài vẫn hiện, agent vẫn tránh giờ bận theo bản sao đó. Timebox đổi trong lúc này mang cờ "cần đẩy".
+  - Google trả 5xx, hết hạn mức (429) hay mạng đứt giữa lượt thì không phải lỗi kết nối: xử lý như offline, bỏ qua lượt, không báo; phần chưa đẩy được giữ cờ "cần đẩy".
 - **GC-06 Chọn lịch.**
-  - Lần kết nối đầu, app chọn sẵn những lịch đang bật trong Google Calendar (cờ `selected`).
+  - Lần kết nối đầu, app chọn sẵn những lịch đang bật trong Google Calendar (cờ `selected`), trừ lịch tên "Snow Rise": đó là lịch Snow Rise cũ còn sót (GC-16), và lúc này app chưa có ID nào để nhận ra nó (#65).
   - Sau đó chỉ người dùng đổi lựa chọn. Lịch mới thêm bên Google mặc định không được chọn.
   - Màu lấy theo màu lịch của Google, và theo màu riêng của sự kiện nếu có.
+  - Mục Lịch trong Cài đặt, khi đã kết nối, gồm: tên tài khoản và nút "Ngắt kết nối"; nút "Đồng bộ ngay"; danh sách lịch của tài khoản (chấm màu, tên, ô chọn), không có lịch Snow Rise. Không có dòng "Đồng bộ lúc…". Bật một lịch thì app kéo sự kiện của lịch đó ngay; tắt thì xoá bản sao sự kiện của lịch đó (#19).
+  - Lịch đang được chọn biến mất bên Google (bị xoá, huỷ theo dõi, bị thu hồi chia sẻ) thì lượt kéo kế tiếp bỏ nó khỏi lựa chọn, xoá bản sao sự kiện của nó và dòng của nó trong menu `Hiện lịch`, không báo. Xuất hiện lại thì nó là lịch mới, mặc định không được chọn (#19).
 - **GC-07 Kéo thay đổi về.** Kênh push (`watch`) của Google cần một địa chỉ HTTPS công khai, nên app tự kéo:
   - khi mở app;
   - khi cửa sổ hiện lại từ khay;
   - mỗi 5 phút khi app đang chạy, kể cả khi ở khay;
-  - khi người dùng bấm "Đồng bộ ngay".
+  - khi máy có mạng lại (#19);
+  - khi người dùng bấm "Đồng bộ ngay" ở mục Lịch trong Cài đặt, hoặc nút ↻ trên một timebox chưa đồng bộ (GC-13).
 
-  Máy offline thì bỏ qua lượt đó, không báo lỗi. Hạn mức của Google là 600 request mỗi phút cho mỗi người dùng và 10.000 mỗi phút cho cả project.
+  Máy offline thì bỏ qua lượt đó, không báo lỗi; nút "Đồng bộ ngay" bị disable. Đang chạy lượt thì icon trên nút "Đồng bộ ngay" xoay, không có chữ (#19). Hạn mức của Google là 600 request mỗi phút cho mỗi người dùng và 10.000 mỗi phút cho cả project.
 - **GC-08 Sự kiện ngoài.**
   - App giữ bản sao sự kiện của các lịch được chọn, từ ngày đầu tháng trước tới hết 3 tháng tới, và làm mới ở mỗi lượt kéo. Sự kiện lặp được bung thành từng lần.
   - Xem ngày ngoài phạm vi đó thì app tải khi cần. Nếu offline, timebox và việc vẫn hiện (dữ liệu local), chỉ thiếu sự kiện Google; đầu lịch có một dòng báo cần kết nối mạng để hiện sự kiện của những ngày này (#16).
@@ -330,7 +340,7 @@ Nguồn: kết quả issue #11, [ADR-0003](../adr/0003-ket-noi-google-calendar-t
   - Sự kiện có giờ là **bận**, trừ hai loại: sự kiện đánh dấu "Rảnh" (`transparency: transparent`) và sự kiện "nơi làm việc" (`workingLocation`). Sự kiện "Vắng mặt" (`outOfOffice`) là bận.
   - Agent không xếp timebox chồng lên giờ bận (#24). Người dùng tự xếp chồng vẫn được; trên lịch, các khối chồng giờ chia cột cạnh nhau (#16). Lập lịch cứng vẫn tạo timebox đúng giờ cố định.
   - Timebox tạm không phải giờ bận và né giờ bận khi xếp hàng (ADR-0018).
-- **GC-10 Lịch Snow Rise.** Lần kết nối đầu, app tạo một lịch phụ tên "Snow Rise" và chỉ ghi vào lịch đó. App không bao giờ tạo, sửa hay xoá sự kiện trên lịch nào khác.
+- **GC-10 Lịch Snow Rise.** Lần kết nối đầu, app tạo một lịch phụ tên "Snow Rise" và chỉ ghi vào lịch đó. App không bao giờ tạo, sửa hay xoá sự kiện trên lịch nào khác. App tự quản vòng đời của lịch này (GC-14 đến GC-17, ADR-0027). Lần kết nối đầu, danh sách lịch hiện ngay, nút "Đồng bộ ngay" xoay cho tới khi app tạo xong lịch, ghi xong timebox và kéo xong sự kiện (#19).
 - **GC-11 Ghi timebox.**
   - Mỗi timebox đã đặt chưa diễn ra được ghi thành một sự kiện mang tiêu đề việc. Timebox tạm không bao giờ được ghi (ADR-0018). Sự kiện không mang ghi chú, subtask, channel hay mục tiêu.
   - Lúc mới kết nối, app ghi các timebox chưa diễn ra đang có. Timebox đã qua thì không ghi bù.
@@ -341,15 +351,26 @@ Nguồn: kết quả issue #11, [ADR-0003](../adr/0003-ket-noi-google-calendar-t
   - Sự kiện chuyển sang ngày làm việc khác: việc được dời có chủ đích sang ngày đó (số ngày bị hoãn đếm lại, #7) và timebox lấy giờ mới.
   - Sự kiện bị xoá: app gỡ timebox, việc giữ ngày dự định.
   - Đổi tiêu đề hay nội dung khác: app bỏ qua, lượt đẩy sau ghi đè lại.
+  - Sự kiện chưa diễn ra bị kéo về một ngày trước hôm nay: app không dời việc, lượt đẩy sau trả sự kiện về giờ cũ. Kéo về một giờ đã qua trong hôm nay thì đổi theo như thường (#19).
+  - Sự kiện của timebox đã qua: đổi giờ thì app bỏ qua, lượt đẩy sau ghi đè lại; bị xoá thì timebox giữ nguyên, chỉ mất liên kết, app không ghi lại sự kiện (#19).
   - Hai bên cùng sửa giữa hai lượt kéo: lần sửa sau cùng thắng, so `updated` của Google với `updated_at` của timebox.
   - Mỗi thay đổi nhận từ Google được ghi vào nhật ký hoạt động với tác nhân "hệ thống", kèm nguồn Google Calendar.
-- **GC-13 Đẩy khi offline.** Timebox đã đổi mà chưa đẩy được thì mang cờ "cần đẩy". Lượt kéo có mạng kế tiếp đẩy trạng thái hiện tại của timebox lên. App không lưu từng lệnh sửa, nên đây không phải hàng đợi lệnh nằm trong danh sách "cố ý không làm" ở mục 3. Offline không chặn thao tác nào.
+- **GC-13 Đẩy và timebox chưa đồng bộ.** Có mạng thì app đẩy ngay mỗi lần timebox đổi, gộp các thay đổi trong vài giây (#19). Timebox đã đổi mà chưa đẩy được thì mang cờ "cần đẩy" (**chưa đồng bộ**). Lượt kéo có mạng kế tiếp đẩy trạng thái hiện tại của timebox lên. App không lưu từng lệnh sửa, nên đây không phải hàng đợi lệnh nằm trong danh sách "cố ý không làm" ở mục 3. Offline không chặn thao tác nào.
+  - Khối timebox chưa đồng bộ có nút ↻ ở góc trên phải, ở kiểu xem Ngày, 5 ngày, Tuần của màn Lịch và ở tab Lịch; dòng việc ở kiểu xem Tháng không có. Không tooltip, không chữ; nhãn cho trình đọc màn hình là "Đồng bộ lại". Chưa kết nối thì không có nút này (#19).
+  - Bấm ↻ thì chạy một lượt như "Đồng bộ ngay", đẩy mọi timebox chưa đồng bộ; không mở Chi tiết việc, không bắt đầu kéo khối. Đang chạy lượt thì icon xoay; đẩy được thì nút biến mất; offline thì icon thôi xoay và nằm lại, không báo. Đang lỗi kết nối thì bấm ↻ là chạy flow "Kết nối lại" (#19).
+- **GC-14 Ngắt kết nối.** Nút "Ngắt kết nối" ở mục Lịch trong Cài đặt; không hỏi, không có dòng mô tả. App xoá lịch Snow Rise trên Google, thu hồi token với Google, xoá token trong Credential Manager, xoá bản sao sự kiện ngoài (CLD-11), xoá ID sự kiện và cờ "cần đẩy" trên timebox, xoá lựa chọn lịch. Timebox trong app giữ nguyên. Kết nối lại được coi như lần đầu. Offline thì nút bị disable. Đang lỗi kết nối do `invalid_grant` hay 403 thì chỉ dọn trên máy; lịch Snow Rise nằm lại trên Google vì app không còn quyền (ADR-0027, #19). Lỗi kết nối do thiếu scope thì token vẫn còn hiệu lực: app vẫn thu hồi token, và xoá lịch Snow Rise nếu có và còn quyền (#65).
+- **GC-15 Lịch Snow Rise bị xoá bên Google.** Google không khôi phục được lịch đã xoá. Lượt kéo thấy lịch Snow Rise đã mất (404, 410, hoặc không còn trong danh sách lịch) thì không gỡ timebox nào: luật xoá sự kiện ở GC-12 chỉ áp dụng cho từng sự kiện. App tạo lại lịch ngay trong lượt đó, tối đa một lần mỗi lượt, ghi lại mọi timebox chưa diễn ra, không báo (ADR-0027, #19).
+- **GC-16 Kết nối lại.** Cùng tài khoản (so ID lịch chính, GC-02): lịch Snow Rise cũ còn truy cập được thì dùng tiếp và đẩy các timebox chưa đồng bộ; không truy cập được thì tạo lịch mới như GC-15. Tài khoản khác: coi như kết nối lần đầu; app xoá bản sao sự kiện của tài khoản cũ, chọn lịch theo GC-06, tạo lịch Snow Rise mới, bỏ ID sự kiện cũ trên timebox và ghi lại các timebox chưa diễn ra; lịch trên tài khoản cũ nằm lại. Lịch Snow Rise cũ còn sót trên một tài khoản hiện như lịch thường, mặc định không được chọn. Không báo (ADR-0027, #19).
+- **GC-17 Nhập dữ liệu.** Nhập thay thế toàn bộ (CLD-13): kết nối Google là cài đặt của máy nên giữ nguyên; ID lịch Snow Rise và lịch được chọn là cài đặt của hồ sơ nên lấy theo file. Ngay sau khi nhập, hoặc ở lần kết nối kế tiếp nếu lúc nhập chưa kết nối (ADR-0027, #19):
+  1. Lịch Snow Rise trong file có trên tài khoản đang kết nối thì dùng nó, không thì tạo mới. Lịch Snow Rise đang dùng trước khi nhập, nếu khác, thì app xoá.
+  2. App đối chiếu một lần, lấy dữ liệu vừa nhập làm chuẩn: sự kiện trên lịch Snow Rise không khớp timebox nào thì xoá; timebox chưa diễn ra mà sự kiện không còn thì ghi lại, không gỡ timebox như GC-12.
+  3. Lịch được chọn trong file mà tài khoản không có thì bỏ; không còn lịch nào thì chọn theo GC-06.
 
 ## 7. Nguồn
 
 | Phần | Nguồn |
 |---|---|
-| Tích hợp Google Calendar | ADR-0003, #11 |
+| Tích hợp Google Calendar | ADR-0003, ADR-0027, #11, #19 |
 | Ràng buộc sẵn sàng cloud | ADR-0001, #5 |
 | Vòng đời việc, thùng rác, trôi vào Drift | #7 |
 | Thuộc tính việc, subtask, series và lập lịch cứng, Hoàn tác, tìm kiếm, phím tắt thêm việc nhanh | #12 |

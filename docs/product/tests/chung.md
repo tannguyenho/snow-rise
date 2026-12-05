@@ -6,7 +6,7 @@ Test case cho các yêu cầu chung trong [SRS](../SRS.md) mục 3–5 mà [`xuy
 
 Không nằm ở file này:
 
-- **GC-01 đến GC-13** (SRS mục 6): viết ở `tests/lich-google.md` cùng `features/lich-google.md` (#19), vì kết quả mong đợi phụ thuộc flow và trạng thái lỗi của nhóm đó.
+- **GC-01 đến GC-17** (SRS mục 6): viết ở [`lich-google.md`](lich-google.md) cùng [`features/lich-google.md`](../features/lich-google.md) (#65), vì kết quả mong đợi phụ thuộc flow và trạng thái lỗi của nhóm đó.
 - **CLD-06, TEST-01**: là ràng buộc về cấu trúc code, không có hành vi quan sát được. Kiểm khi review code theo trục Standards, không viết test case.
 - **SAFE-03** (DB không mã hoá): mô tả một điều app không làm, không có hành vi cần kiểm.
 
@@ -319,7 +319,7 @@ Ghi chú: WIN-07 là Nên có. Bị cắt khi lập milestone code thì test nà
 
 | | |
 |---|---|
-| Truy về | WIN-10, CLD-11. FR: chờ #19 |
+| Truy về | WIN-10, CLD-11, FR-GC-04, FR-GC-25 |
 | Dạng | Chính |
 | Ưu tiên | P2 |
 | Cách chạy | Thủ công |
@@ -330,7 +330,7 @@ Ghi chú: WIN-07 là Nên có. Bị cắt khi lập milestone code thì test nà
 | 1 | Kết nối Google Calendar | Credential Manager của Windows có một mục của Snow Rise |
 | 2 | Lấy chuỗi token trong mục đó, tìm chuỗi này trong file DB, thư mục dữ liệu, thư mục log và một file xuất JSON | Không tìm thấy ở đâu |
 | 3 | Xem bản ghi sự kiện Google trong DB | Mỗi sự kiện có UUID riêng; nguồn và ID của Google nằm ở trường riêng, không làm khoá |
-| 4 | Ngắt kết nối Google | Mục trong Credential Manager bị xoá (chờ #19) |
+| 4 | Ngắt kết nối Google | Mục trong Credential Manager bị xoá |
 
 ## 4. Dữ liệu và quyền riêng tư
 
@@ -430,7 +430,7 @@ Ghi chú: bước 4–6 theo PRIV-02 sửa ở #18 ([ADR-0026](../../adr/0026-li
 
 | | |
 |---|---|
-| Truy về | TEST-02, TEST-03 |
+| Truy về | TEST-02, TEST-03, TEST-05 |
 | Dạng | Lỗi |
 | Ưu tiên | P1 |
 | Cách chạy | Thủ công |
@@ -441,7 +441,8 @@ Ghi chú: bước 4–6 theo PRIV-02 sửa ở #18 ([ADR-0026](../../adr/0026-li
 | 1 | Thử từng cửa để đặt đồng hồ giả và timezone giả | Không có tác dụng. App dùng giờ và timezone của Windows |
 | 2 | Thử cửa nạp bộ dữ liệu mẫu | Không có tác dụng. Dữ liệu không đổi |
 | 3 | Thử cửa đổi đường dẫn lệnh `claude` | Không có tác dụng. App vẫn dò Claude Code theo cách thường |
-| 4 | Thử cửa bật bộ đếm khung hình | Không có tác dụng |
+| 4 | Thử cửa đổi địa chỉ OAuth và Calendar API của Google | Không có tác dụng. Bấm "Kết nối Google Calendar" vẫn mở trang đăng nhập thật của Google |
+| 5 | Thử cửa bật bộ đếm khung hình | Không có tác dụng |
 
 Ghi chú: chạy với mỗi bản cài thử. Khi có CI thì tự động hoá.
 
@@ -498,5 +499,5 @@ Yêu cầu chung của SRS mục 3–5 và test case phủ nó, gồm cả test 
 | PRIV-01 | TC-SRS-23 |
 | PRIV-02 | TC-XN-05, TC-SRS-23 |
 | TEST-01 | Không có test case, kiểm khi review code |
-| TEST-02, TEST-03 | TC-SRS-24 |
+| TEST-02, TEST-03, TEST-05 | TC-SRS-24 |
 | TEST-04 | TC-SRS-01, TC-SRS-02, TC-SRS-03, TC-SRS-05, TC-SRS-06 (dùng log thời gian để đo; bài đo RAM không đọc log) |

@@ -169,6 +169,18 @@ _Avoid_: hard schedule
 Một sự kiện trên lịch Google mà người dùng chọn hiển thị, được app giữ bản sao để xem, nhắc và tránh khi lập kế hoạch. Không phải dữ liệu của hồ sơ: không nằm trong file xuất, mất khi ngắt kết nối (chốt 02/12/2026, #11).
 _Avoid_: lịch hẹn, việc (khi nói về sự kiện Google)
 
+**Lịch Snow Rise**:
+Lịch phụ tên "Snow Rise" do app tạo trên tài khoản Google đã kết nối, chỗ duy nhất app ghi timebox đã đặt (chốt 02/12/2026, #11, [ADR-0003](../docs/adr/0003-ket-noi-google-calendar-tren-may-lich-rieng.md)). Ngắt kết nối thì app xoá lịch này trên Google; kết nối lại thì app tạo lịch mới (chốt 05/12/2026, #19).
+_Avoid_: lịch đích, lịch timebox
+
+**Lỗi kết nối**:
+Trạng thái của kết nối Google Calendar khi Google từ chối quyền truy cập (token chết, quyền bị thu hồi), hoặc khi người dùng không cấp đủ ba quyền lúc kết nối. App ngừng kéo và đẩy cho tới khi người dùng kết nối lại; bản sao sự kiện ngoài vẫn hiện, timebox đổi trong lúc đó chờ được đẩy. Mất mạng, Google lỗi tạm thời hay hết hạn mức không phải lỗi kết nối: app bỏ qua lượt đó, không báo (chốt 05/12/2026, #19).
+_Avoid_: mất đồng bộ, offline (khi nói về token chết)
+
+**Chưa đồng bộ**:
+Timebox đã đổi mà chưa đẩy được lên lịch Snow Rise: đang offline, Google lỗi tạm thời, hoặc lỗi kết nối. Có mạng thì app đẩy ngay sau mỗi thay đổi, nên chỉ timebox không đẩy được mới chưa đồng bộ. Trên lịch, khối timebox hiện nút ↻ để đồng bộ lại (chốt 05/12/2026, #19).
+_Avoid_: cần đẩy (tên cờ trong dữ liệu, không dùng trên giao diện), chưa sync
+
 **Timebox liên kết sự kiện**:
 Timebox gắn với một sự kiện có sẵn trên lịch ngoài (ví dụ cuộc họp được kéo vào thành việc); đi theo sự kiện gốc và không bao giờ tạo sự kiện mới. Để sau 1.0 (chốt 02/12/2026, #11).
 

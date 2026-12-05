@@ -24,3 +24,5 @@ Chọn lịch riêng vì ba lý do:
 - **Ghi khi offline:** dùng một cờ "cần đẩy" trên timebox và đẩy theo trạng thái hiện tại. Đây không phải hàng đợi lệnh, nên không trái ADR-0001.
 
 Chốt 02/12/2026 (nguồn: issue #11).
+
+Ghi chú 05/12/2026: vòng đời lịch Snow Rise (xoá khi ngắt kết nối, tự tạo lại khi bị xoá bên Google, đối chiếu sau khi nhập dữ liệu) chốt ở [ADR-0027](0027-vong-doi-lich-snow-rise.md); thêm thời điểm kéo "khi có mạng lại", và khi có mạng thì app đẩy ngay sau mỗi thay đổi (#19).

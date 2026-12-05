@@ -1,6 +1,6 @@
 # Nhóm Bảng và Lịch
 
-Cập nhật: 05/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#51), sửa theo #17 (#58)
+Cập nhật: 05/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#51), sửa theo #17 (#58), sửa theo #19 (#65)
 
 Flow, checklist nghiệm thu và FR của màn Bảng, màn Lịch, và các quy tắc chung về ngày đã qua, timebox, giờ làm. Nguồn là kết quả grilling ở #16 cùng bốn ADR:
 
@@ -25,7 +25,7 @@ Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ c
 | Màn Bảng: cuộn, header, cột, kéo thả, phím | Dòng việc, ▶ / ⏸, popup Thêm việc, Chi tiết việc: [`viec.md`](viec.md) mục 3.1, 3.3, 3.15 |
 | Ngày đã qua ở mọi chỗ hiện một ngày: hiển thị, nhận việc thả vào để log | Danh sách hôm nay, việc hiện ké, xếp ngầm: [`hom-nay.md`](hom-nay.md) mục 3.5–3.7 |
 | Bộ lọc channel dạng `#personal +2 ×` (quy tắc chung cho mọi bộ lọc) | Bộ lọc của Lưu trữ, tab Hôm nay và tab Lịch ở màn Lưu trữ: [`drift.md`](drift.md) |
-| Màn Lịch: kiểu xem, header, trục giờ, thanh bên có tab Hôm nay | Kết nối Google, chọn lịch, lỗi kết nối, đồng bộ: #19, SRS mục 6 |
+| Màn Lịch: kiểu xem, header, trục giờ, thanh bên có tab Hôm nay | Kết nối Google, chọn lịch, lỗi kết nối, đồng bộ, nút ↻ của timebox chưa đồng bộ: [`lich-google.md`](lich-google.md) FR-GC-01 đến 09, 14 đến 16, 21 đến 26; SRS mục 6 |
 | Timebox đã đặt, timebox tạm, block, khối chồng, timebox khi chạy timer và khi xong việc | Màn Tập trung, timer, bản ghi thời gian, tự dừng: [`tap-trung.md`](tap-trung.md). Nhắc giờ: #21 |
 | Cách vẽ sự kiện Google trên lịch, popover sự kiện | Agent xếp lịch trong giờ làm, tránh giờ bận: [`agent.md`](agent.md) FR-AG-06, 28; tool MCP: #24 |
 | Kiểu xem Tháng; lần dự kiến trên lịch và danh sách | Design các màn này: ticket design gắn label `subframe` (tạo sau) |
@@ -187,6 +187,8 @@ Chỉ **kéo** mới đổi được ngày của việc đã xong. Chip Ngày c�
 
 Kéo một việc đang chạy timer vào một ngày đã qua thì việc thành Hoàn thành, nên timer dừng và timebox đang diễn ra kết thúc như khi xong việc (mục 3.14).
 
+**Google Calendar:** timebox đã có sự kiện trên lịch Snow Rise thì sự kiện đi theo khi timebox bị kéo sang ngày đã qua; timebox mới tạo ở ngày đã qua không được ghi lên Google (FR-GC-12). Mục này chỉ áp cho thao tác trong app: sự kiện bị kéo về một ngày đã qua ở bên Google thì app không dời việc và việc không thành Hoàn thành (FR-GC-19).
+
 ### 3.7 Bộ lọc channel
 
 Quy tắc chung cho bộ lọc channel ở Hôm nay, Bảng, Lịch, và cho hai bộ lọc Channel, Ưu tiên của Lưu trữ.
@@ -271,16 +273,17 @@ Nhiều channel:     [#personal +2 ×]
 
 ### 3.12 Timebox đã đặt: block và thao tác
 
-- **Block** gồm tiêu đề, giờ bắt đầu – kết thúc, màu channel (nền đặc). Không có ô xong, không có ▶.
-- Block nhỏ thì ẩn giờ trước, rồi ẩn tiêu đề; hover hiện tiêu đề.
+- **Block** gồm tiêu đề, giờ bắt đầu – kết thúc, màu channel (nền đặc). Không có ô xong, không có ▶. Timebox chưa đồng bộ có thêm nút ↻ ở góc trên phải (FR-GC-15); tiêu đề chừa chỗ cho nút.
+- Block nhỏ thì ẩn giờ trước, rồi ẩn tiêu đề; hover hiện tiêu đề. ↻ không bị ẩn.
 - Timebox của việc đã xong hiện mờ khi `Việc đã hoàn thành` đang bật trong menu `Hiện lịch`, ẩn khi tắt (FR-HN-25).
 - **Kéo thân** để đổi giờ, cùng ngày hay sang ngày khác. Sang ngày khác là dời việc sang ngày đó (toast Hoàn tác); các timebox chưa diễn ra khác của việc bị gỡ. Sang một ngày đã qua: mục 3.6.
 - Kéo hay co timebox của một việc đã xong trong cùng ngày thì thời điểm hoàn thành không đổi.
 - **Chỉ co mép dưới.** Mép trên không kéo được; muốn đổi giờ bắt đầu thì kéo thân. Co hay kéo dài thì Kế hoạch tính lại theo FR-VIEC-71.
 - **Bấm** vào block: block thành đang chọn và mở Chi tiết việc. Đóng popup thì block vẫn đang chọn.
+- **Bấm ↻** trên block thì chạy một lượt đồng bộ (FR-GC-16): block không thành đang chọn, Chi tiết việc không mở; nhấn ở ↻ rồi rê chuột thì block không di chuyển.
 - **Delete** khi một timebox trên lịch đang chọn: gỡ timebox (không chuyển việc vào thùng rác như Delete trên dòng việc), có toast Hoàn tác; việc giữ ngày dự định. Kế hoạch không đổi.
 - Kéo đổi giờ cùng ngày không có toast; Ctrl+Z hoàn tác được.
-- Lịch Google: timebox đã đặt chưa diễn ra được ghi lên lịch Snow Rise (GC-11).
+- Lịch Google: timebox đã đặt chưa diễn ra được ghi lên lịch Snow Rise (GC-11, FR-GC-12).
 
 ### 3.13 Timebox tạm
 
@@ -341,7 +344,7 @@ Theo [ADR-0018](../../adr/0018-timebox-tam-la-hang-suy-ra-khong-luu.md). Timebox
 - Sự kiện cả ngày ở dải trên cùng (Ngày, 5 ngày, Tuần) hay đầu ô (Tháng).
 - **Bấm** thì mở popover: tiêu đề, giờ, tên lịch, nơi hoặc link họp, "Mở trong Google Calendar" (mở trình duyệt).
 - Sự kiện trên lịch Snow Rise là timebox của app, nên không vẽ thêm lần nữa như sự kiện Google.
-- Chưa kết nối, lỗi kết nối, đồng bộ: #19.
+- Chưa kết nối thì không có sự kiện Google. Lỗi kết nối: dòng báo đầu lịch, bản sao vẫn hiện (FR-GC-22). Bản sao và giờ bận: [`lich-google.md`](lich-google.md) FR-GC-10, 11.
 
 ### 3.17 Kiểu xem Tháng
 
@@ -435,7 +438,7 @@ Truy về: NT-BL-04
 **FR-BL-11** Ở mọi chỗ hiện một ngày (cột Bảng, danh sách Hôm nay, tab Hôm nay, tab Lịch, màn Lịch kể cả ô Tháng), ngày đã qua mờ một bậc: chữ, card, thứ và ngày, thanh tiến độ, block timebox. Layout giữ nguyên: `+ Thêm việc` hiện nhưng bị disable, tổng vẫn hiện. Phím N không có tác dụng; kéo một khoảng giờ hay bấm vào giờ trống không mở popup; ô Tháng không có nút `+`. Việc trong ngày đó vẫn xong (theo FR-VIEC-18), bỏ xong (bằng ô xong), sửa, kéo đổi chỗ và kéo sang ngày khác được; timebox vẫn kéo, co, kéo sang ngày khác và gỡ được (ADR-0019; thay quy tắc ẩn `+ Thêm việc` của #15).
 Truy về: NT-BL-05
 
-**FR-BL-12** Ngày đã qua nhận việc thả vào, và việc thả vào thành Hoàn thành ở ngày đó. Thả một việc vào một giờ: timebox đã đặt nằm đúng chỗ thả, dài bằng Kế hoạch (kéo một timebox sang thì giữ độ dài); thời điểm hoàn thành là cuối timebox, nhưng không muộn hơn 23:59 của ngày đó. Thả vào danh sách: thời điểm hoàn thành là 23:59 của ngày đó. Việc đã xong ở chính ngày đó thì giữ thời điểm hoàn thành (FR-BL-24). Việc nằm trong nhóm đã xong theo thời điểm hoàn thành, cùng thời điểm thì việc thả sau ở trên. Kéo một việc đang chạy timer vào ngày đã qua thì timer dừng và timebox đang diễn ra kết thúc như khi xong việc (FR-BL-32). Không tạo bản ghi thời gian. Việc ở Drift rời Drift; lần lặp cũng nhận. Có toast Hoàn tác; một lần Hoàn tác đưa việc về đúng như trước khi thả (ADR-0019; thay "ngày đã qua không nhận việc thả vào" của #13, #15).
+**FR-BL-12** Ngày đã qua nhận việc thả vào, và việc thả vào thành Hoàn thành ở ngày đó. Thả một việc vào một giờ: timebox đã đặt nằm đúng chỗ thả, dài bằng Kế hoạch (kéo một timebox sang thì giữ độ dài); thời điểm hoàn thành là cuối timebox, nhưng không muộn hơn 23:59 của ngày đó. Thả vào danh sách: thời điểm hoàn thành là 23:59 của ngày đó. Việc đã xong ở chính ngày đó thì giữ thời điểm hoàn thành (FR-BL-24). Việc nằm trong nhóm đã xong theo thời điểm hoàn thành, cùng thời điểm thì việc thả sau ở trên. Kéo một việc đang chạy timer vào ngày đã qua thì timer dừng và timebox đang diễn ra kết thúc như khi xong việc (FR-BL-32). Không tạo bản ghi thời gian. Việc ở Drift rời Drift; lần lặp cũng nhận. Có toast Hoàn tác; một lần Hoàn tác đưa việc về đúng như trước khi thả. Sửa bên Google không theo FR này (FR-GC-19) (ADR-0019; thay "ngày đã qua không nhận việc thả vào" của #13, #15).
 Truy về: NT-BL-05
 
 **FR-BL-13** Kéo một việc đã xong sang một ngày đã qua khác thì việc vẫn Hoàn thành, ở ngày mới, thời điểm hoàn thành tính lại theo FR-BL-12. Kéo sang hôm nay hay một ngày tương lai thì việc thành Đã xếp, chưa xong, ở ngày đó, nằm đúng chỗ thả trong nhóm chưa xong. Có toast Hoàn tác. Chỉ kéo mới đổi được ngày của việc đã xong: chip Ngày vẫn khoá, T và D vẫn không có tác dụng (ADR-0019; thay "việc Hoàn thành không kéo sang ngày khác được" của #15).
@@ -483,10 +486,10 @@ Truy về: NT-BL-09
 **FR-BL-25** Kéo một khoảng giờ trống thì mở popup Thêm việc với ngày và giờ đó, Kế hoạch bằng độ dài khoảng kéo (FR-VIEC-03). Bấm vào giờ trống thì mở popup với giờ bắt đầu là giờ bấm, làm tròn xuống bậc 5 phút, Kế hoạch theo FR-VIEC-70; lưu thì timebox dài bằng Kế hoạch. Ở ngày đã qua, hai thao tác này không mở popup (FR-BL-11) (#16).
 Truy về: NT-BL-09
 
-**FR-BL-26** Block timebox đã đặt có nền đặc màu channel, tiêu đề và giờ bắt đầu – kết thúc; không có ô xong, không có ▶. Block nhỏ thì ẩn giờ trước rồi ẩn tiêu đề; hover hiện tiêu đề. Timebox của việc đã xong hiện mờ khi `Việc đã hoàn thành` bật, ẩn khi tắt (#16, FR-HN-25).
+**FR-BL-26** Block timebox đã đặt có nền đặc màu channel, tiêu đề và giờ bắt đầu – kết thúc; không có ô xong, không có ▶. Block nhỏ thì ẩn giờ trước rồi ẩn tiêu đề; hover hiện tiêu đề. Timebox chưa đồng bộ có nút ↻ ở góc trên phải, không bị ẩn khi block nhỏ (FR-GC-15). Timebox của việc đã xong hiện mờ khi `Việc đã hoàn thành` bật, ẩn khi tắt (#16, FR-HN-25).
 Truy về: NT-BL-09
 
-**FR-BL-27** Kéo thân một timebox đã đặt thì đổi giờ, cùng ngày hay sang ngày khác (FR-BL-23), giữ độ dài; kéo cùng ngày không có toast, Ctrl+Z hoàn tác được. Chỉ co được mép dưới; Kế hoạch tính lại theo FR-VIEC-71; ở kiểu xem Ngày và tab Lịch, mép dưới dừng ở 24:00. Kéo hay co timebox của một việc đã xong trong cùng ngày thì thời điểm hoàn thành không đổi. Bấm vào timebox thì nó thành đang chọn và mở Chi tiết việc; nó vẫn đang chọn sau khi đóng popup. Delete khi một timebox đang chọn thì gỡ timebox (không chuyển việc vào thùng rác), có toast Hoàn tác; việc giữ ngày dự định, Kế hoạch không đổi (#16).
+**FR-BL-27** Kéo thân một timebox đã đặt thì đổi giờ, cùng ngày hay sang ngày khác (FR-BL-23), giữ độ dài; kéo cùng ngày không có toast, Ctrl+Z hoàn tác được. Chỉ co được mép dưới; Kế hoạch tính lại theo FR-VIEC-71; ở kiểu xem Ngày và tab Lịch, mép dưới dừng ở 24:00. Kéo hay co timebox của một việc đã xong trong cùng ngày thì thời điểm hoàn thành không đổi. Bấm vào timebox thì nó thành đang chọn và mở Chi tiết việc; nó vẫn đang chọn sau khi đóng popup. Bấm ↻ trên block thì theo FR-GC-16: không chọn block, không mở Chi tiết việc, không bắt đầu kéo. Delete khi một timebox đang chọn thì gỡ timebox (không chuyển việc vào thùng rác), có toast Hoàn tác; việc giữ ngày dự định, Kế hoạch không đổi (#16).
 Truy về: NT-BL-09
 
 ### Timebox tạm
@@ -646,3 +649,5 @@ Quyết khi duyệt:
 64. **Ô xong ở ngày đã qua** theo FR-VIEC-18: việc Hoàn thành ở ngày bấm xong (hôm nay), không phải ngày đang xem. Vì vậy không có cách đánh dấu một lần bỏ lỡ là xong vào đúng ngày của nó, trừ khi kéo nó sang ngày khác rồi kéo về. Duyệt (#51): giữ như cũ, FR-VIEC-18 không đổi. Muốn ghi việc vào đúng ngày đã qua thì kéo thả (FR-BL-12).
 
 **Sửa theo #17 (#58):** timer tự dừng thì timebox đang diễn ra bị cắt, khác ⏸ (ADR-0022; mục 3.14, FR-BL-32).
+
+**Sửa theo #19 (#65):** block timebox chưa đồng bộ có nút ↻, không bị ẩn khi block nhỏ; bấm ↻ không chọn block, không mở Chi tiết việc, không kéo (mục 3.12, FR-BL-26, 27; FR-GC-15, 16). Ngày đã qua nhận thả để log chỉ áp cho thao tác trong app, không áp cho sửa bên Google (mục 3.6, FR-GC-19). Chỗ trỏ "#19" thay bằng [`lich-google.md`](lich-google.md).

@@ -2,6 +2,20 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-05 · Features và test case nhóm Google Calendar (#65)
+
+- `features/lich-google.md`: 28 FR `FR-GC`, 9 dòng nghiệm thu, 33 điểm suy ra, đã duyệt theo đề xuất ở #65 (9 từ comment kết quả #19, 3 khác câu nguồn, còn lại phát sinh khi viết và review). `tests/lich-google.md`: 36 test case `TC-GC`, phủ cả GC-01 đến GC-17; test Giao diện chạy bằng Google giả (TEST-05 mới, điểm 29).
+- Ba điểm khác câu nguồn sửa SRS: GC-02 (thiếu scope đọc danh sách lịch thì không có tên tài khoản), GC-06 (lần đầu không chọn lịch tên "Snow Rise"), GC-14 (ngắt kết nối khi thiếu scope vẫn thu hồi token, xoá lịch nếu còn quyền); ghi chú vào ADR-0027. Thêm TEST-05 vào SRS mục 5.6 và TC-SRS-24.
+- Quét theo #19: mục Cài đặt tên "Lịch" ở `hom-nay.md` (mục 3.12, FR-HN-24, 25) và `tests/hom-nay.md`; `bang-va-lich.md` thêm nút ↻ trên block (FR-BL-26, 27), ngày đã qua nhận thả để log không áp cho sửa bên Google (mục 3.6, FR-BL-12); FR-TT-31 không có ↻ và dòng báo lỗi kết nối; "#19" thay bằng mã FR/TC ở `tests/agent.md`, `tests/viec.md`, `tests/chung.md` (TC-SRS-18). SRS mục 6 trỏ tới hai file mới; `docs/CLAUDE.md` thêm hai file.
+
+## 2026-12-05 · Flow nhóm Google Calendar (#19)
+
+- Kết nối, ngắt kết nối, chọn lịch ở mục **Lịch** trong Cài đặt (gộp với lịch làm việc). Trình duyệt luôn hiện màn chọn tài khoản; chờ trình duyệt có nút Huỷ; từ chối thì về lại nút kết nối, không chữ. Nhận ra tài khoản bằng ID lịch chính, không thêm scope.
+- Vòng đời lịch Snow Rise: ngắt kết nối thì xoá lịch trên Google, không hỏi; lịch bị xoá bên Google thì app tạo lại, không gỡ timebox; kết nối lại cùng hay khác tài khoản; nhập dữ liệu thì đối chiếu một lần lấy dữ liệu nhập làm chuẩn. ADR-0027, ghi chú vào ADR-0003.
+- Lỗi kết nối gồm token chết, quyền bị thu hồi và thiếu scope: dòng báo đầu lịch kèm "Kết nối lại", không thông báo Windows; 5xx, 429 xử lý như offline.
+- Có mạng thì đẩy ngay sau mỗi thay đổi; timebox chưa đồng bộ có nút ↻ trên khối, bấm là chạy một lượt; kéo thêm khi có mạng lại. Sửa bên Google dính tới ngày đã qua thì app không dời việc.
+- SRS mục 6: sửa GC-02, 05, 06, 07, 10, 12, 13; thêm GC-14 đến GC-17. PRD nhóm 8, danh mục màn (Lịch, tab Lịch, Cài đặt). Glossary: thêm **Lịch Snow Rise**, **Lỗi kết nối**, **Chưa đồng bộ**.
+
 ## 2026-12-05 · Features và test case nhóm Agent (#62)
 
 - `features/agent.md`: 53 FR `FR-AG` (FR-AG-12 gõ `/` là Nên có), 15 dòng nghiệm thu, 49 điểm suy ra, đã duyệt theo đề xuất ở #62 (10 từ comment kết quả #18, 39 phát sinh khi viết). `tests/agent.md`: 53 test case `TC-AG`, chạy bằng agent giả (TEST-03).

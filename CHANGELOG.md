@@ -7,6 +7,14 @@ Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi c
 - `features/windows.md`: 41 FR `FR-WIN` (FR-WIN-32 Nên có), 9 dòng nghiệm thu, mục Prototype kỹ thuật, 24 điểm suy ra, đã duyệt theo đề xuất ở #68, gồm 2 điểm khác câu nguồn: nhỏ nhất 960×600, vùng làm việc nhỏ hơn thì bằng vùng làm việc (FR-WIN-13, PRD mục 5.1); ô phím không nhận Alt+F4, Alt+Space và phím trong app (FR-WIN-27). `tests/windows.md`: 32 test case `TC-WIN`.
 - Quét theo #20: `agent.md` thêm FR-AG-54 (thoát hẳn giữa lượt thì lượt bị ngắt, có Thử lại), FR-AG-52 không báo lượt bị ngắt; `viec.md` mục 3.2 (giữa màn hình chính, bấm ra ngoài giữ nội dung, onboarding, Cài đặt › Windows); `tap-trung.md` trỏ hành vi cửa sổ widget sang FR-WIN; `tests/chung.md` bỏ test Mica, đo 960×600; "chờ #20" ở `tests/xuyen-nhom.md` thay bằng FR-WIN. PRD mục 5.4: bấm icon khay khi cửa sổ đang hiện thì giữ màn đang xem. SRS mục 2.2 nhớ dòng chạy gần nhất cho phím timer; `docs/CLAUDE.md` thêm hai file.
 
+## 2026-12-05 · Flow nhóm Thông báo (#21)
+
+- Sáu loại thông báo: Nhắc đầu ngày, Nhắc cuối ngày, Nhắc cuối tuần, Việc tới giờ, Sự kiện Google, Agent. Ba lời nhắc ngày và tuần quay lại dưới dạng thông báo, không phải nhịp; bấm Nhắc cuối ngày hay cuối tuần thì agent tổng kết trong một cuộc mới, không có Claude Code thì mở Hôm nay hay màn Lịch ([ADR-0028](docs/adr/0028-nhac-dau-ngay-cuoi-ngay-cuoi-tuan-tong-ket-bang-agent.md); ghi chú ADR-0023, ADR-0026).
+- Nhắc cuối ngày và cuối tuần chỉ khi có dữ liệu để tổng kết. Giờ nhắc ngày bám giờ làm (mặc định trước 15 phút); cuối tuần chỉ Thứ Sáu, Thứ Bảy, Chủ Nhật, mặc định Chủ Nhật 20:00.
+- Việc tới giờ chỉ nhắc timebox đã đặt, nút Bắt đầu chạy timer; không nhắc hạn chót. Đang có timer chạy thì không nhắc việc khác; nhắc ngày và tuần lùi tới lúc timer dừng.
+- Cửa sổ app không có focus thì thông báo Windows, trong app thì toast; không nhắc bù, không gộp. Cài đặt › Thông báo có sáu dòng.
+- PRD nhóm 10, điểm vào, dòng Cài đặt, Sau 1.0 (màn Tổng kết ngày ưu tiên cho bản kế tiếp; agent đặt chữ thông báo). SRS mục 2.4, WIN-06, PRIV-02. CONTEXT mục 4. Glossary: thêm mục **Thông báo**.
+
 ## 2026-12-05 · Flow nhóm Windows (#20)
 
 - Đóng cửa sổ (×, Alt+F4) là chạy nền, không báo gì; thoát hẳn chỉ từ menu khay, không hỏi, kể cả khi timer chạy hay agent đang chạy lượt. Khay: bấm trái mở app, menu Mở Snow Rise · Thêm việc nhanh · Thoát. Tự khởi động thì chỉ nằm ở khay.

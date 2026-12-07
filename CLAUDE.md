@@ -14,6 +14,7 @@ File này giữ rule chung cho cả dự án. Mỗi folder có `CLAUDE.md` riên
 | [`planning/`](planning/CLAUDE.md) | Kế hoạch và milestone của cả dự án | Lập hoặc cập nhật kế hoạch; cần biết đang ở milestone nào |
 | [`scripts/`](scripts/CLAUDE.md) | Script chạy chung cho cả dự án | Thêm, sửa, chạy script |
 | [`soucre/`](soucre/CLAUDE.md) | Tài liệu tham khảo sưu tầm từ bên ngoài | Tra tài liệu tham khảo; lưu tài liệu vừa tìm được |
+| [`research/`](research/CLAUDE.md) | Audit, thẩm định sản phẩm: thị trường, đối thủ, chiến lược, tài chính, thí nghiệm | Cần bằng chứng thị trường; bàn mô hình kiếm tiền, định vị, giá; làm tiếp audit |
 
 File ở gốc repo:
 

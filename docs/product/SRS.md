@@ -158,7 +158,7 @@ Ba kiểu lưu theo CLD-02:
 | Tự hiện widget, tiếng chuông | của máy | Cài đặt › Tập trung, mở từ nút cài đặt trên widget; cả hai mặc định bật. Chuông kêu khi Thực tế chạm Kế hoạch và khi hết giờ nghỉ (#17, #74) |
 | Vào màn Tập trung khi bấm ▶; thời lượng nghỉ | của máy | Cài đặt › Tập trung. Công tắc mặc định bật; tắt thì ▶ chỉ chạy timer. Thời lượng nghỉ 5, 10, 15, 20 hay 30 phút, mặc định 5 (#74) |
 | Màn mở app; ẩn việc đã xong ở Hôm nay | của máy | Cài đặt › Chung. Màn mở app: Hôm nay, Bảng hay Lịch, mặc định Hôm nay. Ẩn việc đã xong: mặc định tắt, chỉ áp ở màn Hôm nay khi xem hôm nay (#74) |
-| Thư mục sao lưu | của máy | Đường dẫn chỉ đúng trên máy này |
+| Thư mục sao lưu | của máy | Đường dẫn chỉ đúng trên máy này. Mặc định `Documents\Snow Rise\Sao lưu`, đổi ở Cài đặt › Dữ liệu; đổi thì bản cũ ở lại thư mục cũ, app sao lưu ngay một bản vào thư mục mới ([ADR-0032](../adr/0032-sao-luu-la-file-xuat-tu-dong-nhap-khong-hoi.md), #23) |
 | Kết nối Claude Code | của máy | Không lưu gì của Claude Code, chỉ dò lại mỗi lần (khi mở app, khi vào màn Kết nối agent của onboarding, khi mở Cài đặt › Agent, khi mở tab Agent lúc chưa đạt, khi bấm "Kiểm tra lại"; #74) |
 | Model và effort gần nhất | của máy | Cuộc mới và lịch chạy mới lấy lựa chọn này (#18) |
 | Tắt mọi lịch chạy | của máy | Công tắc trong danh sách lịch chạy; tắt thì không lượt theo lịch nào chạy trên máy này (#18) |
@@ -192,7 +192,7 @@ Nguồn: [ADR-0001](../adr/0001-ban-1-0-local-kien-truc-san-sang-cloud.md), kế
 - **CLD-02 Thời gian.** Lưu theo ba kiểu ở mục 2.3. Timezone lưu theo tên IANA. Mọi bản ghi có `created_at` và `updated_at`.
 - **CLD-03 Timezone của Hồ sơ.** Là cài đặt của hồ sơ, đi theo Windows và tự cập nhật khi Windows đổi. Mọi giờ hiện theo timezone mới ngay lúc đổi. Hôm nay là ngày lớn hơn giữa ngày app đang giữ và ngày lịch theo timezone mới, nên không bao giờ đi lùi; ngày mới bắt đầu lúc 00:00 theo timezone mới, hoặc ở thời điểm đầu tiên có thật của ngày nếu 00:00 không tồn tại vì đổi giờ mùa hè (ADR-0031, #74; thay "có hiệu lực từ ngày làm việc kế tiếp").
 - **CLD-04 Xoá.** Xoá là gắn `deleted_at`, kể cả bản ghi không hiện ở thùng rác: subtask bị xoá, lần lặp bị bỏ khi series đổi quy tắc hoặc dừng lặp, việc bị hoàn tác lúc vừa tạo (#12). Xoá hẳn (purge) chỉ do bước dọn dẹp chạy 30 ngày sau `deleted_at`, chung một thời hạn cho mọi bản ghi (#7, #12). Chỉ việc hiện ở thùng rác.
-- **CLD-05 Hồ sơ.** Mỗi máy có đúng một Hồ sơ mang UUID. Hồ sơ được tạo khi người dùng xong onboarding (bấm Xong hoặc Tiếp tục ở màn Kết nối agent), không phải lúc app chạy lần đầu; dữ liệu đã có hồ sơ (cài đè, cài lại sau khi gỡ, UPD-04) thì không chạy onboarding ([ADR-0029](../adr/0029-onboarding-nam-man-ho-so-tao-khi-xong.md), #22). Bản ghi nghiệp vụ không có `owner_id`: cả file dữ liệu thuộc về Hồ sơ. Khi có tài khoản, lần đăng nhập đầu gắn Hồ sơ với tài khoản và tải toàn bộ dữ liệu lên.
+- **CLD-05 Hồ sơ.** Mỗi máy có đúng một Hồ sơ mang UUID. Hồ sơ được tạo khi người dùng xong onboarding (bấm Xong hoặc Tiếp tục ở màn Kết nối agent), hoặc lấy theo file khi khôi phục từ bản sao lưu ở màn Giới thiệu của onboarding (#23), không phải lúc app chạy lần đầu; dữ liệu đã có hồ sơ (cài đè, cài lại sau khi gỡ, UPD-04) thì không chạy onboarding ([ADR-0029](../adr/0029-onboarding-nam-man-ho-so-tao-khi-xong.md), #22). Bản ghi nghiệp vụ không có `owner_id`: cả file dữ liệu thuộc về Hồ sơ. Khi có tài khoản, lần đăng nhập đầu gắn Hồ sơ với tài khoản và tải toàn bộ dữ liệu lên.
 - **CLD-06 Ranh giới lưu trữ.** Chỉ một tầng repository trong `src-tauri/src/services/` được đụng tới SQLite. Frontend chỉ gọi command. Logic nghiệp vụ (ngày làm việc, trôi vào Drift, sinh instance…) viết bằng Rust thuần, không phụ thuộc chuyện dữ liệu ở local hay trên cloud. Bộ đồng bộ sau này chỉ cắm vào tầng lưu trữ.
 - **CLD-07 Một tiến trình ghi.** Chỉ tiến trình chính được ghi DB. Widget, khay, cửa sổ Thêm việc nhanh và MCP local đều đi qua tiến trình này (`single-instance`). Tầng repository tự đặt `created_at` / `updated_at` / `deleted_at` theo đồng hồ máy; `updated_at` tính theo cả bản ghi.
 - **CLD-08 Hai loại cài đặt.** Cài đặt của hồ sơ lưu trong DB như dữ liệu nghiệp vụ, sau này được đồng bộ. Cài đặt của máy lưu riêng, không bao giờ đồng bộ (mục 2.4).
@@ -202,7 +202,7 @@ Nguồn: [ADR-0001](../adr/0001-ban-1-0-local-kien-truc-san-sang-cloud.md), kế
 - **CLD-10 Số tổng hợp chỉ tính lại, không lưu.** Chỉ lưu những gì người dùng tự nhập (mục 2.5).
 - **CLD-11 Nguồn ngoài.** Bản ghi lấy từ Google Calendar giữ UUID riêng và lưu nguồn + ID ngoài thành một trường riêng, không dùng làm khoá. Token OAuth nằm trong Windows Credential Manager, không nằm trong DB. Sự kiện ngoài là bản sao dẫn xuất, không phải dữ liệu nghiệp vụ: không xuất, không đồng bộ cloud, xoá khi ngắt kết nối (#11).
 - **CLD-12 Schema và migration.** DB có số phiên bản schema; migration chạy tuần tự. App tự giữ một bản sao file DB trước mỗi lần migration. Gặp DB hay file nhập có schema mới hơn thì từ chối và báo cần cập nhật app.
-- **CLD-13 Xuất và nhập.** Xuất toàn bộ dữ liệu nghiệp vụ và cài đặt của hồ sơ ra một file JSON có ghi phiên bản schema; gồm cả bản ghi đã xoá mà chưa purge, không gồm cài đặt của máy, token, sự kiện ngoài và bảng tip. Nhập theo kiểu thay thế toàn bộ, nhận luôn UUID Hồ sơ trong file. Flow: #23.
+- **CLD-13 Xuất và nhập.** Xuất toàn bộ dữ liệu nghiệp vụ và cài đặt của hồ sơ ra một file JSON có ghi phiên bản schema; gồm cả bản ghi đã xoá mà chưa purge, không gồm cài đặt của máy, token, sự kiện ngoài và bảng tip. Nhập theo kiểu thay thế toàn bộ, nhận luôn UUID Hồ sơ trong file. File gồm cả cuộc trò chuyện, ghi nhớ và lịch chạy của agent. Bản sao lưu dùng đúng định dạng này; khôi phục là nhập (ADR-0032). Kiểm file trước khi đụng tới dữ liệu; file của schema cũ hơn thì tự nâng rồi nhập. Flow: [`features/du-lieu.md`](features/du-lieu.md) (#23).
 
 **Cố ý không làm ở 1.0:**
 
@@ -273,10 +273,10 @@ Một số yêu cầu đã có ở CLD:
 - token nằm ngoài DB (CLD-11);
 - giữ bản sao trước mỗi lần migration (CLD-12).
 
-App cũng tự sao lưu hằng ngày vào thư mục người dùng chọn và giữ vài bản gần nhất ([PRD nhóm 12](PRD.md#4-tính-năng-theo-nhóm); flow ở #23).
+App cũng tự sao lưu mỗi ngày lịch một bản vào thư mục sao lưu và giữ 7 bản mới nhất; ngay trước mỗi lần nhập, app sao lưu dữ liệu đang có ([PRD nhóm 12](PRD.md#4-tính-năng-theo-nhóm), ADR-0032, #23). Sao lưu chạy nền, không làm chậm thao tác của người dùng.
 
 - **SAFE-01** Mỗi thao tác của người dùng chạy trong một transaction. Tắt máy đột ngột thì mất nhiều nhất thao tác đang làm dở, DB không bị hỏng.
-- **SAFE-02** Mỗi lần mở app đều kiểm tra DB. DB hỏng thì app không ghi đè, mà đề nghị khôi phục từ bản sao lưu gần nhất.
+- **SAFE-02** Mỗi lần mở app đều kiểm tra DB. DB hỏng thì app không ghi đè: file DB hỏng được đổi tên và giữ lại, app hiện màn Khôi phục dữ liệu, đề nghị khôi phục từ bản sao lưu mới nhất (#23).
 - **SAFE-03** File DB không mã hoá. Dữ liệu được bảo vệ nhờ tài khoản Windows, và BitLocker nếu máy bật.
 - **SAFE-04** Log lưu trên máy, xoay vòng, không chứa nội dung việc (tiêu đề, ghi chú).
 - **SAFE-05** MCP local không mở cổng mạng ra ngoài máy, và mọi thao tác ghi đều đi qua tiến trình chính (CLD-07). Cách truyền cụ thể do #24 chốt.

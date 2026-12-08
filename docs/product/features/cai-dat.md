@@ -1,6 +1,6 @@
 # Nhóm Cài đặt
 
-Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#79)
+Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#79); sửa FR-CD-03, 13 theo #23 (#83)
 
 Flow, checklist nghiệm thu và FR của màn Cài đặt: lối vào và khung, mười mục (Chung, Lịch, Channel, Thông báo, Agent, Windows, Tập trung, Dữ liệu, Thùng rác, Cập nhật), cập nhật app trong Cài đặt và đổi timezone. Nguồn là comment kết quả grilling ở #74, [ADR-0030](../../adr/0030-tu-cap-nhat-tu-github-releases.md) (tự cập nhật từ GitHub Releases), [ADR-0031](../../adr/0031-doi-timezone-hom-nay-khong-di-lui.md) (đổi timezone: hôm nay không đi lùi), cùng các dòng ghi chú 08/12/2026 ở cuối [ADR-0002](../../adr/0002-nhip-chay-bang-agent-claude-code-cua-nguoi-dung.md) (tab Agent luôn hiện), [ADR-0017](../../adr/0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md) và [ADR-0029](../../adr/0029-onboarding-nam-man-ho-so-tao-khi-xong.md) (một giờ làm cho mọi ngày, ngày làm việc cố định). Cài đặt và loại của nó (của hồ sơ, của máy) theo [SRS mục 2.4](../SRS.md#24-cài-đặt); timezone theo CLD-03; cập nhật theo UPD-03, PRIV-02, TEST-06. Mâu thuẫn với SRS thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md) mục **Ngày làm việc**, **Lịch làm việc**, **Nghỉ**, **Thùng rác**, **Cài đặt của hồ sơ**, **Cài đặt của máy**. Test case: [`tests/cai-dat.md`](../tests/cai-dat.md).
 
@@ -20,7 +20,7 @@ Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ c
 | Chỗ của mục Channel, Thông báo, Windows trong khung | Nội dung các mục đó: Channel [`viec.md`](viec.md) FR-VIEC-62, 63, 74; Thông báo [`thong-bao.md`](thong-bao.md) FR-TB-32 đến 37; Windows [`windows.md`](windows.md) FR-WIN-25 đến 30, 34 |
 | Mục Agent: khối trạng thái dò, công tắc tắt mọi lịch chạy | Luật dò, tab Agent luôn hiện, khối hướng dẫn kết nối ở tab: [`agent.md`](agent.md) FR-AG-01, 02. Lịch chạy: FR-AG-48, 49. Màn Kết nối agent của onboarding: [`onboarding.md`](onboarding.md) FR-OB-18 đến 22 |
 | Mục Tập trung: bốn dòng | Timer, màn Tập trung, nghỉ, widget dùng các cài đặt này ra sao: [`tap-trung.md`](tap-trung.md) FR-TT-01, 13, 25, 26, 27, 29, 30 |
-| Chỗ của mục Dữ liệu trong khung | Nội dung mục Dữ liệu (xuất, nhập, sao lưu): #23 |
+| Chỗ của mục Dữ liệu trong khung | Nội dung mục Dữ liệu (thư mục sao lưu, danh sách bản sao lưu, xuất, nhập): [`du-lieu.md`](du-lieu.md) FR-DL-09 đến 14, 20 |
 | Mục Thùng rác trong Cài đặt | Xoá, khôi phục, purge, popup chỉ đọc: [`viec.md`](viec.md) mục 3.9, FR-VIEC-17, 49 đến 52 |
 | Mục Cập nhật: kiểm, tải, cài, giữ installer cũ | Installer NSIS, chữ ký số Windows, gỡ app: UPD-01, UPD-02, UPD-04. Migration, bản sao DB: CLD-12. Thoát hẳn: [`windows.md`](windows.md) FR-WIN-06, 07 |
 | Đổi timezone: hôm nay không đi lùi, giờ hiển thị theo timezone mới | Timebox đã sinh giữ thời điểm, hạn chót chỉ có ngày giữ ngày: [ADR-0011](../../adr/0011-doi-timezone-timebox-giu-thoi-diem-han-chot-giu-ngay.md), SRS mục 2.3. Quy tắc lúc sang ngày: [`bang-va-lich.md`](bang-va-lich.md) FR-BL-01. Lời nhắc một lần mỗi ngày: [`thong-bao.md`](thong-bao.md) FR-TB-31 |
@@ -123,6 +123,7 @@ Nguồn: #74, PRD mục 5.1, 6.1.
 | Mục "Quản lý channel" ở cuối dropdown channel (popup Thêm việc, Thêm mục tiêu, Chi tiết việc, Chi tiết mục tiêu, cửa sổ Thêm việc nhanh; FR-VIEC-61) | Mục Channel |
 | Dòng cuối menu `Hiện lịch` (`Quản lý lịch…` hay `Kết nối Google Calendar…`) ở header tab Lịch của thanh bên và header màn Lịch (FR-GC-02) | Mục Lịch, cuộn tới phần kết nối Google |
 | ⚙ khi hover ⏸ hay ▶ của widget nổi (FR-TT-29) | Cửa sổ app lên trước, ở mục Tập trung |
+| Thông báo hay toast "Không sao lưu được dữ liệu" ([`du-lieu.md`](du-lieu.md) FR-DL-20) | Cửa sổ app lên trước, ở mục Dữ liệu |
 
 4. **Khung:** Cài đặt mở trong vùng chính; thanh trái vẫn hiện với ⚙ đang chọn; không có thanh bên phải. Cột danh sách mục ở bên trái, mục đang chọn được tô; nội dung mục ở bên phải. Bấm một mục trong cột thì nội dung đổi sang mục đó.
 5. **Mười mục** theo thứ tự: Chung, Lịch, Channel, Thông báo, Agent, Windows, Tập trung, Dữ liệu, Thùng rác, Cập nhật.
@@ -189,7 +190,7 @@ Nguồn: #74. Bốn mục này chỉ được ráp vào khung; nội dung nằm 
 | Channel | Thêm, đổi tên, đổi màu (bảng 12 màu), kéo sắp thứ tự, xoá kèm chọn channel nhận; channel cuối không xoá được: [`viec.md`](viec.md) FR-VIEC-62, 63, 74 |
 | Thông báo | Sáu dòng, mỗi dòng một công tắc; ba dòng nhắc có ô chọn giờ, Việc tới giờ và Sự kiện Google có ô chọn lúc báo, dòng Agent chỉ có công tắc: [`thong-bao.md`](thong-bao.md) FR-TB-32 đến 37 |
 | Windows | Tự khởi động, phím Thêm việc nhanh, phím bật/dừng timer: [`windows.md`](windows.md) FR-WIN-25 đến 30, 34 |
-| Dữ liệu | Xuất, nhập, sao lưu: #23 |
+| Dữ liệu | Thư mục sao lưu, danh sách bản sao lưu, "Xuất…", "Nhập…": [`du-lieu.md`](du-lieu.md) FR-DL-09 đến 14, 20 |
 
 ### 3.6 Mục Agent và tab Agent
 
@@ -326,7 +327,7 @@ Truy về: NT-CD-01
 **FR-CD-02** Cài đặt mở trong vùng chính: thanh trái vẫn hiện, ⚙ đang chọn; không có thanh bên phải. Cột danh sách mục ở bên trái có mười mục theo thứ tự Chung, Lịch, Channel, Thông báo, Agent, Windows, Tập trung, Dữ liệu, Thùng rác, Cập nhật; mục đang chọn được tô; nội dung mục ở bên phải. Bấm một mục thì nội dung đổi sang mục đó (PRD mục 6.1, #74).
 Truy về: NT-CD-01
 
-**FR-CD-03** Đường vào thẳng mở đúng mục: "Quản lý channel" ở cuối dropdown channel mở mục Channel (FR-VIEC-61); `Quản lý lịch…` hay `Kết nối Google Calendar…` ở dòng cuối menu `Hiện lịch` (header tab Lịch, header màn Lịch) mở mục Lịch, cuộn tới phần kết nối Google (FR-GC-02); ⚙ của widget nổi đưa cửa sổ app lên trước ở mục Tập trung (FR-TT-29) (#74).
+**FR-CD-03** Đường vào thẳng mở đúng mục: "Quản lý channel" ở cuối dropdown channel mở mục Channel (FR-VIEC-61); `Quản lý lịch…` hay `Kết nối Google Calendar…` ở dòng cuối menu `Hiện lịch` (header tab Lịch, header màn Lịch) mở mục Lịch, cuộn tới phần kết nối Google (FR-GC-02); ⚙ của widget nổi đưa cửa sổ app lên trước ở mục Tập trung (FR-TT-29); thông báo hay toast "Không sao lưu được dữ liệu" đưa cửa sổ app lên trước ở mục Dữ liệu (FR-DL-20) (#74, #23).
 Truy về: NT-CD-01
 
 **FR-CD-04** Mọi thay đổi trong Cài đặt được lưu và áp ngay lúc đổi; không có nút Lưu hay Huỷ (#74).
@@ -362,7 +363,7 @@ Truy về: NT-CD-03
 
 ### Mục Channel, Thông báo, Windows, Dữ liệu
 
-**FR-CD-13** Mục Channel có nội dung theo FR-VIEC-62, 63, 74; mục Thông báo theo FR-TB-32 đến 37; mục Windows theo FR-WIN-25 đến 30, 34. Mục Dữ liệu là chỗ của xuất, nhập, sao lưu; nội dung do #23 chốt (#74).
+**FR-CD-13** Mục Channel có nội dung theo FR-VIEC-62, 63, 74; mục Thông báo theo FR-TB-32 đến 37; mục Windows theo FR-WIN-25 đến 30, 34. Mục Dữ liệu theo FR-DL-09 đến 14, 20 (#74, #23).
 Truy về: NT-CD-04
 
 ### Mục Agent

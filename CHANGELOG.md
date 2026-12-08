@@ -2,6 +2,11 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-08 · Features và test case nhóm Dữ liệu (#83)
+
+- `features/du-lieu.md`: 28 FR `FR-DL`, 8 dòng nghiệm thu, 27 điểm suy ra chờ duyệt ở #83 (6 điểm từ comment kết quả #23) và 2 điểm khác câu nguồn người dùng đã chốt: màn Khôi phục dữ liệu hiện thêm "Bắt đầu mới" từ lần khôi phục lỗi đầu; lỗi schema mới hơn ở màn Khôi phục dữ liệu và màn Giới thiệu chỉ là dòng đỏ, không có nút. Gồm nội dung file, sao lưu tự động (giữ 7 bản, chỉ xoá file đúng mẫu tên), Cài đặt › Dữ liệu, xuất, nhập và khôi phục (kiểm file trước, sao lưu trước khi thay; bản này lỗi thì không nhập), sao lưu lỗi, màn Khôi phục dữ liệu, khôi phục ở màn Giới thiệu ([ADR-0032](docs/adr/0032-sao-luu-la-file-xuat-tu-dong-nhap-khong-hoi.md)). `tests/du-lieu.md`: 32 test case `TC-DL`. SRS mục 2.4 thêm dữ liệu hệ thống của máy: ngày của bản sao lưu tự động gần nhất, ngày đã báo lỗi sao lưu.
+- Quét theo #23: dừng lượt và bỏ hàng chờ khi nhập (`agent.md` FR-AG-17, 50); timer tự dừng khi nhập (`tap-trung.md` FR-TT-18); thông báo sao lưu lỗi không có công tắc (`thong-bao.md` FR-TB-01); đối chiếu Google sau khi nhập trỏ về flow nhập (`lich-google.md` FR-GC-28); mục Dữ liệu và đường vào thẳng từ thông báo (`cai-dat.md` FR-CD-03, 13); phím tắt toàn cục ở màn Khôi phục dữ liệu (`windows.md` FR-WIN-24); link khôi phục và đường tạo hồ sơ thứ hai (`onboarding.md` FR-OB-01, 08, 09, 23). Test case tương ứng: TC-OB-07, TC-TB-31, TC-GC-35, TC-CD-11; `tests/xuyen-nhom.md` TC-XN-15 có FR thật; `tests/chung.md` thêm TC-DL vào bảng truy vết. PRD mục 6.1 dòng Khôi phục dữ liệu theo quyết định ở #83. `docs/CLAUDE.md` thêm hai file.
+
 ## 2026-12-08 · Flow nhóm Dữ liệu (#23)
 
 - Bản sao lưu là file xuất JSON do app tự làm; khôi phục là nhập, thay thế toàn bộ. Bật sẵn, không có công tắc; thư mục mặc định `Documents\Snow Rise\Sao lưu`; mỗi ngày lịch tối đa một bản; giữ 7 bản mới nhất. Nhập không hỏi xác nhận, app tự sao lưu ngay trước đó ([ADR-0032](docs/adr/0032-sao-luu-la-file-xuat-tu-dong-nhap-khong-hoi.md)).

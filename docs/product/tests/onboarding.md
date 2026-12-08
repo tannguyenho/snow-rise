@@ -1,6 +1,6 @@
 # Test case nhóm Onboarding
 
-Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#76); sửa TC-OB-10, 17, 18, 19 theo #74 (#79)
+Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#76); sửa TC-OB-10, 17, 18, 19 theo #74 (#79); sửa TC-OB-07 theo #23 (#83)
 
 Test case cho [`features/onboarding.md`](../features/onboarding.md), theo khuôn [`khuon.md`](khuon.md). Môi trường và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Nguồn quyết định: #22, [ADR-0029](../../adr/0029-onboarding-nam-man-ho-so-tao-khi-xong.md). Khởi động lạnh (PERF-02) đo ở TC-SRS-02 ([`chung.md`](chung.md)); phím tắt toàn cục và khay khi chưa xong onboarding kiểm thêm ở TC-WIN-18 ([`windows.md`](windows.md)).
 
@@ -140,7 +140,7 @@ Bước nào kiểm một điểm suy ra của `onboarding.md` mục 7 thì Ghi 
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Mở app, chờ tới màn Giới thiệu | Tiêu đề "Snow Rise xin chào!", câu dẫn của FR-OB-09; ba card theo thứ tự "Xây dựng thói quen lập kế hoạch mỗi ngày", "Tập trung mục tiêu và đánh giá hiệu quả", "Agent đồng hành hỗ trợ triển khai", mỗi card một icon và một câu mô tả; nút "Bắt đầu nào" |
+| 1 | Mở app, chờ tới màn Giới thiệu | Tiêu đề "Snow Rise xin chào!", câu dẫn của FR-OB-09; ba card theo thứ tự "Xây dựng thói quen lập kế hoạch mỗi ngày", "Tập trung mục tiêu và đánh giá hiệu quả", "Agent đồng hành hỗ trợ triển khai", mỗi card một icon và một câu mô tả; nút "Bắt đầu nào", dưới nút là link "Khôi phục từ bản sao lưu" (link kiểm ở TC-DL-30, 31) |
 | 2 | Xem ba card, rồi rê chuột lên card 2 | Ban đầu cả ba card màu gray. Card 2 chuyển động và đổi sang màu; card 1 và 3 giữ gray |
 | 3 | Đưa chuột ra khỏi card 2 | Card 2 về gray |
 | 4 | Bấm card 2 | Không có gì đổi |

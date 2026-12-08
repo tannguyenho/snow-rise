@@ -1,6 +1,6 @@
 # Nhóm Windows
 
-Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#68), sửa theo #22 (#76), sửa FR-WIN-02, 03, 09 theo #74 (#79)
+Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#68), sửa theo #22 (#76), sửa FR-WIN-02, 03, 09 theo #74 (#79), sửa FR-WIN-24 theo #23 (#83)
 
 Flow, checklist nghiệm thu và FR của phần app chạm vào Windows: mở app, đóng xuống khay, thoát hẳn, icon khay, khung cửa sổ app, cửa sổ Thêm việc nhanh, phím tắt toàn cục, Cài đặt › Windows, tự khởi động và hành vi cửa sổ của widget nổi. Nguồn là comment kết quả grilling ở #20 (không có ADR mới), cùng [ADR-0014](../../adr/0014-mot-popup-them-viec-toi-gian-cho-moi-diem-vao.md) (một popup Thêm việc cho mọi điểm vào, kể cả cửa sổ Thêm việc nhanh) và [ADR-0022](../../adr/0022-timer-tu-dung-khi-roi-may-ban-ghi-khong-qua-0h.md) (timer tự dừng khi thoát app). Yêu cầu WIN-01 đến WIN-12 nằm ở [SRS mục 4](../SRS.md#4-yêu-cầu-riêng-cho-windows); cài đặt ở SRS mục 2.4; chỉ tiêu PERF-01, PERF-04, PERF-05, A11Y-04 ở SRS mục 5. Mâu thuẫn với SRS thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md): Thêm việc nhanh, Chạy nền, Thoát hẳn, Widget nổi. Test case: [`tests/windows.md`](../tests/windows.md).
 
@@ -363,7 +363,7 @@ Truy về: NT-WIN-05
 **FR-WIN-23** Cửa sổ Thêm việc nhanh và cửa sổ widget chỉ được tạo lần đầu cần tới. Đã tạo thì đóng hay ẩn chỉ ẩn cửa sổ, giữ renderer cho lần sau (WIN-09, TC-SRS-17, #20).
 Truy về: NT-WIN-05, NT-WIN-08
 
-**FR-WIN-24** Chưa xong onboarding thì phím Thêm việc nhanh, phím bật/dừng timer và mục khay `Thêm việc nhanh` mở cửa sổ app ở đúng màn onboarding đang làm (FR-OB-26); không mở cửa sổ Thêm việc nhanh, không bật timer (PRD mục 6.4, #20).
+**FR-WIN-24** Chưa xong onboarding thì phím Thêm việc nhanh, phím bật/dừng timer và mục khay `Thêm việc nhanh` mở cửa sổ app ở đúng màn onboarding đang làm (FR-OB-26); không mở cửa sổ Thêm việc nhanh, không bật timer. Màn Khôi phục dữ liệu (DB hỏng) đang hiện thì cũng vậy: cửa sổ app mở ở màn đó ([`du-lieu.md`](du-lieu.md) FR-DL-22) (PRD mục 6.4, #20, #23).
 Truy về: NT-WIN-05
 
 ### Phím tắt toàn cục và Cài đặt › Windows

@@ -1,6 +1,6 @@
 # Nhóm Thông báo
 
-Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#72), sửa theo #22 (#76), sửa FR-TB-08, 14, 17 theo #74 (#79)
+Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#72), sửa theo #22 (#76), sửa FR-TB-08, 14, 17 theo #74 (#79), sửa FR-TB-01 theo #23 (#83)
 
 Flow, checklist nghiệm thu và FR của sáu loại thông báo: Nhắc đầu ngày, Nhắc cuối ngày, Nhắc cuối tuần, Việc tới giờ, Sự kiện Google, Agent; chỗ báo (thông báo Windows hay toast), giờ nhắc, khi nào không nhắc, bấm vào thì mở đâu, tổng kết bằng agent và Cài đặt › Thông báo. Nguồn là comment kết quả grilling ở #21 và [ADR-0028](../../adr/0028-nhac-dau-ngay-cuoi-ngay-cuoi-tuan-tong-ket-bang-agent.md) (ba lời nhắc ngày, tuần quay lại, tổng kết bằng agent), cùng dòng ghi chú 05/12/2026 ở cuối [ADR-0023](../../adr/0023-bo-ba-nhip-o-1-0-agent-la-khung-tro-chuyen.md) và [ADR-0026](../../adr/0026-lich-chay-va-ghi-nho-cua-agent.md). Cài đặt ở [SRS mục 2.4](../SRS.md#24-cài-đặt); giới hạn thông báo của Windows ở WIN-06; dữ liệu rời máy khi tổng kết ở PRIV-02. Mâu thuẫn với SRS thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md) mục **Thông báo**: Thông báo Windows, Toast, Việc tới giờ, Nhắc đầu ngày, Nhắc cuối ngày, Nhắc cuối tuần. Test case: [`tests/thong-bao.md`](../tests/thong-bao.md).
 
@@ -14,7 +14,7 @@ Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ c
 
 | Thuộc nhóm này | Thuộc nhóm khác |
 |---|---|
-| Sáu loại thông báo; báo bằng thông báo Windows hay toast; âm thanh, Không làm phiền, trùng phút, không nhắc bù | Lúc báo, nội dung và chỗ mở của thông báo kết quả lượt agent: [`agent.md`](agent.md) mục 3.18, FR-AG-52, 53. File này chỉ thêm công tắc Agent |
+| Sáu loại thông báo; báo bằng thông báo Windows hay toast; âm thanh, Không làm phiền, trùng phút, không nhắc bù | Lúc báo, nội dung và chỗ mở của thông báo kết quả lượt agent: [`agent.md`](agent.md) mục 3.18, FR-AG-52, 53. File này chỉ thêm công tắc Agent. Thông báo "Không sao lưu được dữ liệu" (không có công tắc): [`du-lieu.md`](du-lieu.md) FR-DL-19, 20 |
 | Nhắc đầu ngày, Nhắc cuối ngày, Nhắc cuối tuần: ngày, giờ, điều kiện, chữ, bấm vào | Lịch làm việc và giờ làm: SRS mục 2.4, [`bang-va-lich.md`](bang-va-lich.md) FR-BL-02; chỉnh giờ làm ở Cài đặt › Lịch: [`cai-dat.md`](cai-dat.md) FR-CD-10 đến 12. Lịch chạy của agent: [`agent.md`](agent.md) FR-AG-49 |
 | Tổng kết bằng agent khi bấm Nhắc cuối ngày, cuối tuần: mở cuộc mới, tự gửi lời nhắn, đường lui khi không có agent | Một lượt, hàng chờ, lỗi, harness (gồm tổng kết ngày): [`agent.md`](agent.md) FR-AG-03, 06, 18, 21. Dò Claude Code, tab Agent khi chưa kết nối: FR-AG-01, 02 |
 | Việc tới giờ: timebox nào được nhắc, nút Bắt đầu | Timebox đã đặt, timebox tạm: [`bang-va-lich.md`](bang-va-lich.md) FR-BL-23, 28, 31. Timer, ▶, màn Tập trung, widget: [`tap-trung.md`](tap-trung.md) FR-TT-01, 10, 25, 27, [`viec.md`](viec.md) FR-VIEC-72 |
@@ -81,6 +81,7 @@ Nguồn: #21, ADR-0028. Ba lời nhắc ngày, tuần chỉ là thông báo: kh�
 | Agent | Lượt xong, cần trả lời, lượt theo lịch lỗi | Theo FR-AG-52 | | Không | Theo FR-AG-53 |
 
 - Không nhắc hạn chót (mục 1).
+- Ngoài sáu loại này, app chỉ còn thông báo "Không sao lưu được dữ liệu" của nhóm Dữ liệu. Nó không có công tắc ở Cài đặt › Thông báo, và báo bằng thông báo Windows hay toast theo mục 3.2 ([`du-lieu.md`](du-lieu.md) FR-DL-19, #23).
 - Giờ nhắc của ba lời nhắc ngày, tuần là giờ lặp trong ngày, tính theo timezone hiện tại (SRS mục 2.3). Việc tới giờ và Sự kiện Google tính từ thời điểm bắt đầu của timebox hay sự kiện; giờ trên dòng 2 hiện theo timezone hiện tại (điểm 5).
 
 ### 3.2 Báo ở đâu
@@ -286,7 +287,7 @@ Mọi FR ở đây là **Bắt buộc**.
 
 ### Chung
 
-**FR-TB-01** App có đúng sáu loại thông báo: Nhắc đầu ngày, Nhắc cuối ngày, Nhắc cuối tuần, Việc tới giờ, Sự kiện Google, Agent (FR-AG-52). Không nhắc hạn chót. Ba lời nhắc ngày, tuần chỉ là thông báo: không mở bước, thẻ hay màn riêng nào (ADR-0028).
+**FR-TB-01** App có đúng sáu loại thông báo có công tắc ở Cài đặt › Thông báo: Nhắc đầu ngày, Nhắc cuối ngày, Nhắc cuối tuần, Việc tới giờ, Sự kiện Google, Agent (FR-AG-52). Ngoài ra chỉ có thông báo "Không sao lưu được dữ liệu", không có công tắc (FR-DL-19). Không nhắc hạn chót. Ba lời nhắc ngày, tuần chỉ là thông báo: không mở bước, thẻ hay màn riêng nào (ADR-0028).
 Truy về: NT-TB-01
 
 **FR-TB-02** Lúc báo, cửa sổ app không có focus (thu nhỏ, ẩn ở khay, hay một cửa sổ khác có focus, kể cả cửa sổ Thêm việc nhanh) thì app gửi thông báo Windows; cửa sổ app có focus thì hiện toast 6 giây, cùng chỗ với toast của agent, ở mọi màn kể cả Tập trung. Thông báo Agent theo thêm luật của FR-AG-52 (đang xem đúng cuộc thì không báo) (#21).

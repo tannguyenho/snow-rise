@@ -1,6 +1,6 @@
 # Nhóm Agent
 
-Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#62); thêm FR-AG-54 theo #20, điểm 50–52 đã duyệt (#68); sửa FR-AG-06, 07, 52, 53 theo #21 (#72); sửa FR-AG-01, 10 theo #22 (#76); sửa FR-AG-01, 02, 48, 49 theo #74 (#79)
+Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#62); thêm FR-AG-54 theo #20, điểm 50–52 đã duyệt (#68); sửa FR-AG-06, 07, 52, 53 theo #21 (#72); sửa FR-AG-01, 10 theo #22 (#76); sửa FR-AG-01, 02, 48, 49 theo #74 (#79); sửa FR-AG-17, 50 theo #23 (#83)
 
 Flow, checklist nghiệm thu và FR của tab Agent: dò Claude Code, cách chạy một lượt, cuộc trò chuyện, hàng chờ, quyền của agent, khối Đã thay đổi, hỏi lại, ghi nhớ, lịch chạy và thông báo kết quả lượt. Nguồn là comment kết quả grilling ở #18, [ADR-0023](../../adr/0023-bo-ba-nhip-o-1-0-agent-la-khung-tro-chuyen.md) (bỏ ba nhịp, agent là khung trò chuyện), [ADR-0024](../../adr/0024-moi-truong-agent-chi-mcp-snow-rise.md) (môi trường chỉ có MCP của Snow Rise), [ADR-0025](../../adr/0025-agent-ghi-thang-hoan-tac-bang-khoi-da-thay-doi.md) (ghi thẳng, hoàn tác bằng khối Đã thay đổi), [ADR-0026](../../adr/0026-lich-chay-va-ghi-nho-cua-agent.md) (lịch chạy và ghi nhớ), cùng phần còn đúng của [ADR-0002](../../adr/0002-nhip-chay-bang-agent-claude-code-cua-nguoi-dung.md) (Claude Code của người dùng, cách gọi `claude -p`, app vẫn dùng đủ khi không có agent). Mô hình dữ liệu và ràng buộc chung nằm ở [`SRS.md`](../SRS.md) (mục 2.2, 2.4, PRIV-02, TEST-03); mâu thuẫn thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md): Trợ lý AI, MCP local, Harness, Cuộc trò chuyện, Lượt, Đã thay đổi, Ghi nhớ, Lịch chạy, Hoàn tác. Test case: [`tests/agent.md`](../tests/agent.md).
 
@@ -22,7 +22,7 @@ Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ c
 | Cuộc trò chuyện: lịch sử, tiêu đề, nói tiếp, xoá | Quy tắc chọn việc hỏi Keep / Let go và xếp Nháp vào ngăn khi agent dọn Drift: [`drift.md`](drift.md) mục 3.11, FR-DRIFT-30 đến 33 |
 | Ghi nhớ; lịch chạy và lượt theo lịch | Agent hoàn thành, mở lại mục tiêu: [`muc-tieu.md`](muc-tieu.md) mục 3.13, FR-MT-37 |
 | Khi nào báo kết quả lượt, báo ở đâu, bấm vào mở đâu | Công tắc Agent ở Cài đặt › Thông báo, các loại thông báo khác, Nhắc cuối ngày và cuối tuần mở cuộc tổng kết: [`thong-bao.md`](thong-bao.md) FR-TB-02, 14 đến 17, 36. Khay, chạy nền, thoát hẳn: [`windows.md`](windows.md) FR-WIN-04, 06, 07 |
-| | Xuất, nhập, sao lưu cuộc trò chuyện, lịch chạy, ghi nhớ: #23. Hiệu năng khi agent chạy (PERF-07): [`tests/chung.md`](../tests/chung.md) |
+| | Xuất, nhập, sao lưu cuộc trò chuyện, lịch chạy, ghi nhớ; dừng lượt và bỏ hàng chờ khi nhập dữ liệu; MCP local không có tool xuất, nhập, khôi phục: [`du-lieu.md`](du-lieu.md) FR-DL-02, 17, 28. Hiệu năng khi agent chạy (PERF-07): [`tests/chung.md`](../tests/chung.md) |
 
 ## 2. Bố cục
 
@@ -386,7 +386,7 @@ Truy về: NT-AG-03
 **FR-AG-16** Tin của người dùng hiện trong cuộc ngay khi gửi. Chữ của agent hiện dần, dạng markdown. Mỗi lần gọi tool đọc (đọc dữ liệu app, WebSearch, WebFetch) hiện một dòng đang chạy; các dòng đọc liền nhau đã xong gộp thành "Đã xem n nguồn", bấm để mở danh sách. Tool ghi hiện dòng đang chạy, xong thì dòng biến mất. Không giới hạn thời gian một lượt.
 Truy về: NT-AG-05
 
-**FR-AG-17** Khi một lượt của cuộc đang mở đang chạy, nút gửi thành nút Dừng. Bấm Dừng thì huỷ lượt: chữ đã hiện giữ, kèm dấu "Đã dừng"; dữ liệu agent đã ghi giữ nguyên và có khối Đã thay đổi; hàng chờ của cuộc tạm ngưng.
+**FR-AG-17** Khi một lượt của cuộc đang mở đang chạy, nút gửi thành nút Dừng. Bấm Dừng thì huỷ lượt: chữ đã hiện giữ, kèm dấu "Đã dừng"; dữ liệu agent đã ghi giữ nguyên và có khối Đã thay đổi; hàng chờ của cuộc tạm ngưng. Nhập dữ liệu cũng dừng lượt đang chạy theo cách này, rồi bỏ hàng chờ của mọi cuộc ([`du-lieu.md`](du-lieu.md) FR-DL-17).
 Truy về: NT-AG-05
 
 **FR-AG-18** Lượt lỗi (mất mạng, Claude Code thoát, không tìm thấy `claude`, mất đăng nhập, hết quota, không nói tiếp được phiên cũ) thì cuộc có một dòng lỗi nói rõ loại lỗi, kèm nút Thử lại; dữ liệu đã ghi giữ nguyên, có khối Đã thay đổi; hàng chờ của cuộc tạm ngưng. Hết quota thì dòng lỗi là "Hết quota tới <giờ reset>". Không nói tiếp được phiên cũ thì dòng lỗi gợi ý mở cuộc mới. Lỗi không làm ẩn tab.
@@ -504,7 +504,7 @@ Truy về: NT-AG-13
 **FR-AG-49** Đồng hồ chạm giờ của một lịch vào một thứ có trong lịch, khi app đang chạy (kể cả ở khay, thu nhỏ hay màn hình khoá), lịch đang bật, công tắc tắt mọi lịch chạy đang tắt và lần dò gần nhất đạt (FR-AG-02), thì lượt của lịch vào hàng chờ theo FR-AG-21, như tin của một cuộc riêng. Lúc lượt bắt đầu chạy, app tạo một cuộc mới (tiêu đề theo FR-AG-38 với ngày của giờ hẹn, model và effort của lịch) có tin đầu là lời nhắn của lịch, mang dấu lịch chạy. Hai lịch cùng giờ vào hàng theo thứ tự tạo lịch.
 Truy về: NT-AG-13
 
-**FR-AG-50** Không chạy bù: lúc chạm giờ mà một điều kiện của FR-AG-49 không đạt (app tắt, máy tắt hay ngủ, lịch tắt…) thì lần đó bị bỏ, mở app hay máy thức dậy sau đó cũng không chạy. Lượt theo lịch đang chờ trong hàng bị bỏ, không tạo cuộc nào, khi app thoát, khi lịch đó bị tắt hay xoá, hay khi công tắc tắt mọi lịch chạy được bật.
+**FR-AG-50** Không chạy bù: lúc chạm giờ mà một điều kiện của FR-AG-49 không đạt (app tắt, máy tắt hay ngủ, lịch tắt…) thì lần đó bị bỏ, mở app hay máy thức dậy sau đó cũng không chạy. Lượt theo lịch đang chờ trong hàng bị bỏ, không tạo cuộc nào, khi app thoát, khi nhập dữ liệu (FR-DL-17), khi lịch đó bị tắt hay xoá, hay khi công tắc tắt mọi lịch chạy được bật.
 Truy về: NT-AG-13
 
 **FR-AG-51** Lượt theo lịch ghi thẳng và có khối Đã thay đổi như mọi lượt. Kết thúc thì lần chạy gần nhất của lịch ghi thời điểm, kết quả và cuộc. Lượt thất bại (lỗi, hết quota, mất đăng nhập) báo lỗi trong cuộc của nó theo FR-AG-18 và lần chạy gần nhất ghi Lỗi.

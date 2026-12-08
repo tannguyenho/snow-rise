@@ -1,6 +1,6 @@
 # Test case nhóm Cài đặt
 
-Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#79)
+Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#79); sửa ghi chú TC-CD-11 theo #23 (#83)
 
 Test case cho [`features/cai-dat.md`](../features/cai-dat.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Nguồn quyết định: #74, [ADR-0030](../../adr/0030-tu-cap-nhat-tu-github-releases.md) (cập nhật trong app), [ADR-0031](../../adr/0031-doi-timezone-hom-nay-khong-di-lui.md) (đổi timezone). Nội dung mục Channel, Thông báo, Windows kiểm ở [`viec.md`](viec.md), [`thong-bao.md`](thong-bao.md), [`windows.md`](windows.md); phần kết nối Google của mục Lịch ở [`lich-google.md`](lich-google.md); tab Agent ở [`agent.md`](agent.md). Đổi timezone còn có TC-XN-11 đến 13, cập nhật và gỡ app có TC-XN-16 ([`xuyen-nhom.md`](xuyen-nhom.md)).
 
@@ -219,7 +219,7 @@ Bước nào kiểm một điểm suy ra của `cai-dat.md` mục 7 thì Ghi ch�
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | Mặc định |
-| Ghi chú | Nội dung từng mục kiểm ở TC-VIEC (channel), TC-TB (Cài đặt › Thông báo), TC-WIN (Cài đặt › Windows). Nội dung mục Dữ liệu chờ #23 |
+| Ghi chú | Nội dung từng mục kiểm ở TC-VIEC (channel), TC-TB (Cài đặt › Thông báo), TC-WIN (Cài đặt › Windows). Nội dung mục Dữ liệu kiểm ở TC-DL-09 ([`du-lieu.md`](du-lieu.md)) |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|

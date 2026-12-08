@@ -14,8 +14,8 @@ Tham số:
     -v            in cả cảnh báo: link trong docs/product/ tới file tài liệu chưa viết.
 
 In mỗi lỗi một dòng `file:dòng: [luật] nội dung`; thoát mã 1 khi có lỗi.
-Các luật dựa trên SRS mục 1.2, tests/khuon.md mục 2, 3, 8 và mục "Đã bỏ" của
-context/GLOSSARY.md.
+Các luật dựa trên SRS mục 1.2, tests/khuon.md mục 2, 3, 8, mục "Đã bỏ" của
+context/GLOSSARY.md và docs/agents/cum-da-bo.md.
 """
 
 import argparse
@@ -40,6 +40,8 @@ ADR_REF = re.compile(r"\bADR-(\d{4})\b")
 LINK_OR_CODE = re.compile(r"\[([^\]]*)\]\(([^)\s]*)\)|`[^`]*`")
 PENDING = re.compile(r"chờ ((?:#\d+(?:,\s*|\s+và\s+)?)+)")
 ALLOW_RETIRED = ("thay", "bỏ", "không còn", "không có", "trước", "ban đầu")
+ALLOW_PHRASE = ALLOW_RETIRED + ("sau 1.0",)
+PHRASE_DEF = re.compile(r"^- `(.+?)` → (.+)$")
 
 errors = []
 warnings = []
@@ -238,6 +240,30 @@ def check_retired(root):
                             "hoặc nói rõ là đã thay/bỏ")
 
 
+def retired_phrases(root):
+    phrases = []
+    for line in read_lines(root / "docs/agents/cum-da-bo.md"):
+        m = PHRASE_DEF.match(line)
+        if m:
+            phrases.append((re.compile(m.group(1), re.IGNORECASE), m.group(2)))
+    return phrases
+
+
+def check_phrases(root):
+    # Cách viết cũ của hành vi đã đổi; hợp lệ khi trong 40 ký tự trước hay sau có chữ ở ALLOW_PHRASE.
+    phrases = retired_phrases(root)
+    files = sorted((root / "docs/product").rglob("*.md")) + sorted((root / "context").rglob("*.md"))
+    for path in files:
+        for i, line in enumerate(read_lines(path), 1):
+            low = line.lower()
+            for pattern, new in phrases:
+                for m in pattern.finditer(line):
+                    near = low[max(0, m.start() - 40):m.start()] + " " + low[m.end():m.end() + 40]
+                    if not any(w in near for w in ALLOW_PHRASE):
+                        err(rel(root, path), i, "cum-da-bo",
+                            f"\"{m.group(0)}\" là cách viết cũ; nay: {new} (docs/agents/cum-da-bo.md)")
+
+
 def check_links(root):
     tracked = subprocess.run(["git", "ls-files", "*.md"], cwd=root, capture_output=True,
                              text=True, encoding="utf-8", check=True).stdout.split("\n")
@@ -319,6 +345,7 @@ def main():
     root = args.root.resolve()
     check_traceability(root)
     check_retired(root)
+    check_phrases(root)
     check_links(root)
     if args.gh:
         check_pending(root)

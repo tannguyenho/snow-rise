@@ -193,7 +193,7 @@ Rời Drift thì việc mất ngăn, thời điểm vào ngăn và thời điể
 
 Không có ngoại lệ nào khác: việc vừa có bản ghi thời gian, vừa xong subtask hay đang chạy timer vẫn trôi.
 
-**Số ngày bị hoãn** đếm các ngày nằm trong lịch làm việc **hiện tại**, từ ngày dự định tới hôm qua, kể cả ngày dự định nếu nó nằm trong lịch. Đổi ngày dự định thì đếm lại. Đổi lịch làm việc thì đếm lại cho cả những ngày đã qua; việc đã trôi trước đó không quay ra lại.
+**Số ngày bị hoãn** đếm các ngày nằm trong lịch làm việc **hiện tại**, từ ngày dự định tới hôm qua, kể cả ngày dự định nếu nó nằm trong lịch. Đổi ngày dự định thì đếm lại. Đổi lịch làm việc (sau 1.0; bản 1.0 cố định Thứ Hai–Thứ Sáu, #74) thì đếm lại cho cả những ngày đã qua; việc đã trôi trước đó không quay ra lại.
 
 | Lịch làm việc | Ngày dự định | Bốn ngày được đếm | Trôi lúc |
 |---|---|---|---|
@@ -348,7 +348,7 @@ Truy về: NT-DRIFT-06
 
 ### Trôi vào Drift
 
-**FR-DRIFT-26** Một việc đủ điều kiện trôi khi: là việc dở; đã hết ngày thứ 4 của số ngày bị hoãn (đếm theo lịch làm việc hiện tại, kể cả ngày dự định nếu nó nằm trong lịch, đếm lại khi đổi ngày dự định); không có hạn chót đã qua; không phải instance. Không có ngoại lệ cho việc có hoạt động gần đây. Đổi lịch làm việc không đưa việc đã trôi ra khỏi Drift.
+**FR-DRIFT-26** Một việc đủ điều kiện trôi khi: là việc dở; đã hết ngày thứ 4 của số ngày bị hoãn (đếm theo lịch làm việc hiện tại, kể cả ngày dự định nếu nó nằm trong lịch, đếm lại khi đổi ngày dự định); không có hạn chót đã qua; không phải instance. Không có ngoại lệ cho việc có hoạt động gần đây. Đổi lịch làm việc (sau 1.0, #74) không đưa việc đã trôi ra khỏi Drift.
 Truy về: NT-DRIFT-07
 
 **FR-DRIFT-27** Bước trôi chạy khi mở app và lúc sang ngày mới (00:00) khi app đang chạy, kể cả ở khay. Nó chuyển vào cuối Nháp mọi việc đủ điều kiện có thời điểm trôi (FR-DRIFT-28) không muộn hơn hiện tại, nên việc chỉ trôi lúc 00:00; xếp theo ngày dự định cũ rồi thứ tự cũ. Chạy lại cho cùng kết quả (CLD-09) (ADR-0017; thay "mốc đầu ngày").

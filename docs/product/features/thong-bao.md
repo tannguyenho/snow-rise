@@ -440,7 +440,7 @@ Mọi điểm đã duyệt theo đề xuất 05/12/2026 ở #72. Mỗi điểm g
 
 ### Khác câu nguồn, đã quyết
 
-1. **Đường agent hay đường lui theo tab Agent đang hiện hay ẩn.** #72 ghi "Có Claude Code mà chưa đăng nhập vẫn đi đường agent", nhưng FR-AG-01, 02 coi chưa đăng nhập lúc mở app là dò không đạt, nên tab Agent ẩn và không có tab để mở cuộc. Người dùng chọn 05/12/2026 (phiên viết #72): tab Agent đang hiện thì đi đường agent, kể cả khi Claude Code mất đăng nhập giữa chừng (lượt lỗi theo FR-AG-03); tab ẩn (chưa cài, chưa đăng nhập hay bản cũ lúc mở app) thì đi đường lui. FR-AG-02 giữ nguyên (FR-TB-14, 17). Sửa ở #79: tab Agent nay luôn hiện (#74), nên "tab đang hiện" đọc là lần dò gần nhất đạt, "tab ẩn" là lần dò gần nhất chưa đạt.
+1. **Đường agent hay đường lui theo tab Agent đang hiện hay ẩn (cách viết trước #74).** #72 ghi "Có Claude Code mà chưa đăng nhập vẫn đi đường agent", nhưng FR-AG-01, 02 coi chưa đăng nhập lúc mở app là dò không đạt, nên tab Agent ẩn và không có tab để mở cuộc. Người dùng chọn 05/12/2026 (phiên viết #72): tab Agent đang hiện (cách viết trước #74) thì đi đường agent, kể cả khi Claude Code mất đăng nhập giữa chừng (lượt lỗi theo FR-AG-03); tab ẩn (chưa cài, chưa đăng nhập hay bản cũ lúc mở app) thì đi đường lui. FR-AG-02 giữ nguyên (FR-TB-14, 17). Sửa ở #79: tab Agent nay luôn hiện (#74), nên "tab đang hiện" đọc là lần dò gần nhất đạt, "tab ẩn" là lần dò gần nhất chưa đạt.
 
 ### Từ comment kết quả của #21
 

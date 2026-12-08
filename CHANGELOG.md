@@ -2,6 +2,12 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-08 · check-docs bắt cách viết cũ; bước duyệt trong quy trình nhóm
+
+- `docs/agents/cum-da-bo.md`: cách viết cũ của hành vi đã đổi hay bỏ, dạng regex; `check-docs.py` thêm luật `cum-da-bo` báo chỗ còn sót. Thay danh sách file cần quét viết tay ở ticket. Chạy trên `main` trước #79, luật báo 65 chỗ, gồm mọi lỗi cụm cũ mà review #79 tìm ra.
+- `quy-trinh-nhom.md`: grilling ghi cụm cũ; bước 8 liệt kê đủ điểm suy ra; thêm bước 9 "Khi người dùng duyệt".
+- Sửa chỗ sót luật mới bắt được: `drift.md` (đổi lịch làm việc là sau 1.0), TC-OB-23 (vào màn mở app).
+
 ## 2026-12-08 · Features và test case nhóm Cài đặt (#79)
 
 - `features/cai-dat.md`: 32 FR `FR-CD`, 10 dòng nghiệm thu, mục Prototype kỹ thuật của cập nhật (installer chạy ngầm, SmartScreen, tự mở lại, khoá ký updater), 29 điểm suy ra và 1 điểm khác câu nguồn (8 điểm từ comment kết quả #74), đã duyệt hết ở #79. Kiểm cập nhật lỗi thì giữ kết quả lần kiểm được gần nhất, nút "Cập nhật" vẫn còn. SRS thêm TEST-06 (GitHub giả trong bản build test). Gồm lối vào ⚙ và khung, mười mục, mục Chung (Giao diện, Màn mở app, Ẩn việc đã xong), mục Lịch (một giờ làm, thanh trượt như onboarding), mục Agent, mục Tập trung, mục Thùng rác, mục Cập nhật ([ADR-0030](docs/adr/0030-tu-cap-nhat-tu-github-releases.md)), đổi timezone ([ADR-0031](docs/adr/0031-doi-timezone-hom-nay-khong-di-lui.md)). `tests/cai-dat.md`: 26 test case `TC-CD`.

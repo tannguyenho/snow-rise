@@ -436,7 +436,7 @@ Bước nào kiểm một điểm suy ra của `onboarding.md` mục 7 thì Ghi 
 | 5 | Khởi động lại Windows, đăng nhập | App tự chạy, chỉ có icon khay |
 | 6 | Bấm trái icon khay | Cửa sổ hiện ở màn Giới thiệu, không có Splash |
 
-#### TC-OB-23 · Cài đè, cài lại khi đã có hồ sơ thì vào thẳng Hôm nay
+#### TC-OB-23 · Cài đè, cài lại khi đã có hồ sơ thì vào thẳng màn mở app
 
 | | |
 |---|---|
@@ -449,8 +449,8 @@ Bước nào kiểm một điểm suy ra của `onboarding.md` mục 7 thì Ghi 
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Cài bản mới đè lên, để ô "Chạy Snow Rise" được chọn, bấm Xong | Splash, rồi Hôm nay với dữ liệu cũ. Không có onboarding |
-| 2 | Gỡ app, cài lại, bấm Xong với ô "Chạy Snow Rise" | Splash, rồi Hôm nay với dữ liệu cũ. Không có onboarding |
+| 1 | Cài bản mới đè lên, để ô "Chạy Snow Rise" được chọn, bấm Xong | Splash, rồi màn mở app (mặc định Hôm nay) với dữ liệu cũ. Không có onboarding |
+| 2 | Gỡ app, cài lại, bấm Xong với ô "Chạy Snow Rise" | Splash, rồi màn mở app (mặc định Hôm nay) với dữ liệu cũ. Không có onboarding |
 
 ## 9. File ngôn ngữ
 

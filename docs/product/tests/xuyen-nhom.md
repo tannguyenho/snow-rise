@@ -18,7 +18,7 @@ Từ lúc cài tới lúc có việc đầu tiên, có và không có Claude Cod
 
 | | |
 |---|---|
-| Truy về | UPD-01, UPD-02, CLD-05, WIN-02, WIN-04, FR-VIEC-01, FR-VIEC-03, FR-HN-11, FR-HN-12, FR-BL-02, FR-WIN-01, FR-WIN-03, FR-WIN-04, FR-WIN-09, FR-WIN-33. FR: chờ #22 |
+| Truy về | UPD-01, UPD-02, CLD-05, WIN-02, WIN-04, FR-VIEC-01, FR-VIEC-03, FR-HN-11, FR-HN-12, FR-BL-02, FR-WIN-01, FR-WIN-03, FR-WIN-04, FR-WIN-09, FR-WIN-33. FR: chờ #76 |
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Thủ công |
@@ -27,7 +27,7 @@ Từ lúc cài tới lúc có việc đầu tiên, có và không có Claude Cod
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Chạy installer | Cài xong mà không hỏi quyền admin. Nếu SmartScreen cảnh báo, chọn vẫn chạy thì cài tiếp được. Bước cuối có ô "Chạy Snow Rise" đang được chọn |
-| 2 | Bấm Xong ở installer | App chạy, cửa sổ app phóng to ở onboarding (nội dung chờ #22). Tạo đúng một hồ sơ |
+| 2 | Bấm Xong ở installer | App chạy, cửa sổ app phóng to ở onboarding (nội dung chờ #76). Tạo đúng một hồ sơ |
 | 3 | Đi hết onboarding: ở màn chọn giờ làm, chọn 08:30–17:30; bỏ qua bước giới thiệu agent | Vào màn Hôm nay. Tab Agent không hiện ở thanh bên |
 | 4 | Mở Cài đặt | Timezone theo Windows, lịch làm việc Thứ Hai–Thứ Sáu, giờ làm mặc định 08:30–17:30 và không thứ nào có giờ làm riêng, không có cài đặt mốc đầu ngày, tự khởi động đang bật. Có hai channel "Công việc" và "Cá nhân" |
 | 5 | Tạo một việc cho hôm nay | Việc hiện trong danh sách hôm nay, ngày dự định là hôm nay |
@@ -41,7 +41,7 @@ Ghi chú: Thủ công vì cần installer, khay và khởi động lại Windows
 
 | | |
 |---|---|
-| Truy về | [ADR-0002](../../adr/0002-nhip-chay-bang-agent-claude-code-cua-nguoi-dung.md), FR-AG-01, FR-AG-02, FR-AG-04. FR: chờ #22 |
+| Truy về | [ADR-0002](../../adr/0002-nhip-chay-bang-agent-claude-code-cua-nguoi-dung.md), FR-AG-01, FR-AG-02, FR-AG-04. FR: chờ #76 |
 | Dạng | Chính |
 | Ưu tiên | P2 |
 | Cách chạy | Thủ công |
@@ -237,7 +237,7 @@ Ngày làm việc đứng yên, thời điểm tuyệt đối đổi giờ hiể
 
 | | |
 |---|---|
-| Truy về | CLD-02, CLD-03, CLD-09, FR-VIEC-10, FR-VIEC-32, FR-VIEC-35, FR-BL-01, FR-BL-23, FR-AG-45, FR-AG-47, FR-TB-07, FR-TB-18. FR: chờ #22 |
+| Truy về | CLD-02, CLD-03, CLD-09, FR-VIEC-10, FR-VIEC-32, FR-VIEC-35, FR-BL-01, FR-BL-23, FR-AG-45, FR-AG-47, FR-TB-07, FR-TB-18. FR: chờ #79 |
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện. Chạy thêm một lần Thủ công bằng cách đổi timezone của Windows |
@@ -247,7 +247,7 @@ Ngày làm việc đứng yên, thời điểm tuyệt đối đổi giờ hiể
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Đổi timezone của Windows sang `Asia/Tokyo` | App nhận timezone mới mà không cần khởi động lại |
-| 2 | Xem Hôm nay | Hôm nay vẫn là 08/12. Timezone mới có hiệu lực từ ngày làm việc kế tiếp (thời điểm chính xác ngày 08/12 kết thúc: chờ #22) |
+| 2 | Xem Hôm nay | Hôm nay vẫn là 08/12. Timezone mới có hiệu lực từ ngày làm việc kế tiếp (thời điểm chính xác ngày 08/12 kết thúc: chờ #79) |
 | 3 | Xem A | Ngày dự định vẫn 09/12. Hạn chót hiện 19:00 ngày 09/12. Timebox hiện 16:00–17:00 ngày 09/12 |
 | 4 | Xem bản ghi thời gian | Vẫn thuộc ngày 08/12, hiện 11:00–11:30 |
 | 5 | Đồng hồ tới T4 09/12 08:00 Tokyo | Hôm nay là 09/12. Instance S ngày 09/12 đã sinh trước khi đổi timezone nên timebox giữ 07:00 Hà Nội, hiện 09:00 Tokyo. Instance S ngày gốc 23/12, sinh sau khi đổi, có timebox 07:00 Tokyo |
@@ -259,7 +259,7 @@ Ngày làm việc đứng yên, thời điểm tuyệt đối đổi giờ hiể
 
 | | |
 |---|---|
-| Truy về | CLD-03. FR: chờ #22 |
+| Truy về | CLD-03. FR: chờ #79 |
 | Dạng | Biên |
 | Ưu tiên | P2 |
 | Cách chạy | Unit |
@@ -267,16 +267,16 @@ Ngày làm việc đứng yên, thời điểm tuyệt đối đổi giờ hiể
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Đổi timezone sang `America/Los_Angeles` (lúc đó là 12:00 T3 08/12 tại Los Angeles) | Hôm nay không quay về 08/12. Ngày làm việc không bao giờ đi lùi (cách chuyển chờ #22) |
-| 2 | Đồng hồ chạy tới 00:00 kế tiếp theo giờ Los Angeles | Hôm nay là 10/12 (chờ #22) |
+| 1 | Đổi timezone sang `America/Los_Angeles` (lúc đó là 12:00 T3 08/12 tại Los Angeles) | Hôm nay không quay về 08/12. Ngày làm việc không bao giờ đi lùi (cách chuyển chờ #79) |
+| 2 | Đồng hồ chạy tới 00:00 kế tiếp theo giờ Los Angeles | Hôm nay là 10/12 (chờ #79) |
 
-Ghi chú: kết quả mong đợi là đề xuất của #10, #22 chốt.
+Ghi chú: kết quả mong đợi là đề xuất của #10, #79 viết theo [ADR-0031](../../adr/0031-doi-timezone-hom-nay-khong-di-lui.md).
 
 #### TC-XN-13 · Nửa đêm không tồn tại vì đổi giờ mùa hè
 
 | | |
 |---|---|
-| Truy về | CLD-02, FR-BL-01. FR: chờ #22 |
+| Truy về | CLD-02, FR-BL-01. FR: chờ #79 |
 | Dạng | Biên |
 | Ưu tiên | P2 |
 | Cách chạy | Unit |
@@ -284,7 +284,7 @@ Ghi chú: kết quả mong đợi là đề xuất của #10, #22 chốt.
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Đồng hồ tới 01:00 giờ mùa hè, CN 14/03/2027 | Hôm nay là 14/03/2027, bắt đầu lúc 01:00 (đề xuất, chờ #22) |
+| 1 | Đồng hồ tới 01:00 giờ mùa hè, CN 14/03/2027 | Hôm nay là 14/03/2027, bắt đầu lúc 01:00 (đề xuất, chờ #79) |
 | 2 | Xem timebox của series lập lịch cứng lúc 07:00 | Vẫn lúc 07:00 giờ địa phương |
 | 3 | Xem trục giờ của ngày 14/03 ở màn Lịch kiểu xem Ngày | Trục vẫn 00:00–24:00; cách vẽ giờ không tồn tại do design chốt |
 
@@ -349,7 +349,7 @@ Sao lưu, khôi phục, cập nhật app và tắt đột ngột. Khôi phục �
 |---|---|---|
 | 1 | Cài bản mới đè lên bản cũ | Migration tự chạy. Dữ liệu còn nguyên. Có một bản sao của file DB trước migration |
 | 2 | Gỡ app | Thư mục dữ liệu vẫn còn |
-| 3 | Cài lại | Dữ liệu hiện lại. Onboarding chạy lại hay không: chờ #22 |
+| 3 | Cài lại | Dữ liệu hiện lại. Onboarding chạy lại hay không: chờ #76 |
 
 #### TC-XN-17 · Tắt đột ngột khi timer đang chạy
 

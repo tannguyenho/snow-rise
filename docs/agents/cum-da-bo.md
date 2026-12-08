@@ -15,3 +15,5 @@ Cách viết cũ của một hành vi đã đổi hay đã bỏ. `scripts/check-
 - `mở thùng rác` → mở Cài đặt › Thùng rác (#74)
 - `cài đặt › widget|mục widget` → Cài đặt › Tập trung (#74)
 - `vào thẳng hôm nay` → vào màn mở app, mặc định Hôm nay (#74)
+- `giữ vài bản` → giữ 7 bản sao lưu mới nhất, không tính theo ngày lịch (#23)
+- `khôi phục chỉ dùng cho thùng rác` → khôi phục là lấy lại cái đã mất: việc từ thùng rác, dữ liệu từ bản sao lưu (#23)

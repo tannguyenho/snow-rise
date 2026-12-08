@@ -2,7 +2,7 @@
 
 SAFE-02 đòi kiểm DB mỗi lần mở app.
 - **Khi mở app:** chạy `PRAGMA quick_check` trước khi hiện giao diện.
-- **Trước mỗi bản sao lưu tự động hằng ngày** (ADR-0032 của dự án): chạy `PRAGMA integrity_check` ở nền, không chặn giao diện. Lỗi thì không tạo bản sao lưu và đưa người dùng vào màn Khôi phục dữ liệu như khi mở app gặp DB hỏng.
+- **Trước mỗi bản sao lưu tự động hằng ngày** ([ADR-0032](../../../docs/adr/0032-sao-luu-la-file-xuat-tu-dong-nhap-khong-hoi.md) của dự án): chạy `PRAGMA integrity_check` ở nền, không chặn giao diện. Lỗi thì không tạo bản sao lưu và đưa người dùng vào màn Khôi phục dữ liệu như khi mở app gặp DB hỏng.
 
 Lý do:
 - `integrity_check` kiểm cả nội dung chỉ mục nên chậm hơn hẳn `quick_check`. Với bộ dữ liệu MAU-5NAM, chạy nó lúc mở app có thể làm trượt PERF-02 (khởi động lạnh dưới 2 giây).

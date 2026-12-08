@@ -5,7 +5,7 @@
 - Trước khi chạy migration đầu tiên của một lần nâng cấp, app chép DB bằng `VACUUM INTO` ra `pre-migration-v<N>.db` cạnh file DB, giữ 3 bản gần nhất. Không chép file khi DB đang mở ở chế độ WAL, vì bản chép có thể thiếu phần còn trong file `-wal`.
 - DB có `user_version` lớn hơn số migration app biết thì app từ chối mở và báo cần cập nhật app.
 
-**Nâng file xuất cũ.** ADR-0032 của dự án bắt đường nhập phải đọc được file của mọi bản app cũ hơn. File xuất ghi số schema `v` lúc xuất. Khi nhập:
+**Nâng file xuất cũ.** [ADR-0032](../../../docs/adr/0032-sao-luu-la-file-xuat-tu-dong-nhap-khong-hoi.md) của dự án bắt đường nhập phải đọc được file của mọi bản app cũ hơn. File xuất ghi số schema `v` lúc xuất. Khi nhập:
 1. dựng một DB tạm và chạy migration 1 tới `v`;
 2. đổ dữ liệu của file vào theo tên cột;
 3. chạy tiếp migration `v + 1` tới bản hiện tại;

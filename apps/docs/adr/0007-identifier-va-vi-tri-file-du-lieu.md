@@ -9,7 +9,7 @@ Vị trí file trên Windows:
 | DB | `%LOCALAPPDATA%\io.github.tannguyenho.snowrise\snow-rise.db` |
 | Cài đặt của máy (CLD-08) | `%LOCALAPPDATA%\io.github.tannguyenho.snowrise\machine-settings.json` |
 | Bản chép trước migration | Cùng thư mục, `pre-migration-v<N>.db` |
-| Bản sao lưu | Thư mục sao lưu, mặc định `Documents\Snow Rise\Sao lưu` (ADR-0032 của dự án) |
+| Bản sao lưu | Thư mục sao lưu, mặc định `Documents\Snow Rise\Sao lưu` ([ADR-0032](../../../docs/adr/0032-sao-luu-la-file-xuat-tu-dong-nhap-khong-hoi.md) của dự án) |
 
 Lý do chọn Local mà không chọn Roaming (`%APPDATA%`): trên máy có đồng bộ hồ sơ Windows, Roaming bị chép giữa các máy, mà chép một file SQLite đang mở thì hỏng.
 

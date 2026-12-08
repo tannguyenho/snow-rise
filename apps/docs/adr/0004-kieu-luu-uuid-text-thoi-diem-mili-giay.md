@@ -10,7 +10,7 @@
 | Giá trị liệt kê | `TEXT` | Mã tiếng Anh, vd. `drift`, `done` |
 | Timezone (CLD-02) | `TEXT` | Tên IANA |
 
-File xuất JSON (CLD-13, ADR-0032 của dự án) ghi đúng các giá trị này, không đổi định dạng.
+File xuất JSON (CLD-13, [ADR-0032](../../../docs/adr/0032-sao-luu-la-file-xuat-tu-dong-nhap-khong-hoi.md) của dự án) ghi đúng các giá trị này, không đổi định dạng.
 
 Lý do:
 - UUID dạng chuỗi đọc được khi gỡ lỗi và đưa thẳng vào JSON. Nó tốn 36 byte thay vì 16, không đáng kể với khoảng 20.000 việc.

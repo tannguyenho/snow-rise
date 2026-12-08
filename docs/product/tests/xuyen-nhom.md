@@ -1,6 +1,6 @@
 # Test xuyên nhóm
 
-Cập nhật: 08/12/2026 · Trạng thái: bản nháp, chờ duyệt (#10), sửa theo #15, #46, #16 (#51), #17 (#58), #18 (#62), #20 (#68), #21 (#72), #22 (#76), #74 (#79)
+Cập nhật: 08/12/2026 · Trạng thái: bản nháp, chờ duyệt (#10), sửa theo #15, #46, #16 (#51), #17 (#58), #18 (#62), #20 (#68), #21 (#72), #22 (#76), #74 (#79), #23 (#83)
 
 Các kịch bản ở đây đi qua nhiều nhóm tính năng cùng lúc, để bắt lỗi ở chỗ các nhóm nối vào nhau mà test của từng nhóm không thấy. Viết theo [khuôn test case](khuon.md). Quy tắc nền: vòng đời việc (#7), thời gian và tuần (SRS mục 2.3), ràng buộc sẵn sàng cloud (SRS mục 3).
 
@@ -324,19 +324,19 @@ Sao lưu, khôi phục, cập nhật app và tắt đột ngột. Khôi phục �
 
 | | |
 |---|---|
-| Truy về | SAFE-02, CLD-12, CLD-13. FR: chờ #23 |
+| Truy về | SAFE-02, CLD-12, CLD-13, FR-DL-04, FR-DL-07, FR-DL-15, FR-DL-22, FR-DL-23, FR-DL-25 |
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Tích hợp (bước 1, 4, 5), Thủ công (bước 2–3) |
-| Tiền điều kiện | MAU-TUAN. Đã chọn thư mục sao lưu |
+| Tiền điều kiện | MAU-TUAN. Thư mục sao lưu mặc định `Documents\Snow Rise\Sao lưu`, trống |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Cho đồng hồ chạy qua nhiều ngày | Mỗi ngày có một bản sao lưu mới. Thư mục chỉ giữ số bản gần nhất theo #23 |
-| 2 | Thoát app. Ghi đè một đoạn giữa file DB bằng dữ liệu rác. Mở app | App không ghi đè DB hỏng, đề nghị khôi phục từ bản sao lưu gần nhất |
-| 3 | Đồng ý khôi phục | App mở bình thường. Bản xuất JSON sau khi khôi phục giống bản xuất JSON lúc tạo bản sao lưu đó |
+| 1 | Để app chạy, cho đồng hồ chạy qua 10 ngày | Bản đầu được làm lúc mở app, mỗi ngày sau một bản lúc 00:00. Thư mục chỉ giữ 7 bản mới nhất |
+| 2 | Thoát app. Ghi đè một đoạn giữa file DB bằng dữ liệu rác. Mở app | App không ghi đè DB hỏng: file DB hỏng được đổi tên và giữ lại. Sau Splash là màn Khôi phục dữ liệu, có ngày giờ của bản sao lưu mới nhất và nút Khôi phục |
+| 3 | Bấm Khôi phục | App vào màn mở app. Bản xuất JSON sau khi khôi phục có dữ liệu giống bản sao lưu đó |
 | 4 | Xuất JSON, nhập vào một máy khác (hoặc hồ sơ mới) | UUID hồ sơ giống. Dữ liệu giống, gồm cả việc trong thùng rác chưa purge. Không có cài đặt của máy hay token |
-| 5 | Nhập một file có phiên bản schema mới hơn app | App từ chối, báo cần cập nhật app. Dữ liệu hiện tại không đổi |
+| 5 | Nhập một file có phiên bản schema mới hơn app | App từ chối, báo cần cập nhật app. Dữ liệu hiện tại không đổi, không có bản sao lưu mới |
 
 #### TC-XN-16 · Cập nhật app và gỡ app
 

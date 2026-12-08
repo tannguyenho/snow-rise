@@ -1,6 +1,6 @@
 # Test case cho yêu cầu chung của SRS
 
-Cập nhật: 08/12/2026 · Trạng thái: bản nháp, chờ duyệt (#29), sửa theo #15, #16 (#51), #17 (#58), #18 (#62), #20 (#68), #22 (#76), #74 (#79), #82
+Cập nhật: 08/12/2026 · Trạng thái: bản nháp, chờ duyệt (#29), sửa theo #15, #16 (#51), #17 (#58), #18 (#62), #20 (#68), #22 (#76), #74 (#79), #82, #23 (#83)
 
 Test case cho các yêu cầu chung trong [SRS](../SRS.md) mục 3–5 mà [`xuyen-nhom.md`](xuyen-nhom.md) và test của các nhóm chưa phủ. Viết theo [khuôn test case](khuon.md); môi trường và bộ dữ liệu mẫu theo khuôn mục 6 và 11.
 
@@ -485,15 +485,15 @@ Yêu cầu chung của SRS mục 3–5 và test case phủ nó, gồm cả test 
 | CLD-01 | TC-SRS-19 |
 | CLD-02, CLD-03 | TC-XN-10 đến TC-XN-13, TC-CD-23, TC-CD-24 |
 | CLD-04 | TC-XN-08 |
-| CLD-05 | TC-XN-01 |
+| CLD-05 | TC-XN-01, TC-DL-30 |
 | CLD-06 | Không có test case, kiểm khi review code |
 | CLD-07 | TC-XN-14, TC-SRS-22 |
 | CLD-08 | TC-SRS-20 |
 | CLD-09 | TC-XN-06 đến TC-XN-09, TC-XN-11 |
 | CLD-10 | TC-XN-03, TC-XN-06, TC-XN-08 |
 | CLD-11 | TC-SRS-18 |
-| CLD-12 | TC-XN-15, TC-XN-16 |
-| CLD-13 | TC-XN-15, TC-SRS-20 |
+| CLD-12 | TC-XN-15, TC-XN-16, TC-DL-19 |
+| CLD-13 | TC-XN-15, TC-SRS-20, TC-DL-08 |
 | WIN-01 | TC-SRS-13, TC-WIN-02 |
 | WIN-02 | TC-XN-01, TC-XN-09, TC-WIN-04, TC-WIN-06 |
 | WIN-03 | TC-XN-14, TC-WIN-07, TC-WIN-08 |
@@ -522,7 +522,7 @@ Yêu cầu chung của SRS mục 3–5 và test case phủ nó, gồm cả test 
 | UPD-01, UPD-02 | TC-XN-01 |
 | UPD-03, UPD-04 | TC-XN-16, TC-CD-18, TC-CD-21 |
 | SAFE-01 | TC-XN-17 |
-| SAFE-02 | TC-XN-15, TC-XN-17 |
+| SAFE-02 | TC-XN-15, TC-XN-17, TC-DL-26 |
 | SAFE-03 | Không có test case, không có hành vi cần kiểm |
 | SAFE-04 | TC-SRS-21 |
 | SAFE-05 | TC-SRS-22 |

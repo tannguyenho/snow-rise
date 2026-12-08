@@ -1,6 +1,6 @@
 # Test case nhóm Thông báo
 
-Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#72), sửa theo #22 (#76), sửa TC-TB-08, 09, 10, 12, 18, 31 theo #74 (#79)
+Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#72), sửa theo #22 (#76), sửa TC-TB-08, 09, 10, 12, 18, 31 theo #74 (#79), sửa TC-TB-31 theo #23 (#83)
 
 Test case cho [`features/thong-bao.md`](../features/thong-bao.md), theo khuôn [`khuon.md`](khuon.md). Môi trường và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Nguồn quyết định: #21, [ADR-0028](../../adr/0028-nhac-dau-ngay-cuoi-ngay-cuoi-tuan-tong-ket-bang-agent.md), WIN-06. Giới hạn thông báo Windows ở Trung tâm thông báo kiểm thêm ở TC-SRS-14 ([`chung.md`](chung.md)).
 
@@ -604,7 +604,7 @@ Ghi chú: máy ngủ cho cùng kết quả, kiểm bằng giả lập ở TC-TB-
 | Ưu tiên | P1 |
 | Cách chạy | Tích hợp |
 | Tiền điều kiện | MAU-TUAN. Đồng hồ: T3 08/12/2026 06:50 |
-| Ghi chú | Bước 3: điểm 2. Lần nhắc đã tới giờ không có trong file xuất: kiểm khi #23 viết flow xuất |
+| Ghi chú | Bước 3: điểm 2. Lần nhắc đã tới giờ không có trong file xuất (TC-DL-08), nên nhập dữ liệu không làm nhắc lại (TC-DL-20, [`du-lieu.md`](du-lieu.md)) |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|

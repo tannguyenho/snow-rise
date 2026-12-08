@@ -1,6 +1,6 @@
 # Nhóm Onboarding
 
-Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#76); sửa FR-OB-08, 13, 20, 22, 23 theo #74 (#79)
+Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#76); sửa FR-OB-08, 13, 20, 22, 23 theo #74 (#79); sửa FR-OB-01, 08, 09, 23 theo #23 (#83)
 
 Flow, checklist nghiệm thu và FR của Splash, năm màn onboarding (Splash, Giới thiệu, Chọn giờ làm việc, Kết nối lịch, Kết nối agent), lúc tạo hồ sơ, đóng hay thoát giữa chừng, và file ngôn ngữ. Nguồn là comment kết quả grilling ở #22 và [ADR-0029](../../adr/0029-onboarding-nam-man-ho-so-tao-khi-xong.md) (năm màn, hồ sơ chỉ tạo khi xong); prototype ở nhánh `prototype/onboarding`, file `apps/src/features/onboarding/prototype/onboarding.prototype.html`. Hồ sơ theo SRS CLD-05; cài đặt theo [SRS mục 2.4](../SRS.md#24-cài-đặt); kết nối Google dùng lại [`lich-google.md`](lich-google.md) FR-GC-03 đến 06; dò Claude Code dùng lại [`agent.md`](agent.md) FR-AG-01, 02. Mâu thuẫn với SRS thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md) mục **Onboarding**, **Splash**, **Hồ sơ**. Test case: [`tests/onboarding.md`](../tests/onboarding.md).
 
@@ -23,6 +23,7 @@ Câu chữ, màu và chuyển động trên giao diện trong file này là bả
 | Đóng, thoát hẳn giữa chừng; cài đè, cài lại | Chạy nền, khay, thoát hẳn: [`windows.md`](windows.md) FR-WIN-04, 06, 07, 09. Phím tắt toàn cục khi chưa xong onboarding: FR-WIN-24. Tự khởi động: FR-WIN-33. Cài đè, gỡ app: UPD-03, UPD-04 |
 | File ngôn ngữ `vi`, `en`; script kiểm khoá | Câu chữ cuối cùng, tên hiển thị tiếng Việt: #25 |
 | | Khung Cài đặt, mục Lịch, mục Agent, Giao diện và Màn mở app ở mục Chung, đổi timezone: [`cai-dat.md`](cai-dat.md) |
+| Chỗ của link "Khôi phục từ bản sao lưu" trên màn Giới thiệu | Link làm gì (hộp chọn file, kiểm file, hồ sơ lấy theo file, đường tạo hồ sơ thứ hai): [`du-lieu.md`](du-lieu.md) FR-DL-26, 27. Màn Khôi phục dữ liệu khi DB hỏng: FR-DL-22 đến 25 |
 
 ## 2. Bố cục
 
@@ -61,6 +62,7 @@ Mọi màn nằm trong cửa sổ app như mọi màn khác (FR-WIN-11 đến 14
 │  └─────────────┘  └─────────────┘  └─────────────┘        │
 │                                                           │
 │                    [ Bắt đầu nào ]                        │  nút brand
+│              Khôi phục từ bản sao lưu                     │  link (du-lieu.md)
 │                       ● ○ ○ ○                             │
 └───────────────────────────────────────────────────────────┘
 ```
@@ -135,8 +137,8 @@ Mọi màn nằm trong cửa sổ app như mọi màn khác (FR-WIN-11 đến 14
 Nguồn: #22, ADR-0029, SRS CLD-05.
 
 1. App khởi động có mở cửa sổ thì hiện Splash (mục 3.3).
-2. Splash xong: chưa có hồ sơ thì vào màn Giới thiệu; đã có hồ sơ thì vào màn mở app, mặc định Hôm nay ([`cai-dat.md`](cai-dat.md) FR-CD-08).
-3. Onboarding gồm năm màn theo thứ tự Splash, Giới thiệu, Chọn giờ làm việc, Kết nối lịch, Kết nối agent; Splash còn có ở mọi lần khởi động có mở cửa sổ, không riêng onboarding. Bấm Xong hay Tiếp tục ở màn Kết nối agent thì app tạo hồ sơ (mục 3.8) và vào Hôm nay.
+2. Splash xong: DB hỏng thì vào màn Khôi phục dữ liệu ([`du-lieu.md`](du-lieu.md) FR-DL-22); chưa có hồ sơ thì vào màn Giới thiệu; đã có hồ sơ thì vào màn mở app, mặc định Hôm nay ([`cai-dat.md`](cai-dat.md) FR-CD-08).
+3. Onboarding gồm năm màn theo thứ tự Splash, Giới thiệu, Chọn giờ làm việc, Kết nối lịch, Kết nối agent; Splash còn có ở mọi lần khởi động có mở cửa sổ, không riêng onboarding. Bấm Xong hay Tiếp tục ở màn Kết nối agent thì app tạo hồ sơ (mục 3.8) và vào Hôm nay. Khôi phục từ bản sao lưu ở màn Giới thiệu thì hồ sơ lấy theo file, app bỏ qua các màn còn lại và vào màn mở app (FR-DL-27, #23).
 4. Có hồ sơ là đã xong onboarding: chỉ khi chưa có dữ liệu (chưa có hồ sơ) thì onboarding mới chạy. Dữ liệu đã có hồ sơ (cài đè UPD-03, gỡ rồi cài lại khi dữ liệu còn UPD-04) thì không chạy onboarding.
 
 ### 3.2 Khung chung
@@ -191,6 +193,7 @@ Nguồn: #22, ADR-0029; câu dẫn và mô tả card theo prototype (điểm 10)
 
 - Ba card ban đầu cùng màu gray. Hover một card thì card đó chạy animation: chuyển động và đổi từ gray sang màu; rời chuột thì về gray. Hai card còn lại giữ gray. Màu và kiểu chuyển động chốt trên design. Windows bật giảm hiệu ứng động thì card đổi màu ngay, không chuyển động (A11Y-03). Card không bấm được (điểm 13).
 - Nút brand "Bắt đầu nào" sang màn Chọn giờ làm việc.
+- Dưới nút là link "Khôi phục từ bản sao lưu", cho máy mới: mở hộp chọn file ở thư mục sao lưu mặc định; file hợp lệ thì hồ sơ lấy theo file, bỏ qua các màn còn lại ([`du-lieu.md`](du-lieu.md) mục 3.9, ghi chú 08/12/2026 ở ADR-0029, #23).
 
 ### 3.5 Màn Chọn giờ làm việc
 
@@ -290,6 +293,10 @@ Bấm Xong hay Tiếp tục ở màn Kết nối agent thì app tạo, trong m�
 
 Trước lúc đó không có hồ sơ, channel hay cài đặt của hồ sơ nào trong DB.
 
+Đường tạo hồ sơ thứ hai là khôi phục từ bản sao lưu ở màn Giới thiệu: hồ sơ, kể cả UUID, lấy theo file; app không tạo hai channel và cài đặt ở trên (CLD-05, [`du-lieu.md`](du-lieu.md) FR-DL-27, #23).
+
+Có hồ sơ bằng đường nào thì app cũng sao lưu ngay, nếu hôm nay chưa có bản tự động ([`du-lieu.md`](du-lieu.md) FR-DL-03, #83).
+
 **Nhắc khi chưa có hồ sơ:** chưa có hồ sơ thì không có cài đặt nhắc, nên không có lời nhắc nào. Giờ nhắc đã qua lúc hồ sơ được tạo thì hôm đó không nhắc, không nhắc bù (FR-TB-05, 31) (điểm 19). Ví dụ: xong onboarding lúc 10:00 với giờ lập kế hoạch 07:00 thì không có Nhắc đầu ngày của hôm đó.
 
 ### 3.9 Đóng, thoát giữa chừng, cài lại
@@ -338,7 +345,7 @@ Mọi FR ở đây là **Bắt buộc**.
 
 ### Chung
 
-**FR-OB-01** App khởi động có mở cửa sổ mà chưa có hồ sơ thì chạy onboarding: năm màn theo thứ tự Splash, Giới thiệu, Chọn giờ làm việc, Kết nối lịch, Kết nối agent. Splash còn có ở mọi lần khởi động khác có mở cửa sổ (FR-OB-07). Đã có hồ sơ thì không chạy onboarding, kể cả sau khi cài đè (UPD-03) hay gỡ rồi cài lại khi dữ liệu còn (UPD-04) (CLD-05, ADR-0029, #22).
+**FR-OB-01** App khởi động có mở cửa sổ mà chưa có hồ sơ thì chạy onboarding: năm màn theo thứ tự Splash, Giới thiệu, Chọn giờ làm việc, Kết nối lịch, Kết nối agent. Splash còn có ở mọi lần khởi động khác có mở cửa sổ (FR-OB-07). Đã có hồ sơ thì không chạy onboarding, kể cả sau khi cài đè (UPD-03) hay gỡ rồi cài lại khi dữ liệu còn (UPD-04). DB hỏng thì sau Splash là màn Khôi phục dữ liệu, không phải onboarding (FR-DL-22) (CLD-05, ADR-0029, #22, #23).
 Truy về: NT-OB-02, NT-OB-08
 
 **FR-OB-02** Onboarding nằm trong cửa sổ app như mọi màn (FR-WIN-11 đến 14): không phải toàn màn hình, có ba nút – □ × tự vẽ, không có thanh điều hướng trái và thanh bên phải. Sáng hay tối theo Windows (#22).
@@ -361,12 +368,12 @@ Truy về: NT-OB-01
 **FR-OB-07** Splash hiện ở mọi lần app khởi động có mở cửa sổ (menu Start, shortcut, ô "Chạy Snow Rise" của installer khi app chưa chạy), không riêng lần đầu, và kéo dài đúng thời gian app tải, không chờ thêm; thời gian này nằm trong 2 giây của PERF-02. Không có Splash khi Windows tự chạy app (không có cửa sổ, FR-WIN-01), khi mở lần hai lúc app đang chạy, khi mở từ khay hay bằng phím tắt toàn cục (ADR-0029, #22).
 Truy về: NT-OB-01
 
-**FR-OB-08** Splash xong thì chưa có hồ sơ vào màn Giới thiệu, đã có hồ sơ vào màn mở app (FR-CD-08, mặc định Hôm nay) (#22, #74).
+**FR-OB-08** Splash xong thì DB hỏng vào màn Khôi phục dữ liệu (FR-DL-22), chưa có hồ sơ vào màn Giới thiệu, đã có hồ sơ vào màn mở app (FR-CD-08, mặc định Hôm nay) (#22, #74, #23).
 Truy về: NT-OB-01, NT-OB-02
 
 ### Màn Giới thiệu
 
-**FR-OB-09** Màn Giới thiệu có tiêu đề "Snow Rise xin chào!", câu dẫn "Mình sẽ đồng hành cùng bạn lên kế hoạch và theo dõi công việc mỗi ngày.", ba card theo thứ tự "Xây dựng thói quen lập kế hoạch mỗi ngày", "Tập trung mục tiêu và đánh giá hiệu quả", "Agent đồng hành hỗ trợ triển khai", mỗi card một icon và một câu mô tả theo mục 3.4, và nút brand "Bắt đầu nào" sang màn Chọn giờ làm việc. Card không bấm được (ADR-0029, #22).
+**FR-OB-09** Màn Giới thiệu có tiêu đề "Snow Rise xin chào!", câu dẫn "Mình sẽ đồng hành cùng bạn lên kế hoạch và theo dõi công việc mỗi ngày.", ba card theo thứ tự "Xây dựng thói quen lập kế hoạch mỗi ngày", "Tập trung mục tiêu và đánh giá hiệu quả", "Agent đồng hành hỗ trợ triển khai", mỗi card một icon và một câu mô tả theo mục 3.4, và nút brand "Bắt đầu nào" sang màn Chọn giờ làm việc; dưới nút là link "Khôi phục từ bản sao lưu" (FR-DL-26). Card không bấm được (ADR-0029, #22, #23).
 Truy về: NT-OB-03
 
 **FR-OB-10** Ba card ban đầu cùng màu gray. Hover một card thì card đó chạy animation chuyển động và đổi từ gray sang màu; rời chuột thì về gray; hai card còn lại giữ gray. Màu và kiểu chuyển động chốt trên design. Windows bật giảm hiệu ứng động thì card đổi màu ngay, không chuyển động (A11Y-03, #22, #76).
@@ -419,7 +426,7 @@ Truy về: NT-OB-06
 
 ### Tạo hồ sơ
 
-**FR-OB-23** Hồ sơ chỉ được tạo khi bấm Xong hay Tiếp tục ở màn Kết nối agent, trong một lần ghi gồm: hồ sơ mang UUID; hai channel theo thứ tự "Công việc" (orange) và "Cá nhân" (gray); channel tạo sau nhận màu theo FR-VIEC-74; cài đặt của hồ sơ gồm timezone theo Windows, lịch làm việc Thứ Hai–Thứ Sáu, giờ làm theo FR-OB-13, Cài đặt › Thông báo theo mặc định FR-TB-32 đến 36. Trước lúc đó DB không có hồ sơ, channel hay cài đặt của hồ sơ nào (CLD-05, ADR-0029, #22).
+**FR-OB-23** Ngoài đường khôi phục từ bản sao lưu ở màn Giới thiệu (hồ sơ lấy theo file, FR-DL-27), hồ sơ chỉ được tạo khi bấm Xong hay Tiếp tục ở màn Kết nối agent, trong một lần ghi gồm: hồ sơ mang UUID; hai channel theo thứ tự "Công việc" (orange) và "Cá nhân" (gray); channel tạo sau nhận màu theo FR-VIEC-74; cài đặt của hồ sơ gồm timezone theo Windows, lịch làm việc Thứ Hai–Thứ Sáu, giờ làm theo FR-OB-13, Cài đặt › Thông báo theo mặc định FR-TB-32 đến 36. Trước lúc đó DB không có hồ sơ, channel hay cài đặt của hồ sơ nào (CLD-05, ADR-0029, #22).
 Truy về: NT-OB-07
 
 **FR-OB-24** Lúc tạo hồ sơ mà Google Calendar đang ở trạng thái đã kết nối thì app làm phần còn lại của FR-GC-06: chọn lịch theo cờ `selected`, tạo lịch phụ "Snow Rise", lưu ID của nó vào cài đặt của hồ sơ, kéo sự kiện của các lịch được chọn. Đang thiếu quyền thì app không làm các việc đó cho tới khi kết nối lại và cấp đủ (FR-GC-05) (ADR-0029, #22).

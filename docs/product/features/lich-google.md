@@ -1,6 +1,6 @@
 # Nhóm Google Calendar
 
-Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#65), sửa theo #22 (#76), sửa FR-GC-01 theo #74 (#79)
+Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#65), sửa theo #22 (#76), sửa FR-GC-01 theo #74 (#79), sửa FR-GC-28 theo #23 (#83)
 
 Flow, checklist nghiệm thu và FR của kết nối Google Calendar: phần kết nối của mục Lịch trong Cài đặt, kết nối và kết nối lại, chọn lịch, kéo sự kiện về, ghi timebox lên lịch Snow Rise, timebox chưa đồng bộ, sửa bên Google, lỗi kết nối, ngắt kết nối, vòng đời lịch Snow Rise. Nguồn là comment kết quả grilling ở #19 và #11, [ADR-0003](../../adr/0003-ket-noi-google-calendar-tren-may-lich-rieng.md) (kết nối chạy trên máy, ghi vào lịch riêng; kể cả ghi chú 05/12/2026 ở cuối) và [ADR-0027](../../adr/0027-vong-doi-lich-snow-rise.md) (vòng đời lịch Snow Rise). Yêu cầu GC-01 đến GC-17 nằm ở [SRS mục 6](../SRS.md#6-tích-hợp-google-calendar); mô hình dữ liệu ở SRS mục 2.2, 2.4, CLD-11, CLD-13. Mâu thuẫn với SRS thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md): Sự kiện ngoài, Lịch Snow Rise, Lỗi kết nối, Chưa đồng bộ, Timebox, Timebox đã đặt, Timebox tạm. Test case: [`tests/lich-google.md`](../tests/lich-google.md).
 
@@ -21,7 +21,7 @@ Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ c
 | Lượt kéo, đẩy ngay, timebox chưa đồng bộ và nút ↻ | Cách vẽ, kéo, co block timebox: [`bang-va-lich.md`](bang-va-lich.md) FR-BL-26, 27 (block nhường chỗ cho ↻ theo FR-GC-15) |
 | Bản sao sự kiện ngoài, giờ bận | Agent tránh giờ bận: [`agent.md`](agent.md) FR-AG-28; tool đọc giờ bận: #24. Hàng timebox tạm né giờ bận: [`bang-va-lich.md`](bang-va-lich.md) FR-BL-28 |
 | Ghi timebox lên lịch Snow Rise, sửa bên Google, lỗi kết nối, ngắt kết nối | Việc nào có timebox, khi nào timebox bị gỡ: [`bang-va-lich.md`](bang-va-lich.md) FR-BL-23, 32, [`viec.md`](viec.md) FR-VIEC-20, 49, 51 |
-| Lịch Snow Rise bị xoá bên Google, kết nối lại, đối chiếu sau khi nhập dữ liệu | Flow nhập dữ liệu (chọn file, thay thế toàn bộ): #23, gọi FR-GC-28 sau khi nhập |
+| Lịch Snow Rise bị xoá bên Google, kết nối lại, đối chiếu sau khi nhập dữ liệu | Flow nhập dữ liệu và khôi phục từ bản sao lưu (chọn file, thay thế toàn bộ): [`du-lieu.md`](du-lieu.md) FR-DL-14 đến 18, gọi FR-GC-28 sau khi nhập; khôi phục ở màn Giới thiệu của onboarding: FR-DL-27 |
 | | Nhắc trước sự kiện Google: [`thong-bao.md`](thong-bao.md) FR-TB-23, 24 |
 
 ## 2. Bố cục
@@ -269,7 +269,7 @@ Theo GC-14, ADR-0027.
 
 ### 3.12 Nhập dữ liệu
 
-Theo GC-17, ADR-0027. Flow nhập (chọn file, thay thế toàn bộ) thuộc #23.
+Theo GC-17, ADR-0027. Flow nhập (chọn file, thay thế toàn bộ) ở [`du-lieu.md`](du-lieu.md) mục 3.6. Khôi phục từ bản sao lưu là nhập, nên cũng theo mục này.
 
 - Kết nối Google là cài đặt của máy nên giữ nguyên qua lần nhập; ID lịch Snow Rise và lịch được chọn là cài đặt của hồ sơ nên lấy theo file.
 - Ngay sau khi nhập, hoặc ở lần kết nối thành công kế tiếp nếu lúc nhập chưa kết nối hay đang lỗi kết nối (điểm 25):
@@ -395,7 +395,7 @@ Truy về: NT-GC-08
 **FR-GC-27** Lượt kéo thấy lịch Snow Rise đã mất (404, 410, hoặc không còn trong danh sách lịch) thì không gỡ timebox nào; app tạo lại lịch ngay trong lượt đó, tối đa một lần mỗi lượt, lưu ID mới, ghi lại mọi timebox chưa diễn ra; timebox đã qua mất liên kết. Không báo, không ghi nhật ký hoạt động. App nhận lịch bằng ID: người dùng đổi tên hay ẩn lịch bên Google thì app không làm gì (GC-15, ADR-0027).
 Truy về: NT-GC-09
 
-**FR-GC-28** Sau khi nhập dữ liệu (#23), kết nối Google giữ nguyên; ID lịch Snow Rise và lịch được chọn lấy theo file. Ngay sau khi nhập, hoặc ở lần kết nối thành công kế tiếp nếu lúc nhập chưa kết nối hay đang lỗi kết nối, app: dùng lịch Snow Rise trong file nếu có trên tài khoản, không thì tạo mới (file không có ID cũng vậy), và xoá lịch Snow Rise đang dùng trước khi nhập nếu khác; đối chiếu một lần lấy dữ liệu vừa nhập làm chuẩn (sự kiện không khớp timebox nào thì xoá, timebox chưa diễn ra thiếu sự kiện thì ghi lại, không gỡ timebox nào); bỏ lịch được chọn mà tài khoản không có, không còn lịch nào thì chọn theo cờ `selected`. Không báo (GC-17, ADR-0027).
+**FR-GC-28** Sau khi nhập dữ liệu, kể cả khôi phục từ bản sao lưu (FR-DL-17, 25, 27), kết nối Google giữ nguyên; ID lịch Snow Rise và lịch được chọn lấy theo file. Ngay sau khi nhập, hoặc ở lần kết nối thành công kế tiếp nếu lúc nhập chưa kết nối hay đang lỗi kết nối, app: dùng lịch Snow Rise trong file nếu có trên tài khoản, không thì tạo mới (file không có ID cũng vậy), và xoá lịch Snow Rise đang dùng trước khi nhập nếu khác; đối chiếu một lần lấy dữ liệu vừa nhập làm chuẩn (sự kiện không khớp timebox nào thì xoá, timebox chưa diễn ra thiếu sự kiện thì ghi lại, không gỡ timebox nào); bỏ lịch được chọn mà tài khoản không có, không còn lịch nào thì chọn theo cờ `selected`. Không báo (GC-17, ADR-0027).
 Truy về: NT-GC-09
 
 ## 6. Truy vết checklist → FR

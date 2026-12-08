@@ -1,6 +1,6 @@
 # Nhóm Chế độ tập trung
 
-Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#58); sửa theo #20 (#68); sửa FR-TT-01, 25, 26, 29, 30 theo #74 (#79)
+Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#58); sửa theo #20 (#68); sửa FR-TT-01, 25, 26, 29, 30 theo #74 (#79); sửa FR-TT-18 theo #23 (#83)
 
 Flow, checklist nghiệm thu và FR của màn Tập trung, timer, bản ghi thời gian, popup Thời gian thực tế và nội dung của widget nổi. Nguồn là comment kết quả grilling ở #17, [ADR-0021](../../adr/0021-subtask-co-ke-hoach-va-timer.md) (subtask có Kế hoạch và timer, thay một phần [ADR-0012](../../adr/0012-subtask-la-thuc-the-rieng-mot-cap.md)) và [ADR-0022](../../adr/0022-timer-tu-dung-khi-roi-may-ban-ghi-khong-qua-0h.md) (tự dừng, bản ghi không qua 00:00). Timebox đi theo timer theo [`bang-va-lich.md`](bang-va-lich.md) mục 3.14 và [ADR-0018](../../adr/0018-timebox-tam-la-hang-suy-ra-khong-luu.md). Mô hình dữ liệu và ràng buộc chung nằm ở [`SRS.md`](../SRS.md); mâu thuẫn thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md): Chế độ tập trung, Bản ghi thời gian, Thời gian thực tế, Tự dừng, Widget nổi, Nghỉ, Subtask. Test case: [`tests/tap-trung.md`](../tests/tap-trung.md).
 
@@ -157,6 +157,7 @@ Timer dừng mà không cần bấm khi:
 - khoá màn hình, kể cả Windows tự khoá;
 - máy ngủ hoặc ngủ đông;
 - thoát app (Thoát ở menu khay), tắt máy, khởi động lại, đăng xuất;
+- nhập dữ liệu hay khôi phục từ bản sao lưu: timer dừng và lưu bản ghi như khi thoát app, trước khi app sao lưu dữ liệu đang có ([`du-lieu.md`](du-lieu.md) FR-DL-17);
 - app bị tắt đột ngột hay crash: app ghi mốc "còn chạy" mỗi phút; lần mở sau, lần chạy kết thúc ở mốc cuối.
 
 Khi tự dừng:
@@ -389,7 +390,7 @@ Truy về: NT-TT-11
 
 ### Tự dừng
 
-**FR-TT-18** Timer tự dừng khi khoá màn hình (kể cả Windows tự khoá), máy ngủ hoặc ngủ đông, thoát app, tắt máy, khởi động lại hay đăng xuất. Lần chạy kết thúc đúng lúc đó và theo FR-TT-14. Timebox đang diễn ra của việc bị cắt ở đó, cuối làm tròn lên bậc 5 phút, không ngắn hơn 5 phút; timebox đã đặt chưa bắt đầu giữ nguyên; Kế hoạch không đổi. Widget ẩn. Mở khoá hay máy thức dậy thì timer không tự chạy lại, không có toast. Đóng cửa sổ xuống khay không làm timer dừng (ADR-0022).
+**FR-TT-18** Timer tự dừng khi khoá màn hình (kể cả Windows tự khoá), máy ngủ hoặc ngủ đông, thoát app, tắt máy, khởi động lại, đăng xuất hay nhập dữ liệu (FR-DL-17). Lần chạy kết thúc đúng lúc đó và theo FR-TT-14. Timebox đang diễn ra của việc bị cắt ở đó, cuối làm tròn lên bậc 5 phút, không ngắn hơn 5 phút; timebox đã đặt chưa bắt đầu giữ nguyên; Kế hoạch không đổi. Widget ẩn. Mở khoá hay máy thức dậy thì timer không tự chạy lại, không có toast. Đóng cửa sổ xuống khay không làm timer dừng (ADR-0022).
 Truy về: NT-TT-10
 
 **FR-TT-19** Timer đang chạy thì app ghi mốc "còn chạy" mỗi phút. App bị tắt đột ngột hay crash thì lần mở sau, timer đã dừng ở mốc cuối: lần chạy kết thúc ở mốc cuối, theo FR-TT-14, và timebox đang diễn ra bị cắt như FR-TT-18 (ADR-0022; thay kết quả cũ của TC-XN-17).

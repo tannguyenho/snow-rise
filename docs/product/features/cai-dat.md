@@ -123,7 +123,7 @@ Nguồn: #74, PRD mục 5.1, 6.1.
 | Mục "Quản lý channel" ở cuối dropdown channel (popup Thêm việc, Thêm mục tiêu, Chi tiết việc, Chi tiết mục tiêu, cửa sổ Thêm việc nhanh; FR-VIEC-61) | Mục Channel |
 | Dòng cuối menu `Hiện lịch` (`Quản lý lịch…` hay `Kết nối Google Calendar…`) ở header tab Lịch của thanh bên và header màn Lịch (FR-GC-02) | Mục Lịch, cuộn tới phần kết nối Google |
 | ⚙ khi hover ⏸ hay ▶ của widget nổi (FR-TT-29) | Cửa sổ app lên trước, ở mục Tập trung |
-| Thông báo Windows "Không sao lưu được dữ liệu" ([`du-lieu.md`](du-lieu.md) FR-DL-20) | Cửa sổ app lên trước, ở mục Dữ liệu |
+| Thông báo hay toast "Không sao lưu được dữ liệu" ([`du-lieu.md`](du-lieu.md) FR-DL-20) | Cửa sổ app lên trước, ở mục Dữ liệu |
 
 4. **Khung:** Cài đặt mở trong vùng chính; thanh trái vẫn hiện với ⚙ đang chọn; không có thanh bên phải. Cột danh sách mục ở bên trái, mục đang chọn được tô; nội dung mục ở bên phải. Bấm một mục trong cột thì nội dung đổi sang mục đó.
 5. **Mười mục** theo thứ tự: Chung, Lịch, Channel, Thông báo, Agent, Windows, Tập trung, Dữ liệu, Thùng rác, Cập nhật.
@@ -328,7 +328,7 @@ Truy về: NT-CD-01
 **FR-CD-02** Cài đặt mở trong vùng chính: thanh trái vẫn hiện, ⚙ đang chọn; không có thanh bên phải. Cột danh sách mục ở bên trái có mười mục theo thứ tự Chung, Lịch, Channel, Thông báo, Agent, Windows, Tập trung, Dữ liệu, Thùng rác, Cập nhật; mục đang chọn được tô; nội dung mục ở bên phải. Bấm một mục thì nội dung đổi sang mục đó (PRD mục 6.1, #74).
 Truy về: NT-CD-01
 
-**FR-CD-03** Đường vào thẳng mở đúng mục: "Quản lý channel" ở cuối dropdown channel mở mục Channel (FR-VIEC-61); `Quản lý lịch…` hay `Kết nối Google Calendar…` ở dòng cuối menu `Hiện lịch` (header tab Lịch, header màn Lịch) mở mục Lịch, cuộn tới phần kết nối Google (FR-GC-02); ⚙ của widget nổi đưa cửa sổ app lên trước ở mục Tập trung (FR-TT-29); thông báo Windows "Không sao lưu được dữ liệu" đưa cửa sổ app lên trước ở mục Dữ liệu (FR-DL-20) (#74, #23).
+**FR-CD-03** Đường vào thẳng mở đúng mục: "Quản lý channel" ở cuối dropdown channel mở mục Channel (FR-VIEC-61); `Quản lý lịch…` hay `Kết nối Google Calendar…` ở dòng cuối menu `Hiện lịch` (header tab Lịch, header màn Lịch) mở mục Lịch, cuộn tới phần kết nối Google (FR-GC-02); ⚙ của widget nổi đưa cửa sổ app lên trước ở mục Tập trung (FR-TT-29); thông báo hay toast "Không sao lưu được dữ liệu" đưa cửa sổ app lên trước ở mục Dữ liệu (FR-DL-20) (#74, #23).
 Truy về: NT-CD-01
 
 **FR-CD-04** Mọi thay đổi trong Cài đặt được lưu và áp ngay lúc đổi; không có nút Lưu hay Huỷ (#74).

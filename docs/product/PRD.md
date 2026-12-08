@@ -253,11 +253,11 @@ Flow chốt ở #17; flow chi tiết, FR và test case: [`features/tap-trung.md`
 
 Ba tình huống: đổi máy hay cài lại Windows; DB hỏng; dữ liệu bị sửa sai hàng loạt mà vài ngày sau mới phát hiện. Người dùng không phải nghĩ tới sao lưu, chỉ thấy nó khi có lỗi ([ADR-0032](../adr/0032-sao-luu-la-file-xuat-tu-dong-nhap-khong-hoi.md), #23).
 
-- **Sao lưu tự động:** bật sẵn từ lần mở app đầu tiên, không có công tắc tắt. Thư mục mặc định `Documents\Snow Rise\Sao lưu`, đổi ở Cài đặt › Dữ liệu. Mỗi ngày lịch tối đa một bản, làm lúc mở app hay lúc qua 00:00 nếu hôm nay chưa có; ngày không mở app thì không làm bù. Giữ 7 bản mới nhất, không tính theo ngày lịch; app chỉ xoá file do nó tạo. Tên file `Snow Rise 2026-12-08 00-00.json`.
+- **Sao lưu tự động:** bật sẵn từ lần mở app đầu tiên, không có công tắc tắt. Thư mục mặc định `Documents\Snow Rise\Sao lưu`, đổi ở Cài đặt › Dữ liệu. Mỗi ngày lịch tối đa một bản, làm lúc mở app, lúc vừa có hồ sơ (#83) hay lúc qua 00:00 nếu hôm nay chưa có; ngày không mở app thì không làm bù. Giữ 7 bản mới nhất, không tính theo ngày lịch; app chỉ xoá file do nó tạo. Tên file `Snow Rise 2026-12-08 00-00.json`.
 - **Bản sao lưu là file xuất do app tự làm:** cùng định dạng JSON (CLD-13), gồm mọi dữ liệu của hồ sơ, kể cả cuộc trò chuyện, ghi nhớ, lịch chạy và việc trong thùng rác. Khôi phục một bản là nhập nó, thay thế toàn bộ.
 - **Xuất:** hộp lưu file của Windows, tên sẵn `Snow Rise 2026-12-08.json`, mở ở Documents; xong thì toast "Đã xuất" kèm "Mở thư mục".
 - **Nhập và khôi phục:** không hỏi xác nhận. App kiểm file trước; file hỏng, không phải của Snow Rise hay của bản app mới hơn thì báo lỗi, dữ liệu giữ nguyên. File hợp lệ thì app dừng timer (lưu bản ghi) và lượt agent đang chạy, bỏ hàng chờ, sao lưu dữ liệu đang có, thay toàn bộ, xoá lịch sử Hoàn tác, rồi về màn mở app. File của bản app cũ hơn thì tự nâng schema.
-- **Sao lưu lỗi** (thư mục mất, không ghi được, ổ đầy): thông báo Windows "Không sao lưu được dữ liệu", mỗi ngày tối đa một lần, không có công tắc; bấm vào mở Cài đặt › Dữ liệu, có dòng đỏ dưới đường dẫn.
+- **Sao lưu lỗi** (thư mục mất, không ghi được, ổ đầy): thông báo "Không sao lưu được dữ liệu" (thông báo Windows, hay toast khi cửa sổ app có focus, #83), mỗi ngày tối đa một lần, không có công tắc; bấm vào mở Cài đặt › Dữ liệu, có dòng đỏ dưới đường dẫn.
 - **DB hỏng khi mở app** (SAFE-02): màn Khôi phục dữ liệu thay cho màn mở app.
 - **Máy mới:** màn Giới thiệu của onboarding có link "Khôi phục từ bản sao lưu"; khôi phục xong thì bỏ qua các màn còn lại.
 - Agent không xuất, nhập hay khôi phục được.
@@ -316,7 +316,7 @@ Ba tình huống: đổi máy hay cài lại Windows; DB hỏng; dữ liệu b�
 | Điểm vào | Mở ra |
 |---|---|
 | Mở app khi DB hỏng | Splash, rồi màn Khôi phục dữ liệu (SAFE-02, #23) |
-| Bấm thông báo "Không sao lưu được dữ liệu" | Cài đặt › Dữ liệu (#23) |
+| Bấm thông báo hay toast "Không sao lưu được dữ liệu" | Cài đặt › Dữ liệu (#23, #83) |
 | Mở app lần đầu tiên | Splash, rồi Onboarding. Xong thì sang Hôm nay; bấm Xong ở màn Kết nối agent khi dò đạt thì tab Agent mở ở một cuộc mới, có câu gợi ý chưa gửi (#22) |
 | Mở app bằng tay những lần sau (Start, shortcut, mở lần hai), hay bấm icon khay khi cửa sổ đang ẩn | Màn chọn ở Cài đặt › Chung › Màn mở app, mặc định Hôm nay (#74). Bấm icon khay khi cửa sổ đang hiện thì chỉ đưa lên trước, giữ màn đang xem (#20) |
 | Windows khởi động, app tự chạy | Chỉ icon khay, không mở cửa sổ (#20) |

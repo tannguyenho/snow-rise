@@ -295,6 +295,8 @@ Trước lúc đó không có hồ sơ, channel hay cài đặt của hồ sơ n
 
 Đường tạo hồ sơ thứ hai là khôi phục từ bản sao lưu ở màn Giới thiệu: hồ sơ, kể cả UUID, lấy theo file; app không tạo hai channel và cài đặt ở trên (CLD-05, [`du-lieu.md`](du-lieu.md) FR-DL-27, #23).
 
+Có hồ sơ bằng đường nào thì app cũng sao lưu ngay, nếu hôm nay chưa có bản tự động ([`du-lieu.md`](du-lieu.md) FR-DL-03, #83).
+
 **Nhắc khi chưa có hồ sơ:** chưa có hồ sơ thì không có cài đặt nhắc, nên không có lời nhắc nào. Giờ nhắc đã qua lúc hồ sơ được tạo thì hôm đó không nhắc, không nhắc bù (FR-TB-05, 31) (điểm 19). Ví dụ: xong onboarding lúc 10:00 với giờ lập kế hoạch 07:00 thì không có Nhắc đầu ngày của hôm đó.
 
 ### 3.9 Đóng, thoát giữa chừng, cài lại

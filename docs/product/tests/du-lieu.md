@@ -1,6 +1,6 @@
 # Test case nhóm Dữ liệu
 
-Cập nhật: 08/12/2026 · Trạng thái: bản nháp, chờ duyệt điểm suy ra (#83)
+Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#83)
 
 Test case cho [`features/du-lieu.md`](../features/du-lieu.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Nguồn quyết định: #23, [ADR-0032](../../adr/0032-sao-luu-la-file-xuat-tu-dong-nhap-khong-hoi.md) (bản sao lưu là file xuất do app tự làm), ghi chú 08/12/2026 cuối [ADR-0029](../../adr/0029-onboarding-nam-man-ho-so-tao-khi-xong.md) (khôi phục ở màn Giới thiệu). Google Calendar sau khi nhập kiểm ở TC-GC-35, 36 ([`lich-google.md`](lich-google.md)); sao lưu, DB hỏng và khôi phục xuyên nhóm ở TC-XN-15 ([`xuyen-nhom.md`](xuyen-nhom.md)); cài đặt của hồ sơ và của máy qua xuất, nhập ở TC-SRS-20 ([`chung.md`](chung.md)).
 
@@ -106,7 +106,7 @@ Bước nào kiểm một điểm suy ra của `du-lieu.md` mục 7 thì Ghi ch�
 
 | | |
 |---|---|
-| Truy về | FR-DL-03 |
+| Truy về | FR-DL-03, FR-DL-04 |
 | Dạng | Biên |
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
@@ -117,8 +117,8 @@ Bước nào kiểm một điểm suy ra của `du-lieu.md` mục 7 thì Ghi ch�
 |---|---|---|
 | 1 | Mở app, đi tới màn Chọn giờ làm việc | Không có bản sao lưu nào |
 | 2 | Đồng hồ tới T4 09/12 00:00, cửa sổ vẫn ở onboarding | Không có bản sao lưu nào |
-| 3 | Đi tiếp tới màn Kết nối agent, bấm Tiếp tục lúc 00:10 | Vào Hôm nay. Không có bản sao lưu nào |
-| 4 | Thoát hẳn; mở lại lúc 08:00 | Có `Documents\Snow Rise\Sao lưu\Snow Rise 2026-12-09 08-00.json` |
+| 3 | Đi tiếp tới màn Kết nối agent, bấm Tiếp tục lúc 00:10 | Vào Hôm nay. Thư mục `Documents\Snow Rise\Sao lưu` được tạo, có `Snow Rise 2026-12-09 00-10.json` |
+| 4 | Thoát hẳn; mở lại lúc 08:00 | Không có bản mới: bản lúc tạo hồ sơ là bản tự động của hôm nay |
 
 #### TC-DL-07 · Sao lưu chạy nền không làm chậm thao tác
 
@@ -446,7 +446,7 @@ Bước nào kiểm một điểm suy ra của `du-lieu.md` mục 7 thì Ghi ch�
 | 4 | Thoát hẳn. Trả quyền ghi cho `D:\SaoLuu`. Lúc 10:30 mở lại, mở Cài đặt › Dữ liệu | Có `Snow Rise 2026-12-08 10-30.json`. Dòng đỏ không còn |
 | 5 | Gỡ quyền ghi lần nữa. Đóng cửa sổ xuống khay; đổi giờ Windows tới T4 09/12 00:00 | Thông báo Windows "Không sao lưu được dữ liệu" của ngày 09/12 |
 
-#### TC-DL-25 · Ổ đầy, thư mục mất; cửa sổ có focus vẫn là thông báo Windows; đổi thư mục để sửa
+#### TC-DL-25 · Ổ đầy, thư mục mất; cửa sổ có focus thì là toast; đổi thư mục để sửa
 
 | | |
 |---|---|
@@ -455,15 +455,15 @@ Bước nào kiểm một điểm suy ra của `du-lieu.md` mục 7 thì Ghi ch�
 | Ưu tiên | P2 |
 | Cách chạy | Thủ công |
 | Tiền điều kiện | MAU-TUAN, bản đã cài. Không có đồng hồ giả: đổi giờ Windows. Thư mục sao lưu `F:\SaoLuu` trên ổ ảo 10 MB đã đầy. Hôm nay T3 08/12 đã có bản. Thư mục `D:\SaoLuu2` có sẵn. Lúc 23:50 cửa sổ app có focus, ở Hôm nay |
-| Ghi chú | Thủ công vì cần ổ đầy thật và thông báo Windows (WIN-06). Bước 1: theo câu nguồn, đề xuất khác ở điểm C. Bước 4: điểm 10. Bước 5: điểm 9 |
+| Ghi chú | Thủ công vì cần ổ đầy thật. Bước 1: điểm C. Bước 4: điểm 10. Bước 5: điểm 9 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Đổi giờ Windows tới T4 09/12 00:00, cửa sổ app vẫn có focus | Thông báo Windows "Không sao lưu được dữ liệu" / `F:\SaoLuu`, dù cửa sổ app có focus; không có toast trong app. `F:\SaoLuu` không có file đúng mẫu tên mới, kể cả file dở |
-| 2 | Bấm thông báo | Cài đặt › Dữ liệu, có dòng đỏ dưới đường dẫn |
+| 1 | Đổi giờ Windows tới T4 09/12 00:00, cửa sổ app vẫn có focus | Toast 6 giây "Không sao lưu được dữ liệu" / `F:\SaoLuu`, không có thông báo Windows. `F:\SaoLuu` không có file đúng mẫu tên mới, kể cả file dở |
+| 2 | Bấm toast | Cài đặt › Dữ liệu, có dòng đỏ dưới đường dẫn |
 | 3 | Bấm "Đổi…", chọn `D:\SaoLuu2` | `D:\SaoLuu2` có một bản mới. Dòng đỏ mất |
 | 4 | Thoát hẳn; mở lại lúc 08:00 cùng ngày | Không có bản mới: bản lúc đổi thư mục là bản của hôm nay. Không có thông báo |
-| 5 | Thoát hẳn. Xoá `D:\SaoLuu2`. Đổi giờ Windows tới T5 10/12 08:00, mở app | Thông báo Windows "Không sao lưu được dữ liệu" / `D:\SaoLuu2`. `D:\SaoLuu2` không được tạo lại. Cài đặt › Dữ liệu có dòng đỏ, danh sách trống |
+| 5 | Thoát hẳn. Xoá `D:\SaoLuu2`. Đổi giờ Windows tới T5 10/12 08:00, mở app | Toast "Không sao lưu được dữ liệu" / `D:\SaoLuu2`. `D:\SaoLuu2` không được tạo lại. Cài đặt › Dữ liệu có dòng đỏ, danh sách trống |
 
 ## 6. DB hỏng: màn Khôi phục dữ liệu
 
@@ -511,7 +511,7 @@ Bước nào kiểm một điểm suy ra của `du-lieu.md` mục 7 thì Ghi ch�
 | Dạng | Chính |
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
-| Tiền điều kiện | Mặc định, nhưng thư mục sao lưu trống. Google đã kết nối `tk-a@example.com` (Google giả, TEST-05). App đã thoát; file DB bị ghi rác |
+| Tiền điều kiện | Mặc định, nhưng thư mục sao lưu trống và hôm nay chưa có bản tự động. Google đã kết nối `tk-a@example.com` (Google giả, TEST-05). App đã thoát; file DB bị ghi rác |
 | Ghi chú | Bước 4: điểm 5 |
 
 | # | Bước | Kết quả mong đợi |
@@ -520,7 +520,7 @@ Bước nào kiểm một điểm suy ra của `du-lieu.md` mục 7 thì Ghi ch�
 | 2 | Bấm "Chọn file…" rồi huỷ hộp | Hộp mở ở `Documents\Snow Rise\Sao lưu`. Huỷ thì ở lại màn |
 | 3 | Bấm "Bắt đầu mới" | Màn Giới thiệu, không có Splash |
 | 4 | Đi tới màn Kết nối lịch | Hiện đã kết nối `tk-a@example.com` |
-| 5 | Đi tiếp, bấm Tiếp tục ở màn Kết nối agent | Vào Hôm nay, trống; có hai channel "Công việc", "Cá nhân". Thư mục sao lưu vẫn `Documents\Snow Rise\Sao lưu`. File DB hỏng đã đổi tên vẫn còn |
+| 5 | Đi tiếp, bấm Tiếp tục ở màn Kết nối agent | Vào Hôm nay, trống; có hai channel "Công việc", "Cá nhân". Thư mục sao lưu vẫn `Documents\Snow Rise\Sao lưu`, có một bản mới mang giờ lúc bấm Tiếp tục. File DB hỏng đã đổi tên vẫn còn |
 
 #### TC-DL-29 · Màn Khôi phục dữ liệu khi app tự chạy cùng Windows
 
@@ -558,7 +558,7 @@ Bước nào kiểm một điểm suy ra của `du-lieu.md` mục 7 thì Ghi ch�
 | 2 | Bấm link, rồi huỷ hộp | Hộp chọn file mở ở `Documents\Snow Rise\Sao lưu`. Huỷ thì ở lại màn Giới thiệu |
 | 3 | Bấm link, chọn `Snow Rise 2026-12-07 22-10.json` | Vào Hôm nay, không qua màn Chọn giờ làm việc, Kết nối lịch, Kết nối agent; thanh bên không tự mở tab Agent |
 | 4 | Đọc DB | Đúng một hồ sơ, UUID `U-CU`. Channel, việc, cài đặt của hồ sơ như trong file, giờ làm 08:00–17:00; không có channel hay cài đặt mặc định nào của FR-OB-23 ngoài những gì có trong file |
-| 5 | Xem thư mục sao lưu | Không có bản mới: không có bản trước khi nhập |
+| 5 | Xem thư mục sao lưu | Có đúng một bản mới, mang giờ lúc chọn file, chứa dữ liệu vừa khôi phục (UUID `U-CU`): bản tự động của hôm nay. Không có bản trước khi nhập |
 | 6 | Mở tab Agent | Khung trò chuyện (lần dò lúc khởi động đạt) |
 
 #### TC-DL-31 · File lỗi ở màn Giới thiệu
@@ -602,7 +602,7 @@ Bước nào kiểm một điểm suy ra của `du-lieu.md` mục 7 thì Ghi ch�
 | FR-DL-01 | TC-DL-08 |
 | FR-DL-02 | TC-DL-08 |
 | FR-DL-03 | TC-DL-01, TC-DL-06 |
-| FR-DL-04 | TC-DL-01, TC-DL-02, TC-DL-03, TC-DL-04, TC-DL-12, TC-DL-25 |
+| FR-DL-04 | TC-DL-01, TC-DL-02, TC-DL-06, TC-DL-03, TC-DL-04, TC-DL-12, TC-DL-25 |
 | FR-DL-05 | TC-DL-01, TC-DL-25 |
 | FR-DL-06 | TC-DL-01, TC-DL-05, TC-DL-23 |
 | FR-DL-07 | TC-DL-02, TC-DL-04, TC-DL-05, TC-DL-10, TC-DL-12, TC-DL-14, TC-DL-15 |

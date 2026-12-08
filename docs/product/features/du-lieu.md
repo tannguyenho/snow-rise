@@ -1,6 +1,6 @@
 # Nhóm Dữ liệu
 
-Cập nhật: 08/12/2026 · Trạng thái: bản nháp, chờ duyệt điểm suy ra (#83)
+Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#83)
 
 Flow, checklist nghiệm thu và FR của bản sao lưu, xuất, nhập và khôi phục: sao lưu tự động, mục Dữ liệu trong Cài đặt, sao lưu lỗi, màn Khôi phục dữ liệu khi DB hỏng, khôi phục ở màn Giới thiệu của onboarding. Nguồn là comment kết quả grilling ở #23, [ADR-0032](../../adr/0032-sao-luu-la-file-xuat-tu-dong-nhap-khong-hoi.md) (bản sao lưu là file xuất do app tự làm; nhập không hỏi, app tự sao lưu trước) và dòng ghi chú 08/12/2026 cuối [ADR-0029](../../adr/0029-onboarding-nam-man-ho-so-tao-khi-xong.md) (link khôi phục ở màn Giới thiệu, đường tạo hồ sơ thứ hai). Định dạng và nội dung file theo SRS CLD-13; hồ sơ theo CLD-05; schema theo CLD-12; DB hỏng theo SAFE-02; thư mục sao lưu là cài đặt của máy theo [SRS mục 2.4](../SRS.md#24-cài-đặt). Mâu thuẫn với SRS thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md) mục **Bản sao lưu**, **Khôi phục**, **Hoàn tác**, **Hồ sơ**, **Cài đặt của hồ sơ**, **Cài đặt của máy**. Test case: [`tests/du-lieu.md`](../tests/du-lieu.md).
 
@@ -105,9 +105,10 @@ Nguồn: #23, ADR-0032, CLD-13.
 Nguồn: #23, ADR-0032, SRS mục 2.4, 5.4.
 
 1. **Bật sẵn** từ lần mở app đầu tiên. Không có công tắc tắt, không có "Sao lưu ngay". Onboarding không có bước chọn thư mục.
-2. **Chưa có hồ sơ** (đang onboarding, đang ở màn Khôi phục dữ liệu) thì không có gì để sao lưu: app không sao lưu (điểm 8).
+2. **Chưa có hồ sơ** (đang onboarding, đang ở màn Khôi phục dữ liệu) thì không có gì để sao lưu: app không sao lưu. Ngay khi app có hồ sơ (bấm Xong hay Tiếp tục ở màn Kết nối agent, khôi phục ở màn Giới thiệu hay ở màn Khôi phục dữ liệu), nếu hôm nay chưa có bản tự động, app sao lưu ngay; bản này là bản tự động của hôm nay, nên ngay ngày đầu đã có một bản (điểm 8).
 3. **Thư mục** mặc định `Documents\Snow Rise\Sao lưu`, trong thư mục Documents của Windows (kể cả khi Windows chuyển Documents lên OneDrive). Là cài đặt của máy; đổi ở Cài đặt › Dữ liệu (mục 3.4). App tạo thư mục mặc định khi chưa có; thư mục người dùng tự chọn mà không còn thì là lỗi (mục 3.7) (điểm 9).
-4. **Mỗi ngày lịch tối đa một bản tự động**, làm ở hai lúc, nếu hôm nay chưa có bản tự động:
+4. **Mỗi ngày lịch tối đa một bản tự động**, làm ở ba lúc, nếu hôm nay chưa có bản tự động:
+   - ngay khi app có hồ sơ (bước 2);
    - lúc app khởi động (bằng tay hay tự chạy cùng Windows; mở lại cửa sổ đang ẩn không tính);
    - lúc qua 00:00 khi app đang chạy, kể cả ở khay. Máy ngủ qua 00:00 thì làm lúc máy thức (điểm 3).
    
@@ -199,8 +200,8 @@ Nguồn: #23, ADR-0032.
 
 1. Bản sao lưu tự động hay bản khi đổi thư mục không ghi được (thư mục không còn, không có quyền ghi, ổ đầy): app gửi thông báo "Không sao lưu được dữ liệu", dòng 2 là đường dẫn thư mục (điểm 22).
 2. Mỗi ngày tối đa một lần thông báo, dù app thử lại và lỗi nhiều lần trong ngày. App nhớ ngày đã báo, là dữ liệu hệ thống của máy (điểm 7).
-3. Không có công tắc ở Cài đặt › Thông báo; thông báo này không thuộc sáu loại của FR-TB-01. Luôn là thông báo Windows, kể cả khi cửa sổ app có focus (#23; đề xuất khác ở điểm C).
-4. Bấm thông báo thì cửa sổ app hiện ở Cài đặt › Dữ liệu (PRD mục 5.4). Đây là một đường vào thẳng của Cài đặt: nút lùi của chuột hay Alt+← về màn trước ([`cai-dat.md`](cai-dat.md) FR-CD-03, 05) (điểm 27).
+3. Không có công tắc ở Cài đặt › Thông báo; thông báo này không thuộc sáu loại của FR-TB-01. Báo bằng thông báo Windows hay toast theo luật của FR-TB-02, 03: cửa sổ app có focus thì là toast 6 giây (điểm C).
+4. Bấm thông báo hay toast thì cửa sổ app hiện ở Cài đặt › Dữ liệu (PRD mục 5.4). Đây là một đường vào thẳng của Cài đặt: nút lùi của chuột hay Alt+← về màn trước ([`cai-dat.md`](cai-dat.md) FR-CD-03, 05) (điểm 27).
 5. Mục Dữ liệu có dòng đỏ dưới đường dẫn, như dòng đỏ của phím bị chiếm ở Cài đặt › Windows ([`windows.md`](windows.md) FR-WIN-30): "Không ghi được vào thư mục này". Dòng đỏ hiện mỗi khi lần sao lưu gần nhất lỗi, không cần bấm thông báo (điểm 23).
 6. Lần sao lưu lỗi không tính là bản của hôm nay. App thử lại ở lần mở app và lần qua 00:00 kế tiếp; đổi thư mục cũng là một lần thử (mục 3.4). Lần sao lưu sau thành công thì dòng đỏ mất.
 7. Bản trước khi nhập lỗi thì không có thông báo này: lỗi hiện ngay bằng toast của lần nhập (mục 3.6 bước 3).
@@ -240,7 +241,7 @@ Nguồn: #23, ADR-0032.
 
 ## 4. Checklist nghiệm thu
 
-- [ ] **NT-DL-01** Không phải nghĩ tới sao lưu: app tự giữ bản sao lưu của khoảng một tuần gần nhất, mà không làm chậm việc đang làm.
+- [ ] **NT-DL-01** Không phải nghĩ tới sao lưu: ngay từ ngày đầu, app tự giữ bản sao lưu của khoảng một tuần gần nhất, mà không làm chậm việc đang làm.
 - [ ] **NT-DL-02** Thấy thư mục sao lưu, đổi nó sang chỗ khác (vd. thư mục đồng bộ lên cloud), mở nó, và thấy các bản sao lưu đang có.
 - [ ] **NT-DL-03** Xuất toàn bộ dữ liệu, kể cả cuộc trò chuyện với agent, ra một file.
 - [ ] **NT-DL-04** Lấy lại toàn bộ dữ liệu từ một bản sao lưu hay một file bằng một lần bấm; chọn nhầm thì vẫn quay lại được dữ liệu ngay trước đó.
@@ -263,10 +264,10 @@ Truy về: NT-DL-03
 
 ### Sao lưu tự động
 
-**FR-DL-03** Sao lưu tự động bật sẵn từ lần mở app đầu tiên; không có công tắc tắt, không có nút "Sao lưu ngay", onboarding không có bước chọn thư mục. Chưa có hồ sơ (đang onboarding, đang ở màn Khôi phục dữ liệu) thì app không sao lưu (ADR-0032, #23).
+**FR-DL-03** Sao lưu tự động bật sẵn từ lần mở app đầu tiên; không có công tắc tắt, không có nút "Sao lưu ngay", onboarding không có bước chọn thư mục. Chưa có hồ sơ (đang onboarding, đang ở màn Khôi phục dữ liệu) thì app không sao lưu. Ngay khi app có hồ sơ (bấm Xong hay Tiếp tục ở màn Kết nối agent, khôi phục ở màn Giới thiệu hay ở màn Khôi phục dữ liệu), nếu hôm nay chưa có bản tự động, app sao lưu ngay; bản này là bản tự động của hôm nay (ADR-0032, #23; sao lưu ngay khi có hồ sơ: người dùng chốt ở #83).
 Truy về: NT-DL-01
 
-**FR-DL-04** Mỗi ngày lịch có tối đa một bản tự động, làm lúc app khởi động (bằng tay hay tự chạy cùng Windows; mở lại cửa sổ đang ẩn không tính) hoặc lúc qua 00:00 khi app đang chạy (kể cả ở khay), nếu hôm nay chưa có bản tự động. Máy ngủ qua 00:00 thì làm lúc máy thức. Ngày không mở app thì không có bản, không làm bù. Hôm nay là ngày app đang giữ (FR-CD-31). App nhớ ngày của bản tự động gần nhất như dữ liệu hệ thống của máy. Bản khi đổi thư mục (FR-DL-10) tính là bản tự động của hôm nay nếu hôm nay chưa có; bản trước khi nhập (FR-DL-17) thì không (ADR-0032, #23).
+**FR-DL-04** Mỗi ngày lịch có tối đa một bản tự động, làm lúc app khởi động (bằng tay hay tự chạy cùng Windows; mở lại cửa sổ đang ẩn không tính) hoặc lúc qua 00:00 khi app đang chạy (kể cả ở khay), nếu hôm nay chưa có bản tự động. Máy ngủ qua 00:00 thì làm lúc máy thức. Bản ngay khi app có hồ sơ theo FR-DL-03. Ngày không mở app thì không có bản, không làm bù. Hôm nay là ngày app đang giữ (FR-CD-31). App nhớ ngày của bản tự động gần nhất như dữ liệu hệ thống của máy. Bản khi đổi thư mục (FR-DL-10) tính là bản tự động của hôm nay nếu hôm nay chưa có; bản trước khi nhập (FR-DL-17) thì không (ADR-0032, #23).
 Truy về: NT-DL-01
 
 **FR-DL-05** Thư mục sao lưu mặc định là `Documents\Snow Rise\Sao lưu` trong thư mục Documents của Windows; là cài đặt của máy. App tạo thư mục mặc định khi chưa có; thư mục người dùng tự chọn mà không còn thì là lỗi theo FR-DL-19 (SRS mục 2.4, #23).
@@ -319,10 +320,10 @@ Truy về: NT-DL-04
 
 ### Sao lưu lỗi
 
-**FR-DL-19** Bản tự động hay bản khi đổi thư mục không ghi được (thư mục không còn, không có quyền ghi, ổ đầy) thì app gửi thông báo Windows "Không sao lưu được dữ liệu", dòng 2 là đường dẫn thư mục, tối đa một lần mỗi ngày dù lỗi nhiều lần, kể cả khi cửa sổ app có focus. Không có công tắc ở Cài đặt › Thông báo. Bản trước khi nhập lỗi thì không có thông báo này (FR-DL-17) (ADR-0032, #23).
+**FR-DL-19** Bản tự động hay bản khi đổi thư mục không ghi được (thư mục không còn, không có quyền ghi, ổ đầy) thì app báo "Không sao lưu được dữ liệu", dòng 2 là đường dẫn thư mục, tối đa một lần mỗi ngày dù lỗi nhiều lần. Báo bằng thông báo Windows hay toast 6 giây theo luật của FR-TB-02, 03: cửa sổ app có focus thì là toast (người dùng chốt ở #83). Không có công tắc ở Cài đặt › Thông báo. Bản trước khi nhập lỗi thì không có thông báo này (FR-DL-17) (ADR-0032, #23).
 Truy về: NT-DL-06
 
-**FR-DL-20** Bấm thông báo "Không sao lưu được dữ liệu" thì cửa sổ app hiện ở Cài đặt › Dữ liệu, là một đường vào thẳng của Cài đặt (FR-CD-03, 05). Lần sao lưu gần nhất lỗi thì mục Dữ liệu có dòng đỏ "Không ghi được vào thư mục này" dưới đường dẫn, như FR-WIN-30, kể cả khi người dùng không bấm thông báo; lần sao lưu sau thành công thì dòng đỏ mất (PRD mục 5.4, #23).
+**FR-DL-20** Bấm thông báo hay toast "Không sao lưu được dữ liệu" thì cửa sổ app hiện ở Cài đặt › Dữ liệu, là một đường vào thẳng của Cài đặt (FR-CD-03, 05). Lần sao lưu gần nhất lỗi thì mục Dữ liệu có dòng đỏ "Không ghi được vào thư mục này" dưới đường dẫn, như FR-WIN-30, kể cả khi người dùng không bấm thông báo; lần sao lưu sau thành công thì dòng đỏ mất (PRD mục 5.4, #23).
 Truy về: NT-DL-06
 
 **FR-DL-21** Lần sao lưu lỗi không tính là bản của hôm nay: app thử lại ở lần mở app và lần qua 00:00 kế tiếp (FR-DL-04); đổi thư mục cũng là một lần thử (FR-DL-10) (#23).
@@ -370,7 +371,7 @@ Truy về: NT-DL-04
 
 ## 7. Điểm suy ra khi viết
 
-Chờ người dùng duyệt ở #83. Mỗi điểm ghi câu đề xuất in đậm và FR chứa nó.
+Mọi điểm đã duyệt 08/12/2026 ở #83; điểm C và 8 đổi theo quyết định của người dùng (ghi ở điểm). Mỗi điểm ghi câu đã chốt in đậm và FR chứa nó.
 
 ### Khác câu nguồn, đã quyết
 
@@ -378,9 +379,7 @@ A. **Màn Khôi phục dữ liệu có bản sao lưu: từ lần khôi phục l
 
 B. **Ở màn Khôi phục dữ liệu và màn Giới thiệu, lỗi schema mới hơn chỉ là dòng đỏ, không có nút.** #23 cho lỗi này nút mở Cài đặt › Cập nhật, nhưng hai màn đó chưa có dữ liệu và không vào được Cài đặt. Ca này hiếm, vì bản sao lưu thường do chính bản app đó hay bản cũ hơn làm; muốn mở file thì cài bản mới bằng installer (UPD-03). Người dùng chốt ở #83 (FR-DL-16).
 
-### Khác câu nguồn, cần quyết
-
-C. **Đề xuất: thông báo "Không sao lưu được dữ liệu" theo luật của FR-TB-02, 03, nên cửa sổ app có focus thì là toast 6 giây, như mọi thông báo khác.** #23, ADR-0032 và PRD nhóm 12 ghi "thông báo Windows", nên FR-DL-19 hiện ghi theo câu nguồn: luôn là thông báo Windows. Lỗi thường xảy ra lúc mở app, khi cửa sổ vừa mở và đang có focus; khi đó thông báo Windows vẫn hiện ở góc màn hình. Duyệt đề xuất thì sửa FR-DL-19, 20, FR-CD-03, PRD nhóm 12 và TC-DL-25 (FR-DL-19).
+C. **Thông báo "Không sao lưu được dữ liệu" theo luật của FR-TB-02, 03: cửa sổ app có focus thì là toast 6 giây, như mọi thông báo khác.** Sửa câu "thông báo Windows" của #23, ADR-0032 và PRD nhóm 12: lỗi thường xảy ra lúc mở app, khi cửa sổ vừa mở và đang có focus. Người dùng chốt ở #83 (FR-DL-19, 20).
 
 ### Từ comment kết quả của #23
 
@@ -394,7 +393,7 @@ C. **Đề xuất: thông báo "Không sao lưu được dữ liệu" theo luậ
 ### Phát sinh khi viết file này
 
 7. **Ngày của bản tự động gần nhất và ngày đã báo lỗi sao lưu là dữ liệu hệ thống của máy**, không hiện ở giao diện, không vào file, như lần kiểm cập nhật (FR-CD-23). Cần để biết hôm nay đã có bản tự động chưa, vì bản trước khi nhập cùng mẫu tên mà không tính (FR-DL-02, 04, 19; thêm dòng ở SRS mục 2.4).
-8. **Chưa có hồ sơ thì không sao lưu**: lúc onboarding hay lúc đang ở màn Khôi phục dữ liệu không có dữ liệu nào. Hồ sơ vừa tạo ở onboarding thì bản đầu tiên làm ở lần qua 00:00 hay lần mở app kế tiếp, không làm ngay, nên ngày đầu chưa có bản nào. Phương án khác cho người dùng chọn: sao lưu ngay khi hồ sơ được tạo (bấm Xong hay Tiếp tục, hay khôi phục ở màn Giới thiệu), tính là bản tự động của hôm đó (FR-DL-03).
+8. **Chưa có hồ sơ thì không sao lưu; ngay khi app có hồ sơ (xong onboarding, khôi phục ở màn Giới thiệu hay ở màn Khôi phục dữ liệu) mà hôm nay chưa có bản tự động thì app sao lưu ngay, và đó là bản tự động của hôm nay.** Nhờ vậy ngay ngày đầu đã có một bản. Đề xuất ban đầu là đợi tới 00:00 hay lần mở app kế tiếp; người dùng chốt sao lưu ngay ở #83 (FR-DL-03, 04).
 9. **App tạo thư mục mặc định khi chưa có; thư mục người dùng tự chọn mà không còn thì là lỗi**, không tự tạo lại. Tự tạo lại thư mục đã chọn (vd. ổ USB vừa rút, ổ mạng chưa kết nối) sẽ ghi bản sao lưu vào chỗ người dùng không ngờ (FR-DL-05).
 10. **Bản sao lưu khi đổi thư mục tính là bản tự động của hôm nay nếu hôm nay chưa có; bản trước khi nhập thì không**: ADR-0032 gọi bản trước khi nhập là "bản thêm". Nhờ vậy đổi sang thư mục mới sau một lần lỗi thì không phải đợi tới 00:00 (FR-DL-04).
 11. **Hai bản trong cùng một phút thì bản sau thêm số `(2)`**: #23 thêm giờ vào tên để bản trước khi nhập không trùng bản tự động, nhưng nhập ngay trong phút app vừa sao lưu vẫn trùng. Ghi đè thì có thể ghi đè chính file người dùng vừa chọn để nhập (FR-DL-06).

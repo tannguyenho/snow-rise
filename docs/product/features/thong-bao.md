@@ -81,7 +81,7 @@ Nguồn: #21, ADR-0028. Ba lời nhắc ngày, tuần chỉ là thông báo: kh�
 | Agent | Lượt xong, cần trả lời, lượt theo lịch lỗi | Theo FR-AG-52 | | Không | Theo FR-AG-53 |
 
 - Không nhắc hạn chót (mục 1).
-- Ngoài sáu loại này, app chỉ còn thông báo "Không sao lưu được dữ liệu" của nhóm Dữ liệu. Nó không có công tắc ở Cài đặt › Thông báo, và luôn là thông báo Windows ([`du-lieu.md`](du-lieu.md) FR-DL-19, #23).
+- Ngoài sáu loại này, app chỉ còn thông báo "Không sao lưu được dữ liệu" của nhóm Dữ liệu. Nó không có công tắc ở Cài đặt › Thông báo, và báo bằng thông báo Windows hay toast theo mục 3.2 ([`du-lieu.md`](du-lieu.md) FR-DL-19, #23, #83).
 - Giờ nhắc của ba lời nhắc ngày, tuần là giờ lặp trong ngày, tính theo timezone hiện tại (SRS mục 2.3). Việc tới giờ và Sự kiện Google tính từ thời điểm bắt đầu của timebox hay sự kiện; giờ trên dòng 2 hiện theo timezone hiện tại (điểm 5).
 
 ### 3.2 Báo ở đâu

@@ -191,7 +191,7 @@ Người dùng của Snow Rise trên một máy, chủ của toàn bộ dữ li�
 _Avoid_: tài khoản, user, workspace (khi nói về bản 1.0)
 
 **Onboarding**:
-Chuỗi năm màn ở lần mở app đầu tiên trên máy, khi chưa có hồ sơ: Splash, Giới thiệu, Giờ làm, Lịch, Agent. Hồ sơ chỉ được tạo khi người dùng đi hết, bấm Xong hoặc Bỏ qua ở màn Agent; thoát hẳn giữa chừng thì lần sau làm lại (chốt 08/12/2026, #22, [ADR-0029](../docs/adr/0029-onboarding-nam-man-ho-so-tao-khi-xong.md)).
+Chuỗi năm màn ở lần mở app đầu tiên trên máy, khi chưa có hồ sơ: Splash, Giới thiệu, Chọn giờ làm việc, Kết nối lịch, Kết nối agent (tên màn đặt theo mục đích, #76). Hồ sơ chỉ được tạo khi người dùng đi hết, bấm Xong hoặc Tiếp tục ở màn Kết nối agent; thoát hẳn giữa chừng thì lần sau làm lại (chốt 08/12/2026, #22, [ADR-0029](../docs/adr/0029-onboarding-nam-man-ho-so-tao-khi-xong.md)).
 _Avoid_: thiết lập lần đầu, hướng dẫn, wizard
 
 **Cài đặt của hồ sơ**:

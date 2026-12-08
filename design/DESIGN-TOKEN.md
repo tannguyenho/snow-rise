@@ -134,10 +134,10 @@ Bảng 12 màu channel (ADR-0016). Thứ tự dưới đây là thứ tự trong
 
 | Thứ tự | `{màu}` | Họ màu | Nhãn (cho trình đọc màn hình, tooltip) |
 |---|---|---|---|
-| 1 | gray | Gray | Xám (mặc định, màu của channel "Công việc") |
+| 1 | gray | Gray | Xám (màu của channel "Cá nhân" tạo sẵn) |
 | 2 | blue | Blue | Xanh dương |
 | 3 | grass | Grass | Xanh cỏ |
-| 4 | orange | Orange | Cam |
+| 4 | orange | Orange | Cam (màu của channel "Công việc" tạo sẵn, gần màu brand nhất) |
 | 5 | violet | Violet | Tím |
 | 6 | cyan | Cyan | Xanh lơ |
 | 7 | pink | Pink | Hồng |

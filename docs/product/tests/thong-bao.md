@@ -682,11 +682,11 @@ Ghi chú: máy ngủ cho cùng kết quả, kiểm bằng giả lập ở TC-TB-
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | Hồ sơ chưa có, chưa onboarding. Đồng hồ: T3 08/12/2026 07:00 |
-| Ghi chú | Màn Giờ làm theo FR-OB-11, chọn sẵn 08:00–18:00. Không nhắc khi chưa có hồ sơ: TC-OB-20 |
+| Ghi chú | Màn Chọn giờ làm việc theo FR-OB-11, chọn sẵn 08:00–18:00. Không nhắc khi chưa có hồ sơ: TC-OB-20 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Đi hết onboarding, ở màn Giờ làm chọn 08:30–17:30 | Không có câu hỏi nào về giờ nhắc |
+| 1 | Đi hết onboarding, ở màn Chọn giờ làm việc chọn 08:30–17:30 | Không có câu hỏi nào về giờ nhắc |
 | 2 | Mở Cài đặt › Thông báo | Mọi dòng bật, giá trị mặc định |
 | 3 | Về Hôm nay, tạo một việc xếp hôm nay. Đồng hồ tới 17:20 | Toast Nhắc đầu ngày lúc 08:15, toast Nhắc cuối ngày lúc 17:15 |
 

@@ -47,8 +47,8 @@ Bước nào kiểm một điểm suy ra của `bang-va-lich.md` mục 7 thì Gh
 | Dạng | Chính |
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
-| Tiền điều kiện | Chưa có hồ sơ, đang ở màn Giờ làm của onboarding |
-| Ghi chú | Màn Giờ làm đứng sau màn Giới thiệu, chọn sẵn 08:00–18:00 (#22, FR-OB-11, điểm 35); thanh trượt kiểm ở TC-OB-08, 09 |
+| Tiền điều kiện | Chưa có hồ sơ, đang ở màn Chọn giờ làm việc của onboarding |
+| Ghi chú | Màn Chọn giờ làm việc đứng sau màn Giới thiệu, chọn sẵn 08:00–18:00 (#22, FR-OB-11, điểm 35); thanh trượt kiểm ở TC-OB-08, 09 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|

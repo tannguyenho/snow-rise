@@ -26,6 +26,10 @@ File ở gốc repo:
 - Tạo folder mới ở gốc thì tạo `CLAUDE.md` cho nó và thêm một dòng vào Bản đồ folder.
 - Thêm, đổi tên, xoá file tài liệu trong một folder thì sửa `CLAUDE.md` của folder đó trong cùng lượt.
 
+## Đặt tên màn
+
+Tên màn nói mục đích của màn, tức việc người dùng làm ở đó: "Chọn giờ làm việc", "Kết nối lịch", thay cho "Giờ làm", "Lịch". Áp cho mọi màn của app, ở tài liệu, design và code. Gặp tên màn cũ chưa theo rule thì đề xuất tên mới để người dùng chốt (#76).
+
 ## Agent skills
 
 ### Issue tracker

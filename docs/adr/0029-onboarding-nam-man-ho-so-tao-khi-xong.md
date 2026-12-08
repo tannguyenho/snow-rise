@@ -29,3 +29,5 @@ Người dùng muốn onboarding giúp người mới hiểu nhanh app làm gì,
 - Chữ của onboarding nằm trong file ngôn ngữ. Câu chữ hiện có là bản tạm; câu chữ cuối chốt trên design.
 
 Chốt 08/12/2026 (nguồn: issue #22, vòng 2–4; prototype ở nhánh `prototype/onboarding`).
+
+Ghi chú 08/12/2026: duyệt điểm suy ra ở #76. Bốn màn sau Splash đổi tên theo mục đích: Giới thiệu, Chọn giờ làm việc, Kết nối lịch, Kết nối agent. Bước không bắt buộc đi tiếp bằng "Tiếp tục", không có nút "Bỏ qua": hồ sơ được tạo khi bấm Xong hoặc Tiếp tục ở màn Kết nối agent. Channel "Công việc" màu cam, "Cá nhân" màu xám. Tip của Splash nằm trong một bảng ở DB. Chi tiết: [`features/onboarding.md`](../product/features/onboarding.md).

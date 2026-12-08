@@ -28,7 +28,7 @@ Từ lúc cài tới lúc có việc đầu tiên, có và không có Claude Cod
 |---|---|---|
 | 1 | Chạy installer | Cài xong mà không hỏi quyền admin. Nếu SmartScreen cảnh báo, chọn vẫn chạy thì cài tiếp được. Bước cuối có ô "Chạy Snow Rise" đang được chọn |
 | 2 | Bấm Xong ở installer | App chạy, cửa sổ app phóng to ở Splash, rồi màn Giới thiệu của onboarding. Chưa có hồ sơ nào ([ADR-0029](../../adr/0029-onboarding-nam-man-ho-so-tao-khi-xong.md)) |
-| 3 | Đi hết onboarding: ở màn Giờ làm chọn 08:30–17:30; ở màn Lịch bấm Bỏ qua; ở màn Agent (báo chưa cài Claude Code) bấm Bỏ qua | Tạo đúng một hồ sơ; vào màn Hôm nay. Tab Agent không hiện ở thanh bên |
+| 3 | Đi hết onboarding: ở màn Chọn giờ làm việc chọn 08:30–17:30; ở màn Kết nối lịch bấm Tiếp tục; ở màn Kết nối agent (báo chưa cài Claude Code) bấm Tiếp tục | Tạo đúng một hồ sơ; vào màn Hôm nay. Tab Agent không hiện ở thanh bên |
 | 4 | Mở Cài đặt | Timezone theo Windows, lịch làm việc Thứ Hai–Thứ Sáu, giờ làm mặc định 08:30–17:30 và không thứ nào có giờ làm riêng, không có cài đặt mốc đầu ngày, tự khởi động đang bật. Có hai channel "Công việc" và "Cá nhân" |
 | 5 | Tạo một việc cho hôm nay | Việc hiện trong danh sách hôm nay, ngày dự định là hôm nay |
 | 6 | Đóng cửa sổ bằng × | Cửa sổ ẩn, không có nút trên taskbar, không có toast hay thông báo nào; icon vẫn ở khay, tiến trình vẫn chạy |
@@ -49,7 +49,7 @@ Ghi chú: Thủ công vì cần installer, khay và khởi động lại Windows
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Cài và mở app, đi tới màn Agent của onboarding | App tự dò; màn báo đã tìm thấy Claude Code, có nút Xong. Không có nút kết nối |
+| 1 | Cài và mở app, đi tới màn Kết nối agent của onboarding | App tự dò; màn báo đã tìm thấy Claude Code, có nút Xong. Không có nút kết nối |
 | 2 | Bấm Xong | Vào Hôm nay; thanh bên mở ở tab Agent, một cuộc mới có câu gợi ý chưa gửi. Chưa có lượt nào chạy |
 | 3 | So sánh thư mục cấu hình Claude Code với bản đã chép | Không có file nào bị thêm hay sửa |
 

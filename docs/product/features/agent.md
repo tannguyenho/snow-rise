@@ -14,7 +14,7 @@ Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ c
 
 | Thuộc nhóm này | Thuộc nhóm khác |
 |---|---|
-| Dò Claude Code (đã cài, đã đăng nhập, phiên bản tối thiểu) và luật hiện, ẩn tab Agent | Bố cục mục Agent trong Cài đặt, nút "Kiểm tra lại" ở đó: #74. Màn Agent của onboarding (dò, Xong, Bỏ qua): [`onboarding.md`](onboarding.md) FR-OB-18 đến 22 |
+| Dò Claude Code (đã cài, đã đăng nhập, phiên bản tối thiểu) và luật hiện, ẩn tab Agent | Bố cục mục Agent trong Cài đặt, nút "Kiểm tra lại" ở đó: #74. Màn Kết nối agent của onboarding (dò, Xong, Tiếp tục): [`onboarding.md`](onboarding.md) FR-OB-18 đến 22 |
 | Cách app chạy một lượt: tham số `claude -p`, môi trường, harness | Hợp đồng tool MCP (tên, tham số, kết quả, lỗi): `mcp-local.md` (#24). Cách truyền MCP local, xác thực tiến trình gọi: SAFE-05, #24 |
 | Tab Agent: header, cuộc trống, ô chat, vòng context và quota, model và effort, gõ `/` | Thanh bên và các tab khác: [`hom-nay.md`](hom-nay.md), [`bang-va-lich.md`](bang-va-lich.md) FR-BL-20, [`drift.md`](drift.md) |
 | Một lượt: chữ, dòng tool, Dừng, lỗi, Thử lại; gửi, hàng chờ, một lượt một lúc | Hoàn tác thao tác của người dùng (toast, Ctrl+Z): [`viec.md`](viec.md) mục 3.10, FR-VIEC-53 đến 56 |
@@ -69,10 +69,10 @@ Hover vòng context: Context 84k / 200k
 
 App chỉ hỗ trợ Claude Code mà người dùng tự cài và tự đăng nhập bằng gói thuê bao của họ (ADR-0002). App không lưu gì của Claude Code; mỗi lần dò là dò lại từ đầu (SRS mục 2.4).
 
-1. App dò khi mở app, khi vào màn Agent của onboarding (FR-OB-18), khi mở mục Agent trong Cài đặt, và khi bấm "Kiểm tra lại" (ADR-0024).
+1. App dò khi mở app, khi vào màn Kết nối agent của onboarding (FR-OB-18), khi mở mục Agent trong Cài đặt, và khi bấm "Kiểm tra lại" (ADR-0024).
 2. Lần dò kiểm ba điều: tìm thấy lệnh `claude`; đã đăng nhập; phiên bản không cũ hơn **phiên bản tối thiểu**. Bản cũ hơn coi như chưa cài, Cài đặt báo "Cần cập nhật Claude Code" (#18).
 3. Đạt cả ba thì tab Agent hiện ở thanh bên. Chưa đạt thì tab ẩn; app vẫn dùng đủ mọi màn khác (ADR-0002).
-4. Tab đã hiện thì lần dò sau, dù không đạt, không làm ẩn tab giữa chừng; lần mở app kế tiếp mới tính lại. Tab đang ẩn mà một lần dò (màn Agent của onboarding, Cài đặt, "Kiểm tra lại") đạt thì tab hiện ngay, không cần mở lại app.
+4. Tab đã hiện thì lần dò sau, dù không đạt, không làm ẩn tab giữa chừng; lần mở app kế tiếp mới tính lại. Tab đang ẩn mà một lần dò (màn Kết nối agent của onboarding, Cài đặt, "Kiểm tra lại") đạt thì tab hiện ngay, không cần mở lại app.
 5. Lần dò không gửi dữ liệu nào của app ra khỏi máy (PRIV-02).
 
 **Mất đăng nhập khi đang dùng:** tab vẫn hiện. Lượt kế tiếp lỗi ngay trong cuộc, kèm hướng dẫn chạy `claude` trong terminal để đăng nhập lại (mục 3.8). App dò lại trước mỗi lần gửi sau đó; đăng nhập lại rồi thì gửi được, không cần mở lại app (#18).
@@ -327,7 +327,7 @@ Mọi FR ở đây là **Bắt buộc**, trừ FR-AG-12 là **Nên có**.
 
 ### Kết nối
 
-**FR-AG-01** App dò Claude Code khi mở app, khi vào màn Agent của onboarding (FR-OB-18), khi mở mục Agent trong Cài đặt và khi bấm "Kiểm tra lại". Lần dò đạt khi tìm thấy lệnh `claude`, đã đăng nhập, và phiên bản không cũ hơn phiên bản tối thiểu; phiên bản cũ hơn coi như chưa cài, Cài đặt báo "Cần cập nhật Claude Code". Lần dò không gửi dữ liệu của app ra khỏi máy (ADR-0024, PRIV-02).
+**FR-AG-01** App dò Claude Code khi mở app, khi vào màn Kết nối agent của onboarding (FR-OB-18), khi mở mục Agent trong Cài đặt và khi bấm "Kiểm tra lại". Lần dò đạt khi tìm thấy lệnh `claude`, đã đăng nhập, và phiên bản không cũ hơn phiên bản tối thiểu; phiên bản cũ hơn coi như chưa cài, Cài đặt báo "Cần cập nhật Claude Code". Lần dò không gửi dữ liệu của app ra khỏi máy (ADR-0024, PRIV-02).
 Truy về: NT-AG-01
 
 **FR-AG-02** Lần dò lúc mở app không đạt thì tab Agent ẩn ở thanh bên của mọi màn; mọi màn và thao tác khác vẫn dùng được như khi có agent (ADR-0002). Tab đang ẩn mà một lần dò sau đạt thì tab hiện ngay. Tab đang hiện thì lần dò sau không làm ẩn tab cho tới khi app mở lại.

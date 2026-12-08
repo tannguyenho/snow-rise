@@ -2,6 +2,13 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-08 · Nền kỹ thuật trước milestone code (#84)
+
+- 11 ADR app đầu tiên trong `apps/docs/adr/`: Cargo workspace với crate `core` không phụ thuộc Tauri; MCP local là chính binary của app chạy với `--mcp`; `rusqlite` bundled, một kết nối, `synchronous=FULL`, bảng `STRICT`; kiểu lưu (UUID chuỗi, thời điểm mili giây UTC, file xuất dùng chung giá trị); migration tự viết, file xuất cũ nâng cấp bằng chính các migration; `quick_check` khi mở, `integrity_check` trước sao lưu; identifier `io.github.tannguyenho.snowrise`, dữ liệu trong `%LOCALAPPDATA%`; Rust là nguồn đúng duy nhất, event `data-changed`, TanStack Query, không optimistic update; Hoàn tác ở Rust; thứ tự bằng khoá phân số; "đã xoá" không phải trạng thái.
+- `apps/docs/database.md`: 18 bảng, sơ đồ khoá ngoại, quy ước (FK đầy đủ, hạn chế M:N, không FK vòng, `CHECK`, cột JSON, quy tắc lặp, tìm kiếm `fold()`), xuất và nhập.
+- `apps/ARCHITECTURE.md` viết lại: nguyên tắc ưu tiên, cây thư mục đích, bảng nhóm tính năng, ranh giới, bảo mật (CSP, capability từng cửa sổ, `claude -p`, OAuth, markdown, feature `test-hooks`), phần chọn khi lập milestone.
+- SRS: CLD-06 trỏ sang crate `core`, CLD-12 về nâng file nhập cũ, mục 2 trỏ tới `database.md`, ghi chú "trạng thái trước khi xoá" ở thực thể Việc.
+
 ## 2026-12-08 · Features và test case nhóm Dữ liệu (#83)
 
 - `features/du-lieu.md`: 28 FR `FR-DL`, 8 dòng nghiệm thu, 30 điểm suy ra (6 điểm từ comment kết quả #23) và 3 điểm khác câu nguồn, đã duyệt hết ở #83. Người dùng chốt: màn Khôi phục dữ liệu hiện thêm "Bắt đầu mới" từ lần khôi phục lỗi đầu; lỗi schema mới hơn ở màn Khôi phục dữ liệu và màn Giới thiệu chỉ là dòng đỏ, không có nút; thông báo sao lưu lỗi là toast khi cửa sổ app có focus; app sao lưu ngay khi vừa có hồ sơ, nên ngày đầu đã có một bản (ghi chú cuối ADR-0032). Gồm nội dung file, sao lưu tự động (giữ 7 bản, chỉ xoá file đúng mẫu tên), Cài đặt › Dữ liệu, xuất, nhập và khôi phục (kiểm file trước, sao lưu trước khi thay; bản này lỗi thì không nhập), sao lưu lỗi, màn Khôi phục dữ liệu, khôi phục ở màn Giới thiệu ([ADR-0032](docs/adr/0032-sao-luu-la-file-xuat-tu-dong-nhap-khong-hoi.md)). `tests/du-lieu.md`: 32 test case `TC-DL`. SRS mục 2.4 thêm dữ liệu hệ thống của máy: ngày của bản sao lưu tự động gần nhất, ngày đã báo lỗi sao lưu.

@@ -1,11 +1,12 @@
 # apps/
 
-Source code của Snow Rise: frontend React chạy trong webview (`src/`), backend Rust của Tauri (`src-tauri/`). Hiện mới có khung thư mục, chưa có code.
+Source code của Snow Rise: frontend React chạy trong webview (`src/`), logic nghiệp vụ Rust (`crates/core/`), vỏ Tauri (`src-tauri/`). Chưa có code; nền kỹ thuật đã chốt ở #84.
 
 | File | Chứa gì | Đọc khi |
 |---|---|---|
-| `ARCHITECTURE.md` | Cây thư mục, vai trò từng phần, ranh giới giữa frontend và Rust | Trước khi thêm file hoặc chọn chỗ đặt code |
-| `docs/adr/` | ADR: quyết định kiến trúc khó đảo ngược của app | Trước khi sửa khu vực đã có ADR; ghi một quyết định kiến trúc mới |
+| `ARCHITECTURE.md` | Nguyên tắc, cây thư mục, nhóm tính năng, ranh giới frontend và Rust, bảo mật, phần để lại cho milestone | Trước khi thêm file hoặc chọn chỗ đặt code |
+| `docs/database.md` | Schema SQLite: sơ đồ bảng và khoá ngoại, quy ước (tên, cột chung, FK, `CHECK`, JSON, xoá), xuất và nhập | Viết migration, truy vấn hay repository |
+| `docs/adr/` | ADR của app, gọi là "ADR app NNNN" để khỏi lẫn với ADR của dự án. 0001 workspace và crate `core`; 0002 MCP là binary của app với `--mcp`; 0003 rusqlite, PRAGMA; 0004 kiểu lưu; 0005 migration và nhập file cũ; 0006 kiểm DB; 0007 identifier và vị trí file; 0008 Rust là nguồn đúng, event `data-changed`; 0009 Hoàn tác ở Rust; 0010 khoá phân số; 0011 xoá không phải trạng thái | Trước khi sửa khu vực đã có ADR; ghi một quyết định kiến trúc mới |
 | `docs/ARCHITECH-COMPONENT.md` | Bản đồ component theo bốn tầng: nằm ở đâu, dựng từ gì, ai đang dùng | Sửa một component và cần biết ảnh hưởng tới đâu |
 
 Rule dựng component và design token nằm ở `design/` (xem `design/CLAUDE.md`). Quyết định của cả dự án nằm ở `docs/adr/` gốc repo.

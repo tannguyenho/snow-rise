@@ -2,7 +2,7 @@
 
 > **Every morning, a fresh start.**
 
-Cập nhật: 05/12/2026 · Trạng thái: bản nháp, chờ duyệt (#8)
+Cập nhật: 08/12/2026 · Trạng thái: bản nháp, chờ duyệt (#8)
 
 Tài liệu này mô tả Snow Rise 1.0 ở mức tổng quan: vấn đề, người dùng, mục tiêu, tính năng theo nhóm, kiến trúc thông tin, danh mục màn hình và phạm vi sau 1.0. Flow, checklist nghiệm thu và FR của từng nhóm nằm ở `features/<nhóm>.md`. Yêu cầu phi chức năng và mô hình dữ liệu nằm ở [`SRS.md`](SRS.md). Thuật ngữ theo [`context/GLOSSARY.md`](../../context/GLOSSARY.md).
 
@@ -75,7 +75,7 @@ Sunsama đã chiếm hình ảnh "calm productivity" và đã có planning, shut
 | 8 | Google Calendar | [`features/lich-google.md`](features/lich-google.md) | Bắt buộc | #11, #19 |
 | 9 | Windows | [`features/windows.md`](features/windows.md) | Bắt buộc, có phần nên có | #20 |
 | 10 | Thông báo | [`features/thong-bao.md`](features/thong-bao.md) | Bắt buộc | #21 |
-| 11 | Cài đặt và onboarding | [`features/cai-dat-va-onboarding.md`](features/cai-dat-va-onboarding.md) | Bắt buộc | #22 |
+| 11 | Cài đặt và onboarding | [`features/onboarding.md`](features/onboarding.md), [`features/cai-dat.md`](features/cai-dat.md) | Bắt buộc | #22 (onboarding), #74 (Cài đặt) |
 | 12 | Dữ liệu | [`features/du-lieu.md`](features/du-lieu.md) | Bắt buộc | #23 |
 
 Ngoài 12 nhóm còn [`mcp-local.md`](mcp-local.md): hợp đồng tool đầy đủ cho agent (tên, tham số, kết quả, lỗi, ví dụ), tên và mô tả tool viết bằng tiếng Anh (chưa viết, #24).
@@ -227,11 +227,19 @@ Flow chốt ở #17; flow chi tiết, FR và test case: [`features/tap-trung.md`
 - Không nhắc bù: lúc tới giờ mà app đã thoát hẳn hay máy ngủ thì bỏ. Mỗi cái một thông báo, không gộp.
 - **Cài đặt › Thông báo:** mỗi loại một công tắc, mặc định bật; Nhắc đầu ngày và cuối ngày chọn Lúc bắt đầu (kết thúc) giờ làm, Trước 15 phút, 30 phút, 1 giờ, mặc định Trước 15 phút; Nhắc cuối tuần chọn thứ và giờ, mặc định Chủ Nhật 20:00; Việc tới giờ và Sự kiện Google chọn Đúng giờ, Trước 5, 10, 15, 30 phút, 1 giờ, mặc định Trước 15 phút.
 
-**11. Cài đặt và onboarding** ([`features/cai-dat-va-onboarding.md`](features/cai-dat-va-onboarding.md))
+**11. Cài đặt và onboarding** ([`features/onboarding.md`](features/onboarding.md), [`features/cai-dat.md`](features/cai-dat.md))
 
-- Onboarding chạy ở lần mở app đầu tiên, có bước giới thiệu agent bỏ qua được; flow cần người dùng duyệt chi tiết (#22).
-- Màn cài đặt, lịch làm việc (kèm giờ làm từng ngày và giờ làm mặc định; onboarding có màn chọn giờ làm, #16), giao diện sáng/tối/theo hệ thống, mục Agent (dò và kết nối Claude Code, công tắc tắt mọi lịch chạy).
-- Mọi chuỗi chữ trên giao diện nằm trong file ngôn ngữ có `vi` và `en`. Bản 1.0 hiện tiếng Việt.
+- **Onboarding** ([ADR-0029](../adr/0029-onboarding-nam-man-ho-so-tao-khi-xong.md), #22) chạy ở lần mở app đầu tiên trên máy, trong cửa sổ app không có thanh điều hướng trái và thanh bên phải. Năm màn:
+  - **Splash:** logo bông tuyết chạy lặp, chữ "Snow Rise", một tip ngẫu nhiên. Splash có ở mọi lần khởi động có mở cửa sổ, chỉ kéo dài đúng lúc app tải.
+  - **Giới thiệu:** "Snow Rise xin chào!", một câu dẫn, ba card tính năng (thói quen lập kế hoạch mỗi ngày; tập trung mục tiêu và đánh giá hiệu quả; agent đồng hành), nút "Bắt đầu nào".
+  - **Giờ làm:** "Thời gian tập trung cho công việc?", thanh trượt hai đầu 00:00–24:00, bước 15 phút, chọn sẵn 08:00–18:00; lưu thành giờ làm mặc định. Ngày làm việc không hỏi, mặc định Thứ Hai–Thứ Sáu.
+  - **Lịch:** "Kết nối với lịch của bạn", luồng kết nối Google như #19, bỏ qua được.
+  - **Agent:** "Kết nối với agent của bạn", app tự dò Claude Code; đạt thì Xong, không đạt thì Kiểm tra lại hoặc Bỏ qua.
+  - Màn Giới thiệu tới Agent có chấm tiến trình; từ Giờ làm có "‹ Quay lại".
+  - Hồ sơ, hai channel "Công việc" và "Cá nhân" cùng cài đặt của hồ sơ chỉ được tạo khi bấm Xong hoặc Bỏ qua ở màn Agent. Đóng cửa sổ giữa chừng thì mở lại đúng màn đang làm; thoát hẳn thì lần sau làm lại từ đầu.
+  - Câu chữ của onboarding là bản tạm, câu chữ cuối chốt trên design.
+- **Cài đặt** (#74): khung chung, lịch làm việc (ngày làm việc, giờ làm từng ngày, giờ làm mặc định, #16), giao diện sáng/tối/theo hệ thống, mục Agent (dò Claude Code, công tắc tắt mọi lịch chạy).
+- Mọi chuỗi chữ trên giao diện nằm trong file ngôn ngữ có `vi` và `en` cùng bộ khoá; code chỉ gọi khoá, một script kiểm tra hai file khớp khoá. Bản 1.0 hiện tiếng Việt; file `en` chưa cần dịch chuẩn (#22).
 
 **12. Dữ liệu** ([`features/du-lieu.md`](features/du-lieu.md))
 
@@ -292,7 +300,7 @@ Flow chốt ở #17; flow chi tiết, FR và test case: [`features/tap-trung.md`
 
 | Điểm vào | Mở ra |
 |---|---|
-| Mở app lần đầu tiên | Onboarding, xong thì sang Hôm nay |
+| Mở app lần đầu tiên | Splash, rồi Onboarding. Xong thì sang Hôm nay; bấm Xong ở màn Agent khi dò đạt thì tab Agent mở ở một cuộc mới, có câu gợi ý chưa gửi (#22) |
 | Mở app bằng tay những lần sau (Start, shortcut, mở lần hai), hay bấm icon khay khi cửa sổ đang ẩn | Hôm nay. Bấm icon khay khi cửa sổ đang hiện thì chỉ đưa lên trước, giữ màn đang xem (#20) |
 | Windows khởi động, app tự chạy | Chỉ icon khay, không mở cửa sổ (#20) |
 | Bấm thông báo của agent (lượt xong hoặc cần trả lời) | Hôm nay, tab Agent mở đúng cuộc đó |
@@ -317,14 +325,15 @@ Dialog xác nhận, menu và toast không liệt kê ở đây; chúng nằm tro
 
 | Màn | Mục đích | Nội dung chính | Trạng thái | Vào / ra |
 |---|---|---|---|---|
-| Onboarding | Thiết lập lần đầu | Có bước giới thiệu agent, bỏ qua được; có một màn chọn giờ làm (giờ bắt đầu và kết thúc, #16). Còn lại chờ #22 | Chờ #22 | **Vào:** lần mở app đầu tiên. **Ra:** Hôm nay |
+| Splash | Che lúc app tải | Logo bông tuyết sáu mũi tên chạy lặp, chữ "Snow Rise", một tip ngẫu nhiên ở đáy (#22) | Một trạng thái; tip đổi mỗi lần | **Vào:** khởi động có mở cửa sổ (không có khi tự chạy cùng Windows). **Ra:** Onboarding nếu chưa có hồ sơ, không thì Hôm nay |
+| Onboarding | Giới thiệu app và thiết lập lần đầu | Năm màn Splash, Giới thiệu, Giờ làm, Lịch, Agent trong cửa sổ không có thanh trái và thanh bên; chấm tiến trình ở màn Giới thiệu tới Agent ([ADR-0029](../adr/0029-onboarding-nam-man-ho-so-tao-khi-xong.md), #22) | Giới thiệu (hover card); Giờ làm (đang kéo); Lịch: chưa kết nối, đang chờ trình duyệt, đã kết nối, thiếu quyền; Agent: đang dò, đạt, chưa cài, chưa đăng nhập, cần cập nhật | **Vào:** lần mở app đầu tiên, sau Splash. **Ra:** Hôm nay (Xong khi dò đạt: tab Agent ở cuộc mới có câu gợi ý) |
 | Hôm nay | Màn chính của ngày | Header `‹ Hôm nay ›` (xem ngày khác, bấm nhãn mở lịch chọn ngày) và bộ lọc channel; cột mục tiêu bên trái (icon trạng thái và tiêu đề; mục tiêu đã tới tuần bắt đầu, chưa hoàn thành hoặc hoàn thành hôm nay; nút "+ Mục tiêu"; bấm thì mở popup chi tiết, không check tại cột, #14; xem ngày D thì hiện mục tiêu bắt đầu không muộn hơn tuần chứa D, chưa hoàn thành hoặc hoàn thành vào hay sau ngày D, "+ Mục tiêu" ẩn ở ngày đã qua, #15); phần ngày: thứ và ngày, thanh tiến độ, thanh `+ Thêm việc` kèm tổng `Kế hoạch / Thực tế`, danh sách hôm nay hai nhóm chưa xong / đã xong (việc dở và việc tới hạn hiện ké ở đầu nhóm chưa xong, ADR-0015; gồm instance của hôm nay); dòng việc có ▶ / ⏸; thanh bên. Chi tiết: #15 | Có việc; danh sách trống (để trống, ẩn thanh tiến độ); có việc hiện ké; đang lọc channel (`#personal +2 ×`, #16); đang chạy timer (⏸ trên dòng việc); đang xem ngày đã qua (mọi việc có ngày dự định là ngày đó, kể cả lần bỏ lỡ; mờ một bậc, `+ Thêm việc` disable, "+ Mục tiêu" ẩn; thả việc vào thì việc thành Hoàn thành, ADR-0019); đang xem ngày tương lai; chưa có mục tiêu nào. Chi tiết từng trạng thái: [`features/hom-nay.md`](features/hom-nay.md) | **Vào:** mở app, thanh trái, sau onboarding, toast nhắc, thoát Tập trung; rời màn rồi quay lại thì về hôm nay. **Ra:** các mục của thanh trái, popup thêm việc, chi tiết việc, chi tiết mục tiêu; ▶ hoặc phím F mở Tập trung |
 | Bảng | Xếp việc trên nhiều ngày | Các cột ngày cuộn ngang liên tục, hôm nay ở cột đầu (ADR-0020); header `‹ Hôm nay ›` và bộ lọc channel; mỗi cột: thứ và ngày, thanh tiến độ, `+ Thêm việc` kèm `Kế hoạch / Thực tế`, nhóm chưa xong, nhóm đã xong; thanh bên (Lịch · Mục tiêu · Lưu trữ · Tìm kiếm · Agent). Chi tiết: #16 | Có việc; cột trống; đang lọc; cột hôm nay có việc hiện ké; cột ngày đã qua (mờ, `+ Thêm việc` disable, nhận thả để log); cột ngày tương lai; đang kéo tới mép (tự cuộn); cột hôm nay không ở đầu ("Quay lại hôm nay") | **Vào:** thanh trái, thoát Tập trung. **Ra:** các mục của thanh trái, popup việc |
 | Lịch | Xếp việc theo giờ | Kiểu xem Ngày, 5 ngày (Thứ Hai–Thứ Sáu), Tuần, Tháng; header theo kiểu xem, bộ lọc channel, chọn kiểu xem, menu `Hiện lịch`; trục 00:00–24:00, ngoài giờ làm tô nhạt, vạch bây giờ, lưới 5 phút; timebox đã đặt và timebox tạm (ADR-0018); sự kiện Google (cả ngày ở dải trên cùng, chỉ đọc, popover); Tháng: ô ngày là danh sách sự kiện rồi việc; thanh bên (Hôm nay · Mục tiêu · Lưu trữ · Tìm kiếm · Agent, không có tab Lịch). Chi tiết: #16 | Từng kiểu xem; chưa kết nối Google Calendar; đã kết nối; lỗi kết nối hoặc thiếu quyền (dòng báo đầu lịch kèm "Kết nối lại", GC-05); timebox chưa đồng bộ (nút ↻ trên khối, GC-13); khối chồng giờ; đang kéo hay co timebox; ngày đã qua; offline với ngày ngoài phạm vi bản sao (dòng báo cần mạng, GC-08); đang lọc | **Vào:** thanh trái, thoát Tập trung. **Ra:** các mục của thanh trái, popup việc |
 | Lưu trữ | Giữ và sắp việc chưa xếp ngày (Drift) | Sáu ngăn (Nháp, 1–2 tuần tới, Tháng tới, Quý tới, Năm tới, Một ngày nào đó) luôn hiện đủ, thu gọn được; nút "+ Thêm việc" ở đầu màn và nút + của từng ngăn; lọc channel và Priority; kéo đổi chỗ và đổi ngăn; thanh bên. Không có số đếm | Có việc; Drift trống; ngăn trống; đang lọc (nút bộ lọc thành `#personal +2 ×`, #16); lọc không ra việc nào. Chi tiết: #13 | **Vào:** thanh trái, Ctrl+5. **Ra:** các mục của thanh trái, popup thêm việc, chi tiết việc; kéo việc vào tab Hôm nay hoặc Lịch |
 | Tập trung | Làm một việc duy nhất | Trong cửa sổ app, thanh trái thu gọn (icon ở header mở lại), không có thanh bên. Hàng việc: ô xong, tiêu đề, Thực tế (dropdown, số nhảy giây khi đang chạy), Kế hoạch (dropdown), ▶ / ⏸, Nghỉ 5 phút; subtask (ô xong, tiêu đề, Thực tế, Kế hoạch, ▶ khi hover, kéo đổi chỗ, thêm tại chỗ); ghi chú sửa tại chỗ. Mép phải: lịch của hôm nay (timebox và việc, không đổi ngày) trượt ra khi rê chuột hoặc phím H. Chi tiết: [`features/tap-trung.md`](features/tap-trung.md) | Đang chạy timer; chưa chạy; đang hiện một việc trong khi timer của việc khác chạy; đang nghỉ; hết việc chưa xong (một dòng "🎉 Hoàn thành mọi công việc") | **Vào:** mục Tập trung trên thanh trái hoặc Ctrl+4 (có timer thì hiện việc đó, không thì việc chưa xong đầu tiên của hôm nay, chưa chạy); ▶ hoặc F trên dòng việc, ▶ trên subtask hay Bắt đầu trong Chi tiết việc (chạy timer); bấm widget nổi. **Ra:** Esc về màn trước, hiện lại như lúc rời; Ctrl+1/2/3/5; timer vẫn chạy |
 | Thùng rác | Khôi phục việc đã xoá | Việc ở trạng thái Đã xoá trong 30 ngày, mới xoá ở trên. Mỗi dòng: tiêu đề, channel, ngày xoá, "còn n ngày", nút Khôi phục. Không có xoá vĩnh viễn | Có việc; trống | **Vào:** cuối thanh trái. **Ra:** các mục của thanh trái; bấm một việc thì mở popup chi tiết việc chỉ đọc |
-| Cài đặt | Chỉnh app | Mục **Lịch** (#19): phần lịch làm việc (ngày làm việc, giờ làm từng ngày, giờ làm mặc định, #16) ở trên, phần kết nối Google ở dưới (chưa kết nối: nút "Kết nối Google Calendar"; đang chờ trình duyệt: "Đang chờ trình duyệt…" và Huỷ; đã kết nối: tên tài khoản, "Ngắt kết nối", "Đồng bộ ngay", danh sách lịch có ô chọn; lỗi kết nối: "Kết nối lại"; GC-02, GC-05, GC-06, GC-14); giao diện, Thông báo (sáu dòng chia hai nhóm: Nhắc đầu ngày, Nhắc cuối ngày, Nhắc cuối tuần · Việc tới giờ, Sự kiện Google, Agent; mỗi dòng một công tắc kèm ô chọn giờ, tắt thì ô disable mà giữ giá trị; không có "Tắt tất cả", #21), Channel (thêm, đổi tên, đổi màu từ bảng 12 màu, kéo sắp thứ tự, xoá kèm chọn channel nhận việc; chỉ còn một channel thì không xoá được; #15), Agent (dò và kết nối Claude Code, nút "Kiểm tra lại"), dữ liệu (xuất, nhập, sao lưu), Windows (tự khởi động, phím Thêm việc nhanh, phím bật/dừng timer; phím bị chiếm hay trùng thì dòng đỏ dưới ô, #20) | Chờ #22 | **Vào:** cuối thanh trái; mục "Quản lý channel" ở dropdown channel mở thẳng mục Channel; `Quản lý lịch…` hoặc `Kết nối Google Calendar…` ở dòng cuối menu `Hiện lịch` (header tab Lịch và màn Lịch) mở thẳng phần kết nối của mục Lịch (#15, #19). **Ra:** các mục của thanh trái |
+| Cài đặt | Chỉnh app | Mục **Lịch** (#19): phần lịch làm việc (ngày làm việc, giờ làm từng ngày, giờ làm mặc định, #16) ở trên, phần kết nối Google ở dưới (chưa kết nối: nút "Kết nối Google Calendar"; đang chờ trình duyệt: "Đang chờ trình duyệt…" và Huỷ; đã kết nối: tên tài khoản, "Ngắt kết nối", "Đồng bộ ngay", danh sách lịch có ô chọn; lỗi kết nối: "Kết nối lại"; GC-02, GC-05, GC-06, GC-14); giao diện, Thông báo (sáu dòng chia hai nhóm: Nhắc đầu ngày, Nhắc cuối ngày, Nhắc cuối tuần · Việc tới giờ, Sự kiện Google, Agent; mỗi dòng một công tắc kèm ô chọn giờ, tắt thì ô disable mà giữ giá trị; không có "Tắt tất cả", #21), Channel (thêm, đổi tên, đổi màu từ bảng 12 màu, kéo sắp thứ tự, xoá kèm chọn channel nhận việc; chỉ còn một channel thì không xoá được; #15), Agent (dò và kết nối Claude Code, nút "Kiểm tra lại"), dữ liệu (xuất, nhập, sao lưu), Windows (tự khởi động, phím Thêm việc nhanh, phím bật/dừng timer; phím bị chiếm hay trùng thì dòng đỏ dưới ô, #20) | Chờ #74 | **Vào:** cuối thanh trái; mục "Quản lý channel" ở dropdown channel mở thẳng mục Channel; `Quản lý lịch…` hoặc `Kết nối Google Calendar…` ở dòng cuối menu `Hiện lịch` (header tab Lịch và màn Lịch) mở thẳng phần kết nối của mục Lịch (#15, #19). **Ra:** các mục của thanh trái |
 
 ### 6.2 Tab thanh bên
 

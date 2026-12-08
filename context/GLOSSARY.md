@@ -190,6 +190,10 @@ Timebox gắn với một sự kiện có sẵn trên lịch ngoài (ví dụ cu
 Người dùng của Snow Rise trên một máy, chủ của toàn bộ dữ liệu trong app. Bản 1.0 mỗi máy có đúng một hồ sơ, chưa gắn với tài khoản nào (chốt 02/12/2026).
 _Avoid_: tài khoản, user, workspace (khi nói về bản 1.0)
 
+**Onboarding**:
+Chuỗi năm màn ở lần mở app đầu tiên trên máy, khi chưa có hồ sơ: Splash, Giới thiệu, Giờ làm, Lịch, Agent. Hồ sơ chỉ được tạo khi người dùng đi hết, bấm Xong hoặc Bỏ qua ở màn Agent; thoát hẳn giữa chừng thì lần sau làm lại (chốt 08/12/2026, #22, [ADR-0029](../docs/adr/0029-onboarding-nam-man-ho-so-tao-khi-xong.md)).
+_Avoid_: thiết lập lần đầu, hướng dẫn, wizard
+
 **Cài đặt của hồ sơ**:
 Lựa chọn đi theo người dùng và sẽ được đồng bộ khi có cloud, ví dụ timezone, lịch làm việc.
 _Avoid_: preferences, tuỳ chọn chung
@@ -203,6 +207,10 @@ _Avoid_: cài đặt local, cài đặt hệ thống
 **Thêm việc nhanh**:
 Cửa sổ riêng mở bằng phím tắt toàn cục hay menu khay, để ghi một việc vào Drift mà không mở cửa sổ app. Luôn hiện giữa màn hình; bấm ra ngoài thì đóng mà vẫn giữ nội dung đang viết cho lần mở sau (chốt 05/12/2026, #20).
 _Avoid_: quick capture, ô ghi nhanh
+
+**Splash**:
+Màn hiện khi app khởi động có mở cửa sổ, kéo dài đúng thời gian app tải: logo bông tuyết chạy lặp, chữ "Snow Rise" và một tip ngẫu nhiên. Tự chạy cùng Windows thì không có cửa sổ nên không có splash (chốt 08/12/2026, #22).
+_Avoid_: màn chờ, loading screen
 
 **Chạy nền**:
 Trạng thái cửa sổ app đã ẩn xuống khay mà app vẫn chạy: timer, bước trôi, lịch chạy và nhắc vẫn hoạt động. Đóng cửa sổ là chạy nền, không phải thoát (chốt 05/12/2026, #20).

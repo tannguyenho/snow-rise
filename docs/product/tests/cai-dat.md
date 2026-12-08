@@ -8,7 +8,7 @@ Bước nào kiểm một điểm suy ra của `cai-dat.md` mục 7 thì Ghi ch�
 
 **Mặc định riêng của file này** (khác khuôn mục 6): MAU-TRONG; "Đồng hồ: T3 08/12/2026 09:00"; app đang mở ở Hôm nay. Bản đang chạy là 1.0.2.
 
-**GitHub giả:** test case của mục Cập nhật dùng một GitHub Releases giả chạy trên máy, thay cho GitHub thật trong bản build test (điểm 24). GitHub giả trả danh sách release theo kịch bản ghi ở Tiền điều kiện, giả được mất mạng, trả chậm n giây, file tải hỏng hay sai chữ ký, và ghi lại mọi request nhận được.
+**GitHub giả:** test case của mục Cập nhật dùng một GitHub Releases giả chạy trên máy, thay cho GitHub thật trong bản build test (TEST-06, điểm 24). GitHub giả trả danh sách release theo kịch bản ghi ở Tiền điều kiện, giả được mất mạng, trả chậm n giây, file tải hỏng hay sai chữ ký, và ghi lại mọi request nhận được.
 
 ---
 
@@ -393,14 +393,14 @@ Bước nào kiểm một điểm suy ra của `cai-dat.md` mục 7 thì Ghi ch�
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | App đã thoát, chưa từng kiểm cập nhật. GitHub giả: mất mạng. Bản ổn định mới nhất trên GitHub giả khi có mạng: 1.0.3 |
-| Ghi chú | Bước 2: điểm 16. Bước 4: điểm A. Bước 5: điểm 7 |
+| Ghi chú | Bước 2: điểm 16. Bước 4: điểm A. Bước 5: điểm 7. GitHub giả theo TEST-06 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Mở app, mở Cài đặt › Cập nhật | Không có dòng báo lỗi, không có toast. Mục chỉ có "Snow Rise 1.0.2" và nút "Kiểm tra" |
 | 2 | Thoát hẳn, mở lại app (cùng ngày) | App thử kiểm lại: GitHub giả ghi thêm một lần thử |
 | 3 | GitHub giả có mạng lại. Bấm "Kiểm tra" | "Có bản 1.0.3" kèm "Cập nhật" |
-| 4 | GitHub giả mất mạng. Bấm "Kiểm tra" | "Đang kiểm…", rồi mục chỉ có "Snow Rise 1.0.2" và nút "Kiểm tra"; không có dòng báo lỗi |
+| 4 | GitHub giả mất mạng. Bấm "Kiểm tra" | "Đang kiểm…", rồi mục hiện lại "Có bản 1.0.3" kèm nút "Cập nhật"; không có dòng báo lỗi |
 | 5 | Thoát hẳn, mở lại app (cùng ngày, vẫn mất mạng), mở Cài đặt › Cập nhật | Không có lần thử mới: hôm nay đã có lần kiểm được ở bước 3. Mục hiện theo kết quả đã lưu: "Có bản 1.0.3" kèm "Cập nhật" |
 
 #### TC-CD-21 · Cập nhật: tải, thoát, cài, mở lại

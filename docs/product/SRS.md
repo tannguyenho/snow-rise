@@ -295,6 +295,7 @@ Cần để viết và chạy test theo [`tests/khuon.md`](tests/khuon.md) (#10)
 - **TEST-03** Đường dẫn tới lệnh `claude` thay được trong bản build test, để test dùng agent giả trả về kịch bản dựng sẵn thay cho Claude Code.
 - **TEST-04** Bản phát hành ghi vào log thời gian của các phép đo PERF-01 đến PERF-04 và PERF-08, tính từ lúc nhận thao tác tới khung hình đầu tiên hiện kết quả. Log chỉ có tên phép đo và số mili giây, không có nội dung việc (SAFE-04). Cách đo ở [`tests/chung.md`](tests/chung.md) (#29).
 - **TEST-05** Địa chỉ OAuth và Calendar API của Google thay được trong bản build test, để test dùng một Google giả chạy trên máy thay cho Google thật: giả được trang đồng ý, lỗi theo kịch bản (`invalid_grant`, 403, 404, 410, 5xx, 429), mất mạng và có mạng lại. Mô tả ở [`tests/lich-google.md`](tests/lich-google.md) (#65).
+- **TEST-06** Địa chỉ GitHub Releases mà app kiểm và tải bản mới thay được trong bản build test, để test dùng một GitHub giả chạy trên máy thay cho GitHub thật: giả được danh sách release (ổn định, pre-release, draft), trả chậm, mất mạng, file tải hỏng, chữ ký sai, và ghi lại mọi request nhận được. Mô tả ở [`tests/cai-dat.md`](tests/cai-dat.md) (#79).
 
 ## 6. Tích hợp Google Calendar
 

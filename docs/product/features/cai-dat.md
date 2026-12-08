@@ -2,7 +2,7 @@
 
 Cập nhật: 08/12/2026 · Trạng thái: bản nháp, chờ duyệt điểm suy ra (#79)
 
-Flow, checklist nghiệm thu và FR của màn Cài đặt: lối vào và khung, mười mục (Chung, Lịch, Channel, Thông báo, Agent, Windows, Tập trung, Dữ liệu, Thùng rác, Cập nhật), cập nhật app trong Cài đặt và đổi timezone. Nguồn là comment kết quả grilling ở #74, [ADR-0030](../../adr/0030-tu-cap-nhat-tu-github-releases.md) (tự cập nhật từ GitHub Releases), [ADR-0031](../../adr/0031-doi-timezone-hom-nay-khong-di-lui.md) (đổi timezone: hôm nay không đi lùi), cùng các dòng ghi chú 08/12/2026 ở cuối [ADR-0002](../../adr/0002-nhip-chay-bang-agent-claude-code-cua-nguoi-dung.md) (tab Agent luôn hiện), [ADR-0017](../../adr/0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md) và [ADR-0029](../../adr/0029-onboarding-nam-man-ho-so-tao-khi-xong.md) (một giờ làm cho mọi ngày, ngày làm việc cố định). Cài đặt và loại của nó (của hồ sơ, của máy) theo [SRS mục 2.4](../SRS.md#24-cài-đặt); timezone theo CLD-03; cập nhật theo UPD-03, PRIV-02. Mâu thuẫn với SRS thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md) mục **Ngày làm việc**, **Lịch làm việc**, **Nghỉ**, **Thùng rác**, **Cài đặt của hồ sơ**, **Cài đặt của máy**. Test case: [`tests/cai-dat.md`](../tests/cai-dat.md).
+Flow, checklist nghiệm thu và FR của màn Cài đặt: lối vào và khung, mười mục (Chung, Lịch, Channel, Thông báo, Agent, Windows, Tập trung, Dữ liệu, Thùng rác, Cập nhật), cập nhật app trong Cài đặt và đổi timezone. Nguồn là comment kết quả grilling ở #74, [ADR-0030](../../adr/0030-tu-cap-nhat-tu-github-releases.md) (tự cập nhật từ GitHub Releases), [ADR-0031](../../adr/0031-doi-timezone-hom-nay-khong-di-lui.md) (đổi timezone: hôm nay không đi lùi), cùng các dòng ghi chú 08/12/2026 ở cuối [ADR-0002](../../adr/0002-nhip-chay-bang-agent-claude-code-cua-nguoi-dung.md) (tab Agent luôn hiện), [ADR-0017](../../adr/0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md) và [ADR-0029](../../adr/0029-onboarding-nam-man-ho-so-tao-khi-xong.md) (một giờ làm cho mọi ngày, ngày làm việc cố định). Cài đặt và loại của nó (của hồ sơ, của máy) theo [SRS mục 2.4](../SRS.md#24-cài-đặt); timezone theo CLD-03; cập nhật theo UPD-03, PRIV-02, TEST-06. Mâu thuẫn với SRS thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md) mục **Ngày làm việc**, **Lịch làm việc**, **Nghỉ**, **Thùng rác**, **Cài đặt của hồ sơ**, **Cài đặt của máy**. Test case: [`tests/cai-dat.md`](../tests/cai-dat.md).
 
 Cả nhóm là **Bắt buộc**.
 
@@ -98,7 +98,7 @@ Màn Cài đặt nằm trong vùng chính. Thanh điều hướng trái vẫn hi
 │ Có bản 1.0.3                                     [ Cập nhật ]  │  có bản mới
 │ Đã là bản mới nhất                                             │  đã mới nhất
 │ Đang tải bản 1.0.3   ████████░░░░ 64%                          │  đang tải
-│                                                                │  offline: không dòng nào
+│                                                                │  offline (chưa từng kiểm được): không dòng nào
 ```
 
 ## 3. Flow
@@ -241,7 +241,7 @@ Nguồn: #74, ADR-0030, UPD-03, PRIV-02.
 | Có bản mới | "Có bản <số phiên bản>" | "Cập nhật" |
 | Đã là bản mới nhất | "Đã là bản mới nhất" | |
 | Đang tải | "Đang tải bản <số phiên bản>" kèm thanh tiến độ và phần trăm | "Kiểm tra" disable |
-| Offline | Không có dòng nào: chỉ số phiên bản và nút "Kiểm tra" | |
+| Offline: chưa từng kiểm được | Không có dòng nào: chỉ số phiên bản và nút "Kiểm tra" | |
 
 **Kiểm:**
 
@@ -250,7 +250,7 @@ Nguồn: #74, ADR-0030, UPD-03, PRIV-02.
 3. Chỉ tính bản ổn định: bỏ qua pre-release và draft. Bản ổn định mới nhất có số phiên bản lớn hơn bản đang chạy thì là có bản mới.
 4. Không có chấm báo trên ⚙, không có toast, không có thông báo Windows. Người dùng chỉ thấy có bản mới khi mở mục Cập nhật.
 5. Request tới GitHub không kèm dữ liệu nào của người dùng. Không có công tắc tắt kiểm tra (PRIV-02).
-6. Lần kiểm không tới được GitHub (offline, lỗi mạng, lỗi của GitHub) thì mục ở trạng thái offline, không báo lỗi, kể cả khi trước đó đang "Có bản …" (điểm A). Lần kiểm hỏng không tính là đã kiểm trong ngày: lần mở app kế tiếp trong ngày kiểm lại (điểm 16).
+6. Lần kiểm không tới được GitHub (offline, lỗi mạng, lỗi của GitHub) thì không báo lỗi; mục hiện lại kết quả của lần kiểm được gần nhất, nên đang "Có bản …" thì nút "Cập nhật" vẫn còn. Chưa từng kiểm được thì ở trạng thái offline (điểm A). Lần kiểm hỏng không tính là đã kiểm trong ngày: lần mở app kế tiếp trong ngày kiểm lại (điểm 16).
 7. App lưu thời điểm và kết quả (bản ổn định mới nhất đã thấy) của lần kiểm được gần nhất, là dữ liệu hệ thống của máy, không hiện ở giao diện, không vào file xuất. Mở app mà không kiểm (hôm đó đã kiểm được) thì mục hiện theo kết quả đã lưu (SRS mục 2.4, điểm 7).
 
 **Cập nhật:**
@@ -391,7 +391,7 @@ Truy về: NT-CD-07
 
 ### Mục Cập nhật
 
-**FR-CD-20** Mục Cập nhật hiện số phiên bản app đang chạy, nút "Kiểm tra" và một dòng trạng thái: đang kiểm ("Đang kiểm…", "Kiểm tra" disable); có bản mới ("Có bản <số phiên bản>" kèm nút "Cập nhật"); đã là bản mới nhất ("Đã là bản mới nhất"); đang tải ("Đang tải bản <số phiên bản>", thanh tiến độ và phần trăm, "Kiểm tra" disable); offline (không có dòng nào, chỉ số phiên bản) (ADR-0030, #74).
+**FR-CD-20** Mục Cập nhật hiện số phiên bản app đang chạy, nút "Kiểm tra" và một dòng trạng thái: đang kiểm ("Đang kiểm…", "Kiểm tra" disable); có bản mới ("Có bản <số phiên bản>" kèm nút "Cập nhật"); đã là bản mới nhất ("Đã là bản mới nhất"); đang tải ("Đang tải bản <số phiên bản>", thanh tiến độ và phần trăm, "Kiểm tra" disable); offline khi chưa từng kiểm được (không có dòng nào, chỉ số phiên bản) (ADR-0030, #74, #79).
 Truy về: NT-CD-08
 
 **FR-CD-21** Lần đầu app khởi động trong một ngày (bằng tay hay tự chạy cùng Windows; mở lại cửa sổ đang ẩn không tính), app tự kiểm GitHub Releases của repo `tannguyenho/snow-rise`. Bấm "Kiểm tra" thì kiểm lúc nào cũng được. Chỉ tính bản ổn định, bỏ qua pre-release và draft; bản ổn định mới nhất có số phiên bản lớn hơn bản đang chạy thì là có bản mới. Không có chấm báo trên ⚙, không có toast, không có thông báo Windows (UPD-03, ADR-0030, #74).
@@ -400,7 +400,7 @@ Truy về: NT-CD-08
 **FR-CD-22** Request kiểm cập nhật không kèm dữ liệu nào của người dùng; không có công tắc tắt kiểm tra (PRIV-02, #74).
 Truy về: NT-CD-08
 
-**FR-CD-23** Lần kiểm không tới được GitHub thì mục ở trạng thái offline (chỉ số phiên bản và nút "Kiểm tra"), không báo lỗi. Lần kiểm hỏng không tính là đã kiểm trong ngày. App lưu thời điểm và bản ổn định mới nhất của lần kiểm được gần nhất như dữ liệu hệ thống của máy, không hiện ở giao diện, không vào file xuất; mở app mà không kiểm thì mục hiện theo kết quả đã lưu (SRS mục 2.4, #74).
+**FR-CD-23** Lần kiểm không tới được GitHub thì không báo lỗi: mục hiện lại kết quả của lần kiểm được gần nhất, nên đang có bản mới thì nút "Cập nhật" vẫn còn; chưa từng kiểm được thì ở trạng thái offline (chỉ số phiên bản và nút "Kiểm tra"). Lần kiểm hỏng không tính là đã kiểm trong ngày. App lưu thời điểm và bản ổn định mới nhất của lần kiểm được gần nhất như dữ liệu hệ thống của máy, không hiện ở giao diện, không vào file xuất; mở app mà không kiểm thì mục hiện theo kết quả đã lưu (SRS mục 2.4, #74, #79).
 Truy về: NT-CD-08
 
 **FR-CD-24** Bấm "Cập nhật" thì app tải bản mới trong lúc vẫn chạy bình thường, mục hiện tiến độ; rời Cài đặt hay đóng cửa sổ xuống khay không dừng lượt tải. App chỉ cài bản có chữ ký updater khớp khoá công khai nằm trong app (UPD-03, ADR-0030, #74).
@@ -451,11 +451,11 @@ Truy về: NT-CD-10
 
 ## 7. Điểm suy ra khi viết
 
-Chờ người dùng duyệt ở #79. Mỗi điểm ghi câu đề xuất in đậm và FR chứa nó.
+Chờ người dùng duyệt ở #79. Mỗi điểm ghi câu đề xuất in đậm và FR chứa nó. Điểm A, 15, 24, 25, 29 đã chốt 08/12/2026 ở #79.
 
-### Khác câu nguồn, cần quyết
+### Khác câu nguồn
 
-A. **Lần kiểm không tới được GitHub thì mục về trạng thái offline, kể cả khi trước đó đang "Có bản …"**: viết theo đúng câu "offline (chỉ số phiên bản)" của #74. Hệ quả: mạng chập chờn lúc bấm "Kiểm tra" làm mất nút "Cập nhật" tới lần kiểm được sau. Phương án khác: giữ kết quả của lần kiểm được gần nhất, chỉ về offline khi chưa từng kiểm được (FR-CD-23).
+A. **Lần kiểm không tới được GitHub thì mục hiện lại kết quả của lần kiểm được gần nhất, nên nút "Cập nhật" vẫn còn; chỉ về offline khi chưa từng kiểm được.** Sửa câu "offline (chỉ số phiên bản)" của #74, để mạng chập chờn không làm mất nút "Cập nhật". Người dùng chốt ở #79 (FR-CD-20, 23).
 
 ### Từ comment kết quả của #74
 
@@ -478,7 +478,7 @@ Tám điểm suy ra ở cuối comment kết quả #74:
 12. **Bật Ẩn việc đã xong mà mọi việc đã xong thì vùng danh sách trống, thanh tiến độ vẫn hiện, đầy**: trạng thái "danh sách trống" (ẩn thanh tiến độ) chỉ dành cho ngày không có việc nào (FR-CD-09).
 13. **Mục Lịch dùng số lớn, thanh trượt và thang đo của màn Chọn giờ làm việc, không có câu hỏi tiêu đề và card Thời gian lập kế hoạch mỗi ngày**: giờ lập kế hoạch đã có chỗ ở mục Thông báo (FR-TB-33) (FR-CD-11).
 14. **Mỗi lần nhấn ←/→ trên thanh trượt là một lần lưu**, như thả tay (FR-CD-12).
-15. **"Lần đầu mở app trong ngày" là lần đầu tiến trình khởi động trong ngày**, kể cả khi Windows tự chạy app; mở lại cửa sổ từ khay không tính, như "mở app" ở FR-AG-01. Hệ quả: app chạy liền nhiều ngày thì chỉ kiểm khi người dùng bấm "Kiểm tra"; app tự chạy cùng Windows lúc chưa có mạng thì lần kiểm hỏng, phải đợi lần khởi động sau. Đề xuất giữ như vậy, theo đúng ADR-0030; phương án khác là kiểm thêm khi sang ngày mới lúc app đang chạy (FR-CD-21).
+15. **"Lần đầu mở app trong ngày" là lần đầu tiến trình khởi động trong ngày**, kể cả khi Windows tự chạy app; mở lại cửa sổ từ khay không tính, như "mở app" ở FR-AG-01. Hệ quả: app chạy liền nhiều ngày thì chỉ kiểm khi người dùng bấm "Kiểm tra"; app tự chạy cùng Windows lúc chưa có mạng thì lần kiểm hỏng, phải đợi lần khởi động sau. Giữ như vậy, theo đúng ADR-0030: cập nhật không bắt buộc. Người dùng chốt ở #79 (FR-CD-21).
 16. **Lần kiểm hỏng không tính là đã kiểm trong ngày**: lần mở app kế tiếp trong ngày kiểm lại (FR-CD-23).
 17. **Lượt tải chạy tiếp khi rời Cài đặt hay đóng cửa sổ xuống khay**, vì ADR-0030 nói app tải "trong lúc vẫn chạy bình thường" (FR-CD-24).
 18. **Cài hỏng thì installer mở lại bản cũ**: app đã thoát lúc cài, nên "chạy tiếp ở bản cũ" của ADR-0030 nghĩa là bản cũ được mở lại như mở bằng tay (FR-CD-26).
@@ -487,9 +487,9 @@ Tám điểm suy ra ở cuối comment kết quả #74:
 21. **Khối hướng dẫn kết nối ở tab Agent là cùng khối với mục Agent** (lý do, "Cách cài", "Kiểm tra lại"), và chiếm cả tab: không có header (+, ☰) và ô chat, vì không có agent thì không gửi được gì (FR-AG-02).
 22. **Tab hiện khung trò chuyện hay khối hướng dẫn theo lần dò gần nhất** trong các dịp của FR-AG-01. Lần dò trước mỗi lần gửi khi mất đăng nhập (FR-AG-03) không đổi tab sang khối hướng dẫn: cuộc vẫn hiện dòng lỗi kèm hướng dẫn đăng nhập lại như trước (FR-AG-02, 03).
 23. **Lịch chạy không chạy khi lần dò gần nhất chưa đạt**, thay "tab Agent đang ẩn" của FR-AG-49, theo cùng cách đổi đường lui của FR-TB-17 ở #74 (FR-AG-49).
-24. **Bản build test thay được địa chỉ GitHub Releases bằng một GitHub giả chạy trên máy**, như TEST-05 cho Google, để test được các trạng thái của mục Cập nhật, mất mạng, file hỏng, chữ ký sai mà không phát hành bản thật. Bản phát hành không có cửa này. Nếu duyệt thì thêm một dòng TEST vào SRS mục 5.6 ([`tests/cai-dat.md`](../tests/cai-dat.md), FR-CD-20 đến 26).
-25. **Lời nhắc chạy lần đầu đồng hồ chạm giờ của nó trong ngày đang giữ; giờ đó lặp lại trong cùng ngày (ngày dài hơn 24 giờ) thì không chạy nữa.** CLD-09 chỉ nói mỗi lời nhắc một lần; phương án khác là chạy ở lần chạm cuối, gần cuối ngày đang giữ hơn (FR-CD-31).
+24. **Bản build test thay được địa chỉ GitHub Releases bằng một GitHub giả chạy trên máy**, như TEST-05 cho Google, để test được các trạng thái của mục Cập nhật, mất mạng, file hỏng, chữ ký sai mà không phát hành bản thật. Bản phát hành không có cửa này. Người dùng chốt ở #79: thêm TEST-06 vào SRS mục 5.6 ([`tests/cai-dat.md`](../tests/cai-dat.md), FR-CD-20 đến 26).
+25. **Lời nhắc chạy lần đầu đồng hồ chạm giờ của nó trong ngày đang giữ; giờ đó lặp lại trong cùng ngày (ngày dài hơn 24 giờ) thì không chạy nữa.** CLD-09 chỉ nói mỗi lời nhắc một lần. Người dùng chốt theo đề xuất ở #79 (FR-CD-31).
 26. **Ngày đang giữ được lưu**, nên thoát hẳn app hay tắt máy trong lúc ngày đang giữ lớn hơn ngày lịch thì mở lại vẫn giữ, không lùi (FR-CD-30).
 27. **App tự mở lại sau khi cập nhật thì mở ở màn mở app**, như mở bằng tay, vì người dùng chủ động bấm "Cập nhật" (FR-CD-08, 25).
 28. **Vào Cài đặt từ cửa sổ Thêm việc nhanh thì lùi không làm gì**, như vào bằng ⚙, vì FR-VIEC-61 không có đường quay lại cửa sổ nhanh (FR-CD-05).
-29. **App giữ installer của bản đang chạy và bản ngay trước**: installer bản đang chạy là bản "ngay trước" của lần cập nhật kế tiếp, nên phải giữ từ lúc cài (FR-CD-27).
+29. **App giữ installer của bản đang chạy và bản ngay trước**: installer bản đang chạy là bản "ngay trước" của lần cập nhật kế tiếp, nên phải giữ từ lúc cài. Người dùng chốt ở #79 (FR-CD-27).

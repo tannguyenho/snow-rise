@@ -2,6 +2,12 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-08 · Flow nhóm Dữ liệu (#23)
+
+- Bản sao lưu là file xuất JSON do app tự làm; khôi phục là nhập, thay thế toàn bộ. Bật sẵn, không có công tắc; thư mục mặc định `Documents\Snow Rise\Sao lưu`; mỗi ngày lịch tối đa một bản; giữ 7 bản mới nhất. Nhập không hỏi xác nhận, app tự sao lưu ngay trước đó ([ADR-0032](docs/adr/0032-sao-luu-la-file-xuat-tu-dong-nhap-khong-hoi.md)).
+- Nội dung mục Cài đặt › Dữ liệu; màn mới Khôi phục dữ liệu khi DB hỏng (SAFE-02); link "Khôi phục từ bản sao lưu" ở màn Giới thiệu của onboarding (ghi chú ADR-0029); thông báo khi sao lưu lỗi. File xuất gồm cả cuộc trò chuyện với agent.
+- Glossary: thêm mục Dữ liệu với **Bản sao lưu**, **Khôi phục**; "khôi phục" không còn chỉ dành cho thùng rác. PRD nhóm 12, điểm vào app, danh mục màn hình; SRS mục 2.4, CLD-05, CLD-13, SAFE-02, mục 5.4. `cum-da-bo.md` thêm hai cụm.
+
 ## 2026-12-08 · check-docs bắt cách viết cũ; bước duyệt trong quy trình nhóm
 
 - `docs/agents/cum-da-bo.md`: cách viết cũ của hành vi đã đổi hay bỏ, dạng regex; `check-docs.py` thêm luật `cum-da-bo` báo chỗ còn sót. Thay danh sách file cần quét viết tay ở ticket. Chạy trên `main` trước #79, luật báo 65 chỗ, gồm mọi lỗi cụm cũ mà review #79 tìm ra.

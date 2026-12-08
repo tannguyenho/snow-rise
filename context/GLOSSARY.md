@@ -62,7 +62,7 @@ _Avoid_: việc con, checklist
 
 **Hoàn tác**:
 Đảo ngược một thao tác gần đây của người dùng, bằng nút trên toast hoặc Ctrl+Z. Chỉ giữ trong lúc app đang chạy. Thay đổi của agent hoàn tác ở khối **Đã thay đổi**, không theo luật này (chốt 05/12/2026, #18); thay đổi do hệ thống (trôi vào Drift, thay đổi từ Google) không hoàn tác được, và thao tác mà sau đó việc đã bị hệ thống, Google hay agent đổi thì cũng không hoàn tác được (chốt 03/12/2026, #12).
-_Avoid_: undo (trong văn bản nghiệp vụ), khôi phục (khôi phục chỉ dùng cho thùng rác)
+_Avoid_: undo (trong văn bản nghiệp vụ), khôi phục (khôi phục là lấy lại cái đã mất: việc từ thùng rác, dữ liệu từ bản sao lưu)
 
 **Priority**:
 Mức ưu tiên của việc: Gấp, Cao, Trung bình hoặc Thấp. Mọi việc luôn có đúng một mức; việc mới có mức Trung bình, kể cả việc ghi nhanh, việc agent tạo và instance (chốt 03/12/2026, #12, thay quyết định "việc có thể chưa có mức" ngày 21/11/2026). Thuật ngữ "Priority" giữ tiếng Anh; tên bốn mức dùng tiếng Việt trên giao diện, trong code là `urgent`, `high`, `normal`, `low` (tên mức tiếng Việt chốt 20/11/2026, thay quyết định O-16 ngày 10/11/2026; `high` thay `priority` chốt 21/11/2026).
@@ -201,6 +201,16 @@ _Avoid_: preferences, tuỳ chọn chung
 **Cài đặt của máy**:
 Lựa chọn chỉ thuộc một thiết bị và không bao giờ đồng bộ, ví dụ phím tắt toàn cục, tự khởi động, vị trí cửa sổ và widget.
 _Avoid_: cài đặt local, cài đặt hệ thống
+
+## Dữ liệu
+
+**Bản sao lưu**:
+Bản chụp toàn bộ dữ liệu của hồ sơ mà app tự ghi mỗi ngày vào thư mục sao lưu, để lấy lại khi đổi máy, khi DB hỏng, hay khi dữ liệu bị sửa sai và vài ngày sau mới phát hiện. Cùng định dạng với file xuất; khôi phục một bản sao lưu là nhập nó, thay thế toàn bộ. Bật sẵn từ lần mở app đầu tiên với một thư mục mặc định; người dùng chỉ thấy nó khi có lỗi. Mỗi ngày lịch tối đa một bản tự động, không làm bù ngày không mở app; app cũng sao lưu ngay trước mỗi lần nhập. Giữ 7 bản mới nhất, không tính theo ngày lịch, nên mất tối đa khoảng một ngày và quay về được một tuần (chốt 08/12/2026, #23).
+_Avoid_: backup (trong văn bản nghiệp vụ), snapshot, bản sao trước migration (bản sao đó là việc nội bộ của app, CLD-12)
+
+**Khôi phục**:
+Lấy lại cái đã mất: một việc từ thùng rác về đúng trạng thái trước khi xoá, hoặc toàn bộ dữ liệu của hồ sơ từ một bản sao lưu. Khác Hoàn tác, vốn đảo một thao tác vừa làm (chốt 08/12/2026, #23, thay "khôi phục chỉ dùng cho thùng rác").
+_Avoid_: restore, rollback, Hoàn tác
 
 ## Chạy trên Windows
 

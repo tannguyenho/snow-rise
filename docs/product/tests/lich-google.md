@@ -1,6 +1,6 @@
 # Test case nhóm Google Calendar
 
-Cập nhật: 05/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#65)
+Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#65), sửa ghi chú TC-GC-35 theo #23 (#83)
 
 Test case cho [`features/lich-google.md`](../features/lich-google.md) và cho GC-01 đến GC-17 của [SRS mục 6](../SRS.md#6-tích-hợp-google-calendar), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Nguồn quyết định: #11, #19, [ADR-0003](../../adr/0003-ket-noi-google-calendar-tren-may-lich-rieng.md), [ADR-0027](../../adr/0027-vong-doi-lich-snow-rise.md).
 
@@ -694,7 +694,7 @@ Ghi chú: bước 9 theo điểm 7 và FR-BL-24. Bước 8: timebox đã qua gi�
 | Cách chạy | Tích hợp |
 | Tiền điều kiện | Đang dùng lịch Snow Rise SR2 trên `tk-a`. `tk-a` còn lịch SR1 (cũ) |
 | Dữ liệu | File nhập: ID lịch Snow Rise là SR1; lịch được chọn `tk-a@example.com` và "Dự án X" (`tk-a` không có lịch này); việc A xếp T4 09/12, timebox 10:00–11:00 mang ID sự kiện E1 (E1 không còn trên SR1); việc B xếp 09/12, timebox 14:00–15:00 mang ID sự kiện E2 (còn trên SR1). SR1 có thêm sự kiện E3 không khớp timebox nào |
-| Ghi chú | Flow nhập (chọn file, thay thế toàn bộ) ở #23 |
+| Ghi chú | Flow nhập (chọn file, thay thế toàn bộ) ở [`du-lieu.md`](../features/du-lieu.md) mục 3.6, test case TC-DL-15 đến 17 ([`du-lieu.md`](du-lieu.md)) |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|

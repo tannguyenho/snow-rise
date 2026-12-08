@@ -25,3 +25,5 @@ Sao lưu phục vụ ba tình huống: đổi máy hay cài lại Windows; DB h�
 - Agent không có tool xuất, nhập hay khôi phục.
 
 Chốt 08/12/2026 (nguồn: issue #23, vòng 1–3).
+
+Ghi chú 08/12/2026: duyệt điểm suy ra ở #83. Thông báo sao lưu lỗi theo luật thông báo chung: cửa sổ app có focus thì là toast 6 giây, không phải thông báo Windows. Ngay khi app có hồ sơ (xong onboarding hay khôi phục) mà hôm nay chưa có bản tự động thì app sao lưu ngay, nên ngày đầu đã có một bản. Chi tiết: [`features/du-lieu.md`](../product/features/du-lieu.md).

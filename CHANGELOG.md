@@ -9,6 +9,15 @@ Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi c
 - Rule chung ở `CLAUDE.md`: tên màn nói mục đích của màn.
 - Quét theo #22: `agent.md` FR-AG-01 dò thêm ở màn Agent của onboarding, FR-AG-10 trỏ câu gợi ý sau Xong sang FR-OB-21; `lich-google.md` FR-GC-06 hoãn phần của hồ sơ khi kết nối trong onboarding; `windows.md` FR-WIN-02, 09, 24 mở lại đúng màn onboarding đang làm; `bang-va-lich.md`, `thong-bao.md` (FR-TB-38) trỏ sang FR-OB; SRS mục 2.4 thêm lần dò ở onboarding. `tests/xuyen-nhom.md` TC-XN-01, 02, 16 theo năm màn và hồ sơ tạo khi xong; các "chờ #22" về timezone, trợ năng thành "chờ #74". `docs/CLAUDE.md` thêm hai file.
 
+## 2026-12-08 · Flow màn Cài đặt (#74)
+
+- Cài đặt hiếm khi mở: icon ⚙ không chữ cuối thanh trái, luôn mở mục Chung; Thùng rác rời thanh trái, thành một mục của Cài đặt. Mười mục: Chung, Lịch, Channel, Thông báo, Agent, Windows, Tập trung (thay Widget), Dữ liệu (#23), Thùng rác, Cập nhật. Mọi thay đổi tự lưu.
+- Cài đặt mới: Màn mở app, Ẩn việc đã xong ở Hôm nay (mục Chung); Vào màn Tập trung khi bấm ▶, Thời lượng nghỉ 5–30 phút (mục Tập trung).
+- Lịch làm việc 1.0: Thứ Hai–Thứ Sáu cố định, một giờ làm cho mọi ngày; giờ riêng từng ngày để sau 1.0 (ghi chú ADR-0017, ADR-0029).
+- Cập nhật trong app từ GitHub Releases: tự kiểm mỗi ngày, tải xong thì thoát, cài, tự mở lại ([ADR-0030](docs/adr/0030-tu-cap-nhat-tu-github-releases.md)). Đổi timezone: hôm nay không đi lùi, sang ngày lúc 00:00 theo timezone mới ([ADR-0031](docs/adr/0031-doi-timezone-hom-nay-khong-di-lui.md)).
+- Tab Agent luôn hiện; chưa kết nối thì hiện khối hướng dẫn kết nối (ghi chú ADR-0002). Bỏ hai điểm trợ năng đang chờ (Esc trả focus, Narrator đọc trạng thái).
+- PRD nhóm 1, 6, 7, 11, thanh trái, điểm vào, danh mục màn hình, Sau 1.0 (các cài đặt tham khảo chưa làm); SRS mục 2.4, CLD-03, PRIV-02, UPD-03. Glossary: **Ngày làm việc** (đổi timezone), **Lịch làm việc**, **Nghỉ**.
+
 ## 2026-12-08 · Flow onboarding (#22)
 
 - Onboarding năm màn: Splash, Giới thiệu (ba card tính năng), Giờ làm (thanh trượt, chọn sẵn 08:00–18:00), Lịch (kết nối Google, bỏ qua được), Agent (tự dò Claude Code, bỏ qua được); cửa sổ không có thanh trái và thanh bên. Ngày làm việc không hỏi, mặc định Thứ Hai–Thứ Sáu ([ADR-0029](docs/adr/0029-onboarding-nam-man-ho-so-tao-khi-xong.md)).

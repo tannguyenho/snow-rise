@@ -142,7 +142,7 @@ Ghi chú: bước 3 bắt rò rỉ bộ nhớ khi app chạy nền lâu.
 |---|---|---|
 | 1 | Làm lại toàn bộ TC-XN-04 chỉ bằng bàn phím. Thao tác kéo thì thay bằng cách tương đương có trên bàn phím (ví dụ đổi ngày bằng chip Ngày) | Mọi bước làm được. Kết quả như TC-XN-04 |
 | 2 | Trong suốt bước 1, quan sát ô đang được chọn | Luôn thấy rõ ô đang được chọn, kể cả trong popup, thanh bên, menu |
-| 3 | Mở một popup rồi đóng bằng Esc | Popup đóng, ô được chọn quay về chỗ đã mở popup (đề xuất, chờ #74) |
+| 3 | Mở một popup rồi đóng bằng Esc | Popup đóng, ô được chọn quay về chỗ đã mở popup (đề xuất, chờ #79) |
 | 4 | Dùng Tab đi qua màn Hôm nay, thanh bên, popup Thêm việc | Không có chỗ nào giữ ô được chọn lại mà không thoát ra được bằng bàn phím |
 
 Ghi chú: Thủ công vì "thấy rõ" cần mắt người. Phím tắt trong app là Nên có của nhóm Việc, không bắt buộc cho test này.
@@ -224,7 +224,7 @@ Ghi chú: công cụ quét tự động không đo được chữ trên nền tr
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Dùng Tab đi qua thanh trái, màn Hôm nay, popup Thêm việc | Narrator đọc tên và vai trò của từng thành phần. Không có nút nào chỉ đọc là "nút" |
-| 2 | Xong một việc | Narrator đọc được trạng thái mới của việc (đề xuất, chờ #74) |
+| 2 | Xong một việc | Narrator đọc được trạng thái mới của việc (đề xuất, chờ #79) |
 
 Ghi chú: chỉ kiểm sơ bộ. Bản 1.0 chưa kiểm trọn flow với Narrator (A11Y-05).
 

@@ -31,3 +31,5 @@ Người dùng muốn onboarding giúp người mới hiểu nhanh app làm gì,
 Chốt 08/12/2026 (nguồn: issue #22, vòng 2–4; prototype ở nhánh `prototype/onboarding`).
 
 Ghi chú 08/12/2026: duyệt điểm suy ra ở #76. Bốn màn sau Splash đổi tên theo mục đích: Giới thiệu, Chọn giờ làm việc, Kết nối lịch, Kết nối agent. Bước không bắt buộc đi tiếp bằng "Tiếp tục", không có nút "Bỏ qua": hồ sơ được tạo khi bấm Xong hoặc Tiếp tục ở màn Kết nối agent. Channel "Công việc" màu cam, "Cá nhân" màu xám. Tip của Splash nằm trong một bảng ở DB. Chi tiết: [`features/onboarding.md`](../product/features/onboarding.md).
+
+Ghi chú 08/12/2026: ngày làm việc cố định Thứ Hai–Thứ Sáu ở bản 1.0, không sửa ở Cài đặt; giờ làm là một khoảng cho mọi ngày, chỉnh ở Cài đặt › Lịch ([ADR-0017](0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md), #74). Bấm Tiếp tục ở màn Kết nối agent khi dò chưa đạt thì tab Agent vẫn hiện, với khối hướng dẫn kết nối (ghi chú ở [ADR-0002](0002-nhip-chay-bang-agent-claude-code-cua-nguoi-dung.md)).

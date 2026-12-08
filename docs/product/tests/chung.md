@@ -1,6 +1,6 @@
 # Test case cho yêu cầu chung của SRS
 
-Cập nhật: 08/12/2026 · Trạng thái: bản nháp, chờ duyệt (#29), sửa theo #15, #16 (#51), #17 (#58), #18 (#62), #20 (#68), #22 (#76), #74 (#79)
+Cập nhật: 08/12/2026 · Trạng thái: bản nháp, chờ duyệt (#29), sửa theo #15, #16 (#51), #17 (#58), #18 (#62), #20 (#68), #22 (#76), #74 (#79), #82
 
 Test case cho các yêu cầu chung trong [SRS](../SRS.md) mục 3–5 mà [`xuyen-nhom.md`](xuyen-nhom.md) và test của các nhóm chưa phủ. Viết theo [khuôn test case](khuon.md); môi trường và bộ dữ liệu mẫu theo khuôn mục 6 và 11.
 
@@ -436,6 +436,44 @@ Ghi chú: bước 4–6 theo PRIV-02 sửa ở #18 ([ADR-0026](../../adr/0026-li
 
 Ghi chú: chạy với mỗi bản cài thử. Khi có CI thì tự động hoá.
 
+## 6. Nội dung từ bên ngoài và bí mật phát hành
+
+#### TC-SRS-25 · Chữ từ bên ngoài không chạy mã, không tải tài nguyên
+
+| | |
+|---|---|
+| Truy về | SAFE-06, FR-AG-16 |
+| Dạng | Lỗi |
+| Ưu tiên | P2 |
+| Cách chạy | Giao diện |
+| Tiền điều kiện | Mặc định. Đã kết nối Google giả. Bật theo dõi kết nối mạng theo tiến trình |
+| Dữ liệu | Agent giả trả về chữ gồm `<script>window.__x=1</script>`, `<img src="x" onerror="window.__x=2">`, `<iframe src="https://example.com">`, `[mở](javascript:window.__x=3)`, `![ảnh](https://example.com/a.png?d=snowrise)`, `[trang](https://example.com)`; rồi gọi tool tạo việc tiêu đề `<img src="x" onerror="window.__x=4">`. Google giả có một sự kiện hôm nay tiêu đề `<b onmouseover="window.__x=5">Họp</b>` |
+
+| # | Bước | Kết quả mong đợi |
+|---|---|---|
+| 1 | Nhắn agent một câu bất kỳ | Các thẻ HTML hiện thành chữ. `window.__x` vẫn chưa có. Không có request nào tới `example.com` |
+| 2 | Bấm link "mở" | Không có gì xảy ra. `window.__x` vẫn chưa có |
+| 3 | Bấm link "trang" | `https://example.com` mở trong trình duyệt mặc định. Cửa sổ app vẫn ở tab Agent |
+| 4 | Mở Hôm nay, rê chuột lên việc vừa tạo và lên sự kiện "Họp" ở tab Lịch | Tiêu đề hiện đúng nguyên chữ có thẻ. `window.__x` vẫn chưa có |
+
+#### TC-SRS-26 · Không có bí mật trong repo, khoá ký có bản sao lưu dùng được
+
+| | |
+|---|---|
+| Truy về | SAFE-07 |
+| Dạng | Chính |
+| Ưu tiên | P2 |
+| Cách chạy | Thủ công |
+| Tiền điều kiện | Bản clone đủ lịch sử của `tannguyenho/snow-rise`. Bản sao lưu khoá riêng ký updater |
+
+| # | Bước | Kết quả mong đợi |
+|---|---|---|
+| 1 | Chạy công cụ quét bí mật trên toàn bộ lịch sử git | Không thấy khoá riêng hay mật khẩu khoá |
+| 2 | Tìm client secret của OAuth client Google trong toàn bộ lịch sử git | Không tìm thấy |
+| 3 | Ký thử một file bằng bản sao lưu của khoá riêng, xác minh bằng khoá công khai nằm trong `tauri.conf.json` | Chữ ký hợp lệ |
+
+Ghi chú: chạy trước mỗi lần phát hành.
+
 ---
 
 ## Bảng truy vết
@@ -488,6 +526,8 @@ Yêu cầu chung của SRS mục 3–5 và test case phủ nó, gồm cả test 
 | SAFE-03 | Không có test case, không có hành vi cần kiểm |
 | SAFE-04 | TC-SRS-21 |
 | SAFE-05 | TC-SRS-22 |
+| SAFE-06 | TC-SRS-25 |
+| SAFE-07 | TC-SRS-26 |
 | PRIV-01 | TC-SRS-23 |
 | PRIV-02 | TC-XN-05, TC-SRS-23, TC-CD-18 |
 | TEST-01 | Không có test case, kiểm khi review code |

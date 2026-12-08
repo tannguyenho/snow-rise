@@ -280,6 +280,14 @@ App cũng tự sao lưu hằng ngày vào thư mục người dùng chọn và g
 - **SAFE-03** File DB không mã hoá. Dữ liệu được bảo vệ nhờ tài khoản Windows, và BitLocker nếu máy bật.
 - **SAFE-04** Log lưu trên máy, xoay vòng, không chứa nội dung việc (tiêu đề, ghi chú).
 - **SAFE-05** MCP local không mở cổng mạng ra ngoài máy, và mọi thao tác ghi đều đi qua tiến trình chính (CLD-07). Cách truyền cụ thể do #24 chốt.
+- **SAFE-06 Nội dung từ bên ngoài.** Chữ của agent (FR-AG-16), tiêu đề sự kiện Google và mọi chữ agent ghi vào việc, mục tiêu đều có thể chứa mã hay lệnh chèn lấy từ trang web, lịch hay dữ liệu đã có. Giao diện hiện chúng như chữ:
+  - Markdown được render, HTML thô thì không: thẻ HTML hiện thành chữ.
+  - Link chỉ mở khi người dùng bấm, bằng trình duyệt mặc định; webview không điều hướng đi đâu. Chỉ nhận `http`, `https`, `mailto`.
+  - Không tự tải ảnh hay tài nguyên nào từ mạng.
+  - Webview chỉ nạp tài nguyên đóng gói trong app.
+
+  Lý do: mã chạy được trong webview gọi được command của app, vượt qua giới hạn cứng của tool (ADR-0025); URL ảnh tự tải mang được dữ liệu ra khỏi máy, trái PRIV-02 (#82).
+- **SAFE-07 Bí mật phát hành.** Repo `tannguyenho/snow-rise` để public (ADR-0030). Khoá riêng ký updater và client secret của OAuth client Google không nằm trong repo, kể cả lịch sử git; bản build lấy chúng từ biến môi trường hay secret của CI. Khoá riêng có ít nhất một bản sao lưu ngoài máy build, vì mất khoá thì các bản đã cài không cập nhật được nữa. Client secret vẫn nằm trong bản cài: Google không coi secret của client "Desktop app" là bí mật, nên an toàn của kết nối dựa vào PKCE và redirect loopback (mục 6), không dựa vào secret (#82).
 
 ### 5.5 Quyền riêng tư
 

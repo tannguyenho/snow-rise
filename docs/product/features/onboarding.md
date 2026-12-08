@@ -1,6 +1,6 @@
 # Nhóm Onboarding
 
-Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#76)
+Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#76); sửa FR-OB-08, 13, 20, 22, 23 theo #74 (#79)
 
 Flow, checklist nghiệm thu và FR của Splash, năm màn onboarding (Splash, Giới thiệu, Chọn giờ làm việc, Kết nối lịch, Kết nối agent), lúc tạo hồ sơ, đóng hay thoát giữa chừng, và file ngôn ngữ. Nguồn là comment kết quả grilling ở #22 và [ADR-0029](../../adr/0029-onboarding-nam-man-ho-so-tao-khi-xong.md) (năm màn, hồ sơ chỉ tạo khi xong); prototype ở nhánh `prototype/onboarding`, file `apps/src/features/onboarding/prototype/onboarding.prototype.html`. Hồ sơ theo SRS CLD-05; cài đặt theo [SRS mục 2.4](../SRS.md#24-cài-đặt); kết nối Google dùng lại [`lich-google.md`](lich-google.md) FR-GC-03 đến 06; dò Claude Code dùng lại [`agent.md`](agent.md) FR-AG-01, 02. Mâu thuẫn với SRS thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md) mục **Onboarding**, **Splash**, **Hồ sơ**. Test case: [`tests/onboarding.md`](../tests/onboarding.md).
 
@@ -16,13 +16,13 @@ Câu chữ, màu và chuyển động trên giao diện trong file này là bả
 |---|---|
 | Splash: nội dung, bảng tip, lúc nào có, kéo dài bao lâu, ra đâu | Khởi động lạnh dưới 2 giây: PERF-02, [`tests/chung.md`](../tests/chung.md). Cách mở app (Start, mở lần hai, khay, tự chạy, installer): [`windows.md`](windows.md) FR-WIN-01, 02, 03, 09 |
 | Năm màn onboarding, thứ tự, chấm tiến trình, "‹ Quay lại" | Khung cửa sổ app (lần đầu phóng to, ba nút – □ × tự vẽ): [`windows.md`](windows.md) FR-WIN-11 đến 14 |
-| Màn Chọn giờ làm việc: thanh trượt, giá trị chọn sẵn, card Thời gian lập kế hoạch mỗi ngày; lưu thành giờ làm mặc định và giờ Nhắc đầu ngày | Giờ làm, giờ làm mặc định, lịch làm việc dùng ra sao: [`bang-va-lich.md`](bang-va-lich.md) FR-BL-02. Sửa ở Cài đặt › Lịch: #74. Nhắc đầu ngày báo lúc nào, Nhắc cuối ngày suy ra từ giờ làm: [`thong-bao.md`](thong-bao.md) FR-TB-08, 38 |
+| Màn Chọn giờ làm việc: thanh trượt, giá trị chọn sẵn, card Thời gian lập kế hoạch mỗi ngày; lưu thành giờ làm và giờ Nhắc đầu ngày | Giờ làm, lịch làm việc dùng ra sao: [`bang-va-lich.md`](bang-va-lich.md) FR-BL-02. Sửa ở Cài đặt › Lịch: [`cai-dat.md`](cai-dat.md) FR-CD-10 đến 12. Nhắc đầu ngày báo lúc nào, Nhắc cuối ngày suy ra từ giờ làm: [`thong-bao.md`](thong-bao.md) FR-TB-08, 38 |
 | Màn Kết nối lịch: kết nối Google trong onboarding, phần ghi lúc tạo hồ sơ | Luồng OAuth, scope, token, thiếu quyền, lịch Snow Rise, chọn lịch, kéo sự kiện: [`lich-google.md`](lich-google.md) FR-GC-03 đến 06. Phần kết nối ở Cài đặt › Lịch: FR-GC-02, 07, 14 |
-| Màn Kết nối agent: dò Claude Code trong onboarding, Xong, Tiếp tục | Luật dò, tab Agent hiện hay ẩn: [`agent.md`](agent.md) FR-AG-01, 02. Cuộc trống, câu gợi ý: FR-AG-09, 10. Mục Agent trong Cài đặt: #74 |
+| Màn Kết nối agent: dò Claude Code trong onboarding, Xong, Tiếp tục | Luật dò, tab Agent luôn hiện với khung trò chuyện hay khối hướng dẫn kết nối: [`agent.md`](agent.md) FR-AG-01, 02. Cuộc trống, câu gợi ý: FR-AG-09, 10. Mục Agent trong Cài đặt: [`cai-dat.md`](cai-dat.md) FR-CD-14 |
 | Tạo hồ sơ, hai channel và cài đặt của hồ sơ khi xong onboarding | Màu channel, bảng 12 màu: [`viec.md`](viec.md) FR-VIEC-74. Mặc định của Cài đặt › Thông báo: [`thong-bao.md`](thong-bao.md) FR-TB-32 đến 36 |
 | Đóng, thoát hẳn giữa chừng; cài đè, cài lại | Chạy nền, khay, thoát hẳn: [`windows.md`](windows.md) FR-WIN-04, 06, 07, 09. Phím tắt toàn cục khi chưa xong onboarding: FR-WIN-24. Tự khởi động: FR-WIN-33. Cài đè, gỡ app: UPD-03, UPD-04 |
 | File ngôn ngữ `vi`, `en`; script kiểm khoá | Câu chữ cuối cùng, tên hiển thị tiếng Việt: #25 |
-| | Khung Cài đặt, lịch làm việc trong Cài đặt, mục Agent, mục Giao diện, đổi timezone, trợ năng: #74 |
+| | Khung Cài đặt, mục Lịch, mục Agent, Giao diện và Màn mở app ở mục Chung, đổi timezone: [`cai-dat.md`](cai-dat.md) |
 
 ## 2. Bố cục
 
@@ -135,7 +135,7 @@ Mọi màn nằm trong cửa sổ app như mọi màn khác (FR-WIN-11 đến 14
 Nguồn: #22, ADR-0029, SRS CLD-05.
 
 1. App khởi động có mở cửa sổ thì hiện Splash (mục 3.3).
-2. Splash xong: chưa có hồ sơ thì vào màn Giới thiệu; đã có hồ sơ thì vào Hôm nay.
+2. Splash xong: chưa có hồ sơ thì vào màn Giới thiệu; đã có hồ sơ thì vào màn mở app, mặc định Hôm nay ([`cai-dat.md`](cai-dat.md) FR-CD-08).
 3. Onboarding gồm năm màn theo thứ tự Splash, Giới thiệu, Chọn giờ làm việc, Kết nối lịch, Kết nối agent; Splash còn có ở mọi lần khởi động có mở cửa sổ, không riêng onboarding. Bấm Xong hay Tiếp tục ở màn Kết nối agent thì app tạo hồ sơ (mục 3.8) và vào Hôm nay.
 4. Có hồ sơ là đã xong onboarding: chỉ khi chưa có dữ liệu (chưa có hồ sơ) thì onboarding mới chạy. Dữ liệu đã có hồ sơ (cài đè UPD-03, gỡ rồi cài lại khi dữ liệu còn UPD-04) thì không chạy onboarding.
 
@@ -208,10 +208,10 @@ Nguồn: #22, ADR-0029, #16.
 
 **Lưu:** khi hồ sơ được tạo (mục 3.8):
 
-- khoảng trên thanh thành giờ làm mặc định, áp cho mọi ngày, không ngày nào có giờ làm riêng. Sửa sau ở Cài đặt › Lịch (#74). Giờ Nhắc cuối ngày suy ra từ đây với mức mặc định (FR-TB-38): chọn 08:00–18:00 thì nhắc 17:45;
+- khoảng trên thanh thành giờ làm, áp cho mọi ngày (không có giờ làm riêng từng ngày, #74). Sửa sau ở Cài đặt › Lịch (FR-CD-10 đến 12). Giờ Nhắc cuối ngày suy ra từ đây với mức mặc định (FR-TB-38): chọn 08:00–18:00 thì nhắc 17:45;
 - giờ ở card thành giờ Nhắc đầu ngày: mỗi ngày làm việc nhắc đúng giờ đó, không tính theo giờ làm (FR-TB-08). Sửa sau ở Cài đặt › Thông báo (FR-TB-33).
 
-**Ngày làm việc không hỏi:** lịch làm việc mặc định Thứ Hai–Thứ Sáu, sửa ở Cài đặt › Lịch (ADR-0029).
+**Ngày làm việc không hỏi:** lịch làm việc cố định Thứ Hai–Thứ Sáu, không sửa được ở bản 1.0, kể cả trong Cài đặt (ADR-0029, ghi chú 08/12/2026; #74).
 
 ### 3.6 Màn Kết nối lịch
 
@@ -262,7 +262,7 @@ Nguồn: #22, ADR-0029, #18.
    - Trong khung có "Kiểm tra lại": dò lại, khung về "Đang tìm Claude Code…".
    - Nút dưới khung: "‹ Quay lại", "Tiếp tục".
 6. "‹ Quay lại" về màn Kết nối lịch. Quay lại rồi vào lại thì dò lại (điểm 8).
-7. Lần dò ở màn này là một lần dò của FR-AG-01, nên áp luật hiện tab của FR-AG-02: lần dò lúc mở app không đạt mà lần dò ở đây đạt thì tab Agent hiện. Lần dò không gửi dữ liệu của app ra khỏi máy. Mở lại cửa sổ đang ẩn không phải "mở app" của FR-AG-01, vì app không khởi động lại.
+7. Lần dò ở màn này là một lần dò của FR-AG-01, nên áp luật của FR-AG-02: tab Agent luôn hiện, là khung trò chuyện nếu lần dò gần nhất đạt, là khối hướng dẫn kết nối nếu chưa đạt (#74). Lần dò không gửi dữ liệu của app ra khỏi máy. Mở lại cửa sổ đang ẩn không phải "mở app" của FR-AG-01, vì app không khởi động lại.
 
 **Xong** (chỉ có khi dò đạt):
 
@@ -271,7 +271,7 @@ Nguồn: #22, ADR-0029, #18.
 3. Cuộc trống có các câu gợi ý của FR-AG-10, trong đó "Lập kế hoạch hôm nay" thay bằng "Lập kế hoạch hôm nay cùng mình" (điểm 18). Chưa có gì được gửi: chỉ khi người dùng bấm câu gợi ý (gửi đúng câu đó như FR-AG-10) hay tự gõ rồi gửi thì lượt mới chạy (PRIV-02).
 4. Cuộc trống theo FR-AG-09: chưa vào danh sách cho tới tin đầu tiên.
 
-**Tiếp tục** (lúc đang dò hay dò không đạt): app tạo hồ sơ rồi vào Hôm nay như thường, không mở tab Agent. Tab Agent hiện hay ẩn theo kết quả dò (FR-AG-02), không theo việc bấm Tiếp tục. Bấm lúc đang dò thì lần dò vẫn chạy xong; đạt thì tab Agent hiện theo FR-AG-02 (điểm 22).
+**Tiếp tục** (lúc đang dò hay dò không đạt): app tạo hồ sơ rồi vào Hôm nay như thường, không mở tab Agent. Tab Agent vẫn hiện ở thanh bên; nó là khung trò chuyện hay khối hướng dẫn kết nối theo lần dò gần nhất (FR-AG-02), không theo việc bấm Tiếp tục. Bấm lúc đang dò thì lần dò vẫn chạy xong và kết quả áp theo FR-AG-02 (điểm 22, #74).
 
 ### 3.8 Tạo hồ sơ
 
@@ -283,8 +283,8 @@ Bấm Xong hay Tiếp tục ở màn Kết nối agent thì app tạo, trong m�
 2. Hai channel theo thứ tự: "Công việc" màu orange (Cam, màu gần brand nhất trong bảng 12 màu), "Cá nhân" màu gray (điểm 9). Channel mới sau đó nhận màu theo thứ tự cấp màu của FR-VIEC-74.
 3. Cài đặt của hồ sơ:
    - timezone theo Windows (CLD-03);
-   - lịch làm việc Thứ Hai–Thứ Sáu, không ngày nào có giờ làm riêng;
-   - giờ làm mặc định là khoảng chọn ở màn Chọn giờ làm việc;
+   - lịch làm việc Thứ Hai–Thứ Sáu;
+   - giờ làm là khoảng chọn ở màn Chọn giờ làm việc, áp cho mọi ngày;
    - giờ Nhắc đầu ngày là giờ chọn ở card Thời gian lập kế hoạch mỗi ngày; phần còn lại của Cài đặt › Thông báo theo mặc định FR-TB-32 đến 36.
 4. Google Calendar đang ở trạng thái đã kết nối thì app làm phần còn lại của FR-GC-06: chọn lịch theo cờ `selected`, tạo lịch phụ "Snow Rise", lưu ID của nó, kéo sự kiện của các lịch được chọn. Đang thiếu quyền thì không làm gì cho tới khi kết nối lại và cấp đủ (FR-GC-05).
 
@@ -304,7 +304,7 @@ Nguồn: #22, ADR-0029, #20.
 | Khởi động lại Windows, app tự chạy | Chỉ icon khay (FR-WIN-01). Mở cửa sổ sau đó: vào Giới thiệu, không có Splash (điểm 21) |
 
 - Tự khởi động được đăng ký ngay lần chạy đầu, trước khi xong onboarding (FR-WIN-33).
-- Cài đè bản mới (UPD-03), hay gỡ rồi cài lại khi thư mục dữ liệu còn (UPD-04): đã có hồ sơ nên Splash xong vào thẳng Hôm nay.
+- Cài đè bản mới (UPD-03), hay gỡ rồi cài lại khi thư mục dữ liệu còn (UPD-04): đã có hồ sơ nên Splash xong vào thẳng màn mở app, mặc định Hôm nay (FR-CD-08).
 
 ### 3.10 File ngôn ngữ
 
@@ -361,7 +361,7 @@ Truy về: NT-OB-01
 **FR-OB-07** Splash hiện ở mọi lần app khởi động có mở cửa sổ (menu Start, shortcut, ô "Chạy Snow Rise" của installer khi app chưa chạy), không riêng lần đầu, và kéo dài đúng thời gian app tải, không chờ thêm; thời gian này nằm trong 2 giây của PERF-02. Không có Splash khi Windows tự chạy app (không có cửa sổ, FR-WIN-01), khi mở lần hai lúc app đang chạy, khi mở từ khay hay bằng phím tắt toàn cục (ADR-0029, #22).
 Truy về: NT-OB-01
 
-**FR-OB-08** Splash xong thì chưa có hồ sơ vào màn Giới thiệu, đã có hồ sơ vào Hôm nay (#22).
+**FR-OB-08** Splash xong thì chưa có hồ sơ vào màn Giới thiệu, đã có hồ sơ vào màn mở app (FR-CD-08, mặc định Hôm nay) (#22, #74).
 Truy về: NT-OB-01, NT-OB-02
 
 ### Màn Giới thiệu
@@ -380,7 +380,7 @@ Truy về: NT-OB-04
 **FR-OB-12** Hai đầu của thanh không vượt qua nhau, khoảng ngắn nhất 15 phút: đầu trái trong 00:00–23:45, đầu phải trong 00:15–24:00. Kéo một đầu, hoặc bấm vào thanh thì đầu gần chỗ bấm hơn tới nấc gần nhất. Mỗi đầu nhận focus bằng Tab; ← lùi, → tiến 15 phút, tới giới hạn thì đứng yên. Số lớn và thang đo đổi ngay theo (A11Y-01, #22).
 Truy về: NT-OB-04
 
-**FR-OB-13** Khi hồ sơ được tạo, khoảng đã chọn thành giờ làm mặc định áp cho mọi ngày, không ngày nào có giờ làm riêng; lịch làm việc là Thứ Hai–Thứ Sáu, onboarding không hỏi ngày làm việc. Giờ Nhắc cuối ngày suy ra từ khoảng này theo FR-TB-38; giờ Nhắc đầu ngày lấy từ FR-OB-31. Sửa sau ở Cài đặt › Lịch (#74) (SRS mục 2.4, ADR-0029, #16, #22).
+**FR-OB-13** Khi hồ sơ được tạo, khoảng đã chọn thành giờ làm, áp cho mọi ngày; lịch làm việc là Thứ Hai–Thứ Sáu, cố định, onboarding không hỏi ngày làm việc và Cài đặt không sửa được. Giờ Nhắc cuối ngày suy ra từ khoảng này theo FR-TB-38; giờ Nhắc đầu ngày lấy từ FR-OB-31. Sửa giờ làm sau ở Cài đặt › Lịch (FR-CD-10 đến 12) (SRS mục 2.4, ADR-0029, #16, #22, #74).
 Truy về: NT-OB-04, NT-OB-07
 
 **FR-OB-31** Dưới thang đo của màn Chọn giờ làm việc có card "Thời gian lập kế hoạch mỗi ngày" với một dropdown giờ chẵn từ 00:00 tới 23:00 (24 giá trị), chọn sẵn 07:00; mở và chọn được bằng chuột hay bàn phím. Khi hồ sơ được tạo, giờ đã chọn thành giờ Nhắc đầu ngày (FR-TB-08); sửa sau ở Cài đặt › Thông báo (FR-TB-33) (A11Y-01, #76).
@@ -408,18 +408,18 @@ Truy về: NT-OB-06
 **FR-OB-19** Dò đạt thì khung ghi ✓ "Đã tìm thấy Claude Code", nút dưới khung là "‹ Quay lại" và "Xong". Không đạt thì khung có đúng một dòng lý do: "Chưa cài Claude Code" (không tìm thấy `claude`), "Chưa đăng nhập Claude Code", "Cần cập nhật Claude Code" (phiên bản cũ hơn tối thiểu); link "Cách cài" khi chưa cài hay cần cập nhật, mở trang hướng dẫn cài Claude Code trong trình duyệt mặc định; nút "Kiểm tra lại" trong khung dò lại; nút dưới khung là "‹ Quay lại" và "Tiếp tục" (#22, #76).
 Truy về: NT-OB-06
 
-**FR-OB-20** Lần dò ở màn Kết nối agent là một lần dò của FR-AG-01 và theo luật hiện tab của FR-AG-02: lần dò lúc mở app không đạt mà lần dò ở màn Kết nối agent đạt thì tab Agent hiện. Lần dò không gửi dữ liệu của app ra khỏi máy (PRIV-02, #22).
+**FR-OB-20** Lần dò ở màn Kết nối agent là một lần dò của FR-AG-01 và áp theo FR-AG-02: tab Agent luôn hiện, là khung trò chuyện khi lần dò gần nhất đạt, là khối hướng dẫn kết nối khi chưa đạt (#74). Lần dò không gửi dữ liệu của app ra khỏi máy (PRIV-02, #22).
 Truy về: NT-OB-06
 
 **FR-OB-21** Bấm Xong thì app tạo hồ sơ (FR-OB-23), cửa sổ vào Hôm nay, thanh bên mở ở tab Agent với một cuộc trống mới. Cuộc trống có các câu gợi ý của FR-AG-10, trong đó "Lập kế hoạch hôm nay" thay bằng "Lập kế hoạch hôm nay cùng mình". App không gửi gì; chỉ khi người dùng bấm câu gợi ý (gửi đúng câu đó như FR-AG-10) hay tự gõ rồi gửi thì lượt mới chạy. Cuộc chưa vào danh sách cho tới tin đầu tiên (FR-AG-09) (PRIV-02, ADR-0029, #22).
 Truy về: NT-OB-06
 
-**FR-OB-22** Bấm "Tiếp tục" ở màn Kết nối agent (lúc đang dò hay dò không đạt) thì app tạo hồ sơ (FR-OB-23) và cửa sổ vào Hôm nay như thường, không mở tab Agent. Tab Agent hiện hay ẩn theo kết quả dò (FR-AG-02), không theo việc bấm Tiếp tục. Bấm lúc đang dò thì lần dò vẫn chạy xong và kết quả áp theo FR-AG-02 (ADR-0029, #22, #76).
+**FR-OB-22** Bấm "Tiếp tục" ở màn Kết nối agent (lúc đang dò hay dò không đạt) thì app tạo hồ sơ (FR-OB-23) và cửa sổ vào Hôm nay như thường, không mở tab Agent. Tab Agent vẫn hiện ở thanh bên; lần dò gần nhất chưa đạt thì tab là khối hướng dẫn kết nối (FR-AG-02), không theo việc bấm Tiếp tục. Bấm lúc đang dò thì lần dò vẫn chạy xong và kết quả áp theo FR-AG-02 (ADR-0029, #22, #74, #76).
 Truy về: NT-OB-06
 
 ### Tạo hồ sơ
 
-**FR-OB-23** Hồ sơ chỉ được tạo khi bấm Xong hay Tiếp tục ở màn Kết nối agent, trong một lần ghi gồm: hồ sơ mang UUID; hai channel theo thứ tự "Công việc" (orange) và "Cá nhân" (gray); channel tạo sau nhận màu theo FR-VIEC-74; cài đặt của hồ sơ gồm timezone theo Windows, lịch làm việc Thứ Hai–Thứ Sáu, giờ làm mặc định theo FR-OB-13, Cài đặt › Thông báo theo mặc định FR-TB-32 đến 36. Trước lúc đó DB không có hồ sơ, channel hay cài đặt của hồ sơ nào (CLD-05, ADR-0029, #22).
+**FR-OB-23** Hồ sơ chỉ được tạo khi bấm Xong hay Tiếp tục ở màn Kết nối agent, trong một lần ghi gồm: hồ sơ mang UUID; hai channel theo thứ tự "Công việc" (orange) và "Cá nhân" (gray); channel tạo sau nhận màu theo FR-VIEC-74; cài đặt của hồ sơ gồm timezone theo Windows, lịch làm việc Thứ Hai–Thứ Sáu, giờ làm theo FR-OB-13, Cài đặt › Thông báo theo mặc định FR-TB-32 đến 36. Trước lúc đó DB không có hồ sơ, channel hay cài đặt của hồ sơ nào (CLD-05, ADR-0029, #22).
 Truy về: NT-OB-07
 
 **FR-OB-24** Lúc tạo hồ sơ mà Google Calendar đang ở trạng thái đã kết nối thì app làm phần còn lại của FR-GC-06: chọn lịch theo cờ `selected`, tạo lịch phụ "Snow Rise", lưu ID của nó vào cài đặt của hồ sơ, kéo sự kiện của các lịch được chọn. Đang thiếu quyền thì app không làm các việc đó cho tới khi kết nối lại và cấp đủ (FR-GC-05) (ADR-0029, #22).

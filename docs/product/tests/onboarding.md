@@ -1,6 +1,6 @@
 # Test case nhóm Onboarding
 
-Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#76)
+Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#76); sửa TC-OB-10, 17, 18, 19 theo #74 (#79)
 
 Test case cho [`features/onboarding.md`](../features/onboarding.md), theo khuôn [`khuon.md`](khuon.md). Môi trường và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Nguồn quyết định: #22, [ADR-0029](../../adr/0029-onboarding-nam-man-ho-so-tao-khi-xong.md). Khởi động lạnh (PERF-02) đo ở TC-SRS-02 ([`chung.md`](chung.md)); phím tắt toàn cục và khay khi chưa xong onboarding kiểm thêm ở TC-WIN-18 ([`windows.md`](windows.md)).
 
@@ -203,7 +203,7 @@ Bước nào kiểm một điểm suy ra của `onboarding.md` mục 7 thì Ghi 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Mở app, tới màn Chọn giờ làm việc, chọn 08:30–17:30 và giờ lập kế hoạch 08:00. Bấm "Tiếp tục" ba lần | Vào Hôm nay. Không có câu hỏi nào về ngày làm việc hay giờ nhắc khác |
-| 2 | Đọc cài đặt của hồ sơ | Giờ làm mặc định 08:30–17:30; lịch làm việc Thứ Hai–Thứ Sáu; không ngày nào có giờ làm riêng; giờ Nhắc đầu ngày 08:00 |
+| 2 | Đọc cài đặt của hồ sơ | Giờ làm 08:30–17:30, áp cho mọi ngày; lịch làm việc Thứ Hai–Thứ Sáu; giờ Nhắc đầu ngày 08:00 |
 | 3 | Mở màn Lịch, kiểu xem Tuần | Ngoài 08:30–17:30 tô nhạt ở mọi ngày, kể cả T7, CN |
 | 4 | Về Hôm nay. Đồng hồ tới 08:05 | Toast Nhắc đầu ngày lúc 08:00 |
 
@@ -321,7 +321,7 @@ Bước nào kiểm một điểm suy ra của `onboarding.md` mục 7 thì Ghi 
 | 2 | Với (a), (c): bấm "Cách cài" | Trình duyệt mặc định mở trang hướng dẫn cài Claude Code; cửa sổ app vẫn ở màn Kết nối agent, khung không đổi |
 | 3 | Đổi agent giả sang đạt, bấm "Kiểm tra lại" | Khung "Đang tìm Claude Code…", rồi ✓ "Đã tìm thấy Claude Code" và nút "Xong" |
 
-#### TC-OB-17 · Tiếp tục ở màn Kết nối agent: tab Agent theo kết quả dò
+#### TC-OB-17 · Tiếp tục ở màn Kết nối agent: tab Agent theo lần dò gần nhất
 
 | | |
 |---|---|
@@ -336,9 +336,9 @@ Bước nào kiểm một điểm suy ra của `onboarding.md` mục 7 thì Ghi 
 |---|---|---|
 | 1 | Mở app, đi tới màn Kết nối agent. Với (a), (b) chờ lần dò xong; với (c) không chờ | (a) "Chưa cài Claude Code"; (b) "Chưa đăng nhập Claude Code"; (c) "Đang tìm Claude Code…" |
 | 2 | Bấm "Tiếp tục" | Vào Hôm nay; hồ sơ đã tạo; thanh bên không mở tab Agent |
-| 3 | Xem thanh bên của Hôm nay; với (c) chờ thêm 5 giây | (a) Không có tab Agent. (b) Có tab Agent (lần dò lúc mở app đạt, FR-AG-02). (c) Tab Agent hiện khi lần dò xong, không tự mở |
+| 3 | Xem thanh bên của Hôm nay; với (c) chờ thêm 5 giây rồi mới mở tab Agent | Cả ba có tab Agent. (a) Tab là khối hướng dẫn kết nối "Chưa cài Claude Code". (b) Tab là khối hướng dẫn "Chưa đăng nhập Claude Code": lần dò gần nhất (ở màn Kết nối agent) chưa đạt, dù lần dò lúc mở app đạt (FR-AG-02). (c) Tab là khung trò chuyện khi lần dò xong, không tự mở |
 
-#### TC-OB-18 · Vào lại màn Kết nối agent thì dò lại; dò đạt ở đây thì tab Agent hiện
+#### TC-OB-18 · Vào lại màn Kết nối agent thì dò lại; dò đạt ở đây thì tab Agent là khung trò chuyện
 
 | | |
 |---|---|
@@ -354,7 +354,7 @@ Bước nào kiểm một điểm suy ra của `onboarding.md` mục 7 thì Ghi 
 | 1 | Mở app, đi tới màn Kết nối agent | "Chưa cài Claude Code". Nhật ký agent giả có hai lần dò (mở app, vào màn) |
 | 2 | Đổi agent giả sang đạt (không bấm "Kiểm tra lại"). Bấm "‹ Quay lại" | Màn Kết nối lịch; không có lần dò mới |
 | 3 | Bấm "Tiếp tục" | Màn Kết nối agent: "Đang tìm Claude Code…", rồi ✓ và "Xong". Nhật ký agent giả có lần dò thứ ba |
-| 4 | Bấm "Xong" | Vào Hôm nay; tab Agent hiện và đang mở |
+| 4 | Bấm "Xong" | Vào Hôm nay; tab Agent đang mở, là khung trò chuyện |
 
 ## 7. Tạo hồ sơ
 
@@ -373,7 +373,7 @@ Bước nào kiểm một điểm suy ra của `onboarding.md` mục 7 thì Ghi 
 |---|---|---|
 | 1 | Mở app, đi qua màn Giới thiệu, Chọn giờ làm việc, Kết nối lịch (không kết nối) tới màn Kết nối agent. Ở mỗi màn đọc DB | Không có hồ sơ, channel hay cài đặt của hồ sơ nào |
 | 2 | Bấm "Xong" | Vào Hôm nay |
-| 3 | Đọc DB | Đúng một hồ sơ, có UUID. Cài đặt của hồ sơ: timezone `Asia/Ho_Chi_Minh`, lịch làm việc Thứ Hai–Thứ Sáu, giờ làm mặc định 08:00–18:00, Cài đặt › Thông báo theo mặc định FR-TB-32 đến 36 |
+| 3 | Đọc DB | Đúng một hồ sơ, có UUID. Cài đặt của hồ sơ: timezone `Asia/Ho_Chi_Minh`, lịch làm việc Thứ Hai–Thứ Sáu, giờ làm 08:00–18:00, Cài đặt › Thông báo theo mặc định FR-TB-32 đến 36 |
 | 4 | Mở popup Thêm việc, mở dropdown channel | Đúng hai channel theo thứ tự "Công việc" (chấm orange), "Cá nhân" (chấm gray) |
 | 5 | Tạo channel mới "Học" ở Cài đặt › Channel | "Học" nhận màu blue (màu đầu tiên chưa dùng, FR-VIEC-74) |
 
@@ -487,7 +487,7 @@ Bước nào kiểm một điểm suy ra của `onboarding.md` mục 7 thì Ghi 
 |---|---|---|
 | 1 | Mở app, đi qua Splash và bốn màn onboarding | Mọi chữ của app (tiêu đề, câu dẫn, card, nút, trạng thái khung) bắt đầu bằng "⟦". Tip của Splash lấy từ bảng tip nên không có "⟦" |
 | 2 | Bấm "Xong" khi dò đạt | Câu gợi ý ở tab Agent bắt đầu bằng "⟦" |
-| 3 | Đi qua thanh trái, Hôm nay, Bảng, Lịch, Lưu trữ, Tập trung, Thùng rác, Cài đặt; mở popup Thêm việc, Chi tiết việc | Mọi nhãn, nút, tên thứ, chữ trống bắt đầu bằng "⟦"; không có chữ tiếng Anh viết cứng nào |
+| 3 | Đi qua thanh trái, Hôm nay, Bảng, Lịch, Lưu trữ, Tập trung, mọi mục của Cài đặt; mở popup Thêm việc, Chi tiết việc | Mọi nhãn, nút, tên thứ, chữ trống bắt đầu bằng "⟦"; không có chữ tiếng Anh viết cứng nào |
 | 4 | Mở menu khay; nhấn Ctrl+Alt+N | Ba mục khay và chữ của cửa sổ Thêm việc nhanh bắt đầu bằng "⟦" |
 | 5 | Thu nhỏ cửa sổ. Đồng hồ tới 09:15 | Thông báo Việc tới giờ: dòng 1 "Gọi khách" (chữ của người dùng); ở dòng 2 phần chữ "· sau 15 phút" có "⟦"; nút Bắt đầu có "⟦" |
 | 6 | Mở Cài đặt | Không có ô chọn ngôn ngữ |

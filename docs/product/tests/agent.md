@@ -1,12 +1,12 @@
 # Test case nhóm Agent
 
-Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#62); thêm TC-AG-54 theo #20 (#68); sửa TC-AG-07, 08, 52 theo #21 (#72); sửa theo #22 (#76)
+Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#62); thêm TC-AG-54 theo #20 (#68); sửa TC-AG-07, 08, 52 theo #21 (#72); sửa theo #22 (#76); sửa TC-AG-01 đến 04, 48 theo #74 (#79)
 
 Test case cho [`features/agent.md`](../features/agent.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Nguồn quyết định: #18, [ADR-0023](../../adr/0023-bo-ba-nhip-o-1-0-agent-la-khung-tro-chuyen.md), [ADR-0024](../../adr/0024-moi-truong-agent-chi-mcp-snow-rise.md), [ADR-0025](../../adr/0025-agent-ghi-thang-hoan-tac-bang-khoi-da-thay-doi.md), [ADR-0026](../../adr/0026-lich-chay-va-ghi-nho-cua-agent.md).
 
 Bước nào kiểm một điểm suy ra của `agent.md` mục 7 thì Ghi chú nêu số của điểm đó.
 
-**Mặc định riêng của file này** (khác khuôn mục 6): agent giả (khuôn mục 10, TEST-03), lần dò Claude Code đạt nên tab Agent hiện; MAU-TRONG; "Đồng hồ: T3 08/12/2026 09:00"; tab Agent mở ở thanh bên của màn Hôm nay; model và effort "Mặc định"; chưa có cuộc, ghi nhớ hay lịch chạy nào. Test case ghi khác thì theo test case.
+**Mặc định riêng của file này** (khác khuôn mục 6): agent giả (khuôn mục 10, TEST-03), lần dò Claude Code đạt nên tab Agent là khung trò chuyện; MAU-TRONG; "Đồng hồ: T3 08/12/2026 09:00"; tab Agent mở ở thanh bên của màn Hôm nay; model và effort "Mặc định"; chưa có cuộc, ghi nhớ hay lịch chạy nào. Test case ghi khác thì theo test case.
 
 **Kịch bản của agent giả** ghi ở trường Dữ liệu, mỗi lượt là một dãy: chữ; gọi tool (tên tool viết theo vai trò, ví dụ "tool dời việc", vì tên thật do #24 chốt); "chờ n giây" để lượt còn đang chạy; câu hỏi kèm lựa chọn; trường stream-json (context, giới hạn context, quota, skills, ID phiên); lỗi (thoát với mã lỗi, mất đăng nhập, hết quota). Agent giả ghi lại tham số dòng lệnh, thư mục làm việc và nội dung harness của mỗi lần được gọi, để test đọc lại. Không kịch bản nào kiểm câu chữ của mô hình ([ADR-0002](../../adr/0002-nhip-chay-bang-agent-claude-code-cua-nguoi-dung.md)).
 
@@ -14,7 +14,7 @@ Bước nào kiểm một điểm suy ra của `agent.md` mục 7 thì Ghi chú 
 
 ## 1. Kết nối
 
-#### TC-AG-01 · Dò đạt lúc mở app thì tab Agent hiện ở mọi màn có thanh bên
+#### TC-AG-01 · Dò đạt lúc mở app thì tab Agent là khung trò chuyện ở mọi màn có thanh bên
 
 | | |
 |---|---|
@@ -26,28 +26,30 @@ Bước nào kiểm một điểm suy ra của `agent.md` mục 7 thì Ghi chú 
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Mở app | Màn Hôm nay; thanh bên có tab Agent |
-| 2 | Lần lượt mở Bảng, Lịch, Lưu trữ | Mỗi màn có tab Agent ở thanh bên |
+| 1 | Mở app | Màn Hôm nay; thanh bên có tab Agent, mở tab thì là khung trò chuyện (header, ô chat) |
+| 2 | Lần lượt mở Bảng, Lịch, Lưu trữ | Mỗi màn có tab Agent ở thanh bên, là khung trò chuyện |
 | 3 | Đọc nhật ký của agent giả | Chỉ có các lệnh dò; không có lần chạy `claude -p` nào, không có dữ liệu việc nào được truyền |
 
-#### TC-AG-02 · Chưa đạt thì tab ẩn, app vẫn dùng đủ; Kiểm tra lại đạt thì tab hiện ngay
+#### TC-AG-02 · Chưa đạt thì tab hiện khối hướng dẫn, app vẫn dùng đủ; dò đạt thì khung trò chuyện hiện ngay
 
 | | |
 |---|---|
-| Truy về | FR-AG-01, FR-AG-02 |
+| Truy về | FR-AG-01, FR-AG-02, FR-CD-14 |
 | Dạng | Biên |
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | App đã thoát. Ba lần chạy, mỗi lần một trạng thái của agent giả: (a) không tìm thấy lệnh `claude`; (b) đã cài, chưa đăng nhập; (c) đã đăng nhập, phiên bản cũ hơn phiên bản tối thiểu một bản |
+| Ghi chú | Sửa ở #79 theo #74: tab Agent luôn hiện, thay "không màn nào có tab Agent". Bước 2: điểm 53 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Mở app | Không màn nào có tab Agent |
-| 2 | Thêm một việc, dời nó sang mai, xong nó, kéo một việc từ Lưu trữ vào Hôm nay | Mọi thao tác chạy như bình thường, không có lỗi hay chỗ trống thay cho tab Agent |
-| 3 | Mở mục Agent trong Cài đặt | Với (c): mục báo cần cập nhật Claude Code. Với (a), (b): báo chưa cài, chưa đăng nhập (câu chữ do #74, #25) |
-| 4 | Đổi agent giả sang trạng thái đạt, bấm "Kiểm tra lại" | Tab Agent hiện ở thanh bên ngay, không cần mở lại app |
+| 1 | Mở app. Lần lượt xem thanh bên của Hôm nay, Bảng, Lịch, Lưu trữ | Mỗi màn có tab Agent |
+| 2 | Mở tab Agent | Tab chỉ có khối hướng dẫn kết nối: (a) "Chưa cài Claude Code" kèm "Cách cài"; (b) "Chưa đăng nhập Claude Code", không có "Cách cài"; (c) "Cần cập nhật Claude Code" kèm "Cách cài"; cả ba có "Kiểm tra lại". Không có header (+, ☰), không có ô chat. Nhật ký agent giả có thêm một lần dò lúc mở tab |
+| 3 | Thêm một việc, dời nó sang mai, xong nó, kéo một việc từ Lưu trữ vào Hôm nay | Mọi thao tác chạy như bình thường, không có lỗi |
+| 4 | Mở mục Agent trong Cài đặt | Khối trạng thái báo đúng lý do như bước 2 |
+| 5 | Đổi agent giả sang trạng thái đạt. Về Hôm nay, đóng tab Agent (mở tab Lịch) rồi mở lại tab Agent | App dò lại lúc mở tab; tab là khung trò chuyện ngay, không cần mở lại app |
 
-#### TC-AG-03 · Tab đã hiện không ẩn giữa chừng
+#### TC-AG-03 · Lần dò sau không đạt thì tab chuyển sang khối hướng dẫn
 
 | | |
 |---|---|
@@ -55,12 +57,14 @@ Bước nào kiểm một điểm suy ra của `agent.md` mục 7 thì Ghi chú 
 | Dạng | Biên |
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
-| Tiền điều kiện | Mặc định (tab Agent đang hiện) |
+| Tiền điều kiện | Mặc định (lần dò lúc mở app đạt) |
+| Ghi chú | Sửa ở #79 theo #74: thay "tab đã hiện không ẩn giữa chừng". Điểm 54 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Đổi agent giả sang "không tìm thấy `claude`". Mở mục Agent trong Cài đặt, bấm "Kiểm tra lại" | Cài đặt báo chưa cài; tab Agent vẫn hiện ở Hôm nay |
-| 2 | Thoát hẳn app, mở lại | Tab Agent ẩn |
+| 1 | Đổi agent giả sang "không tìm thấy `claude`". Mở mục Agent trong Cài đặt | Mục báo "Chưa cài Claude Code" |
+| 2 | Về Hôm nay, xem tab Agent | Tab vẫn ở thanh bên, là khối hướng dẫn kết nối "Chưa cài Claude Code" |
+| 3 | Đổi agent giả sang đạt, bấm "Kiểm tra lại" trong tab | Tab là khung trò chuyện, đúng cuộc đang mở trước bước 1 |
 
 #### TC-AG-04 · Mất đăng nhập khi đang dùng
 
@@ -76,7 +80,7 @@ Bước nào kiểm một điểm suy ra của `agent.md` mục 7 thì Ghi chú 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Gửi tin | Cuộc có dòng lỗi mất đăng nhập, kèm hướng dẫn chạy `claude` để đăng nhập lại và nút Thử lại. Tab Agent vẫn hiện |
-| 2 | Gửi một tin khác, agent giả vẫn chưa đăng nhập | App dò lại trước khi chạy; lượt lỗi như bước 1 |
+| 2 | Gửi một tin khác, agent giả vẫn chưa đăng nhập | App dò lại trước khi chạy; lượt lỗi như bước 1. Tab vẫn là khung trò chuyện, không chuyển sang khối hướng dẫn (điểm 54) |
 | 3 | Đổi agent giả sang đã đăng nhập (chưa mở lại app), bấm Thử lại | App dò lại; lượt chạy bình thường |
 
 ## 2. Cách chạy một lượt
@@ -929,7 +933,7 @@ Ghi chú: bước 1 theo điểm 40.
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Đồng hồ tới 08:00, mở app | Không có lượt nào; lần chạy gần nhất của L trống |
-| 2 | Đổi agent giả sang "chưa đăng nhập", thoát, mở lại (tab Agent ẩn). Đồng hồ tới T3 08/12/2026 07:30 | Không có lượt nào |
+| 2 | Đổi agent giả sang "chưa đăng nhập", thoát, mở lại (lần dò lúc mở app chưa đạt; tab Agent là khối hướng dẫn kết nối). Đồng hồ tới T3 08/12/2026 07:30 | Không có lượt nào |
 | 3 | Đổi agent giả sang đạt, bấm "Kiểm tra lại". Đồng hồ tới 08:00 | Không có lượt bù cho 07:30 |
 
 Ghi chú: bước 2 theo điểm 39.
@@ -1115,6 +1119,7 @@ Ghi chú: Thủ công vì thông báo Windows cần Windows thật. Bước 3 kh
 | FR-TB-36 | TC-AG-52 |
 | FR-VIEC-52 | TC-AG-41 |
 | FR-VIEC-56 | TC-AG-33 |
+| FR-CD-14 | TC-AG-02 |
 | PRIV-02 | TC-AG-08 |
 
 Dòng FR-VIEC-52, FR-VIEC-56 và PRIV-02 chỉ ghi test case của file này; test case chính của chúng ở [`tests/viec.md`](viec.md) và [`tests/chung.md`](chung.md). Các test case truy về FR-DRIFT-30 đến 33 và FR-MT-37 (agent dọn Drift, agent với mục tiêu) nằm ở [`tests/drift.md`](drift.md) và [`tests/muc-tieu.md`](muc-tieu.md). TC-XN-02 đến TC-XN-06, TC-XN-11 ở [`tests/xuyen-nhom.md`](xuyen-nhom.md) và TC-SRS-23 ở [`tests/chung.md`](chung.md) cũng truy về FR của nhóm này.

@@ -23,3 +23,5 @@ Ví dụ:
 - Quyết định của [ADR-0011](0011-doi-timezone-timebox-giu-thoi-diem-han-chot-giu-ngay.md) vẫn giữ: timebox đã sinh giữ thời điểm, hạn chót chỉ có ngày giữ ngày.
 
 Chốt 08/12/2026 (nguồn: issue #74, Q4, Q13).
+
+Ghi chú 08/12/2026 (#79): ví dụ bay sang tây tính nhầm độ dài ngày 09/12. Ngày bắt đầu lúc 00:00 09/12 giờ Tokyo (15:00 08/12 UTC) và kết thúc lúc 00:00 10/12 giờ Los Angeles (08:00 10/12 UTC), nên dài khoảng 41 giờ, không phải 43. Quyết định không đổi.

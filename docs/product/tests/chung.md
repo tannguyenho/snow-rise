@@ -1,6 +1,6 @@
 # Test case cho yêu cầu chung của SRS
 
-Cập nhật: 08/12/2026 · Trạng thái: bản nháp, chờ duyệt (#29), sửa theo #15, #16 (#51), #17 (#58), #18 (#62), #20 (#68), #22 (#76)
+Cập nhật: 08/12/2026 · Trạng thái: bản nháp, chờ duyệt (#29), sửa theo #15, #16 (#51), #17 (#58), #18 (#62), #20 (#68), #22 (#76), #74 (#79)
 
 Test case cho các yêu cầu chung trong [SRS](../SRS.md) mục 3–5 mà [`xuyen-nhom.md`](xuyen-nhom.md) và test của các nhóm chưa phủ. Viết theo [khuôn test case](khuon.md); môi trường và bộ dữ liệu mẫu theo khuôn mục 6 và 11.
 
@@ -142,10 +142,9 @@ Ghi chú: bước 3 bắt rò rỉ bộ nhớ khi app chạy nền lâu.
 |---|---|---|
 | 1 | Làm lại toàn bộ TC-XN-04 chỉ bằng bàn phím. Thao tác kéo thì thay bằng cách tương đương có trên bàn phím (ví dụ đổi ngày bằng chip Ngày) | Mọi bước làm được. Kết quả như TC-XN-04 |
 | 2 | Trong suốt bước 1, quan sát ô đang được chọn | Luôn thấy rõ ô đang được chọn, kể cả trong popup, thanh bên, menu |
-| 3 | Mở một popup rồi đóng bằng Esc | Popup đóng, ô được chọn quay về chỗ đã mở popup (đề xuất, chờ #79) |
-| 4 | Dùng Tab đi qua màn Hôm nay, thanh bên, popup Thêm việc | Không có chỗ nào giữ ô được chọn lại mà không thoát ra được bằng bàn phím |
+| 3 | Dùng Tab đi qua màn Hôm nay, thanh bên, popup Thêm việc | Không có chỗ nào giữ ô được chọn lại mà không thoát ra được bằng bàn phím |
 
-Ghi chú: Thủ công vì "thấy rõ" cần mắt người. Phím tắt trong app là Nên có của nhóm Việc, không bắt buộc cho test này.
+Ghi chú: Thủ công vì "thấy rõ" cần mắt người. Phím tắt trong app là Nên có của nhóm Việc, không bắt buộc cho test này. Sửa ở #79: bỏ bước đề xuất "Esc trả ô được chọn về chỗ mở popup" (#74: không thêm yêu cầu trợ năng ngoài A11Y-01 đến 05).
 
 #### TC-SRS-08 · Quét tự động tương phản và nhãn
 
@@ -224,9 +223,8 @@ Ghi chú: công cụ quét tự động không đo được chữ trên nền tr
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Dùng Tab đi qua thanh trái, màn Hôm nay, popup Thêm việc | Narrator đọc tên và vai trò của từng thành phần. Không có nút nào chỉ đọc là "nút" |
-| 2 | Xong một việc | Narrator đọc được trạng thái mới của việc (đề xuất, chờ #79) |
 
-Ghi chú: chỉ kiểm sơ bộ. Bản 1.0 chưa kiểm trọn flow với Narrator (A11Y-05).
+Ghi chú: chỉ kiểm sơ bộ. Bản 1.0 chưa kiểm trọn flow với Narrator (A11Y-05). Sửa ở #79: bỏ bước đề xuất "Narrator đọc trạng thái mới khi xong việc" (#74).
 
 ## 3. Windows
 
@@ -352,12 +350,12 @@ Ghi chú: test chi tiết của hành vi cửa sổ widget ở TC-WIN-27 đến 
 | Ưu tiên | P2 |
 | Cách chạy | Tích hợp |
 | Tiền điều kiện | Máy A và máy B (hoặc hai thư mục dữ liệu riêng), cả hai từ MAU-TRONG |
-| Dữ liệu | Máy A: giờ làm mặc định 08:00–17:00, giờ làm riêng Thứ Bảy 09:00–12:00, lịch làm việc Thứ Hai–Chủ Nhật, kiểu xem Lịch là Tháng, giao diện tối, tự khởi động tắt, thư mục sao lưu `D:\SaoLuu`. Máy B: giao diện sáng, tự khởi động bật, thư mục sao lưu `E:\Backup` |
+| Dữ liệu | Máy A: giờ làm 08:00–17:00, kiểu xem Lịch là Tháng, giao diện tối, màn mở app là Bảng, tự khởi động tắt, thư mục sao lưu `D:\SaoLuu`. Máy B: giao diện sáng, tự khởi động bật, thư mục sao lưu `E:\Backup` |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Ở máy A, xuất JSON | File có lịch làm việc, giờ làm mặc định và giờ làm riêng. File không có giao diện, kiểu xem Lịch, tự khởi động, thư mục sao lưu, phím tắt toàn cục, vị trí cửa sổ |
-| 2 | Nhập file vào máy B | Máy B có lịch làm việc Thứ Hai–Chủ Nhật, giờ làm mặc định 08:00–17:00, Thứ Bảy 09:00–12:00. Máy B giữ kiểu xem Lịch của nó, giao diện sáng, tự khởi động bật, thư mục `E:\Backup` |
+| 1 | Ở máy A, xuất JSON | File có giờ làm. File không có giao diện, màn mở app, kiểu xem Lịch, tự khởi động, thư mục sao lưu, phím tắt toàn cục, vị trí cửa sổ |
+| 2 | Nhập file vào máy B | Máy B có giờ làm 08:00–17:00. Máy B giữ kiểu xem Lịch của nó, giao diện sáng, màn mở app Hôm nay, tự khởi động bật, thư mục `E:\Backup` |
 
 #### TC-SRS-21 · Log không chứa nội dung việc và có xoay vòng
 
@@ -446,7 +444,7 @@ Yêu cầu chung của SRS mục 3–5 và test case phủ nó, gồm cả test 
 | Yêu cầu | Test case |
 |---|---|
 | CLD-01 | TC-SRS-19 |
-| CLD-02, CLD-03 | TC-XN-10 đến TC-XN-13 |
+| CLD-02, CLD-03 | TC-XN-10 đến TC-XN-13, TC-CD-23, TC-CD-24 |
 | CLD-04 | TC-XN-08 |
 | CLD-05 | TC-XN-01 |
 | CLD-06 | Không có test case, kiểm khi review code |
@@ -477,20 +475,20 @@ Yêu cầu chung của SRS mục 3–5 và test case phủ nó, gồm cả test 
 | PERF-06 | TC-SRS-05 |
 | PERF-07 | TC-XN-05 |
 | PERF-08 | TC-SRS-06 |
-| A11Y-01 | TC-SRS-07 |
+| A11Y-01 | TC-SRS-07, TC-CD-26 |
 | A11Y-02 | TC-SRS-08, TC-SRS-09 |
 | A11Y-03 | TC-SRS-10 |
 | A11Y-04 | TC-SRS-11, TC-WIN-11 |
 | A11Y-05 | TC-SRS-08, TC-SRS-12 |
 | UPD-01, UPD-02 | TC-XN-01 |
-| UPD-03, UPD-04 | TC-XN-16 |
+| UPD-03, UPD-04 | TC-XN-16, TC-CD-18, TC-CD-21 |
 | SAFE-01 | TC-XN-17 |
 | SAFE-02 | TC-XN-15, TC-XN-17 |
 | SAFE-03 | Không có test case, không có hành vi cần kiểm |
 | SAFE-04 | TC-SRS-21 |
 | SAFE-05 | TC-SRS-22 |
 | PRIV-01 | TC-SRS-23 |
-| PRIV-02 | TC-XN-05, TC-SRS-23 |
+| PRIV-02 | TC-XN-05, TC-SRS-23, TC-CD-18 |
 | TEST-01 | Không có test case, kiểm khi review code |
 | TEST-02, TEST-03, TEST-05 | TC-SRS-24 |
 | TEST-04 | TC-SRS-01, TC-SRS-02, TC-SRS-03, TC-SRS-05, TC-SRS-06 (dùng log thời gian để đo; bài đo RAM không đọc log) |

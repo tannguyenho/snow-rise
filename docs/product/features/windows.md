@@ -1,6 +1,6 @@
 # Nhóm Windows
 
-Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#68), sửa theo #22 (#76)
+Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#68), sửa theo #22 (#76), sửa FR-WIN-02, 03, 09 theo #74 (#79)
 
 Flow, checklist nghiệm thu và FR của phần app chạm vào Windows: mở app, đóng xuống khay, thoát hẳn, icon khay, khung cửa sổ app, cửa sổ Thêm việc nhanh, phím tắt toàn cục, Cài đặt › Windows, tự khởi động và hành vi cửa sổ của widget nổi. Nguồn là comment kết quả grilling ở #20 (không có ADR mới), cùng [ADR-0014](../../adr/0014-mot-popup-them-viec-toi-gian-cho-moi-diem-vao.md) (một popup Thêm việc cho mọi điểm vào, kể cả cửa sổ Thêm việc nhanh) và [ADR-0022](../../adr/0022-timer-tu-dung-khi-roi-may-ban-ghi-khong-qua-0h.md) (timer tự dừng khi thoát app). Yêu cầu WIN-01 đến WIN-12 nằm ở [SRS mục 4](../SRS.md#4-yêu-cầu-riêng-cho-windows); cài đặt ở SRS mục 2.4; chỉ tiêu PERF-01, PERF-04, PERF-05, A11Y-04 ở SRS mục 5. Mâu thuẫn với SRS thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md): Thêm việc nhanh, Chạy nền, Thoát hẳn, Widget nổi. Test case: [`tests/windows.md`](../tests/windows.md).
 
@@ -19,8 +19,8 @@ Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ c
 | Icon khay, tooltip, bấm trái, menu chuột phải | Toast và thông báo Windows: [`thong-bao.md`](thong-bao.md) FR-TB-02 đến 06 |
 | Khung cửa sổ app: lần đầu phóng to, nhớ vị trí, kích thước nhỏ nhất, ba nút – □ × tự vẽ, vùng kéo ở header | Bố cục từng màn, thanh trái, thanh bên: [`hom-nay.md`](hom-nay.md), [`bang-va-lich.md`](bang-va-lich.md), [`tap-trung.md`](tap-trung.md), PRD mục 5.1 |
 | Cửa sổ Thêm việc nhanh như một cửa sổ Windows: vị trí, lớp, focus, bấm ra ngoài, giữ nội dung | Popup Thêm việc bên trong (chip, ngày mặc định Drift, Enter, Esc, "Quản lý channel"): [`viec.md`](viec.md) mục 3.1, 3.2, FR-VIEC-07 |
-| Phím tắt toàn cục; Cài đặt › Windows (ba dòng); tự khởi động | Bố cục các mục khác của Cài đặt: #74 |
-| Hành vi cửa sổ của widget nổi: nền, kích thước, vị trí, kéo, nhớ vị trí, lớp, focus | Khi nào widget hiện, ẩn; nội dung, nút, Cài đặt › Widget: [`tap-trung.md`](tap-trung.md) mục 3.13, 3.14, FR-TT-27 đến 30 |
+| Phím tắt toàn cục; Cài đặt › Windows (ba dòng); tự khởi động | Khung Cài đặt và các mục khác: [`cai-dat.md`](cai-dat.md). Màn mở app ở Cài đặt › Chung: FR-CD-08. Cập nhật trong app: FR-CD-20 đến 27 |
+| Hành vi cửa sổ của widget nổi: nền, kích thước, vị trí, kéo, nhớ vị trí, lớp, focus | Khi nào widget hiện, ẩn; nội dung, nút: [`tap-trung.md`](tap-trung.md) mục 3.13, FR-TT-27 đến 30. Cài đặt › Tập trung (thay mục Widget): [`cai-dat.md`](cai-dat.md) FR-CD-16 |
 | | Hiệu ứng Mica: bỏ khỏi 1.0, sang sau 1.0 (WIN-07, #20). Không có FR, không có công tắc |
 
 ## 2. Bố cục
@@ -89,14 +89,14 @@ Theo WIN-01, WIN-04, PRD mục 5.4.
 | Cách mở | Kết quả |
 |---|---|
 | Windows khởi động, app tự chạy | Chỉ có icon khay. Không mở cửa sổ app, widget hay Thêm việc nhanh |
-| Mở bằng tay: menu Start, shortcut, mở lần hai khi app đang chạy | Cửa sổ app lên trước, ở màn Hôm nay. App đang chạy thì không mở tiến trình mới (WIN-01) |
+| Mở bằng tay: menu Start, shortcut, mở lần hai khi app đang chạy | Cửa sổ app lên trước, ở màn mở app, mặc định Hôm nay ([`cai-dat.md`](cai-dat.md) FR-CD-08). App đang chạy thì không mở tiến trình mới (WIN-01) |
 | Bấm trái icon khay, mục `Mở Snow Rise` | Mục 3.3 |
 | Installer, ô "Chạy Snow Rise" ở bước cuối | App chạy như mở bằng tay; lần đầu thì vào onboarding |
 | Chưa xong onboarding, mở bằng mọi cách trên (trừ tự chạy) | Cửa sổ app ở onboarding (PRD mục 5.4) |
 
-- Về Hôm nay như bấm mục Hôm nay ở thanh trái: chuỗi popup đang mở đóng; timer vẫn chạy (điểm 3).
-- Cửa sổ đang thu nhỏ thì được khôi phục về kích thước trước đó. Cửa sổ đang hiện ở màn khác cũng về Hôm nay (điểm 3).
-- Installer: ô "Chạy Snow Rise" được chọn sẵn. Bấm Xong khi ô được chọn thì app chạy; hồ sơ chưa có thì cửa sổ app vào onboarding; cài đè lên bản cũ đã có hồ sơ thì vào Hôm nay (điểm 4).
+- Về màn mở app như bấm mục đó ở thanh trái: chuỗi popup đang mở đóng; timer vẫn chạy (điểm 3).
+- Cửa sổ đang thu nhỏ thì được khôi phục về kích thước trước đó. Cửa sổ đang hiện ở màn khác cũng về màn mở app (điểm 3).
+- Installer: ô "Chạy Snow Rise" được chọn sẵn. Bấm Xong khi ô được chọn thì app chạy; hồ sơ chưa có thì cửa sổ app vào onboarding; cài đè lên bản cũ đã có hồ sơ thì vào màn mở app (điểm 4).
 
 ### 3.2 Đóng, thu nhỏ, thoát hẳn
 
@@ -118,7 +118,7 @@ Theo WIN-02, glossary **Chạy nền**, **Thoát hẳn**.
 Theo WIN-03.
 
 - App đang chạy thì luôn có icon ở khay. Tooltip "Snow Rise". Icon không đổi theo timer hay trạng thái nào khác.
-- **Bấm trái một lần:** cửa sổ app đang ẩn thì hiện, ở Hôm nay (PRD mục 5.4); đang thu nhỏ thì khôi phục; rồi đưa lên trước và nhận focus. Cửa sổ đang hiện thì chỉ đưa lên trước, không ẩn, giữ màn đang xem (điểm 3). Bấm đúp cho cùng kết quả (điểm 6).
+- **Bấm trái một lần:** cửa sổ app đang ẩn thì hiện, ở màn mở app (PRD mục 5.4, FR-CD-08); đang thu nhỏ thì khôi phục; rồi đưa lên trước và nhận focus. Cửa sổ đang hiện thì chỉ đưa lên trước, không ẩn, giữ màn đang xem (điểm 3). Bấm đúp cho cùng kết quả (điểm 6).
 - **Bấm phải:** menu `Mở Snow Rise` · `Thêm việc nhanh` · ─ · `Thoát`.
   - `Mở Snow Rise`: như bấm trái.
   - `Thêm việc nhanh`: mở cửa sổ Thêm việc nhanh (mục 3.5), như phím tắt.
@@ -138,7 +138,7 @@ Theo WIN-12, PRD mục 5.1.
 **Khung:**
 
 - Không có thanh tiêu đề của Windows. Ba nút **– □ ×** do app vẽ, nằm trong một khối ở góc phải trên cửa sổ, cùng tông với app, ở mọi màn (WIN-12). Đang phóng to thì □ thành biểu tượng khôi phục (điểm 9).
-- Header của mọi màn, kể cả Tập trung, Thùng rác, Cài đặt, có vùng trống để:
+- Header của mọi màn, kể cả Tập trung và Cài đặt, có vùng trống để:
   - kéo cửa sổ để di chuyển; kéo lên mép trên màn hình thì phóng to; kéo cửa sổ đang phóng to thì khôi phục;
   - bấm đúp để phóng to hay khôi phục;
   - bấm chuột phải để mở menu hệ thống của Windows.
@@ -270,7 +270,7 @@ FR không phụ thuộc kết quả prototype. Prototype cho thấy một hành 
 
 ## 4. Checklist nghiệm thu
 
-- [ ] **NT-WIN-01** Bật máy thì app tự chạy âm thầm ở khay; mở app từ Start hay shortcut thì thấy ngay Hôm nay; cài xong chạy app được ngay từ installer.
+- [ ] **NT-WIN-01** Bật máy thì app tự chạy âm thầm ở khay; mở app từ Start hay shortcut thì thấy ngay màn mình chọn mở đầu (mặc định Hôm nay); cài xong chạy app được ngay từ installer.
 - [ ] **NT-WIN-02** Đóng cửa sổ mà app vẫn chạy nền, không bị làm phiền; chỉ thoát hẳn khi chủ động chọn ở khay.
 - [ ] **NT-WIN-03** Mở app, thêm việc nhanh hay thoát từ icon khay.
 - [ ] **NT-WIN-04** Cửa sổ app có khung cùng tông với app mà vẫn kéo, phóng to, snap như mọi cửa sổ Windows; mở lại đúng chỗ, đúng cỡ lần trước.
@@ -289,10 +289,10 @@ Mọi FR ở đây là **Bắt buộc**, trừ FR-WIN-32 là **Nên có**.
 **FR-WIN-01** Windows khởi động và tự chạy app thì app chỉ có icon ở khay; không mở cửa sổ app, widget hay cửa sổ Thêm việc nhanh (WIN-04, #20).
 Truy về: NT-WIN-01
 
-**FR-WIN-02** Mở app bằng tay (menu Start, shortcut, mở lần hai khi app đang chạy) thì cửa sổ app hiện lên trước và nhận focus, ở màn Hôm nay, kể cả khi cửa sổ đang ẩn ở khay, đang thu nhỏ (khôi phục về kích thước trước đó) hay đang hiện ở màn khác. Về Hôm nay như bấm mục Hôm nay ở thanh trái: chuỗi popup đang mở đóng, nội dung đang viết trong popup Thêm việc của cửa sổ app mất, timer vẫn chạy. App đang chạy thì không mở tiến trình mới. Chưa xong onboarding thì cửa sổ ở đúng màn onboarding đang làm (FR-OB-26) (WIN-01, PRD mục 5.4, #20).
+**FR-WIN-02** Mở app bằng tay (menu Start, shortcut, mở lần hai khi app đang chạy) thì cửa sổ app hiện lên trước và nhận focus, ở màn mở app (FR-CD-08, mặc định Hôm nay), kể cả khi cửa sổ đang ẩn ở khay, đang thu nhỏ (khôi phục về kích thước trước đó) hay đang hiện ở màn khác. Về màn đó như bấm mục đó ở thanh trái: chuỗi popup đang mở đóng, nội dung đang viết trong popup Thêm việc của cửa sổ app mất, timer vẫn chạy. App đang chạy thì không mở tiến trình mới. Chưa xong onboarding thì cửa sổ ở đúng màn onboarding đang làm (FR-OB-26) Chỗ khác trỏ tới FR-WIN-02 để mở cửa sổ ở một màn đã định (bấm thông báo Windows, PRD mục 5.4) thì cửa sổ ở màn đó, không theo màn mở app (WIN-01, PRD mục 5.4, #20, #74).
 Truy về: NT-WIN-01
 
-**FR-WIN-03** Bước cuối của installer có ô "Chạy Snow Rise", được chọn sẵn. Bấm Xong khi ô được chọn thì app chạy như mở bằng tay: hồ sơ chưa có thì cửa sổ app vào onboarding; cài đè lên bản đã có hồ sơ thì vào Hôm nay. Bỏ chọn ô thì installer đóng, app không chạy (UPD-01, #20).
+**FR-WIN-03** Bước cuối của installer có ô "Chạy Snow Rise", được chọn sẵn. Bấm Xong khi ô được chọn thì app chạy như mở bằng tay: hồ sơ chưa có thì cửa sổ app vào onboarding; cài đè lên bản đã có hồ sơ thì vào màn mở app (FR-CD-08). Bỏ chọn ô thì installer đóng, app không chạy (UPD-01, #20).
 Truy về: NT-WIN-01
 
 ### Đóng, thu nhỏ, thoát
@@ -314,7 +314,7 @@ Truy về: NT-WIN-02
 **FR-WIN-08** App đang chạy thì luôn có icon ở khay, tooltip "Snow Rise". Icon không đổi theo timer hay trạng thái nào khác (WIN-03, #20).
 Truy về: NT-WIN-03
 
-**FR-WIN-09** Bấm trái icon khay một lần: cửa sổ app đang ẩn thì hiện ở màn Hôm nay; đang thu nhỏ thì khôi phục; rồi đưa lên trước và nhận focus. Cửa sổ đang hiện thì chỉ đưa lên trước, giữ màn đang xem, không ẩn. Bấm đúp cho cùng kết quả. Chưa xong onboarding thì cửa sổ ở đúng màn onboarding đang làm (FR-OB-26) (WIN-03, PRD mục 5.4, #20).
+**FR-WIN-09** Bấm trái icon khay một lần: cửa sổ app đang ẩn thì hiện ở màn mở app (FR-CD-08, mặc định Hôm nay); đang thu nhỏ thì khôi phục; rồi đưa lên trước và nhận focus. Cửa sổ đang hiện thì chỉ đưa lên trước, giữ màn đang xem, không ẩn. Bấm đúp cho cùng kết quả. Chưa xong onboarding thì cửa sổ ở đúng màn onboarding đang làm (FR-OB-26) (WIN-03, PRD mục 5.4, #20).
 Truy về: NT-WIN-03
 
 **FR-WIN-10** Bấm phải icon khay mở menu `Mở Snow Rise` · `Thêm việc nhanh` · đường kẻ · `Thoát`, theo đúng thứ tự đó. `Mở Snow Rise` như bấm trái (FR-WIN-09); `Thêm việc nhanh` như phím Thêm việc nhanh (FR-WIN-16); `Thoát` thoát hẳn (FR-WIN-06) (WIN-03, #20).
@@ -331,7 +331,7 @@ Truy về: NT-WIN-04
 **FR-WIN-13** Cửa sổ app nhỏ nhất 960×600 đơn vị logic (theo tỉ lệ hiển thị của Windows). Chiều nào của vùng làm việc của màn hình đang chứa cửa sổ nhỏ hơn thì chiều đó nhỏ nhất bằng vùng làm việc; ví dụ 1920×1080 ở 200% (vùng làm việc 960×492) thì nhỏ nhất 960×492. Kéo mép hay góc không làm cửa sổ nhỏ hơn mức này. Giao diện không vỡ ở kích thước nhỏ nhất đó với tỉ lệ 100–200% (A11Y-04, PRD mục 5.1, #20).
 Truy về: NT-WIN-04
 
-**FR-WIN-14** Cửa sổ app không có thanh tiêu đề của Windows. Ba nút – □ × do app vẽ, trong một khối ở góc phải trên cửa sổ, cùng tông với app, có ở mọi màn (kể cả Tập trung, Thùng rác, Cài đặt). Đang phóng to thì □ là biểu tượng khôi phục; bấm □ thì phóng to hay khôi phục (WIN-12, #20).
+**FR-WIN-14** Cửa sổ app không có thanh tiêu đề của Windows. Ba nút – □ × do app vẽ, trong một khối ở góc phải trên cửa sổ, cùng tông với app, có ở mọi màn (kể cả Tập trung và Cài đặt). Đang phóng to thì □ là biểu tượng khôi phục; bấm □ thì phóng to hay khôi phục (WIN-12, #20).
 Truy về: NT-WIN-04
 
 **FR-WIN-15** Header của mọi màn có vùng trống. Ở vùng đó: kéo để di chuyển cửa sổ; kéo lên mép trên màn hình thì phóng to; kéo cửa sổ đang phóng to thì khôi phục và đi theo chuột; bấm đúp thì phóng to hay khôi phục; bấm chuột phải thì mở menu hệ thống của Windows. Rê chuột lên □ thì hiện Snap Layouts, chọn một ô thì cửa sổ snap vào đó. Win+mũi tên snap như mọi cửa sổ. Kéo mép và góc cửa sổ để đổi kích thước (WIN-12, PRD mục 5.1, #20).
@@ -417,7 +417,7 @@ Truy về: NT-WIN-08
 **FR-WIN-39** App nhớ vị trí widget theo từng màn hình, là cài đặt của máy. Widget hiện trên màn hình của lần thả cuối, ở vị trí đã lưu cho màn hình đó; màn hình đó không còn thì widget hiện ở vị trí lần đầu (FR-WIN-37) trên màn hình chính, vị trí đã lưu không bị xoá. Widget không ra ngoài vùng làm việc: thả mà một phần nằm ngoài, hay vị trí đã lưu ra ngoài sau khi đổi độ phân giải, thì widget được đẩy vào trong vùng làm việc của màn hình chứa phần lớn widget (SRS mục 2.4, #20).
 Truy về: NT-WIN-08
 
-**FR-WIN-40** Widget không giành focus khi tự hiện: cửa sổ đang có focus giữ focus và con trỏ gõ. Bấm các nút trên widget (⏸, ▶, Xong, Nghỉ 5 phút, Tiếp tục công việc, ẩn widget) cũng không lấy focus của cửa sổ khác. Widget không có trong Alt+Tab, không có nút trên taskbar (WIN-08, #20).
+**FR-WIN-40** Widget không giành focus khi tự hiện: cửa sổ đang có focus giữ focus và con trỏ gõ. Bấm các nút trên widget (⏸, ▶, Xong, Nghỉ, Tiếp tục công việc, ẩn widget) cũng không lấy focus của cửa sổ khác. Widget không có trong Alt+Tab, không có nút trên taskbar (WIN-08, #20).
 Truy về: NT-WIN-08
 
 **FR-WIN-41** Widget nằm trên mọi cửa sổ, kể cả app toàn màn hình và cửa sổ Thêm việc nhanh. Win+D (hiện desktop) không làm widget ẩn (WIN-08, TC-SRS-16, #20).
@@ -450,8 +450,8 @@ Hai điểm dưới đây khác câu nguồn của #20; người dùng duyệt t
 
 ### Mở app và khay
 
-3. **Về Hôm nay khi mở bằng tay.** #20 ghi "mở bằng tay hay mở lần hai: cửa sổ lên trước, ở Hôm nay" và "khay: đang mở thì chỉ đưa lên trước". **Đề xuất:** menu Start, shortcut, mở lần hai luôn về Hôm nay, kể cả khi cửa sổ đang hiện ở màn khác, như bấm mục Hôm nay ở thanh trái: chuỗi popup đang mở đóng, nội dung đang viết trong popup Thêm việc của cửa sổ app mất, timer vẫn chạy. Bấm trái khay và `Mở Snow Rise`: cửa sổ đang ẩn thì về Hôm nay (PRD mục 5.4); đang hiện hay thu nhỏ thì chỉ khôi phục và đưa lên trước, giữ màn đang xem. Phương án khác: mọi cách mở đều giữ màn đang xem khi cửa sổ đang hiện. Dòng "Mở app những lần sau" ở PRD mục 5.4 đã sửa theo cách đọc này (FR-WIN-02, 09).
-4. **Ô "Chạy Snow Rise" được chọn sẵn.** Cài đè lên bản đã có hồ sơ (UPD-03) thì app mở ở Hôm nay, không vào onboarding. App chạy từ installer là mở bằng tay, nên có cửa sổ (FR-WIN-03).
+3. **Về Hôm nay khi mở bằng tay.** #20 ghi "mở bằng tay hay mở lần hai: cửa sổ lên trước, ở Hôm nay" và "khay: đang mở thì chỉ đưa lên trước". **Đề xuất:** menu Start, shortcut, mở lần hai luôn về Hôm nay, kể cả khi cửa sổ đang hiện ở màn khác, như bấm mục Hôm nay ở thanh trái: chuỗi popup đang mở đóng, nội dung đang viết trong popup Thêm việc của cửa sổ app mất, timer vẫn chạy. Bấm trái khay và `Mở Snow Rise`: cửa sổ đang ẩn thì về Hôm nay (PRD mục 5.4); đang hiện hay thu nhỏ thì chỉ khôi phục và đưa lên trước, giữ màn đang xem. Phương án khác: mọi cách mở đều giữ màn đang xem khi cửa sổ đang hiện. Dòng "Mở app những lần sau" ở PRD mục 5.4 đã sửa theo cách đọc này (FR-WIN-02, 09). Sửa ở #79: "Hôm nay" ở điểm này nay là màn mở app, chọn ở Cài đặt › Chung, mặc định Hôm nay (#74, FR-CD-08).
+4. **Ô "Chạy Snow Rise" được chọn sẵn.** Cài đè lên bản đã có hồ sơ (UPD-03) thì app mở ở màn mở app (mặc định Hôm nay, #74), không vào onboarding. App chạy từ installer là mở bằng tay, nên có cửa sổ (FR-WIN-03).
 5. **Mục Đóng ở menu hệ thống** (bấm chuột phải vùng trống của header, hay Alt+Space) như × và Alt+F4: chạy nền (FR-WIN-04).
 6. **Bấm đúp icon khay** cho cùng kết quả với bấm một lần, không bật tắt cửa sổ (FR-WIN-09).
 

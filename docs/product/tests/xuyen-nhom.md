@@ -1,6 +1,6 @@
 # Test xuyên nhóm
 
-Cập nhật: 08/12/2026 · Trạng thái: bản nháp, chờ duyệt (#10), sửa theo #15, #46, #16 (#51), #17 (#58), #18 (#62), #20 (#68), #21 (#72), #22 (#76)
+Cập nhật: 08/12/2026 · Trạng thái: bản nháp, chờ duyệt (#10), sửa theo #15, #46, #16 (#51), #17 (#58), #18 (#62), #20 (#68), #21 (#72), #22 (#76), #74 (#79)
 
 Các kịch bản ở đây đi qua nhiều nhóm tính năng cùng lúc, để bắt lỗi ở chỗ các nhóm nối vào nhau mà test của từng nhóm không thấy. Viết theo [khuôn test case](khuon.md). Quy tắc nền: vòng đời việc (#7), thời gian và tuần (SRS mục 2.3), ràng buộc sẵn sàng cloud (SRS mục 3).
 
@@ -18,7 +18,7 @@ Từ lúc cài tới lúc có việc đầu tiên, có và không có Claude Cod
 
 | | |
 |---|---|
-| Truy về | UPD-01, UPD-02, CLD-05, WIN-02, WIN-04, FR-VIEC-01, FR-VIEC-03, FR-HN-11, FR-HN-12, FR-BL-02, FR-WIN-01, FR-WIN-03, FR-WIN-04, FR-WIN-09, FR-WIN-33, FR-OB-01, FR-OB-08, FR-OB-13, FR-OB-22, FR-OB-23 |
+| Truy về | UPD-01, UPD-02, CLD-05, WIN-02, WIN-04, FR-VIEC-01, FR-VIEC-03, FR-HN-11, FR-HN-12, FR-BL-02, FR-WIN-01, FR-WIN-03, FR-WIN-04, FR-WIN-09, FR-WIN-33, FR-OB-01, FR-OB-08, FR-OB-13, FR-OB-22, FR-OB-23, FR-AG-02, FR-CD-08, FR-CD-10, FR-CD-28 |
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Thủ công |
@@ -28,14 +28,14 @@ Từ lúc cài tới lúc có việc đầu tiên, có và không có Claude Cod
 |---|---|---|
 | 1 | Chạy installer | Cài xong mà không hỏi quyền admin. Nếu SmartScreen cảnh báo, chọn vẫn chạy thì cài tiếp được. Bước cuối có ô "Chạy Snow Rise" đang được chọn |
 | 2 | Bấm Xong ở installer | App chạy, cửa sổ app phóng to ở Splash, rồi màn Giới thiệu của onboarding. Chưa có hồ sơ nào ([ADR-0029](../../adr/0029-onboarding-nam-man-ho-so-tao-khi-xong.md)) |
-| 3 | Đi hết onboarding: ở màn Chọn giờ làm việc chọn 08:30–17:30; ở màn Kết nối lịch bấm Tiếp tục; ở màn Kết nối agent (báo chưa cài Claude Code) bấm Tiếp tục | Tạo đúng một hồ sơ; vào màn Hôm nay. Tab Agent không hiện ở thanh bên |
-| 4 | Mở Cài đặt | Timezone theo Windows, lịch làm việc Thứ Hai–Thứ Sáu, giờ làm mặc định 08:30–17:30 và không thứ nào có giờ làm riêng, không có cài đặt mốc đầu ngày, tự khởi động đang bật. Có hai channel "Công việc" và "Cá nhân" |
+| 3 | Đi hết onboarding: ở màn Chọn giờ làm việc chọn 08:30–17:30; ở màn Kết nối lịch bấm Tiếp tục; ở màn Kết nối agent (báo chưa cài Claude Code) bấm Tiếp tục | Tạo đúng một hồ sơ; vào màn Hôm nay. Thanh bên có tab Agent; mở tab thì thấy khối hướng dẫn kết nối "Chưa cài Claude Code" thay cho khung trò chuyện |
+| 4 | Mở Cài đặt | Mở ở mục Chung. Mục Lịch: giờ làm 08:30–17:30, không có chỗ chọn ngày làm việc hay giờ làm từng thứ, không có cài đặt mốc đầu ngày. Không mục nào hiện timezone. Mục Windows: tự khởi động đang bật. Mục Channel: "Công việc" và "Cá nhân" |
 | 5 | Tạo một việc cho hôm nay | Việc hiện trong danh sách hôm nay, ngày dự định là hôm nay |
 | 6 | Đóng cửa sổ bằng × | Cửa sổ ẩn, không có nút trên taskbar, không có toast hay thông báo nào; icon vẫn ở khay, tiến trình vẫn chạy |
 | 7 | Khởi động lại Windows, đăng nhập | App tự chạy ở khay, không tự mở cửa sổ |
-| 8 | Mở app từ khay | Mở lại màn Hôm nay, việc ở bước 5 vẫn còn. Onboarding không chạy lại |
+| 8 | Mở app từ khay | Mở ở màn mở app (mặc định Hôm nay), việc ở bước 5 vẫn còn. Onboarding không chạy lại |
 
-Ghi chú: Thủ công vì cần installer, khay và khởi động lại Windows. Bước 2 theo FR-WIN-03, FR-OB-01, 08; bước 3 theo FR-OB-22, 23 (hồ sơ chỉ tạo khi xong onboarding, thay "tạo hồ sơ ngay khi app chạy" ghi trước đây); bước 7 theo WIN-04 và FR-WIN-01 (tự chạy thì chỉ có icon khay, #20); bước 8 theo FR-WIN-09.
+Ghi chú: Thủ công vì cần installer, khay và khởi động lại Windows. Bước 2 theo FR-WIN-03, FR-OB-01, 08; bước 3 theo FR-OB-22, 23 (hồ sơ chỉ tạo khi xong onboarding, thay "tạo hồ sơ ngay khi app chạy" ghi trước đây); bước 7 theo WIN-04 và FR-WIN-01 (tự chạy thì chỉ có icon khay, #20); bước 8 theo FR-WIN-09, FR-CD-08. Sửa ở #79: bước 3 tab Agent luôn hiện (#74, thay "tab Agent không hiện"); bước 4 timezone không hiện trong Cài đặt (FR-CD-28), một giờ làm cho mọi ngày (FR-CD-10).
 
 #### TC-XN-02 · Mở app lần đầu khi đã có Claude Code
 
@@ -97,7 +97,7 @@ Ghi chú: agent ghi thẳng, không có thẻ duyệt ([ADR-0025](../../adr/0025
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Mở Hôm nay | Tab Agent không hiện |
+| 1 | Mở Hôm nay | Thanh bên có tab Agent, là khối hướng dẫn kết nối (lần dò chưa đạt, FR-AG-02) |
 | 2 | Trong danh sách hôm nay, chọn "Viết báo cáo tuần" (đang hiện ké), bấm T | Việc có ngày dự định 08/12, không còn hiện ké |
 | 3 | Mở tab Lưu trữ, kéo "Đọc tài liệu Tauri" vào hôm nay, dời "Đặt lịch khám răng" sang T5 10/12 | Ngày dự định lần lượt 08/12 và 10/12 |
 | 4 | Làm bước 4–7 của TC-XN-03 | Kết quả như TC-XN-03 |
@@ -237,7 +237,7 @@ Ngày làm việc đứng yên, thời điểm tuyệt đối đổi giờ hiể
 
 | | |
 |---|---|
-| Truy về | CLD-02, CLD-03, CLD-09, FR-VIEC-10, FR-VIEC-32, FR-VIEC-35, FR-BL-01, FR-BL-23, FR-AG-45, FR-AG-47, FR-TB-07, FR-TB-18. FR: chờ #79 |
+| Truy về | CLD-02, CLD-03, CLD-09, FR-VIEC-10, FR-VIEC-32, FR-VIEC-35, FR-BL-01, FR-BL-23, FR-AG-45, FR-AG-47, FR-TB-07, FR-TB-18, FR-CD-28, FR-CD-29, FR-CD-30 |
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện. Chạy thêm một lần Thủ công bằng cách đổi timezone của Windows |
@@ -246,8 +246,8 @@ Ngày làm việc đứng yên, thời điểm tuyệt đối đổi giờ hiể
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Đổi timezone của Windows sang `Asia/Tokyo` | App nhận timezone mới mà không cần khởi động lại |
-| 2 | Xem Hôm nay | Hôm nay vẫn là 08/12. Timezone mới có hiệu lực từ ngày làm việc kế tiếp (thời điểm chính xác ngày 08/12 kết thúc: chờ #79) |
+| 1 | Đổi timezone của Windows sang `Asia/Tokyo` | App nhận timezone mới mà không cần khởi động lại; không có thông báo, toast hay dòng báo nào |
+| 2 | Xem Hôm nay | Hôm nay vẫn là 08/12 (lúc đó 12:00 08/12 Tokyo). Ngày 08/12 kết thúc lúc 00:00 Tokyo |
 | 3 | Xem A | Ngày dự định vẫn 09/12. Hạn chót hiện 19:00 ngày 09/12. Timebox hiện 16:00–17:00 ngày 09/12 |
 | 4 | Xem bản ghi thời gian | Vẫn thuộc ngày 08/12, hiện 11:00–11:30 |
 | 5 | Đồng hồ tới T4 09/12 08:00 Tokyo | Hôm nay là 09/12. Instance S ngày 09/12 đã sinh trước khi đổi timezone nên timebox giữ 07:00 Hà Nội, hiện 09:00 Tokyo. Instance S ngày gốc 23/12, sinh sau khi đổi, có timebox 07:00 Tokyo |
@@ -259,24 +259,27 @@ Ngày làm việc đứng yên, thời điểm tuyệt đối đổi giờ hiể
 
 | | |
 |---|---|
-| Truy về | CLD-03. FR: chờ #79 |
+| Truy về | CLD-03, CLD-09, FR-CD-30, FR-CD-31, FR-TB-31 |
 | Dạng | Biên |
 | Ưu tiên | P2 |
 | Cách chạy | Unit |
-| Tiền điều kiện | MAU-TRONG, timezone `Asia/Tokyo`. Đồng hồ: T4 09/12/2026 05:00 Tokyo (hôm nay là 09/12) |
+| Tiền điều kiện | MAU-TRONG, timezone `Asia/Tokyo`. Đồng hồ: T4 09/12/2026 05:00 Tokyo (hôm nay là 09/12). Nhắc đầu ngày 07:00 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Đổi timezone sang `America/Los_Angeles` (lúc đó là 12:00 T3 08/12 tại Los Angeles) | Hôm nay không quay về 08/12. Ngày làm việc không bao giờ đi lùi (cách chuyển chờ #79) |
-| 2 | Đồng hồ chạy tới 00:00 kế tiếp theo giờ Los Angeles | Hôm nay là 10/12 (chờ #79) |
+| 1 | Đổi timezone sang `America/Los_Angeles` (lúc đó là 12:00 T3 08/12 tại Los Angeles) | Hôm nay vẫn là 09/12, không quay về 08/12 |
+| 2 | Đồng hồ tới 00:00 T4 09/12 giờ Los Angeles | Hôm nay vẫn là 09/12; không có quy tắc sang ngày nào chạy |
+| 3 | Đồng hồ tới 07:00 T4 09/12 giờ Los Angeles | Báo Nhắc đầu ngày của 09/12, một lần (lúc đổi timezone, 07:00 Tokyo chưa tới) |
+| 4 | Đồng hồ tới 23:59 T4 09/12 giờ Los Angeles | Hôm nay vẫn là 09/12. Không có Nhắc đầu ngày thứ hai trong ngày 09/12 |
+| 5 | Đồng hồ tới 00:00 T5 10/12 giờ Los Angeles | Hôm nay là 10/12; quy tắc sang ngày chạy. Ngày 09/12 kéo dài khoảng 41 giờ |
 
-Ghi chú: kết quả mong đợi là đề xuất của #10, #79 viết theo [ADR-0031](../../adr/0031-doi-timezone-hom-nay-khong-di-lui.md).
+Ghi chú: theo [ADR-0031](../../adr/0031-doi-timezone-hom-nay-khong-di-lui.md) (#74). Sửa ở #79: thay các kết quả còn để ngỏ trước đây.
 
 #### TC-XN-13 · Nửa đêm không tồn tại vì đổi giờ mùa hè
 
 | | |
 |---|---|
-| Truy về | CLD-02, FR-BL-01. FR: chờ #79 |
+| Truy về | CLD-02, CLD-03, FR-BL-01, FR-CD-30 |
 | Dạng | Biên |
 | Ưu tiên | P2 |
 | Cách chạy | Unit |
@@ -284,7 +287,7 @@ Ghi chú: kết quả mong đợi là đề xuất của #10, #79 viết theo [A
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Đồng hồ tới 01:00 giờ mùa hè, CN 14/03/2027 | Hôm nay là 14/03/2027, bắt đầu lúc 01:00 (đề xuất, chờ #79) |
+| 1 | Đồng hồ tới 01:00 giờ mùa hè, CN 14/03/2027 | Hôm nay là 14/03/2027, bắt đầu lúc 01:00, thời điểm đầu tiên có thật của ngày; quy tắc sang ngày chạy lúc đó, một lần |
 | 2 | Xem timebox của series lập lịch cứng lúc 07:00 | Vẫn lúc 07:00 giờ địa phương |
 | 3 | Xem trục giờ của ngày 14/03 ở màn Lịch kiểu xem Ngày | Trục vẫn 00:00–24:00; cách vẽ giờ không tồn tại do design chốt |
 
@@ -339,17 +342,23 @@ Sao lưu, khôi phục, cập nhật app và tắt đột ngột. Khôi phục �
 
 | | |
 |---|---|
-| Truy về | UPD-03, UPD-04, CLD-12, FR-OB-01 |
+| Truy về | UPD-03, UPD-04, CLD-05, CLD-12, PRIV-02, FR-OB-01, FR-CD-21, FR-CD-24, FR-CD-25, FR-CD-27 |
 | Dạng | Chính |
 | Ưu tiên | P2 |
 | Cách chạy | Thủ công |
-| Tiền điều kiện | Đã cài bản trước, có dữ liệu MAU-TUAN. Có installer của bản mới với ít nhất một migration |
+| Tiền điều kiện | Đã cài bản trước, có dữ liệu MAU-TUAN. Repo `tannguyenho/snow-rise` có một release ổn định mới hơn, với ít nhất một migration, ký bằng khoá updater. Có installer của một bản mới hơn nữa để cài tay |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Cài bản mới đè lên bản cũ | Migration tự chạy. Dữ liệu còn nguyên. Có một bản sao của file DB trước migration |
-| 2 | Gỡ app | Thư mục dữ liệu vẫn còn |
-| 3 | Cài lại | Dữ liệu hiện lại. Đã có hồ sơ nên không chạy onboarding: Splash xong vào thẳng Hôm nay |
+| 1 | Chạy một timer. Mở Cài đặt › Cập nhật, bấm "Kiểm tra" | "Có bản <số phiên bản mới>" kèm nút "Cập nhật" |
+| 2 | Bấm "Cập nhật" | App tải bản mới, mục hiện tiến độ; vẫn thao tác được trong app. Tải xong thì app thoát hẳn không hỏi; timer tự dừng và lưu bản ghi |
+| 3 | Chờ | Installer chạy không cần bấm. Cài xong app tự mở lại: Splash, rồi Hôm nay; không chạy onboarding. Mục Cập nhật hiện số phiên bản mới |
+| 4 | Kiểm dữ liệu và thư mục của app | Migration đã chạy, dữ liệu còn nguyên. Có một bản sao file DB trước migration. Có installer của bản ngay trước |
+| 5 | Cài bản mới hơn nữa bằng installer tải tay, đè lên | Cài được. Dữ liệu còn nguyên |
+| 6 | Gỡ app | Thư mục dữ liệu vẫn còn |
+| 7 | Cài lại | Dữ liệu hiện lại. Đã có hồ sơ nên không chạy onboarding: Splash xong vào màn mở app |
+
+Ghi chú: sửa ở #79 theo [ADR-0030](../../adr/0030-tu-cap-nhat-tu-github-releases.md) (#74): cập nhật trong app thay "cập nhật bằng tay"; cài đè bằng tay vẫn được (bước 5). Chi tiết từng trạng thái của mục Cập nhật: [`tests/cai-dat.md`](cai-dat.md).
 
 #### TC-XN-17 · Tắt đột ngột khi timer đang chạy
 
@@ -374,11 +383,11 @@ Sao lưu, khôi phục, cập nhật app và tắt đột ngột. Khôi phục �
 | Yêu cầu | Test case |
 |---|---|
 | CLD-02 | TC-XN-10, TC-XN-11, TC-XN-13 |
-| CLD-03 | TC-XN-11, TC-XN-12 |
+| CLD-03 | TC-XN-11, TC-XN-12, TC-XN-13 |
 | CLD-04 | TC-XN-08 |
-| CLD-05 | TC-XN-01 |
+| CLD-05 | TC-XN-01, TC-XN-16 |
 | CLD-07 | TC-XN-14 |
-| CLD-09 | TC-XN-06, TC-XN-08, TC-XN-09, TC-XN-11 |
+| CLD-09 | TC-XN-06, TC-XN-08, TC-XN-09, TC-XN-11, TC-XN-12 |
 | CLD-10 | TC-XN-03, TC-XN-06, TC-XN-08 |
 | CLD-12 | TC-XN-15, TC-XN-16 |
 | CLD-13 | TC-XN-15 |
@@ -393,5 +402,5 @@ Sao lưu, khôi phục, cập nhật app và tắt đột ngột. Khôi phục �
 | UPD-03, UPD-04 | TC-XN-16 |
 | SAFE-01 | TC-XN-17 |
 | SAFE-02 | TC-XN-15, TC-XN-17 |
-| PRIV-02 | TC-XN-05 |
+| PRIV-02 | TC-XN-05, TC-XN-16 |
 | ADR-0002 | TC-XN-02, TC-XN-03, TC-XN-04, TC-XN-05 |

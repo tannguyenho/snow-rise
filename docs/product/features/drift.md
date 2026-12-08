@@ -1,6 +1,6 @@
 # Nhóm Drift
 
-Cập nhật: 05/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#35), sửa theo #15, #46, sửa theo #16 (#51), sửa theo #18 (#62)
+Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#35), sửa theo #15, #46, sửa theo #16 (#51), sửa theo #18 (#62), sửa FR-DRIFT-09 theo #74 (#79)
 
 Flow, checklist nghiệm thu và FR của nhóm Drift. Nguồn là kết quả grilling ở #13 và vòng đời việc ở #7; chỗ hiện việc tới hạn sửa theo #15 ([ADR-0015](../../adr/0015-viec-do-va-viec-toi-han-hien-ke-trong-danh-sach-hom-nay.md)). Giờ trôi, ngày đã qua và bộ lọc sửa theo #16 ([`bang-va-lich.md`](bang-va-lich.md), [ADR-0017](../../adr/0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md), [ADR-0019](../../adr/0019-ngay-da-qua-nhan-tha-de-log-viec-thanh-hoan-thanh.md)). Mô hình dữ liệu và ràng buộc chung nằm ở [`SRS.md`](../SRS.md); mâu thuẫn thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md): Drift, Ngăn, Nháp, Keep / Let go, Trôi vào Drift, Số ngày bị hoãn. Test case: [`tests/drift.md`](../tests/drift.md).
 
@@ -285,7 +285,7 @@ Truy về: NT-DRIFT-02
 **FR-DRIFT-08** Ngăn trống đang mở hiện một vùng thả. Drift không có việc nào thì đầu màn hiện câu trạng thái trống, sáu ngăn vẫn hiện.
 Truy về: NT-DRIFT-02
 
-**FR-DRIFT-09** Thanh bên phải của màn Lưu trữ có các tab Hôm nay, Lịch, Mục tiêu, Tìm kiếm, Agent (Agent ẩn khi chưa kết nối Claude Code); không có tab Lưu trữ.
+**FR-DRIFT-09** Thanh bên phải của màn Lưu trữ có các tab Hôm nay, Lịch, Mục tiêu, Tìm kiếm, Agent (Agent luôn hiện; chưa kết nối Claude Code thì là khối hướng dẫn kết nối, FR-AG-02); không có tab Lưu trữ.
 Truy về: NT-DRIFT-05
 
 **FR-DRIFT-10** Tab Hôm nay và tab Lịch ở màn Lưu trữ hiện một ngày, mặc định hôm nay, có nút ‹ › lùi hoặc tiến một ngày và ô chọn ngày trên lịch. Hai tab dùng chung ngày đang xem. Rời màn Lưu trữ rồi quay lại thì ngày đang xem về hôm nay. Khi đang xem hôm nay, tab Hôm nay hiện đúng danh sách hôm nay, kể cả việc hiện ké (ADR-0015, #15). Tab Lịch vẽ một ngày như kiểu xem Ngày của màn Lịch (FR-BL-22). Ngày đang xem đã qua thì hai tab mờ một bậc, layout giữ nguyên (FR-BL-11). Tab Hôm nay của màn Lịch là đúng tab Hôm nay này (FR-BL-20) (#16).
@@ -392,7 +392,7 @@ Truy về: NT-DRIFT-01, NT-DRIFT-08
 Những điểm #13 chưa nói thẳng, được suy ra khi viết FR. Đã duyệt 03/12/2026 (#35):
 
 - **Thời điểm trôi không sớm hơn lần chạy trước** (FR-DRIFT-28). #13 chốt nhật ký ghi "thời điểm lẽ ra trôi". Khi một việc chỉ đủ điều kiện sau khi người dùng bỏ hạn chót hay đổi lịch làm việc, "thời điểm lẽ ra trôi" theo dữ liệu mới có thể rơi vào lúc người dùng còn thấy việc hiện ké trong danh sách hôm nay. Chặn bằng mốc "lần chạy trước". App lưu thời điểm chạy gần nhất của bước trôi (SRS mục 2.5).
-- **Việc chỉ trôi lúc 00:00.** Bỏ hạn chót hay đổi lịch làm việc giữa ngày không làm việc trôi ngay; việc trôi lúc 00:00 kế tiếp. (Trước #16 là "mốc đầu ngày"; mốc này đã bỏ theo ADR-0017.)
+- **Việc chỉ trôi lúc 00:00.** Bỏ hạn chót hay đổi lịch làm việc (sau 1.0, #74) giữa ngày không làm việc trôi ngay; việc trôi lúc 00:00 kế tiếp. (Trước #16 là "mốc đầu ngày"; mốc này đã bỏ theo ADR-0017.)
 - **Ngày dự định nằm ngoài lịch làm việc** không được đếm; đếm bắt đầu từ ngày làm việc kế tiếp trong lịch.
 - **Keep "4 tuần" đếm theo tuần ISO:** Keep ở tuần W thì không hỏi ở W+1 tới W+3, hỏi lại từ W+4.
 - **Việc không được Keep / Let go** thì không được tính là Keep. (Trước #18 là "bỏ qua bước Keep / Let go"; bước đã bỏ cùng Weekly Settle.)

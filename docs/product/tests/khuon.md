@@ -1,6 +1,6 @@
 # Khuôn test case
 
-Cập nhật: 08/12/2026 · Trạng thái: bản nháp, chờ duyệt (#10), sửa theo #15, #16 (#51), #18 (#62), #20 (#68), #21 (#72), #22 (#76)
+Cập nhật: 08/12/2026 · Trạng thái: bản nháp, chờ duyệt (#10), sửa theo #15, #16 (#51), #18 (#62), #20 (#68), #21 (#72), #22 (#76), #74 (#79)
 
 File này quy định cách viết test case cho Snow Rise 1.0. Mọi file trong `tests/` theo khuôn này. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md), mã yêu cầu theo [SRS mục 1.2](../SRS.md#12-quy-ước-mã).
 
@@ -77,13 +77,14 @@ Test case không ghi gì thì hiểu theo bảng này.
 | Máy | Windows 11 x64, bản đã cài bằng installer (UPD-01) với test Thủ công; bản build test với test Giao diện |
 | Timezone | `Asia/Ho_Chi_Minh` (UTC+7, không có giờ mùa hè) |
 | Ngày làm việc | Ngày lịch 00:00–24:00 ([ADR-0017](../../adr/0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md)) |
-| Giờ làm | 09:00–18:00 mọi ngày (giờ làm mặc định, không có giờ làm riêng) |
+| Giờ làm | 09:00–18:00, áp cho mọi ngày (bản 1.0 chỉ có một giờ làm, #74) |
 | Lịch làm việc | Thứ Hai–Thứ Sáu |
 | Tuần tham chiếu | T2 07/12/2026 – CN 13/12/2026 (ISO 2026-W50) |
 | Giao diện | Sáng, thu phóng 100% |
-| Claude Code | Chưa kết nối; tab Agent ẩn |
+| Cài đặt › Chung (trừ Giao diện), Tập trung | Theo mặc định của [`cai-dat.md`](../features/cai-dat.md) FR-CD-06, 16: màn mở app là Hôm nay; không ẩn việc đã xong; bấm ▶ thì vào màn Tập trung; thời lượng nghỉ 5 phút; tự hiện widget và tiếng chuông bật |
+| Claude Code | Chưa kết nối: lần dò chưa đạt, tab Agent hiện khối hướng dẫn kết nối |
 | Google Calendar | Chưa kết nối |
-| Nhắc | Theo mặc định của Cài đặt › Thông báo ([`thong-bao.md`](../features/thong-bao.md) FR-TB-32 đến 36): mọi loại bật; Nhắc đầu ngày 07:00 và, với giờ làm mặc định, Nhắc cuối ngày 17:45 ở Thứ Hai–Thứ Sáu; Nhắc cuối tuần Chủ Nhật 20:00; Việc tới giờ và Sự kiện Google trước 15 phút. Cửa sổ app có focus thì lời nhắc là toast trong app |
+| Nhắc | Theo mặc định của Cài đặt › Thông báo ([`thong-bao.md`](../features/thong-bao.md) FR-TB-32 đến 36): mọi loại bật; Nhắc đầu ngày 07:00 và, với giờ làm 09:00–18:00, Nhắc cuối ngày 17:45 ở Thứ Hai–Thứ Sáu; Nhắc cuối tuần Chủ Nhật 20:00; Việc tới giờ và Sự kiện Google trước 15 phút. Cửa sổ app có focus thì lời nhắc là toast trong app |
 
 **Cách ghi ngày giờ:** thứ viết tắt + ngày `vi-VN` + giờ 24h, ví dụ "T3 08/12/2026 09:00". Giờ không ghi timezone thì hiểu theo timezone hiện tại của hồ sơ. Khi test đổi timezone, ghi rõ cả hai, ví dụ "17:00 Hà Nội (19:00 Tokyo)".
 

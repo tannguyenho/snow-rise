@@ -213,7 +213,7 @@ Phần lớn test ở đây là **Thủ công**: khay, focus giữa các app, ph
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Khôi phục cửa sổ. Kéo góc phải dưới vào trong hết cỡ | Cửa sổ dừng ở 960×600, không nhỏ hơn |
-| 2 | Ở 960×600, mở lần lượt Hôm nay, Bảng, Lịch, Tập trung, Lưu trữ, Thùng rác, Cài đặt, popup Chi tiết việc | Không chữ nào bị cắt, không thành phần nào chồng nhau, khối – □ × và vùng trống của header vẫn có ở mọi màn |
+| 2 | Ở 960×600, mở lần lượt Hôm nay, Bảng, Lịch, Tập trung, Lưu trữ, Cài đặt (mọi mục, kể cả Thùng rác), popup Chi tiết việc | Không chữ nào bị cắt, không thành phần nào chồng nhau, khối – □ × và vùng trống của header vẫn có ở mọi màn |
 | 3 | Đổi tỉ lệ hiển thị sang 150%. Kéo góc vào trong hết cỡ | Cửa sổ dừng ở 1440×900 pixel thật (960×600 đơn vị logic). Như bước 2 |
 | 4 | Đổi tỉ lệ hiển thị sang 200% (vùng làm việc 960×492 đơn vị logic). Khôi phục cửa sổ, kéo góc vào trong hết cỡ | Cửa sổ dừng ở 960×492 đơn vị logic (1920×984 pixel thật), không tràn ra ngoài vùng làm việc. Như bước 2 |
 
@@ -230,7 +230,7 @@ Phần lớn test ở đây là **Thủ công**: khay, focus giữa các app, ph
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Lần lượt mở Hôm nay, Bảng, Lịch, Tập trung, Lưu trữ, Thùng rác, Cài đặt | Ở mọi màn: không có thanh tiêu đề của Windows; ba nút – □ × nằm trong một khối ở góc phải trên, cùng tông với app; header có vùng trống |
+| 1 | Lần lượt mở Hôm nay, Bảng, Lịch, Tập trung, Lưu trữ, Cài đặt | Ở mọi màn: không có thanh tiêu đề của Windows; ba nút – □ × nằm trong một khối ở góc phải trên, cùng tông với app; header có vùng trống |
 | 2 | Ở từng màn, kéo vùng trống của header | Cửa sổ đi theo chuột |
 | 3 | Bấm đúp vùng trống của header | Cửa sổ phóng to; □ thành biểu tượng khôi phục. Bấm đúp lần nữa: cửa sổ về 1280×800 |
 | 4 | Bấm □, rồi bấm □ lần nữa | Phóng to, rồi khôi phục |

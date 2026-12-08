@@ -1,6 +1,6 @@
 # Test case nhóm Việc
 
-Cập nhật: 08/12/2026 · Trạng thái: bản nháp, chờ duyệt (#31; sửa theo #15, #46; sửa theo #16 (#51); sửa theo #17 (#58); sửa theo #20 (#68); sửa theo #22 (#76))
+Cập nhật: 08/12/2026 · Trạng thái: bản nháp, chờ duyệt (#31; sửa theo #15, #46; sửa theo #16 (#51); sửa theo #17 (#58); sửa theo #20 (#68); sửa theo #22 (#76); sửa TC-VIEC-11 theo #74 (#79))
 
 Test case cho [`features/viec.md`](../features/viec.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Test case không ghi đồng hồ thì dùng "Đồng hồ: T3 08/12/2026 09:00".
 
@@ -203,17 +203,17 @@ Priority, Kế hoạch, hạn chót và ngày dự định.
 
 | | |
 |---|---|
-| Truy về | FR-VIEC-10 |
+| Truy về | FR-VIEC-10, FR-CD-29, FR-CD-30 |
 | Dạng | Biên |
 | Ưu tiên | P2 |
 | Cách chạy | Unit |
 | Tiền điều kiện | MAU-TRONG. Đồng hồ: T5 10/12/2026 10:00 Hà Nội |
 | Dữ liệu | Việc A hạn chót T6 11/12 không có giờ. Việc B hạn chót T6 11/12 17:00 Hà Nội. Cả hai chưa xong |
-| Ghi chú | Hạn chót chỉ có ngày quá hạn lúc 00:00 ngày lịch hôm sau theo timezone hiện tại (#16, ADR-0017; bỏ phần đổi mốc đầu ngày). Không kiểm đổi timezone ngược về sau khi đã quá hạn: timezone mới chỉ có hiệu lực từ ngày làm việc kế tiếp (SRS mục 2.4), và lúc ngày kết thúc khi đổi timezone chờ #79 |
+| Ghi chú | Hạn chót chỉ có ngày quá hạn lúc 00:00 ngày lịch hôm sau theo timezone hiện tại (#16, ADR-0017; bỏ phần đổi mốc đầu ngày). Đổi timezone theo [ADR-0031](../../adr/0031-doi-timezone-hom-nay-khong-di-lui.md) (#74): giờ hiện theo timezone mới ngay, ngày kết thúc lúc 00:00 theo timezone mới, hôm nay không đi lùi. Sửa ở #79: thay "có hiệu lực từ ngày làm việc kế tiếp" |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Đổi timezone sang `Asia/Tokyo` (có hiệu lực từ ngày làm việc kế tiếp, SRS mục 2.4) | A vẫn hạn 11/12, không có giờ. B hiện 11/12 19:00 |
+| 1 | Đổi timezone sang `Asia/Tokyo` (lúc đó 12:00 T5 10/12 Tokyo) | A vẫn hạn 11/12, không có giờ. B hiện 11/12 19:00 ngay. Hôm nay vẫn là 10/12 |
 | 2 | Đồng hồ tới T6 11/12 23:59 Tokyo (21:59 Hà Nội) | A chưa quá hạn |
 | 3 | Đồng hồ tới T7 12/12 00:00 Tokyo (T6 11/12 22:00 Hà Nội) | A quá hạn |
 
@@ -302,7 +302,7 @@ Xem và sửa một việc trong popup Chi tiết việc.
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Mở Thùng rác, bấm A | Popup Chi tiết việc của A; không trường nào sửa được; không có menu ⋯; có nút Khôi phục |
+| 1 | Mở Cài đặt › Thùng rác, bấm A | Popup Chi tiết việc của A; không trường nào sửa được; không có menu ⋯; có nút Khôi phục |
 | 2 | Bấm Khôi phục | A về Đã xếp ở 08/12; A không còn ở Thùng rác |
 
 ## 5. Vòng đời
@@ -747,21 +747,9 @@ Sửa một lần không đụng series; thao tác series chỉ đổi các lầ
 | 1 | Đổi quy tắc S sang Mỗi tuần vào T4 và T5 | Lần 08/12 không đổi. Lần 09/12 và 10/12 (khớp) giữ trong S. Lần 11/12 và lần ngày gốc 12/12 (không khớp) tách thành việc thường; 11/12 và 12/12 thành ngày ngoại lệ; nhật ký của chúng ghi "Tách khỏi series". Các lần chưa ai đụng không khớp (13–15/12, 18–22/12) bị bỏ, có `deleted_at`, không ở thùng rác. Có lần mới cho 16/12 và 17/12. Mỗi ngày gốc có nhiều nhất một lần chưa bị xoá |
 | 2 | Đổi quy tắc S lần nữa sang Mỗi ngày | Không có lần nào cho 11/12 và 12/12. Mỗi ngày gốc khác từ 09/12 tới 22/12 có đúng một lần chưa bị xoá |
 
-#### TC-VIEC-41 · Đổi lịch làm việc
+#### TC-VIEC-41 · Đổi lịch làm việc (bỏ)
 
-| | |
-|---|---|
-| Truy về | FR-VIEC-41 |
-| Dạng | Chính |
-| Ưu tiên | P2 |
-| Cách chạy | Tích hợp |
-| Tiền điều kiện | MAU-TRONG. Lịch làm việc T2–T6 |
-| Dữ liệu | Series S "Các ngày trong lịch làm việc", lần đầu 08/12. Lần 11/12 (T6) đã sửa riêng. Series R Mỗi ngày, lần đầu 08/12 |
-
-| # | Bước | Kết quả mong đợi |
-|---|---|---|
-| 1 | Ở Cài đặt, đổi lịch làm việc thành T2, T3, T4, T5, T7 | Với S: lần 08/12 không đổi; lần 18/12 (T6, chưa ai đụng) bị bỏ; lần 11/12 tách thành việc thường, 11/12 thành ngày ngoại lệ; có lần mới cho T7 12/12 và T7 19/12 |
-| 2 | Xem R | Không đổi |
+Bỏ ở #79: bản 1.0 không đổi được lịch làm việc, ngày làm việc cố định Thứ Hai–Thứ Sáu (#74, FR-VIEC-41 bỏ).
 
 #### TC-VIEC-42 · Dừng lặp
 
@@ -938,7 +926,7 @@ Sửa một lần không đụng series; thao tác series chỉ đổi các lầ
 |---|---|---|
 | 1 | Chọn B, bấm Delete | Không có hỏi xác nhận; có toast Hoàn tác. Timer dừng, B có bản ghi 09:00–09:30. B không còn trên Bảng |
 | 2 | Mở chi tiết A, chọn ⋯ › Chuyển vào thùng rác | A không còn trong danh sách hôm nay |
-| 3 | Mở Thùng rác | A ở trên, B ở dưới. Mỗi dòng có tiêu đề, channel, ngày xoá 08/12, còn 30 ngày, nút Khôi phục. Không có thao tác xoá vĩnh viễn hay dọn sạch |
+| 3 | Mở Cài đặt › Thùng rác | A ở trên, B ở dưới. Mỗi dòng có tiêu đề, channel, ngày xoá 08/12, còn 30 ngày, nút Khôi phục. Không có thao tác xoá vĩnh viễn hay dọn sạch |
 | 4 | Khôi phục A | A về Đã xếp 07/12, là việc dở, hiện ké trong danh sách hôm nay |
 | 5 | Khôi phục B | B về Đã xếp 09/12 |
 
@@ -989,7 +977,7 @@ Sửa một lần không đụng series; thao tác series chỉ đổi các lầ
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Mở Thùng rác | Hiện trạng thái trống |
+| 1 | Mở Cài đặt › Thùng rác | Hiện trạng thái trống |
 | 2 | Thêm việc A, xoá A, rồi khôi phục A từ Thùng rác | Thùng rác lại ở trạng thái trống |
 
 ## 14. Hoàn tác
@@ -1627,7 +1615,7 @@ Subtask có Kế hoạch, Thực tế và ▶ (ADR-0021, #17).
 | FR-VIEC-38 | TC-VIEC-39 |
 | FR-VIEC-39 | TC-VIEC-39, TC-VIEC-83 |
 | FR-VIEC-40 | TC-VIEC-40 |
-| FR-VIEC-41 | TC-VIEC-41 |
+| FR-VIEC-41 | (bỏ ở #79: lịch làm việc cố định) |
 | FR-VIEC-42 | TC-VIEC-42, TC-VIEC-43 |
 | FR-VIEC-43 | TC-VIEC-44 |
 | FR-VIEC-44 | TC-VIEC-44, TC-VIEC-45 |
@@ -1667,3 +1655,5 @@ Subtask có Kế hoạch, Thực tế và ▶ (ADR-0021, #17).
 | FR-BL-13 | TC-VIEC-18 |
 | FR-BL-25 | TC-VIEC-03 |
 | FR-HN-15 | TC-VIEC-21 |
+| FR-CD-29 | TC-VIEC-11 |
+| FR-CD-30 | TC-VIEC-11 |

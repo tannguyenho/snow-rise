@@ -97,7 +97,7 @@ Việc vào Nháp, trừ khi người dùng tự chọn ngăn.
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Ở màn Lưu trữ, chọn Q1, bấm Delete | Q1 ở thùng rác. Quý tới còn Q, Q2 |
-| 2 | Mở Thùng rác, khôi phục Q1 | Q1 ở Quý tới, cuối ngăn: Q, Q2, Q1. Không vào Nháp |
+| 2 | Mở Cài đặt › Thùng rác, khôi phục Q1 | Q1 ở Quý tới, cuối ngăn: Q, Q2, Q1. Không vào Nháp |
 
 #### TC-DRIFT-06 · Ngăn không tự chuyển theo thời gian
 
@@ -536,25 +536,9 @@ Logic nghiệp vụ Rust thuần, đồng hồ giả. Một test case Giao diệ
 | 3 | Đồng hồ tới T6 18/12/2026 00:00 | B2 trôi, nhật ký lúc 18/12 00:00 |
 | 4 | Làm lại từ đầu với lịch làm việc cả tuần. Đồng hồ tới T2 14/12/2026 00:00 | B1 trôi (T5, T6, T7, CN), nhật ký lúc 14/12 00:00 |
 
-#### TC-DRIFT-30 · Đổi lịch làm việc giữa chừng
+#### TC-DRIFT-30 · (bỏ) Đổi lịch làm việc giữa chừng
 
-| | |
-|---|---|
-| Truy về | FR-DRIFT-26, FR-DRIFT-28 |
-| Dạng | Biên |
-| Ưu tiên | P2 |
-| Cách chạy | Unit |
-| Tiền điều kiện | Lịch làm việc T2–T6. Đồng hồ: T5 10/12/2026 09:00 |
-| Dữ liệu | B1 xếp T5 10/12 |
-
-| # | Bước | Kết quả mong đợi |
-|---|---|---|
-| 1 | Đồng hồ tới T2 14/12/2026 09:00 | B1 chưa trôi (đã đếm T5, T6) |
-| 2 | Đổi lịch làm việc thành cả tuần | B1 chưa trôi ngay, dù theo lịch mới đã đủ bốn ngày từ CN |
-| 3 | Đồng hồ tới T3 15/12/2026 00:00 | B1 trôi. Nhật ký lúc 15/12 00:00, không phải 14/12 00:00 |
-| 4 | Đổi lịch làm việc về T2–T6 | B1 vẫn ở Nháp, không quay ra lại |
-
-Ghi chú: bước 3 theo quy tắc "thời điểm trôi không sớm hơn lần chạy trước" (features/drift.md mục 7, SRS mục 2.5).
+Bỏ ở #79: bản 1.0 không đổi được lịch làm việc, ngày làm việc cố định Thứ Hai–Thứ Sáu (#74). Kiểm lại khi có đổi lịch làm việc (sau 1.0).
 
 #### TC-DRIFT-31 · Không miễn vì có hoạt động; đổi ngày thì đếm lại
 
@@ -798,9 +782,9 @@ Ghi chú: tuần hiện tại là 2026-W50 (07/12–13/12); Keep ở W45 thì h�
 | FR-DRIFT-23 | TC-DRIFT-18, TC-DRIFT-25 |
 | FR-DRIFT-24 | TC-DRIFT-26 |
 | FR-DRIFT-25 | TC-DRIFT-27 |
-| FR-DRIFT-26 | TC-DRIFT-28, TC-DRIFT-29, TC-DRIFT-30, TC-DRIFT-31, TC-DRIFT-32, TC-DRIFT-34 |
+| FR-DRIFT-26 | TC-DRIFT-28, TC-DRIFT-29, TC-DRIFT-31, TC-DRIFT-32, TC-DRIFT-34 |
 | FR-DRIFT-27 | TC-DRIFT-28, TC-DRIFT-33, TC-DRIFT-34, TC-DRIFT-42 |
-| FR-DRIFT-28 | TC-DRIFT-28, TC-DRIFT-30, TC-DRIFT-33, TC-DRIFT-34, TC-DRIFT-35, TC-DRIFT-42 |
+| FR-DRIFT-28 | TC-DRIFT-28, TC-DRIFT-33, TC-DRIFT-34, TC-DRIFT-35, TC-DRIFT-42 |
 | FR-DRIFT-30 | TC-DRIFT-37, TC-DRIFT-38 |
 | FR-DRIFT-31 | TC-DRIFT-37, TC-DRIFT-39 |
 | FR-DRIFT-32 | TC-DRIFT-40 |

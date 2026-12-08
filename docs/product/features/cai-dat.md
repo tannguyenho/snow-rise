@@ -1,6 +1,6 @@
 # Nhóm Cài đặt
 
-Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#79); sửa FR-CD-03, 13 theo #23 (#83)
+Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#79); sửa FR-CD-03, 08, 13 theo #23 (#83)
 
 Flow, checklist nghiệm thu và FR của màn Cài đặt: lối vào và khung, mười mục (Chung, Lịch, Channel, Thông báo, Agent, Windows, Tập trung, Dữ liệu, Thùng rác, Cập nhật), cập nhật app trong Cài đặt và đổi timezone. Nguồn là comment kết quả grilling ở #74, [ADR-0030](../../adr/0030-tu-cap-nhat-tu-github-releases.md) (tự cập nhật từ GitHub Releases), [ADR-0031](../../adr/0031-doi-timezone-hom-nay-khong-di-lui.md) (đổi timezone: hôm nay không đi lùi), cùng các dòng ghi chú 08/12/2026 ở cuối [ADR-0002](../../adr/0002-nhip-chay-bang-agent-claude-code-cua-nguoi-dung.md) (tab Agent luôn hiện), [ADR-0017](../../adr/0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md) và [ADR-0029](../../adr/0029-onboarding-nam-man-ho-so-tao-khi-xong.md) (một giờ làm cho mọi ngày, ngày làm việc cố định). Cài đặt và loại của nó (của hồ sơ, của máy) theo [SRS mục 2.4](../SRS.md#24-cài-đặt); timezone theo CLD-03; cập nhật theo UPD-03, PRIV-02, TEST-06. Mâu thuẫn với SRS thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md) mục **Ngày làm việc**, **Lịch làm việc**, **Nghỉ**, **Thùng rác**, **Cài đặt của hồ sơ**, **Cài đặt của máy**. Test case: [`tests/cai-dat.md`](../tests/cai-dat.md).
 
@@ -123,7 +123,7 @@ Nguồn: #74, PRD mục 5.1, 6.1.
 | Mục "Quản lý channel" ở cuối dropdown channel (popup Thêm việc, Thêm mục tiêu, Chi tiết việc, Chi tiết mục tiêu, cửa sổ Thêm việc nhanh; FR-VIEC-61) | Mục Channel |
 | Dòng cuối menu `Hiện lịch` (`Quản lý lịch…` hay `Kết nối Google Calendar…`) ở header tab Lịch của thanh bên và header màn Lịch (FR-GC-02) | Mục Lịch, cuộn tới phần kết nối Google |
 | ⚙ khi hover ⏸ hay ▶ của widget nổi (FR-TT-29) | Cửa sổ app lên trước, ở mục Tập trung |
-| Thông báo hay toast "Không sao lưu được dữ liệu" ([`du-lieu.md`](du-lieu.md) FR-DL-20) | Cửa sổ app lên trước, ở mục Dữ liệu |
+| Thông báo Windows "Không sao lưu được dữ liệu" ([`du-lieu.md`](du-lieu.md) FR-DL-20) | Cửa sổ app lên trước, ở mục Dữ liệu |
 
 4. **Khung:** Cài đặt mở trong vùng chính; thanh trái vẫn hiện với ⚙ đang chọn; không có thanh bên phải. Cột danh sách mục ở bên trái, mục đang chọn được tô; nội dung mục ở bên phải. Bấm một mục trong cột thì nội dung đổi sang mục đó.
 5. **Mười mục** theo thứ tự: Chung, Lịch, Channel, Thông báo, Agent, Windows, Tập trung, Dữ liệu, Thùng rác, Cập nhật.
@@ -159,6 +159,7 @@ Nguồn: #74, SRS mục 2.4. Ba dòng theo thứ tự, cả ba là cài đặt c
 | Bấm toast hay thông báo Windows | Theo PRD mục 5.4, không theo Màn mở app (điểm 1) |
 | Vừa xong onboarding | Hôm nay (FR-OB-21, 22), không theo Màn mở app (điểm 1) |
 | App tự mở lại sau khi cập nhật (mục 3.9) | Màn mở app, như mở bằng tay (điểm 27) |
+| Nhập hay khôi phục dữ liệu xong, kể cả ở màn Khôi phục dữ liệu và khôi phục ở màn Giới thiệu của onboarding ([`du-lieu.md`](du-lieu.md) FR-DL-17, 25, 27) | Màn mở app (#23) |
 
 - Mở ra màn mở app thì như bấm mục đó ở thanh trái: chuỗi popup đang mở đóng, nội dung đang viết trong popup Thêm việc mất, timer vẫn chạy (FR-WIN-02).
 
@@ -327,7 +328,7 @@ Truy về: NT-CD-01
 **FR-CD-02** Cài đặt mở trong vùng chính: thanh trái vẫn hiện, ⚙ đang chọn; không có thanh bên phải. Cột danh sách mục ở bên trái có mười mục theo thứ tự Chung, Lịch, Channel, Thông báo, Agent, Windows, Tập trung, Dữ liệu, Thùng rác, Cập nhật; mục đang chọn được tô; nội dung mục ở bên phải. Bấm một mục thì nội dung đổi sang mục đó (PRD mục 6.1, #74).
 Truy về: NT-CD-01
 
-**FR-CD-03** Đường vào thẳng mở đúng mục: "Quản lý channel" ở cuối dropdown channel mở mục Channel (FR-VIEC-61); `Quản lý lịch…` hay `Kết nối Google Calendar…` ở dòng cuối menu `Hiện lịch` (header tab Lịch, header màn Lịch) mở mục Lịch, cuộn tới phần kết nối Google (FR-GC-02); ⚙ của widget nổi đưa cửa sổ app lên trước ở mục Tập trung (FR-TT-29); thông báo hay toast "Không sao lưu được dữ liệu" đưa cửa sổ app lên trước ở mục Dữ liệu (FR-DL-20) (#74, #23).
+**FR-CD-03** Đường vào thẳng mở đúng mục: "Quản lý channel" ở cuối dropdown channel mở mục Channel (FR-VIEC-61); `Quản lý lịch…` hay `Kết nối Google Calendar…` ở dòng cuối menu `Hiện lịch` (header tab Lịch, header màn Lịch) mở mục Lịch, cuộn tới phần kết nối Google (FR-GC-02); ⚙ của widget nổi đưa cửa sổ app lên trước ở mục Tập trung (FR-TT-29); thông báo Windows "Không sao lưu được dữ liệu" đưa cửa sổ app lên trước ở mục Dữ liệu (FR-DL-20) (#74, #23).
 Truy về: NT-CD-01
 
 **FR-CD-04** Mọi thay đổi trong Cài đặt được lưu và áp ngay lúc đổi; không có nút Lưu hay Huỷ (#74).
@@ -344,7 +345,7 @@ Truy về: NT-CD-02
 **FR-CD-07** Giao diện Sáng hay Tối áp ngay cho cửa sổ app, widget nổi và cửa sổ Thêm việc nhanh. Theo hệ thống đi theo chế độ màu ứng dụng của Windows và đổi ngay khi Windows đổi. Onboarding luôn theo Windows (FR-OB-02) (A11Y-02, #74).
 Truy về: NT-CD-02
 
-**FR-CD-08** Màn mở app áp khi mở app bằng tay: Splash xong lúc đã có hồ sơ (FR-OB-08), ô "Chạy Snow Rise" của installer (FR-WIN-03), mở lần hai khi app đang chạy (FR-WIN-02), bấm icon khay khi cửa sổ đang ẩn (FR-WIN-09), và app tự mở lại sau khi cập nhật (FR-CD-25). Mở ra màn đó như bấm mục đó ở thanh trái. Không áp khi bấm toast hay thông báo Windows (theo PRD mục 5.4) và khi vừa xong onboarding (vào Hôm nay, FR-OB-21, 22) (PRD mục 5.4, #74).
+**FR-CD-08** Màn mở app áp khi mở app bằng tay: Splash xong lúc đã có hồ sơ (FR-OB-08), ô "Chạy Snow Rise" của installer (FR-WIN-03), mở lần hai khi app đang chạy (FR-WIN-02), bấm icon khay khi cửa sổ đang ẩn (FR-WIN-09), app tự mở lại sau khi cập nhật (FR-CD-25), và sau khi nhập hay khôi phục dữ liệu, kể cả ở màn Khôi phục dữ liệu và màn Giới thiệu của onboarding (FR-DL-17, 25, 27). Mở ra màn đó như bấm mục đó ở thanh trái. Không áp khi bấm toast hay thông báo Windows (theo PRD mục 5.4) và khi vừa xong onboarding bằng Xong hay Tiếp tục (vào Hôm nay, FR-OB-21, 22); khôi phục ở màn Giới thiệu không thuộc ngoại lệ này (PRD mục 5.4, #74, #23).
 Truy về: NT-CD-02
 
 **FR-CD-09** Ẩn việc đã xong ở Hôm nay đang bật thì nhóm đã xong không hiện ở màn Hôm nay khi xem hôm nay. Màn Hôm nay khi xem ngày khác, cột hôm nay ở Bảng, tab Hôm nay, màn Lịch và tab Lịch giữ nguyên. Thanh tiến độ và tổng `Kế hoạch / Thực tế` của ngày vẫn tính việc đã xong (FR-HN-10, 11). Xong một việc thì việc rời danh sách ngay, không có toast; Ctrl+Z hoàn tác thì việc về nhóm chưa xong. Mọi việc đã xong thì vùng danh sách trống và thanh tiến độ vẫn hiện, đầy (#74).

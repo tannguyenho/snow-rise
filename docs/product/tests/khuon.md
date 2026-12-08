@@ -1,6 +1,6 @@
 # Khuôn test case
 
-Cập nhật: 08/12/2026 · Trạng thái: bản nháp, chờ duyệt (#10), sửa theo #15, #16 (#51), #18 (#62), #20 (#68), #21 (#72), #22 (#76), #74 (#79)
+Cập nhật: 08/12/2026 · Trạng thái: bản nháp, chờ duyệt (#10), sửa theo #15, #16 (#51), #18 (#62), #20 (#68), #21 (#72), #22 (#76), #74 (#79), #23 (#83)
 
 File này quy định cách viết test case cho Snow Rise 1.0. Mọi file trong `tests/` theo khuôn này. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md), mã yêu cầu theo [SRS mục 1.2](../SRS.md#12-quy-ước-mã).
 
@@ -140,7 +140,7 @@ Kết quả mong đợi khi có agent chỉ kiểm:
 
 ## 11. Bộ dữ liệu mẫu
 
-Bộ dữ liệu mẫu là một file xuất JSON (CLD-13), nạp bằng chính tính năng nhập thay thế toàn bộ. File thật tạo khi lập milestone code; mục này chỉ chốt tên và nội dung khái quát.
+Bộ dữ liệu mẫu là một file xuất JSON (CLD-13), nạp bằng chính tính năng nhập thay thế toàn bộ, vào app chưa có hồ sơ, nên không sinh bản sao lưu trước khi nhập ([`du-lieu.md`](../features/du-lieu.md) FR-DL-25, 27). File thật tạo khi lập milestone code; mục này chỉ chốt tên và nội dung khái quát.
 
 | Tên | Nội dung | Dùng cho |
 |---|---|---|

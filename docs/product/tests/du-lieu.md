@@ -6,7 +6,7 @@ Test case cho [`features/du-lieu.md`](../features/du-lieu.md), theo khuôn [`khu
 
 Bước nào kiểm một điểm suy ra của `du-lieu.md` mục 7 thì Ghi chú nêu số của điểm đó. Câu chữ trích trong kết quả mong đợi là nhãn làm việc; câu chữ cuối do #25 chốt.
 
-**Mặc định riêng của file này** (khác khuôn mục 6): MAU-TUAN; "Đồng hồ: T3 08/12/2026 09:00"; app đang mở ở Hôm nay. Thư mục sao lưu là thư mục mặc định `Documents\Snow Rise\Sao lưu`, có bảy bản `Snow Rise 2026-12-02 09-00.json` tới `Snow Rise 2026-12-08 09-00.json`, mỗi ngày một bản lúc 09:00; bản 08/12 là bản tự động của hôm nay, app vừa làm lúc mở.
+**Mặc định riêng của file này** (khác khuôn mục 6): MAU-TUAN; "Đồng hồ: T3 08/12/2026 09:00"; app đang mở ở Hôm nay. Bộ dữ liệu mẫu nạp vào app chưa có hồ sơ (khuôn mục 11), nên lúc nạp không có bản trước khi nhập. Thư mục sao lưu là thư mục mặc định `Documents\Snow Rise\Sao lưu`, có bảy bản `Snow Rise 2026-12-02 09-00.json` tới `Snow Rise 2026-12-08 09-00.json`, mỗi ngày một bản lúc 09:00; bản 08/12 là bản tự động của hôm nay, app vừa làm lúc mở.
 
 **File thử** (nằm ở `Documents`, trừ khi ghi khác):
 
@@ -71,7 +71,7 @@ Bước nào kiểm một điểm suy ra của `du-lieu.md` mục 7 thì Ghi ch�
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Lúc 23:50 cho máy ngủ | Không có bản mới |
-| 2 | Đánh thức máy lúc T4 09/12 07:30 | Trong vòng một phút có `Snow Rise 2026-12-09 07-30.json` (giờ lúc làm); bản 02/12 bị xoá |
+| 2 | Đánh thức máy lúc T4 09/12 07:30 | Có bản của ngày 09/12, tên theo giờ lúc làm: `Snow Rise 2026-12-09 07-30.json` hay `07-31` nếu app làm sau khi qua phút. Bản 02/12 bị xoá |
 
 #### TC-DL-04 · Bỏ app 10 ngày: không làm bù, 7 bản cũ còn nguyên
 
@@ -239,7 +239,7 @@ Bước nào kiểm một điểm suy ra của `du-lieu.md` mục 7 thì Ghi ch�
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện (bước 1–3, 5), Thủ công (bước 4) |
 | Tiền điều kiện | Mặc định. Mục Cài đặt › Dữ liệu đang mở |
-| Ghi chú | Bước 4, 5: điểm 16 |
+| Ghi chú | Bước 4 thủ công vì File Explorer là cửa sổ của Windows. Bước 4, 5: điểm 16 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
@@ -277,13 +277,15 @@ Bước nào kiểm một điểm suy ra của `du-lieu.md` mục 7 thì Ghi ch�
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | Mặc định. Lúc 09:30 đã tạo việc "Gọi thợ sửa máy lạnh" xếp hôm nay. Đồng hồ: 10:15. Mục Cài đặt › Dữ liệu đang mở |
-| Ghi chú | Bước 1: điểm 21 |
+| Ghi chú | Bước 1: điểm 21. Bước 4, 5: điểm 28 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Bấm "Khôi phục" ở dòng `07/12/2026 09:00` | Không có dialog. App về Hôm nay (màn mở app). Không có việc "Gọi thợ sửa máy lạnh"; dữ liệu như bản 07/12. Không có toast "Đã nhập" |
 | 2 | Mở Cài đặt › Dữ liệu | Dòng mới `08/12/2026 10:15` ở đầu danh sách. Dòng 02/12 không còn; 7 dòng |
 | 3 | Lúc 10:20 bấm "Khôi phục" ở dòng `08/12/2026 10:15` | Về Hôm nay; có lại "Gọi thợ sửa máy lạnh". Danh sách có thêm `08/12/2026 10:20`; dòng 03/12 không còn |
+| 4 | Lúc 10:25 bấm "Khôi phục" ở dòng cũ nhất, `04/12/2026 09:00` | Về Hôm nay, dữ liệu như bản 04/12. Danh sách 8 dòng: `08/12/2026 10:25` ở đầu, dòng 04/12 vẫn còn ở cuối |
+| 5 | Đồng hồ tới T4 09/12 00:00 | Có bản `2026-12-09 00-00`. Bản 05/12 và 04/12 bị xoá; còn 7 dòng |
 
 #### TC-DL-16 · Nhập file của máy khác
 
@@ -311,13 +313,13 @@ Bước nào kiểm một điểm suy ra của `du-lieu.md` mục 7 thì Ghi ch�
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
-| Tiền điều kiện | Mặc định. Agent giả, lần dò đạt. Việc A "Viết báo cáo tuần" xếp 08/12. Kịch bản agent giả: lượt ở cuộc C1 chạy 120 giây, giây thứ 5 tạo việc "Đặt lịch họp". Đồng hồ: 10:00 |
+| Tiền điều kiện | Mặc định. Agent giả, lần dò đạt. Việc A "Viết báo cáo tuần" xếp 08/12. Kịch bản agent giả: lượt ở cuộc C1 chạy 300 giây, giây thứ 5 tạo việc "Đặt lịch họp". Đồng hồ: 10:00 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Bấm ▶ trên A. Lúc 10:10 gửi một tin ở C1; mở cuộc C2, gửi một tin | Lượt C1 đang chạy, đã tạo "Đặt lịch họp". Tin ở C2 nằm trong hàng chờ của C2 |
 | 2 | Lúc 10:12, ở Cài đặt › Dữ liệu bấm "Khôi phục" ở dòng `07/12/2026 09:00` | App về Hôm nay, dữ liệu như bản 07/12. Không có timer chạy, không có lượt agent nào chạy |
-| 3 | Bấm "Khôi phục" ở dòng `08/12/2026 10:12` (bản trước khi nhập ở bước 2) | A có bản ghi thời gian 10:00–10:12. Có "Đặt lịch họp". C1 có chữ đã hiện kèm dấu "Đã dừng" và khối Đã thay đổi. Hàng chờ của C2 trống: hàng chờ bị bỏ trước khi sao lưu |
+| 3 | Lúc 10:15 bấm "Khôi phục" ở dòng `08/12/2026 10:12` (bản trước khi nhập ở bước 2) | A có bản ghi thời gian 10:00–10:12. Có "Đặt lịch họp". C1 có chữ đã hiện kèm dấu "Đã dừng" và khối Đã thay đổi. Hàng chờ của C2 trống: hàng chờ bị bỏ trước khi sao lưu |
 
 #### TC-DL-18 · File hỏng hay không phải của Snow Rise
 
@@ -444,7 +446,7 @@ Bước nào kiểm một điểm suy ra của `du-lieu.md` mục 7 thì Ghi ch�
 | 4 | Thoát hẳn. Trả quyền ghi cho `D:\SaoLuu`. Lúc 10:30 mở lại, mở Cài đặt › Dữ liệu | Có `Snow Rise 2026-12-08 10-30.json`. Dòng đỏ không còn |
 | 5 | Gỡ quyền ghi lần nữa. Đóng cửa sổ xuống khay; đổi giờ Windows tới T4 09/12 00:00 | Thông báo Windows "Không sao lưu được dữ liệu" của ngày 09/12 |
 
-#### TC-DL-25 · Ổ đầy, thư mục mất; cửa sổ có focus thì là toast; đổi thư mục để sửa
+#### TC-DL-25 · Ổ đầy, thư mục mất; cửa sổ có focus vẫn là thông báo Windows; đổi thư mục để sửa
 
 | | |
 |---|---|
@@ -453,15 +455,15 @@ Bước nào kiểm một điểm suy ra của `du-lieu.md` mục 7 thì Ghi ch�
 | Ưu tiên | P2 |
 | Cách chạy | Thủ công |
 | Tiền điều kiện | MAU-TUAN, bản đã cài. Không có đồng hồ giả: đổi giờ Windows. Thư mục sao lưu `F:\SaoLuu` trên ổ ảo 10 MB đã đầy. Hôm nay T3 08/12 đã có bản. Thư mục `D:\SaoLuu2` có sẵn. Lúc 23:50 cửa sổ app có focus, ở Hôm nay |
-| Ghi chú | Thủ công vì cần ổ đầy thật. Bước 1: điểm 22. Bước 4: điểm 10. Bước 5: điểm 9 |
+| Ghi chú | Thủ công vì cần ổ đầy thật và thông báo Windows (WIN-06). Bước 1: theo câu nguồn, đề xuất khác ở điểm C. Bước 4: điểm 10. Bước 5: điểm 9 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Đổi giờ Windows tới T4 09/12 00:00, cửa sổ app vẫn có focus | Toast 6 giây "Không sao lưu được dữ liệu" / `F:\SaoLuu`, không có thông báo Windows. `F:\SaoLuu` không có file đúng mẫu tên mới, kể cả file dở |
-| 2 | Bấm toast | Cài đặt › Dữ liệu, có dòng đỏ dưới đường dẫn |
+| 1 | Đổi giờ Windows tới T4 09/12 00:00, cửa sổ app vẫn có focus | Thông báo Windows "Không sao lưu được dữ liệu" / `F:\SaoLuu`, dù cửa sổ app có focus; không có toast trong app. `F:\SaoLuu` không có file đúng mẫu tên mới, kể cả file dở |
+| 2 | Bấm thông báo | Cài đặt › Dữ liệu, có dòng đỏ dưới đường dẫn |
 | 3 | Bấm "Đổi…", chọn `D:\SaoLuu2` | `D:\SaoLuu2` có một bản mới. Dòng đỏ mất |
 | 4 | Thoát hẳn; mở lại lúc 08:00 cùng ngày | Không có bản mới: bản lúc đổi thư mục là bản của hôm nay. Không có thông báo |
-| 5 | Thoát hẳn. Xoá `D:\SaoLuu2`. Đổi giờ Windows tới T5 10/12 08:00, mở app | Toast "Không sao lưu được dữ liệu" / `D:\SaoLuu2`. `D:\SaoLuu2` không được tạo lại. Cài đặt › Dữ liệu có dòng đỏ, danh sách trống |
+| 5 | Thoát hẳn. Xoá `D:\SaoLuu2`. Đổi giờ Windows tới T5 10/12 08:00, mở app | Thông báo Windows "Không sao lưu được dữ liệu" / `D:\SaoLuu2`. `D:\SaoLuu2` không được tạo lại. Cài đặt › Dữ liệu có dòng đỏ, danh sách trống |
 
 ## 6. DB hỏng: màn Khôi phục dữ liệu
 
@@ -591,8 +593,7 @@ Bước nào kiểm một điểm suy ra của `du-lieu.md` mục 7 thì Ghi ch�
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Liệt kê tool của MCP local | Không có tool nào để xuất, nhập, khôi phục, đọc hay đổi thư mục sao lưu |
-| 2 | Agent giả gọi tool đổi cài đặt với thư mục sao lưu `D:\Khac` | Tool từ chối (FR-AG-27); thư mục sao lưu không đổi |
+| 1 | Liệt kê tool của MCP local | Không có tool nào để xuất, nhập, khôi phục, đọc bản sao lưu hay đổi thư mục sao lưu |
 
 ## Truy vết
 

@@ -332,7 +332,7 @@ Sao lưu, khôi phục, cập nhật app và tắt đột ngột. Khôi phục �
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Để app chạy, cho đồng hồ chạy qua 10 ngày | Mỗi ngày có một bản sao lưu mới lúc 00:00. Thư mục chỉ giữ 7 bản mới nhất |
+| 1 | Để app chạy, cho đồng hồ chạy qua 10 ngày | Bản đầu được làm lúc mở app, mỗi ngày sau một bản lúc 00:00. Thư mục chỉ giữ 7 bản mới nhất |
 | 2 | Thoát app. Ghi đè một đoạn giữa file DB bằng dữ liệu rác. Mở app | App không ghi đè DB hỏng: file DB hỏng được đổi tên và giữ lại. Sau Splash là màn Khôi phục dữ liệu, có ngày giờ của bản sao lưu mới nhất và nút Khôi phục |
 | 3 | Bấm Khôi phục | App vào màn mở app. Bản xuất JSON sau khi khôi phục có dữ liệu giống bản sao lưu đó |
 | 4 | Xuất JSON, nhập vào một máy khác (hoặc hồ sơ mới) | UUID hồ sơ giống. Dữ liệu giống, gồm cả việc trong thùng rác chưa purge. Không có cài đặt của máy hay token |

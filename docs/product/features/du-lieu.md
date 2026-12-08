@@ -88,7 +88,7 @@ Nguồn: #23, ADR-0032, CLD-13.
 
 - **Định dạng:** một file JSON có ghi phiên bản schema. Bản sao lưu và file xuất cùng định dạng; khác nhau ở chỗ ai làm và tên file.
 - **Gồm** mọi dữ liệu của hồ sơ:
-  - hồ sơ và UUID của nó;
+  - hồ sơ và UUID của nó, trừ thời điểm chạy gần nhất của bước trôi (dữ liệu hệ thống, SRS mục 2.2), nên sau khi nhập bước trôi coi như chưa có lần chạy trước (điểm 29);
   - việc ở mọi trạng thái, kể cả việc trong thùng rác chưa purge; subtask, series, timebox, nhật ký hoạt động;
   - mục tiêu, channel, bản ghi thời gian;
   - bản ghi đã xoá mà chưa purge (CLD-04);
@@ -114,7 +114,7 @@ Nguồn: #23, ADR-0032, SRS mục 2.4, 5.4.
    Ngày không mở app thì không có bản, không làm bù. "Hôm nay" là ngày app đang giữ ([`cai-dat.md`](cai-dat.md) FR-CD-31). App nhớ ngày của bản tự động gần nhất, là dữ liệu hệ thống của máy (điểm 7).
 5. **Bản thêm:** ngoài bản tự động, app còn sao lưu ngay khi đổi thư mục (mục 3.4) và ngay trước mỗi lần nhập (mục 3.6). Bản khi đổi thư mục, nếu hôm nay chưa có bản tự động, tính là bản tự động của hôm nay; bản trước khi nhập thì không (điểm 10).
 6. **Tên file** `Snow Rise <yyyy-MM-dd> <HH-mm>.json` theo giờ lúc làm, ví dụ `Snow Rise 2026-12-08 09-00.json`. Có giờ để bản trước khi nhập không trùng tên bản tự động cùng ngày. Hai bản trong cùng một phút thì bản sau thêm số: `Snow Rise 2026-12-08 09-00 (2).json` (điểm 11).
-7. **Giữ 7 bản mới nhất** trong thư mục đang chọn, không tính theo ngày lịch: bỏ app 10 ngày thì 7 bản cũ còn nguyên. Mới hay cũ xét theo ngày giờ trong tên. Mọi bản đúng mẫu tên đều tính, kể cả bản trước khi nhập và bản của máy khác dùng chung thư mục (điểm 1).
+7. **Giữ 7 bản mới nhất** trong thư mục đang chọn, không tính theo ngày lịch: bỏ app 10 ngày thì 7 bản cũ còn nguyên. Mới hay cũ xét theo ngày giờ trong tên. Mọi bản đúng mẫu tên đều tính, kể cả bản trước khi nhập và bản của máy khác dùng chung thư mục (điểm 1). Lần dọn ngay sau bản trước khi nhập không xoá file đang được nhập, kể cả khi nó là bản cũ nhất; lần sao lưu sau mới xoá nó (điểm 28).
 8. **Chỉ xoá file do app tạo**, nhận theo mẫu tên ở bước 6. File khác trong thư mục (file xuất `Snow Rise 2026-12-08.json`, file của người dùng) không bị đụng tới, không vào danh sách. App chỉ xoá bản cũ sau khi bản mới đã ghi xong (điểm 12).
 9. **Chạy nền:** không làm chậm thao tác (PERF-03 vẫn đạt), không có toast hay dấu hiệu nào khi thành công. Bản sao lưu là dữ liệu ở đúng một thời điểm, kể cả khi người dùng hay agent ghi trong lúc app đang sao lưu. File đang ghi dở không mang tên đúng mẫu, nên không bao giờ hiện trong danh sách hay bị nhập nhầm (điểm 12).
 
@@ -176,7 +176,7 @@ Nguồn: #23, ADR-0032, CLD-12, CLD-13.
 
 1. Timer đang chạy dừng và lưu bản ghi thời gian, như khi thoát app ([`tap-trung.md`](tap-trung.md) FR-TT-18).
 2. Lượt agent đang chạy dừng như bấm Dừng (FR-AG-17): chữ đã hiện giữ, dữ liệu agent đã ghi giữ, có khối Đã thay đổi. Hàng chờ của mọi cuộc bị bỏ, kể cả lượt theo lịch đang chờ (FR-AG-50).
-3. App sao lưu dữ liệu đang có vào thư mục sao lưu (mục 3.3). Bản này chứa bản ghi thời gian vừa lưu và phần agent vừa ghi. Bản này lỗi thì app dừng ở đây: không nhập, dữ liệu giữ nguyên, toast lỗi "Không sao lưu được dữ liệu hiện có nên chưa nhập", dòng đỏ ở mục Dữ liệu như mục 3.7 (điểm 18).
+3. App sao lưu dữ liệu đang có vào thư mục sao lưu (mục 3.3). Bản này chứa bản ghi thời gian vừa lưu và phần agent vừa ghi. Bản này lỗi thì app dừng ở đây: không nhập, dữ liệu không bị thay (timer, lượt agent và hàng chờ đã dừng hay bỏ ở bước 1, 2 thì giữ như vậy), toast lỗi "Không sao lưu được dữ liệu hiện có nên chưa nhập", dòng đỏ ở mục Dữ liệu như mục 3.7 (điểm 18).
 4. App thay toàn bộ dữ liệu bằng file, nhận luôn UUID hồ sơ trong file (CLD-13). Cài đặt của máy giữ nguyên.
 5. App về màn mở app ([`cai-dat.md`](cai-dat.md) FR-CD-08, mặc định Hôm nay), không ở lại Cài đặt. Popup đang mở đóng.
 
@@ -184,7 +184,7 @@ Trong lúc nhập, các nút của mục Dữ liệu disable (điểm 17).
 
 **Sau khi nhập:**
 
-- Lịch sử Hoàn tác (toast, Ctrl+Z; FR-VIEC-53 đến 55) bị xoá.
+- Lịch sử Hoàn tác (toast, Ctrl+Z; FR-VIEC-53 đến 56) bị xoá.
 - Nhắc tính lại theo cài đặt của hồ sơ vừa nhập. Lời nhắc đã tới giờ hôm nay vẫn tính là đã tới giờ (dữ liệu hệ thống của máy, FR-TB-31), nên không báo lại; lời nhắc có giờ còn tới thì báo theo giờ mới (điểm 6).
 - Lịch chạy tính lại theo file: lần kế tiếp theo lịch của file, không chạy bù (FR-AG-50).
 - Hàng chờ có trong file ở trạng thái tạm ngưng, như sau khi mở lại app (FR-AG-24) (điểm 19).
@@ -199,8 +199,8 @@ Nguồn: #23, ADR-0032.
 
 1. Bản sao lưu tự động hay bản khi đổi thư mục không ghi được (thư mục không còn, không có quyền ghi, ổ đầy): app gửi thông báo "Không sao lưu được dữ liệu", dòng 2 là đường dẫn thư mục (điểm 22).
 2. Mỗi ngày tối đa một lần thông báo, dù app thử lại và lỗi nhiều lần trong ngày. App nhớ ngày đã báo, là dữ liệu hệ thống của máy (điểm 7).
-3. Không có công tắc ở Cài đặt › Thông báo; thông báo này không thuộc sáu loại của FR-TB-01. Báo bằng thông báo Windows hay toast theo luật của FR-TB-02, 03: cửa sổ app có focus thì là toast 6 giây (điểm 22).
-4. Bấm thông báo hay toast thì cửa sổ app hiện ở Cài đặt › Dữ liệu (PRD mục 5.4). Đây là một đường vào thẳng của Cài đặt: nút lùi của chuột hay Alt+← về màn trước ([`cai-dat.md`](cai-dat.md) FR-CD-03, 05) (điểm 27).
+3. Không có công tắc ở Cài đặt › Thông báo; thông báo này không thuộc sáu loại của FR-TB-01. Luôn là thông báo Windows, kể cả khi cửa sổ app có focus (#23; đề xuất khác ở điểm C).
+4. Bấm thông báo thì cửa sổ app hiện ở Cài đặt › Dữ liệu (PRD mục 5.4). Đây là một đường vào thẳng của Cài đặt: nút lùi của chuột hay Alt+← về màn trước ([`cai-dat.md`](cai-dat.md) FR-CD-03, 05) (điểm 27).
 5. Mục Dữ liệu có dòng đỏ dưới đường dẫn, như dòng đỏ của phím bị chiếm ở Cài đặt › Windows ([`windows.md`](windows.md) FR-WIN-30): "Không ghi được vào thư mục này". Dòng đỏ hiện mỗi khi lần sao lưu gần nhất lỗi, không cần bấm thông báo (điểm 23).
 6. Lần sao lưu lỗi không tính là bản của hôm nay. App thử lại ở lần mở app và lần qua 00:00 kế tiếp; đổi thư mục cũng là một lần thử (mục 3.4). Lần sao lưu sau thành công thì dòng đỏ mất.
 7. Bản trước khi nhập lỗi thì không có thông báo này: lỗi hiện ngay bằng toast của lần nhập (mục 3.6 bước 3).
@@ -240,7 +240,7 @@ Nguồn: #23, ADR-0032.
 
 ## 4. Checklist nghiệm thu
 
-- [ ] **NT-DL-01** Không phải nghĩ tới sao lưu: ngay từ ngày đầu, app tự giữ bản sao lưu của khoảng một tuần gần nhất, mà không làm chậm việc đang làm.
+- [ ] **NT-DL-01** Không phải nghĩ tới sao lưu: app tự giữ bản sao lưu của khoảng một tuần gần nhất, mà không làm chậm việc đang làm.
 - [ ] **NT-DL-02** Thấy thư mục sao lưu, đổi nó sang chỗ khác (vd. thư mục đồng bộ lên cloud), mở nó, và thấy các bản sao lưu đang có.
 - [ ] **NT-DL-03** Xuất toàn bộ dữ liệu, kể cả cuộc trò chuyện với agent, ra một file.
 - [ ] **NT-DL-04** Lấy lại toàn bộ dữ liệu từ một bản sao lưu hay một file bằng một lần bấm; chọn nhầm thì vẫn quay lại được dữ liệu ngay trước đó.
@@ -255,10 +255,10 @@ Mọi FR ở đây là **Bắt buộc**.
 
 ### File xuất và bản sao lưu
 
-**FR-DL-01** File xuất và bản sao lưu là một file JSON cùng định dạng, có ghi phiên bản schema. Khôi phục một bản sao lưu là nhập nó, thay thế toàn bộ; app chỉ có một đường lấy dữ liệu lại, dùng chung cho Cài đặt › Dữ liệu, màn Khôi phục dữ liệu và màn Giới thiệu của onboarding (CLD-13, ADR-0032, #23).
+**FR-DL-01** File xuất và bản sao lưu là một file JSON cùng định dạng, có ghi phiên bản schema. Khôi phục một bản sao lưu là nhập nó, thay thế toàn bộ; app chỉ có một đường lấy dữ liệu lại, dùng chung cho Cài đặt › Dữ liệu, màn Khôi phục dữ liệu và màn Giới thiệu của onboarding. Bản sao lưu phục vụ ba tình huống: đổi máy hay cài lại Windows (FR-DL-26, 27), DB hỏng (FR-DL-22 đến 25), dữ liệu bị sửa sai mà vài ngày sau mới phát hiện (FR-DL-07, 14); xuất để xử lý ngoài app chỉ là lợi ích phụ (CLD-13, ADR-0032, #23).
 Truy về: NT-DL-01, NT-DL-03, NT-DL-04
 
-**FR-DL-02** File gồm mọi dữ liệu của hồ sơ: hồ sơ và UUID; việc ở mọi trạng thái, kể cả việc trong thùng rác chưa purge, subtask, series, timebox, nhật ký hoạt động; mục tiêu, channel, bản ghi thời gian; bản ghi đã xoá mà chưa purge; cuộc trò chuyện với agent (kể cả khối Đã thay đổi và hàng chờ), ghi nhớ, lịch chạy; cài đặt của hồ sơ. File không gồm cài đặt của máy, token, sự kiện ngoài, bảng tip và dữ liệu hệ thống của máy (lần kiểm cập nhật, lời nhắc đã tới giờ, lần sao lưu và lần báo lỗi sao lưu gần nhất) (CLD-11, CLD-13, #23).
+**FR-DL-02** File gồm mọi dữ liệu của hồ sơ: hồ sơ và UUID (trừ thời điểm chạy gần nhất của bước trôi); việc ở mọi trạng thái, kể cả việc trong thùng rác chưa purge, subtask, series, timebox, nhật ký hoạt động; mục tiêu, channel, bản ghi thời gian; bản ghi đã xoá mà chưa purge; cuộc trò chuyện với agent (kể cả khối Đã thay đổi và hàng chờ), ghi nhớ, lịch chạy; cài đặt của hồ sơ. File không gồm cài đặt của máy, token, sự kiện ngoài, bảng tip và dữ liệu hệ thống của máy (lần kiểm cập nhật, lời nhắc đã tới giờ, lần sao lưu và lần báo lỗi sao lưu gần nhất) (CLD-11, CLD-13, #23).
 Truy về: NT-DL-03
 
 ### Sao lưu tự động
@@ -272,10 +272,10 @@ Truy về: NT-DL-01
 **FR-DL-05** Thư mục sao lưu mặc định là `Documents\Snow Rise\Sao lưu` trong thư mục Documents của Windows; là cài đặt của máy. App tạo thư mục mặc định khi chưa có; thư mục người dùng tự chọn mà không còn thì là lỗi theo FR-DL-19 (SRS mục 2.4, #23).
 Truy về: NT-DL-01, NT-DL-02
 
-**FR-DL-06** Bản sao lưu tên `Snow Rise <yyyy-MM-dd> <HH-mm>.json` theo giờ lúc làm, vd. `Snow Rise 2026-12-08 09-00.json`. Đã có file cùng tên (hai bản trong cùng một phút) thì bản sau thêm số: `Snow Rise 2026-12-08 09-00 (2).json`, `(3)`… Mẫu tên gồm cả phần số này (#23).
+**FR-DL-06** Bản sao lưu tên `Snow Rise <yyyy-MM-dd> <HH-mm>.json` theo ngày giờ của đồng hồ máy lúc làm, vd. `Snow Rise 2026-12-08 09-00.json`. Đã có file cùng tên (hai bản trong cùng một phút) thì bản sau thêm số: `Snow Rise 2026-12-08 09-00 (2).json`, `(3)`… Mẫu tên gồm cả phần số này (#23).
 Truy về: NT-DL-01
 
-**FR-DL-07** Thư mục đang chọn giữ 7 bản mới nhất, xét theo ngày giờ trong tên, không theo ngày lịch; mọi file đúng mẫu tên của FR-DL-06 đều tính, kể cả bản trước khi nhập và bản của máy khác dùng chung thư mục. Sau mỗi lần ghi xong một bản, app xoá các bản đúng mẫu tên cũ hơn bản thứ 7. App không đụng tới file không đúng mẫu tên (file xuất, file khác của người dùng) và không xoá bản cũ khi bản mới chưa ghi xong (ADR-0032, #23).
+**FR-DL-07** Thư mục đang chọn giữ 7 bản mới nhất, xét theo ngày giờ trong tên, không theo ngày lịch; mọi file đúng mẫu tên của FR-DL-06 đều tính, kể cả bản trước khi nhập và bản của máy khác dùng chung thư mục. Sau mỗi lần ghi xong một bản, app xoá các bản đúng mẫu tên cũ hơn bản thứ 7; lần dọn ngay sau bản trước khi nhập không xoá file đang được nhập. App không đụng tới file không đúng mẫu tên (file xuất, file khác của người dùng) và không xoá bản cũ khi bản mới chưa ghi xong (ADR-0032, #23).
 Truy về: NT-DL-01
 
 **FR-DL-08** Sao lưu chạy nền: thao tác của người dùng vẫn đạt PERF-03 trong lúc app sao lưu với dữ liệu MAU-5NAM; không có toast hay dấu hiệu nào khi thành công. Bản sao lưu là dữ liệu ở đúng một thời điểm, kể cả khi có ghi trong lúc sao lưu. File đang ghi dở không mang tên đúng mẫu. Bản sao file DB trước migration (CLD-12) không nằm trong thư mục sao lưu và không hiện trong danh sách (SRS mục 5.4, ADR-0032, #23).
@@ -311,18 +311,18 @@ Truy về: NT-DL-05
 **FR-DL-16** Lỗi của FR-DL-15 ở Cài đặt hiện bằng toast lỗi, không có dialog; toast của lỗi schema mới hơn có nút "Cập nhật" mở Cài đặt › Cập nhật (FR-CD-20). Ở màn Khôi phục dữ liệu và màn Giới thiệu, lỗi là dòng đỏ trên màn, không có nút, kể cả lỗi schema mới hơn (#23; không có nút: người dùng chốt ở #83).
 Truy về: NT-DL-05
 
-**FR-DL-17** File hợp lệ thì app làm theo thứ tự: (1) timer đang chạy dừng và lưu bản ghi thời gian như khi thoát app (FR-TT-18); (2) lượt agent đang chạy dừng như bấm Dừng (FR-AG-17), hàng chờ của mọi cuộc bị bỏ, kể cả lượt theo lịch đang chờ (FR-AG-50); (3) app sao lưu dữ liệu đang có vào thư mục sao lưu, bản này chứa bản ghi vừa lưu, đặt tên theo FR-DL-06 và tính vào 7 bản; (4) app thay toàn bộ dữ liệu bằng file, nhận UUID hồ sơ trong file, giữ nguyên cài đặt của máy; (5) app về màn mở app (FR-CD-08), không ở lại Cài đặt, popup đang mở đóng. Bước 3 lỗi thì app dừng ở đó: không nhập, dữ liệu giữ nguyên, toast lỗi "Không sao lưu được dữ liệu hiện có nên chưa nhập", mục Dữ liệu có dòng đỏ theo FR-DL-20. Trong lúc nhập, các nút của mục Dữ liệu disable (CLD-13, ADR-0032, #23).
+**FR-DL-17** File hợp lệ thì app làm theo thứ tự: (1) timer đang chạy dừng và lưu bản ghi thời gian như khi thoát app (FR-TT-18); (2) lượt agent đang chạy dừng như bấm Dừng (FR-AG-17), hàng chờ của mọi cuộc bị bỏ, kể cả lượt theo lịch đang chờ (FR-AG-50); (3) app sao lưu dữ liệu đang có vào thư mục sao lưu, bản này chứa bản ghi vừa lưu, đặt tên theo FR-DL-06 và tính vào 7 bản; (4) app thay toàn bộ dữ liệu bằng file, nhận UUID hồ sơ trong file, giữ nguyên cài đặt của máy; (5) app về màn mở app (FR-CD-08), không ở lại Cài đặt, popup đang mở đóng. Bước 3 lỗi thì app dừng ở đó: không nhập, dữ liệu không bị thay (bước 1, 2 đã làm thì giữ), toast lỗi "Không sao lưu được dữ liệu hiện có nên chưa nhập", mục Dữ liệu có dòng đỏ theo FR-DL-20. Trong lúc nhập, các nút của mục Dữ liệu disable (CLD-13, ADR-0032, #23).
 Truy về: NT-DL-04
 
-**FR-DL-18** Sau khi nhập: lịch sử Hoàn tác (FR-VIEC-53 đến 55) bị xoá; nhắc tính lại theo cài đặt vừa nhập, lời nhắc đã tới giờ hôm nay vẫn tính là đã tới giờ nên không báo lại (FR-TB-31); lịch chạy tính lại theo file, không chạy bù (FR-AG-50); hàng chờ có trong file ở trạng thái tạm ngưng (FR-AG-24); bước trôi và sinh lần chạy như khi mở app (FR-DRIFT-27, FR-VIEC-32), bước trôi coi như chưa có lần chạy trước; việc trong thùng rác đã quá 30 ngày bị purge ở lần dọn kế tiếp (CLD-04); timezone của hồ sơ theo Windows, khác timezone trong file thì như đổi timezone (FR-CD-28 đến 30); Google Calendar theo FR-GC-28. Không có toast hay thông báo "Đã nhập" (#23).
+**FR-DL-18** Sau khi nhập: lịch sử Hoàn tác (FR-VIEC-53 đến 56) bị xoá; nhắc tính lại theo cài đặt vừa nhập, lời nhắc đã tới giờ hôm nay vẫn tính là đã tới giờ nên không báo lại (FR-TB-31); lịch chạy tính lại theo file, không chạy bù (FR-AG-50); hàng chờ có trong file ở trạng thái tạm ngưng (FR-AG-24); bước trôi và sinh lần chạy như khi mở app (FR-DRIFT-27, FR-VIEC-32), bước trôi coi như chưa có lần chạy trước; việc trong thùng rác đã quá 30 ngày bị purge ở lần dọn kế tiếp (CLD-04); timezone của hồ sơ theo Windows, khác timezone trong file thì như đổi timezone (FR-CD-28 đến 30); Google Calendar theo FR-GC-28. Không có toast hay thông báo "Đã nhập" (#23).
 Truy về: NT-DL-04
 
 ### Sao lưu lỗi
 
-**FR-DL-19** Bản tự động hay bản khi đổi thư mục không ghi được (thư mục không còn, không có quyền ghi, ổ đầy) thì app báo "Không sao lưu được dữ liệu", dòng 2 là đường dẫn thư mục, tối đa một lần mỗi ngày dù lỗi nhiều lần. Báo bằng thông báo Windows hay toast 6 giây theo luật của FR-TB-02, 03. Không có công tắc ở Cài đặt › Thông báo. Bản trước khi nhập lỗi thì không có thông báo này (FR-DL-17) (ADR-0032, #23).
+**FR-DL-19** Bản tự động hay bản khi đổi thư mục không ghi được (thư mục không còn, không có quyền ghi, ổ đầy) thì app gửi thông báo Windows "Không sao lưu được dữ liệu", dòng 2 là đường dẫn thư mục, tối đa một lần mỗi ngày dù lỗi nhiều lần, kể cả khi cửa sổ app có focus. Không có công tắc ở Cài đặt › Thông báo. Bản trước khi nhập lỗi thì không có thông báo này (FR-DL-17) (ADR-0032, #23).
 Truy về: NT-DL-06
 
-**FR-DL-20** Bấm thông báo hay toast "Không sao lưu được dữ liệu" thì cửa sổ app hiện ở Cài đặt › Dữ liệu, là một đường vào thẳng của Cài đặt (FR-CD-03, 05). Lần sao lưu gần nhất lỗi thì mục Dữ liệu có dòng đỏ "Không ghi được vào thư mục này" dưới đường dẫn, như FR-WIN-30, kể cả khi người dùng không bấm thông báo; lần sao lưu sau thành công thì dòng đỏ mất (PRD mục 5.4, #23).
+**FR-DL-20** Bấm thông báo "Không sao lưu được dữ liệu" thì cửa sổ app hiện ở Cài đặt › Dữ liệu, là một đường vào thẳng của Cài đặt (FR-CD-03, 05). Lần sao lưu gần nhất lỗi thì mục Dữ liệu có dòng đỏ "Không ghi được vào thư mục này" dưới đường dẫn, như FR-WIN-30, kể cả khi người dùng không bấm thông báo; lần sao lưu sau thành công thì dòng đỏ mất (PRD mục 5.4, #23).
 Truy về: NT-DL-06
 
 **FR-DL-21** Lần sao lưu lỗi không tính là bản của hôm nay: app thử lại ở lần mở app và lần qua 00:00 kế tiếp (FR-DL-04); đổi thư mục cũng là một lần thử (FR-DL-10) (#23).
@@ -378,6 +378,10 @@ A. **Màn Khôi phục dữ liệu có bản sao lưu: từ lần khôi phục l
 
 B. **Ở màn Khôi phục dữ liệu và màn Giới thiệu, lỗi schema mới hơn chỉ là dòng đỏ, không có nút.** #23 cho lỗi này nút mở Cài đặt › Cập nhật, nhưng hai màn đó chưa có dữ liệu và không vào được Cài đặt. Ca này hiếm, vì bản sao lưu thường do chính bản app đó hay bản cũ hơn làm; muốn mở file thì cài bản mới bằng installer (UPD-03). Người dùng chốt ở #83 (FR-DL-16).
 
+### Khác câu nguồn, cần quyết
+
+C. **Đề xuất: thông báo "Không sao lưu được dữ liệu" theo luật của FR-TB-02, 03, nên cửa sổ app có focus thì là toast 6 giây, như mọi thông báo khác.** #23, ADR-0032 và PRD nhóm 12 ghi "thông báo Windows", nên FR-DL-19 hiện ghi theo câu nguồn: luôn là thông báo Windows. Lỗi thường xảy ra lúc mở app, khi cửa sổ vừa mở và đang có focus; khi đó thông báo Windows vẫn hiện ở góc màn hình. Duyệt đề xuất thì sửa FR-DL-19, 20, FR-CD-03, PRD nhóm 12 và TC-DL-25 (FR-DL-19).
+
 ### Từ comment kết quả của #23
 
 1. **Hai máy dùng chung một thư mục sao lưu** (vd. cùng OneDrive lúc chuyển máy) **thì danh sách hiện bản của cả hai máy, 7 bản tính chung** (FR-DL-07, 12).
@@ -390,7 +394,7 @@ B. **Ở màn Khôi phục dữ liệu và màn Giới thiệu, lỗi schema m�
 ### Phát sinh khi viết file này
 
 7. **Ngày của bản tự động gần nhất và ngày đã báo lỗi sao lưu là dữ liệu hệ thống của máy**, không hiện ở giao diện, không vào file, như lần kiểm cập nhật (FR-CD-23). Cần để biết hôm nay đã có bản tự động chưa, vì bản trước khi nhập cùng mẫu tên mà không tính (FR-DL-02, 04, 19; thêm dòng ở SRS mục 2.4).
-8. **Chưa có hồ sơ thì không sao lưu**: lúc onboarding hay lúc đang ở màn Khôi phục dữ liệu không có dữ liệu nào. Hồ sơ vừa tạo ở onboarding thì bản đầu tiên làm ở lần qua 00:00 hay lần mở app kế tiếp, không làm ngay (FR-DL-03).
+8. **Chưa có hồ sơ thì không sao lưu**: lúc onboarding hay lúc đang ở màn Khôi phục dữ liệu không có dữ liệu nào. Hồ sơ vừa tạo ở onboarding thì bản đầu tiên làm ở lần qua 00:00 hay lần mở app kế tiếp, không làm ngay, nên ngày đầu chưa có bản nào. Phương án khác cho người dùng chọn: sao lưu ngay khi hồ sơ được tạo (bấm Xong hay Tiếp tục, hay khôi phục ở màn Giới thiệu), tính là bản tự động của hôm đó (FR-DL-03).
 9. **App tạo thư mục mặc định khi chưa có; thư mục người dùng tự chọn mà không còn thì là lỗi**, không tự tạo lại. Tự tạo lại thư mục đã chọn (vd. ổ USB vừa rút, ổ mạng chưa kết nối) sẽ ghi bản sao lưu vào chỗ người dùng không ngờ (FR-DL-05).
 10. **Bản sao lưu khi đổi thư mục tính là bản tự động của hôm nay nếu hôm nay chưa có; bản trước khi nhập thì không**: ADR-0032 gọi bản trước khi nhập là "bản thêm". Nhờ vậy đổi sang thư mục mới sau một lần lỗi thì không phải đợi tới 00:00 (FR-DL-04).
 11. **Hai bản trong cùng một phút thì bản sau thêm số `(2)`**: #23 thêm giờ vào tên để bản trước khi nhập không trùng bản tự động, nhưng nhập ngay trong phút app vừa sao lưu vẫn trùng. Ghi đè thì có thể ghi đè chính file người dùng vừa chọn để nhập (FR-DL-06).
@@ -404,9 +408,15 @@ B. **Ở màn Khôi phục dữ liệu và màn Giới thiệu, lỗi schema m�
 19. **Hàng chờ có trong file ở trạng thái tạm ngưng sau khi nhập**, như sau khi mở lại app; hàng chờ là dữ liệu của cuộc nên nằm trong file (FR-DL-02, 18).
 20. **Sau khi nhập, timezone của hồ sơ theo Windows; khác timezone trong file thì như đổi timezone**, theo CLD-03 (FR-DL-18).
 21. **Nhập xong không có toast "Đã nhập"**: màn mở app hiện dữ liệu mới là đủ (FR-DL-18).
-22. **Thông báo sao lưu lỗi có dòng 2 là đường dẫn thư mục, và theo luật thông báo Windows hay toast của FR-TB-02, 03**: #23 chỉ nói "thông báo Windows"; cửa sổ app đang có focus thì toast, như mọi thông báo khác (FR-DL-19).
+22. **Thông báo sao lưu lỗi có dòng 2 là đường dẫn thư mục** (FR-DL-19). Báo bằng toast khi cửa sổ có focus: xem điểm C.
 23. **Dòng đỏ ở mục Dữ liệu hiện mỗi khi lần sao lưu gần nhất lỗi, không cần bấm thông báo** (FR-DL-20).
 24. **Khôi phục ở màn Khôi phục dữ liệu không có bản sao lưu trước khi nhập**: không có dữ liệu đọc được; file DB hỏng giữ lại là lưới an toàn. Nút thành "Đang khôi phục…" trong lúc khôi phục (FR-DL-25).
 25. **Lúc màn Khôi phục dữ liệu hiện thì không nhắc, không chạy lịch chạy, không sao lưu; đóng cửa sổ, tự chạy cùng Windows, phím tắt toàn cục theo luật của lúc chưa xong onboarding** (FR-OB-26, 27, FR-WIN-24) (FR-DL-22).
 26. **Link "Khôi phục từ bản sao lưu" nằm dưới nút "Bắt đầu nào"; hộp chọn file mở ở Documents khi thư mục mặc định chưa có** (FR-DL-26).
 27. **Bấm thông báo "Không sao lưu được dữ liệu" là một đường vào thẳng của Cài đặt**, như ⚙ của widget: nút lùi của chuột hay Alt+← về màn trước. Thêm một dòng vào bảng đường vào thẳng của [`cai-dat.md`](cai-dat.md) mục 3.2 và FR-CD-03 (FR-DL-20).
+
+### Bổ sung sau review
+
+28. **Lần dọn ngay sau bản trước khi nhập không xoá file đang được nhập**: khôi phục bản cũ nhất thì luật 7 bản sẽ xoá chính bản vừa khôi phục, và người dùng không quay lại được nó nữa. Thư mục có 8 bản tới lần sao lưu sau (FR-DL-07).
+29. **Thời điểm chạy gần nhất của bước trôi không vào file**: SRS mục 2.2 lưu nó ở Hồ sơ, còn [`drift.md`](drift.md) mục 3.10 coi như chưa có lần chạy trước sau khi nhập (FR-DL-02, 18).
+30. **Ngày giờ trong tên file theo đồng hồ của máy lúc làm; "hôm nay chưa có bản" xét theo ngày app đang giữ (FR-CD-31).** Sau khi đổi sang timezone lùi giờ, bản của hôm nay có thể mang ngày trong tên sớm hơn bản trước; danh sách và luật 7 bản vẫn xét theo tên. Ca này hiếm và chỉ đổi thứ tự một bản (FR-DL-04, 06, 07).

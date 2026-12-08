@@ -65,7 +65,7 @@ Một ngày làm việc từ lúc nhờ agent lập kế hoạch buổi sáng, q
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
-| Tiền điều kiện | MAU-TRONG, thêm dữ liệu bên dưới. Agent giả, đã kết nối. Đồng hồ: T3 08/12/2026 07:30 |
+| Tiền điều kiện | MAU-TRONG, thêm dữ liệu bên dưới. Agent giả, đã kết nối. Đồng hồ: T3 08/12/2026 06:50 |
 | Dữ liệu | Việc dở "Viết báo cáo tuần" (ngày dự định T2 07/12, 2 giờ). Ba việc trong Drift: "Đặt lịch khám răng", "Đọc tài liệu Tauri" (Kế hoạch 1 giờ), "Mua quà sinh nhật". Series hằng ngày "Đọc sách 30 phút". Lượt 1 của agent giả: tạo hai việc "Gọi điện cho mẹ", "Tìm hiểu bảo hiểm" vào Drift, không chọn ngăn; dời "Viết báo cáo tuần" và "Đọc tài liệu Tauri" vào 08/12; dời "Đặt lịch khám răng" sang T5 10/12. Lượt 2: dời "Viết báo cáo tuần" sang T4 09/12, đặt timebox 09/12 14:00–16:00; không đụng instance |
 
 | # | Bước | Kết quả mong đợi |
@@ -74,7 +74,7 @@ Một ngày làm việc từ lúc nhờ agent lập kế hoạch buổi sáng, q
 | 2 | Ở tab Agent nhắn "Lập kế hoạch hôm nay, thêm: gọi điện cho mẹ, tìm hiểu bảo hiểm". Lượt 1 chạy xong | Không có thẻ duyệt. Hai việc mới ở cuối Nháp. "Viết báo cáo tuần" và "Đọc tài liệu Tauri" có ngày dự định 08/12; "Đặt lịch khám răng" có ngày dự định 10/12; "Mua quà sinh nhật" vẫn ở Drift. Không còn việc nào hiện ké. Mỗi thay đổi có dòng nhật ký, tác nhân agent |
 | 3 | Xem khối Đã thay đổi | Năm dòng: hai việc mới, ba việc đổi ngày |
 | 4 | Kéo "Đọc tài liệu Tauri" vào 09:00 trên tab Lịch | Timebox đã đặt 09:00–10:00, hiện ở màn Lịch và tab Lịch của thanh bên, nền đặc. Dòng việc hiện giờ 09:00–10:00 |
-| 5 | Đồng hồ tới 09:00. Bấm ▶ trên "Đọc tài liệu Tauri" | Lúc 08:45 có hai toast riêng: Nhắc đầu ngày, và Việc tới giờ "Đọc tài liệu Tauri" / "09:00 – 10:00 · sau 15 phút"; không bấm. Timer chạy từ 09:00. Chỉ có một timer chạy. Màn Tập trung mở trong cửa sổ app với việc đó. Timebox giữ 09:00–10:00 |
+| 5 | Đồng hồ tới 09:00. Bấm ▶ trên "Đọc tài liệu Tauri" | Lúc 07:00 có toast Nhắc đầu ngày, lúc 08:45 có toast Việc tới giờ "Đọc tài liệu Tauri" / "09:00 – 10:00 · sau 15 phút"; không bấm cái nào. Timer chạy từ 09:00. Chỉ có một timer chạy. Màn Tập trung mở trong cửa sổ app với việc đó. Timebox giữ 09:00–10:00 |
 | 6 | Đồng hồ tới 09:25. Chuyển sang một app khác | Widget nổi tự hiện: tiêu đề "Đọc tài liệu Tauri", `0:25:00 / 1:00`, ⏸ |
 | 7 | Hover ⏸ của widget, bấm Xong | Việc Hoàn thành. Có một bản ghi thời gian 09:00–09:25 thuộc ngày 08/12. Không còn timer nào chạy. Timebox cắt còn 09:00–09:25; Kế hoạch vẫn 1 giờ. Widget vẫn hiện, sang việc chưa xong kế tiếp của danh sách hôm nay, ở trạng thái dừng với ▶ |
 | 8 | Đồng hồ tới 18:00. Nhắn agent "Dời việc chưa xong hôm nay". Lượt 2 chạy xong | Lúc 17:45 có toast Nhắc cuối ngày; không bấm. "Viết báo cáo tuần" có ngày dự định 09/12 và một timebox đã đặt 14:00–16:00 ngày 09/12. Instance "Đọc sách 30 phút" vẫn ở ngày 08/12. Khối của lượt 2 có một dòng |
@@ -105,7 +105,7 @@ Ghi chú: agent ghi thẳng, không có thẻ duyệt ([ADR-0025](../../adr/0025
 | 6 | Đồng hồ tới 18:00. Tự dời "Viết báo cáo tuần" sang 09/12, để nguyên instance | Ngày dự định 09/12 |
 | 7 | Đồng hồ tới T4 09/12/2026 00:00 | Như bước 11 của TC-XN-03 |
 
-Ghi chú: kiểm rằng app dùng đủ khi không có agent (ADR-0002). Nhắc đầu ngày và Nhắc cuối ngày vẫn có khi không có agent, vì chúng là thông báo của app; bản 1.0 vẫn bỏ nhịp; bấm Nhắc cuối ngày thì về Hôm nay ([ADR-0028](../../adr/0028-nhac-dau-ngay-cuoi-ngay-cuoi-tuan-tong-ket-bang-agent.md), FR-TB-17). Bước 4 có hai toast lúc 08:45 như bước 5 của TC-XN-03.
+Ghi chú: kiểm rằng app dùng đủ khi không có agent (ADR-0002). Nhắc đầu ngày và Nhắc cuối ngày vẫn có khi không có agent, vì chúng là thông báo của app; bản 1.0 vẫn bỏ nhịp; bấm Nhắc cuối ngày thì về Hôm nay ([ADR-0028](../../adr/0028-nhac-dau-ngay-cuoi-ngay-cuoi-tuan-tong-ket-bang-agent.md), FR-TB-17). Bước 4 có toast Nhắc đầu ngày lúc 07:00 và toast Việc tới giờ lúc 08:45 như bước 5 của TC-XN-03.
 
 #### TC-XN-05 · Trọn một ngày với Claude Code thật
 
@@ -182,7 +182,7 @@ Mọi dữ liệu tự sinh và quy tắc theo ngày phải đúng khi app khôn
 | 4 | Xem series C | Hôm nay có đúng một instance C. Mỗi ngày gốc có nhiều nhất một instance. Instance 08–16/12 đã được sinh trước lúc thoát (sinh trước 14 ngày) nên nằm lại ở ngày của chúng như lần bỏ lỡ, không hiện trong danh sách hôm nay. Instance có tới hết 31/12; không ngày nào đã qua được sinh bù |
 | 5 | Xem thùng rác | E đã bị xoá hẳn (quá 30 ngày) |
 | 6 | Thoát hẳn, mở lại app | Không có gì đổi so với bước 1–5: không dòng nhật ký nào mới, không instance nào mới |
-| 7 | Theo dõi thông báo trong 1 phút đầu | Không có lời nhắc nào: Nhắc đầu ngày của 17/12 (08:45) đã qua lúc mở app, và các ngày 08/12–16/12 không được nhắc bù (FR-TB-05) |
+| 7 | Theo dõi thông báo trong 1 phút đầu | Không có lời nhắc nào: Nhắc đầu ngày của 17/12 (07:00) đã qua lúc mở app, và các ngày 08/12–16/12 không được nhắc bù (FR-TB-05) |
 
 Ghi chú: đo thêm thời gian từ lúc mở app tới khi dùng được Hôm nay ở bước 1 với MAU-5NAM; phải đạt PERF-02.
 
@@ -251,7 +251,7 @@ Ngày làm việc đứng yên, thời điểm tuyệt đối đổi giờ hiể
 | 3 | Xem A | Ngày dự định vẫn 09/12. Hạn chót hiện 19:00 ngày 09/12. Timebox hiện 16:00–17:00 ngày 09/12 |
 | 4 | Xem bản ghi thời gian | Vẫn thuộc ngày 08/12, hiện 11:00–11:30 |
 | 5 | Đồng hồ tới T4 09/12 08:00 Tokyo | Hôm nay là 09/12. Instance S ngày 09/12 đã sinh trước khi đổi timezone nên timebox giữ 07:00 Hà Nội, hiện 09:00 Tokyo. Instance S ngày gốc 23/12, sinh sau khi đổi, có timebox 07:00 Tokyo |
-| 6 | Đồng hồ tới 08:45 Tokyo | Hai toast riêng lúc 08:45 Tokyo: Nhắc đầu ngày (giờ làm 09:00–18:00 tính theo giờ Tokyo), và Việc tới giờ của instance S ngày 09/12 (timebox bắt đầu 09:00 Tokyo) |
+| 6 | Đồng hồ tới 08:45 Tokyo | Toast Việc tới giờ của instance S ngày 09/12 lúc 08:45 Tokyo (timebox bắt đầu 09:00 Tokyo). Nhắc đầu ngày đã báo lúc 07:00 Tokyo, trong bước 5 (giờ nhắc tính theo giờ Tokyo) |
 | 7 | Mở ☰ › Lịch chạy ở tab Agent | Lần chạy kế tiếp của L là T5 10/12 07:30 giờ Tokyo |
 | 8 | Đổi timezone về `Asia/Ho_Chi_Minh` | Mỗi ngày gốc của S vẫn chỉ có một instance |
 

@@ -235,7 +235,7 @@ Loại nhắc trước giờ bắt đầu của một timebox đã đặt, cho v
 _Avoid_: nhắc hạn chót, nhắc việc (khi nói chung chung)
 
 **Nhắc đầu ngày**:
-Lời nhắc bắt đầu ngày, trước giờ bắt đầu của giờ làm, vào mỗi ngày làm việc (chốt 05/12/2026, #21).
+Lời nhắc bắt đầu ngày, vào mỗi ngày làm việc, ở giờ lập kế hoạch người dùng chọn (mặc định 07:00), không tính theo giờ làm (chốt 05/12/2026, #21; giờ đổi 08/12/2026, #76).
 _Avoid_: Morning Rise, nhắc nhịp
 
 **Nhắc cuối ngày**:

@@ -20,7 +20,7 @@ Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ c
 | Việc tới giờ: timebox nào được nhắc, nút Bắt đầu | Timebox đã đặt, timebox tạm: [`bang-va-lich.md`](bang-va-lich.md) FR-BL-23, 28, 31. Timer, ▶, màn Tập trung, widget: [`tap-trung.md`](tap-trung.md) FR-TT-01, 10, 25, 27, [`viec.md`](viec.md) FR-VIEC-72 |
 | Sự kiện Google: sự kiện nào được nhắc | Bản sao sự kiện ngoài, lịch được chọn, sự kiện đã từ chối: [`lich-google.md`](lich-google.md) FR-GC-10, 11. Menu `Hiện lịch`: [`hom-nay.md`](hom-nay.md) FR-HN-25 |
 | Khi đang có timer chạy; đặt, đổi giờ sát giờ nhắc; tối đa một lần | Mở cửa sổ app ở Hôm nay: [`windows.md`](windows.md) FR-WIN-02. Khay, chạy nền, thoát hẳn: FR-WIN-04, 06, 07 |
-| Cài đặt › Thông báo (sáu dòng) | Bố cục các mục khác của Cài đặt: #74. Màn Chọn giờ làm việc ở onboarding, không nhắc khi chưa có hồ sơ: [`onboarding.md`](onboarding.md) FR-OB-11, 13, 25 |
+| Cài đặt › Thông báo (sáu dòng) | Bố cục các mục khác của Cài đặt: #74. Màn Chọn giờ làm việc ở onboarding, không nhắc khi chưa có hồ sơ: [`onboarding.md`](onboarding.md) FR-OB-11, 13, 25, 31 |
 | | Nhắc hạn chót: không có. Việc tới hạn đã hiện ké kèm "Quá hạn" ([ADR-0015](../../adr/0015-viec-do-va-viec-toi-han-hien-ke-trong-danh-sach-hom-nay.md), [`hom-nay.md`](hom-nay.md)); nhắc thêm thành spam (#21) |
 | | Màn Tổng kết ngày; agent đặt chữ thông báo thay chữ mặc định: Sau 1.0 (PRD mục 7) |
 
@@ -54,7 +54,7 @@ Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ c
 
 ```
 ┌───────────────────────────────────────────────────────────────┐
-│ Nhắc đầu ngày      [ Trước 15 phút                ▾ ]  [ ●━ ] │
+│ Nhắc đầu ngày      [ 07:00                        ▾ ]  [ ●━ ] │
 │ Nhắc cuối ngày     [ Trước 15 phút                ▾ ]  [ ●━ ] │
 │ Nhắc cuối tuần     [ Chủ Nhật ▾ ]  [ 20:00 ▾ ]         [ ●━ ] │
 │ ───────────────────────────────────────────────────────────── │
@@ -73,7 +73,7 @@ Nguồn: #21, ADR-0028. Ba lời nhắc ngày, tuần chỉ là thông báo: kh�
 
 | Loại | Lúc nhắc (mặc định) | Dòng 1 | Dòng 2 | Nút | Bấm thông báo Windows |
 |---|---|---|---|---|---|
-| Nhắc đầu ngày | Ngày làm việc, trước 15 phút giờ bắt đầu của giờ làm | Bạn đã sẵn sàng? | Bắt đầu ngày mới nào! | Không | Cửa sổ app ở Hôm nay |
+| Nhắc đầu ngày | Ngày làm việc, lúc 07:00 | Bạn đã sẵn sàng? | Bắt đầu ngày mới nào! | Không | Cửa sổ app ở Hôm nay |
 | Nhắc cuối ngày | Ngày làm việc có dữ liệu, trước 15 phút giờ kết thúc của giờ làm | Tổng kết ngày thôi! | Xem hôm nay của bạn thế nào? | Không | Tổng kết bằng agent (mục 3.6) |
 | Nhắc cuối tuần | Chủ Nhật 20:00, tuần có dữ liệu | Tổng kết tuần vừa rồi của bạn đã sẵn sàng! | 07 – 13/12 | Không | Tổng kết bằng agent, rồi lên kế hoạch tuần tới |
 | Việc tới giờ | Trước 15 phút giờ bắt đầu của timebox đã đặt | Tiêu đề việc | 09:00 – 09:30 · sau 15 phút | Bắt đầu | Cửa sổ app ở Hôm nay, popup Chi tiết việc mở sẵn |
@@ -102,15 +102,14 @@ Nguồn: #21, WIN-06.
 
 ### 3.3 Nhắc đầu ngày
 
-Nguồn: #21, ADR-0028.
+Nguồn: #21, ADR-0028, #76.
 
-1. Chỉ ngày thuộc lịch làm việc. Giờ nhắc tính theo giờ bắt đầu của giờ làm ngày đó (giờ làm riêng của ngày, không có thì giờ làm mặc định) trừ mức đã chọn ở Cài đặt (mục 3.12). Ví dụ giờ làm 08:00–17:00, mặc định trước 15 phút: nhắc 07:45.
+1. Chỉ ngày thuộc lịch làm việc. Nhắc đúng giờ đã chọn ở Cài đặt (mục 3.12): một giờ chẵn từ 00:00 tới 23:00, mặc định 07:00, chọn lần đầu ở card "Thời gian lập kế hoạch mỗi ngày" của onboarding (FR-OB-31). Không tính theo giờ làm: giờ làm, giờ làm riêng của ngày không đổi giờ nhắc (điểm 30).
 2. Luôn nhắc, kể cả khi danh sách hôm nay trống.
 3. Dòng 1 "Bạn đã sẵn sàng?", dòng 2 "Bắt đầu ngày mới nào!". Toast cùng chữ.
 4. Không có nút, không có nút mở agent.
 5. Bấm thông báo Windows: cửa sổ app hiện ở Hôm nay như mở app bằng tay (FR-WIN-02). Bấm toast: sang màn Hôm nay như bấm mục Hôm nay ở thanh trái (điểm 9).
 
-Giờ làm bắt đầu sớm hơn mức nhắc trước (vd. giờ làm từ 00:30, nhắc trước 1 giờ) thì nhắc lúc 00:00 của ngày đó (điểm 12).
 
 ### 3.4 Nhắc cuối ngày
 
@@ -227,7 +226,7 @@ Nguồn: #21. Áp cho Việc tới giờ và Sự kiện Google.
 Nguồn: #21, ADR-0028.
 
 - Nhắc đầu ngày, Nhắc cuối ngày tối đa một lần mỗi ngày; Nhắc cuối tuần một lần mỗi tuần ISO.
-- Đổi giờ làm, lịch làm việc, mức nhắc, thứ hay giờ của Nhắc cuối tuần:
+- Đổi giờ làm, lịch làm việc, giờ Nhắc đầu ngày, mức Nhắc cuối ngày, thứ hay giờ của Nhắc cuối tuần:
   - đã nhắc rồi mà giờ mới muộn hơn: hôm đó (tuần đó) không nhắc lại;
   - chưa nhắc mà giờ mới đã qua: hôm đó bỏ;
   - chưa nhắc mà giờ mới còn tới: nhắc ở giờ mới.
@@ -243,17 +242,17 @@ Nguồn: #21, SRS mục 2.4. Bố cục các mục khác của Cài đặt thu�
 
 | Dòng | Ô chọn | Mặc định |
 |---|---|---|
-| Nhắc đầu ngày | Lúc bắt đầu giờ làm · Trước 15 phút · Trước 30 phút · Trước 1 giờ | Trước 15 phút |
+| Nhắc đầu ngày | Dropdown giờ 00:00–23:00, bước 1 giờ | 07:00, hay giờ chọn ở onboarding (FR-OB-31) |
 | Nhắc cuối ngày | Lúc kết thúc giờ làm · Trước 15 phút · Trước 30 phút · Trước 1 giờ | Trước 15 phút |
 | Nhắc cuối tuần | Dropdown thứ: Thứ Sáu · Thứ Bảy · Chủ Nhật; ô giờ 00:00–23:45, bước 15 phút | Chủ Nhật 20:00 |
 | Việc tới giờ | Đúng giờ · Trước 5 phút · Trước 10 phút · Trước 15 phút · Trước 30 phút · Trước 1 giờ | Trước 15 phút |
 | Sự kiện Google | Như Việc tới giờ. Dòng luôn hiện, kể cả khi chưa kết nối Google Calendar | Trước 15 phút |
 | Agent | Chỉ công tắc. Tắt thì không có cả thông báo Windows lẫn toast của agent (FR-AG-52) | Bật |
 
-- Giờ làm 08:00–17:00 với mặc định: nhắc 07:45 và 16:45.
+- Với mặc định: Nhắc đầu ngày 07:00; giờ làm 08:00–17:00 thì Nhắc cuối ngày 16:45.
 - Tắt công tắc: ô của dòng đó disable, giữ giá trị. Từ lúc tắt, loại đó không báo, kể cả lời nhắc đang lùi. Bật lại thì chỉ những lời nhắc có giờ nhắc sau lúc bật mới báo, không nhắc bù (điểm 24).
 - Không có "Tắt tất cả".
-- Onboarding không thêm câu hỏi về giờ nhắc: giờ Nhắc đầu ngày, cuối ngày suy ra từ màn Chọn giờ làm việc của onboarding (#16, #22, FR-OB-13) với mức mặc định.
+- Onboarding chỉ hỏi giờ Nhắc đầu ngày, ở card "Thời gian lập kế hoạch mỗi ngày" của màn Chọn giờ làm việc (FR-OB-31). Giờ Nhắc cuối ngày suy ra từ giờ làm chọn ở màn đó (#16, #22, FR-OB-13) với mức mặc định.
 
 ### 3.13 Prototype kỹ thuật
 
@@ -272,14 +271,14 @@ FR không phụ thuộc kết quả prototype. Hạn hết làm không được 
 ## 4. Checklist nghiệm thu
 
 - [ ] **NT-TB-01** Được báo ở đúng chỗ mình đang nhìn: ngoài app thì thông báo Windows, trong app thì toast im lặng; Không làm phiền của Windows vẫn được tôn trọng.
-- [ ] **NT-TB-02** Mỗi ngày làm việc được nhắc bắt đầu ngày trước giờ làm; bấm là vào Hôm nay.
+- [ ] **NT-TB-02** Mỗi ngày làm việc được nhắc bắt đầu ngày ở giờ lập kế hoạch mình chọn; bấm là vào Hôm nay.
 - [ ] **NT-TB-03** Cuối một ngày làm việc có làm gì đó thì được nhắc tổng kết; bấm là agent tổng kết ngày cùng mình, không có agent thì về Hôm nay.
 - [ ] **NT-TB-04** Cuối tuần được nhắc tổng kết tuần rồi lên kế hoạch tuần tới cùng agent; không có agent thì thấy cả tuần trên Lịch.
 - [ ] **NT-TB-05** Được nhắc trước giờ bắt đầu một việc đã xếp giờ, và bắt đầu timer ngay từ thông báo.
 - [ ] **NT-TB-06** Được nhắc trước sự kiện có giờ của Google Calendar, kể cả khi offline; không bị nhắc sự kiện đã từ chối hay lịch đang ẩn.
 - [ ] **NT-TB-07** Đang chạy timer thì không bị nhắc sang việc khác; lời nhắc ngày, tuần chờ tới lúc mình dừng.
 - [ ] **NT-TB-08** Không bị nhắc thừa: không nhắc lặp, không nhắc bù, không nhắc việc đã đổi hay đã bỏ; đổi giờ thì được nhắc theo giờ mới.
-- [ ] **NT-TB-09** Bật, tắt và chọn giờ nhắc cho từng loại trong Cài đặt, không phải trả lời thêm câu nào ở onboarding.
+- [ ] **NT-TB-09** Bật, tắt và chọn giờ nhắc cho từng loại trong Cài đặt; onboarding chỉ hỏi giờ lập kế hoạch mỗi ngày.
 
 ## 5. Yêu cầu chức năng
 
@@ -310,7 +309,7 @@ Truy về: NT-TB-02, NT-TB-05, NT-TB-06
 
 ### Nhắc đầu ngày
 
-**FR-TB-08** Nhắc đầu ngày chỉ có ở ngày thuộc lịch làm việc, ở giờ bắt đầu của giờ làm ngày đó (giờ làm riêng, không có thì giờ làm mặc định) trừ mức đã chọn (FR-TB-33). Giờ nhắc rơi vào ngày hôm trước thì nhắc lúc 00:00 của ngày đó. Luôn nhắc, kể cả khi danh sách hôm nay trống (#21).
+**FR-TB-08** Nhắc đầu ngày chỉ có ở ngày thuộc lịch làm việc, đúng giờ đã chọn (FR-TB-33). Giờ làm, giờ làm riêng của ngày không đổi giờ nhắc. Luôn nhắc, kể cả khi danh sách hôm nay trống (#21, #76).
 Truy về: NT-TB-02
 
 **FR-TB-09** Nhắc đầu ngày có dòng 1 "Bạn đã sẵn sàng?", dòng 2 "Bắt đầu ngày mới nào!", không có nút. Bấm thông báo Windows thì cửa sổ app hiện ở Hôm nay như FR-WIN-02. Bấm toast thì sang màn Hôm nay như bấm mục Hôm nay ở thanh trái. Không mở tab Agent (#21).
@@ -395,7 +394,7 @@ Truy về: NT-TB-08
 
 ### Tối đa một lần
 
-**FR-TB-31** Nhắc đầu ngày, Nhắc cuối ngày tối đa một lần mỗi ngày; Nhắc cuối tuần tối đa một lần mỗi tuần ISO. Lời nhắc đã tới giờ, dù đã báo hay bị bỏ (không có dữ liệu, lùi qua 00:00), là lần của ngày (tuần) đó. Đổi giờ làm, lịch làm việc, mức nhắc, thứ hay giờ cuối tuần: đã tới giờ rồi thì hôm đó (tuần đó) không nhắc lại dù giờ mới muộn hơn; chưa tới giờ mà giờ mới đã qua thì bỏ lần đó; giờ mới còn tới thì nhắc ở giờ mới. App nhớ các lần đã tới giờ, là dữ liệu hệ thống của máy, không vào file xuất; thoát rồi mở lại app không làm nhắc lần hai (#21, ADR-0028).
+**FR-TB-31** Nhắc đầu ngày, Nhắc cuối ngày tối đa một lần mỗi ngày; Nhắc cuối tuần tối đa một lần mỗi tuần ISO. Lời nhắc đã tới giờ, dù đã báo hay bị bỏ (không có dữ liệu, lùi qua 00:00), là lần của ngày (tuần) đó. Đổi giờ làm, lịch làm việc, giờ Nhắc đầu ngày, mức Nhắc cuối ngày, thứ hay giờ cuối tuần: đã tới giờ rồi thì hôm đó (tuần đó) không nhắc lại dù giờ mới muộn hơn; chưa tới giờ mà giờ mới đã qua thì bỏ lần đó; giờ mới còn tới thì nhắc ở giờ mới. App nhớ các lần đã tới giờ, là dữ liệu hệ thống của máy, không vào file xuất; thoát rồi mở lại app không làm nhắc lần hai (#21, ADR-0028).
 Truy về: NT-TB-08
 
 ### Cài đặt › Thông báo
@@ -403,7 +402,7 @@ Truy về: NT-TB-08
 **FR-TB-32** Cài đặt › Thông báo có sáu dòng theo thứ tự Nhắc đầu ngày, Nhắc cuối ngày, Nhắc cuối tuần, đường kẻ, Việc tới giờ, Sự kiện Google, Agent; không có tiêu đề nhóm, không có chữ giải thích, không có "Tắt tất cả". Mỗi dòng có một công tắc, mặc định bật. Mọi giá trị là cài đặt của hồ sơ, lưu và áp ngay khi đổi. Dòng Sự kiện Google luôn hiện, kể cả khi chưa kết nối Google Calendar (SRS mục 2.4, #21).
 Truy về: NT-TB-09
 
-**FR-TB-33** Dòng Nhắc đầu ngày có ô chọn "Lúc bắt đầu giờ làm · Trước 15 phút · Trước 30 phút · Trước 1 giờ"; dòng Nhắc cuối ngày có "Lúc kết thúc giờ làm · Trước 15 phút · Trước 30 phút · Trước 1 giờ". Cả hai mặc định Trước 15 phút: giờ làm 08:00–17:00 thì nhắc 07:45 và 16:45 (#21).
+**FR-TB-33** Dòng Nhắc đầu ngày có dropdown giờ chẵn từ 00:00 tới 23:00 (24 giá trị), mặc định 07:00; giá trị lúc tạo hồ sơ là giờ chọn ở màn Chọn giờ làm việc của onboarding (FR-OB-31). Dòng Nhắc cuối ngày có ô chọn "Lúc kết thúc giờ làm · Trước 15 phút · Trước 30 phút · Trước 1 giờ", mặc định Trước 15 phút: giờ làm 08:00–17:00 thì nhắc 16:45 (#21, #76).
 Truy về: NT-TB-09
 
 **FR-TB-34** Dòng Nhắc cuối tuần có dropdown thứ (Thứ Sáu, Thứ Bảy, Chủ Nhật) và ô giờ chọn trong 00:00–23:45, bước 15 phút; mặc định Chủ Nhật 20:00 (#21).
@@ -418,7 +417,7 @@ Truy về: NT-TB-09
 **FR-TB-37** Tắt công tắc của một dòng thì ô chọn của dòng đó disable mà giữ giá trị, và từ lúc đó loại đó không báo, kể cả lời nhắc đang lùi (FR-TB-26). Bật lại thì chỉ những lời nhắc có giờ nhắc sau lúc bật mới báo; lời nhắc có giờ đã qua không được báo bù (#21).
 Truy về: NT-TB-09
 
-**FR-TB-38** Onboarding không có câu hỏi về giờ nhắc. Giờ Nhắc đầu ngày, cuối ngày suy ra từ giờ làm chọn ở màn Chọn giờ làm việc của onboarding (FR-OB-11, 13) với mức mặc định: chọn 08:30–17:30 thì nhắc 08:15 và 17:15. Chưa có hồ sơ thì không nhắc (FR-OB-25) (#21, #22).
+**FR-TB-38** Onboarding chỉ hỏi một giờ nhắc: giờ Nhắc đầu ngày, ở card "Thời gian lập kế hoạch mỗi ngày" (FR-OB-31). Giờ Nhắc cuối ngày suy ra từ giờ làm chọn ở màn Chọn giờ làm việc (FR-OB-11, 13) với mức mặc định: chọn 08:30–17:30 thì nhắc cuối ngày 17:15. Chưa có hồ sơ thì không nhắc (FR-OB-25) (#21, #22, #76).
 Truy về: NT-TB-09
 
 ## 6. Truy vết checklist → FR
@@ -460,7 +459,7 @@ Năm điểm suy ra ở cuối comment kết quả #21, viết vào FR như đ�
 9. **Bấm thông báo Windows mở cửa sổ app ở Hôm nay như FR-WIN-02** (khôi phục, đưa lên trước, chuỗi popup đóng); **bấm toast thì sang Hôm nay như bấm mục Hôm nay ở thanh trái**. #21 chỉ nói "mở Hôm nay" (FR-TB-09, 17, 24).
 10. **Bấm thân toast của Việc tới giờ** thì sang Hôm nay với popup Chi tiết việc mở, như thông báo Windows; điểm 5 của #21 chỉ nói toast của ba lời nhắc ngày, tuần (FR-TB-21).
 11. **Bắt đầu không làm gì khi việc ở Drift, trong thùng rác, hay đang chạy timer** của chính việc đó, như việc đã xong; ▶ không có ở việc đã xong và việc ở Drift (FR-VIEC-72) (FR-TB-22).
-12. **Giờ nhắc ngày kẹp vào trong ngày đó**: Nhắc đầu ngày hay cuối ngày rơi vào ngày hôm trước (vd. giờ làm từ 00:30, nhắc trước 1 giờ) thì nhắc lúc 00:00; Nhắc cuối ngày rơi vào 24:00 (giờ làm kết thúc 24:00, "Lúc kết thúc giờ làm") thì nhắc 23:59. Để lời nhắc vẫn thuộc đúng ngày làm việc (FR-TB-08, 10).
+12. **Giờ Nhắc cuối ngày kẹp vào trong ngày đó**: rơi vào ngày hôm trước (vd. giờ làm 00:00–00:30, nhắc trước 1 giờ) thì nhắc lúc 00:00; rơi vào 24:00 (giờ làm kết thúc 24:00, "Lúc kết thúc giờ làm") thì nhắc 23:59. Để lời nhắc vẫn thuộc đúng ngày làm việc (FR-TB-10). Nhắc đầu ngày không cần kẹp: giờ của nó là một giờ trong ngày (điểm 30).
 13. **Điều kiện có dữ liệu xét lúc báo**, kể cả khi lời nhắc bị lùi; không đạt thì hôm đó (tuần đó) không nhắc, kể cả khi sau đó mới có dữ liệu. Việc trong thùng rác không tính (FR-TB-10, 12, 26).
 14. **"Model và effort mặc định của tab Agent" đọc là lựa chọn gần nhất của máy**, vì FR-AG-15 cho mọi cuộc mới lấy lựa chọn đó. Cách đọc khác là "Mặc định của Claude Code" và "Mặc định" (không truyền tham số), vì "Mặc định" cũng là tên một lựa chọn ở dropdown. Người dùng chọn lựa chọn gần nhất 05/12/2026 ở #72 (FR-TB-15).
 15. **Lời nhắn tổng kết nằm ở hàng chờ thì không sửa được, chỉ bỏ được bằng ×**, theo "Chữ cố định, không sửa được" của #21; khác tin chờ thường ở FR-AG-22. Cho bỏ vì nếu không, người dùng không có cách gỡ một lời nhắn bấm nhầm (FR-TB-15).
@@ -481,3 +480,7 @@ Năm điểm suy ra ở cuối comment kết quả #21, viết vào FR như đ�
 
 28. **"Tuần đó có dữ liệu" xét trên cả 7 ngày của tuần tổng kết, kể cả ngày sau ngày nhắc** (vd. nhắc Thứ Sáu mà chỉ có việc xếp Thứ Bảy vẫn nhắc), vì #21 nói "xét trên cả tuần" (FR-TB-12).
 29. **Cuộc tổng kết được tạo và vào danh sách ngay lúc bấm**, kể cả khi lời nhắn còn ở hàng chờ. Lời nhắn bị bỏ khỏi hàng chờ thì cuộc không còn tin nào và bị bỏ như cuộc trống (FR-AG-09); bấm lại lời nhắc khi đó như khi cuộc đã bị xoá (FR-TB-15, 16).
+
+### Đổi sau #76
+
+30. **Nhắc đầu ngày ở giờ lập kế hoạch người dùng chọn, không tính theo giờ làm.** Người dùng chọn 08/12/2026 ở #76: màn Chọn giờ làm việc của onboarding có card "Thời gian lập kế hoạch mỗi ngày", dropdown giờ chẵn 00:00–23:00, mặc định 07:00; giờ đó là giờ Nhắc đầu ngày ở mỗi ngày làm việc, sửa ở Cài đặt › Thông báo. Thay "trước giờ bắt đầu của giờ làm" với mức Lúc bắt đầu giờ làm, Trước 15, 30 phút, 1 giờ của #21, và "onboarding không hỏi giờ nhắc" (FR-TB-08, 33, 38).

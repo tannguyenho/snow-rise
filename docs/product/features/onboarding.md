@@ -16,7 +16,7 @@ Câu chữ, màu và chuyển động trên giao diện trong file này là bả
 |---|---|
 | Splash: nội dung, bảng tip, lúc nào có, kéo dài bao lâu, ra đâu | Khởi động lạnh dưới 2 giây: PERF-02, [`tests/chung.md`](../tests/chung.md). Cách mở app (Start, mở lần hai, khay, tự chạy, installer): [`windows.md`](windows.md) FR-WIN-01, 02, 03, 09 |
 | Năm màn onboarding, thứ tự, chấm tiến trình, "‹ Quay lại" | Khung cửa sổ app (lần đầu phóng to, ba nút – □ × tự vẽ): [`windows.md`](windows.md) FR-WIN-11 đến 14 |
-| Màn Chọn giờ làm việc: thanh trượt, giá trị chọn sẵn, lưu thành giờ làm mặc định | Giờ làm, giờ làm mặc định, lịch làm việc dùng ra sao: [`bang-va-lich.md`](bang-va-lich.md) FR-BL-02. Sửa ở Cài đặt › Lịch: #74. Giờ nhắc suy ra từ giờ làm: [`thong-bao.md`](thong-bao.md) FR-TB-38 |
+| Màn Chọn giờ làm việc: thanh trượt, giá trị chọn sẵn, card Thời gian lập kế hoạch mỗi ngày; lưu thành giờ làm mặc định và giờ Nhắc đầu ngày | Giờ làm, giờ làm mặc định, lịch làm việc dùng ra sao: [`bang-va-lich.md`](bang-va-lich.md) FR-BL-02. Sửa ở Cài đặt › Lịch: #74. Nhắc đầu ngày báo lúc nào, Nhắc cuối ngày suy ra từ giờ làm: [`thong-bao.md`](thong-bao.md) FR-TB-08, 38 |
 | Màn Kết nối lịch: kết nối Google trong onboarding, phần ghi lúc tạo hồ sơ | Luồng OAuth, scope, token, thiếu quyền, lịch Snow Rise, chọn lịch, kéo sự kiện: [`lich-google.md`](lich-google.md) FR-GC-03 đến 06. Phần kết nối ở Cài đặt › Lịch: FR-GC-02, 07, 14 |
 | Màn Kết nối agent: dò Claude Code trong onboarding, Xong, Tiếp tục | Luật dò, tab Agent hiện hay ẩn: [`agent.md`](agent.md) FR-AG-01, 02. Cuộc trống, câu gợi ý: FR-AG-09, 10. Mục Agent trong Cài đặt: #74 |
 | Tạo hồ sơ, hai channel và cài đặt của hồ sơ khi xong onboarding | Màu channel, bảng 12 màu: [`viec.md`](viec.md) FR-VIEC-74. Mặc định của Cài đặt › Thông báo: [`thong-bao.md`](thong-bao.md) FR-TB-32 đến 36 |
@@ -76,6 +76,10 @@ Mọi màn nằm trong cửa sổ app như mọi màn khác (FR-WIN-11 đến 14
 │   ───────────●━━━━━━━━━━━━━━━━━━━━━━━━━━━●──────────      │  thanh trượt hai đầu
 │   |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |    │  thang đo, khoảng đã
 │   00       03       06       09       12       15  …  24  │  chọn sáng lên
+│                                                           │
+│   ┌───────────────────────────────────────────────────┐   │
+│   │ Thời gian lập kế hoạch mỗi ngày      [ 07:00 ▾ ]  │   │  card, dropdown giờ
+│   └───────────────────────────────────────────────────┘   │
 │                                                           │
 │              [ ‹ Quay lại ]   [ Tiếp tục ]                │
 │                       ○ ● ○ ○                             │
@@ -199,9 +203,13 @@ Nguồn: #22, ADR-0029, #16.
    - hai đầu không vượt qua nhau; khoảng ngắn nhất 15 phút. Đầu trái chạy trong 00:00–23:45, đầu phải trong 00:15–24:00;
    - kéo một đầu, hoặc bấm vào thanh thì đầu gần chỗ bấm hơn nhảy tới nấc gần nhất (điểm 14);
    - bàn phím: Tab tới từng đầu, ← lùi 15 phút, → tiến 15 phút; tới giới hạn thì đứng yên (điểm 4).
-5. "‹ Quay lại" về màn Giới thiệu; "Tiếp tục" sang màn Kết nối lịch.
+5. Dưới thang đo là card "Thời gian lập kế hoạch mỗi ngày" có một dropdown giờ chẵn từ 00:00 tới 23:00 (24 giá trị), chọn sẵn 07:00 (điểm 25).
+6. "‹ Quay lại" về màn Giới thiệu; "Tiếp tục" sang màn Kết nối lịch.
 
-**Lưu:** khi hồ sơ được tạo (mục 3.8), khoảng này thành giờ làm mặc định, áp cho mọi ngày, không ngày nào có giờ làm riêng. Sửa sau ở Cài đặt › Lịch (#74). Giờ Nhắc đầu ngày, cuối ngày suy ra từ đây với mức mặc định (FR-TB-38): chọn 08:00–18:00 thì nhắc 07:45 và 17:45.
+**Lưu:** khi hồ sơ được tạo (mục 3.8):
+
+- khoảng trên thanh thành giờ làm mặc định, áp cho mọi ngày, không ngày nào có giờ làm riêng. Sửa sau ở Cài đặt › Lịch (#74). Giờ Nhắc cuối ngày suy ra từ đây với mức mặc định (FR-TB-38): chọn 08:00–18:00 thì nhắc 17:45;
+- giờ ở card thành giờ Nhắc đầu ngày: mỗi ngày làm việc nhắc đúng giờ đó, không tính theo giờ làm (FR-TB-08). Sửa sau ở Cài đặt › Thông báo (FR-TB-33).
 
 **Ngày làm việc không hỏi:** lịch làm việc mặc định Thứ Hai–Thứ Sáu, sửa ở Cài đặt › Lịch (ADR-0029).
 
@@ -277,12 +285,12 @@ Bấm Xong hay Tiếp tục ở màn Kết nối agent thì app tạo, trong m�
    - timezone theo Windows (CLD-03);
    - lịch làm việc Thứ Hai–Thứ Sáu, không ngày nào có giờ làm riêng;
    - giờ làm mặc định là khoảng chọn ở màn Chọn giờ làm việc;
-   - Cài đặt › Thông báo theo mặc định FR-TB-32 đến 36.
+   - giờ Nhắc đầu ngày là giờ chọn ở card Thời gian lập kế hoạch mỗi ngày; phần còn lại của Cài đặt › Thông báo theo mặc định FR-TB-32 đến 36.
 4. Google Calendar đang ở trạng thái đã kết nối thì app làm phần còn lại của FR-GC-06: chọn lịch theo cờ `selected`, tạo lịch phụ "Snow Rise", lưu ID của nó, kéo sự kiện của các lịch được chọn. Đang thiếu quyền thì không làm gì cho tới khi kết nối lại và cấp đủ (FR-GC-05).
 
 Trước lúc đó không có hồ sơ, channel hay cài đặt của hồ sơ nào trong DB.
 
-**Nhắc khi chưa có hồ sơ:** chưa có hồ sơ thì không có cài đặt nhắc, nên không có lời nhắc nào. Giờ nhắc đã qua lúc hồ sơ được tạo thì hôm đó không nhắc, không nhắc bù (FR-TB-05, 31) (điểm 19). Ví dụ: xong onboarding lúc 10:00 với giờ làm 08:00–18:00 thì không có Nhắc đầu ngày 07:45 của hôm đó.
+**Nhắc khi chưa có hồ sơ:** chưa có hồ sơ thì không có cài đặt nhắc, nên không có lời nhắc nào. Giờ nhắc đã qua lúc hồ sơ được tạo thì hôm đó không nhắc, không nhắc bù (FR-TB-05, 31) (điểm 19). Ví dụ: xong onboarding lúc 10:00 với giờ lập kế hoạch 07:00 thì không có Nhắc đầu ngày của hôm đó.
 
 ### 3.9 Đóng, thoát giữa chừng, cài lại
 
@@ -317,7 +325,7 @@ Nguồn: #22. Mục đích: sau này sửa chữ hay thêm ngôn ngữ chỉ đ�
 - [ ] **NT-OB-01** Mỗi lần mở app, thấy logo và một mẹo dùng app trong lúc app tải, không phải chờ thêm; bộ mẹo thêm, sửa được mà không sửa code.
 - [ ] **NT-OB-02** Lần đầu mở app, đi qua vài màn ngắn để hiểu app làm gì và thiết lập; quay lại màn trước được mà không mất lựa chọn.
 - [ ] **NT-OB-03** Đọc được ba điều Snow Rise giúp mình trước khi bắt đầu.
-- [ ] **NT-OB-04** Chọn giờ làm của mình bằng chuột hay bàn phím; lịch và lời nhắc theo giờ đó ngay từ ngày đầu.
+- [ ] **NT-OB-04** Chọn giờ làm và giờ lập kế hoạch mỗi ngày bằng chuột hay bàn phím; lịch và lời nhắc theo các giờ đó ngay từ ngày đầu.
 - [ ] **NT-OB-05** Kết nối Google Calendar ngay trong onboarding, hoặc đi tiếp và làm sau.
 - [ ] **NT-OB-06** Biết máy đã sẵn sàng cho agent chưa; chưa thì biết vì sao và cách sửa; sẵn sàng thì bắt đầu lập kế hoạch cùng agent bằng một câu gợi ý.
 - [ ] **NT-OB-07** Xong onboarding thì có sẵn hai channel và cài đặt theo lựa chọn của mình.
@@ -336,7 +344,7 @@ Truy về: NT-OB-02, NT-OB-08
 **FR-OB-02** Onboarding nằm trong cửa sổ app như mọi màn (FR-WIN-11 đến 14): không phải toàn màn hình, có ba nút – □ × tự vẽ, không có thanh điều hướng trái và thanh bên phải. Sáng hay tối theo Windows (#22).
 Truy về: NT-OB-02
 
-**FR-OB-03** Màn Giới thiệu, Chọn giờ làm việc, Kết nối lịch, Kết nối agent có bốn chấm tiến trình ở đáy, chấm thứ n đậm ở màn thứ n; chấm không bấm được. Splash không có chấm. Màn Chọn giờ làm việc, Kết nối lịch, Kết nối agent có "‹ Quay lại" về màn trước; màn Giới thiệu không có. Không có nút bỏ qua cả onboarding. Đi tới, quay lại giữa các màn thì khoảng giờ làm và trạng thái kết nối Google còn nguyên (#22).
+**FR-OB-03** Màn Giới thiệu, Chọn giờ làm việc, Kết nối lịch, Kết nối agent có bốn chấm tiến trình ở đáy, chấm thứ n đậm ở màn thứ n; chấm không bấm được. Splash không có chấm. Màn Chọn giờ làm việc, Kết nối lịch, Kết nối agent có "‹ Quay lại" về màn trước; màn Giới thiệu không có. Không có nút bỏ qua cả onboarding. Đi tới, quay lại giữa các màn thì khoảng giờ làm, giờ lập kế hoạch và trạng thái kết nối Google còn nguyên (#22, #76).
 Truy về: NT-OB-02
 
 **FR-OB-04** Ở Splash và onboarding, mọi phím tắt trong app ở bảng [`viec.md`](viec.md) mục 3.14 (vd. Ctrl+1 đến 5, N, F, ?, Ctrl+F, Ctrl+Z) không có tác dụng; Tab, Enter, Space, ←/→ vẫn điều khiển nút và thanh trượt. Phím tắt toàn cục và mục khay `Thêm việc nhanh` mở cửa sổ app ở onboarding như FR-WIN-24 (#22).
@@ -372,7 +380,10 @@ Truy về: NT-OB-04
 **FR-OB-12** Hai đầu của thanh không vượt qua nhau, khoảng ngắn nhất 15 phút: đầu trái trong 00:00–23:45, đầu phải trong 00:15–24:00. Kéo một đầu, hoặc bấm vào thanh thì đầu gần chỗ bấm hơn tới nấc gần nhất. Mỗi đầu nhận focus bằng Tab; ← lùi, → tiến 15 phút, tới giới hạn thì đứng yên. Số lớn và thang đo đổi ngay theo (A11Y-01, #22).
 Truy về: NT-OB-04
 
-**FR-OB-13** Khi hồ sơ được tạo, khoảng đã chọn thành giờ làm mặc định áp cho mọi ngày, không ngày nào có giờ làm riêng; lịch làm việc là Thứ Hai–Thứ Sáu, onboarding không hỏi ngày làm việc. Giờ Nhắc đầu ngày, cuối ngày suy ra từ khoảng này theo FR-TB-38. Sửa sau ở Cài đặt › Lịch (#74) (SRS mục 2.4, ADR-0029, #16, #22).
+**FR-OB-13** Khi hồ sơ được tạo, khoảng đã chọn thành giờ làm mặc định áp cho mọi ngày, không ngày nào có giờ làm riêng; lịch làm việc là Thứ Hai–Thứ Sáu, onboarding không hỏi ngày làm việc. Giờ Nhắc cuối ngày suy ra từ khoảng này theo FR-TB-38; giờ Nhắc đầu ngày lấy từ FR-OB-31. Sửa sau ở Cài đặt › Lịch (#74) (SRS mục 2.4, ADR-0029, #16, #22).
+Truy về: NT-OB-04, NT-OB-07
+
+**FR-OB-31** Dưới thang đo của màn Chọn giờ làm việc có card "Thời gian lập kế hoạch mỗi ngày" với một dropdown giờ chẵn từ 00:00 tới 23:00 (24 giá trị), chọn sẵn 07:00; mở và chọn được bằng chuột hay bàn phím. Khi hồ sơ được tạo, giờ đã chọn thành giờ Nhắc đầu ngày (FR-TB-08); sửa sau ở Cài đặt › Thông báo (FR-TB-33) (A11Y-01, #76).
 Truy về: NT-OB-04, NT-OB-07
 
 ### Màn Kết nối lịch
@@ -414,7 +425,7 @@ Truy về: NT-OB-07
 **FR-OB-24** Lúc tạo hồ sơ mà Google Calendar đang ở trạng thái đã kết nối thì app làm phần còn lại của FR-GC-06: chọn lịch theo cờ `selected`, tạo lịch phụ "Snow Rise", lưu ID của nó vào cài đặt của hồ sơ, kéo sự kiện của các lịch được chọn. Đang thiếu quyền thì app không làm các việc đó cho tới khi kết nối lại và cấp đủ (FR-GC-05) (ADR-0029, #22).
 Truy về: NT-OB-05, NT-OB-07
 
-**FR-OB-25** Chưa có hồ sơ thì app không gửi lời nhắc nào. Giờ nhắc đã qua lúc hồ sơ được tạo thì hôm đó không nhắc, không nhắc bù (FR-TB-05, 31): xong onboarding lúc 10:00 với giờ làm 08:00–18:00 thì không có Nhắc đầu ngày 07:45 hôm đó (#22).
+**FR-OB-25** Chưa có hồ sơ thì app không gửi lời nhắc nào. Giờ nhắc đã qua lúc hồ sơ được tạo thì hôm đó không nhắc, không nhắc bù (FR-TB-05, 31): xong onboarding lúc 10:00 với giờ lập kế hoạch 07:00 thì không có Nhắc đầu ngày hôm đó (#22).
 Truy về: NT-OB-04, NT-OB-07
 
 ### Đóng, thoát giữa chừng
@@ -443,16 +454,16 @@ Truy về: NT-OB-09
 | NT-OB-01 | FR-OB-05, 06, 07, 08 |
 | NT-OB-02 | FR-OB-01, 02, 03, 04, 08 |
 | NT-OB-03 | FR-OB-09, 10 |
-| NT-OB-04 | FR-OB-11, 12, 13, 25 |
+| NT-OB-04 | FR-OB-11, 12, 13, 25, 31 |
 | NT-OB-05 | FR-OB-14, 15, 16, 17, 24 |
 | NT-OB-06 | FR-OB-18, 19, 20, 21, 22 |
-| NT-OB-07 | FR-OB-13, 23, 24, 25 |
+| NT-OB-07 | FR-OB-13, 23, 24, 25, 31 |
 | NT-OB-08 | FR-OB-01, 26, 27 |
 | NT-OB-09 | FR-OB-28, 29, 30 |
 
 ## 7. Điểm suy ra khi viết
 
-Mọi điểm đã duyệt 08/12/2026 ở #76; điểm 2, 9, 13, 17, 22 đổi theo quyết định của người dùng (ghi ở từng điểm). Mỗi điểm ghi câu đã chốt in đậm và FR chứa nó.
+Mọi điểm đã duyệt 08/12/2026 ở #76; điểm 2, 9, 13, 17, 22 đổi theo quyết định của người dùng (ghi ở từng điểm). Điểm 25 do người dùng thêm khi duyệt. Mỗi điểm ghi câu đã chốt in đậm và FR chứa nó.
 
 ### Từ comment kết quả của #22
 
@@ -488,3 +499,7 @@ Mười điểm suy ra ở cuối comment kết quả #22:
 22. **Trong lúc dò ở màn Kết nối agent có "‹ Quay lại" và "Tiếp tục"**. Người dùng chọn 08/12/2026, thay đề xuất "chỉ có ‹ Quay lại" theo prototype. Bấm "Tiếp tục" lúc đang dò thì lần dò vẫn chạy xong, kết quả áp theo FR-AG-02 (FR-OB-18, 22).
 23. **Câu gợi ý và lời nhắn tổng kết app tự gửi (FR-TB-15) nằm trong file ngôn ngữ**: chúng do app viết và hiện trên giao diện, dù lời nhắn tổng kết còn được gửi cho agent; #22 chỉ loại "chữ agent viết" (FR-OB-28).
 24. **Thoát hẳn khi màn Kết nối lịch đang thiếu quyền thì lần sau màn Kết nối lịch hiện thiếu quyền**, vì trạng thái kết nối là cài đặt của máy đã lưu (FR-GC-05 giữ token); điểm 7 của #22 chỉ nói trường hợp đã kết nối (FR-OB-17).
+
+### Người dùng thêm khi duyệt
+
+25. **Màn Chọn giờ làm việc có card "Thời gian lập kế hoạch mỗi ngày", giờ của nó là giờ Nhắc đầu ngày.** Người dùng thêm 08/12/2026 ở #76: dropdown giờ chẵn 00:00–23:00, mặc định 07:00; nhắc ở mỗi ngày làm việc, đúng giờ đó, không tính theo giờ làm. Thay "Nhắc đầu ngày trước giờ bắt đầu của giờ làm" của #21 và "onboarding không hỏi giờ nhắc" của #22 (FR-OB-13, 31, FR-TB-08, 33, 38).

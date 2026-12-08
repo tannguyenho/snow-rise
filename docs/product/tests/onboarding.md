@@ -103,9 +103,9 @@ Bước nào kiểm một điểm suy ra của `onboarding.md` mục 7 thì Ghi 
 | 1 | Mở app, chờ tới màn Giới thiệu | Cửa sổ phóng to, không phải toàn màn hình (thấy vùng taskbar), có – □ × ở góc phải trên. Không có "‹ Quay lại", không có nút bỏ qua cả onboarding |
 | 2 | Bấm chấm thứ 3 | Không có gì đổi; vẫn ở Giới thiệu |
 | 3 | Bấm "Bắt đầu nào" | Màn Chọn giờ làm việc, chấm 2 đậm, có "‹ Quay lại" |
-| 4 | Kéo hai đầu thanh thành 09:00–17:30. Bấm "Tiếp tục" | Màn Kết nối lịch, chấm 3 đậm, có "‹ Quay lại" |
-| 5 | Bấm "‹ Quay lại" | Màn Chọn giờ làm việc, số lớn "09:00 – 17:30" |
-| 6 | Bấm "‹ Quay lại", rồi "Bắt đầu nào" | Màn Giới thiệu, rồi màn Chọn giờ làm việc vẫn 09:00–17:30 |
+| 4 | Kéo hai đầu thanh thành 09:00–17:30, chọn giờ lập kế hoạch 08:00. Bấm "Tiếp tục" | Màn Kết nối lịch, chấm 3 đậm, có "‹ Quay lại" |
+| 5 | Bấm "‹ Quay lại" | Màn Chọn giờ làm việc, số lớn "09:00 – 17:30", dropdown 08:00 |
+| 6 | Bấm "‹ Quay lại", rồi "Bắt đầu nào" | Màn Giới thiệu, rồi màn Chọn giờ làm việc vẫn 09:00–17:30 và 08:00 |
 | 7 | Bấm "Tiếp tục" hai lần | Màn Kết nối agent, chấm 4 đậm, có "‹ Quay lại" |
 
 #### TC-OB-06 · Phím tắt trong app không chạy ở onboarding
@@ -148,11 +148,11 @@ Bước nào kiểm một điểm suy ra của `onboarding.md` mục 7 thì Ghi 
 
 ## 4. Màn Chọn giờ làm việc
 
-#### TC-OB-08 · Chọn giờ làm bằng chuột
+#### TC-OB-08 · Chọn giờ làm và giờ lập kế hoạch bằng chuột
 
 | | |
 |---|---|
-| Truy về | FR-OB-11, FR-OB-12 |
+| Truy về | FR-OB-11, FR-OB-12, FR-OB-31 |
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
@@ -161,10 +161,13 @@ Bước nào kiểm một điểm suy ra của `onboarding.md` mục 7 thì Ghi 
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Xem màn | Tiêu đề "Thời gian tập trung cho công việc?"; số lớn "08:00 – 18:00"; thanh hai đầu ở 08:00 và 18:00, thang đo 00–24 dưới thanh, vạch và nhãn trong khoảng 08:00–18:00 sáng lên. Không có dòng chữ dưới thanh. Có "‹ Quay lại" và "Tiếp tục" |
+| 1 | Xem màn | Tiêu đề "Thời gian tập trung cho công việc?"; số lớn "08:00 – 18:00"; thanh hai đầu ở 08:00 và 18:00, thang đo 00–24 dưới thanh, vạch và nhãn trong khoảng 08:00–18:00 sáng lên. Không có dòng chữ dưới thanh. Dưới thang đo có card "Thời gian lập kế hoạch mỗi ngày", dropdown hiện 07:00. Có "‹ Quay lại" và "Tiếp tục" |
 | 2 | Kéo đầu trái tới chỗ ứng với 08:37 rồi thả | Đầu trái ở 08:30; số lớn "08:30 – 18:00" đổi ngay trong lúc kéo; vạch và nhãn trong khoảng 08:30–18:00 sáng lên, vạch 08:00 thôi sáng |
 | 3 | Bấm vào thanh ở chỗ ứng với 20:00 | Đầu phải (gần hơn) nhảy tới 20:00; số lớn "08:30 – 20:00" |
 | 4 | Kéo đầu trái qua bên phải đầu phải | Đầu trái dừng ở 19:45; số lớn "19:45 – 20:00" |
+| 5 | Bấm dropdown của card | 24 giá trị từ 00:00 tới 23:00, bước 1 giờ; 07:00 đang chọn |
+| 6 | Chọn 06:00 | Dropdown hiện 06:00; thanh vẫn 19:45–20:00 |
+| 7 | Nhấn Tab tới dropdown, Enter, ↓ hai lần, Enter | Dropdown hiện 08:00 |
 
 #### TC-OB-09 · Bàn phím và giới hạn của thanh
 
@@ -187,11 +190,11 @@ Bước nào kiểm một điểm suy ra của `onboarding.md` mục 7 thì Ghi 
 | 6 | Nhấn ← thêm một lần | Vẫn 00:15. Khoảng là 15 phút |
 | 7 | Nhấn Shift+Tab về đầu trái, nhấn → | Đầu trái vẫn 00:00, không vượt đầu phải |
 
-#### TC-OB-10 · Khoảng đã chọn thành giờ làm mặc định khi xong
+#### TC-OB-10 · Giờ làm và giờ lập kế hoạch lưu vào hồ sơ khi xong
 
 | | |
 |---|---|
-| Truy về | FR-OB-13, FR-OB-23, FR-TB-38 |
+| Truy về | FR-OB-13, FR-OB-23, FR-OB-31, FR-TB-38 |
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
@@ -199,10 +202,10 @@ Bước nào kiểm một điểm suy ra của `onboarding.md` mục 7 thì Ghi 
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Mở app, tới màn Chọn giờ làm việc, chọn 08:30–17:30. Bấm "Tiếp tục" ba lần | Vào Hôm nay. Không có câu hỏi nào về ngày làm việc hay giờ nhắc |
-| 2 | Đọc cài đặt của hồ sơ | Giờ làm mặc định 08:30–17:30; lịch làm việc Thứ Hai–Thứ Sáu; không ngày nào có giờ làm riêng |
+| 1 | Mở app, tới màn Chọn giờ làm việc, chọn 08:30–17:30 và giờ lập kế hoạch 08:00. Bấm "Tiếp tục" ba lần | Vào Hôm nay. Không có câu hỏi nào về ngày làm việc hay giờ nhắc khác |
+| 2 | Đọc cài đặt của hồ sơ | Giờ làm mặc định 08:30–17:30; lịch làm việc Thứ Hai–Thứ Sáu; không ngày nào có giờ làm riêng; giờ Nhắc đầu ngày 08:00 |
 | 3 | Mở màn Lịch, kiểu xem Tuần | Ngoài 08:30–17:30 tô nhạt ở mọi ngày, kể cả T7, CN |
-| 4 | Về Hôm nay. Đồng hồ tới 08:15 | Toast Nhắc đầu ngày lúc 08:15 |
+| 4 | Về Hôm nay. Đồng hồ tới 08:05 | Toast Nhắc đầu ngày lúc 08:00 |
 
 ## 5. Màn Kết nối lịch
 
@@ -382,13 +385,13 @@ Bước nào kiểm một điểm suy ra của `onboarding.md` mục 7 thì Ghi 
 | Dạng | Chính |
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
-| Tiền điều kiện | Mặc định, nhưng "Đồng hồ: T3 08/12/2026 07:30". Agent giả: chưa cài |
+| Tiền điều kiện | Mặc định, nhưng "Đồng hồ: T3 08/12/2026 06:30". Agent giả: chưa cài |
 | Ghi chú | Điểm 19 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Mở app, ở lại màn Giới thiệu. Đồng hồ tới 10:00 | Không có toast hay thông báo Windows nào (giờ nhắc mặc định 07:45 đã qua) |
-| 2 | Đi hết onboarding, giờ làm 08:00–18:00, bấm "Tiếp tục" ở màn Kết nối agent | Vào Hôm nay. Không có toast Nhắc đầu ngày |
+| 1 | Mở app, ở lại màn Giới thiệu. Đồng hồ tới 10:00 | Không có toast hay thông báo Windows nào (giờ Nhắc đầu ngày mặc định 07:00 đã qua) |
+| 2 | Đi hết onboarding, giờ làm 08:00–18:00, giờ lập kế hoạch 07:00, bấm "Tiếp tục" ở màn Kết nối agent | Vào Hôm nay. Không có toast Nhắc đầu ngày |
 | 3 | Tạo một việc xếp hôm nay. Đồng hồ tới 17:50 | Toast Nhắc cuối ngày lúc 17:45 |
 
 ## 8. Đóng, thoát giữa chừng
@@ -539,6 +542,7 @@ Bước nào kiểm một điểm suy ra của `onboarding.md` mục 7 thì Ghi 
 | FR-OB-28 | TC-OB-25 |
 | FR-OB-29 | TC-OB-24 |
 | FR-OB-30 | TC-OB-26, TC-OB-25 |
+| FR-OB-31 | TC-OB-08, TC-OB-10 |
 | FR-TB-38 | TC-OB-10, TC-TB-35 |
 | A11Y-01 | TC-OB-09 |
 | A11Y-03 | TC-OB-04 |

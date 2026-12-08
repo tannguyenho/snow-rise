@@ -17,3 +17,5 @@ Bản 1.0 có ba lời nhắc theo nhịp ngày và tuần: **Nhắc đầu ngà
 - Bật cùng lúc lịch chạy và lời nhắc cùng giờ thì có hai thông báo; app không gộp, người dùng tự tắt một cái.
 
 Chốt 05/12/2026 (nguồn: issue #21, Q1, Q12–Q30). Thay phần "bỏ toast nhắc nhịp" trong hệ quả của ADR-0023 và ADR-0026.
+
+Ghi chú 08/12/2026: Nhắc đầu ngày không còn tính theo giờ làm. Nó báo ở giờ lập kế hoạch người dùng chọn: một giờ chẵn 00:00–23:00, mặc định 07:00, hỏi ở card "Thời gian lập kế hoạch mỗi ngày" của màn Chọn giờ làm việc trong onboarding, sửa ở Cài đặt › Thông báo (#76). Chi tiết: [`features/thong-bao.md`](../product/features/thong-bao.md) FR-TB-08, 33.

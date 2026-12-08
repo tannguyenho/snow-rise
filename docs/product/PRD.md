@@ -217,7 +217,7 @@ Flow chốt ở #17; flow chi tiết, FR và test case: [`features/tap-trung.md`
 
 - Sáu loại (#21): **Nhắc đầu ngày**, **Nhắc cuối ngày**, **Nhắc cuối tuần**, **Việc tới giờ**, **Sự kiện Google**, **Agent** (kết quả lượt). Ba lời nhắc ngày và tuần chỉ là thông báo, bản 1.0 vẫn bỏ nhịp ([ADR-0028](../adr/0028-nhac-dau-ngay-cuoi-ngay-cuoi-tuan-tong-ket-bang-agent.md)). Không nhắc hạn chót.
 - **Báo ở đâu:** cửa sổ app không có focus thì thông báo Windows; đang ở trong app thì toast 6 giây. Thông báo Windows dùng âm của Windows, toast im lặng; Không làm phiền của Windows do Windows xử lý. Bấm ở Trung tâm thông báo không có tác dụng (WIN-06).
-- **Nhắc đầu ngày:** mỗi ngày làm việc, trước giờ bắt đầu của giờ làm; "Bạn đã sẵn sàng? / Bắt đầu ngày mới nào!". Bấm thì mở Hôm nay.
+- **Nhắc đầu ngày:** mỗi ngày làm việc, ở giờ lập kế hoạch người dùng chọn (mặc định 07:00, #76); "Bạn đã sẵn sàng? / Bắt đầu ngày mới nào!". Bấm thì mở Hôm nay.
 - **Nhắc cuối ngày:** ngày làm việc, trước giờ kết thúc của giờ làm, chỉ khi hôm đó có bản ghi thời gian, việc xếp hôm nay hay việc xong hôm nay; "Tổng kết ngày thôi! / Xem hôm nay của bạn thế nào?".
 - **Nhắc cuối tuần:** Thứ Sáu, Thứ Bảy hoặc Chủ Nhật, chỉ khi tuần ISO đó có dữ liệu như trên; "Tổng kết tuần vừa rồi của bạn đã sẵn sàng!" kèm khoảng của tuần.
 - **Bấm Nhắc cuối ngày hay cuối tuần:** tab Agent mở một cuộc mới và app tự gửi lời nhắn nhờ tổng kết (cuối tuần: tổng kết rồi lên kế hoạch tuần tới). Không có Claude Code thì mở Hôm nay (cuối ngày) hoặc màn Lịch, kiểu xem Tuần, ở tuần vừa rồi (cuối tuần).
@@ -225,14 +225,14 @@ Flow chốt ở #17; flow chi tiết, FR và test case: [`features/tap-trung.md`
 - **Sự kiện Google:** trước giờ bắt đầu của sự kiện có giờ, đọc từ bản sao nên chạy cả khi offline; không nhắc sự kiện cả ngày, nơi làm việc, đã từ chối, thuộc lịch đang ẩn. Bấm thì mở Hôm nay.
 - **Khi đang có timer chạy:** không nhắc Việc tới giờ (kể cả khi việc đang làm đã lố giờ); ba lời nhắc ngày và tuần lùi tới lúc timer dừng, nếu vẫn trong ngày; Sự kiện Google và Agent vẫn báo.
 - Không nhắc bù: lúc tới giờ mà app đã thoát hẳn hay máy ngủ thì bỏ. Mỗi cái một thông báo, không gộp.
-- **Cài đặt › Thông báo:** mỗi loại một công tắc, mặc định bật; Nhắc đầu ngày và cuối ngày chọn Lúc bắt đầu (kết thúc) giờ làm, Trước 15 phút, 30 phút, 1 giờ, mặc định Trước 15 phút; Nhắc cuối tuần chọn thứ và giờ, mặc định Chủ Nhật 20:00; Việc tới giờ và Sự kiện Google chọn Đúng giờ, Trước 5, 10, 15, 30 phút, 1 giờ, mặc định Trước 15 phút.
+- **Cài đặt › Thông báo:** mỗi loại một công tắc, mặc định bật; Nhắc đầu ngày chọn một giờ chẵn 00:00–23:00, mặc định 07:00; Nhắc cuối ngày chọn Lúc kết thúc giờ làm, Trước 15 phút, 30 phút, 1 giờ, mặc định Trước 15 phút; Nhắc cuối tuần chọn thứ và giờ, mặc định Chủ Nhật 20:00; Việc tới giờ và Sự kiện Google chọn Đúng giờ, Trước 5, 10, 15, 30 phút, 1 giờ, mặc định Trước 15 phút.
 
 **11. Cài đặt và onboarding** ([`features/onboarding.md`](features/onboarding.md), [`features/cai-dat.md`](features/cai-dat.md))
 
 - **Onboarding** ([ADR-0029](../adr/0029-onboarding-nam-man-ho-so-tao-khi-xong.md), #22) chạy ở lần mở app đầu tiên trên máy, trong cửa sổ app không có thanh điều hướng trái và thanh bên phải. Năm màn:
   - **Splash:** logo bông tuyết chạy lặp, chữ "Snow Rise", một tip ngẫu nhiên lấy từ bảng tip trong DB (thêm, sửa tip không cần sửa code, #76). Splash có ở mọi lần khởi động có mở cửa sổ, chỉ kéo dài đúng lúc app tải.
   - **Giới thiệu:** "Snow Rise xin chào!", một câu dẫn, ba card tính năng (thói quen lập kế hoạch mỗi ngày; tập trung mục tiêu và đánh giá hiệu quả; agent đồng hành), ban đầu cùng màu gray, hover card nào thì card đó chuyển động và đổi màu; nút "Bắt đầu nào".
-  - **Chọn giờ làm việc:** "Thời gian tập trung cho công việc?", thanh trượt hai đầu 00:00–24:00, bước 15 phút, chọn sẵn 08:00–18:00; lưu thành giờ làm mặc định. Ngày làm việc không hỏi, mặc định Thứ Hai–Thứ Sáu.
+  - **Chọn giờ làm việc:** "Thời gian tập trung cho công việc?", thanh trượt hai đầu 00:00–24:00, bước 15 phút, chọn sẵn 08:00–18:00, lưu thành giờ làm mặc định; dưới thanh là card "Thời gian lập kế hoạch mỗi ngày", dropdown giờ 00:00–23:00, chọn sẵn 07:00, lưu thành giờ Nhắc đầu ngày (#76). Ngày làm việc không hỏi, mặc định Thứ Hai–Thứ Sáu.
   - **Kết nối lịch:** "Kết nối với lịch của bạn", luồng kết nối Google như #19, không bắt buộc: luôn có "Tiếp tục".
   - **Kết nối agent:** "Kết nối với agent của bạn", app tự dò Claude Code; đạt thì Xong; đang dò hay không đạt thì "Tiếp tục", không đạt có thêm Kiểm tra lại.
   - Màn Giới thiệu tới Kết nối agent có chấm tiến trình; từ Chọn giờ làm việc có "‹ Quay lại". Onboarding không có nút "Bỏ qua".

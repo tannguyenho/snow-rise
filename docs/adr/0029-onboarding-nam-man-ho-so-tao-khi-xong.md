@@ -29,3 +29,5 @@ Người dùng muốn onboarding giúp người mới hiểu nhanh app làm gì,
 - Chữ của onboarding nằm trong file ngôn ngữ. Câu chữ hiện có là bản tạm; câu chữ cuối chốt trên design.
 
 Chốt 08/12/2026 (nguồn: issue #22, vòng 2–4; prototype ở nhánh `prototype/onboarding`).
+
+Ghi chú 08/12/2026: ngày làm việc cố định Thứ Hai–Thứ Sáu ở bản 1.0, không sửa ở Cài đặt; giờ làm là một khoảng cho mọi ngày, chỉnh ở Cài đặt › Lịch ([ADR-0017](0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md), #74). Bỏ qua ở màn Agent thì tab Agent vẫn hiện, với khối hướng dẫn kết nối (ghi chú ở [ADR-0002](0002-nhip-chay-bang-agent-claude-code-cua-nguoi-dung.md)).

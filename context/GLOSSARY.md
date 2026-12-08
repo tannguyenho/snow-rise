@@ -3,7 +3,7 @@
 ## Thời gian
 
 **Ngày làm việc**:
-Một ngày lịch từ 00:00 tới 24:00 theo timezone của người dùng. Mọi khái niệm "hôm nay", "ngày mai", "ngày của việc" đều chỉ ngày làm việc. Bỏ mốc đầu ngày: việc làm quá nửa đêm thuộc ngày mới, timebox lúc 01:00 nằm ở ngày hôm sau (chốt 04/12/2026, #16, thay định nghĩa "từ mốc đầu ngày tới mốc đầu ngày hôm sau").
+Một ngày lịch từ 00:00 tới 24:00 theo timezone của người dùng. Mọi khái niệm "hôm nay", "ngày mai", "ngày của việc" đều chỉ ngày làm việc. Bỏ mốc đầu ngày: việc làm quá nửa đêm thuộc ngày mới, timebox lúc 01:00 nằm ở ngày hôm sau (chốt 04/12/2026, #16, thay định nghĩa "từ mốc đầu ngày tới mốc đầu ngày hôm sau"). Đổi timezone thì "hôm nay" không đi lùi: là ngày lớn hơn giữa ngày đang giữ và ngày lịch theo timezone mới, sang ngày lúc 00:00 theo timezone mới; nên một ngày có thể ngắn hay dài hơn 24 giờ (chốt 08/12/2026, #74).
 _Avoid_: mốc đầu ngày, day_start_time, ngày bắt đầu lúc 04:00
 
 **Tuần**:
@@ -11,7 +11,7 @@ Bảy ngày làm việc liên tiếp từ Thứ Hai tới Chủ Nhật theo ISO 
 _Avoid_: tuần bắt đầu Chủ Nhật, 7 ngày gần nhất
 
 **Lịch làm việc**:
-Các ngày làm việc trong tuần và **giờ làm** (giờ bắt đầu – giờ kết thúc) của từng ngày do người dùng chọn; mặc định Thứ Hai–Thứ Sáu. Onboarding hỏi một khoảng giờ làm áp cho mọi ngày, Cài đặt chỉnh riêng từng ngày. Giờ làm là khoảng người dùng và agent lập kế hoạch: lịch tô nhạt phần ngoài giờ làm, timebox tạm chỉ xếp trong giờ làm. "Ngày làm việc kế tiếp" bỏ qua các ngày không nằm trong lịch làm việc (giờ làm chốt 04/12/2026, #16).
+Các ngày làm việc trong tuần và **giờ làm** (giờ bắt đầu – giờ kết thúc). Bản 1.0: ngày làm việc cố định Thứ Hai–Thứ Sáu, người dùng không đổi được; một giờ làm áp cho mọi ngày, kể cả Thứ Bảy và Chủ Nhật, hỏi ở onboarding và chỉnh trong Cài đặt. Chọn ngày làm việc và giờ làm riêng từng ngày là việc sau 1.0 (chốt 08/12/2026, #74, thay "Cài đặt chỉnh riêng từng ngày"). Giờ làm là khoảng người dùng và agent lập kế hoạch: lịch tô nhạt phần ngoài giờ làm, timebox tạm chỉ xếp trong giờ làm. "Ngày làm việc kế tiếp" bỏ qua các ngày không nằm trong lịch làm việc (giờ làm chốt 04/12/2026, #16).
 _Avoid_: work schedule, giờ hành chính
 
 **Bản ghi thời gian**:
@@ -39,7 +39,7 @@ Cửa sổ nhỏ luôn nằm trên các cửa sổ khác, tự hiện khi có ti
 _Avoid_: FocusBar, thanh tập trung, mini player
 
 **Nghỉ**:
-Khoảng nghỉ 5 phút người dùng bật ở widget hoặc màn Tập trung: timer dừng và lưu bản ghi, app đếm ngược 5 phút, hết giờ thì báo bằng tiếng chuông và chờ người dùng bấm chạy lại. Thời gian nghỉ không thành bản ghi (chốt 05/12/2026, #17).
+Khoảng nghỉ người dùng bật ở widget hoặc màn Tập trung: timer dừng và lưu bản ghi, app đếm ngược theo thời lượng nghỉ chọn ở Cài đặt › Tập trung (5, 10, 15, 20 hay 30 phút, mặc định 5; chốt 08/12/2026, #74, thay "5 phút" cố định), hết giờ thì báo bằng tiếng chuông và chờ người dùng bấm chạy lại. Thời gian nghỉ không thành bản ghi (chốt 05/12/2026, #17).
 _Avoid_: break, Pomodoro
 
 ## Việc

@@ -31,3 +31,5 @@ Chọn vậy vì lịch theo giờ (#16) vẽ trục 00:00–24:00. Nếu giữ 
 - Đổi lại quyết định này thì phải thêm lại cài đặt mốc đầu ngày và quy tắc vẽ dải 00:00–mốc trên lịch.
 
 Chốt 04/12/2026 (nguồn: issue #16, Q9, Q23, Q29, Q30, Q47).
+
+Ghi chú 08/12/2026: bản 1.0 bỏ giờ làm riêng từng ngày và việc chọn ngày làm việc. Ngày làm việc cố định Thứ Hai–Thứ Sáu; một giờ làm áp cho mọi ngày, nhập ở onboarding và chỉnh trong Cài đặt. Giờ riêng từng ngày là việc sau 1.0 (#74).

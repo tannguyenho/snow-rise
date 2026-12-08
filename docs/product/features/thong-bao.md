@@ -1,6 +1,6 @@
 # Nhóm Thông báo
 
-Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#72), sửa theo #22 (#76)
+Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#72), sửa theo #22 (#76), sửa FR-TB-08, 14, 17 theo #74 (#79)
 
 Flow, checklist nghiệm thu và FR của sáu loại thông báo: Nhắc đầu ngày, Nhắc cuối ngày, Nhắc cuối tuần, Việc tới giờ, Sự kiện Google, Agent; chỗ báo (thông báo Windows hay toast), giờ nhắc, khi nào không nhắc, bấm vào thì mở đâu, tổng kết bằng agent và Cài đặt › Thông báo. Nguồn là comment kết quả grilling ở #21 và [ADR-0028](../../adr/0028-nhac-dau-ngay-cuoi-ngay-cuoi-tuan-tong-ket-bang-agent.md) (ba lời nhắc ngày, tuần quay lại, tổng kết bằng agent), cùng dòng ghi chú 05/12/2026 ở cuối [ADR-0023](../../adr/0023-bo-ba-nhip-o-1-0-agent-la-khung-tro-chuyen.md) và [ADR-0026](../../adr/0026-lich-chay-va-ghi-nho-cua-agent.md). Cài đặt ở [SRS mục 2.4](../SRS.md#24-cài-đặt); giới hạn thông báo của Windows ở WIN-06; dữ liệu rời máy khi tổng kết ở PRIV-02. Mâu thuẫn với SRS thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md) mục **Thông báo**: Thông báo Windows, Toast, Việc tới giờ, Nhắc đầu ngày, Nhắc cuối ngày, Nhắc cuối tuần. Test case: [`tests/thong-bao.md`](../tests/thong-bao.md).
 
@@ -15,12 +15,12 @@ Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ c
 | Thuộc nhóm này | Thuộc nhóm khác |
 |---|---|
 | Sáu loại thông báo; báo bằng thông báo Windows hay toast; âm thanh, Không làm phiền, trùng phút, không nhắc bù | Lúc báo, nội dung và chỗ mở của thông báo kết quả lượt agent: [`agent.md`](agent.md) mục 3.18, FR-AG-52, 53. File này chỉ thêm công tắc Agent |
-| Nhắc đầu ngày, Nhắc cuối ngày, Nhắc cuối tuần: ngày, giờ, điều kiện, chữ, bấm vào | Lịch làm việc và giờ làm từng ngày: SRS mục 2.4, [`bang-va-lich.md`](bang-va-lich.md) FR-BL-02. Lịch chạy của agent: [`agent.md`](agent.md) FR-AG-49 |
-| Tổng kết bằng agent khi bấm Nhắc cuối ngày, cuối tuần: mở cuộc mới, tự gửi lời nhắn, đường lui khi không có agent | Một lượt, hàng chờ, lỗi, harness (gồm tổng kết ngày): [`agent.md`](agent.md) FR-AG-03, 06, 18, 21. Dò Claude Code, tab Agent ẩn: FR-AG-01, 02 |
+| Nhắc đầu ngày, Nhắc cuối ngày, Nhắc cuối tuần: ngày, giờ, điều kiện, chữ, bấm vào | Lịch làm việc và giờ làm: SRS mục 2.4, [`bang-va-lich.md`](bang-va-lich.md) FR-BL-02; chỉnh giờ làm ở Cài đặt › Lịch: [`cai-dat.md`](cai-dat.md) FR-CD-10 đến 12. Lịch chạy của agent: [`agent.md`](agent.md) FR-AG-49 |
+| Tổng kết bằng agent khi bấm Nhắc cuối ngày, cuối tuần: mở cuộc mới, tự gửi lời nhắn, đường lui khi không có agent | Một lượt, hàng chờ, lỗi, harness (gồm tổng kết ngày): [`agent.md`](agent.md) FR-AG-03, 06, 18, 21. Dò Claude Code, tab Agent khi chưa kết nối: FR-AG-01, 02 |
 | Việc tới giờ: timebox nào được nhắc, nút Bắt đầu | Timebox đã đặt, timebox tạm: [`bang-va-lich.md`](bang-va-lich.md) FR-BL-23, 28, 31. Timer, ▶, màn Tập trung, widget: [`tap-trung.md`](tap-trung.md) FR-TT-01, 10, 25, 27, [`viec.md`](viec.md) FR-VIEC-72 |
 | Sự kiện Google: sự kiện nào được nhắc | Bản sao sự kiện ngoài, lịch được chọn, sự kiện đã từ chối: [`lich-google.md`](lich-google.md) FR-GC-10, 11. Menu `Hiện lịch`: [`hom-nay.md`](hom-nay.md) FR-HN-25 |
 | Khi đang có timer chạy; đặt, đổi giờ sát giờ nhắc; tối đa một lần | Mở cửa sổ app ở Hôm nay: [`windows.md`](windows.md) FR-WIN-02. Khay, chạy nền, thoát hẳn: FR-WIN-04, 06, 07 |
-| Cài đặt › Thông báo (sáu dòng) | Bố cục các mục khác của Cài đặt: #74. Màn Chọn giờ làm việc ở onboarding, không nhắc khi chưa có hồ sơ: [`onboarding.md`](onboarding.md) FR-OB-11, 13, 25, 31 |
+| Cài đặt › Thông báo (sáu dòng) | Khung Cài đặt và các mục khác: [`cai-dat.md`](cai-dat.md) FR-CD-01 đến 05, 13. Màn Chọn giờ làm việc ở onboarding, không nhắc khi chưa có hồ sơ: [`onboarding.md`](onboarding.md) FR-OB-11, 13, 25, 31 |
 | | Nhắc hạn chót: không có. Việc tới hạn đã hiện ké kèm "Quá hạn" ([ADR-0015](../../adr/0015-viec-do-va-viec-toi-han-hien-ke-trong-danh-sach-hom-nay.md), [`hom-nay.md`](hom-nay.md)); nhắc thêm thành spam (#21) |
 | | Màn Tổng kết ngày; agent đặt chữ thông báo thay chữ mặc định: Sau 1.0 (PRD mục 7) |
 
@@ -104,11 +104,11 @@ Nguồn: #21, WIN-06.
 
 Nguồn: #21, ADR-0028, #76.
 
-1. Chỉ ngày thuộc lịch làm việc. Nhắc đúng giờ đã chọn ở Cài đặt (mục 3.12): một giờ chẵn từ 00:00 tới 23:00, mặc định 07:00, chọn lần đầu ở card "Thời gian lập kế hoạch mỗi ngày" của onboarding (FR-OB-31). Không tính theo giờ làm: giờ làm, giờ làm riêng của ngày không đổi giờ nhắc (điểm 30).
+1. Chỉ ngày thuộc lịch làm việc. Nhắc đúng giờ đã chọn ở Cài đặt (mục 3.12): một giờ chẵn từ 00:00 tới 23:00, mặc định 07:00, chọn lần đầu ở card "Thời gian lập kế hoạch mỗi ngày" của onboarding (FR-OB-31). Không tính theo giờ làm: đổi giờ làm không đổi giờ nhắc (điểm 30).
 2. Luôn nhắc, kể cả khi danh sách hôm nay trống.
 3. Dòng 1 "Bạn đã sẵn sàng?", dòng 2 "Bắt đầu ngày mới nào!". Toast cùng chữ.
 4. Không có nút, không có nút mở agent.
-5. Bấm thông báo Windows: cửa sổ app hiện ở Hôm nay như mở app bằng tay (FR-WIN-02). Bấm toast: sang màn Hôm nay như bấm mục Hôm nay ở thanh trái (điểm 9).
+5. Bấm thông báo Windows: cửa sổ app hiện ở Hôm nay, lên trước như FR-WIN-02; luôn là Hôm nay, không theo Màn mở app ([`cai-dat.md`](cai-dat.md) FR-CD-08). Bấm toast: sang màn Hôm nay như bấm mục Hôm nay ở thanh trái (điểm 9).
 
 
 ### 3.4 Nhắc cuối ngày
@@ -138,11 +138,11 @@ Nguồn: #21, ADR-0028.
 
 ### 3.6 Tổng kết bằng agent
 
-Nguồn: #21, ADR-0028. Bấm Nhắc cuối ngày hay Nhắc cuối tuần khi **tab Agent đang hiện** (FR-AG-02):
+Nguồn: #21, ADR-0028. Bấm Nhắc cuối ngày hay Nhắc cuối tuần khi **lần dò gần nhất đạt** (tab Agent là khung trò chuyện, FR-AG-02):
 
 1. Tab Agent mở **một cuộc mới**:
    - từ thông báo Windows: cửa sổ app hiện ở Hôm nay (FR-WIN-02), tab Agent ở thanh bên mở cuộc mới;
-   - từ toast: tab Agent của màn đang xem mở cuộc mới; màn không có thanh bên (Tập trung, Thùng rác, Cài đặt) thì sang Hôm nay, như FR-AG-53.
+   - từ toast: tab Agent của màn đang xem mở cuộc mới; màn không có thanh bên (Tập trung, Cài đặt) thì sang Hôm nay, như FR-AG-53.
 2. App tự gửi lời nhắn như tin của người dùng; lời nhắn hiện trong cuộc:
    - cuối ngày: "Tổng kết hôm nay giúp tôi: đã làm được gì, Kế hoạch so với Thực tế, và mai nên làm khác đi thế nào."
    - cuối tuần: "Tổng kết tuần vừa rồi giúp tôi, rồi cùng tôi lên kế hoạch tuần tới."
@@ -155,13 +155,13 @@ Nguồn: #21, ADR-0028. Bấm Nhắc cuối ngày hay Nhắc cuối tuần khi *
 
 **Bấm lại** chính lời nhắc đó (toast còn trên màn hình): mở lại cuộc đã tạo, không tạo cuộc mới, không gửi lần hai. Cuộc đó đã bị xoá, hay bị bỏ vì lời nhắn bị bỏ khỏi hàng chờ, thì chỉ mở tab Agent ở cuộc đang mở (điểm 16, 29).
 
-**Không có agent** (tab Agent đang ẩn: chưa cài Claude Code, chưa đăng nhập hay bản cũ lúc mở app, FR-AG-02):
+**Không có agent** (lần dò gần nhất chưa đạt: chưa cài Claude Code, chưa đăng nhập hay bản cũ; tab Agent hiện khối hướng dẫn kết nối, FR-AG-02; thay "tab Agent đang ẩn", #74):
 
 - Nhắc cuối ngày: mở Hôm nay (thông báo Windows: như FR-WIN-02; toast: như bấm mục Hôm nay ở thanh trái).
 - Nhắc cuối tuần: mở màn Lịch, kiểu xem Tuần, ở tuần tổng kết. Kiểu xem của màn Lịch đổi thành Tuần và được lưu như khi người dùng tự chọn (FR-BL-16, điểm 17).
 - Không gửi gì, không tạo cuộc.
 
-Tab Agent đang hiện mà Claude Code đã mất đăng nhập vẫn đi đường agent: lượt lỗi trong cuộc theo FR-AG-03 (điểm 1).
+Lần dò gần nhất đạt mà Claude Code đã mất đăng nhập vẫn đi đường agent: lượt lỗi trong cuộc theo FR-AG-03 (điểm 1).
 
 ### 3.7 Việc tới giờ
 
@@ -203,7 +203,7 @@ Nguồn: #21, GC-08, GC-09.
 
 ### 3.9 Khi đang có timer chạy
 
-Nguồn: #21. **Có timer chạy** gồm cả lúc đang nghỉ 5 phút (FR-TT-25).
+Nguồn: #21. **Có timer chạy** gồm cả lúc đang nghỉ (FR-TT-25).
 
 - **Việc tới giờ:** không nhắc, kể cả khi việc đang chạy đã lố giờ timebox của nó. Lời nhắc bị bỏ hẳn, không lùi. Việc đang chạy timer cũng không được nhắc. Lý do: người dùng đang cần tập trung.
 - **Nhắc đầu ngày, cuối ngày, cuối tuần:** lùi tới lúc không còn timer chạy (dừng, xong, tự dừng, hết giờ nghỉ mà không chạy tiếp), nếu lúc đó vẫn trong ngày của giờ nhắc; qua 00:00 thì bỏ.
@@ -235,7 +235,7 @@ Nguồn: #21, ADR-0028.
 
 ### 3.12 Cài đặt › Thông báo
 
-Nguồn: #21, SRS mục 2.4. Bố cục các mục khác của Cài đặt thuộc #74.
+Nguồn: #21, SRS mục 2.4. Khung Cài đặt và các mục khác: [`cai-dat.md`](cai-dat.md).
 
 - Sáu dòng chia hai nhóm: Nhắc đầu ngày, Nhắc cuối ngày, Nhắc cuối tuần · Việc tới giờ, Sự kiện Google, Agent. Hai nhóm ngăn bằng một đường kẻ, không có tiêu đề nhóm, không có chữ giải thích (điểm 25).
 - Mỗi dòng một công tắc, mặc định bật. Là cài đặt của hồ sơ. Đổi gì thì lưu và áp ngay.
@@ -309,7 +309,7 @@ Truy về: NT-TB-02, NT-TB-05, NT-TB-06
 
 ### Nhắc đầu ngày
 
-**FR-TB-08** Nhắc đầu ngày chỉ có ở ngày thuộc lịch làm việc, đúng giờ đã chọn (FR-TB-33). Giờ làm, giờ làm riêng của ngày không đổi giờ nhắc. Luôn nhắc, kể cả khi danh sách hôm nay trống (#21, #76).
+**FR-TB-08** Nhắc đầu ngày chỉ có ở ngày thuộc lịch làm việc, đúng giờ đã chọn (FR-TB-33). Giờ làm không đổi giờ nhắc. Luôn nhắc, kể cả khi danh sách hôm nay trống (#21, #76).
 Truy về: NT-TB-02
 
 **FR-TB-09** Nhắc đầu ngày có dòng 1 "Bạn đã sẵn sàng?", dòng 2 "Bắt đầu ngày mới nào!", không có nút. Bấm thông báo Windows thì cửa sổ app hiện ở Hôm nay như FR-WIN-02. Bấm toast thì sang màn Hôm nay như bấm mục Hôm nay ở thanh trái. Không mở tab Agent (#21).
@@ -333,7 +333,7 @@ Truy về: NT-TB-04
 
 ### Tổng kết bằng agent
 
-**FR-TB-14** Bấm Nhắc cuối ngày hay Nhắc cuối tuần khi tab Agent đang hiện thì tab Agent mở một cuộc mới: từ thông báo Windows, cửa sổ app hiện ở Hôm nay (FR-WIN-02) và tab Agent ở thanh bên mở cuộc đó; từ toast, tab Agent của màn đang xem mở cuộc đó, màn không có thanh bên (Tập trung, Thùng rác, Cài đặt) thì sang Hôm nay, như FR-AG-53 (#21, ADR-0028).
+**FR-TB-14** Bấm Nhắc cuối ngày hay Nhắc cuối tuần khi lần dò gần nhất đạt (FR-AG-02) thì tab Agent mở một cuộc mới: từ thông báo Windows, cửa sổ app hiện ở Hôm nay (FR-WIN-02) và tab Agent ở thanh bên mở cuộc đó; từ toast, tab Agent của màn đang xem mở cuộc đó, màn không có thanh bên (Tập trung, Cài đặt) thì sang Hôm nay, như FR-AG-53 (#21, ADR-0028).
 Truy về: NT-TB-03, NT-TB-04
 
 **FR-TB-15** App tự gửi một lời nhắn với vai người dùng vào cuộc mới; cuộc được tạo và vào danh sách ngay lúc bấm: cuối ngày "Tổng kết hôm nay giúp tôi: đã làm được gì, Kế hoạch so với Thực tế, và mai nên làm khác đi thế nào."; cuối tuần "Tổng kết tuần vừa rồi giúp tôi, rồi cùng tôi lên kế hoạch tuần tới.". Chữ cố định, không có chỗ sửa trong Cài đặt. Tiêu đề cuộc theo FR-AG-38; model và effort là lựa chọn gần nhất như mọi cuộc mới (FR-AG-15). Lượt chạy theo FR-AG-21: đang có lượt khác chạy thì lời nhắn vào hàng chờ của cuộc mới; ở đó nó bỏ được bằng × nhưng không sửa được (khác FR-AG-22), và bỏ rồi thì cuộc không còn tin nào nên bị bỏ khỏi danh sách như cuộc trống (FR-AG-09). Lượt được ghi, báo kết quả và báo lỗi như lượt người dùng gửi (FR-AG-18, 52); mất đăng nhập theo FR-AG-03 (#21, ADR-0028, PRIV-02).
@@ -342,7 +342,7 @@ Truy về: NT-TB-03, NT-TB-04
 **FR-TB-16** Bấm lại chính lời nhắc đó khi toast còn trên màn hình thì tab Agent mở lại cuộc đã tạo ở lần bấm đầu, theo chỗ mở của FR-TB-14; không tạo cuộc mới, không gửi lời nhắn lần hai. Cuộc đó đã bị xoá, hay bị bỏ vì lời nhắn bị bỏ khỏi hàng chờ, thì chỉ mở tab Agent ở cuộc đang mở (#21).
 Truy về: NT-TB-03, NT-TB-04, NT-TB-08
 
-**FR-TB-17** Bấm Nhắc cuối ngày hay Nhắc cuối tuần khi tab Agent đang ẩn (FR-AG-02) thì app không tạo cuộc, không gửi gì. Nhắc cuối ngày mở Hôm nay (thông báo Windows như FR-WIN-02, toast như bấm mục Hôm nay ở thanh trái). Nhắc cuối tuần mở màn Lịch, kiểu xem Tuần, ở tuần tổng kết; kiểu xem đổi thành Tuần và được lưu như FR-BL-16. Tab Agent đang hiện mà Claude Code mất đăng nhập thì vẫn theo FR-TB-14, 15 (#21, ADR-0028).
+**FR-TB-17** Bấm Nhắc cuối ngày hay Nhắc cuối tuần khi lần dò gần nhất chưa đạt (FR-AG-02; thay "tab Agent đang ẩn", #74) thì app không tạo cuộc, không gửi gì. Nhắc cuối ngày mở Hôm nay (thông báo Windows như FR-WIN-02, toast như bấm mục Hôm nay ở thanh trái). Nhắc cuối tuần mở màn Lịch, kiểu xem Tuần, ở tuần tổng kết; kiểu xem đổi thành Tuần và được lưu như FR-BL-16. Lần dò gần nhất đạt mà Claude Code mất đăng nhập thì vẫn theo FR-TB-14, 15 (#21, ADR-0028).
 Truy về: NT-TB-03, NT-TB-04
 
 ### Việc tới giờ
@@ -356,7 +356,7 @@ Truy về: NT-TB-05
 **FR-TB-20** Bấm Bắt đầu trên thông báo Windows của Việc tới giờ thì timer chạy cho việc đó theo FR-TT-10, timebox theo FR-BL-31, mà không mở hay đưa cửa sổ app lên và không mở màn Tập trung; widget hiện theo FR-TT-27. Bấm thân thông báo thì cửa sổ app hiện ở Hôm nay (FR-WIN-02) với popup Chi tiết việc của việc đó mở sẵn (#21).
 Truy về: NT-TB-05
 
-**FR-TB-21** Toast của Việc tới giờ có cùng chữ và nút Bắt đầu. Bấm Bắt đầu thì như ▶ trên dòng việc (FR-VIEC-72): timer chạy và màn Tập trung mở với việc đó. Bấm thân toast thì sang Hôm nay với popup Chi tiết việc của việc đó mở (#21).
+**FR-TB-21** Toast của Việc tới giờ có cùng chữ và nút Bắt đầu. Bấm Bắt đầu thì như ▶ trên dòng việc (FR-VIEC-72): timer chạy và màn Tập trung mở với việc đó; công tắc "Vào màn Tập trung khi bấm ▶" đang tắt thì chỉ timer chạy (FR-CD-17, #74). Bấm thân toast thì sang Hôm nay với popup Chi tiết việc của việc đó mở (#21).
 Truy về: NT-TB-05
 
 **FR-TB-22** Lúc bấm Bắt đầu (thông báo Windows hay toast) mà việc đã xong, ở Drift hay trong thùng rác, hoặc timer đang chạy cho chính việc đó, thì không làm gì, không báo. Timer đang chạy cho một việc khác thì Bắt đầu đổi dòng đang chạy sang việc này như ▶ (FR-TT-10) (#21).
@@ -372,7 +372,7 @@ Truy về: NT-TB-06
 
 ### Khi đang có timer chạy
 
-**FR-TB-25** Có timer chạy (kể cả đang nghỉ 5 phút, FR-TT-25) lúc tới giờ nhắc của một Việc tới giờ thì lời nhắc đó bị bỏ, không lùi, kể cả khi việc đang chạy đã lố giờ timebox của nó. Việc đang chạy timer không được nhắc (#21).
+**FR-TB-25** Có timer chạy (kể cả đang nghỉ, FR-TT-25) lúc tới giờ nhắc của một Việc tới giờ thì lời nhắc đó bị bỏ, không lùi, kể cả khi việc đang chạy đã lố giờ timebox của nó. Việc đang chạy timer không được nhắc (#21).
 Truy về: NT-TB-07
 
 **FR-TB-26** Có timer chạy (kể cả đang nghỉ) lúc tới giờ Nhắc đầu ngày, cuối ngày hay cuối tuần thì lời nhắc lùi tới lúc không còn timer chạy và không đang nghỉ, nếu lúc đó vẫn trong ngày của giờ nhắc; qua 00:00 thì bỏ. Nhiều lời nhắc cùng lùi thì báo cùng lúc, mỗi cái một thông báo, theo thứ tự giờ nhắc gốc. Điều kiện có dữ liệu của FR-TB-10, 12 xét lúc báo. Timer tự dừng vì máy ngủ, thoát hẳn hay tắt máy thì lời nhắc đang lùi bị bỏ; tự dừng vì khoá màn hình thì lời nhắc báo ngay lúc đó (#21, ADR-0028).
@@ -440,7 +440,7 @@ Mọi điểm đã duyệt theo đề xuất 05/12/2026 ở #72. Mỗi điểm g
 
 ### Khác câu nguồn, đã quyết
 
-1. **Đường agent hay đường lui theo tab Agent đang hiện hay ẩn.** #72 ghi "Có Claude Code mà chưa đăng nhập vẫn đi đường agent", nhưng FR-AG-01, 02 coi chưa đăng nhập lúc mở app là dò không đạt, nên tab Agent ẩn và không có tab để mở cuộc. Người dùng chọn 05/12/2026 (phiên viết #72): tab Agent đang hiện thì đi đường agent, kể cả khi Claude Code mất đăng nhập giữa chừng (lượt lỗi theo FR-AG-03); tab ẩn (chưa cài, chưa đăng nhập hay bản cũ lúc mở app) thì đi đường lui. FR-AG-02 giữ nguyên (FR-TB-14, 17).
+1. **Đường agent hay đường lui theo tab Agent đang hiện hay ẩn.** #72 ghi "Có Claude Code mà chưa đăng nhập vẫn đi đường agent", nhưng FR-AG-01, 02 coi chưa đăng nhập lúc mở app là dò không đạt, nên tab Agent ẩn và không có tab để mở cuộc. Người dùng chọn 05/12/2026 (phiên viết #72): tab Agent đang hiện thì đi đường agent, kể cả khi Claude Code mất đăng nhập giữa chừng (lượt lỗi theo FR-AG-03); tab ẩn (chưa cài, chưa đăng nhập hay bản cũ lúc mở app) thì đi đường lui. FR-AG-02 giữ nguyên (FR-TB-14, 17). Sửa ở #79: tab Agent nay luôn hiện (#74), nên "tab đang hiện" đọc là lần dò gần nhất đạt, "tab ẩn" là lần dò gần nhất chưa đạt.
 
 ### Từ comment kết quả của #21
 

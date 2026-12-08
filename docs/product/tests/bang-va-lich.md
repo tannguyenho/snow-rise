@@ -1,11 +1,11 @@
 # Test case nhóm Bảng và Lịch
 
-Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#51), sửa theo #17 (#58), sửa theo #22 (#76)
+Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#51), sửa theo #17 (#58), sửa theo #22 (#76), sửa TC-BL-01 đến 04, 53, 54 và bước 1 của TC-BL-29 theo #74 (#79)
 
 Test case cho [`features/bang-va-lich.md`](../features/bang-va-lich.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Hai mặc định của khuôn hay dùng ở đây:
 
 - ngày làm việc là ngày lịch 00:00–24:00, không có mốc đầu ngày ([ADR-0017](../../adr/0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md));
-- giờ làm mặc định 09:00–18:00, không thứ nào có giờ làm riêng.
+- giờ làm 09:00–18:00, áp cho mọi ngày.
 
 Test case không ghi đồng hồ thì dùng "Đồng hồ: T3 08/12/2026 09:00". Google Calendar chưa kết nối, trừ test case ghi khác; khi đó không có gì được ghi lên Google.
 
@@ -37,9 +37,9 @@ Bước nào kiểm một điểm suy ra của `bang-va-lich.md` mục 7 thì Gh
 | 2 | Đồng hồ tới 23:59 | Màn vẫn ở 08/12 |
 | 3 | Đồng hồ tới T4 09/12/2026 00:00 | Màn sang 09/12, nhãn "Hôm nay". A hiện ké (việc dở), ngày dự định vẫn 08/12. B là việc của hôm nay, có tag "Quá hạn" |
 | 4 | Đồng hồ tới 00:10. Bấm ⏸ trên A | Hai bản ghi của A: 23:50–00:00 thuộc 08/12 và 00:00–00:10 thuộc 09/12. Tổng Thực tế của 09/12 có 00:10 của A (A hiện ké). Bấm ‹ xem 08/12: Thực tế có 00:10 |
-| 5 | Mở Cài đặt, xem mục Lịch làm việc và các mục khác | Có thứ làm việc, giờ làm mặc định, giờ làm riêng từng thứ. Không có cài đặt mốc đầu ngày ở bất kỳ mục nào |
+| 5 | Mở Cài đặt, xem mục Lịch và các mục khác | Mục Lịch có một thanh trượt giờ làm; không có chỗ chọn ngày làm việc hay giờ làm từng thứ. Không có cài đặt mốc đầu ngày ở bất kỳ mục nào |
 
-#### TC-BL-02 · Onboarding chọn giờ làm, lưu thành giờ làm mặc định
+#### TC-BL-02 · Onboarding chọn giờ làm, giờ làm áp cho mọi ngày
 
 | | |
 |---|---|
@@ -53,47 +53,31 @@ Bước nào kiểm một điểm suy ra của `bang-va-lich.md` mục 7 thì Gh
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Chọn khoảng 08:30–17:30, đi tiếp tới hết onboarding | Vào màn Hôm nay |
-| 2 | Mở Cài đặt › Lịch làm việc | Giờ làm mặc định 08:30–17:30. Không thứ nào có giờ làm riêng. Thứ làm việc là Thứ Hai–Thứ Sáu |
+| 2 | Mở Cài đặt › Lịch | Thanh trượt giờ làm ở 08:30–17:30. Không có chỗ chọn ngày làm việc hay giờ làm từng thứ |
 | 3 | Mở màn Lịch, kiểu xem Tuần | Cả bảy cột, kể cả T7 12/12 và CN 13/12, tô nhạt 00:00–08:30 và 17:30–24:00 |
 
-#### TC-BL-03 · Giờ làm riêng của một thứ, bỏ giờ riêng
+#### TC-BL-03 · Đổi giờ làm ở Cài đặt thì mọi ngày theo ngay
 
 | | |
 |---|---|
-| Truy về | FR-BL-02, FR-BL-18, FR-BL-28 |
+| Truy về | FR-BL-02, FR-BL-18, FR-BL-28, FR-CD-12 |
 | Dạng | Chính |
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | MAU-TRONG |
 | Dữ liệu | A "Dọn kho" xếp T4 09/12, Kế hoạch 30p, chưa có timebox |
-| Ghi chú | Bước 5: điểm 35 |
+| Ghi chú | Sửa ở #79: thay "giờ làm riêng của một thứ, bỏ giờ riêng", vì #74 bỏ giờ làm riêng từng thứ. Bước 4: điểm 35 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Mở Cài đặt › Lịch làm việc, đặt giờ riêng Thứ Tư 10:00–19:00 | Lưu được. Giờ làm mặc định vẫn 09:00–18:00 |
-| 2 | Mở màn Lịch, kiểu xem Tuần | Cột T4 09/12 tô nhạt 00:00–10:00 và 19:00–24:00. Sáu cột còn lại, kể cả T7 và CN, tô nhạt 00:00–09:00 và 18:00–24:00. A có khối tạm 09/12 10:00–10:30 |
-| 3 | Mở Cài đặt, bỏ giờ riêng của Thứ Tư | Thứ Tư về giờ làm mặc định |
-| 4 | Mở lại màn Lịch | Cột T4 tô nhạt như các cột khác. Khối tạm của A là 09:00–09:30 |
-| 5 | Kéo khối tạm của A thả vào T4 20:00 | A có timebox đã đặt 09/12 20:00–20:30, ngày dự định vẫn 09/12. Không có cảnh báo, thao tác không bị chặn |
+| 1 | Mở Cài đặt › Lịch, kéo đầu trái thanh trượt tới 10:00, đầu phải tới 19:00 | Giờ làm 10:00–19:00, lưu ngay khi thả tay |
+| 2 | Mở màn Lịch, kiểu xem Tuần | Cả bảy cột, kể cả T7 và CN, tô nhạt 00:00–10:00 và 19:00–24:00. A có khối tạm 09/12 10:00–10:30 |
+| 3 | Mở lại Cài đặt › Lịch, đưa giờ làm về 09:00–18:00. Mở lại màn Lịch | Mọi cột tô nhạt 00:00–09:00 và 18:00–24:00. Khối tạm của A là 09:00–09:30 |
+| 4 | Kéo khối tạm của A thả vào T4 20:00 | A có timebox đã đặt 09/12 20:00–20:30, ngày dự định vẫn 09/12. Không có cảnh báo, thao tác không bị chặn |
 
-#### TC-BL-04 · Giờ làm không hợp lệ thì không lưu
+#### TC-BL-04 · Giờ làm không hợp lệ thì không lưu (bỏ)
 
-| | |
-|---|---|
-| Truy về | FR-BL-02 |
-| Dạng | Lỗi |
-| Ưu tiên | P2 |
-| Cách chạy | Giao diện |
-| Tiền điều kiện | MAU-TRONG |
-| Ghi chú | Cách báo lỗi (chặn chọn hay báo dưới ô) do design và #25 chốt; test chỉ kiểm giá trị sai không được lưu. Điểm 35. Bước 1 đổi giờ kết thúc trước, để giờ bắt đầu mới không bao giờ bằng hay sau giờ kết thúc đang có |
-
-| # | Bước | Kết quả mong đợi |
-|---|---|---|
-| 1 | Ở Cài đặt › Lịch làm việc, đổi giờ kết thúc của giờ làm mặc định thành 20:00, rồi đổi giờ bắt đầu thành 18:00. Mở ô giờ kết thúc | Lưu được: 18:00–20:00. Ô giờ kết thúc chỉ có giờ sau 18:00; không chọn được 09:00 |
-| 2 | Đổi giờ bắt đầu về 09:00, mở ô giờ kết thúc | Không có 09:00 trong ô; giờ sớm nhất chọn được sau 09:00 |
-| 3 | Chỉnh kết thúc thành 24:00 | Lưu được: 09:00–24:00 |
-| 4 | Tìm cách chọn giờ kết thúc sau 24:00 | Không có giá trị nào sau 24:00 |
-| 5 | Đặt giờ riêng Thứ Hai bắt đầu 17:00, mở ô giờ kết thúc | Không chọn được 08:00; không có thông báo lỗi nào, vì không có giá trị sai để báo |
+Bỏ ở #79: Cài đặt › Lịch chỉnh giờ làm bằng thanh trượt hai đầu, không có ô chọn giờ nên không có giá trị sai (#74). Giới hạn của thanh (tối thiểu 15 phút, 00:00–24:00) kiểm ở TC-OB-08, 09 và TC-CD-09.
 
 ## 2. Bảng: cuộn và header
 
@@ -521,7 +505,7 @@ Ngày đã qua hiện mờ, giữ layout, và nhận việc thả vào để log
 | 4 | Đổi sang 5 ngày | T2 07/12–T6 11/12, nhãn "Tuần này" |
 | 5 | Đổi sang Tháng, rồi về Ngày | Tháng: 12/2026, "Tháng này". Ngày: 09/12 (ngày neo giữ qua các lần đổi) |
 | 6 | Bấm nhãn, chọn T7 12/12. Đổi sang 5 ngày | T2 07/12–T6 11/12. Không có cột 12/12 |
-| 7 | Mở Cài đặt, thêm Thứ Bảy vào thứ làm việc. Mở lại Lịch, ở 5 ngày | Vẫn T2–T6 (07–11/12), không có Thứ Bảy |
+| 7 | (bỏ) Mở Cài đặt, thêm Thứ Bảy vào thứ làm việc | Bỏ ở #79: ngày làm việc cố định Thứ Hai–Thứ Sáu, không có chỗ sửa (#74) |
 | 8 | Đổi sang Tháng. Thoát hẳn app, mở lại, mở Lịch | Kiểu xem Tháng, 12/2026, "Tháng này" |
 | 9 | Bấm › (01/2027). Sang Bảng, quay lại Lịch | Kiểu xem Tháng, 12/2026, "Tháng này": ngày neo về hôm nay, kiểu xem giữ |
 | 10 | Đổi sang Tuần, bấm › (14–20/12). Mở tab Hôm nay, chọn A, bấm F; Esc | Thoát Tập trung thì Lịch hiện lại như lúc rời: Tuần, 14–20/12 |
@@ -657,7 +641,7 @@ Ngày đã qua hiện mờ, giữ layout, và nhận việc thả vào để log
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Mở màn Lịch | Thanh bên có tab Hôm nay, Mục tiêu, Lưu trữ, Tìm kiếm (tab Agent ẩn vì chưa kết nối Claude Code). Không có tab Lịch |
+| 1 | Mở màn Lịch | Thanh bên có tab Hôm nay, Mục tiêu, Lưu trữ, Tìm kiếm, Agent (chưa kết nối Claude Code nên tab Agent là khối hướng dẫn kết nối). Không có tab Lịch |
 | 2 | Mở tab Hôm nay | Tab hiện 08/12: P (hiện ké) rồi A, giống danh sách ở màn Hôm nay |
 | 3 | Bấm ‹ ở tab | Tab hiện 07/12: P (chưa xong), Q (đã xong). Header Lịch vẫn "Tuần này" |
 | 4 | Bấm › ở header Lịch hai lần | Lịch hiện 21–27/12. Tab vẫn 07/12 |
@@ -863,7 +847,7 @@ Timebox tạm là hàng suy ra từ danh sách của ngày, không lưu ([ADR-00
 | 1 | Mở Lịch (Tuần) | Cột 09/12: A 09:00–11:00, B 13:00–16:00, C 16:00–18:00. D và E không có khối tạm: sau C điểm đang xét là 18:00; khe 11:00–12:00 vừa E nhưng nằm trước điểm đang xét |
 | 2 | Co mép dưới khối tạm C tới 17:30 | Kế hoạch C là 1g30; C vẫn là khối tạm 16:00–17:30. D không vừa (17:30–19:30) nên không có khối; điểm đang xét giữ ở 17:30, nên E có khối tạm 17:30–18:00 |
 | 3 | Mở tab Hôm nay, chọn 09/12. Kéo E lên đầu danh sách | E 09:00–09:30, A 09:30–11:30, B 13:00–16:00, C 16:00–17:30. D không có khối |
-| 4 | Xem cột T7 12/12 | X 09:00–10:00 (ngày ngoài lịch làm việc, theo giờ làm mặc định) |
+| 4 | Xem cột T7 12/12 | X 09:00–10:00 (ngày ngoài lịch làm việc, cùng giờ làm của mọi ngày) |
 | 5 | Xem cột T2 07/12 | Không có khối tạm nào, kể cả cho lần 07/12 của L |
 
 #### TC-BL-39 · Hàng tạm của hôm nay trước và sau giờ làm
@@ -1183,7 +1167,7 @@ Kiểm các quy tắc ngày giờ và dữ liệu suy ra của nhóm ở tầng 
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Unit |
-| Tiền điều kiện | Giờ làm mặc định 09:00–18:00. Lịch làm việc T2–T6 |
+| Tiền điều kiện | Giờ làm 09:00–18:00. Lịch làm việc T2–T6 |
 | Dữ liệu | Danh sách 08/12 theo thứ tự: P (xếp 07/12, việc dở), F (ở Nháp, hạn chót 08/12), A 30p, B 45p, E 30p (timebox đã đặt 10:00–10:30), C 1g. Đ Hoàn thành 08/12, timebox đã đặt 11:30–11:45. I xếp 10/12, Kế hoạch 1g. X xếp T7 12/12, Kế hoạch 1g. Series hằng ngày S bắt đầu 07/12, Kế hoạch 30p, không có "Vào lúc": lần 07/12 chưa xong (lần bỏ lỡ); các lần 08/12 tới 22/12 chưa xong, chưa có timebox; mỗi lần đứng cuối danh sách ngày gốc của nó, nên danh sách 08/12 kết thúc bằng lần 08/12 của S, danh sách 10/12 là I rồi lần 10/12 của S, danh sách 12/12 là X rồi lần 12/12 của S |
 | Ghi chú | F ở Drift, hiện ké ở 08/12, nên không có khối |
 
@@ -1193,7 +1177,7 @@ Kiểm các quy tắc ngày giờ và dữ liệu suy ra của nhóm ở tầng 
 | 2 | Như bước 1, bây giờ 07:40 | A 09:00–09:30, B 10:30–11:15, C 11:45–12:45, S 12:45–13:15 |
 | 3 | Như bước 1, đặt B lên trên A | B 09:05–09:50, A 10:30–11:00, C 11:45–12:45, S 12:45–13:15 |
 | 4 | Tính hàng tạm 10/12, bây giờ 08/12 09:02 | I 09:00–10:00, lần 10/12 của S 10:00–10:30 |
-| 5 | Đặt giờ riêng Thứ Năm 10:00–19:00. Tính lại hàng 10/12 | I 10:00–11:00, S 11:00–11:30 |
+| 5 | Đổi giờ làm thành 10:00–19:00. Tính lại hàng 10/12 | I 10:00–11:00, S 11:00–11:30. Đổi giờ làm về 09:00–18:00 trước bước 6 |
 | 6 | Tính hàng tạm 12/12 (ngoài lịch làm việc) | X 09:00–10:00, lần 12/12 của S 10:00–10:30 |
 | 7 | Tính hàng tạm 07/12 | Rỗng, kể cả lần 07/12 của S |
 | 8 | Tính hàng tạm 24/12 (S có lần dự kiến) | Lần dự kiến 24/12 của S 09:00–09:30 |
@@ -1206,7 +1190,7 @@ Kiểm các quy tắc ngày giờ và dữ liệu suy ra của nhóm ở tầng 
 | Dạng | Biên |
 | Ưu tiên | P2 |
 | Cách chạy | Unit |
-| Tiền điều kiện | Giờ làm mặc định 09:00–18:00. Bây giờ 08/12 09:00, trừ bước ghi khác |
+| Tiền điều kiện | Giờ làm 09:00–18:00. Bây giờ 08/12 09:00, trừ bước ghi khác |
 | Dữ liệu | Danh sách 09/12 theo thứ tự: A 2g, B 3g, C 2g, D 2g, E 30p. K có timebox đã đặt 09/12 12:00–13:00 |
 | Ghi chú | Bước 2: lịch đang ẩn vẫn là giờ bận (điểm 24). Bước 1, 2, 4, 7: điểm 25: việc không vừa thì không có khối, điểm đang xét giữ nguyên, việc sau vẫn được xếp nếu vừa, nhưng không lấp khe nằm trước điểm đang xét |
 
@@ -1364,7 +1348,7 @@ Kiểm các quy tắc ngày giờ và dữ liệu suy ra của nhóm ở tầng 
 | FR / yêu cầu | Test case |
 |---|---|
 | FR-BL-01 | TC-BL-01, TC-BL-50 |
-| FR-BL-02 | TC-BL-02, TC-BL-03, TC-BL-04 |
+| FR-BL-02 | TC-BL-02, TC-BL-03 |
 | FR-BL-03 | TC-BL-05, TC-BL-06 |
 | FR-BL-04 | TC-BL-05 |
 | FR-BL-05 | TC-BL-07 |
@@ -1401,6 +1385,7 @@ Kiểm các quy tắc ngày giờ và dữ liệu suy ra của nhóm ở tầng 
 | FR-BL-36 | TC-BL-46, TC-BL-44 |
 | FR-BL-37 | TC-BL-47, TC-BL-29, TC-BL-57 |
 | FR-BL-38 | TC-BL-48, TC-BL-49, TC-BL-59 |
+| FR-CD-12 | TC-BL-03 |
 | GC-08 | TC-BL-28 |
 | GC-09 | TC-BL-36, TC-BL-44, TC-BL-54 |
 | GC-11 | TC-BL-36 |

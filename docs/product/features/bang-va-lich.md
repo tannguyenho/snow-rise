@@ -1,6 +1,6 @@
 # Nhóm Bảng và Lịch
 
-Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#51), sửa theo #17 (#58), sửa theo #19 (#65), sửa theo #22 (#76)
+Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#51), sửa theo #17 (#58), sửa theo #19 (#65), sửa theo #22 (#76), sửa FR-BL-02, 28 theo #74 (#79)
 
 Flow, checklist nghiệm thu và FR của màn Bảng, màn Lịch, và các quy tắc chung về ngày đã qua, timebox, giờ làm. Nguồn là kết quả grilling ở #16 cùng bốn ADR:
 
@@ -21,7 +21,7 @@ Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ c
 
 | Thuộc nhóm này | Thuộc nhóm khác |
 |---|---|
-| Ngày làm việc là ngày lịch; giờ làm, giờ làm mặc định | Màn Chọn giờ làm việc và các màn khác của onboarding: [`onboarding.md`](onboarding.md) FR-OB-11 đến 13. Bố cục Cài đặt: #74 |
+| Ngày làm việc là ngày lịch; giờ làm dùng ra sao | Màn Chọn giờ làm việc và các màn khác của onboarding: [`onboarding.md`](onboarding.md) FR-OB-11 đến 13. Chỉnh giờ làm ở Cài đặt › Lịch: [`cai-dat.md`](cai-dat.md) FR-CD-10 đến 12. Đổi timezone: FR-CD-28 đến 31 |
 | Màn Bảng: cuộn, header, cột, kéo thả, phím | Dòng việc, ▶ / ⏸, popup Thêm việc, Chi tiết việc: [`viec.md`](viec.md) mục 3.1, 3.3, 3.15 |
 | Ngày đã qua ở mọi chỗ hiện một ngày: hiển thị, nhận việc thả vào để log | Danh sách hôm nay, việc hiện ké, xếp ngầm: [`hom-nay.md`](hom-nay.md) mục 3.5–3.7 |
 | Bộ lọc channel dạng `#personal +2 ×` (quy tắc chung cho mọi bộ lọc) | Bộ lọc của Lưu trữ, tab Hôm nay và tab Lịch ở màn Lưu trữ: [`drift.md`](drift.md) |
@@ -88,11 +88,11 @@ Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ c
 Theo [ADR-0017](../../adr/0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md).
 
 - **Ngày làm việc** là ngày lịch 00:00–24:00 theo timezone của hồ sơ. Không còn mốc đầu ngày. Mọi quy tắc trước đây chạy "ở mốc đầu ngày" (sang ngày mới ở màn Hôm nay, trôi vào Drift, sinh lần, purge, hạn chót chỉ có ngày thành quá hạn) chạy lúc **00:00**.
-- **Giờ làm** là khoảng bắt đầu – kết thúc của một ngày, thuộc lịch làm việc. Mỗi thứ trong tuần có thể có giờ làm riêng.
-- **Giờ làm mặc định** dùng cho thứ chưa có giờ làm riêng, kể cả thứ ngoài lịch làm việc.
-- **Onboarding** có một màn riêng để chọn một khoảng giờ làm, áp cho mọi ngày. Khoảng này lưu thành giờ làm mặc định. Đó là màn Chọn giờ làm việc, sau màn Giới thiệu; thanh trượt chọn sẵn 08:00–18:00 ([`onboarding.md`](onboarding.md) FR-OB-11 đến 13).
-- **Cài đặt › Lịch làm việc:** chọn thứ làm việc; chỉnh giờ làm mặc định; chỉnh giờ làm riêng của từng thứ, hoặc bỏ giờ riêng để về giờ làm mặc định.
-- Giờ làm nằm trong một ngày: kết thúc sau bắt đầu, không quá 24:00. Ô chọn giờ kết thúc chỉ cho chọn giờ sau giờ bắt đầu, nên không có giá trị sai để báo lỗi.
+- **Giờ làm** là khoảng bắt đầu – kết thúc, thuộc lịch làm việc. Bản 1.0 có một giờ làm áp cho mọi ngày, kể cả Thứ Bảy và Chủ Nhật; không còn giờ làm riêng từng thứ (#74, ghi chú 08/12/2026 ở ADR-0017).
+- **Ngày làm việc** trong lịch làm việc cố định Thứ Hai–Thứ Sáu, không có chỗ sửa (#74).
+- **Onboarding** có một màn riêng để chọn giờ làm: màn Chọn giờ làm việc, sau màn Giới thiệu; thanh trượt chọn sẵn 08:00–18:00 ([`onboarding.md`](onboarding.md) FR-OB-11 đến 13).
+- **Cài đặt › Lịch:** chỉnh giờ làm bằng cùng thanh trượt đó, thả tay là lưu, áp ngay cho hôm nay ([`cai-dat.md`](cai-dat.md) FR-CD-10 đến 12).
+- Giờ làm nằm trong một ngày: kết thúc sau bắt đầu ít nhất 15 phút, không quá 24:00. Thanh trượt không cho hai đầu vượt nhau, nên không có giá trị sai để báo lỗi.
 - Giờ làm dùng cho: tô nhạt phần ngoài giờ làm trên lịch (mục 3.9), xếp hàng timebox tạm (mục 3.13), và agent lập kế hoạch ([`agent.md`](agent.md) FR-AG-06, #24). Giờ làm không chặn thao tác nào của người dùng: kéo việc ra ngoài giờ làm vẫn được.
 
 ### 3.2 Bảng: cuộn và header
@@ -302,7 +302,7 @@ Theo [ADR-0018](../../adr/0018-timebox-tam-la-hang-suy-ra-khong-luu.md). Timebox
 4. Một việc không còn chỗ trước hết giờ làm thì không có timebox tạm (ADR-0018); điểm đang xét giữ nguyên và việc sau vẫn được xếp tiếp. Việc sau không lấp khe trống nằm trước điểm đang xét.
 
 - Lịch Google đang ẩn trong `Hiện lịch` vẫn là giờ bận khi xếp hàng.
-- Ngày ngoài lịch làm việc cũng có hàng tạm, theo giờ làm của thứ đó: giờ riêng nếu có, không thì giờ làm mặc định.
+- Ngày ngoài lịch làm việc cũng có hàng tạm, theo cùng giờ làm của mọi ngày.
 
 **Hiển thị:** giờ tạm **chỉ hiện trên lịch** (kể cả tab Lịch và ô Tháng). Block tạm có nền mờ dạng chấm chấm, viền màu channel, chữ tương phản. Dòng việc và chip Ngày chỉ hiện giờ của timebox đã đặt.
 
@@ -380,7 +380,7 @@ Tab Lịch ở Hôm nay, Bảng và Lưu trữ vẽ một ngày như kiểu xem 
 
 ## 4. Checklist nghiệm thu
 
-- [ ] **NT-BL-01** Một ngày là ngày lịch 00:00–24:00; chọn giờ làm một lần ở onboarding, chỉnh riêng từng thứ trong Cài đặt.
+- [ ] **NT-BL-01** Một ngày là ngày lịch 00:00–24:00; chọn giờ làm một lần ở onboarding, chỉnh lại trong Cài đặt; giờ làm áp cho mọi ngày.
 - [ ] **NT-BL-02** Mở Bảng là thấy hôm nay ở cột đầu và các ngày tới; cuộn liên tục về trước hay về sau, về lại hôm nay bằng một lần bấm.
 - [ ] **NT-BL-03** Mỗi cột của Bảng cho thấy tiến độ, tổng Kế hoạch / Thực tế và việc của ngày đó; cột hôm nay giống hệt danh sách hôm nay.
 - [ ] **NT-BL-04** Kéo việc trong cột, sang cột khác, sang tuần khác và ra thanh bên; đi giữa các cột và đổi chỗ trong cột bằng phím.
@@ -401,10 +401,10 @@ Mọi FR ở đây là **Bắt buộc**.
 
 ### Ngày làm việc và giờ làm
 
-**FR-BL-01** Ngày làm việc là ngày lịch từ 00:00 tới 24:00 theo timezone của hồ sơ; không có cài đặt mốc đầu ngày. Mọi quy tắc chạy lúc sang ngày mới (màn tự sang ngày, trôi vào Drift, sinh lần, purge, hạn chót chỉ có ngày thành quá hạn) chạy lúc 00:00 (ADR-0017).
+**FR-BL-01** Ngày làm việc là ngày lịch từ 00:00 tới 24:00 theo timezone của hồ sơ; không có cài đặt mốc đầu ngày. Mọi quy tắc chạy lúc sang ngày mới (màn tự sang ngày, trôi vào Drift, sinh lần, purge, hạn chót chỉ có ngày thành quá hạn) chạy lúc 00:00 (ADR-0017). Đổi timezone thì "sang ngày mới" theo FR-CD-30: lúc 00:00 theo timezone mới khi ngày lịch vượt ngày đang giữ, nên có 00:00 không sang ngày (#74).
 Truy về: NT-BL-01
 
-**FR-BL-02** Lịch làm việc có giờ làm (bắt đầu – kết thúc) cho từng thứ trong tuần, và một giờ làm mặc định dùng cho thứ chưa có giờ riêng, kể cả thứ ngoài lịch làm việc. Onboarding có một màn riêng để chọn một khoảng giờ làm, lưu thành giờ làm mặc định (màn Chọn giờ làm việc, FR-OB-11 đến 13). Cài đặt › Lịch làm việc chỉnh được giờ làm mặc định, giờ riêng của từng thứ, và bỏ giờ riêng. Giờ làm kết thúc sau giờ bắt đầu và không quá 24:00. Giờ làm không chặn thao tác nào của người dùng (ADR-0017).
+**FR-BL-02** Lịch làm việc có một giờ làm (bắt đầu – kết thúc) áp cho mọi ngày, kể cả Thứ Bảy và Chủ Nhật, và ngày làm việc cố định Thứ Hai–Thứ Sáu; không có giờ làm riêng từng thứ, không chọn được ngày làm việc (#74, thay "giờ làm cho từng thứ"). Onboarding chọn giờ làm ở màn Chọn giờ làm việc (FR-OB-11 đến 13); Cài đặt › Lịch chỉnh lại bằng cùng thanh trượt (FR-CD-10 đến 12). Giờ làm kết thúc sau giờ bắt đầu ít nhất 15 phút và không quá 24:00. Giờ làm không chặn thao tác nào của người dùng (ADR-0017).
 Truy về: NT-BL-01
 
 ### Bảng
@@ -494,7 +494,7 @@ Truy về: NT-BL-09
 
 ### Timebox tạm
 
-**FR-BL-28** Việc chưa xong có ngày dự định là một ngày, chưa có timebox đã đặt, không phải việc dở hay việc hiện ké, có timebox tạm theo hàng của ngày đó. Hàng xếp theo thứ tự danh sách; mỗi khối dài bằng Kế hoạch, đặt vào chỗ trống sớm nhất từ điểm đang xét, không chồng lên timebox đã đặt hay giờ bận Google (kể cả lịch đang ẩn), không qua hết giờ làm, không bị chia đôi. Điểm bắt đầu của hôm nay là bây giờ làm tròn lên bậc 5 phút, hoặc đầu giờ làm nếu chưa tới; của ngày tương lai là đầu giờ làm; ngày đã qua không có hàng. Một việc không vừa trước hết giờ làm thì không có timebox tạm; điểm đang xét giữ nguyên, việc sau vẫn được xếp, nhưng không lấp khe nằm trước điểm đang xét. Ngày ngoài lịch làm việc cũng có hàng, theo giờ riêng của thứ đó nếu có, không thì giờ làm mặc định (ADR-0018).
+**FR-BL-28** Việc chưa xong có ngày dự định là một ngày, chưa có timebox đã đặt, không phải việc dở hay việc hiện ké, có timebox tạm theo hàng của ngày đó. Hàng xếp theo thứ tự danh sách; mỗi khối dài bằng Kế hoạch, đặt vào chỗ trống sớm nhất từ điểm đang xét, không chồng lên timebox đã đặt hay giờ bận Google (kể cả lịch đang ẩn), không qua hết giờ làm, không bị chia đôi. Điểm bắt đầu của hôm nay là bây giờ làm tròn lên bậc 5 phút, hoặc đầu giờ làm nếu chưa tới; của ngày tương lai là đầu giờ làm; ngày đã qua không có hàng. Một việc không vừa trước hết giờ làm thì không có timebox tạm; điểm đang xét giữ nguyên, việc sau vẫn được xếp, nhưng không lấp khe nằm trước điểm đang xét. Ngày ngoài lịch làm việc cũng có hàng, theo cùng giờ làm của mọi ngày (ADR-0018, #74).
 Truy về: NT-BL-10
 
 **FR-BL-29** Timebox tạm không được lưu, không ghi lên Google, không phải giờ bận, không có trong file xuất và nhật ký. Giờ tạm chỉ hiện trên lịch (màn Lịch, tab Lịch, ô Tháng), dạng block nền mờ chấm chấm, viền màu channel, chữ tương phản; dòng việc và chip Ngày chỉ hiện giờ của timebox đã đặt (ADR-0018).
@@ -608,14 +608,14 @@ Lịch:
 32. **Ô hôm nay của Tháng** là danh sách hôm nay, kể cả việc hiện ké, như cột hôm nay của Bảng (FR-BL-36).
 33. **Menu `Hiện lịch` ở Tháng:** tắt Snow Rise thì ẩn dòng việc, tắt `Việc đã hoàn thành` thì ẩn dòng việc đã xong (FR-BL-36).
 34. (bỏ khi review) Bản đầu viết "mở Chi tiết việc của lần dự kiến chỉ để xem thì không sinh lần", trái ghi chú ở ADR-0010 ("thao tác lên một lần dự kiến (mở, kéo, xong) thì app sinh ngay"). Nay theo ADR: mở là sinh (FR-BL-38).
-35. **Giờ làm:** kết thúc sau bắt đầu, không quá 24:00; không chặn thao tác của người dùng (FR-BL-02). Màn Chọn giờ làm việc của onboarding chọn sẵn 08:00–18:00 (#22, FR-OB-11).
+35. **Giờ làm:** kết thúc sau bắt đầu ít nhất 15 phút (#74), không quá 24:00; không chặn thao tác của người dùng (FR-BL-02). Màn Chọn giờ làm việc của onboarding chọn sẵn 08:00–18:00 (#22, FR-OB-11).
 36. **Timebox qua 00:00** thuộc ngày của giờ bắt đầu, phần sau 00:00 vẽ tiếp ở cột hôm sau (mục 3.11, FR-BL-23). Ví dụ: chạy timer lúc 23:55 cho việc có Kế hoạch 30 phút thì timebox là 23:55–00:25.
 37. **Hai nút lọc của Lưu trữ** ghi `Channel` và `Ưu tiên` khi chưa lọc, thay cho `Bộ lọc`, để phân biệt hai nút (FR-BL-14, FR-DRIFT-19).
 38. **"+ Mục tiêu" ở cột mục tiêu vẫn ẩn khi xem ngày đã qua** (FR-MT-11). ADR-0019 chỉ đổi `+ Thêm việc` từ ẩn sang disable; nút ở cuối cột mục tiêu nên ẩn đi không làm lệch layout.
 
 Chốt khi đối chiếu với `tests/bang-va-lich.md`:
 
-39. **Giờ riêng của một thứ thắng giờ làm mặc định**, kể cả thứ ngoài lịch làm việc; ô chọn giờ kết thúc chỉ cho giờ sau giờ bắt đầu (mục 3.1, 3.13, FR-BL-28).
+39. (bỏ ở #79) Bản đầu ghi "giờ riêng của một thứ thắng giờ làm chung". #74 bỏ giờ làm riêng từng thứ: một giờ làm cho mọi ngày (FR-BL-02, 28).
 40. **Từ một cột trống, ← →** chọn việc đầu tiên của cột kề (FR-BL-10).
 41. **‹ ›, "Quay lại …" và chọn ngày neo giữ vị trí cuộn** của trục giờ; kéo thả bắt tới bậc 5 phút **gần nhất** (FR-BL-18).
 42. **Đầu mút timebox đặt theo bây giờ** (▶, timer quá giờ, xong việc, ▶ việc khác): đầu làm tròn xuống, cuối làm tròn lên bậc 5 phút; ngắn nhất 5 phút (FR-BL-31, 32). Ngoại lệ: ▶ ở một việc khác thì timebox cũ kết thúc đúng ở đầu timebox mới, để hai timebox không chồng nhau. Gộp điểm 28. Sửa khi review: bản đầu làm tròn "gần nhất", nên ▶ lúc 10:03 cho timebox bắt đầu 10:05, sau lúc bắt đầu làm thật.

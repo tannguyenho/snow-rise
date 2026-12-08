@@ -1,6 +1,6 @@
 # Nhóm Hôm nay
 
-Cập nhật: 05/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#46), sửa theo #16 (#51), sửa theo #17 (#58), sửa theo #19 (#65)
+Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#46), sửa theo #16 (#51), sửa theo #17 (#58), sửa theo #19 (#65), sửa FR-HN-10, 11, 19 theo #74 (#79)
 
 Flow, checklist nghiệm thu và FR của màn Hôm nay. Nguồn là kết quả grilling ở #15 cùng comment bổ sung sau review PR #48, [ADR-0014](../../adr/0014-mot-popup-them-viec-toi-gian-cho-moi-diem-vao.md) (popup Thêm việc), [ADR-0015](../../adr/0015-viec-do-va-viec-toi-han-hien-ke-trong-danh-sach-hom-nay.md) (danh sách hôm nay, hiện ké) và [ADR-0016](../../adr/0016-moi-channel-mot-mau-rieng-bo-loai-channel.md) (màu channel). Các quy tắc do #16 thay (sang ngày lúc 00:00, ngày đã qua, bộ lọc dạng nút, cột hôm nay của Bảng) theo [`bang-va-lich.md`](bang-va-lich.md), [ADR-0017](../../adr/0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md), [ADR-0019](../../adr/0019-ngay-da-qua-nhan-tha-de-log-viec-thanh-hoan-thanh.md) và [ADR-0020](../../adr/0020-bang-cuon-ngang-lien-tuc-hom-nay-o-cot-dau.md); danh sách ở mục 7. Mô hình dữ liệu và ràng buộc chung nằm ở [`SRS.md`](../SRS.md); mâu thuẫn thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md): Danh sách hôm nay, Hiện ké, Việc dở, Hạn chót, Thời lượng dự kiến, Channel. Test case: [`tests/hom-nay.md`](../tests/hom-nay.md).
 
@@ -72,7 +72,7 @@ Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ c
   - bấm phần tên thì mở lại danh sách chọn; bấm × thì bỏ mọi channel đã chọn;
   - không có dòng "Đang lọc · Bỏ lọc" (#16; thay cách hiện của #15).
 - **Chỉ áp cho danh sách việc**, cả hai nhóm và cả việc hiện ké. Không áp cho cột mục tiêu.
-- Thanh tiến độ và tổng Kế hoạch / Thực tế tính theo việc đang hiện. Lọc ra không việc nào thì danh sách trống và thanh tiến độ ẩn (mục 3.4).
+- Thanh tiến độ và tổng Kế hoạch / Thực tế tính theo việc đang hiện; việc đã xong bị ẩn theo FR-CD-09 mà thuộc channel đang lọc vẫn tính. Lọc ra không việc nào thì danh sách trống và thanh tiến độ ẩn (mục 3.4).
 - **Không lưu:** rời màn (mục 3.2) hoặc thoát hẳn app thì mất. Đổi ngày đang xem và ẩn cửa sổ xuống khay thì giữ.
 - Theo cách của bộ lọc ở Lưu trữ (FR-DRIFT-20, 21):
   - việc mới thêm khi đang lọc mà không khớp bộ lọc vẫn hiện cho tới khi đổi bộ lọc hoặc rời màn;
@@ -84,15 +84,15 @@ Từ trên xuống:
 
 1. **Thứ** ("Thứ Ba"), rồi **ngày** ("08/12") của ngày đang xem.
 2. **Thanh tiến độ:**
-   - không có chữ số; phần đã đầy là số việc đã xong trên số việc đang hiện, kể cả việc hiện ké và việc đã xong;
+   - không có chữ số; phần đã đầy là số việc đã xong trên số việc đang hiện, kể cả việc hiện ké và việc đã xong; việc đã xong bị ẩn bởi "Ẩn việc đã xong ở Hôm nay" ([`cai-dat.md`](cai-dat.md) FR-CD-09) vẫn tính như đang hiện;
    - rỗng là màu xám; mỗi lần xong một việc thì phần xanh lá đầy lên có hiệu ứng, bỏ xong thì rút lại;
    - mở màn, đổi ngày hay sang ngày mới (00:00) thì thanh hiện ngay ở mức hiện tại, không chạy từ 0;
    - Windows tắt hiệu ứng động thì thanh đổi mức không có hiệu ứng (A11Y-03);
-   - danh sách trống thì ẩn thanh.
+   - danh sách không có việc nào thì ẩn thanh; nhóm đã xong đang ẩn mà mọi việc đã xong thì thanh vẫn hiện, đầy.
 3. **Thanh thêm việc:** `+ Thêm việc` rộng hết hàng; bấm vào thì mở popup Thêm việc (ADR-0014, không gõ tại chỗ); phím N làm giống vậy. Ngày mặc định là ngày đang xem ([`viec.md`](viec.md) mục 3.1). Việc mới vào **cuối** nhóm chưa xong (FR-VIEC-06).
    - Cuối thanh là tổng `Kế hoạch / Thực tế` của ngày, ví dụ `05:30 / 02:10`. Thực tế bằng 0 thì chỉ hiện Kế hoạch.
-   - **Kế hoạch** là tổng Kế hoạch của các việc đang hiện, kể cả việc đã xong và việc hiện ké.
-   - **Thực tế** là tổng bản ghi thời gian **thuộc ngày đó** của các việc đang hiện. Việc đã xong mà chưa có bản ghi nào thì tính Kế hoạch của nó vào ngày xong (glossary **Thời gian thực tế**). Việc dở hiện ké có bản ghi ở ngày cũ thì bản ghi đó không tính vào hôm nay. Lần chạy qua 00:00 đã tách thành hai bản ghi, mỗi ngày một bản ([ADR-0022](../../adr/0022-timer-tu-dung-khi-roi-may-ban-ghi-khong-qua-0h.md)), nên mỗi ngày chỉ tính phần của nó. Timer đang chạy thì phần đang chạy cũng được cộng (FR-TT-12).
+   - **Kế hoạch** là tổng Kế hoạch của các việc đang hiện, kể cả việc đã xong (việc đã xong bị ẩn theo FR-CD-09 vẫn tính) và việc hiện ké.
+   - **Thực tế** là tổng bản ghi thời gian **thuộc ngày đó** của các việc đang hiện, kể cả việc đã xong bị ẩn theo FR-CD-09. Việc đã xong mà chưa có bản ghi nào thì tính Kế hoạch của nó vào ngày xong (glossary **Thời gian thực tế**). Việc dở hiện ké có bản ghi ở ngày cũ thì bản ghi đó không tính vào hôm nay. Lần chạy qua 00:00 đã tách thành hai bản ghi, mỗi ngày một bản ([ADR-0022](../../adr/0022-timer-tu-dung-khi-roi-may-ban-ghi-khong-qua-0h.md)), nên mỗi ngày chỉ tính phần của nó. Timer đang chạy thì phần đang chạy cũng được cộng (FR-TT-12).
    - Ở ngày đã qua, `+ Thêm việc` vẫn hiện nhưng bị disable, để giữ layout; tổng vẫn hiện (FR-BL-11, ADR-0019; thay quy tắc ẩn nút của #15).
 4. **Danh sách**, gồm hai nhóm (mục 3.7). Danh sách trống thì để trống, không có câu gợi ý.
 
@@ -149,7 +149,7 @@ Sửa Kế hoạch hay Thực tế chỉ xếp ngầm khi sửa từ danh sách 
 
 ### 3.7 Thứ tự và hai nhóm
 
-- **Nhóm chưa xong** ở trên; **nhóm đã xong** ở dưới, mờ, mới xong ở trên, luôn hiện, không thu gọn.
+- **Nhóm chưa xong** ở trên; **nhóm đã xong** ở dưới, mờ, mới xong ở trên, luôn hiện, không thu gọn. Ngoại lệ: Cài đặt › Chung › "Ẩn việc đã xong ở Hôm nay" đang bật thì nhóm đã xong không hiện khi xem hôm nay; xong một việc thì việc rời danh sách, không có toast, Ctrl+Z hoàn tác được ([`cai-dat.md`](cai-dat.md) FR-CD-09, #74).
 - Xong một việc thì việc lên đầu nhóm đã xong. Bỏ xong thì việc về cuối nhóm chưa xong.
 - Thứ tự do người dùng kéo. Chỉ kéo được trong nhóm của việc đó: thả sang nhóm kia thì không có gì đổi.
 - Việc có timebox không tự nhảy theo giờ; không có nút sắp xếp.
@@ -286,10 +286,10 @@ Truy về: NT-HN-07
 
 ### Thanh tiến độ, thêm việc và tổng
 
-**FR-HN-10** Thanh tiến độ không có chữ số. Phần đầy là số việc đã xong trên số việc đang hiện, kể cả việc hiện ké và việc đã xong. Xong một việc thì phần đầy tăng có hiệu ứng; bỏ xong thì rút lại. Mở màn, đổi ngày hay sang ngày mới thì thanh hiện ngay ở mức hiện tại, không chạy từ 0. Windows tắt hiệu ứng động thì thanh đổi mức không có hiệu ứng (A11Y-03). Danh sách trống thì ẩn thanh (#15).
+**FR-HN-10** Thanh tiến độ không có chữ số. Phần đầy là số việc đã xong trên số việc đang hiện, kể cả việc hiện ké và việc đã xong; việc đã xong bị ẩn theo FR-CD-09 vẫn tính như đang hiện. Xong một việc thì phần đầy tăng có hiệu ứng; bỏ xong thì rút lại. Mở màn, đổi ngày hay sang ngày mới thì thanh hiện ngay ở mức hiện tại, không chạy từ 0. Windows tắt hiệu ứng động thì thanh đổi mức không có hiệu ứng (A11Y-03). Danh sách không có việc nào thì ẩn thanh; nhóm đã xong đang ẩn mà mọi việc đã xong thì thanh vẫn hiện, đầy (#15, #74).
 Truy về: NT-HN-04
 
-**FR-HN-11** Thanh thêm việc có nút `+ Thêm việc` rộng hết hàng; bấm nút hoặc phím N thì mở popup Thêm việc (ADR-0014), ngày mặc định là ngày đang xem. Việc mới nằm cuối nhóm chưa xong (FR-VIEC-06). Cuối thanh là tổng `Kế hoạch / Thực tế` dạng `hh:mm / hh:mm` của các việc đang hiện: Kế hoạch tính cả việc đã xong và việc hiện ké; Thực tế là tổng bản ghi thời gian thuộc ngày đang xem, cộng Kế hoạch của việc đã xong vào ngày đó mà chưa có bản ghi nào, cộng phần đang chạy của timer nếu đang xem hôm nay (FR-TT-12). Bản ghi không qua 00:00 (FR-TT-15). Thực tế bằng 0 thì chỉ hiện Kế hoạch (#15, #17).
+**FR-HN-11** Thanh thêm việc có nút `+ Thêm việc` rộng hết hàng; bấm nút hoặc phím N thì mở popup Thêm việc (ADR-0014), ngày mặc định là ngày đang xem. Việc mới nằm cuối nhóm chưa xong (FR-VIEC-06). Cuối thanh là tổng `Kế hoạch / Thực tế` dạng `hh:mm / hh:mm` của các việc đang hiện (việc đã xong bị ẩn theo FR-CD-09 vẫn tính như đang hiện): Kế hoạch tính cả việc đã xong và việc hiện ké; Thực tế là tổng bản ghi thời gian thuộc ngày đang xem, cộng Kế hoạch của việc đã xong vào ngày đó mà chưa có bản ghi nào, cộng phần đang chạy của timer nếu đang xem hôm nay (FR-TT-12). Bản ghi không qua 00:00 (FR-TT-15). Thực tế bằng 0 thì chỉ hiện Kế hoạch (#15, #17).
 Truy về: NT-HN-04, NT-HN-05
 
 ### Danh sách hôm nay
@@ -317,7 +317,7 @@ Truy về: NT-HN-01
 
 ### Thứ tự và hai nhóm
 
-**FR-HN-19** Danh sách có hai nhóm: chưa xong ở trên; đã xong ở dưới, mờ, mới xong ở trên, luôn hiện, không thu gọn. Xong một việc thì việc lên đầu nhóm đã xong; bỏ xong thì việc về cuối nhóm chưa xong (#15).
+**FR-HN-19** Danh sách có hai nhóm: chưa xong ở trên; đã xong ở dưới, mờ, mới xong ở trên, luôn hiện, không thu gọn. Xong một việc thì việc lên đầu nhóm đã xong; bỏ xong thì việc về cuối nhóm chưa xong. Ngoại lệ: "Ẩn việc đã xong ở Hôm nay" đang bật thì nhóm đã xong không hiện khi xem hôm nay, theo FR-CD-09 (#15, #74).
 Truy về: NT-HN-03
 
 **FR-HN-20** Thứ tự trong mỗi nhóm do người dùng kéo; chỉ kéo được trong nhóm của việc đó, thả sang nhóm kia thì không có gì đổi. Alt+↑ / Alt+↓ đổi chỗ việc đang chọn với việc ngay trên hay ngay dưới trong cùng nhóm; ở đầu hay cuối nhóm thì không có tác dụng. Việc có timebox không tự sắp theo giờ; không có nút sắp xếp. Việc vừa bắt đầu hiện ké vào đầu nhóm chưa xong theo FR-HN-14; sau đó việc của hôm nay kéo lên trên việc hiện ké được và giữ chỗ đó. Ngày đã qua và ngày tương lai cũng kéo và Alt+↑ ↓ được.

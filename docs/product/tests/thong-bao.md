@@ -1,6 +1,6 @@
 # Test case nhóm Thông báo
 
-Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#72), sửa theo #22 (#76)
+Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#72), sửa theo #22 (#76), sửa TC-TB-08, 09, 10, 12, 18, 31 theo #74 (#79)
 
 Test case cho [`features/thong-bao.md`](../features/thong-bao.md), theo khuôn [`khuon.md`](khuon.md). Môi trường và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Nguồn quyết định: #21, [ADR-0028](../../adr/0028-nhac-dau-ngay-cuoi-ngay-cuoi-tuan-tong-ket-bang-agent.md), WIN-06. Giới hạn thông báo Windows ở Trung tâm thông báo kiểm thêm ở TC-SRS-14 ([`chung.md`](chung.md)).
 
@@ -98,7 +98,7 @@ Ghi chú: máy ngủ cho cùng kết quả, kiểm bằng giả lập ở TC-TB-
 | Dạng | Chính |
 | Ưu tiên | P2 |
 | Cách chạy | Thủ công |
-| Tiền điều kiện | MAU-TUAN. Claude Code thật đã cài và đăng nhập, tab Agent hiện. Giờ của Windows: T3 08/12/2026 06:55 |
+| Tiền điều kiện | MAU-TUAN. Claude Code thật đã cài và đăng nhập, lần dò đạt, tab Agent là khung trò chuyện. Giờ của Windows: T3 08/12/2026 06:55 |
 | Ghi chú | Thủ công vì cần Trung tâm thông báo. Nút Bắt đầu ở Trung tâm thông báo: TC-SRS-14 |
 
 | # | Bước | Kết quả mong đợi |
@@ -152,15 +152,15 @@ Ghi chú: máy ngủ cho cùng kết quả, kiểm bằng giả lập ở TC-TB-
 | Dạng | Biên |
 | Ưu tiên | P1 |
 | Cách chạy | Unit |
-| Tiền điều kiện | Giờ làm mặc định 09:00–18:00; Thứ Tư có giờ làm riêng 05:00–14:00; Thứ Năm có giờ làm riêng 00:30–09:00. Đồng hồ chạy từ T2 07/12/2026 00:00 tới CN 13/12/2026 24:00 ở mỗi bước |
+| Tiền điều kiện | Giờ làm 05:00–14:00. Đồng hồ chạy từ T2 07/12/2026 00:00 tới CN 13/12/2026 24:00 ở mỗi bước |
 | Ghi chú | Điểm 30 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Giờ Nhắc đầu ngày 07:00 | Báo T2, T3, T4, T5, T6 lúc 07:00, kể cả T4 (giờ làm bắt đầu 05:00) và T5. T7, CN không báo |
+| 1 | Giờ Nhắc đầu ngày 07:00 | Báo T2, T3, T4, T5, T6 lúc 07:00, dù giờ làm bắt đầu 05:00. T7, CN không báo |
 | 2 | Giờ 00:00 | Báo T2–T6 lúc 00:00 |
 | 3 | Giờ 23:00 | Báo T2–T6 lúc 23:00 |
-| 4 | Giờ 07:00, thêm Thứ Bảy vào lịch làm việc | Báo thêm T7 07:00. CN không báo |
+| 4 | Giờ 07:00, giờ làm đổi thành 00:30–09:00 trước khi đồng hồ chạy | Báo T2–T6 lúc 07:00, không đổi theo giờ làm. T7, CN không báo |
 
 ## 3. Nhắc cuối ngày
 
@@ -172,7 +172,7 @@ Ghi chú: máy ngủ cho cùng kết quả, kiểm bằng giả lập ở TC-TB-
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Thủ công |
-| Tiền điều kiện | MAU-TUAN. Không có Claude Code (tab Agent ẩn). Google Calendar thật đã kết nối. Giờ của Windows: T3 08/12/2026 06:55. Trước mỗi bước: cửa sổ app ở màn Bảng, rồi đóng xuống khay; bấm thân thông báo khi nó còn trên màn hình |
+| Tiền điều kiện | MAU-TUAN. Không có Claude Code (lần dò chưa đạt, tab Agent là khối hướng dẫn kết nối). Google Calendar thật đã kết nối. Giờ của Windows: T3 08/12/2026 06:55. Trước mỗi bước: cửa sổ app ở màn Bảng, rồi đóng xuống khay; bấm thân thông báo khi nó còn trên màn hình |
 | Dữ liệu | Việc A "Gọi khách" timebox 10:00–10:30, đặt từ hôm trước. Trên một lịch được chọn: sự kiện E "Họp nhóm" T3 08/12 11:00–12:00 |
 | Ghi chú | Thủ công vì cần thông báo Windows thật. Điểm 9, 17 |
 
@@ -206,7 +206,7 @@ Ghi chú: máy ngủ cho cùng kết quả, kiểm bằng giả lập ở TC-TB-
 | 7 | Chỉ có việc xếp 08/12 đã chuyển vào thùng rác | Không báo |
 | 8 | Như bước 4 nhưng đồng hồ ở T7 12/12 | Không báo (T7 ngoài lịch làm việc) |
 | 9 | Như bước 1; lúc 17:50 tạo việc xếp hôm nay | Không báo, kể cả tới 24:00 |
-| 10 | Như bước 9, rồi lúc 17:55 đặt giờ làm riêng của Thứ Ba thành 09:00–19:00 | Không báo lúc 18:45: lời nhắc của hôm nay đã tới giờ lúc 17:45 (FR-TB-31, điểm 23) |
+| 10 | Như bước 9, rồi lúc 17:55 đổi giờ làm thành 09:00–19:00 | Không báo lúc 18:45: lời nhắc của hôm nay đã tới giờ lúc 17:45 (FR-TB-31, điểm 23) |
 
 #### TC-TB-11 · Nhắc cuối ngày khi không có agent
 
@@ -243,7 +243,7 @@ Ghi chú: máy ngủ cho cùng kết quả, kiểm bằng giả lập ở TC-TB-
 | 2 | Chỉ có việc xếp CN 06/12 và việc xếp T2 14/12. Đồng hồ chạy hết CN 13/12 | Không báo |
 | 3 | Đặt Thứ Sáu 17:00. Chỉ có việc xếp T7 12/12. Đồng hồ chạy hết T6 11/12 | Báo T6 11/12 17:00 (tuần tổng kết 07–13/12 có dữ liệu ở ngày sau ngày nhắc) |
 | 4 | Việc xếp T3 29/12/2026. Đồng hồ chạy hết CN 03/01/2027 | Báo CN 03/01/2027 20:00, dòng 2 "28/12 – 03/01" |
-| 5 | Đặt Thứ Bảy 07:15, giờ làm mặc định 09:00–18:00. Việc xếp T3 08/12 | Báo T7 12/12 07:15, không theo giờ làm |
+| 5 | Đặt Thứ Bảy 07:15, giờ làm 09:00–18:00. Việc xếp T3 08/12 | Báo T7 12/12 07:15, không theo giờ làm |
 
 #### TC-TB-13 · Nhắc cuối tuần khi không có agent mở màn Lịch, kiểu xem Tuần
 
@@ -308,12 +308,12 @@ Ghi chú: máy ngủ cho cùng kết quả, kiểm bằng giả lập ở TC-TB-
 | Dạng | Lỗi |
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
-| Tiền điều kiện | MAU-TUAN. Agent giả, đã kết nối, tab Agent hiện. Đồng hồ: T3 08/12/2026 17:40 |
+| Tiền điều kiện | MAU-TUAN. Agent giả, đã kết nối, lần dò đạt, tab Agent là khung trò chuyện. Đồng hồ: T3 08/12/2026 17:40 |
 | Dữ liệu | Lượt tổng kết của agent giả: lỗi hết quota, reset 19:00 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Đồng hồ tới 17:45. Bấm toast Nhắc cuối ngày | Cuộc mới có lời nhắn tổng kết, rồi dòng lỗi "Hết quota tới 19:00" kèm Thử lại. Tab Agent không ẩn |
+| 1 | Đồng hồ tới 17:45. Bấm toast Nhắc cuối ngày | Cuộc mới có lời nhắn tổng kết, rồi dòng lỗi "Hết quota tới 19:00" kèm Thử lại. Tab Agent vẫn là khung trò chuyện, không đổi sang khối hướng dẫn kết nối |
 | 2 | Đổi kịch bản agent giả thành chỉ chữ, bấm Thử lại | Lời nhắn tổng kết được gửi lại, lượt chạy |
 
 #### TC-TB-17 · Bấm thông báo Windows Nhắc cuối tuần với Claude Code thật
@@ -332,7 +332,7 @@ Ghi chú: máy ngủ cho cùng kết quả, kiểm bằng giả lập ở TC-TB-
 | 1 | Tới giờ nhắc | Thông báo Windows "Tổng kết tuần vừa rồi của bạn đã sẵn sàng!" kèm khoảng của tuần |
 | 2 | Bấm thông báo | Cửa sổ app hiện ở màn Hôm nay, tab Agent ở một cuộc mới, lời nhắn tổng kết tuần đã gửi, lượt đang chạy |
 
-#### TC-TB-18 · Tab Agent ẩn thì đi đường lui, mất đăng nhập giữa chừng thì vẫn đi đường agent
+#### TC-TB-18 · Lần dò gần nhất chưa đạt thì đi đường lui, mất đăng nhập giữa chừng thì vẫn đi đường agent
 
 | | |
 |---|---|
@@ -341,13 +341,13 @@ Ghi chú: máy ngủ cho cùng kết quả, kiểm bằng giả lập ở TC-TB-
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | MAU-TUAN. Agent giả báo đã cài nhưng chưa đăng nhập. Đồng hồ: T3 08/12/2026 17:40 |
-| Ghi chú | Điểm 1 |
+| Ghi chú | Điểm 1. Sửa ở #79: tab Agent luôn hiện (#74); đường lui theo lần dò gần nhất chưa đạt |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Mở app | Tab Agent ẩn (FR-AG-02) |
+| 1 | Mở app | Tab Agent là khối hướng dẫn kết nối "Chưa đăng nhập Claude Code" (FR-AG-02) |
 | 2 | Đồng hồ tới 17:45, bấm toast Nhắc cuối ngày | Màn Hôm nay. Không có cuộc nào được tạo |
-| 3 | Agent giả báo đã đăng nhập; thoát hẳn, mở lại app | Tab Agent hiện |
+| 3 | Agent giả báo đã đăng nhập; thoát hẳn, mở lại app | Tab Agent là khung trò chuyện |
 | 4 | Agent giả báo mất đăng nhập. Đồng hồ tới T4 09/12 17:45 (thêm một việc xếp 09/12), bấm toast Nhắc cuối ngày | Tab Agent mở một cuộc mới có lời nhắn tổng kết; lượt lỗi mất đăng nhập, dòng lỗi kèm hướng dẫn chạy `claude` |
 
 ## 6. Việc tới giờ
@@ -609,7 +609,7 @@ Ghi chú: máy ngủ cho cùng kết quả, kiểm bằng giả lập ở TC-TB-
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Đồng hồ tới 07:00 | Báo Nhắc đầu ngày |
-| 2 | Lúc 07:10 đổi giờ Nhắc đầu ngày sang 10:00 và đặt giờ làm riêng của Thứ Ba thành 11:00–19:00. Đồng hồ tới 10:10 | Không báo Nhắc đầu ngày lúc 10:00 |
+| 2 | Lúc 07:10 đổi giờ Nhắc đầu ngày sang 10:00 và đổi giờ làm thành 11:00–19:00. Đồng hồ tới 10:10 | Không báo Nhắc đầu ngày lúc 10:00 |
 | 3 | Thoát hẳn lúc 10:10, mở lại lúc 10:15. Đồng hồ tới 18:50 | Không báo Nhắc đầu ngày. Báo Nhắc cuối ngày lúc 18:45 |
 | 4 | Lúc 18:50 đổi mức Nhắc cuối ngày sang Lúc kết thúc giờ làm. Đồng hồ tới 19:30 | Không báo lần hai lúc 19:00 |
 | 5 | Lúc T4 09/12 08:30 đổi giờ Nhắc đầu ngày sang 08:00. Đồng hồ tới 12:00 | Không báo Nhắc đầu ngày của 09/12 (giờ nhắc mới 08:00 đã qua) |

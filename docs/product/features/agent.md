@@ -1,6 +1,6 @@
 # Nhóm Agent
 
-Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#62); thêm FR-AG-54 theo #20, điểm 50–52 đã duyệt (#68); sửa FR-AG-06, 07, 52, 53 theo #21 (#72); sửa FR-AG-01, 10 theo #22 (#76)
+Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#62); thêm FR-AG-54 theo #20, điểm 50–52 đã duyệt (#68); sửa FR-AG-06, 07, 52, 53 theo #21 (#72); sửa FR-AG-01, 10 theo #22 (#76); sửa FR-AG-01, 02, 48, 49 theo #74 (#79)
 
 Flow, checklist nghiệm thu và FR của tab Agent: dò Claude Code, cách chạy một lượt, cuộc trò chuyện, hàng chờ, quyền của agent, khối Đã thay đổi, hỏi lại, ghi nhớ, lịch chạy và thông báo kết quả lượt. Nguồn là comment kết quả grilling ở #18, [ADR-0023](../../adr/0023-bo-ba-nhip-o-1-0-agent-la-khung-tro-chuyen.md) (bỏ ba nhịp, agent là khung trò chuyện), [ADR-0024](../../adr/0024-moi-truong-agent-chi-mcp-snow-rise.md) (môi trường chỉ có MCP của Snow Rise), [ADR-0025](../../adr/0025-agent-ghi-thang-hoan-tac-bang-khoi-da-thay-doi.md) (ghi thẳng, hoàn tác bằng khối Đã thay đổi), [ADR-0026](../../adr/0026-lich-chay-va-ghi-nho-cua-agent.md) (lịch chạy và ghi nhớ), cùng phần còn đúng của [ADR-0002](../../adr/0002-nhip-chay-bang-agent-claude-code-cua-nguoi-dung.md) (Claude Code của người dùng, cách gọi `claude -p`, app vẫn dùng đủ khi không có agent). Mô hình dữ liệu và ràng buộc chung nằm ở [`SRS.md`](../SRS.md) (mục 2.2, 2.4, PRIV-02, TEST-03); mâu thuẫn thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md): Trợ lý AI, MCP local, Harness, Cuộc trò chuyện, Lượt, Đã thay đổi, Ghi nhớ, Lịch chạy, Hoàn tác. Test case: [`tests/agent.md`](../tests/agent.md).
 
@@ -14,7 +14,7 @@ Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ c
 
 | Thuộc nhóm này | Thuộc nhóm khác |
 |---|---|
-| Dò Claude Code (đã cài, đã đăng nhập, phiên bản tối thiểu) và luật hiện, ẩn tab Agent | Bố cục mục Agent trong Cài đặt, nút "Kiểm tra lại" ở đó: #74. Màn Kết nối agent của onboarding (dò, Xong, Tiếp tục): [`onboarding.md`](onboarding.md) FR-OB-18 đến 22 |
+| Dò Claude Code (đã cài, đã đăng nhập, phiên bản tối thiểu); tab Agent luôn hiện, khung trò chuyện hay khối hướng dẫn kết nối | Mục Agent trong Cài đặt (khối trạng thái, "Kiểm tra lại", công tắc tắt mọi lịch chạy): [`cai-dat.md`](cai-dat.md) FR-CD-14, 15. Màn Kết nối agent của onboarding (dò, Xong, Tiếp tục): [`onboarding.md`](onboarding.md) FR-OB-18 đến 22 |
 | Cách app chạy một lượt: tham số `claude -p`, môi trường, harness | Hợp đồng tool MCP (tên, tham số, kết quả, lỗi): `mcp-local.md` (#24). Cách truyền MCP local, xác thực tiến trình gọi: SAFE-05, #24 |
 | Tab Agent: header, cuộc trống, ô chat, vòng context và quota, model và effort, gõ `/` | Thanh bên và các tab khác: [`hom-nay.md`](hom-nay.md), [`bang-va-lich.md`](bang-va-lich.md) FR-BL-20, [`drift.md`](drift.md) |
 | Một lượt: chữ, dòng tool, Dừng, lỗi, Thử lại; gửi, hàng chờ, một lượt một lúc | Hoàn tác thao tác của người dùng (toast, Ctrl+Z): [`viec.md`](viec.md) mục 3.10, FR-VIEC-53 đến 56 |
@@ -55,6 +55,11 @@ Tab Agent nằm ở thanh bên phải của Hôm nay, Bảng, Lịch và Lưu tr
 
 Cuộc trống:        [Lập kế hoạch hôm nay]  [Dọn Drift]
 
+Chưa kết nối:      ┌──────────────────────────────────┐
+(lần dò gần nhất   │ Chưa cài Claude Code             │  khối hướng dẫn kết nối,
+ chưa đạt)         │ Cách cài        [ Kiểm tra lại ] │  chiếm cả tab, không có
+                   └──────────────────────────────────┘  header và ô chat
+
 Menu ☰:            Cuộc trò chuyện · Lịch chạy · Ghi nhớ
                    (mỗi mục hiện trong tab, có ‹ để quay lại)
 
@@ -69,13 +74,13 @@ Hover vòng context: Context 84k / 200k
 
 App chỉ hỗ trợ Claude Code mà người dùng tự cài và tự đăng nhập bằng gói thuê bao của họ (ADR-0002). App không lưu gì của Claude Code; mỗi lần dò là dò lại từ đầu (SRS mục 2.4).
 
-1. App dò khi mở app, khi vào màn Kết nối agent của onboarding (FR-OB-18), khi mở mục Agent trong Cài đặt, và khi bấm "Kiểm tra lại" (ADR-0024).
+1. App dò khi mở app, khi vào màn Kết nối agent của onboarding (FR-OB-18), khi mở mục Agent trong Cài đặt, khi mở tab Agent lúc lần dò gần nhất chưa đạt, và khi bấm "Kiểm tra lại" (ADR-0024, #74).
 2. Lần dò kiểm ba điều: tìm thấy lệnh `claude`; đã đăng nhập; phiên bản không cũ hơn **phiên bản tối thiểu**. Bản cũ hơn coi như chưa cài, Cài đặt báo "Cần cập nhật Claude Code" (#18).
-3. Đạt cả ba thì tab Agent hiện ở thanh bên. Chưa đạt thì tab ẩn; app vẫn dùng đủ mọi màn khác (ADR-0002).
-4. Tab đã hiện thì lần dò sau, dù không đạt, không làm ẩn tab giữa chừng; lần mở app kế tiếp mới tính lại. Tab đang ẩn mà một lần dò (màn Kết nối agent của onboarding, Cài đặt, "Kiểm tra lại") đạt thì tab hiện ngay, không cần mở lại app.
+3. Tab Agent luôn hiện ở thanh bên, kể cả khi lần dò chưa đạt (ghi chú 08/12/2026 ở ADR-0002, #74; thay "chưa đạt thì tab ẩn"). Lần dò gần nhất đạt thì tab là khung trò chuyện. Chưa đạt thì tab chỉ có khối hướng dẫn kết nối thay cho khung trò chuyện: cùng khối với mục Agent trong Cài đặt ([`cai-dat.md`](cai-dat.md) FR-CD-14), gồm một dòng lý do, link "Cách cài" khi chưa cài hay cần cập nhật, nút "Kiểm tra lại"; không có header (+, ☰) và ô chat (điểm 53). App vẫn dùng đủ mọi màn khác (ADR-0002).
+4. Mở tab Agent lúc lần dò gần nhất chưa đạt thì app dò lại; đạt thì khung trò chuyện hiện ngay, không cần mở lại app. Lần dò ở bất kỳ dịp nào của bước 1 đổi tab theo kết quả của nó (điểm 54).
 5. Lần dò không gửi dữ liệu nào của app ra khỏi máy (PRIV-02).
 
-**Mất đăng nhập khi đang dùng:** tab vẫn hiện. Lượt kế tiếp lỗi ngay trong cuộc, kèm hướng dẫn chạy `claude` trong terminal để đăng nhập lại (mục 3.8). App dò lại trước mỗi lần gửi sau đó; đăng nhập lại rồi thì gửi được, không cần mở lại app (#18).
+**Mất đăng nhập khi đang dùng:** tab vẫn là khung trò chuyện. Lượt kế tiếp lỗi ngay trong cuộc, kèm hướng dẫn chạy `claude` trong terminal để đăng nhập lại (mục 3.8). App dò lại trước mỗi lần gửi sau đó; lần dò này chỉ quyết lượt có chạy không, không đổi tab sang khối hướng dẫn (điểm 54). Đăng nhập lại rồi thì gửi được, không cần mở lại app (#18).
 
 Phiên bản tối thiểu là một số do code chốt khi lập milestone, ghi ở `apps/docs/` (điểm 11).
 
@@ -257,12 +262,12 @@ Lịch chạy là lịch lặp kèm lời nhắn gửi agent (ADR-0026).
 - Lịch mới bật sẵn; model và effort mặc định là lựa chọn gần nhất (SRS mục 2.4), agent đặt khác được.
 - **Danh sách** (☰ › Lịch chạy): mỗi lịch hiện tên, lịch lặp ("T2–T6 · 07:30"), lần chạy kế tiếp, lần chạy gần nhất kèm kết quả (Xong, Cần trả lời, Đã dừng, Lỗi), công tắc. Bấm lần chạy gần nhất thì mở cuộc của lần đó. Trống thì hiện một câu gợi ý nhờ agent đặt lịch.
 - **Người dùng** bật, tắt từng lịch, và xoá một lịch (hover, không hỏi, toast Hoàn tác, Ctrl+Z cũng hoàn tác được). Muốn sửa nội dung thì nhờ agent (điểm 37).
-- **Công tắc tắt mọi lịch chạy** ở đầu danh sách, là cài đặt của máy (SRS mục 2.4). Mục Agent trong Cài đặt cũng có công tắc này (PRD, bố cục do #74); hai chỗ là một cài đặt. Bật thì không lượt theo lịch nào chạy trên máy này; công tắc từng lịch giữ giá trị nhưng mờ đi, lần chạy kế tiếp ghi `--` (điểm 38).
+- **Công tắc tắt mọi lịch chạy** ở đầu danh sách, là cài đặt của máy (SRS mục 2.4). Mục Agent trong Cài đặt cũng có công tắc này ([`cai-dat.md`](cai-dat.md) FR-CD-15); hai chỗ là một cài đặt. Bật thì không lượt theo lịch nào chạy trên máy này; công tắc từng lịch giữ giá trị nhưng mờ đi, lần chạy kế tiếp ghi `--` (điểm 38).
 - Lịch chạy là dữ liệu của hồ sơ, có trong file xuất (điểm 1 của #18).
 
 ### 3.17 Lượt theo lịch
 
-1. Đồng hồ chạm giờ của một lịch vào một thứ có trong lịch, khi: app đang chạy (cửa sổ mở, thu nhỏ hay ở khay, kể cả lúc màn hình khoá, điểm 8 của #18), lịch đang bật, công tắc tắt mọi lịch chạy đang tắt, và tab Agent đang hiện (điểm 39).
+1. Đồng hồ chạm giờ của một lịch vào một thứ có trong lịch, khi: app đang chạy (cửa sổ mở, thu nhỏ hay ở khay, kể cả lúc màn hình khoá, điểm 8 của #18), lịch đang bật, công tắc tắt mọi lịch chạy đang tắt, và lần dò gần nhất đạt (điểm 39; thay "tab Agent đang hiện", #74).
 2. Lượt vào hàng chờ như tin của một cuộc riêng (mục 3.9); không có lượt nào chạy thì chạy ngay. Lượt đang chờ không hiện ở đâu và chưa tạo cuộc nào.
 3. Lúc lượt bắt đầu chạy, app tạo một cuộc mới, tiêu đề theo mục 3.14 (ngày là ngày của giờ hẹn), model và effort của lịch. Tin đầu là lời nhắn của lịch, có dấu lịch chạy (điểm 40).
 4. Agent ghi thẳng như mọi lượt, có khối Đã thay đổi. Lần chạy gần nhất của lịch ghi thời điểm, kết quả và cuộc.
@@ -284,7 +289,7 @@ Lượt kết thúc **xong** hay **cần trả lời** thì app báo theo chỗ 
 | Ở trong app, nhưng tab Agent không mở, hoặc đang mở cuộc khác | Toast 6 giây cùng nội dung |
 | Đang xem đúng cuộc đó | Không báo |
 
-- Bấm thông báo Windows thì mở cửa sổ app ở Hôm nay, tab Agent mở đúng cuộc (PRD mục 5.4). Bấm toast thì tab Agent ở màn đang xem mở đúng cuộc; màn không có thanh bên (Tập trung, Thùng rác, Cài đặt) thì sang Hôm nay (điểm 42).
+- Bấm thông báo Windows thì mở cửa sổ app ở Hôm nay, tab Agent mở đúng cuộc (PRD mục 5.4). Bấm toast thì tab Agent ở màn đang xem mở đúng cuộc; màn không có thanh bên (Tập trung, Cài đặt) thì sang Hôm nay (điểm 42).
 - **Lượt theo lịch** theo cùng luật. Lượt theo lịch thất bại (lỗi, hết quota, mất đăng nhập) cũng báo theo luật này, nội dung "Agent gặp lỗi" (điểm 4 của #18).
 - Lượt người dùng tự gửi mà dừng hay lỗi thì không báo.
 - Loại thông báo này tắt được bằng công tắc Agent ở Cài đặt › Thông báo (FR-TB-36); tắt thì không có cả thông báo Windows lẫn toast. Toast nằm cùng chỗ với toast của các loại thông báo khác ([`thong-bao.md`](thong-bao.md) FR-TB-02).
@@ -305,7 +310,7 @@ Các phím trên chỉ có tác dụng khi con trỏ ở đúng ô; phím chung 
 
 ## 4. Checklist nghiệm thu
 
-- [ ] **NT-AG-01** Có Claude Code đã đăng nhập thì thấy tab Agent và trò chuyện được ngay; không có thì app vẫn dùng đủ, không thấy chỗ nào hỏng.
+- [ ] **NT-AG-01** Có Claude Code đã đăng nhập thì trò chuyện được ngay ở tab Agent; không có thì tab Agent chỉ cách kết nối, app vẫn dùng đủ, không thấy chỗ nào hỏng.
 - [ ] **NT-AG-02** Agent chỉ làm được việc trong Snow Rise và tra web; nó không chạy lệnh, không sửa file trên máy, không đụng tới cấu hình Claude Code của người dùng.
 - [ ] **NT-AG-03** Bắt đầu cuộc bằng một câu gợi ý hoặc tự gõ, chọn model và effort cho cuộc.
 - [ ] **NT-AG-04** Biết context của cuộc đã đầy bao nhiêu và quota còn bao nhiêu trước khi gửi.
@@ -327,10 +332,10 @@ Mọi FR ở đây là **Bắt buộc**, trừ FR-AG-12 là **Nên có**.
 
 ### Kết nối
 
-**FR-AG-01** App dò Claude Code khi mở app, khi vào màn Kết nối agent của onboarding (FR-OB-18), khi mở mục Agent trong Cài đặt và khi bấm "Kiểm tra lại". Lần dò đạt khi tìm thấy lệnh `claude`, đã đăng nhập, và phiên bản không cũ hơn phiên bản tối thiểu; phiên bản cũ hơn coi như chưa cài, Cài đặt báo "Cần cập nhật Claude Code". Lần dò không gửi dữ liệu của app ra khỏi máy (ADR-0024, PRIV-02).
+**FR-AG-01** App dò Claude Code khi mở app, khi vào màn Kết nối agent của onboarding (FR-OB-18), khi mở mục Agent trong Cài đặt (FR-CD-14), khi mở tab Agent lúc lần dò gần nhất chưa đạt và khi bấm "Kiểm tra lại". Lần dò đạt khi tìm thấy lệnh `claude`, đã đăng nhập, và phiên bản không cũ hơn phiên bản tối thiểu; phiên bản cũ hơn coi như chưa cài, Cài đặt báo "Cần cập nhật Claude Code". Lần dò không gửi dữ liệu của app ra khỏi máy (ADR-0024, PRIV-02).
 Truy về: NT-AG-01
 
-**FR-AG-02** Lần dò lúc mở app không đạt thì tab Agent ẩn ở thanh bên của mọi màn; mọi màn và thao tác khác vẫn dùng được như khi có agent (ADR-0002). Tab đang ẩn mà một lần dò sau đạt thì tab hiện ngay. Tab đang hiện thì lần dò sau không làm ẩn tab cho tới khi app mở lại.
+**FR-AG-02** Tab Agent luôn hiện ở thanh bên của Hôm nay, Bảng, Lịch, Lưu trữ, kể cả khi lần dò chưa đạt. Lần dò gần nhất (FR-AG-01) đạt thì tab là khung trò chuyện; chưa đạt thì tab chỉ có khối hướng dẫn kết nối (một dòng lý do, "Cách cài" khi chưa cài hay cần cập nhật, "Kiểm tra lại"), cùng khối với mục Agent trong Cài đặt (FR-CD-14), không có header và ô chat. Mở tab lúc lần dò gần nhất chưa đạt thì app dò lại, khối ghi "Đang tìm Claude Code…" trong lúc dò; đạt thì khung trò chuyện hiện ngay. Lần dò trước khi gửi của FR-AG-03 không đổi tab. Mọi màn và thao tác khác vẫn dùng được như khi có agent (ADR-0002, #74; thay luật ẩn tab).
 Truy về: NT-AG-01
 
 **FR-AG-03** Lượt lỗi vì mất đăng nhập thì tab vẫn hiện, dòng lỗi trong cuộc kèm hướng dẫn chạy `claude` để đăng nhập lại. Mỗi lần gửi sau đó, app dò lại trước khi chạy lượt; đã đăng nhập lại thì lượt chạy bình thường mà không cần mở lại app.
@@ -491,12 +496,12 @@ Truy về: NT-AG-13
 **FR-AG-47** Mục Lịch chạy liệt kê mỗi lịch với tên, lịch lặp ("T2–T6 · 07:30"), lần chạy kế tiếp, lần chạy gần nhất kèm kết quả (Xong, Cần trả lời, Đã dừng, Lỗi) và công tắc. Bấm lần chạy gần nhất thì mở cuộc của lần đó; cuộc đã xoá thì không bấm được. Người dùng bật, tắt từng lịch và xoá một lịch (không hỏi, toast 6 giây có Hoàn tác, Ctrl+Z cũng hoàn tác được); không sửa nội dung lịch trên giao diện. Trống thì hiện một câu gợi ý nhờ agent đặt lịch.
 Truy về: NT-AG-13
 
-**FR-AG-48** Đầu mục Lịch chạy có công tắc tắt mọi lịch chạy, là cài đặt của máy; công tắc ở mục Agent trong Cài đặt (#74) là cùng cài đặt đó. Bật thì không lượt theo lịch nào chạy trên máy này; công tắc từng lịch giữ giá trị nhưng mờ, lần chạy kế tiếp ghi `--`. Tắt lại thì các lịch theo công tắc riêng của chúng.
+**FR-AG-48** Đầu mục Lịch chạy có công tắc tắt mọi lịch chạy, là cài đặt của máy; công tắc ở mục Agent trong Cài đặt (FR-CD-15) là cùng cài đặt đó. Bật thì không lượt theo lịch nào chạy trên máy này; công tắc từng lịch giữ giá trị nhưng mờ, lần chạy kế tiếp ghi `--`. Tắt lại thì các lịch theo công tắc riêng của chúng.
 Truy về: NT-AG-13
 
 ### Lượt theo lịch
 
-**FR-AG-49** Đồng hồ chạm giờ của một lịch vào một thứ có trong lịch, khi app đang chạy (kể cả ở khay, thu nhỏ hay màn hình khoá), lịch đang bật, công tắc tắt mọi lịch chạy đang tắt và tab Agent đang hiện, thì lượt của lịch vào hàng chờ theo FR-AG-21, như tin của một cuộc riêng. Lúc lượt bắt đầu chạy, app tạo một cuộc mới (tiêu đề theo FR-AG-38 với ngày của giờ hẹn, model và effort của lịch) có tin đầu là lời nhắn của lịch, mang dấu lịch chạy. Hai lịch cùng giờ vào hàng theo thứ tự tạo lịch.
+**FR-AG-49** Đồng hồ chạm giờ của một lịch vào một thứ có trong lịch, khi app đang chạy (kể cả ở khay, thu nhỏ hay màn hình khoá), lịch đang bật, công tắc tắt mọi lịch chạy đang tắt và lần dò gần nhất đạt (FR-AG-02), thì lượt của lịch vào hàng chờ theo FR-AG-21, như tin của một cuộc riêng. Lúc lượt bắt đầu chạy, app tạo một cuộc mới (tiêu đề theo FR-AG-38 với ngày của giờ hẹn, model và effort của lịch) có tin đầu là lời nhắn của lịch, mang dấu lịch chạy. Hai lịch cùng giờ vào hàng theo thứ tự tạo lịch.
 Truy về: NT-AG-13
 
 **FR-AG-50** Không chạy bù: lúc chạm giờ mà một điều kiện của FR-AG-49 không đạt (app tắt, máy tắt hay ngủ, lịch tắt…) thì lần đó bị bỏ, mở app hay máy thức dậy sau đó cũng không chạy. Lượt theo lịch đang chờ trong hàng bị bỏ, không tạo cuộc nào, khi app thoát, khi lịch đó bị tắt hay xoá, hay khi công tắc tắt mọi lịch chạy được bật.
@@ -510,7 +515,7 @@ Truy về: NT-AG-13
 **FR-AG-52** Lượt kết thúc xong hay cần trả lời, khi công tắc Agent ở Cài đặt › Thông báo đang bật (FR-TB-36): cửa sổ app không có focus thì bật thông báo Windows "Agent đã xong · n thay đổi" (n là số dòng của khối; không có khối thì "Agent đã xong") hay "Agent cần bạn trả lời"; cửa sổ có focus mà tab Agent không mở hay đang mở cuộc khác thì hiện toast 6 giây cùng nội dung; đang xem đúng cuộc thì không báo. Lượt theo lịch thất bại cũng báo theo luật này, nội dung "Agent gặp lỗi", trừ lượt bị ngắt vì thoát app (FR-AG-54). Lượt người dùng gửi mà dừng hay lỗi thì không báo.
 Truy về: NT-AG-14
 
-**FR-AG-53** Bấm thông báo Windows của agent thì cửa sổ app hiện ở Hôm nay, tab Agent mở đúng cuộc của lượt. Bấm toast thì tab Agent của màn đang xem mở đúng cuộc; màn không có thanh bên (Tập trung, Thùng rác, Cài đặt) thì sang Hôm nay. Nhắc đầu ngày, cuối ngày, cuối tuần không thuộc loại thông báo này: chúng theo [`thong-bao.md`](thong-bao.md) FR-TB-08 đến 17.
+**FR-AG-53** Bấm thông báo Windows của agent thì cửa sổ app hiện ở Hôm nay, tab Agent mở đúng cuộc của lượt. Bấm toast thì tab Agent của màn đang xem mở đúng cuộc; màn không có thanh bên (Tập trung, Cài đặt) thì sang Hôm nay. Nhắc đầu ngày, cuối ngày, cuối tuần không thuộc loại thông báo này: chúng theo [`thong-bao.md`](thong-bao.md) FR-TB-08 đến 17.
 Truy về: NT-AG-14
 
 ## 6. Truy vết checklist → FR
@@ -582,7 +587,7 @@ Mười điểm suy ra ở cuối comment kết quả #18, viết vào FR như �
 36. **Giới hạn trường của lịch chạy:** tên 1–60 ký tự, lời nhắn 1–2.000 ký tự, ít nhất một thứ (FR-AG-45).
 37. **Người dùng bật, tắt và xoá lịch chạy trên giao diện**, sửa nội dung thì nhờ agent. #18 nói agent tạo, sửa, tắt; không có cách xoá thì đủ 10 lịch là bế tắc (FR-AG-45, 47).
 38. **Tắt mọi lịch chạy giữ công tắc riêng** của từng lịch; tắt lại công tắc chung thì các lịch về như cũ (FR-AG-48).
-39. **Tab Agent đang ẩn thì lịch chạy không chạy** (bỏ qua như lỡ giờ), vì app biết Claude Code chưa dùng được (FR-AG-49).
+39. **Lần dò gần nhất chưa đạt thì lịch chạy không chạy** (bỏ qua như lỡ giờ), vì app biết Claude Code chưa dùng được (FR-AG-49). Sửa ở #79: thay "tab Agent đang ẩn", vì tab nay luôn hiện (#74).
 40. **Tin đầu của cuộc theo lịch** là lời nhắn của lịch, mang dấu lịch chạy để phân biệt với tin người dùng gõ (FR-AG-49).
 41. **Lượt theo lịch đang chờ** bị bỏ khi app thoát, khi lịch bị tắt hay xoá, khi bật tắt mọi lịch; cuộc chỉ được tạo lúc lượt bắt đầu chạy, nên lượt bị bỏ không để lại cuộc dở (FR-AG-49, 50).
 42. **Bấm toast** mở tab Agent ở màn đang xem; thông báo Windows mở Hôm nay theo PRD mục 5.4 (FR-AG-53).
@@ -601,3 +606,10 @@ Comment kết quả #20 chốt: thoát hẳn khi agent đang chạy lượt thì
 50. **Chữ agent đã hiện trước lúc thoát vẫn giữ trong cuộc**, như Dừng (FR-AG-17). **Tắt máy, đăng xuất hay app bị tắt đột ngột** cũng cho cùng dòng lỗi, vì timer cũng gộp các trường hợp này với thoát app (FR-TT-18, FR-TT-19) (FR-AG-54).
 51. **Lượt theo lịch bị ngắt** thì lần chạy gần nhất của lịch ghi Lỗi, như lượt thất bại (FR-AG-51) (FR-AG-54).
 52. **Không báo lượt bị ngắt**: lúc thoát thì app không còn chạy để báo; mở lại app thì dòng lỗi trong cuộc là đủ. Khác lượt theo lịch thất bại khi app đang chạy, vốn có thông báo (FR-AG-52) (FR-AG-54).
+
+### Từ #74 (đã duyệt ở #79)
+
+Ghi chú 08/12/2026 ở ADR-0002 chốt: tab Agent luôn hiện; chưa đạt thì tab hiện khối hướng dẫn kết nối kèm "Kiểm tra lại", mở tab thì dò lại. Các điểm dưới đây nguồn không nói tới; cũng ghi ở [`cai-dat.md`](cai-dat.md) mục 7, điểm 21 đến 23.
+
+53. **Khối hướng dẫn kết nối chiếm cả tab**, không có header (+, ☰) và ô chat, và là cùng khối với mục Agent trong Cài đặt (FR-AG-02).
+54. **Tab theo lần dò gần nhất** ở mọi dịp của FR-AG-01: lần dò sau không đạt thì tab chuyển sang khối hướng dẫn. Lần dò trước khi gửi khi mất đăng nhập (FR-AG-03) không đổi tab: cuộc vẫn có dòng lỗi kèm hướng dẫn đăng nhập lại (FR-AG-02, 03).

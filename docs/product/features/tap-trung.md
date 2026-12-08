@@ -1,6 +1,6 @@
 # Nhóm Chế độ tập trung
 
-Cập nhật: 05/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#58); sửa theo #20 (#68)
+Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#58); sửa theo #20 (#68); sửa FR-TT-01, 25, 26, 29, 30 theo #74 (#79)
 
 Flow, checklist nghiệm thu và FR của màn Tập trung, timer, bản ghi thời gian, popup Thời gian thực tế và nội dung của widget nổi. Nguồn là comment kết quả grilling ở #17, [ADR-0021](../../adr/0021-subtask-co-ke-hoach-va-timer.md) (subtask có Kế hoạch và timer, thay một phần [ADR-0012](../../adr/0012-subtask-la-thuc-the-rieng-mot-cap.md)) và [ADR-0022](../../adr/0022-timer-tu-dung-khi-roi-may-ban-ghi-khong-qua-0h.md) (tự dừng, bản ghi không qua 00:00). Timebox đi theo timer theo [`bang-va-lich.md`](bang-va-lich.md) mục 3.14 và [ADR-0018](../../adr/0018-timebox-tam-la-hang-suy-ra-khong-luu.md). Mô hình dữ liệu và ràng buộc chung nằm ở [`SRS.md`](../SRS.md); mâu thuẫn thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md): Chế độ tập trung, Bản ghi thời gian, Thời gian thực tế, Tự dừng, Widget nổi, Nghỉ, Subtask. Test case: [`tests/tap-trung.md`](../tests/tap-trung.md).
 
@@ -18,8 +18,8 @@ Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ c
 | Timer: một timer, ▶ và ⏸, đổi dòng đang chạy, chuông khi chạm Kế hoạch | Timer dừng khi việc xong, dời, vào Drift, vào thùng rác: [`viec.md`](viec.md) mục 3.4, FR-VIEC-21 |
 | Bản ghi thời gian: ngưỡng 5 phút, qua 00:00, gộp, tự dừng | Timebox khi ▶, ⏸, xong việc, chạy quá giờ: [`bang-va-lich.md`](bang-va-lich.md) mục 3.14, FR-BL-31, 32 |
 | Dropdown Thực tế và popup Thời gian thực tế | Subtask trong Chi tiết việc (Kế hoạch, Thực tế, ▶): [`viec.md`](viec.md) mục 3.5, FR-VIEC-22, 76 |
-| Nghỉ 5 phút | Tổng Thực tế của ngày: [`hom-nay.md`](hom-nay.md) FR-HN-11. Thực tế của mục tiêu theo ngày: [`muc-tieu.md`](muc-tieu.md) mục 3.8 |
-| Nội dung và nút của widget nổi; Cài đặt › Widget | Hành vi cửa sổ của widget (vị trí, kéo, luôn trên, nền, nhiều màn hình): [`windows.md`](windows.md) mục 3.8, FR-WIN-35 đến 41, WIN-08. Phím tắt toàn cục bật/dừng timer: FR-WIN-32 |
+| Nghỉ (thời lượng chọn ở Cài đặt › Tập trung) | Tổng Thực tế của ngày: [`hom-nay.md`](hom-nay.md) FR-HN-11. Thực tế của mục tiêu theo ngày: [`muc-tieu.md`](muc-tieu.md) mục 3.8 |
+| Nội dung và nút của widget nổi | Cài đặt › Tập trung (vào màn khi bấm ▶, thời lượng nghỉ, tự hiện widget, tiếng chuông; thay mục Widget): [`cai-dat.md`](cai-dat.md) FR-CD-16 đến 18. Hành vi cửa sổ của widget (vị trí, kéo, luôn trên, nền, nhiều màn hình): [`windows.md`](windows.md) mục 3.8, FR-WIN-35 đến 41, WIN-08. Phím tắt toàn cục bật/dừng timer: FR-WIN-32 |
 
 ## 2. Bố cục
 
@@ -44,7 +44,7 @@ Widget nổi:           ┌─────────────────�
                       │ Viết báo cáo tuần        │
                       │ 0:42:10 / 1:00     [⏸]   │
                       └──────────────────────────┘
-Hover ⏸:              [✓ Xong] [Nghỉ 5 phút] [⚙] [👁]
+Hover ⏸:              [✓ Xong] [Nghỉ <n> phút] [⚙] [👁]   n: thời lượng nghỉ
 ```
 
 ## 3. Flow
@@ -58,6 +58,8 @@ Màn Tập trung nằm trong cửa sổ app, không chuyển sang toàn màn hì
 1. Người dùng bấm ▶ hay phím F trên một dòng việc, ▶ trên một subtask (màn Tập trung hay Chi tiết việc), hoặc Bắt đầu trong Chi tiết việc.
 2. Timer chạy cho dòng đó (mục 3.6). Việc hiện ké hay việc của ngày khác được xếp vào hôm nay trước (FR-VIEC-72). Timebox theo FR-BL-31, cả khi bấm ▶ trên subtask (điểm 37, đã quyết ở #58).
 3. Popup đang mở đóng lại; màn Tập trung mở với việc đó, con trỏ ở dòng đang chạy.
+
+Cài đặt › Tập trung › "Vào màn Tập trung khi bấm ▶" đang tắt thì chỉ có bước 1, 2: popup đang mở vẫn mở, người dùng ở lại màn đang xem; widget hiện khi rời cửa sổ app như thường ([`cai-dat.md`](cai-dat.md) FR-CD-17, #74).
 
 **Vào từ thanh trái hay Ctrl+4 (không chạy timer):**
 
@@ -90,7 +92,7 @@ Bộ lọc channel của Hôm nay, Bảng không áp cho màn này.
 - **Kế hoạch:** dropdown 5p–8g như mọi chỗ. Đổi Kế hoạch ở đây có cùng hệ quả như ở chỗ khác: hàng timebox tạm xếp lại (ADR-0018); timebox đã đặt của chính việc theo FR-VIEC-71; timebox đã đặt của việc khác không bị đẩy.
 - **Việc đang hiện ké** (việc dở): đổi Kế hoạch hay Thực tế ở đây xếp ngầm việc vào hôm nay, như ở danh sách hôm nay (FR-HN-15; điểm 38).
 - **▶ / ⏸:** chạy hay dừng timer ở mức việc (mục 3.6). Dòng đang chạy có ô thời gian đổ nền xanh lá (token thành công).
-- **Nghỉ:** bắt đầu nghỉ 5 phút (mục 3.12). Chỉ bấm được khi timer đang chạy (điểm 14).
+- **Nghỉ:** bắt đầu nghỉ (mục 3.12). Chỉ bấm được khi timer đang chạy (điểm 14).
 - Thời gian ở hàng việc và subtask là số nhỏ, không phải đồng hồ cỡ lớn.
 
 ### 3.4 Subtask và ghi chú
@@ -135,7 +137,7 @@ Theo ADR-0021. Dưới hàng việc là danh sách subtask:
 - Bấm ▶ khi Thực tế đã vượt Kế hoạch thì không kêu.
 - Subtask chạm Kế hoạch của chính nó thì không kêu. Đang chạy một subtask mà tổng Thực tế của việc chạm Kế hoạch của việc thì kêu (điểm 19).
 - Đổi Kế hoạch lên cao hơn Thực tế trong lúc chạy thì lần chạm mới lại kêu (điểm 19).
-- Chuông theo âm lượng của Windows; tắt "Tiếng chuông" trong Cài đặt › Widget thì không phát (mục 3.14).
+- Chuông theo âm lượng của Windows; tắt "Tiếng chuông" trong Cài đặt › Tập trung thì không phát (mục 3.14).
 
 ### 3.8 Bản ghi thời gian
 
@@ -224,16 +226,16 @@ Viết báo cáo tuần                                                    [×]
 - Mọi thay đổi lưu ngay, gộp theo mục 3.8, ghi nhật ký, và hoàn tác được bằng Ctrl+Z.
 - Đóng bằng × hay Esc.
 
-### 3.12 Nghỉ 5 phút
+### 3.12 Nghỉ
 
-Có ở nút Nghỉ của màn Tập trung và "Nghỉ 5 phút" khi hover ⏸ của widget.
+Có ở nút "Nghỉ" của màn Tập trung và "Nghỉ <n> phút" khi hover ⏸ của widget, với n là thời lượng nghỉ chọn ở Cài đặt › Tập trung: 5, 10, 15, 20 hay 30 phút, mặc định 5 (#74, thay "5 phút" cố định).
 
 1. Timer dừng và lưu bản ghi như ⏸ (ngưỡng 5 phút vẫn áp). App nhớ dòng vừa chạy.
-2. Đếm ngược 5 phút. Widget: tiêu đề thành "Nghỉ 5 phút", số đếm ngược thay cho `Thực tế / Kế hoạch`. Màn Tập trung: nút Nghỉ thành số đếm ngược kèm "Tiếp tục công việc"; hàng việc và subtask vẫn hiện (điểm 28).
+2. Đếm ngược n phút. Widget: tiêu đề thành "Nghỉ <n> phút", số đếm ngược thay cho `Thực tế / Kế hoạch`. Màn Tập trung: nút Nghỉ thành số đếm ngược kèm "Tiếp tục công việc"; hàng việc và subtask vẫn hiện (điểm 28).
 3. "Tiếp tục công việc" (hover widget, hay nút ở màn Tập trung): nghỉ kết thúc, timer chạy lại dòng trước khi nghỉ, như ▶.
-4. Hết 5 phút: chuông kêu; về dòng cũ ở trạng thái dừng, ▶ sẵn; không tự chạy. Người dùng đang ở trong app thì vẫn kêu, màn Tập trung về dòng cũ ở trạng thái dừng (điểm 6 của #17).
+4. Hết n phút: chuông kêu; về dòng cũ ở trạng thái dừng, ▶ sẵn; không tự chạy. Người dùng đang ở trong app thì vẫn kêu, màn Tập trung về dòng cũ ở trạng thái dừng (điểm 6 của #17).
 
-- Thời gian nghỉ không thành bản ghi. Độ dài cố định 5 phút.
+- Thời gian nghỉ không thành bản ghi. Đổi thời lượng nghỉ khi đang nghỉ thì lần nghỉ đang chạy giữ thời lượng cũ; thời lượng mới áp từ lần nghỉ sau (FR-CD-18).
 - Bấm ▶ trên bất kỳ dòng nào trong lúc nghỉ: nghỉ kết thúc, không kêu chuông, timer chạy dòng đó (điểm 29).
 - Đang nghỉ mà tự dừng thì nghỉ kết thúc, không kêu (mục 3.9).
 
@@ -252,23 +254,25 @@ Nội dung và nút. Hành vi cửa sổ (vị trí, kéo, luôn trên, nền, n
   - tiêu đề là việc **hoặc** subtask đang chạy (không cả hai);
   - dưới là `0:00:00 / --:--`: Thực tế / Kế hoạch của dòng đó, nhảy giây; Kế hoạch chưa có thì `--:--`;
   - cuối là ⏸ khi đang chạy, ▶ khi đã dừng.
-- **Hover ⏸** (hay ▶): ✓ Xong | Nghỉ 5 phút | ⚙ | 👁.
+- **Hover ⏸** (hay ▶): ✓ Xong | Nghỉ <n> phút | ⚙ | 👁.
   - ✓ Xong: xong dòng đang hiện (việc hay subtask) theo mục 3.5; widget sang dòng kế tiếp, ở trạng thái dừng với ▶. Hết việc thì widget hiện một dòng "🎉 Hoàn thành mọi công việc" (điểm 32).
-  - Nghỉ 5 phút: mục 3.12. Chỉ có khi timer đang chạy.
-  - ⚙: mở cửa sổ app ở Cài đặt › Widget.
+  - Nghỉ <n> phút: mục 3.12. Chỉ có khi timer đang chạy.
+  - ⚙: mở cửa sổ app ở Cài đặt › Tập trung (FR-CD-03).
   - 👁: ẩn widget.
 - **Bấm vào widget** (ngoài các nút): cửa sổ app lên trước, ở màn Tập trung với việc của widget.
 - Không có nút chuyển việc, không có Parallel.
 - Widget đi theo việc đang chạy. Màn Tập trung đang hiện việc khác (mục 3.15) thì widget vẫn theo việc đang chạy.
 
-### 3.14 Cài đặt › Widget
+### 3.14 Cài đặt › Tập trung
+
+Thay mục Widget (#74). Bốn dòng theo thứ tự, cả bốn là cài đặt của máy; chi tiết ở [`cai-dat.md`](cai-dat.md) mục 3.7.
 
 | Cài đặt | Mặc định | Tác dụng |
 |---|---|---|
+| Vào màn Tập trung khi bấm ▶ | Bật | Tắt thì ▶, F hay Bắt đầu chỉ chạy timer (mục 3.1) |
+| Thời lượng nghỉ | 5 phút | 5, 10, 15, 20 hay 30 phút (mục 3.12) |
 | Tự hiện widget | Bật | Tắt thì widget không tự hiện khi rời cửa sổ app |
 | Tiếng chuông | Bật | Tắt thì không có chuông khi chạm Kế hoạch và khi hết giờ nghỉ |
-
-Cả hai là cài đặt của máy (SRS mục 2.4).
 
 ### 3.15 Lịch của hôm nay ở mép phải
 
@@ -315,7 +319,7 @@ Space và Esc ở màn này thay tác dụng của chúng trong bảng phím chu
 - [ ] **NT-TT-10** Quên dừng timer rồi rời máy thì số Thực tế không phình ra; mỗi ngày chỉ tính giờ làm trong ngày đó; lần chạy vô tình không để lại bản ghi.
 - [ ] **NT-TT-11** Sửa Thực tế nhanh bằng một mức, hoặc sửa từng bản ghi khi cần chính xác.
 - [ ] **NT-TT-12** Theo dõi và điều khiển việc đang làm từ widget khi đang ở app khác.
-- [ ] **NT-TT-13** Nghỉ 5 phút có đếm ngược và tiếng báo hết giờ, rồi quay lại việc bằng một lần bấm.
+- [ ] **NT-TT-13** Nghỉ một lúc (độ dài tự chọn) có đếm ngược và tiếng báo hết giờ, rồi quay lại việc bằng một lần bấm.
 - [ ] **NT-TT-14** Làm các thao tác chính ở màn Tập trung bằng phím.
 
 ## 5. Yêu cầu chức năng
@@ -324,7 +328,7 @@ Mọi FR ở đây là **Bắt buộc**.
 
 ### Vào và ra
 
-**FR-TT-01** Bấm ▶ hay phím F trên một dòng việc, ▶ trên một subtask (màn Tập trung hay Chi tiết việc), hay Bắt đầu trong Chi tiết việc thì timer chạy cho dòng đó (FR-TT-10), popup đang mở đóng lại, và màn Tập trung mở với việc đó, con trỏ ở dòng đang chạy. Việc hiện ké hay việc của ngày khác được xếp vào hôm nay trước (FR-VIEC-72). Màn nằm trong cửa sổ app, không chuyển sang toàn màn hình (#17).
+**FR-TT-01** Bấm ▶ hay phím F trên một dòng việc, ▶ trên một subtask (màn Tập trung hay Chi tiết việc), hay Bắt đầu trong Chi tiết việc thì timer chạy cho dòng đó (FR-TT-10), popup đang mở đóng lại, và màn Tập trung mở với việc đó, con trỏ ở dòng đang chạy. Việc hiện ké hay việc của ngày khác được xếp vào hôm nay trước (FR-VIEC-72). Màn nằm trong cửa sổ app, không chuyển sang toàn màn hình. Cài đặt › Tập trung › "Vào màn Tập trung khi bấm ▶" đang tắt thì chỉ timer chạy: popup đang mở vẫn mở, người dùng ở lại màn đang xem (FR-CD-17) (#17, #74).
 Truy về: NT-TT-01
 
 **FR-TT-02** Vào màn Tập trung từ thanh điều hướng trái hay Ctrl+4 thì timer không chạy. Có timer đang chạy thì màn hiện việc đang chạy. Không có thì màn hiện việc chưa xong đầu tiên của danh sách hôm nay mà không ở Drift, kể cả việc hiện ké, với ▶ sẵn. Không còn việc như vậy (kể cả danh sách trống) thì màn chỉ có một dòng "🎉 Hoàn thành mọi công việc". Bộ lọc channel của màn khác không áp cho màn này (#17).
@@ -410,10 +414,10 @@ Truy về: NT-TT-11
 
 ### Nghỉ
 
-**FR-TT-25** Nút Nghỉ ở màn Tập trung và "Nghỉ 5 phút" khi hover ⏸ của widget chỉ bấm được khi timer đang chạy. Bấm thì timer dừng và lưu bản ghi như ⏸, rồi đếm ngược 5 phút: widget đổi tiêu đề thành "Nghỉ 5 phút" và hiện số đếm ngược; ở màn Tập trung, nút Nghỉ thành số đếm ngược kèm "Tiếp tục công việc". Thời gian nghỉ không thành bản ghi; độ dài cố định 5 phút (#17).
+**FR-TT-25** Nút Nghỉ ở màn Tập trung và "Nghỉ <n> phút" khi hover ⏸ của widget (n là thời lượng nghỉ, FR-CD-18) chỉ bấm được khi timer đang chạy. Bấm thì timer dừng và lưu bản ghi như ⏸, rồi đếm ngược n phút: widget đổi tiêu đề thành "Nghỉ <n> phút" và hiện số đếm ngược; ở màn Tập trung, nút Nghỉ thành số đếm ngược kèm "Tiếp tục công việc". Thời gian nghỉ không thành bản ghi; n là thời lượng nghỉ ở Cài đặt › Tập trung (5, 10, 15, 20 hay 30 phút, mặc định 5); đổi khi đang nghỉ thì áp từ lần nghỉ sau (#17, #74, thay "cố định 5 phút").
 Truy về: NT-TT-13
 
-**FR-TT-26** Trong lúc nghỉ, "Tiếp tục công việc" (hover widget hay nút ở màn Tập trung) kết thúc nghỉ và chạy timer cho dòng trước khi nghỉ. Bấm ▶ ở bất kỳ dòng nào thì nghỉ kết thúc, không kêu, timer chạy dòng đó. Hết 5 phút thì chuông kêu (theo FR-TT-13 về âm lượng và cài đặt), cả khi người dùng đang ở trong app; widget và màn Tập trung về dòng cũ ở trạng thái dừng, không tự chạy. Đang nghỉ mà tự dừng thì nghỉ kết thúc, không kêu (#17).
+**FR-TT-26** Trong lúc nghỉ, "Tiếp tục công việc" (hover widget hay nút ở màn Tập trung) kết thúc nghỉ và chạy timer cho dòng trước khi nghỉ. Bấm ▶ ở bất kỳ dòng nào thì nghỉ kết thúc, không kêu, timer chạy dòng đó. Hết thời lượng nghỉ thì chuông kêu (theo FR-TT-13 về âm lượng và cài đặt), cả khi người dùng đang ở trong app; widget và màn Tập trung về dòng cũ ở trạng thái dừng, không tự chạy. Đang nghỉ mà tự dừng thì nghỉ kết thúc, không kêu (#17).
 Truy về: NT-TT-13
 
 ### Widget nổi
@@ -424,10 +428,10 @@ Truy về: NT-TT-12
 **FR-TT-28** Widget hiện tiêu đề của dòng đang chạy (việc hoặc subtask, không cả hai), dưới là `Thực tế / Kế hoạch` của dòng đó dạng `0:00:00 / --:--` nhảy giây, và ⏸ khi đang chạy, ▶ khi đã dừng. Widget đi theo việc đang chạy, kể cả khi màn Tập trung đang hiện việc khác (#17).
 Truy về: NT-TT-12
 
-**FR-TT-29** Hover ⏸ hay ▶ của widget hiện: ✓ Xong (xong dòng đang hiện theo FR-TT-09, widget sang dòng kế tiếp ở trạng thái dừng; hết việc thì "🎉 Hoàn thành mọi công việc"), Nghỉ 5 phút (FR-TT-25), ⚙ (mở cửa sổ app ở Cài đặt › Widget), 👁 (ẩn widget). Bấm vào widget ngoài các nút thì cửa sổ app lên trước, ở màn Tập trung với việc của widget. Widget không có nút chuyển việc (#17).
+**FR-TT-29** Hover ⏸ hay ▶ của widget hiện: ✓ Xong (xong dòng đang hiện theo FR-TT-09, widget sang dòng kế tiếp ở trạng thái dừng; hết việc thì "🎉 Hoàn thành mọi công việc"), Nghỉ <n> phút (FR-TT-25), ⚙ (mở cửa sổ app ở Cài đặt › Tập trung, FR-CD-03), 👁 (ẩn widget). Bấm vào widget ngoài các nút thì cửa sổ app lên trước, ở màn Tập trung với việc của widget. Widget không có nút chuyển việc (#17).
 Truy về: NT-TT-12
 
-**FR-TT-30** Cài đặt › Widget có hai công tắc "Tự hiện widget" và "Tiếng chuông", mặc định bật, là cài đặt của máy (SRS mục 2.4). "Tiếng chuông" áp cho chuông chạm Kế hoạch và chuông hết giờ nghỉ (#17).
+**FR-TT-30** Cài đặt › Tập trung (thay mục Widget, FR-CD-16) có hai công tắc "Tự hiện widget" và "Tiếng chuông", mặc định bật, là cài đặt của máy (SRS mục 2.4, #74). "Tiếng chuông" áp cho chuông chạm Kế hoạch và chuông hết giờ nghỉ (#17).
 Truy về: NT-TT-08, NT-TT-12, NT-TT-13
 
 ### Lịch của hôm nay ở mép phải

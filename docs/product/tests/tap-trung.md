@@ -1,6 +1,6 @@
 # Test case nhóm Chế độ tập trung
 
-Cập nhật: 05/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#58)
+Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#58); sửa TC-TT-13, 29, 30 theo #74 (#79)
 
 Test case cho [`features/tap-trung.md`](../features/tap-trung.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Test case không ghi đồng hồ thì dùng "Đồng hồ: T3 08/12/2026 09:00". Nguồn quyết định: #17, [ADR-0021](../../adr/0021-subtask-co-ke-hoach-va-timer.md), [ADR-0022](../../adr/0022-timer-tu-dung-khi-roi-may-ban-ghi-khong-qua-0h.md).
 
@@ -284,7 +284,7 @@ Ghi chú: bước 1 theo điểm 41 (Thực tế của S1 nhảy giây); bước
 | 5 | Bấm ▶ trên A (Thực tế 35 phút). Đổi Kế hoạch của A thành 45p, chờ 10 phút | Kêu một lần khi Thực tế chạm 45 phút |
 | 6 | Đổi Kế hoạch của B thành 10p. Bấm ▶ ở S1 của B (Thực tế của B 6 phút), chờ 4 phút | Kêu một lần khi tổng Thực tế của B chạm 10 phút |
 | 7 | Tắt âm lượng Windows; lặp lại như bước 5 với Kế hoạch 1g | Không nghe thấy chuông |
-| 8 | Bật lại âm lượng. Tắt "Tiếng chuông" trong Cài đặt › Widget; lặp lại như bước 5 với Kế hoạch 1g30 | Không có chuông |
+| 8 | Bật lại âm lượng. Tắt "Tiếng chuông" trong Cài đặt › Tập trung; lặp lại như bước 5 với Kế hoạch 1g30 | Không có chuông |
 
 ## 5. Bản ghi thời gian
 
@@ -624,12 +624,12 @@ Ghi chú: bước 4 theo điểm 30; bước 5 theo điểm 29.
 | 3 | Bấm ▶ trên widget. Đồng hồ tới 09:13. Hover ⏸, bấm ✓ Xong | S2 xong; bản ghi 09:10–09:13 gắn S2 (kết thúc bằng xong). Widget sang A (hàng việc), trạng thái dừng |
 | 4 | Hover ▶, bấm ✓ Xong | A Hoàn thành. Widget sang B, trạng thái dừng |
 | 5 | Bấm vào tiêu đề trên widget | Cửa sổ app lên trước, ở màn Tập trung với B; widget ẩn |
-| 6 | Bấm ▶ ở hàng việc của B. Thu nhỏ cửa sổ. Hover ⏸ của widget, bấm ⚙ | Cửa sổ app lên trước, ở Cài đặt › Widget; timer của B vẫn chạy |
+| 6 | Bấm ▶ ở hàng việc của B. Thu nhỏ cửa sổ. Hover ⏸ của widget, bấm ⚙ | Cửa sổ app lên trước, ở Cài đặt › Tập trung; timer của B vẫn chạy |
 | 7 | Thu nhỏ cửa sổ. Hover ⏸ của widget, bấm ✓ Xong | B Hoàn thành. Widget hiện "🎉 Hoàn thành mọi công việc" |
 
 Ghi chú: bước 7 theo điểm 32.
 
-#### TC-TT-30 · Cài đặt › Widget
+#### TC-TT-30 · Cài đặt › Tập trung: tự hiện widget, tiếng chuông
 
 | | |
 |---|---|
@@ -642,7 +642,7 @@ Ghi chú: bước 7 theo điểm 32.
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Mở Cài đặt › Widget | "Tự hiện widget" và "Tiếng chuông" đều bật |
+| 1 | Mở Cài đặt › Tập trung | "Tự hiện widget" và "Tiếng chuông" đều bật |
 | 2 | Tắt "Tự hiện widget". Bấm ▶ trên A, thu nhỏ cửa sổ | Widget không hiện; timer vẫn chạy |
 | 3 | Xuất dữ liệu ra file JSON | File không có hai cài đặt này (cài đặt của máy) |
 

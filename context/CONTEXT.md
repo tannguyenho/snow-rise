@@ -97,7 +97,7 @@ Concept chạy qua các khoảnh khắc của ngày và tuần. **Bản 1.0 bỏ
 ## 6. Tính năng riêng cho Windows
 
 - Cửa sổ không có thanh tiêu đề của Windows, nút thu nhỏ, phóng to, đóng cùng tông với app. Sau 1.0: hiệu ứng Mica (Windows 11); màn lập kế hoạch đầu ngày mở toàn màn hình, kèm vòng tròn thở.
-- **Widget nổi trên desktop:** hiển thị việc đang làm, Thực tế / Kế hoạch, cho dừng, chạy, xong và nghỉ 5 phút; không có nút chuyển việc (#17, #20).
+- **Widget nổi trên desktop:** hiển thị việc đang làm, Thực tế / Kế hoạch, cho dừng, chạy, xong và nghỉ (5–30 phút, chọn ở Cài đặt › Tập trung); không có nút chuyển việc (#17, #20).
 - Icon ở khay hệ thống (tray), cộng một phím tắt mở cửa sổ Thêm việc nhanh (mặc định vào Drift) mà không cần mở app.
 
 ## 9. Thuật ngữ

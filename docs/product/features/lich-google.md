@@ -1,6 +1,6 @@
 # Nhóm Google Calendar
 
-Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#65), sửa theo #22 (#76)
+Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#65), sửa theo #22 (#76), sửa FR-GC-01 theo #74 (#79)
 
 Flow, checklist nghiệm thu và FR của kết nối Google Calendar: phần kết nối của mục Lịch trong Cài đặt, kết nối và kết nối lại, chọn lịch, kéo sự kiện về, ghi timebox lên lịch Snow Rise, timebox chưa đồng bộ, sửa bên Google, lỗi kết nối, ngắt kết nối, vòng đời lịch Snow Rise. Nguồn là comment kết quả grilling ở #19 và #11, [ADR-0003](../../adr/0003-ket-noi-google-calendar-tren-may-lich-rieng.md) (kết nối chạy trên máy, ghi vào lịch riêng; kể cả ghi chú 05/12/2026 ở cuối) và [ADR-0027](../../adr/0027-vong-doi-lich-snow-rise.md) (vòng đời lịch Snow Rise). Yêu cầu GC-01 đến GC-17 nằm ở [SRS mục 6](../SRS.md#6-tích-hợp-google-calendar); mô hình dữ liệu ở SRS mục 2.2, 2.4, CLD-11, CLD-13. Mâu thuẫn với SRS thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md): Sự kiện ngoài, Lịch Snow Rise, Lỗi kết nối, Chưa đồng bộ, Timebox, Timebox đã đặt, Timebox tạm. Test case: [`tests/lich-google.md`](../tests/lich-google.md).
 
@@ -14,7 +14,7 @@ Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ c
 
 | Thuộc nhóm này | Thuộc nhóm khác |
 |---|---|
-| Phần kết nối Google của mục Lịch trong Cài đặt: bốn trạng thái, danh sách lịch, "Đồng bộ ngay", "Ngắt kết nối" | Phần lịch làm việc của mục Lịch: [`bang-va-lich.md`](bang-va-lich.md) FR-BL-02. Bố cục các mục khác của Cài đặt: #74. Kết nối ở màn Kết nối lịch của onboarding: [`onboarding.md`](onboarding.md) FR-OB-14 đến 17, 24 |
+| Phần kết nối Google của mục Lịch trong Cài đặt: bốn trạng thái, danh sách lịch, "Đồng bộ ngay", "Ngắt kết nối" | Phần giờ làm của mục Lịch: [`cai-dat.md`](cai-dat.md) FR-CD-10 đến 12; giờ làm dùng ra sao: [`bang-va-lich.md`](bang-va-lich.md) FR-BL-02. Khung Cài đặt và các mục khác: [`cai-dat.md`](cai-dat.md). Kết nối ở màn Kết nối lịch của onboarding: [`onboarding.md`](onboarding.md) FR-OB-14 đến 17, 24 |
 | Dòng cuối menu `Hiện lịch` (`Kết nối Google Calendar…`, `Quản lý lịch…`) và việc nó mở | Các mục còn lại của menu `Hiện lịch`, ẩn hiện từng lịch: [`hom-nay.md`](hom-nay.md) FR-HN-25 |
 | Kết nối, kết nối lại, thiếu scope, nhận ra tài khoản | Trạng thái phát hành của OAuth app, giới hạn 100 người dùng: GC-04 (không có hành vi trong app) |
 | Chọn lịch, lịch mới, lịch biến mất bên Google | Cách vẽ sự kiện Google trên lịch, popover, khối chồng: [`bang-va-lich.md`](bang-va-lich.md) FR-BL-19, 33, 34, 36 |
@@ -75,7 +75,7 @@ Chưa kết nối                   Đã kết nối, hoặc lỗi kết nối
 
 ### 3.1 Phần kết nối của mục Lịch
 
-- Cài đặt có mục **Lịch**: phần lịch làm việc ở trên ([`bang-va-lich.md`](bang-va-lich.md) mục 3.1), phần kết nối Google ở dưới. Không còn mục "Google Calendar" riêng (#19).
+- Cài đặt có mục **Lịch**: phần giờ làm ở trên ([`cai-dat.md`](cai-dat.md) mục 3.4), phần kết nối Google ở dưới. Không còn mục "Google Calendar" riêng (#19).
 - Phần kết nối có bốn trạng thái:
 
 | Trạng thái | Hiện gì |
@@ -296,7 +296,7 @@ Mọi FR ở đây là **Bắt buộc**.
 
 ### Phần kết nối và điểm vào
 
-**FR-GC-01** Mục Lịch trong Cài đặt có phần lịch làm việc ở trên (FR-BL-02) và phần kết nối Google ở dưới; không có mục "Google Calendar" riêng. Phần kết nối có bốn trạng thái: chưa kết nối (nút "Kết nối Google Calendar"); đang chờ trình duyệt ("Đang chờ trình duyệt…" và Huỷ); đã kết nối (tên tài khoản, "Ngắt kết nối", "Đồng bộ ngay", danh sách lịch); lỗi kết nối (tên tài khoản nếu app đã đọc được, "Ngắt kết nối", chữ "Lỗi kết nối", "Kết nối lại" thay chỗ "Đồng bộ ngay", không có danh sách lịch). Không có dòng "Đồng bộ lúc…" hay dòng mô tả nào (GC-02, GC-05, GC-06, #19).
+**FR-GC-01** Mục Lịch trong Cài đặt có phần giờ làm ở trên (FR-CD-10) và phần kết nối Google ở dưới; không có mục "Google Calendar" riêng. Phần kết nối có bốn trạng thái: chưa kết nối (nút "Kết nối Google Calendar"); đang chờ trình duyệt ("Đang chờ trình duyệt…" và Huỷ); đã kết nối (tên tài khoản, "Ngắt kết nối", "Đồng bộ ngay", danh sách lịch); lỗi kết nối (tên tài khoản nếu app đã đọc được, "Ngắt kết nối", chữ "Lỗi kết nối", "Kết nối lại" thay chỗ "Đồng bộ ngay", không có danh sách lịch). Không có dòng "Đồng bộ lúc…" hay dòng mô tả nào (GC-02, GC-05, GC-06, #19).
 Truy về: NT-GC-01
 
 **FR-GC-02** Dòng cuối menu `Hiện lịch` (header tab Lịch, header màn Lịch) là `Kết nối Google Calendar…` khi chưa kết nối, `Quản lý lịch…` khi đã kết nối hay lỗi kết nối; bấm thì mở Cài đặt ở mục Lịch, cuộn tới phần kết nối. Menu có một dòng cho mỗi lịch đang được chọn, kể cả khi lỗi kết nối; chưa kết nối thì chỉ có Snow Rise và `Việc đã hoàn thành`. Phần còn lại của menu theo FR-HN-25 (GC-02, #19).

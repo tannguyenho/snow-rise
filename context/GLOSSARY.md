@@ -287,6 +287,9 @@ Thuật ngữ và quy tắc đã bỏ. `scripts/check-docs.py` báo lỗi khi ch
 **Mốc đầu ngày**:
 Bỏ ngày 04/12/2026 ([ADR-0017](../docs/adr/0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md)). Ngày làm việc là ngày lịch 00:00–24:00; lịch làm việc có giờ làm.
 
+**Giờ làm mặc định**:
+Bỏ ngày 08/12/2026 (#74). Bản 1.0 chỉ có một giờ làm áp cho mọi ngày, nên không còn "mặc định" đối lập với giờ riêng; gọi là **giờ làm** (glossary **Lịch làm việc**). Giờ làm riêng từng ngày là việc sau 1.0.
+
 **Đang lọc · Bỏ lọc**:
 Dòng báo đang lọc dưới header, bỏ ngày 04/12/2026 (#16). Mỗi bộ lọc là một nút `#personal +2 ×`, bấm × để bỏ lọc (FR-BL-14).
 

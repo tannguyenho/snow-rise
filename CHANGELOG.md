@@ -2,6 +2,13 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-08 · Nền kỹ thuật trước milestone code (#84)
+
+- 11 ADR app đầu tiên trong `apps/docs/adr/`: Cargo workspace với crate `core` không phụ thuộc Tauri; MCP local là chính binary của app chạy với `--mcp`; `rusqlite` bundled, một kết nối, `synchronous=FULL`, bảng `STRICT`; kiểu lưu (UUID chuỗi, thời điểm mili giây UTC, file xuất dùng chung giá trị); migration tự viết, file xuất cũ nâng cấp bằng chính các migration; `quick_check` khi mở, `integrity_check` trước sao lưu; identifier `io.github.tannguyenho.snowrise`, dữ liệu trong `%LOCALAPPDATA%`; Rust là nguồn đúng duy nhất, event `data-changed`, TanStack Query, không optimistic update; Hoàn tác ở Rust; thứ tự bằng khoá phân số; "đã xoá" không phải trạng thái.
+- `apps/docs/database.md`: 18 bảng, sơ đồ khoá ngoại, quy ước (FK đầy đủ, hạn chế M:N, không FK vòng, `CHECK`, cột JSON, quy tắc lặp, tìm kiếm `fold()`), xuất và nhập.
+- `apps/ARCHITECTURE.md` viết lại: nguyên tắc ưu tiên, cây thư mục đích, bảng nhóm tính năng, ranh giới, bảo mật (CSP, capability từng cửa sổ, `claude -p`, OAuth, markdown, feature `test-hooks`), phần chọn khi lập milestone.
+- SRS: CLD-06 trỏ sang crate `core`, CLD-12 về nâng file nhập cũ, mục 2 trỏ tới `database.md`, ghi chú "trạng thái trước khi xoá" ở thực thể Việc.
+
 ## 2026-12-08 · check-docs bắt cách viết cũ; bước duyệt trong quy trình nhóm
 
 - `docs/agents/cum-da-bo.md`: cách viết cũ của hành vi đã đổi hay bỏ, dạng regex; `check-docs.py` thêm luật `cum-da-bo` báo chỗ còn sót. Thay danh sách file cần quét viết tay ở ticket. Chạy trên `main` trước #79, luật báo 65 chỗ, gồm mọi lỗi cụm cũ mà review #79 tìm ra.

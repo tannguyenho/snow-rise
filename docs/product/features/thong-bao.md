@@ -1,6 +1,6 @@
 # Nhóm Thông báo
 
-Cập nhật: 05/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#72)
+Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#72), sửa theo #22 (#76)
 
 Flow, checklist nghiệm thu và FR của sáu loại thông báo: Nhắc đầu ngày, Nhắc cuối ngày, Nhắc cuối tuần, Việc tới giờ, Sự kiện Google, Agent; chỗ báo (thông báo Windows hay toast), giờ nhắc, khi nào không nhắc, bấm vào thì mở đâu, tổng kết bằng agent và Cài đặt › Thông báo. Nguồn là comment kết quả grilling ở #21 và [ADR-0028](../../adr/0028-nhac-dau-ngay-cuoi-ngay-cuoi-tuan-tong-ket-bang-agent.md) (ba lời nhắc ngày, tuần quay lại, tổng kết bằng agent), cùng dòng ghi chú 05/12/2026 ở cuối [ADR-0023](../../adr/0023-bo-ba-nhip-o-1-0-agent-la-khung-tro-chuyen.md) và [ADR-0026](../../adr/0026-lich-chay-va-ghi-nho-cua-agent.md). Cài đặt ở [SRS mục 2.4](../SRS.md#24-cài-đặt); giới hạn thông báo của Windows ở WIN-06; dữ liệu rời máy khi tổng kết ở PRIV-02. Mâu thuẫn với SRS thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md) mục **Thông báo**: Thông báo Windows, Toast, Việc tới giờ, Nhắc đầu ngày, Nhắc cuối ngày, Nhắc cuối tuần. Test case: [`tests/thong-bao.md`](../tests/thong-bao.md).
 
@@ -20,7 +20,7 @@ Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ c
 | Việc tới giờ: timebox nào được nhắc, nút Bắt đầu | Timebox đã đặt, timebox tạm: [`bang-va-lich.md`](bang-va-lich.md) FR-BL-23, 28, 31. Timer, ▶, màn Tập trung, widget: [`tap-trung.md`](tap-trung.md) FR-TT-01, 10, 25, 27, [`viec.md`](viec.md) FR-VIEC-72 |
 | Sự kiện Google: sự kiện nào được nhắc | Bản sao sự kiện ngoài, lịch được chọn, sự kiện đã từ chối: [`lich-google.md`](lich-google.md) FR-GC-10, 11. Menu `Hiện lịch`: [`hom-nay.md`](hom-nay.md) FR-HN-25 |
 | Khi đang có timer chạy; đặt, đổi giờ sát giờ nhắc; tối đa một lần | Mở cửa sổ app ở Hôm nay: [`windows.md`](windows.md) FR-WIN-02. Khay, chạy nền, thoát hẳn: FR-WIN-04, 06, 07 |
-| Cài đặt › Thông báo (sáu dòng) | Bố cục các mục khác của Cài đặt, màn chọn giờ làm ở onboarding: #22 |
+| Cài đặt › Thông báo (sáu dòng) | Bố cục các mục khác của Cài đặt: #74. Màn Giờ làm ở onboarding, không nhắc khi chưa có hồ sơ: [`onboarding.md`](onboarding.md) FR-OB-11, 13, 25 |
 | | Nhắc hạn chót: không có. Việc tới hạn đã hiện ké kèm "Quá hạn" ([ADR-0015](../../adr/0015-viec-do-va-viec-toi-han-hien-ke-trong-danh-sach-hom-nay.md), [`hom-nay.md`](hom-nay.md)); nhắc thêm thành spam (#21) |
 | | Màn Tổng kết ngày; agent đặt chữ thông báo thay chữ mặc định: Sau 1.0 (PRD mục 7) |
 
@@ -236,7 +236,7 @@ Nguồn: #21, ADR-0028.
 
 ### 3.12 Cài đặt › Thông báo
 
-Nguồn: #21, SRS mục 2.4. Bố cục các mục khác của Cài đặt thuộc #22.
+Nguồn: #21, SRS mục 2.4. Bố cục các mục khác của Cài đặt thuộc #74.
 
 - Sáu dòng chia hai nhóm: Nhắc đầu ngày, Nhắc cuối ngày, Nhắc cuối tuần · Việc tới giờ, Sự kiện Google, Agent. Hai nhóm ngăn bằng một đường kẻ, không có tiêu đề nhóm, không có chữ giải thích (điểm 25).
 - Mỗi dòng một công tắc, mặc định bật. Là cài đặt của hồ sơ. Đổi gì thì lưu và áp ngay.
@@ -253,7 +253,7 @@ Nguồn: #21, SRS mục 2.4. Bố cục các mục khác của Cài đặt thu�
 - Giờ làm 08:00–17:00 với mặc định: nhắc 07:45 và 16:45.
 - Tắt công tắc: ô của dòng đó disable, giữ giá trị. Từ lúc tắt, loại đó không báo, kể cả lời nhắc đang lùi. Bật lại thì chỉ những lời nhắc có giờ nhắc sau lúc bật mới báo, không nhắc bù (điểm 24).
 - Không có "Tắt tất cả".
-- Onboarding không thêm câu hỏi về giờ nhắc: giờ Nhắc đầu ngày, cuối ngày suy ra từ màn chọn giờ làm (#16, #22) với mức mặc định.
+- Onboarding không thêm câu hỏi về giờ nhắc: giờ Nhắc đầu ngày, cuối ngày suy ra từ màn Giờ làm của onboarding (#16, #22, FR-OB-13) với mức mặc định.
 
 ### 3.13 Prototype kỹ thuật
 
@@ -418,7 +418,7 @@ Truy về: NT-TB-09
 **FR-TB-37** Tắt công tắc của một dòng thì ô chọn của dòng đó disable mà giữ giá trị, và từ lúc đó loại đó không báo, kể cả lời nhắc đang lùi (FR-TB-26). Bật lại thì chỉ những lời nhắc có giờ nhắc sau lúc bật mới báo; lời nhắc có giờ đã qua không được báo bù (#21).
 Truy về: NT-TB-09
 
-**FR-TB-38** Onboarding không có câu hỏi về giờ nhắc. Giờ Nhắc đầu ngày, cuối ngày suy ra từ giờ làm chọn ở màn chọn giờ làm của onboarding với mức mặc định: chọn 08:30–17:30 thì nhắc 08:15 và 17:15 (#21, #22).
+**FR-TB-38** Onboarding không có câu hỏi về giờ nhắc. Giờ Nhắc đầu ngày, cuối ngày suy ra từ giờ làm chọn ở màn Giờ làm của onboarding (FR-OB-11, 13) với mức mặc định: chọn 08:30–17:30 thì nhắc 08:15 và 17:15. Chưa có hồ sơ thì không nhắc (FR-OB-25) (#21, #22).
 Truy về: NT-TB-09
 
 ## 6. Truy vết checklist → FR

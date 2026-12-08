@@ -1,6 +1,6 @@
 # Nhóm Google Calendar
 
-Cập nhật: 05/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#65)
+Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#65), sửa theo #22 (#76)
 
 Flow, checklist nghiệm thu và FR của kết nối Google Calendar: phần kết nối của mục Lịch trong Cài đặt, kết nối và kết nối lại, chọn lịch, kéo sự kiện về, ghi timebox lên lịch Snow Rise, timebox chưa đồng bộ, sửa bên Google, lỗi kết nối, ngắt kết nối, vòng đời lịch Snow Rise. Nguồn là comment kết quả grilling ở #19 và #11, [ADR-0003](../../adr/0003-ket-noi-google-calendar-tren-may-lich-rieng.md) (kết nối chạy trên máy, ghi vào lịch riêng; kể cả ghi chú 05/12/2026 ở cuối) và [ADR-0027](../../adr/0027-vong-doi-lich-snow-rise.md) (vòng đời lịch Snow Rise). Yêu cầu GC-01 đến GC-17 nằm ở [SRS mục 6](../SRS.md#6-tích-hợp-google-calendar); mô hình dữ liệu ở SRS mục 2.2, 2.4, CLD-11, CLD-13. Mâu thuẫn với SRS thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md): Sự kiện ngoài, Lịch Snow Rise, Lỗi kết nối, Chưa đồng bộ, Timebox, Timebox đã đặt, Timebox tạm. Test case: [`tests/lich-google.md`](../tests/lich-google.md).
 
@@ -14,7 +14,7 @@ Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ c
 
 | Thuộc nhóm này | Thuộc nhóm khác |
 |---|---|
-| Phần kết nối Google của mục Lịch trong Cài đặt: bốn trạng thái, danh sách lịch, "Đồng bộ ngay", "Ngắt kết nối" | Phần lịch làm việc của mục Lịch: [`bang-va-lich.md`](bang-va-lich.md) FR-BL-02. Bố cục các mục khác của Cài đặt: #22 |
+| Phần kết nối Google của mục Lịch trong Cài đặt: bốn trạng thái, danh sách lịch, "Đồng bộ ngay", "Ngắt kết nối" | Phần lịch làm việc của mục Lịch: [`bang-va-lich.md`](bang-va-lich.md) FR-BL-02. Bố cục các mục khác của Cài đặt: #74. Kết nối ở màn Lịch của onboarding: [`onboarding.md`](onboarding.md) FR-OB-14 đến 17, 24 |
 | Dòng cuối menu `Hiện lịch` (`Kết nối Google Calendar…`, `Quản lý lịch…`) và việc nó mở | Các mục còn lại của menu `Hiện lịch`, ẩn hiện từng lịch: [`hom-nay.md`](hom-nay.md) FR-HN-25 |
 | Kết nối, kết nối lại, thiếu scope, nhận ra tài khoản | Trạng thái phát hành của OAuth app, giới hạn 100 người dùng: GC-04 (không có hành vi trong app) |
 | Chọn lịch, lịch mới, lịch biến mất bên Google | Cách vẽ sự kiện Google trên lịch, popover, khối chồng: [`bang-va-lich.md`](bang-va-lich.md) FR-BL-19, 33, 34, 36 |
@@ -313,7 +313,7 @@ Truy về: NT-GC-01
 **FR-GC-05** Phản hồi token thiếu một trong ba scope thì kết nối ở trạng thái lỗi kết nối với câu "Thiếu quyền truy cập lịch" (FR-GC-22): app không tạo lịch Snow Rise, không kéo, không đẩy cho tới khi kết nối lại và cấp đủ. Token đã cấp được giữ, không thu hồi; "Kết nối lại" xin lại đủ ba scope. Thiếu `calendar.calendarlist.readonly` thì phần kết nối không có tên tài khoản (GC-02, GC-05).
 Truy về: NT-GC-07
 
-**FR-GC-06** Kết nối lần đầu thành công thì phần kết nối thành đã kết nối ngay, danh sách lịch hiện ngay với các lịch có cờ `selected` được chọn sẵn, và nút "Đồng bộ ngay" xoay cho tới khi app đã tạo lịch phụ "Snow Rise" (timezone của hồ sơ, màu do Google chọn), lưu ID của nó, ghi mọi timebox đã đặt chưa diễn ra (FR-GC-12) và kéo xong sự kiện của các lịch được chọn. Tài khoản có sẵn một lịch tên "Snow Rise" thì app vẫn tạo lịch mới, và lịch cũ không được chọn dù cờ `selected` là có (GC-06, GC-10, GC-11, GC-16).
+**FR-GC-06** Kết nối lần đầu thành công thì phần kết nối thành đã kết nối ngay, danh sách lịch hiện ngay với các lịch có cờ `selected` được chọn sẵn, và nút "Đồng bộ ngay" xoay cho tới khi app đã tạo lịch phụ "Snow Rise" (timezone của hồ sơ, màu do Google chọn), lưu ID của nó, ghi mọi timebox đã đặt chưa diễn ra (FR-GC-12) và kéo xong sự kiện của các lịch được chọn. Kết nối ở màn Lịch của onboarding (chưa có hồ sơ) thì phần kết nối không có danh sách lịch hay "Đồng bộ ngay", và các bước chọn lịch, tạo lịch Snow Rise, kéo sự kiện làm lúc hồ sơ được tạo (FR-OB-17, 24). Tài khoản có sẵn một lịch tên "Snow Rise" thì app vẫn tạo lịch mới, và lịch cũ không được chọn dù cờ `selected` là có (GC-06, GC-10, GC-11, GC-16).
 Truy về: NT-GC-01, NT-GC-04
 
 ### Chọn lịch

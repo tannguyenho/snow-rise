@@ -1,6 +1,6 @@
 # Test case nhóm Thông báo
 
-Cập nhật: 05/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#72)
+Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#72), sửa theo #22 (#76)
 
 Test case cho [`features/thong-bao.md`](../features/thong-bao.md), theo khuôn [`khuon.md`](khuon.md). Môi trường và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Nguồn quyết định: #21, [ADR-0028](../../adr/0028-nhac-dau-ngay-cuoi-ngay-cuoi-tuan-tong-ket-bang-agent.md), WIN-06. Giới hạn thông báo Windows ở Trung tâm thông báo kiểm thêm ở TC-SRS-14 ([`chung.md`](chung.md)).
 
@@ -682,11 +682,11 @@ Ghi chú: máy ngủ cho cùng kết quả, kiểm bằng giả lập ở TC-TB-
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | Hồ sơ chưa có, chưa onboarding. Đồng hồ: T3 08/12/2026 07:00 |
-| Ghi chú | Nội dung onboarding chờ #22 |
+| Ghi chú | Màn Giờ làm theo FR-OB-11, chọn sẵn 08:00–18:00. Không nhắc khi chưa có hồ sơ: TC-OB-20 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Đi hết onboarding, ở màn chọn giờ làm chọn 08:30–17:30 | Không có câu hỏi nào về giờ nhắc |
+| 1 | Đi hết onboarding, ở màn Giờ làm chọn 08:30–17:30 | Không có câu hỏi nào về giờ nhắc |
 | 2 | Mở Cài đặt › Thông báo | Mọi dòng bật, giá trị mặc định |
 | 3 | Về Hôm nay, tạo một việc xếp hôm nay. Đồng hồ tới 17:20 | Toast Nhắc đầu ngày lúc 08:15, toast Nhắc cuối ngày lúc 17:15 |
 

@@ -2,6 +2,11 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-08 · Features và test case nhóm Onboarding (#76)
+
+- `features/onboarding.md`: 30 FR `FR-OB`, 9 dòng nghiệm thu, 24 điểm suy ra chờ duyệt ở #76 (10 điểm từ comment kết quả #22). Gồm Splash, năm màn, tạo hồ sơ khi bấm Xong hay Bỏ qua, đóng và thoát giữa chừng, file ngôn ngữ. `tests/onboarding.md`: 26 test case `TC-OB`.
+- Quét theo #22: `agent.md` FR-AG-01 dò thêm ở màn Agent của onboarding, FR-AG-10 trỏ câu gợi ý sau Xong sang FR-OB-21; `lich-google.md` FR-GC-06 hoãn phần của hồ sơ khi kết nối trong onboarding; `windows.md` FR-WIN-02, 09, 24 mở lại đúng màn onboarding đang làm; `bang-va-lich.md`, `thong-bao.md` (FR-TB-38) trỏ sang FR-OB; SRS mục 2.4 thêm lần dò ở onboarding. `tests/xuyen-nhom.md` TC-XN-01, 02, 16 theo năm màn và hồ sơ tạo khi xong; các "chờ #22" về timezone, trợ năng thành "chờ #74". `docs/CLAUDE.md` thêm hai file.
+
 ## 2026-12-08 · Flow onboarding (#22)
 
 - Onboarding năm màn: Splash, Giới thiệu (ba card tính năng), Giờ làm (thanh trượt, chọn sẵn 08:00–18:00), Lịch (kết nối Google, bỏ qua được), Agent (tự dò Claude Code, bỏ qua được); cửa sổ không có thanh trái và thanh bên. Ngày làm việc không hỏi, mặc định Thứ Hai–Thứ Sáu ([ADR-0029](docs/adr/0029-onboarding-nam-man-ho-so-tao-khi-xong.md)).

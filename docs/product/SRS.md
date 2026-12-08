@@ -157,7 +157,7 @@ Ba kiểu lưu theo CLD-02:
 | Ngăn nào của Lưu trữ đang thu gọn | của máy | Dùng chung cho màn Lưu trữ và tab Lưu trữ. Bộ lọc của Lưu trữ không lưu: mở lại app thì hết lọc (#13) |
 | Tự hiện widget, tiếng chuông | của máy | Cài đặt › Widget, mở từ nút cài đặt trên widget; cả hai mặc định bật. Chuông kêu khi Thực tế chạm Kế hoạch và khi hết giờ nghỉ (#17) |
 | Thư mục sao lưu | của máy | Đường dẫn chỉ đúng trên máy này |
-| Kết nối Claude Code | của máy | Không lưu gì của Claude Code, chỉ dò lại mỗi lần (khi mở app, khi mở Cài đặt › Agent, khi bấm "Kiểm tra lại") |
+| Kết nối Claude Code | của máy | Không lưu gì của Claude Code, chỉ dò lại mỗi lần (khi mở app, khi vào màn Agent của onboarding, khi mở Cài đặt › Agent, khi bấm "Kiểm tra lại") |
 | Model và effort gần nhất | của máy | Cuộc mới và lịch chạy mới lấy lựa chọn này (#18) |
 | Tắt mọi lịch chạy | của máy | Công tắc trong danh sách lịch chạy; tắt thì không lượt theo lịch nào chạy trên máy này (#18) |
 | Giao diện sáng / tối / theo hệ thống | của máy | Mỗi máy chọn riêng |

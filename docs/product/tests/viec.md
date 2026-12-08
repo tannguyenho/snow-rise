@@ -1,6 +1,6 @@
 # Test case nhóm Việc
 
-Cập nhật: 05/12/2026 · Trạng thái: bản nháp, chờ duyệt (#31; sửa theo #15, #46; sửa theo #16 (#51); sửa theo #17 (#58); sửa theo #20 (#68))
+Cập nhật: 08/12/2026 · Trạng thái: bản nháp, chờ duyệt (#31; sửa theo #15, #46; sửa theo #16 (#51); sửa theo #17 (#58); sửa theo #20 (#68); sửa theo #22 (#76))
 
 Test case cho [`features/viec.md`](../features/viec.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Test case không ghi đồng hồ thì dùng "Đồng hồ: T3 08/12/2026 09:00".
 
@@ -209,7 +209,7 @@ Priority, Kế hoạch, hạn chót và ngày dự định.
 | Cách chạy | Unit |
 | Tiền điều kiện | MAU-TRONG. Đồng hồ: T5 10/12/2026 10:00 Hà Nội |
 | Dữ liệu | Việc A hạn chót T6 11/12 không có giờ. Việc B hạn chót T6 11/12 17:00 Hà Nội. Cả hai chưa xong |
-| Ghi chú | Hạn chót chỉ có ngày quá hạn lúc 00:00 ngày lịch hôm sau theo timezone hiện tại (#16, ADR-0017; bỏ phần đổi mốc đầu ngày). Không kiểm đổi timezone ngược về sau khi đã quá hạn: timezone mới chỉ có hiệu lực từ ngày làm việc kế tiếp (SRS mục 2.4), và lúc ngày kết thúc khi đổi timezone chờ #22 |
+| Ghi chú | Hạn chót chỉ có ngày quá hạn lúc 00:00 ngày lịch hôm sau theo timezone hiện tại (#16, ADR-0017; bỏ phần đổi mốc đầu ngày). Không kiểm đổi timezone ngược về sau khi đã quá hạn: timezone mới chỉ có hiệu lực từ ngày làm việc kế tiếp (SRS mục 2.4), và lúc ngày kết thúc khi đổi timezone chờ #74 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|

@@ -2,6 +2,13 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-08 · Features và test case nhóm Onboarding (#76)
+
+- `features/onboarding.md`: 31 FR `FR-OB`, 9 dòng nghiệm thu, 25 điểm suy ra đã duyệt ở #76 (10 điểm từ comment kết quả #22), gồm Splash, năm màn, tạo hồ sơ khi bấm Xong hay Tiếp tục ở màn Kết nối agent, đóng và thoát giữa chừng, file ngôn ngữ. `tests/onboarding.md`: 26 test case `TC-OB`. Khi duyệt: bốn màn đổi tên theo mục đích (Giới thiệu, Chọn giờ làm việc, Kết nối lịch, Kết nối agent); không có nút "Bỏ qua", bước không bắt buộc đi tiếp bằng "Tiếp tục"; "Công việc" màu cam, "Cá nhân" xám; tip của Splash nằm trong một bảng ở DB; card màn Giới thiệu gray, hover thì đổi màu. Ghi chú cuối ADR-0029; PRD, SRS (thực thể Tip, CLD-05, CLD-13), glossary, `viec.md`, `tests/khuon.md` (MAU-TRONG), DESIGN-TOKEN theo đó.
+- Màn Chọn giờ làm việc thêm card "Thời gian lập kế hoạch mỗi ngày" (giờ chẵn 00:00–23:00, mặc định 07:00): giờ đó là giờ Nhắc đầu ngày ở ngày làm việc, không còn tính theo giờ làm (FR-OB-31). `thong-bao.md` FR-TB-08, 33, 38 và Cài đặt › Thông báo theo đó; test Nhắc đầu ngày ở `tests/thong-bao.md`, `tests/xuyen-nhom.md`, `tests/khuon.md` đổi sang 07:00; ghi chú cuối ADR-0028.
+- Rule chung ở `CLAUDE.md`: tên màn nói mục đích của màn.
+- Quét theo #22: `agent.md` FR-AG-01 dò thêm ở màn Agent của onboarding, FR-AG-10 trỏ câu gợi ý sau Xong sang FR-OB-21; `lich-google.md` FR-GC-06 hoãn phần của hồ sơ khi kết nối trong onboarding; `windows.md` FR-WIN-02, 09, 24 mở lại đúng màn onboarding đang làm; `bang-va-lich.md`, `thong-bao.md` (FR-TB-38) trỏ sang FR-OB; SRS mục 2.4 thêm lần dò ở onboarding. `tests/xuyen-nhom.md` TC-XN-01, 02, 16 theo năm màn và hồ sơ tạo khi xong; các "chờ #22" về timezone, trợ năng thành "chờ #74". `docs/CLAUDE.md` thêm hai file.
+
 ## 2026-12-08 · Flow màn Cài đặt (#74)
 
 - Cài đặt hiếm khi mở: icon ⚙ không chữ cuối thanh trái, luôn mở mục Chung; Thùng rác rời thanh trái, thành một mục của Cài đặt. Mười mục: Chung, Lịch, Channel, Thông báo, Agent, Windows, Tập trung (thay Widget), Dữ liệu (#23), Thùng rác, Cập nhật. Mọi thay đổi tự lưu.

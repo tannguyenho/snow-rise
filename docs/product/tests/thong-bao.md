@@ -1,6 +1,6 @@
 # Test case nhóm Thông báo
 
-Cập nhật: 05/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#72)
+Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#72), sửa theo #22 (#76)
 
 Test case cho [`features/thong-bao.md`](../features/thong-bao.md), theo khuôn [`khuon.md`](khuon.md). Môi trường và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Nguồn quyết định: #21, [ADR-0028](../../adr/0028-nhac-dau-ngay-cuoi-ngay-cuoi-tuan-tong-ket-bang-agent.md), WIN-06. Giới hạn thông báo Windows ở Trung tâm thông báo kiểm thêm ở TC-SRS-14 ([`chung.md`](chung.md)).
 
@@ -8,7 +8,7 @@ Bước nào kiểm một điểm suy ra của `thong-bao.md` mục 7 thì Ghi c
 
 **Cách chạy:** luật chọn giờ nhắc và chọn lời nhắc nào được báo là logic nghiệp vụ, kiểm bằng **Unit** với đồng hồ giả: kết quả "báo X lúc Y" nghĩa là bộ nhắc của app phát lời nhắc X lúc Y. Toast trong cửa sổ app kiểm bằng **Giao diện**. Thông báo Windows (hiện ở góc màn hình, âm thanh, Không làm phiền, Trung tâm thông báo, nút trên thông báo) cần Windows thật và bản đã cài (WIN-06), nên là **Thủ công**.
 
-**Mặc định riêng của file này** (khác khuôn mục 6): MAU-TRONG; onboarding đã xong; cửa sổ app đang hiện ở màn Hôm nay và có focus, nên lời nhắc hiện thành toast; không có timer chạy. Cài đặt › Thông báo theo mặc định: mọi loại bật; với giờ làm 09:00–18:00, Nhắc đầu ngày 08:45, Nhắc cuối ngày 17:45 ở Thứ Hai–Thứ Sáu; Nhắc cuối tuần Chủ Nhật 20:00; Việc tới giờ và Sự kiện Google trước 15 phút. Test Thủ công đặt giờ của Windows như Tiền điều kiện ghi. Test case ghi khác thì theo test case.
+**Mặc định riêng của file này** (khác khuôn mục 6): MAU-TRONG; onboarding đã xong; cửa sổ app đang hiện ở màn Hôm nay và có focus, nên lời nhắc hiện thành toast; không có timer chạy. Cài đặt › Thông báo theo mặc định: mọi loại bật; Nhắc đầu ngày 07:00 và, với giờ làm 09:00–18:00, Nhắc cuối ngày 17:45 ở Thứ Hai–Thứ Sáu; Nhắc cuối tuần Chủ Nhật 20:00; Việc tới giờ và Sự kiện Google trước 15 phút. Test Thủ công đặt giờ của Windows như Tiền điều kiện ghi. Test case ghi khác thì theo test case.
 
 **Google giả** theo TEST-05 ([`lich-google.md`](lich-google.md)): test ghi "Google giả có sự kiện …" là dựng sẵn sự kiện đó trên Google giả rồi chạy một lượt kéo.
 
@@ -80,7 +80,7 @@ Bước nào kiểm một điểm suy ra của `thong-bao.md` mục 7 thì Ghi c
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
-| Tiền điều kiện | Đồng hồ: T3 08/12/2026 08:30 |
+| Tiền điều kiện | Đồng hồ: T3 08/12/2026 06:30 |
 | Dữ liệu | Việc A "Gọi khách" timebox 09:00–10:00, đặt hôm trước. Google giả có sự kiện E "Họp nhóm" 09:00–10:00, đã kéo về |
 
 | # | Bước | Kết quả mong đợi |
@@ -98,12 +98,12 @@ Ghi chú: máy ngủ cho cùng kết quả, kiểm bằng giả lập ở TC-TB-
 | Dạng | Chính |
 | Ưu tiên | P2 |
 | Cách chạy | Thủ công |
-| Tiền điều kiện | MAU-TUAN. Claude Code thật đã cài và đăng nhập, tab Agent hiện. Giờ của Windows: T3 08/12/2026 08:40 |
+| Tiền điều kiện | MAU-TUAN. Claude Code thật đã cài và đăng nhập, tab Agent hiện. Giờ của Windows: T3 08/12/2026 06:55 |
 | Ghi chú | Thủ công vì cần Trung tâm thông báo. Nút Bắt đầu ở Trung tâm thông báo: TC-SRS-14 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Đóng cửa sổ xuống khay. Tới 08:45, không bấm thông báo Nhắc đầu ngày, để nó vào Trung tâm thông báo | Thông báo nằm trong Trung tâm thông báo |
+| 1 | Đóng cửa sổ xuống khay. Tới 07:00, không bấm thông báo Nhắc đầu ngày, để nó vào Trung tâm thông báo | Thông báo nằm trong Trung tâm thông báo |
 | 2 | Mở Trung tâm thông báo, bấm thân thông báo đó | Cửa sổ app không hiện, không có hộp thoại lỗi |
 | 3 | Đổi giờ Windows sang 17:40. Tới 17:45, để Nhắc cuối ngày vào Trung tâm thông báo rồi bấm thân nó | Cửa sổ app không hiện. Mở app: danh sách cuộc của tab Agent không có cuộc mới, không lượt nào chạy |
 | 4 | Mở app và để nó chạy thêm 10 phút | App không gỡ hai thông báo cũ khỏi Trung tâm thông báo |
@@ -122,7 +122,7 @@ Ghi chú: máy ngủ cho cùng kết quả, kiểm bằng giả lập ở TC-TB-
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Đổi timezone sang `Asia/Tokyo`. Đồng hồ tới T4 09/12 09:00 Tokyo | Nhắc đầu ngày báo lúc 08:45 Tokyo (06:45 Hà Nội) |
+| 1 | Đổi timezone sang `Asia/Tokyo`. Đồng hồ tới T4 09/12 09:00 Tokyo | Nhắc đầu ngày báo lúc 07:00 Tokyo (05:00 Hà Nội) |
 | 2 | Đồng hồ tới 17:00 Tokyo | Việc tới giờ của A báo lúc 15:45 Tokyo (13:45 Hà Nội), dòng 2 "16:00 – 16:30 · sau 15 phút" |
 
 ## 2. Nhắc đầu ngày
@@ -135,12 +135,12 @@ Ghi chú: máy ngủ cho cùng kết quả, kiểm bằng giả lập ở TC-TB-
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
-| Tiền điều kiện | Đồng hồ: T3 08/12/2026 08:40. Danh sách hôm nay trống. Cửa sổ ở màn Lịch, có popup Chi tiết việc của một việc ngày mai đang mở |
+| Tiền điều kiện | Đồng hồ: T3 08/12/2026 06:55. Danh sách hôm nay trống. Cửa sổ ở màn Lịch, có popup Chi tiết việc của một việc ngày mai đang mở |
 | Ghi chú | Bước 2: điểm 6, 9 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Đồng hồ tới 08:45 | Toast "Bạn đã sẵn sàng?" / "Bắt đầu ngày mới nào!", không có nút, dù danh sách hôm nay trống |
+| 1 | Đồng hồ tới 07:00 | Toast "Bạn đã sẵn sàng?" / "Bắt đầu ngày mới nào!", không có nút, dù danh sách hôm nay trống |
 | 2 | Bấm toast | Màn Hôm nay, ngày đang xem là hôm nay; popup đã đóng. Tab Agent không mở |
 | 3 | Đồng hồ tới 23:59 | Không có Nhắc đầu ngày lần hai |
 
@@ -152,15 +152,15 @@ Ghi chú: máy ngủ cho cùng kết quả, kiểm bằng giả lập ở TC-TB-
 | Dạng | Biên |
 | Ưu tiên | P1 |
 | Cách chạy | Unit |
-| Tiền điều kiện | Giờ làm mặc định 09:00–18:00; Thứ Tư có giờ làm riêng 07:00–16:00; Thứ Năm có giờ làm riêng 00:30–09:00. Đồng hồ chạy từ T2 07/12/2026 00:00 tới CN 13/12/2026 24:00 ở mỗi bước |
-| Ghi chú | Bước 3: điểm 12 |
+| Tiền điều kiện | Giờ làm mặc định 09:00–18:00; Thứ Tư có giờ làm riêng 05:00–14:00; Thứ Năm có giờ làm riêng 00:30–09:00. Đồng hồ chạy từ T2 07/12/2026 00:00 tới CN 13/12/2026 24:00 ở mỗi bước |
+| Ghi chú | Điểm 30 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Mức Trước 15 phút | Báo T2 08:45, T3 08:45, T4 06:45, T5 00:15, T6 08:45. T7, CN không báo |
-| 2 | Mức Lúc bắt đầu giờ làm | Báo T2 09:00, T4 07:00, T5 00:30 |
-| 3 | Mức Trước 1 giờ | Báo T2 08:00, T4 06:00; T5 báo lúc 00:00 của T5, không phải 23:30 T4 |
-| 4 | Mức Trước 15 phút, thêm Thứ Bảy vào lịch làm việc | Báo thêm T7 08:45 (giờ làm mặc định). CN không báo |
+| 1 | Giờ Nhắc đầu ngày 07:00 | Báo T2, T3, T4, T5, T6 lúc 07:00, kể cả T4 (giờ làm bắt đầu 05:00) và T5. T7, CN không báo |
+| 2 | Giờ 00:00 | Báo T2–T6 lúc 00:00 |
+| 3 | Giờ 23:00 | Báo T2–T6 lúc 23:00 |
+| 4 | Giờ 07:00, thêm Thứ Bảy vào lịch làm việc | Báo thêm T7 07:00. CN không báo |
 
 ## 3. Nhắc cuối ngày
 
@@ -172,13 +172,13 @@ Ghi chú: máy ngủ cho cùng kết quả, kiểm bằng giả lập ở TC-TB-
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Thủ công |
-| Tiền điều kiện | MAU-TUAN. Không có Claude Code (tab Agent ẩn). Google Calendar thật đã kết nối. Giờ của Windows: T3 08/12/2026 08:40. Trước mỗi bước: cửa sổ app ở màn Bảng, rồi đóng xuống khay; bấm thân thông báo khi nó còn trên màn hình |
+| Tiền điều kiện | MAU-TUAN. Không có Claude Code (tab Agent ẩn). Google Calendar thật đã kết nối. Giờ của Windows: T3 08/12/2026 06:55. Trước mỗi bước: cửa sổ app ở màn Bảng, rồi đóng xuống khay; bấm thân thông báo khi nó còn trên màn hình |
 | Dữ liệu | Việc A "Gọi khách" timebox 10:00–10:30, đặt từ hôm trước. Trên một lịch được chọn: sự kiện E "Họp nhóm" T3 08/12 11:00–12:00 |
 | Ghi chú | Thủ công vì cần thông báo Windows thật. Điểm 9, 17 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | 08:45, bấm Nhắc đầu ngày | Cửa sổ app hiện ở màn Hôm nay, lên trước, có focus |
+| 1 | 07:00, bấm Nhắc đầu ngày | Cửa sổ app hiện ở màn Hôm nay, lên trước, có focus |
 | 2 | 09:45, bấm thân thông báo của A (không bấm Bắt đầu) | Cửa sổ app ở màn Hôm nay, popup Chi tiết việc của A mở. Không có timer chạy |
 | 3 | 10:45, bấm thông báo của E | Cửa sổ app ở màn Hôm nay |
 | 4 | 17:45, bấm Nhắc cuối ngày | Cửa sổ app ở màn Hôm nay. Không có cuộc nào được tạo |
@@ -499,13 +499,13 @@ Ghi chú: máy ngủ cho cùng kết quả, kiểm bằng giả lập ở TC-TB-
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
-| Tiền điều kiện | Đồng hồ: T3 08/12/2026 08:30 |
+| Tiền điều kiện | Đồng hồ: T3 08/12/2026 06:30 |
 | Dữ liệu | Việc A "Viết báo cáo tuần" xếp hôm nay, Kế hoạch 2 giờ, chưa có timebox |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Bấm ▶ trên A | Timer chạy, màn Tập trung mở |
-| 2 | Đồng hồ tới 08:45 | Không có toast Nhắc đầu ngày |
+| 2 | Đồng hồ tới 07:00 | Không có toast Nhắc đầu ngày |
 | 3 | Đồng hồ tới 10:00, ⏸ | Toast "Bạn đã sẵn sàng?" / "Bắt đầu ngày mới nào!" hiện ngay lúc 10:00 |
 | 4 | Đồng hồ tới 17:30, ▶ A. Đồng hồ tới 17:45 | Không có toast Nhắc cuối ngày |
 | 5 | Đồng hồ tới 17:50, bấm Nghỉ | Không có toast (đang nghỉ vẫn tính là có timer chạy) |
@@ -525,9 +525,9 @@ Ghi chú: máy ngủ cho cùng kết quả, kiểm bằng giả lập ở TC-TB-
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Nhắc cuối tuần đặt Thứ Sáu 18:00. Timer chạy từ T6 11/12 17:30, dừng lúc T7 12/12 00:10 | Không báo Nhắc cuối ngày của 11/12, không báo Nhắc cuối tuần của tuần 07–13/12, kể cả lúc 00:10 |
-| 2 | Timer chạy từ T3 08/12 08:30, dừng lúc 18:30 | Lúc 18:30 báo hai lời nhắc riêng: Nhắc đầu ngày trước, rồi Nhắc cuối ngày |
-| 3 | Timer chạy từ T4 09/12 08:30; lúc 09:00 khoá màn hình | Timer tự dừng lúc 09:00; Nhắc đầu ngày báo lúc 09:00 |
-| 4 | Timer chạy từ T5 10/12 08:30; lúc 09:00 máy ngủ, 09:30 thức dậy | Không báo Nhắc đầu ngày lúc ngủ hay lúc thức dậy; hôm đó không còn Nhắc đầu ngày |
+| 2 | Timer chạy từ T3 08/12 06:30, dừng lúc 18:30 | Lúc 18:30 báo hai lời nhắc riêng: Nhắc đầu ngày trước, rồi Nhắc cuối ngày |
+| 3 | Timer chạy từ T4 09/12 06:30; lúc 07:30 khoá màn hình | Timer tự dừng lúc 07:30; Nhắc đầu ngày báo lúc 07:30 |
+| 4 | Timer chạy từ T5 10/12 06:30; lúc 07:30 máy ngủ, 08:00 thức dậy | Không báo Nhắc đầu ngày lúc ngủ hay lúc thức dậy; hôm đó không còn Nhắc đầu ngày |
 
 ## 9. Đặt và đổi giờ
 
@@ -545,7 +545,7 @@ Ghi chú: máy ngủ cho cùng kết quả, kiểm bằng giả lập ở TC-TB-
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Kéo A vào 09:00 ở tab Lịch. Đồng hồ tới 08:45 | Toast của A "09:00 – 09:30 · sau 15 phút" (cùng toast Nhắc đầu ngày) |
+| 1 | Kéo A vào 09:00 ở tab Lịch. Đồng hồ tới 08:45 | Toast của A "09:00 – 09:30 · sau 15 phút" |
 | 2 | Đồng hồ tới 08:50, kéo B vào 09:00. Đồng hồ tới 09:30 | Không có lời nhắc nào của B, kể cả lúc 09:00 |
 | 3 | Lúc 09:50, Google giả thêm E1 "Họp nhóm" 10:00–11:00 và E2 "Gặp đối tác" 11:00–12:00. Lúc 09:52 bấm "Đồng bộ ngay". Đồng hồ tới 11:00 | Không có lời nhắc của E1. Toast của E2 lúc 10:45 |
 
@@ -603,17 +603,17 @@ Ghi chú: máy ngủ cho cùng kết quả, kiểm bằng giả lập ở TC-TB-
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Tích hợp |
-| Tiền điều kiện | MAU-TUAN. Đồng hồ: T3 08/12/2026 08:40 |
+| Tiền điều kiện | MAU-TUAN. Đồng hồ: T3 08/12/2026 06:50 |
 | Ghi chú | Bước 3: điểm 2. Lần nhắc đã tới giờ không có trong file xuất: kiểm khi #23 viết flow xuất |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Đồng hồ tới 08:45 | Báo Nhắc đầu ngày |
-| 2 | Lúc 09:00 đặt giờ làm riêng của Thứ Ba thành 11:00–19:00. Đồng hồ tới 10:50 | Không báo Nhắc đầu ngày lúc 10:45 |
-| 3 | Thoát hẳn lúc 10:50, mở lại lúc 10:55. Đồng hồ tới 18:50 | Không báo Nhắc đầu ngày. Báo Nhắc cuối ngày lúc 18:45 |
+| 1 | Đồng hồ tới 07:00 | Báo Nhắc đầu ngày |
+| 2 | Lúc 07:10 đổi giờ Nhắc đầu ngày sang 10:00 và đặt giờ làm riêng của Thứ Ba thành 11:00–19:00. Đồng hồ tới 10:10 | Không báo Nhắc đầu ngày lúc 10:00 |
+| 3 | Thoát hẳn lúc 10:10, mở lại lúc 10:15. Đồng hồ tới 18:50 | Không báo Nhắc đầu ngày. Báo Nhắc cuối ngày lúc 18:45 |
 | 4 | Lúc 18:50 đổi mức Nhắc cuối ngày sang Lúc kết thúc giờ làm. Đồng hồ tới 19:30 | Không báo lần hai lúc 19:00 |
-| 5 | Lúc T4 09/12 08:30 đặt giờ làm riêng của Thứ Tư thành 08:00–17:00. Đồng hồ tới 12:00 | Không báo Nhắc đầu ngày của 09/12 (giờ nhắc mới 07:45 đã qua) |
-| 6 | Lúc T5 10/12 07:00 đặt giờ làm riêng của Thứ Năm thành 10:00–19:00. Đồng hồ tới 10:00 | Báo Nhắc đầu ngày lúc 09:45, một lần |
+| 5 | Lúc T4 09/12 08:30 đổi giờ Nhắc đầu ngày sang 08:00. Đồng hồ tới 12:00 | Không báo Nhắc đầu ngày của 09/12 (giờ nhắc mới 08:00 đã qua) |
+| 6 | Lúc T5 10/12 07:00 đổi giờ Nhắc đầu ngày sang 09:00. Đồng hồ tới 10:00 | Báo Nhắc đầu ngày lúc 09:00, một lần |
 
 #### TC-TB-32 · Nhắc cuối tuần tối đa một lần mỗi tuần
 
@@ -646,7 +646,7 @@ Ghi chú: máy ngủ cho cùng kết quả, kiểm bằng giả lập ở TC-TB-
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Mở Cài đặt › Thông báo | Sáu dòng theo thứ tự Nhắc đầu ngày, Nhắc cuối ngày, Nhắc cuối tuần, đường kẻ, Việc tới giờ, Sự kiện Google, Agent. Không có tiêu đề nhóm, không có chữ giải thích, không có "Tắt tất cả". Mọi công tắc bật. Dòng Sự kiện Google có mặt |
-| 2 | Mở ô chọn của Nhắc đầu ngày, rồi của Nhắc cuối ngày | Nhắc đầu ngày: Lúc bắt đầu giờ làm, Trước 15 phút, Trước 30 phút, Trước 1 giờ. Nhắc cuối ngày: Lúc kết thúc giờ làm và ba mức đó. Cả hai đang chọn Trước 15 phút |
+| 2 | Mở dropdown của Nhắc đầu ngày, rồi ô chọn của Nhắc cuối ngày | Nhắc đầu ngày: 24 giá trị từ 00:00 tới 23:00, bước 1 giờ; đang chọn 07:00. Nhắc cuối ngày: Lúc kết thúc giờ làm, Trước 15 phút, Trước 30 phút, Trước 1 giờ; đang chọn Trước 15 phút |
 | 3 | Mở dropdown thứ và ô giờ của Nhắc cuối tuần | Thứ: Thứ Sáu, Thứ Bảy, Chủ Nhật; đang chọn Chủ Nhật. Ô giờ có 96 giá trị từ 00:00 tới 23:45, bước 15 phút; đang chọn 20:00 |
 | 4 | Mở ô chọn của Việc tới giờ, rồi của Sự kiện Google | Mỗi ô: Đúng giờ, Trước 5 phút, Trước 10 phút, Trước 15 phút, Trước 30 phút, Trước 1 giờ; đang chọn Trước 15 phút |
 | 5 | Xem dòng Agent | Chỉ có công tắc, không có ô chọn |
@@ -660,20 +660,20 @@ Ghi chú: máy ngủ cho cùng kết quả, kiểm bằng giả lập ở TC-TB-
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
-| Tiền điều kiện | Agent giả, đã kết nối, có cuộc C1, C2. Đồng hồ: T3 08/12/2026 08:30 |
+| Tiền điều kiện | Agent giả, đã kết nối, có cuộc C1, C2. Đồng hồ: T3 08/12/2026 06:30 |
 | Dữ liệu | Việc A xếp hôm nay, không có timebox. Timebox đặt từ hôm trước: B 10:00–10:30, C 11:00–11:30. Lượt của agent giả: chỉ chữ |
 | Ghi chú | Điểm 24 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Bấm ▶ trên A. Đồng hồ tới 08:50, tắt Nhắc đầu ngày ở Cài đặt › Thông báo | Ô chọn của dòng mờ, vẫn hiện Trước 15 phút |
-| 2 | Đồng hồ tới 09:00, ⏸ | Không có toast Nhắc đầu ngày |
-| 3 | Bật lại Nhắc đầu ngày lúc 09:05. Đồng hồ tới 09:10 | Không có toast Nhắc đầu ngày |
+| 1 | Bấm ▶ trên A. Đồng hồ tới 07:10, tắt Nhắc đầu ngày ở Cài đặt › Thông báo | Dropdown của dòng mờ, vẫn hiện 07:00 |
+| 2 | Đồng hồ tới 07:20, ⏸ | Không có toast Nhắc đầu ngày |
+| 3 | Bật lại Nhắc đầu ngày lúc 07:25. Đồng hồ tới 07:30 | Không có toast Nhắc đầu ngày |
 | 4 | Đổi Việc tới giờ sang Trước 30 phút rồi tắt. Đồng hồ tới 09:35 | Ô mờ, vẫn hiện Trước 30 phút. Không có lời nhắc của B lúc 09:30 |
 | 5 | Bật lại Việc tới giờ lúc 09:40. Đồng hồ tới 10:35 | Không có lời nhắc của B. Toast của C lúc 10:30 "11:00 – 11:30 · sau 30 phút" |
 | 6 | Tắt dòng Agent. Ở C1 gửi tin, mở C2, chờ lượt xong | Không có toast của agent |
 
-#### TC-TB-35 · Onboarding không hỏi giờ nhắc
+#### TC-TB-35 · Giờ Nhắc đầu ngày chọn ở onboarding
 
 | | |
 |---|---|
@@ -682,13 +682,13 @@ Ghi chú: máy ngủ cho cùng kết quả, kiểm bằng giả lập ở TC-TB-
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | Hồ sơ chưa có, chưa onboarding. Đồng hồ: T3 08/12/2026 07:00 |
-| Ghi chú | Nội dung onboarding chờ #76 |
+| Ghi chú | Màn Chọn giờ làm việc theo FR-OB-11, 31: chọn sẵn 08:00–18:00 và 07:00. Không nhắc khi chưa có hồ sơ: TC-OB-20 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Đi hết onboarding, ở màn chọn giờ làm chọn 08:30–17:30 | Không có câu hỏi nào về giờ nhắc |
-| 2 | Mở Cài đặt › Thông báo | Mọi dòng bật, giá trị mặc định |
-| 3 | Về Hôm nay, tạo một việc xếp hôm nay. Đồng hồ tới 17:20 | Toast Nhắc đầu ngày lúc 08:15, toast Nhắc cuối ngày lúc 17:15 |
+| 1 | Đi hết onboarding, ở màn Chọn giờ làm việc chọn 08:30–17:30 và giờ lập kế hoạch 09:00 | Không có câu hỏi nào khác về giờ nhắc |
+| 2 | Mở Cài đặt › Thông báo | Mọi dòng bật. Nhắc đầu ngày 09:00; các dòng khác giá trị mặc định |
+| 3 | Về Hôm nay, tạo một việc xếp hôm nay. Đồng hồ tới 17:20 | Toast Nhắc đầu ngày lúc 09:00, toast Nhắc cuối ngày lúc 17:15 |
 
 ## Truy vết
 

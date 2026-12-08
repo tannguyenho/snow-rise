@@ -1,6 +1,6 @@
 # Test case nhóm Bảng và Lịch
 
-Cập nhật: 05/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#51), sửa theo #17 (#58)
+Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#51), sửa theo #17 (#58), sửa theo #22 (#76)
 
 Test case cho [`features/bang-va-lich.md`](../features/bang-va-lich.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Hai mặc định của khuôn hay dùng ở đây:
 
@@ -47,8 +47,8 @@ Bước nào kiểm một điểm suy ra của `bang-va-lich.md` mục 7 thì Gh
 | Dạng | Chính |
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
-| Tiền điều kiện | Hồ sơ mới, đang ở màn chọn giờ làm của onboarding |
-| Ghi chú | Vị trí của màn trong onboarding và giá trị chọn sẵn do #22 chốt (điểm 35) |
+| Tiền điều kiện | Chưa có hồ sơ, đang ở màn Chọn giờ làm việc của onboarding |
+| Ghi chú | Màn Chọn giờ làm việc đứng sau màn Giới thiệu, chọn sẵn 08:00–18:00 (#22, FR-OB-11, điểm 35); thanh trượt kiểm ở TC-OB-08, 09 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|

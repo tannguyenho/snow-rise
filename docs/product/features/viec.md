@@ -1,6 +1,6 @@
 # Nhóm Việc
 
-Cập nhật: 05/12/2026 · Trạng thái: bản nháp, chờ duyệt (#31; sửa theo #15, #46; sửa theo #16 (#51); sửa theo #17 (#58); sửa theo #20 (#68))
+Cập nhật: 08/12/2026 · Trạng thái: bản nháp, chờ duyệt (#31; sửa theo #15, #46; sửa theo #16 (#51); sửa theo #17 (#58); sửa theo #20 (#68); sửa theo #22 (#76))
 
 Flow, checklist nghiệm thu và FR của nhóm Việc. Nguồn là kết quả grilling ở #12 cùng comment đính chính sau review, vòng đời việc ở #7, flow màn Hôm nay ở #15 ([ADR-0015](../../adr/0015-viec-do-va-viec-toi-han-hien-ke-trong-danh-sach-hom-nay.md), [ADR-0016](../../adr/0016-moi-channel-mot-mau-rieng-bo-loai-channel.md)), flow Chế độ tập trung ở #17 ([`tap-trung.md`](tap-trung.md); [ADR-0021](../../adr/0021-subtask-co-ke-hoach-va-timer.md), [ADR-0022](../../adr/0022-timer-tu-dung-khi-roi-may-ban-ghi-khong-qua-0h.md)), và flow Bảng, Lịch ở #16 ([`bang-va-lich.md`](bang-va-lich.md); [ADR-0017](../../adr/0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md), [ADR-0018](../../adr/0018-timebox-tam-la-hang-suy-ra-khong-luu.md), [ADR-0019](../../adr/0019-ngay-da-qua-nhan-tha-de-log-viec-thanh-hoan-thanh.md)). Mô hình dữ liệu và ràng buộc chung nằm ở [`SRS.md`](../SRS.md); mâu thuẫn thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md). Test case: [`tests/viec.md`](../tests/viec.md).
 
@@ -331,7 +331,7 @@ Quản lý channel ở mục Channel trong Cài đặt; mục "Quản lý channe
 - Tên duy nhất (không phân biệt hoa thường), 1–40 ký tự.
 - Channel không có loại (bỏ việc làm / việc đời sống).
 - **Màu:** mỗi channel có một màu, chọn từ bảng 12 màu cố định; xám là một trong 12 màu. Không có ô chọn màu tự do. Hai channel được trùng màu nếu người dùng tự chọn.
-  - Channel mới nhận màu đầu tiên trong bảng chưa channel nào dùng, theo thứ tự bảng; xám đứng đầu, nên channel "Công việc" tạo sẵn là xám. Hết màu thì quay vòng từ đầu bảng.
+  - Channel mới nhận màu đầu tiên trong bảng chưa channel nào dùng, theo thứ tự bảng; xám đứng đầu. Hai channel tạo sẵn có màu riêng: "Công việc" cam, "Cá nhân" xám ([`onboarding.md`](onboarding.md) FR-OB-23). Hết màu thì quay vòng từ đầu bảng.
   - Màu hiện ở: dấu `#` trước tên channel (chữ tên vẫn xám); chấm màu ở dropdown channel và bộ lọc channel; block và badge timebox trên lịch; vạch màu ở card và popup mục tiêu (màu channel của mục tiêu). Dòng việc không có vạch màu.
   - Đổi màu thì mọi chỗ đổi theo, kể cả việc cũ; Ctrl+Z hoàn tác được. Sự kiện ghi lên Google không mang màu. Màu là dữ liệu của hồ sơ, có trong file xuất.
 - **Xoá:** dialog xác nhận. Channel còn việc ở bất kỳ trạng thái nào (kể cả thùng rác, đã xoá chưa purge, mẫu series) hoặc còn mục tiêu thì người dùng phải chọn channel nhận; mọi việc, series và mục tiêu chuyển sang (#14). Không xoá được channel cuối cùng.
@@ -741,7 +741,7 @@ Những điểm #12 chưa nói thẳng, được suy ra khi viết FR. Đã duy�
 
 **Suy ra khi sửa theo #15, đã duyệt ở #15:**
 
-- Màu mặc định của channel mới là màu đầu tiên chưa channel nào dùng, theo thứ tự bảng; xám đứng đầu nên "Công việc" là xám; hết màu thì quay vòng; người dùng tự chọn thì được trùng (FR-VIEC-74).
+- Màu mặc định của channel mới là màu đầu tiên chưa channel nào dùng, theo thứ tự bảng; xám đứng đầu nên "Công việc" là xám (thay ở #76: "Công việc" cam, "Cá nhân" xám, FR-OB-23); hết màu thì quay vòng; người dùng tự chọn thì được trùng (FR-VIEC-74).
 - Bấm ▶, phím F hay nút Bắt đầu trên một việc của ngày khác hôm nay thì việc được xếp vào hôm nay, như việc hiện ké (FR-VIEC-72).
 - Việc được xếp ngầm giữ nguyên vị trí đang đứng, trừ khi kéo (FR-HN-15).
 

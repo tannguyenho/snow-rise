@@ -1,6 +1,6 @@
 # Test case nhóm Agent
 
-Cập nhật: 05/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#62); thêm TC-AG-54 theo #20 (#68); sửa TC-AG-07, 08, 52 theo #21 (#72)
+Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#62); thêm TC-AG-54 theo #20 (#68); sửa TC-AG-07, 08, 52 theo #21 (#72); sửa theo #22 (#76)
 
 Test case cho [`features/agent.md`](../features/agent.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Nguồn quyết định: #18, [ADR-0023](../../adr/0023-bo-ba-nhip-o-1-0-agent-la-khung-tro-chuyen.md), [ADR-0024](../../adr/0024-moi-truong-agent-chi-mcp-snow-rise.md), [ADR-0025](../../adr/0025-agent-ghi-thang-hoan-tac-bang-khoi-da-thay-doi.md), [ADR-0026](../../adr/0026-lich-chay-va-ghi-nho-cua-agent.md).
 
@@ -44,7 +44,7 @@ Bước nào kiểm một điểm suy ra của `agent.md` mục 7 thì Ghi chú 
 |---|---|---|
 | 1 | Mở app | Không màn nào có tab Agent |
 | 2 | Thêm một việc, dời nó sang mai, xong nó, kéo một việc từ Lưu trữ vào Hôm nay | Mọi thao tác chạy như bình thường, không có lỗi hay chỗ trống thay cho tab Agent |
-| 3 | Mở mục Agent trong Cài đặt | Với (c): mục báo cần cập nhật Claude Code. Với (a), (b): báo chưa cài, chưa đăng nhập (câu chữ do #22, #25) |
+| 3 | Mở mục Agent trong Cài đặt | Với (c): mục báo cần cập nhật Claude Code. Với (a), (b): báo chưa cài, chưa đăng nhập (câu chữ do #74, #25) |
 | 4 | Đổi agent giả sang trạng thái đạt, bấm "Kiểm tra lại" | Tab Agent hiện ở thanh bên ngay, không cần mở lại app |
 
 #### TC-AG-03 · Tab đã hiện không ẩn giữa chừng

@@ -1,6 +1,6 @@
 # Test xuyên nhóm
 
-Cập nhật: 05/12/2026 · Trạng thái: bản nháp, chờ duyệt (#10), sửa theo #15, #46, #16 (#51), #17 (#58), #18 (#62), #20 (#68), #21 (#72)
+Cập nhật: 08/12/2026 · Trạng thái: bản nháp, chờ duyệt (#10), sửa theo #15, #46, #16 (#51), #17 (#58), #18 (#62), #20 (#68), #21 (#72), #22 (#76)
 
 Các kịch bản ở đây đi qua nhiều nhóm tính năng cùng lúc, để bắt lỗi ở chỗ các nhóm nối vào nhau mà test của từng nhóm không thấy. Viết theo [khuôn test case](khuon.md). Quy tắc nền: vòng đời việc (#7), thời gian và tuần (SRS mục 2.3), ràng buộc sẵn sàng cloud (SRS mục 3).
 
@@ -18,7 +18,7 @@ Từ lúc cài tới lúc có việc đầu tiên, có và không có Claude Cod
 
 | | |
 |---|---|
-| Truy về | UPD-01, UPD-02, CLD-05, WIN-02, WIN-04, FR-VIEC-01, FR-VIEC-03, FR-HN-11, FR-HN-12, FR-BL-02, FR-WIN-01, FR-WIN-03, FR-WIN-04, FR-WIN-09, FR-WIN-33. FR: chờ #76 |
+| Truy về | UPD-01, UPD-02, CLD-05, WIN-02, WIN-04, FR-VIEC-01, FR-VIEC-03, FR-HN-11, FR-HN-12, FR-BL-02, FR-WIN-01, FR-WIN-03, FR-WIN-04, FR-WIN-09, FR-WIN-33, FR-OB-01, FR-OB-08, FR-OB-13, FR-OB-22, FR-OB-23 |
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Thủ công |
@@ -27,21 +27,21 @@ Từ lúc cài tới lúc có việc đầu tiên, có và không có Claude Cod
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Chạy installer | Cài xong mà không hỏi quyền admin. Nếu SmartScreen cảnh báo, chọn vẫn chạy thì cài tiếp được. Bước cuối có ô "Chạy Snow Rise" đang được chọn |
-| 2 | Bấm Xong ở installer | App chạy, cửa sổ app phóng to ở onboarding (nội dung chờ #76). Tạo đúng một hồ sơ |
-| 3 | Đi hết onboarding: ở màn chọn giờ làm, chọn 08:30–17:30; bỏ qua bước giới thiệu agent | Vào màn Hôm nay. Tab Agent không hiện ở thanh bên |
+| 2 | Bấm Xong ở installer | App chạy, cửa sổ app phóng to ở Splash, rồi màn Giới thiệu của onboarding. Chưa có hồ sơ nào ([ADR-0029](../../adr/0029-onboarding-nam-man-ho-so-tao-khi-xong.md)) |
+| 3 | Đi hết onboarding: ở màn Chọn giờ làm việc chọn 08:30–17:30; ở màn Kết nối lịch bấm Tiếp tục; ở màn Kết nối agent (báo chưa cài Claude Code) bấm Tiếp tục | Tạo đúng một hồ sơ; vào màn Hôm nay. Tab Agent không hiện ở thanh bên |
 | 4 | Mở Cài đặt | Timezone theo Windows, lịch làm việc Thứ Hai–Thứ Sáu, giờ làm mặc định 08:30–17:30 và không thứ nào có giờ làm riêng, không có cài đặt mốc đầu ngày, tự khởi động đang bật. Có hai channel "Công việc" và "Cá nhân" |
 | 5 | Tạo một việc cho hôm nay | Việc hiện trong danh sách hôm nay, ngày dự định là hôm nay |
 | 6 | Đóng cửa sổ bằng × | Cửa sổ ẩn, không có nút trên taskbar, không có toast hay thông báo nào; icon vẫn ở khay, tiến trình vẫn chạy |
 | 7 | Khởi động lại Windows, đăng nhập | App tự chạy ở khay, không tự mở cửa sổ |
 | 8 | Mở app từ khay | Mở lại màn Hôm nay, việc ở bước 5 vẫn còn. Onboarding không chạy lại |
 
-Ghi chú: Thủ công vì cần installer, khay và khởi động lại Windows. Bước 2 theo FR-WIN-03; bước 7 theo WIN-04 và FR-WIN-01 (tự chạy thì chỉ có icon khay, #20); bước 8 theo FR-WIN-09.
+Ghi chú: Thủ công vì cần installer, khay và khởi động lại Windows. Bước 2 theo FR-WIN-03, FR-OB-01, 08; bước 3 theo FR-OB-22, 23 (hồ sơ chỉ tạo khi xong onboarding, thay "tạo hồ sơ ngay khi app chạy" ghi trước đây); bước 7 theo WIN-04 và FR-WIN-01 (tự chạy thì chỉ có icon khay, #20); bước 8 theo FR-WIN-09.
 
 #### TC-XN-02 · Mở app lần đầu khi đã có Claude Code
 
 | | |
 |---|---|
-| Truy về | [ADR-0002](../../adr/0002-nhip-chay-bang-agent-claude-code-cua-nguoi-dung.md), FR-AG-01, FR-AG-02, FR-AG-04. FR: chờ #76 |
+| Truy về | [ADR-0002](../../adr/0002-nhip-chay-bang-agent-claude-code-cua-nguoi-dung.md), FR-AG-01, FR-AG-02, FR-AG-04, FR-OB-18, FR-OB-19, FR-OB-21 |
 | Dạng | Chính |
 | Ưu tiên | P2 |
 | Cách chạy | Thủ công |
@@ -49,8 +49,8 @@ Ghi chú: Thủ công vì cần installer, khay và khởi động lại Windows
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Cài và mở app, tới bước giới thiệu agent | App dò thấy Claude Code đã cài và đã đăng nhập |
-| 2 | Kết nối ở bước đó, đi hết onboarding | Vào Hôm nay, tab Agent hiện ở thanh bên |
+| 1 | Cài và mở app, đi tới màn Kết nối agent của onboarding | App tự dò; màn báo đã tìm thấy Claude Code, có nút Xong. Không có nút kết nối |
+| 2 | Bấm Xong | Vào Hôm nay; thanh bên mở ở tab Agent, một cuộc mới có câu gợi ý chưa gửi. Chưa có lượt nào chạy |
 | 3 | So sánh thư mục cấu hình Claude Code với bản đã chép | Không có file nào bị thêm hay sửa |
 
 ## 2. Trọn một ngày
@@ -65,7 +65,7 @@ Một ngày làm việc từ lúc nhờ agent lập kế hoạch buổi sáng, q
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
-| Tiền điều kiện | MAU-TRONG, thêm dữ liệu bên dưới. Agent giả, đã kết nối. Đồng hồ: T3 08/12/2026 07:30 |
+| Tiền điều kiện | MAU-TRONG, thêm dữ liệu bên dưới. Agent giả, đã kết nối. Đồng hồ: T3 08/12/2026 06:50 |
 | Dữ liệu | Việc dở "Viết báo cáo tuần" (ngày dự định T2 07/12, 2 giờ). Ba việc trong Drift: "Đặt lịch khám răng", "Đọc tài liệu Tauri" (Kế hoạch 1 giờ), "Mua quà sinh nhật". Series hằng ngày "Đọc sách 30 phút". Lượt 1 của agent giả: tạo hai việc "Gọi điện cho mẹ", "Tìm hiểu bảo hiểm" vào Drift, không chọn ngăn; dời "Viết báo cáo tuần" và "Đọc tài liệu Tauri" vào 08/12; dời "Đặt lịch khám răng" sang T5 10/12. Lượt 2: dời "Viết báo cáo tuần" sang T4 09/12, đặt timebox 09/12 14:00–16:00; không đụng instance |
 
 | # | Bước | Kết quả mong đợi |
@@ -74,7 +74,7 @@ Một ngày làm việc từ lúc nhờ agent lập kế hoạch buổi sáng, q
 | 2 | Ở tab Agent nhắn "Lập kế hoạch hôm nay, thêm: gọi điện cho mẹ, tìm hiểu bảo hiểm". Lượt 1 chạy xong | Không có thẻ duyệt. Hai việc mới ở cuối Nháp. "Viết báo cáo tuần" và "Đọc tài liệu Tauri" có ngày dự định 08/12; "Đặt lịch khám răng" có ngày dự định 10/12; "Mua quà sinh nhật" vẫn ở Drift. Không còn việc nào hiện ké. Mỗi thay đổi có dòng nhật ký, tác nhân agent |
 | 3 | Xem khối Đã thay đổi | Năm dòng: hai việc mới, ba việc đổi ngày |
 | 4 | Kéo "Đọc tài liệu Tauri" vào 09:00 trên tab Lịch | Timebox đã đặt 09:00–10:00, hiện ở màn Lịch và tab Lịch của thanh bên, nền đặc. Dòng việc hiện giờ 09:00–10:00 |
-| 5 | Đồng hồ tới 09:00. Bấm ▶ trên "Đọc tài liệu Tauri" | Lúc 08:45 có hai toast riêng: Nhắc đầu ngày, và Việc tới giờ "Đọc tài liệu Tauri" / "09:00 – 10:00 · sau 15 phút"; không bấm. Timer chạy từ 09:00. Chỉ có một timer chạy. Màn Tập trung mở trong cửa sổ app với việc đó. Timebox giữ 09:00–10:00 |
+| 5 | Đồng hồ tới 09:00. Bấm ▶ trên "Đọc tài liệu Tauri" | Lúc 07:00 có toast Nhắc đầu ngày, lúc 08:45 có toast Việc tới giờ "Đọc tài liệu Tauri" / "09:00 – 10:00 · sau 15 phút"; không bấm cái nào. Timer chạy từ 09:00. Chỉ có một timer chạy. Màn Tập trung mở trong cửa sổ app với việc đó. Timebox giữ 09:00–10:00 |
 | 6 | Đồng hồ tới 09:25. Chuyển sang một app khác | Widget nổi tự hiện: tiêu đề "Đọc tài liệu Tauri", `0:25:00 / 1:00`, ⏸ |
 | 7 | Hover ⏸ của widget, bấm Xong | Việc Hoàn thành. Có một bản ghi thời gian 09:00–09:25 thuộc ngày 08/12. Không còn timer nào chạy. Timebox cắt còn 09:00–09:25; Kế hoạch vẫn 1 giờ. Widget vẫn hiện, sang việc chưa xong kế tiếp của danh sách hôm nay, ở trạng thái dừng với ▶ |
 | 8 | Đồng hồ tới 18:00. Nhắn agent "Dời việc chưa xong hôm nay". Lượt 2 chạy xong | Lúc 17:45 có toast Nhắc cuối ngày; không bấm. "Viết báo cáo tuần" có ngày dự định 09/12 và một timebox đã đặt 14:00–16:00 ngày 09/12. Instance "Đọc sách 30 phút" vẫn ở ngày 08/12. Khối của lượt 2 có một dòng |
@@ -105,7 +105,7 @@ Ghi chú: agent ghi thẳng, không có thẻ duyệt ([ADR-0025](../../adr/0025
 | 6 | Đồng hồ tới 18:00. Tự dời "Viết báo cáo tuần" sang 09/12, để nguyên instance | Ngày dự định 09/12 |
 | 7 | Đồng hồ tới T4 09/12/2026 00:00 | Như bước 11 của TC-XN-03 |
 
-Ghi chú: kiểm rằng app dùng đủ khi không có agent (ADR-0002). Nhắc đầu ngày và Nhắc cuối ngày vẫn có khi không có agent, vì chúng là thông báo của app; bản 1.0 vẫn bỏ nhịp; bấm Nhắc cuối ngày thì về Hôm nay ([ADR-0028](../../adr/0028-nhac-dau-ngay-cuoi-ngay-cuoi-tuan-tong-ket-bang-agent.md), FR-TB-17). Bước 4 có hai toast lúc 08:45 như bước 5 của TC-XN-03.
+Ghi chú: kiểm rằng app dùng đủ khi không có agent (ADR-0002). Nhắc đầu ngày và Nhắc cuối ngày vẫn có khi không có agent, vì chúng là thông báo của app; bản 1.0 vẫn bỏ nhịp; bấm Nhắc cuối ngày thì về Hôm nay ([ADR-0028](../../adr/0028-nhac-dau-ngay-cuoi-ngay-cuoi-tuan-tong-ket-bang-agent.md), FR-TB-17). Bước 4 có toast Nhắc đầu ngày lúc 07:00 và toast Việc tới giờ lúc 08:45 như bước 5 của TC-XN-03.
 
 #### TC-XN-05 · Trọn một ngày với Claude Code thật
 
@@ -182,7 +182,7 @@ Mọi dữ liệu tự sinh và quy tắc theo ngày phải đúng khi app khôn
 | 4 | Xem series C | Hôm nay có đúng một instance C. Mỗi ngày gốc có nhiều nhất một instance. Instance 08–16/12 đã được sinh trước lúc thoát (sinh trước 14 ngày) nên nằm lại ở ngày của chúng như lần bỏ lỡ, không hiện trong danh sách hôm nay. Instance có tới hết 31/12; không ngày nào đã qua được sinh bù |
 | 5 | Xem thùng rác | E đã bị xoá hẳn (quá 30 ngày) |
 | 6 | Thoát hẳn, mở lại app | Không có gì đổi so với bước 1–5: không dòng nhật ký nào mới, không instance nào mới |
-| 7 | Theo dõi thông báo trong 1 phút đầu | Không có lời nhắc nào: Nhắc đầu ngày của 17/12 (08:45) đã qua lúc mở app, và các ngày 08/12–16/12 không được nhắc bù (FR-TB-05) |
+| 7 | Theo dõi thông báo trong 1 phút đầu | Không có lời nhắc nào: Nhắc đầu ngày của 17/12 (07:00) đã qua lúc mở app, và các ngày 08/12–16/12 không được nhắc bù (FR-TB-05) |
 
 Ghi chú: đo thêm thời gian từ lúc mở app tới khi dùng được Hôm nay ở bước 1 với MAU-5NAM; phải đạt PERF-02.
 
@@ -251,7 +251,7 @@ Ngày làm việc đứng yên, thời điểm tuyệt đối đổi giờ hiể
 | 3 | Xem A | Ngày dự định vẫn 09/12. Hạn chót hiện 19:00 ngày 09/12. Timebox hiện 16:00–17:00 ngày 09/12 |
 | 4 | Xem bản ghi thời gian | Vẫn thuộc ngày 08/12, hiện 11:00–11:30 |
 | 5 | Đồng hồ tới T4 09/12 08:00 Tokyo | Hôm nay là 09/12. Instance S ngày 09/12 đã sinh trước khi đổi timezone nên timebox giữ 07:00 Hà Nội, hiện 09:00 Tokyo. Instance S ngày gốc 23/12, sinh sau khi đổi, có timebox 07:00 Tokyo |
-| 6 | Đồng hồ tới 08:45 Tokyo | Hai toast riêng lúc 08:45 Tokyo: Nhắc đầu ngày (giờ làm 09:00–18:00 tính theo giờ Tokyo), và Việc tới giờ của instance S ngày 09/12 (timebox bắt đầu 09:00 Tokyo) |
+| 6 | Đồng hồ tới 08:45 Tokyo | Toast Việc tới giờ của instance S ngày 09/12 lúc 08:45 Tokyo (timebox bắt đầu 09:00 Tokyo). Nhắc đầu ngày đã báo lúc 07:00 Tokyo, trong bước 5 (giờ nhắc tính theo giờ Tokyo) |
 | 7 | Mở ☰ › Lịch chạy ở tab Agent | Lần chạy kế tiếp của L là T5 10/12 07:30 giờ Tokyo |
 | 8 | Đổi timezone về `Asia/Ho_Chi_Minh` | Mỗi ngày gốc của S vẫn chỉ có một instance |
 
@@ -339,7 +339,7 @@ Sao lưu, khôi phục, cập nhật app và tắt đột ngột. Khôi phục �
 
 | | |
 |---|---|
-| Truy về | UPD-03, UPD-04, CLD-12 |
+| Truy về | UPD-03, UPD-04, CLD-12, FR-OB-01 |
 | Dạng | Chính |
 | Ưu tiên | P2 |
 | Cách chạy | Thủ công |
@@ -349,7 +349,7 @@ Sao lưu, khôi phục, cập nhật app và tắt đột ngột. Khôi phục �
 |---|---|---|
 | 1 | Cài bản mới đè lên bản cũ | Migration tự chạy. Dữ liệu còn nguyên. Có một bản sao của file DB trước migration |
 | 2 | Gỡ app | Thư mục dữ liệu vẫn còn |
-| 3 | Cài lại | Dữ liệu hiện lại. Onboarding chạy lại hay không: chờ #76 |
+| 3 | Cài lại | Dữ liệu hiện lại. Đã có hồ sơ nên không chạy onboarding: Splash xong vào thẳng Hôm nay |
 
 #### TC-XN-17 · Tắt đột ngột khi timer đang chạy
 

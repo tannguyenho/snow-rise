@@ -1,6 +1,6 @@
 # Test case nhóm Windows
 
-Cập nhật: 05/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#68)
+Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#68), sửa theo #22 (#76)
 
 Test case cho [`features/windows.md`](../features/windows.md) và cho WIN-01 đến WIN-12 của [SRS mục 4](../SRS.md#4-yêu-cầu-riêng-cho-windows), theo khuôn [`khuon.md`](khuon.md). Môi trường và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Nguồn quyết định: #20, [ADR-0014](../../adr/0014-mot-popup-them-viec-toi-gian-cho-moi-diem-vao.md), [ADR-0022](../../adr/0022-timer-tu-dung-khi-roi-may-ban-ghi-khong-qua-0h.md).
 
@@ -344,7 +344,7 @@ Phần lớn test ở đây là **Thủ công**: khay, focus giữa các app, ph
 | Ưu tiên | P2 |
 | Cách chạy | Thủ công |
 | Tiền điều kiện | Vừa cài mới, cửa sổ app đang ở bước giữa của onboarding |
-| Ghi chú | Thủ công vì cần phím toàn cục và khay. Bước onboarding hiện ra do #22 chốt |
+| Ghi chú | Thủ công vì cần phím toàn cục và khay. Cửa sổ hiện ở đúng màn onboarding đang làm (FR-OB-26); TC-OB-21 kiểm thêm phần lựa chọn còn nguyên |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|

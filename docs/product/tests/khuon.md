@@ -1,6 +1,6 @@
 # Khuôn test case
 
-Cập nhật: 05/12/2026 · Trạng thái: bản nháp, chờ duyệt (#10), sửa theo #15, #16 (#51), #18 (#62), #20 (#68), #21 (#72)
+Cập nhật: 08/12/2026 · Trạng thái: bản nháp, chờ duyệt (#10), sửa theo #15, #16 (#51), #18 (#62), #20 (#68), #21 (#72), #22 (#76)
 
 File này quy định cách viết test case cho Snow Rise 1.0. Mọi file trong `tests/` theo khuôn này. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md), mã yêu cầu theo [SRS mục 1.2](../SRS.md#12-quy-ước-mã).
 
@@ -83,7 +83,7 @@ Test case không ghi gì thì hiểu theo bảng này.
 | Giao diện | Sáng, thu phóng 100% |
 | Claude Code | Chưa kết nối; tab Agent ẩn |
 | Google Calendar | Chưa kết nối |
-| Nhắc | Theo mặc định của Cài đặt › Thông báo ([`thong-bao.md`](../features/thong-bao.md) FR-TB-32 đến 36): mọi loại bật; với giờ làm mặc định, Nhắc đầu ngày 08:45 và Nhắc cuối ngày 17:45 ở Thứ Hai–Thứ Sáu; Nhắc cuối tuần Chủ Nhật 20:00; Việc tới giờ và Sự kiện Google trước 15 phút. Cửa sổ app có focus thì lời nhắc là toast trong app |
+| Nhắc | Theo mặc định của Cài đặt › Thông báo ([`thong-bao.md`](../features/thong-bao.md) FR-TB-32 đến 36): mọi loại bật; Nhắc đầu ngày 07:00 và, với giờ làm mặc định, Nhắc cuối ngày 17:45 ở Thứ Hai–Thứ Sáu; Nhắc cuối tuần Chủ Nhật 20:00; Việc tới giờ và Sự kiện Google trước 15 phút. Cửa sổ app có focus thì lời nhắc là toast trong app |
 
 **Cách ghi ngày giờ:** thứ viết tắt + ngày `vi-VN` + giờ 24h, ví dụ "T3 08/12/2026 09:00". Giờ không ghi timezone thì hiểu theo timezone hiện tại của hồ sơ. Khi test đổi timezone, ghi rõ cả hai, ví dụ "17:00 Hà Nội (19:00 Tokyo)".
 
@@ -143,7 +143,7 @@ Bộ dữ liệu mẫu là một file xuất JSON (CLD-13), nạp bằng chính 
 
 | Tên | Nội dung | Dùng cho |
 |---|---|---|
-| **MAU-TRONG** | Hồ sơ vừa xong onboarding: hai channel "Công việc" (xám, màu đầu bảng) và "Cá nhân" (màu thứ hai của bảng), chưa có việc | Test bắt đầu từ trạng thái sạch |
+| **MAU-TRONG** | Hồ sơ vừa xong onboarding: hai channel "Công việc" (cam) và "Cá nhân" (xám) theo FR-OB-23, chưa có việc | Test bắt đầu từ trạng thái sạch |
 | **MAU-TUAN** | Một tuần dùng bình thường trong tuần tham chiếu: 3–4 channel, mỗi channel một màu khác nhau trong bảng 12 màu; 2 mục tiêu (một Đang thực hiện, một Hoàn thành); việc ở đủ bốn trạng thái; việc dở; việc có hạn chót; một series hằng ngày và một series hằng tuần; timebox; bản ghi thời gian; việc trong thùng rác | Phần lớn test case |
 | **MAU-5NAM** | Khoảng 20.000 việc trải trên 5 năm, kèm series, bản ghi thời gian và nhật ký tương ứng; trong đó 1.000 việc ở Drift, rải đủ sáu ngăn | PERF-06, PERF-08 |
 

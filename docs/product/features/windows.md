@@ -1,6 +1,6 @@
 # Nhóm Windows
 
-Cập nhật: 05/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#68)
+Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#68), sửa theo #22 (#76)
 
 Flow, checklist nghiệm thu và FR của phần app chạm vào Windows: mở app, đóng xuống khay, thoát hẳn, icon khay, khung cửa sổ app, cửa sổ Thêm việc nhanh, phím tắt toàn cục, Cài đặt › Windows, tự khởi động và hành vi cửa sổ của widget nổi. Nguồn là comment kết quả grilling ở #20 (không có ADR mới), cùng [ADR-0014](../../adr/0014-mot-popup-them-viec-toi-gian-cho-moi-diem-vao.md) (một popup Thêm việc cho mọi điểm vào, kể cả cửa sổ Thêm việc nhanh) và [ADR-0022](../../adr/0022-timer-tu-dung-khi-roi-may-ban-ghi-khong-qua-0h.md) (timer tự dừng khi thoát app). Yêu cầu WIN-01 đến WIN-12 nằm ở [SRS mục 4](../SRS.md#4-yêu-cầu-riêng-cho-windows); cài đặt ở SRS mục 2.4; chỉ tiêu PERF-01, PERF-04, PERF-05, A11Y-04 ở SRS mục 5. Mâu thuẫn với SRS thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md): Thêm việc nhanh, Chạy nền, Thoát hẳn, Widget nổi. Test case: [`tests/windows.md`](../tests/windows.md).
 
@@ -14,12 +14,12 @@ Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ c
 
 | Thuộc nhóm này | Thuộc nhóm khác |
 |---|---|
-| Mở app: Windows tự chạy, mở bằng tay, mở lần hai, ô "Chạy Snow Rise" của installer | Nội dung và các bước của onboarding: #22. Installer NSIS, cài theo user, cài đè: UPD-01, UPD-03 |
+| Mở app: Windows tự chạy, mở bằng tay, mở lần hai, ô "Chạy Snow Rise" của installer | Splash, nội dung và các bước của onboarding, đóng hay thoát giữa chừng: [`onboarding.md`](onboarding.md) FR-OB-01 đến 08, 26, 27. Installer NSIS, cài theo user, cài đè: UPD-01, UPD-03 |
 | Đóng (×, Alt+F4) là chạy nền; thu nhỏ; thoát hẳn và những gì mất khi thoát | Timer tự dừng khi thoát: [`tap-trung.md`](tap-trung.md) FR-TT-18. Lượt agent bị ngắt khi thoát: [`agent.md`](agent.md) FR-AG-54. Lượt theo lịch đang chờ bị bỏ: FR-AG-50 |
 | Icon khay, tooltip, bấm trái, menu chuột phải | Toast và thông báo Windows: [`thong-bao.md`](thong-bao.md) FR-TB-02 đến 06 |
 | Khung cửa sổ app: lần đầu phóng to, nhớ vị trí, kích thước nhỏ nhất, ba nút – □ × tự vẽ, vùng kéo ở header | Bố cục từng màn, thanh trái, thanh bên: [`hom-nay.md`](hom-nay.md), [`bang-va-lich.md`](bang-va-lich.md), [`tap-trung.md`](tap-trung.md), PRD mục 5.1 |
 | Cửa sổ Thêm việc nhanh như một cửa sổ Windows: vị trí, lớp, focus, bấm ra ngoài, giữ nội dung | Popup Thêm việc bên trong (chip, ngày mặc định Drift, Enter, Esc, "Quản lý channel"): [`viec.md`](viec.md) mục 3.1, 3.2, FR-VIEC-07 |
-| Phím tắt toàn cục; Cài đặt › Windows (ba dòng); tự khởi động | Bố cục các mục khác của Cài đặt: #22 |
+| Phím tắt toàn cục; Cài đặt › Windows (ba dòng); tự khởi động | Bố cục các mục khác của Cài đặt: #74 |
 | Hành vi cửa sổ của widget nổi: nền, kích thước, vị trí, kéo, nhớ vị trí, lớp, focus | Khi nào widget hiện, ẩn; nội dung, nút, Cài đặt › Widget: [`tap-trung.md`](tap-trung.md) mục 3.13, 3.14, FR-TT-27 đến 30 |
 | | Hiệu ứng Mica: bỏ khỏi 1.0, sang sau 1.0 (WIN-07, #20). Không có FR, không có công tắc |
 
@@ -289,7 +289,7 @@ Mọi FR ở đây là **Bắt buộc**, trừ FR-WIN-32 là **Nên có**.
 **FR-WIN-01** Windows khởi động và tự chạy app thì app chỉ có icon ở khay; không mở cửa sổ app, widget hay cửa sổ Thêm việc nhanh (WIN-04, #20).
 Truy về: NT-WIN-01
 
-**FR-WIN-02** Mở app bằng tay (menu Start, shortcut, mở lần hai khi app đang chạy) thì cửa sổ app hiện lên trước và nhận focus, ở màn Hôm nay, kể cả khi cửa sổ đang ẩn ở khay, đang thu nhỏ (khôi phục về kích thước trước đó) hay đang hiện ở màn khác. Về Hôm nay như bấm mục Hôm nay ở thanh trái: chuỗi popup đang mở đóng, nội dung đang viết trong popup Thêm việc của cửa sổ app mất, timer vẫn chạy. App đang chạy thì không mở tiến trình mới. Chưa xong onboarding thì cửa sổ ở onboarding (WIN-01, PRD mục 5.4, #20).
+**FR-WIN-02** Mở app bằng tay (menu Start, shortcut, mở lần hai khi app đang chạy) thì cửa sổ app hiện lên trước và nhận focus, ở màn Hôm nay, kể cả khi cửa sổ đang ẩn ở khay, đang thu nhỏ (khôi phục về kích thước trước đó) hay đang hiện ở màn khác. Về Hôm nay như bấm mục Hôm nay ở thanh trái: chuỗi popup đang mở đóng, nội dung đang viết trong popup Thêm việc của cửa sổ app mất, timer vẫn chạy. App đang chạy thì không mở tiến trình mới. Chưa xong onboarding thì cửa sổ ở đúng màn onboarding đang làm (FR-OB-26) (WIN-01, PRD mục 5.4, #20).
 Truy về: NT-WIN-01
 
 **FR-WIN-03** Bước cuối của installer có ô "Chạy Snow Rise", được chọn sẵn. Bấm Xong khi ô được chọn thì app chạy như mở bằng tay: hồ sơ chưa có thì cửa sổ app vào onboarding; cài đè lên bản đã có hồ sơ thì vào Hôm nay. Bỏ chọn ô thì installer đóng, app không chạy (UPD-01, #20).
@@ -314,7 +314,7 @@ Truy về: NT-WIN-02
 **FR-WIN-08** App đang chạy thì luôn có icon ở khay, tooltip "Snow Rise". Icon không đổi theo timer hay trạng thái nào khác (WIN-03, #20).
 Truy về: NT-WIN-03
 
-**FR-WIN-09** Bấm trái icon khay một lần: cửa sổ app đang ẩn thì hiện ở màn Hôm nay; đang thu nhỏ thì khôi phục; rồi đưa lên trước và nhận focus. Cửa sổ đang hiện thì chỉ đưa lên trước, giữ màn đang xem, không ẩn. Bấm đúp cho cùng kết quả. Chưa xong onboarding thì cửa sổ ở onboarding (WIN-03, PRD mục 5.4, #20).
+**FR-WIN-09** Bấm trái icon khay một lần: cửa sổ app đang ẩn thì hiện ở màn Hôm nay; đang thu nhỏ thì khôi phục; rồi đưa lên trước và nhận focus. Cửa sổ đang hiện thì chỉ đưa lên trước, giữ màn đang xem, không ẩn. Bấm đúp cho cùng kết quả. Chưa xong onboarding thì cửa sổ ở đúng màn onboarding đang làm (FR-OB-26) (WIN-03, PRD mục 5.4, #20).
 Truy về: NT-WIN-03
 
 **FR-WIN-10** Bấm phải icon khay mở menu `Mở Snow Rise` · `Thêm việc nhanh` · đường kẻ · `Thoát`, theo đúng thứ tự đó. `Mở Snow Rise` như bấm trái (FR-WIN-09); `Thêm việc nhanh` như phím Thêm việc nhanh (FR-WIN-16); `Thoát` thoát hẳn (FR-WIN-06) (WIN-03, #20).
@@ -363,7 +363,7 @@ Truy về: NT-WIN-05
 **FR-WIN-23** Cửa sổ Thêm việc nhanh và cửa sổ widget chỉ được tạo lần đầu cần tới. Đã tạo thì đóng hay ẩn chỉ ẩn cửa sổ, giữ renderer cho lần sau (WIN-09, TC-SRS-17, #20).
 Truy về: NT-WIN-05, NT-WIN-08
 
-**FR-WIN-24** Chưa xong onboarding thì phím Thêm việc nhanh, phím bật/dừng timer và mục khay `Thêm việc nhanh` mở cửa sổ app ở onboarding; không mở cửa sổ Thêm việc nhanh, không bật timer (PRD mục 6.4, #20).
+**FR-WIN-24** Chưa xong onboarding thì phím Thêm việc nhanh, phím bật/dừng timer và mục khay `Thêm việc nhanh` mở cửa sổ app ở đúng màn onboarding đang làm (FR-OB-26); không mở cửa sổ Thêm việc nhanh, không bật timer (PRD mục 6.4, #20).
 Truy về: NT-WIN-05
 
 ### Phím tắt toàn cục và Cài đặt › Windows

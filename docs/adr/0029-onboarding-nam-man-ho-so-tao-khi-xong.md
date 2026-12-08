@@ -1,0 +1,31 @@
+# Onboarding gồm năm màn: splash, giới thiệu, giờ làm, lịch, agent; hồ sơ chỉ tạo khi xong
+
+Onboarding chạy ở lần mở app đầu tiên trên máy, trong cửa sổ app không có thanh điều hướng trái và thanh bên phải. Có năm màn theo thứ tự:
+
+1. **Splash:** logo bông tuyết chạy lặp, chữ "Snow Rise", một tip ngẫu nhiên.
+2. **Giới thiệu:** "Snow Rise xin chào!" kèm ba card tính năng: thói quen lập kế hoạch mỗi ngày, tập trung mục tiêu và đánh giá hiệu quả, agent đồng hành.
+3. **Giờ làm:** một thanh trượt hai đầu, chọn sẵn 08:00–18:00. Khoảng này thành giờ làm mặc định.
+4. **Lịch:** kết nối Google Calendar, bỏ qua được.
+5. **Agent:** app tự dò Claude Code, bỏ qua được.
+
+Ngày làm việc không hỏi, mặc định Thứ Hai–Thứ Sáu, sửa ở Cài đặt. Hồ sơ, hai channel "Công việc" và "Cá nhân" cùng cài đặt của hồ sơ chỉ được tạo khi người dùng bấm Xong hoặc Bỏ qua ở màn Agent.
+
+Người dùng muốn onboarding giúp người mới hiểu nhanh app làm gì, và có sẵn những kết nối chính, chứ không chỉ lấy đủ dữ liệu để app chạy đúng.
+
+## Các phương án đã cân nhắc
+
+- **Chỉ hai bước, Giờ làm và Agent, theo luật "chỉ hỏi thứ mặc định dễ sai mà sai thì không ai thấy":** bị loại. Luật này lấy đủ dữ liệu, nhưng không giới thiệu app; người mới vào Hôm nay trống mà không biết app khác gì app khác. Luật bị bỏ cùng phương án này.
+- **Hỏi ngày làm việc ở màn Giờ làm (hàng 7 nút T2…CN):** bị loại để onboarding gọn; ngày làm việc sửa ở Cài đặt › Lịch (#74).
+- **Để Google ra ngoài onboarding, chỉ kết nối ở Cài đặt › Lịch hay menu `Hiện lịch`:** bị loại. Lịch Google là một kết nối chính, đặt sẵn ở onboarding thì ngày đầu đã thấy lịch họp cạnh việc.
+- **Tạo hồ sơ ngay khi app chạy lần đầu (như TC-XN-01 ghi trước đây):** bị loại. Người dùng thoát giữa chừng thì lần mở sau bỏ qua onboarding, và không bao giờ được hỏi giờ làm.
+- **Splash chỉ ở lần mở đầu, cố định khoảng 3 giây để kịp đọc tip:** bị loại. Splash hiện ở mọi lần khởi động có mở cửa sổ và chỉ kéo dài đúng lúc app tải, để không làm chậm PERF-02.
+
+## Hệ quả
+
+- Đóng cửa sổ giữa onboarding thì chỉ ẩn xuống khay; mở lại vẫn ở đúng màn, còn nguyên lựa chọn. Thoát hẳn giữa chừng thì lần sau làm lại từ màn Giới thiệu; kết nối Google đã làm (cài đặt của máy) vẫn còn. Gỡ rồi cài lại mà dữ liệu cũ còn thì vào thẳng Hôm nay.
+- Kết nối Google có thể xong trước khi có hồ sơ. Phần thuộc hồ sơ (lịch Snow Rise, lựa chọn lịch) chỉ được ghi khi hồ sơ được tạo.
+- Màn Agent không có nút "Kết nối", vì app không lưu kết nối nào với Claude Code. Bấm Xong khi dò đạt thì Hôm nay mở tab Agent ở một cuộc mới, có sẵn câu gợi ý "Lập kế hoạch hôm nay cùng mình"; chỉ khi người dùng bấm thì câu mới được gửi (PRIV-02).
+- Splash có ở mọi lần mở cửa sổ khi khởi động, không riêng onboarding; tự chạy cùng Windows thì không có cửa sổ nên không có splash.
+- Chữ của onboarding nằm trong file ngôn ngữ. Câu chữ hiện có là bản tạm; câu chữ cuối chốt trên design.
+
+Chốt 08/12/2026 (nguồn: issue #22, vòng 2–4; prototype ở nhánh `prototype/onboarding`).

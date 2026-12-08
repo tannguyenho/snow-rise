@@ -2,6 +2,13 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-08 · Flow onboarding (#22)
+
+- Onboarding năm màn: Splash, Giới thiệu (ba card tính năng), Giờ làm (thanh trượt, chọn sẵn 08:00–18:00), Lịch (kết nối Google, bỏ qua được), Agent (tự dò Claude Code, bỏ qua được); cửa sổ không có thanh trái và thanh bên. Ngày làm việc không hỏi, mặc định Thứ Hai–Thứ Sáu ([ADR-0029](docs/adr/0029-onboarding-nam-man-ho-so-tao-khi-xong.md)).
+- Hồ sơ, hai channel và cài đặt của hồ sơ chỉ tạo khi xong onboarding; đóng giữa chừng giữ đúng màn, thoát hẳn thì làm lại; cài lại khi dữ liệu còn thì vào thẳng Hôm nay. Xong khi dò đạt thì tab Agent mở ở cuộc mới có câu gợi ý chưa gửi.
+- Splash ở mọi lần khởi động có mở cửa sổ. Chữ nằm trong file ngôn ngữ `vi`/`en` cùng bộ khoá; câu chữ onboarding là bản tạm, chốt trên design.
+- Phần Cài đặt tách sang #74. PRD nhóm 11, điểm vào, danh mục màn hình (thêm Splash); SRS mã nhóm OB và CD, mục 2.4, CLD-05. Glossary: thêm **Onboarding**, **Splash**. Prototype ở nhánh `prototype/onboarding`.
+
 ## 2026-12-05 · Features và test case nhóm Thông báo (#72)
 
 - `features/thong-bao.md`: 38 FR `FR-TB`, 9 dòng nghiệm thu, mục Prototype kỹ thuật (hạn hết của thông báo), 29 điểm suy ra, đã duyệt theo đề xuất ở #72 (điểm 14: model, effort của cuộc tổng kết là lựa chọn gần nhất), gồm 1 điểm khác câu nguồn đã quyết: đường agent hay đường lui theo tab Agent đang hiện hay ẩn (FR-TB-17). `tests/thong-bao.md`: 35 test case `TC-TB`.

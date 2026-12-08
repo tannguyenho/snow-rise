@@ -1,6 +1,6 @@
 # Snow Rise 1.0: SRS
 
-Cập nhật: 05/12/2026 · Trạng thái: bản nháp, chờ duyệt (#9)
+Cập nhật: 08/12/2026 · Trạng thái: bản nháp, chờ duyệt (#9)
 
 Tài liệu này ghi các yêu cầu chung cho cả app: quy ước, mô hình dữ liệu khái niệm, ràng buộc sẵn sàng cloud, yêu cầu riêng cho Windows và yêu cầu phi chức năng. Vấn đề, tính năng và màn hình nằm ở [`PRD.md`](PRD.md). Flow, checklist nghiệm thu và FR của từng nhóm nằm ở `features/<nhóm>.md`. Thuật ngữ theo [`context/GLOSSARY.md`](../../context/GLOSSARY.md).
 
@@ -32,8 +32,11 @@ Mâu thuẫn giữa một file nhóm và SRS thì SRS thắng, cho tới khi SRS
 | Drift | DRIFT | Google Calendar | GC |
 | Mục tiêu | MT | Windows | WIN |
 | Hôm nay | HN | Thông báo | TB |
-| Bảng và Lịch | BL | Cài đặt và onboarding | CD |
-| Chế độ tập trung | TT | Dữ liệu | DL |
+| Bảng và Lịch | BL | Onboarding | OB |
+| Chế độ tập trung | TT | Cài đặt | CD |
+| Dữ liệu | DL | | |
+
+Nhóm 11 của PRD (Cài đặt và onboarding) chia hai file: `features/onboarding.md` mã OB (#22) và `features/cai-dat.md` mã CD (#74).
 
 **Trong `features/<nhóm>.md`:**
 
@@ -143,7 +146,7 @@ Ba kiểu lưu theo CLD-02:
 | Cài đặt | Loại | Ghi chú |
 |---|---|---|
 | Timezone | của hồ sơ | Theo Windows, tự cập nhật; hiệu lực từ ngày làm việc kế tiếp |
-| Lịch làm việc | của hồ sơ | Ngày làm việc trong tuần và giờ làm (bắt đầu – kết thúc) từng ngày; mặc định Thứ Hai–Thứ Sáu. Onboarding hỏi một khoảng giờ làm áp cho mọi ngày (#16, #22) |
+| Lịch làm việc | của hồ sơ | Ngày làm việc trong tuần và giờ làm (bắt đầu – kết thúc) từng ngày; mặc định Thứ Hai–Thứ Sáu. Onboarding hỏi một khoảng giờ làm áp cho mọi ngày, chọn sẵn 08:00–18:00, không hỏi ngày làm việc (#16, #22). Được tạo cùng hồ sơ khi xong onboarding ([ADR-0029](../adr/0029-onboarding-nam-man-ho-so-tao-khi-xong.md)) |
 | Giờ làm mặc định | của hồ sơ | Khoảng giờ nhập ở onboarding, chỉnh trong Cài đặt; dùng cho ngày chưa có giờ làm riêng, kể cả ngày ngoài lịch làm việc (#16). Không còn mốc đầu ngày (ADR-0017) |
 | Giờ và bật/tắt từng loại nhắc | của hồ sơ | Cài đặt › Thông báo, mỗi loại một công tắc, mặc định bật (#21, [ADR-0028](../adr/0028-nhac-dau-ngay-cuoi-ngay-cuoi-tuan-tong-ket-bang-agent.md)). Nhắc đầu ngày: lúc bắt đầu giờ làm, trước 15 phút, 30 phút hay 1 giờ, mặc định trước 15 phút. Nhắc cuối ngày: tương tự với giờ kết thúc, mặc định trước 15 phút. Nhắc cuối tuần: Thứ Sáu, Thứ Bảy hay Chủ Nhật và một giờ (bước 15 phút), mặc định Chủ Nhật 20:00. Việc tới giờ và Sự kiện Google: đúng giờ, trước 5, 10, 15, 30 phút hay 1 giờ, mặc định trước 15 phút. Agent: chỉ công tắc. Tắt thì giữ giá trị đã chọn |
 | Phím tắt toàn cục | của máy | Phím mở cửa sổ Thêm việc nhanh, mặc định Ctrl+Alt+N (#12); phím bật/dừng timer (*Nên có*), mặc định Ctrl+Alt+Space. Đổi ở Cài đặt › Windows, hai phím không trùng nhau (#20) |
@@ -186,7 +189,7 @@ Nguồn: [ADR-0001](../adr/0001-ban-1-0-local-kien-truc-san-sang-cloud.md), kế
 - **CLD-02 Thời gian.** Lưu theo ba kiểu ở mục 2.3. Timezone lưu theo tên IANA. Mọi bản ghi có `created_at` và `updated_at`.
 - **CLD-03 Timezone của Hồ sơ.** Là cài đặt của hồ sơ, đi theo Windows và tự cập nhật khi Windows đổi; có hiệu lực từ ngày làm việc kế tiếp.
 - **CLD-04 Xoá.** Xoá là gắn `deleted_at`, kể cả bản ghi không hiện ở thùng rác: subtask bị xoá, lần lặp bị bỏ khi series đổi quy tắc hoặc dừng lặp, việc bị hoàn tác lúc vừa tạo (#12). Xoá hẳn (purge) chỉ do bước dọn dẹp chạy 30 ngày sau `deleted_at`, chung một thời hạn cho mọi bản ghi (#7, #12). Chỉ việc hiện ở thùng rác.
-- **CLD-05 Hồ sơ.** Mỗi máy có đúng một Hồ sơ mang UUID. Bản ghi nghiệp vụ không có `owner_id`: cả file dữ liệu thuộc về Hồ sơ. Khi có tài khoản, lần đăng nhập đầu gắn Hồ sơ với tài khoản và tải toàn bộ dữ liệu lên.
+- **CLD-05 Hồ sơ.** Mỗi máy có đúng một Hồ sơ mang UUID. Hồ sơ được tạo khi người dùng xong onboarding (bấm Xong hoặc Bỏ qua ở màn Agent), không phải lúc app chạy lần đầu; dữ liệu đã có hồ sơ (cài đè, cài lại sau khi gỡ, UPD-04) thì không chạy onboarding ([ADR-0029](../adr/0029-onboarding-nam-man-ho-so-tao-khi-xong.md), #22). Bản ghi nghiệp vụ không có `owner_id`: cả file dữ liệu thuộc về Hồ sơ. Khi có tài khoản, lần đăng nhập đầu gắn Hồ sơ với tài khoản và tải toàn bộ dữ liệu lên.
 - **CLD-06 Ranh giới lưu trữ.** Chỉ một tầng repository trong `src-tauri/src/services/` được đụng tới SQLite. Frontend chỉ gọi command. Logic nghiệp vụ (ngày làm việc, trôi vào Drift, sinh instance…) viết bằng Rust thuần, không phụ thuộc chuyện dữ liệu ở local hay trên cloud. Bộ đồng bộ sau này chỉ cắm vào tầng lưu trữ.
 - **CLD-07 Một tiến trình ghi.** Chỉ tiến trình chính được ghi DB. Widget, khay, cửa sổ Thêm việc nhanh và MCP local đều đi qua tiến trình này (`single-instance`). Tầng repository tự đặt `created_at` / `updated_at` / `deleted_at` theo đồng hồ máy; `updated_at` tính theo cả bản ghi.
 - **CLD-08 Hai loại cài đặt.** Cài đặt của hồ sơ lưu trong DB như dữ liệu nghiệp vụ, sau này được đồng bộ. Cài đặt của máy lưu riêng, không bao giờ đồng bộ (mục 2.4).

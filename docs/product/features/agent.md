@@ -607,7 +607,7 @@ Comment kết quả #20 chốt: thoát hẳn khi agent đang chạy lượt thì
 51. **Lượt theo lịch bị ngắt** thì lần chạy gần nhất của lịch ghi Lỗi, như lượt thất bại (FR-AG-51) (FR-AG-54).
 52. **Không báo lượt bị ngắt**: lúc thoát thì app không còn chạy để báo; mở lại app thì dòng lỗi trong cuộc là đủ. Khác lượt theo lịch thất bại khi app đang chạy, vốn có thông báo (FR-AG-52) (FR-AG-54).
 
-### Từ #74 (chờ duyệt ở #79)
+### Từ #74 (đã duyệt ở #79)
 
 Ghi chú 08/12/2026 ở ADR-0002 chốt: tab Agent luôn hiện; chưa đạt thì tab hiện khối hướng dẫn kết nối kèm "Kiểm tra lại", mở tab thì dò lại. Các điểm dưới đây nguồn không nói tới; cũng ghi ở [`cai-dat.md`](cai-dat.md) mục 7, điểm 21 đến 23.
 

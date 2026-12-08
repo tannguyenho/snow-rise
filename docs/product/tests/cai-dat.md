@@ -1,6 +1,6 @@
 # Test case nhóm Cài đặt
 
-Cập nhật: 08/12/2026 · Trạng thái: bản nháp, chờ duyệt điểm suy ra (#79)
+Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#79)
 
 Test case cho [`features/cai-dat.md`](../features/cai-dat.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Nguồn quyết định: #74, [ADR-0030](../../adr/0030-tu-cap-nhat-tu-github-releases.md) (cập nhật trong app), [ADR-0031](../../adr/0031-doi-timezone-hom-nay-khong-di-lui.md) (đổi timezone). Nội dung mục Channel, Thông báo, Windows kiểm ở [`viec.md`](viec.md), [`thong-bao.md`](thong-bao.md), [`windows.md`](windows.md); phần kết nối Google của mục Lịch ở [`lich-google.md`](lich-google.md); tab Agent ở [`agent.md`](agent.md). Đổi timezone còn có TC-XN-11 đến 13, cập nhật và gỡ app có TC-XN-16 ([`xuyen-nhom.md`](xuyen-nhom.md)).
 

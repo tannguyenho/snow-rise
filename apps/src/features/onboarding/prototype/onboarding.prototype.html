@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype onboarding Snow Rise</title>
+<meta name="claude:search" content="Prototype bấm thử luồng onboarding của một app lập kế hoạch ngày trên Windows: splash, màn giới thiệu ba tính năng, chọn giờ làm bằng thanh trượt hai đầu, kết nối lịch Google và dò agent. Có thanh điều khiển ở đáy để nhảy màn, giả lập kết quả kết nối và xem state. Dạng mock-up cửa sổ app, nền sáng hoặc tối.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* PROTOTYPE, dùng xong bỏ (issue #22). Không phải code production.
+   VOICE: điềm tĩnh, nhiều khoảng trắng, ít màu (DESIGN-GUIDELINE).
+   IDEA: cửa sổ app Windows ở lần mở đầu, chưa có thanh điều hướng trái và thanh bên phải.
+   PICTURE: bông tuyết sáu mũi tên hướng vào tâm; thanh trượt giờ làm.
+   COLOUR/TYPE: token Gray + brand cam #ea580c; Inter 400/600.
+   LAYOUT: một cột giữa cửa sổ; thanh prototype tối ở đáy, tách khỏi thiết kế. */
+:root{color-scheme:light dark;
+ --l1:light-dark(#fcfcfc,#111);--l2:light-dark(#f9f9f9,#191919);--l3:light-dark(#f0f0f0,#222);--l4:light-dark(#e8e8e8,#2a2a2a);
+ --hover:light-dark(#f0f0f0,#222);--press:light-dark(#e8e8e8,#2a2a2a);
+ --ink:light-dark(#202020,#eee);--ink2:light-dark(#646464,#b4b4b4);--dis:light-dark(#bbb,#606060);
+ --bd:light-dark(#d9d9d9,#3a3a3a);--bds:light-dark(#8d8d8d,#6e6e6e);--sel:light-dark(#202020,#eee);--inv:light-dark(#fcfcfc,#111);
+ --brand:#ea580c;--brandh:#d6510f;--brandp:light-dark(#cc4a00,#ff9a74);--onbrand:light-dark(#fcfcfc,#111);
+ --ok:light-dark(#218358,#3dd68c);--err:light-dark(#ce2c31,#ff9592);--errbg:light-dark(#feebec,#3b1219)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:light-dark(#e0e0e0,#000);color:var(--ink);font:14px/20px Inter,system-ui,sans-serif;height:100vh;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+.win{position:absolute;inset:16px 16px 76px;background:var(--l2);border:1px solid var(--bd);border-radius:8px;display:flex;flex-direction:column;overflow:hidden}
+.tb{height:32px;display:flex;justify-content:flex-end;background:var(--l1);flex:none}
+.tb button{width:46px;border:0;background:none;color:var(--ink2)}.tb button:hover{background:var(--hover)}.tb .x:hover{background:#c42b1c;color:#fff}
+.stage{flex:1;position:relative;overflow:auto;display:grid;place-items:center;padding:32px 24px 64px}
+.scr{width:100%;max-width:760px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;animation:in .2s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+h1{font-size:32px;line-height:40px;font-weight:600;margin:0;text-wrap:balance}
+.lead{font-size:16px;line-height:24px;color:var(--ink2);margin:0 0 20px;max-width:520px}
+.btn{height:40px;padding:0 18px;border-radius:8px;border:1px solid transparent;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.brand{background:var(--brand);color:var(--onbrand)}.brand:hover{background:var(--brandh)}.brand:active{background:var(--brandp)}
+.brand:disabled{background:var(--l3);color:var(--dis);cursor:default}
+.ghost{background:none}.ghost:hover{background:var(--hover)}.ghost:active{background:var(--press)}
+.sec{background:var(--l1);border-color:var(--bd)}.sec:hover{background:var(--hover)}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.foot{position:absolute;left:0;right:0;bottom:20px;display:flex;justify-content:center;gap:8px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--bd)}.dot.on{background:var(--sel);width:18px;border-radius:3px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+/* splash */
+.flake{width:120px;height:120px;color:var(--brand)}
+.flake .ar{animation:breathe 2.4s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:translateY(-10px)}50%{transform:translateY(0)}}
+.wordmark{font-size:24px;line-height:32px;font-weight:600;margin-top:8px}
+.tip{position:absolute;bottom:28px;left:0;right:0;color:var(--ink2);font-size:13px}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%;margin-bottom:24px}
+.card{background:var(--l1);border:1px solid var(--bd);border-radius:12px;padding:20px;text-align:left;transition:transform .2s ease-out,border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:var(--bds)}
+.ic{width:44px;height:44px;border-radius:12px;background:var(--l3);display:grid;place-items:center;margin-bottom:14px}
+.ic svg{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:16px;line-height:24px;font-weight:600;margin:0 0 6px}.card p{margin:0;color:var(--ink2)}
+.card:hover .sun{animation:rise .6s ease-out}.card:hover .tgt{animation:pulse .6s ease-out}.card:hover .st{animation:twinkle .6s ease-out}
+@keyframes rise{from{transform:translateY(5px);opacity:.3}}@keyframes pulse{50%{transform:scale(1.25)}}@keyframes twinkle{50%{transform:rotate(18deg) scale(1.15)}}
+.sun,.tgt,.st{transform-box:fill-box;transform-origin:center}
+/* range */
+.big{font-size:48px;line-height:56px;font-weight:600;font-variant-numeric:tabular-nums;margin:8px 0 28px}
+.rng{position:relative;width:100%;max-width:620px;height:44px;touch-action:none}
+.trk{position:absolute;left:0;right:0;top:20px;height:4px;border-radius:2px;background:var(--l3)}
+.fill{position:absolute;top:20px;height:4px;background:var(--sel)}
+.h{position:absolute;top:10px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:var(--l1);border:2px solid var(--sel);padding:0}
+.h:hover{box-shadow:0 0 0 4px var(--l4)}
+.scale{position:relative;width:100%;max-width:620px;height:30px}
+.tk{position:absolute;top:0;width:1px;height:6px;background:var(--bd)}.tk.mj{height:10px;background:var(--bds)}.tk.in{background:var(--sel)}
+.tl{position:absolute;top:12px;transform:translateX(-50%);font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}.tl.in{color:var(--ink);font-weight:600}
+/* connect */
+.box{width:100%;max-width:440px;background:var(--l1);border:1px solid var(--bd);border-radius:12px;padding:18px;display:flex;align-items:center;gap:12px;text-align:left;margin-bottom:24px;min-height:76px}
+.box .t{flex:1}.box .s{color:var(--ink2);font-size:12px;line-height:18px}
+.okc{color:var(--ok)}.errc{color:var(--err)}
+.spin{width:18px;height:18px;border:2px solid var(--l4);border-top-color:var(--ink);border-radius:50%;animation:sp .8s linear infinite;flex:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+a{color:var(--ink);text-underline-offset:2px}
+/* landing */
+.shell{position:absolute;inset:0;display:grid;grid-template-columns:200px minmax(0,1fr) 300px;background:var(--l2)}
+.nav{background:var(--l1);border-right:1px solid var(--bd);padding:12px 8px;display:flex;flex-direction:column;gap:2px;text-align:left}
+.ni{padding:8px 10px;border-radius:8px;color:var(--ink2)}.ni.on{background:var(--l4);color:var(--ink);font-weight:600}.sp{flex:1}
+.main{padding:24px;text-align:left}.main h2{font-size:24px;line-height:32px;margin:0 0 16px}
+.side{background:var(--l1);border-left:1px solid var(--bd);padding:12px;text-align:left;display:flex;flex-direction:column;gap:12px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--bd)}.tab{padding:6px 8px;color:var(--ink2)}.tab.on{color:var(--ink);font-weight:600;box-shadow:inset 0 -2px var(--sel)}
+.chip{border:1px solid var(--bd);border-radius:8px;padding:8px 10px;background:var(--l2);text-align:left}
+.empty{color:var(--ink2);padding:40px 0}
+.hidden{position:absolute;inset:0;display:grid;place-items:center;background:var(--l2);text-align:center}
+/* prototype bar: không thuộc thiết kế */
+.pb{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:#111;color:#eee;border-radius:999px;padding:6px 8px;font-size:12px;box-shadow:0 4px 16px #0006;white-space:nowrap;max-width:calc(100vw - 24px);overflow-x:auto}
+.pb button,.pb select{background:#2a2a2a;color:#eee;border:0;border-radius:999px;height:30px;padding:0 10px;font-size:12px}
+.pb .lab{min-width:150px;text-align:center;font-weight:600}
+.st{position:fixed;right:12px;top:12px;background:#111e;color:#ddd;font:11px/16px ui-monospace,Consolas,monospace;padding:8px 10px;border-radius:8px;white-space:pre;pointer-events:none}
+@media(max-width:700px){.cards{grid-template-columns:minmax(0,1fr)}.shell{grid-template-columns:minmax(0,1fr)}.nav,.side{display:none}.st{display:none}h1{font-size:26px;line-height:32px}.big{font-size:36px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="win">
+ <div class="tb"><button aria-label="Thu nhỏ">&#8212;</button><button aria-label="Phóng to">&#9744;</button><button class="x" id="close" aria-label="Đóng">&#10005;</button></div>
+ <div class="stage" id="stage"></div>
+</div>
+<div class="pb" role="toolbar" aria-label="Điều khiển prototype">
+ <button id="prev" aria-label="Màn trước">&#8592;</button><span class="lab" id="lab"></span><button id="next" aria-label="Màn sau">&#8594;</button>
+ <select id="gs" aria-label="Giả lập Google"><option value="ok">Google: thành công</option><option value="scope">Google: thiếu quyền</option><option value="cancel">Google: từ chối</option></select>
+ <select id="as" aria-label="Giả lập Claude Code"><option value="ok">Claude Code: đạt</option><option value="missing">Chưa cài</option><option value="nologin">Chưa đăng nhập</option><option value="update">Cần cập nhật</option></select>
+ <button id="theme">Sáng / tối</button><button id="reset">Làm lại từ đầu</button>
+</div>
+<div class="st" id="st"></div>
+<script>
+{
+const S={step:0,start:480,end:1080,google:'none',gWait:null,agent:'idle',profile:false,channels:[],hidden:false,exitTo:'hom-nay'};
+const NAMES=['Màn 0 · Splash','Màn 1 · Giới thiệu','Màn 2 · Giờ làm','Màn 3 · Lịch','Màn 4 · Agent','Sau onboarding · Hôm nay'];
+const TIPS=['Nhấn Ctrl+Alt+N để thêm việc từ bất cứ đâu.','Việc chưa xong sẽ nhẹ nhàng sang hôm sau.','Kéo một việc vào lịch để giữ giờ cho nó.','Mỗi channel là một mảng trong đời bạn.','Việc chưa cần làm ngay cứ để vào Lưu trữ.','Đặt mục tiêu tuần để biết việc nào quan trọng nhất.'];
+const SAMPLE_ACCOUNT='minh.an@gmail.com';
+const $=id=>document.getElementById(id);
+const hm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+let splashT=null,scanT=null;
+
+const flake=()=>{let a='';for(let i=0;i<6;i++)a+=`<g transform="rotate(${i*60} 60 60)"><g class="ar" style="animation-delay:${i*.12}s"><path d="M60 8V40M50 31l10 10 10-10" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></g>`;return `<svg class="flake" viewBox="0 0 120 120" aria-hidden="true">${a}</svg>`};
+const ICON={
+ sun:'<svg viewBox="0 0 24 24"><g class="sun"><path d="M12 9a4 4 0 0 1 4 4H8a4 4 0 0 1 4-4zM12 3v3M5.6 6.6l1.4 1.4M18.4 6.6 17 8"/></g><path d="M3 13h18M6 17h12M9 21h6"/></svg>',
+ tgt:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle class="tgt" cx="12" cy="12" r="1.5"/></svg>',
+ st:'<svg viewBox="0 0 24 24"><path class="st" d="M10 3l1.6 4.4L16 9l-4.4 1.6L10 15l-1.6-4.4L4 9l4.4-1.6z"/><path d="M18 14l.8 2.2L21 17l-2.2.8L18 20l-.8-2.2L15 17l2.2-.8z"/></svg>',
+ cal:'<svg viewBox="0 0 24 24" style="width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;flex:none"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+ bot:'<svg viewBox="0 0 24 24" style="width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;flex:none"><path d="M10 3l1.6 4.4L16 9l-4.4 1.6L10 15l-1.6-4.4L4 9l4.4-1.6z"/><path d="M18 14l.8 2.2L21 17l-2.2.8L18 20l-.8-2.2L15 17l2.2-.8z"/></svg>'};
+const CARDS=[
+ ['sun','Xây dựng thói quen lập kế hoạch mỗi ngày','Mỗi sáng chọn vài việc vừa sức cho hôm nay. Việc chưa xong nhẹ nhàng sang hôm sau.'],
+ ['tgt','Tập trung mục tiêu và đánh giá hiệu quả','Mục tiêu đứng đầu ngày. So kế hoạch với thực tế để biết thời gian đã đi đâu.'],
+ ['st','Agent đồng hành hỗ trợ triển khai','Trò chuyện để xếp ngày, dời việc, dọn Lưu trữ. Agent nhớ thói quen của bạn.']];
+const dots=n=>`<div class="foot" aria-label="Bước ${n} trên 4">${[1,2,3,4].map(i=>`<span class="dot${i===n?' on':''}"></span>`).join('')}</div>`;
+
+function screen(){
+ const s=S.step;
+ if(s===0)return `<div class="scr">${flake()}<div class="wordmark">Snow Rise</div></div><div class="tip">${TIPS[Math.floor(Math.random()*TIPS.length)]}</div>`;
+ if(s===1)return `<div class="scr"><h1>Snow Rise xin chào!</h1><p class="lead">Mình sẽ đồng hành cùng bạn lên kế hoạch và theo dõi công việc mỗi ngày.</p>
+  <div class="cards">${CARDS.map(c=>`<div class="card"><div class="ic">${ICON[c[0]]}</div><h3>${c[1]}</h3><p>${c[2]}</p></div>`).join('')}</div>
+  <button class="btn brand" data-go="2">Bắt đầu nào</button></div>${dots(1)}`;
+ if(s===2){let tk='';for(let m=0;m<=1440;m+=60){const mj=m%180===0,inr=m>=S.start&&m<=S.end,x=m/1440*100;tk+=`<span class="tk${mj?' mj':''}${inr?' in':''}" style="left:${x}%"></span>`;if(mj)tk+=`<span class="tl${inr?' in':''}" style="left:${x}%">${String(m/60).padStart(2,'0')}</span>`}
+  return `<div class="scr"><h1>Thời gian tập trung cho công việc?</h1><div class="big" aria-live="polite">${hm(S.start)} – ${hm(S.end)}</div>
+  <div class="rng" id="rng"><div class="trk"></div><div class="fill" style="left:${S.start/14.4}%;width:${(S.end-S.start)/14.4}%"></div>
+  <button class="h" data-h="start" role="slider" aria-label="Giờ bắt đầu" aria-valuetext="${hm(S.start)}" style="left:${S.start/14.4}%"></button>
+  <button class="h" data-h="end" role="slider" aria-label="Giờ kết thúc" aria-valuetext="${hm(S.end)}" style="left:${S.end/14.4}%"></button></div>
+  <div class="scale">${tk}</div>
+  <div class="row" style="margin-top:28px"><button class="btn ghost" data-go="1">‹ Quay lại</button><button class="btn brand" data-go="3">Tiếp tục</button></div></div>${dots(2)}`}
+ if(s===3){const g=S.google;let body;
+  if(g==='none')body=`<div class="t">Google Calendar<div class="s">Chưa kết nối</div></div><button class="btn sec" id="gc">Kết nối Google Calendar</button>`;
+  else if(g==='waiting')body=`<span class="spin"></span><div class="t">Đang chờ trình duyệt…</div><button class="btn ghost" id="gx">Huỷ</button>`;
+  else if(g==='connected')body=`<div class="t"><span class="okc">✓</span> ${SAMPLE_ACCOUNT}<div class="s">Đã kết nối · tài khoản mẫu</div></div>`;
+  else body=`<div class="t"><span class="errc">Thiếu quyền truy cập lịch</span><div class="s">Cấp đủ quyền lịch để Snow Rise thấy sự kiện.</div></div><button class="btn sec" id="gc">Thử lại</button>`;
+  return `<div class="scr"><h1>Kết nối với lịch của bạn</h1><p class="lead">Thấy lịch họp ngay cạnh việc, và xem kế hoạch của bạn trên điện thoại.</p>
+  <div class="box">${ICON.cal}${body}</div>
+  <div class="row"><button class="btn ghost" data-go="2">‹ Quay lại</button>${g==='connected'?'<button class="btn brand" data-go="4">Tiếp tục</button>':'<button class="btn sec" data-go="4">Bỏ qua</button>'}</div></div>${dots(3)}`}
+ if(s===4){const a=S.agent;let body,btns;
+  const why={missing:'Chưa cài Claude Code',nologin:'Chưa đăng nhập Claude Code',update:'Cần cập nhật Claude Code'};
+  if(a==='scanning'||a==='idle'){body=`<span class="spin"></span><div class="t">Đang tìm Claude Code…</div>`;btns=''}
+  else if(a==='ok'){body=`<div class="t"><span class="okc">✓</span> Đã tìm thấy Claude Code</div>`;btns=`<button class="btn brand" id="done">Xong</button>`}
+  else{body=`<div class="t">${why[a]}${a!=='nologin'?'<div class="s"><a href="https://docs.claude.com/en/docs/claude-code/setup" target="_blank" rel="noopener">Cách cài</a></div>':''}</div><button class="btn sec" id="rescan">Kiểm tra lại</button>`;btns=`<button class="btn sec" id="skip">Bỏ qua</button>`}
+  return `<div class="scr"><h1>Kết nối với agent của bạn</h1><p class="lead">Snow Rise dùng Claude Code trên máy bạn để cùng bạn xếp ngày.</p>
+  <div class="box" aria-live="polite">${ICON.bot}${body}</div><div class="row"><button class="btn ghost" data-go="3">‹ Quay lại</button>${btns}</div></div>${dots(4)}`}
+ const hasAgent=S.agent==='ok',agentOpen=hasAgent&&S.exitTo==='agent';
+ return `<div class="shell"><nav class="nav"><span class="ni on">Hôm nay</span><span class="ni">Bảng</span><span class="ni">Lịch</span><span class="ni">Tập trung</span><span class="ni">Lưu trữ</span><span class="sp"></span><span class="ni">Thùng rác</span><span class="ni">Cài đặt</span></nav>
+  <main class="main"><h2>Hôm nay</h2><div class="empty">Danh sách trống. Channel đã tạo: ${S.channels.map(c=>'#'+c).join(', ')}.</div></main>
+  <aside class="side"><div class="tabs"><span class="tab${agentOpen?'':' on'}">Lịch</span><span class="tab">Mục tiêu</span><span class="tab">Lưu trữ</span><span class="tab">Tìm kiếm</span>${hasAgent?`<span class="tab${agentOpen?' on':''}">Agent</span>`:''}</div>
+  ${agentOpen?'<div class="s" style="color:var(--ink2)">Cuộc mới</div><button class="chip">Lập kế hoạch hôm nay cùng mình</button><div class="s" style="color:var(--ink2);font-size:12px">Câu gợi ý chưa gửi; người dùng bấm mới gửi.</div>':`<div class="empty">Lịch hôm nay (${hm(S.start)}–${hm(S.end)} tô đậm)</div>`}</aside></div>`;
+}
+
+function render(){
+ clearTimeout(splashT);
+ $('stage').innerHTML=S.hidden?`<div class="hidden"><div><p>Cửa sổ đã ẩn xuống khay. Onboarding giữ nguyên ở ${NAMES[S.step]}.</p><div class="row"><button class="btn brand" id="tray">Mở lại từ khay</button><button class="btn sec" id="quit">Thoát hẳn từ khay</button></div></div></div>`:screen();
+ $('lab').textContent=NAMES[S.step];
+ stat();
+ if(S.step===0&&!S.hidden)splashT=setTimeout(()=>go(1),1800);
+ if(S.step===4&&S.agent==='idle')scan();
+ if(S.step===2&&!S.hidden)bindRange();
+}
+function stat(){
+ $('st').textContent=`step       ${S.step}\ngiờ làm    ${hm(S.start)}–${hm(S.end)}\nngày làm   T2–T6 (mặc định)\ngoogle     ${S.google}\nagent      ${S.agent}\nhồ sơ      ${S.profile?'đã tạo':'chưa có'}\nchannel    ${S.channels.join(', ')||'—'}\ncửa sổ     ${S.hidden?'ẩn ở khay':'hiện'}`;
+}
+function go(n){const was=S.step;S.step=Math.max(0,Math.min(5,n));if(S.step!==was&&S.step<5){clearTimeout(scanT);if(!S.profile)S.agent='idle'}render()}
+function scan(){S.agent='scanning';clearTimeout(scanT);scanT=setTimeout(()=>{S.agent=$('as').value;render()},1200);render()}
+function finish(to){S.profile=true;S.channels=['Công việc','Cá nhân'];S.exitTo=to;go(5)}
+function connect(){S.google='waiting';render();S.gWait=setTimeout(()=>{const v=$('gs').value;S.google=v==='ok'?'connected':v==='scope'?'scope':'none';render()},2000)}
+
+function bindRange(){
+ const r=$('rng');if(!r)return;
+ const at=x=>{const b=r.getBoundingClientRect();return Math.round(Math.max(0,Math.min(1,(x-b.left)/b.width))*96)*15};
+ const upd=()=>{const tmp=document.createElement('div');tmp.innerHTML=screen();
+  r.parentElement.querySelector('.big').textContent=`${hm(S.start)} – ${hm(S.end)}`;
+  r.parentElement.querySelector('.scale').innerHTML=tmp.querySelector('.scale').innerHTML;
+  const f=r.querySelector('.fill');f.style.left=S.start/14.4+'%';f.style.width=(S.end-S.start)/14.4+'%';
+  r.querySelectorAll('.h').forEach(h=>{const v=S[h.dataset.h];h.style.left=v/14.4+'%';h.setAttribute('aria-valuetext',hm(v))});stat()};
+ const set=(k,v)=>{if(k==='start')S.start=Math.max(0,Math.min(v,S.end-15));else S.end=Math.min(1440,Math.max(v,S.start+15));upd()};
+ let drag=null;
+ r.onpointerdown=e=>{const v=at(e.clientX);drag=e.target.dataset.h||(Math.abs(v-S.start)<Math.abs(v-S.end)?'start':'end');r.setPointerCapture(e.pointerId);set(drag,v)};
+ r.onpointermove=e=>{if(drag)set(drag,at(e.clientX))};
+ r.onpointerup=()=>{drag=null};
+ r.querySelectorAll('.h').forEach(h=>h.onkeydown=e=>{const d={ArrowLeft:-15,ArrowRight:15,ArrowDown:-15,ArrowUp:15}[e.key];if(d){e.preventDefault();e.stopPropagation();const k=h.dataset.h;set(k,S[k]+d*(e.shiftKey?4:1))}});
+}
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.go)return go(+t.dataset.go);
+ const id=t.id;
+ if(id==='gc')connect();
+ else if(id==='gx'){clearTimeout(S.gWait);S.google='none';render()}
+ else if(id==='rescan')scan();
+ else if(id==='done')finish('agent');
+ else if(id==='skip')finish('hom-nay');
+ else if(id==='close'){if(!S.profile){S.hidden=true;render()}}
+ else if(id==='tray'){S.hidden=false;render()}
+ else if(id==='quit'){S.hidden=false;S.start=480;S.end=1080;S.agent='idle';S.step=0;render()}
+ else if(id==='prev')go(S.step-1);else if(id==='next')go(S.step+1);
+ else if(id==='reset'){clearTimeout(S.gWait);Object.assign(S,{step:0,start:480,end:1080,google:'none',agent:'idle',profile:false,channels:[],hidden:false,exitTo:'hom-nay'});render()}
+ else if(id==='theme'){const r=document.documentElement,d=r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');r.dataset.theme=d==='dark'?'light':'dark'}
+});
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select,[contenteditable],[role=slider]'))return;if(e.key==='ArrowLeft')go(S.step-1);if(e.key==='ArrowRight')go(S.step+1)});
+render();
+}
+</script>
+</body>
+</html>

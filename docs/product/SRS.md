@@ -145,9 +145,8 @@ Ba kiểu lưu theo CLD-02:
 
 | Cài đặt | Loại | Ghi chú |
 |---|---|---|
-| Timezone | của hồ sơ | Theo Windows, tự cập nhật; hiệu lực từ ngày làm việc kế tiếp |
-| Lịch làm việc | của hồ sơ | Ngày làm việc trong tuần và giờ làm (bắt đầu – kết thúc) từng ngày; mặc định Thứ Hai–Thứ Sáu. Onboarding hỏi một khoảng giờ làm áp cho mọi ngày, chọn sẵn 08:00–18:00, không hỏi ngày làm việc (#16, #22). Được tạo cùng hồ sơ khi xong onboarding ([ADR-0029](../adr/0029-onboarding-nam-man-ho-so-tao-khi-xong.md)) |
-| Giờ làm mặc định | của hồ sơ | Khoảng giờ nhập ở onboarding, chỉnh trong Cài đặt; dùng cho ngày chưa có giờ làm riêng, kể cả ngày ngoài lịch làm việc (#16). Không còn mốc đầu ngày (ADR-0017) |
+| Timezone | của hồ sơ | Theo Windows, tự cập nhật; mọi giờ theo timezone mới ngay lúc đổi; hôm nay không đi lùi, sang ngày lúc 00:00 theo timezone mới ([ADR-0031](../adr/0031-doi-timezone-hom-nay-khong-di-lui.md)). Không hiện trong Cài đặt, không có thông báo khi đổi (#74) |
+| Lịch làm việc | của hồ sơ | Bản 1.0: ngày làm việc cố định Thứ Hai–Thứ Sáu, không đổi được; giờ làm (bắt đầu – kết thúc) là một khoảng áp cho mọi ngày, kể cả Thứ Bảy và Chủ Nhật. Onboarding hỏi giờ làm, chọn sẵn 08:00–18:00; chỉnh ở Cài đặt › Lịch bằng thanh trượt hai đầu, bước 15 phút, áp ngay cho hôm nay (#16, #22, #74). Chọn ngày làm việc và giờ làm riêng từng ngày là việc sau 1.0. Được tạo cùng hồ sơ khi xong onboarding ([ADR-0029](../adr/0029-onboarding-nam-man-ho-so-tao-khi-xong.md)). Không còn mốc đầu ngày (ADR-0017) |
 | Giờ và bật/tắt từng loại nhắc | của hồ sơ | Cài đặt › Thông báo, mỗi loại một công tắc, mặc định bật (#21, [ADR-0028](../adr/0028-nhac-dau-ngay-cuoi-ngay-cuoi-tuan-tong-ket-bang-agent.md)). Nhắc đầu ngày: lúc bắt đầu giờ làm, trước 15 phút, 30 phút hay 1 giờ, mặc định trước 15 phút. Nhắc cuối ngày: tương tự với giờ kết thúc, mặc định trước 15 phút. Nhắc cuối tuần: Thứ Sáu, Thứ Bảy hay Chủ Nhật và một giờ (bước 15 phút), mặc định Chủ Nhật 20:00. Việc tới giờ và Sự kiện Google: đúng giờ, trước 5, 10, 15, 30 phút hay 1 giờ, mặc định trước 15 phút. Agent: chỉ công tắc. Tắt thì giữ giá trị đã chọn |
 | Phím tắt toàn cục | của máy | Phím mở cửa sổ Thêm việc nhanh, mặc định Ctrl+Alt+N (#12); phím bật/dừng timer (*Nên có*), mặc định Ctrl+Alt+Space. Đổi ở Cài đặt › Windows, hai phím không trùng nhau (#20) |
 | Tự khởi động | của máy | Mặc định bật, đăng ký với Windows ngay lần chạy đầu; Cài đặt › Windows đọc trạng thái thật của Windows (WIN-04, #20) |
@@ -155,12 +154,15 @@ Ba kiểu lưu theo CLD-02:
 | Lịch nào đang hiện ở tab Lịch và màn Lịch | của máy | Menu `Hiện lịch`: Snow Rise, từng lịch Google đang đồng bộ, Việc đã hoàn thành. Dùng chung cho tab Lịch ở mọi màn và màn Lịch. Chỉ ảnh hưởng chỗ xem, agent vẫn tránh giờ bận; khác với lịch được chọn để đồng bộ ở GC-06 (#15) |
 | Kiểu xem của màn Lịch | của máy | Ngày, 5 ngày, Tuần hoặc Tháng; mở lại app vẫn giữ (#16). Mặc định Tuần là điểm suy ra, đã duyệt ở #51 (FR-BL-16) |
 | Ngăn nào của Lưu trữ đang thu gọn | của máy | Dùng chung cho màn Lưu trữ và tab Lưu trữ. Bộ lọc của Lưu trữ không lưu: mở lại app thì hết lọc (#13) |
-| Tự hiện widget, tiếng chuông | của máy | Cài đặt › Widget, mở từ nút cài đặt trên widget; cả hai mặc định bật. Chuông kêu khi Thực tế chạm Kế hoạch và khi hết giờ nghỉ (#17) |
+| Tự hiện widget, tiếng chuông | của máy | Cài đặt › Tập trung, mở từ nút cài đặt trên widget; cả hai mặc định bật. Chuông kêu khi Thực tế chạm Kế hoạch và khi hết giờ nghỉ (#17, #74) |
+| Vào màn Tập trung khi bấm ▶; thời lượng nghỉ | của máy | Cài đặt › Tập trung. Công tắc mặc định bật; tắt thì ▶ chỉ chạy timer. Thời lượng nghỉ 5, 10, 15, 20 hay 30 phút, mặc định 5 (#74) |
+| Màn mở app; ẩn việc đã xong ở Hôm nay | của máy | Cài đặt › Chung. Màn mở app: Hôm nay, Bảng hay Lịch, mặc định Hôm nay. Ẩn việc đã xong: mặc định tắt, chỉ áp ở màn Hôm nay khi xem hôm nay (#74) |
 | Thư mục sao lưu | của máy | Đường dẫn chỉ đúng trên máy này |
-| Kết nối Claude Code | của máy | Không lưu gì của Claude Code, chỉ dò lại mỗi lần (khi mở app, khi mở Cài đặt › Agent, khi bấm "Kiểm tra lại") |
+| Kết nối Claude Code | của máy | Không lưu gì của Claude Code, chỉ dò lại mỗi lần (khi mở app, khi mở Cài đặt › Agent, khi mở tab Agent lúc chưa đạt, khi bấm "Kiểm tra lại"; #74) |
 | Model và effort gần nhất | của máy | Cuộc mới và lịch chạy mới lấy lựa chọn này (#18) |
 | Tắt mọi lịch chạy | của máy | Công tắc trong danh sách lịch chạy; tắt thì không lượt theo lịch nào chạy trên máy này (#18) |
-| Giao diện sáng / tối / theo hệ thống | của máy | Mỗi máy chọn riêng |
+| Giao diện sáng / tối / theo hệ thống | của máy | Mỗi máy chọn riêng; Cài đặt › Chung, mặc định Theo hệ thống (#74) |
+| Lần kiểm cập nhật gần nhất; installer của bản ngay trước | của máy | Dữ liệu hệ thống, không hiện ở giao diện. Mỗi ngày app tự kiểm một lần, lúc mở app lần đầu trong ngày; chỉ giữ installer của bản ngay trước ([ADR-0030](../adr/0030-tu-cap-nhat-tu-github-releases.md)) |
 | Kết nối Google | của máy | Tài khoản (ID lịch chính, GC-02) và trạng thái; token nằm trong Credential Manager của máy |
 | Lịch Google được chọn để hiển thị | của hồ sơ | GC-06 |
 | Lịch Snow Rise trên Google | của hồ sơ | ID của lịch app đã tạo để ghi timebox (GC-10) |
@@ -187,7 +189,7 @@ Nguồn: [ADR-0001](../adr/0001-ban-1-0-local-kien-truc-san-sang-cloud.md), kế
 
 - **CLD-01 Định danh.** Mọi bản ghi nghiệp vụ có một UUIDv7 sinh trên máy lúc tạo, không bao giờ đổi và không dùng lại. Bản ghi tham chiếu nhau bằng UUID, không dùng số tự tăng.
 - **CLD-02 Thời gian.** Lưu theo ba kiểu ở mục 2.3. Timezone lưu theo tên IANA. Mọi bản ghi có `created_at` và `updated_at`.
-- **CLD-03 Timezone của Hồ sơ.** Là cài đặt của hồ sơ, đi theo Windows và tự cập nhật khi Windows đổi; có hiệu lực từ ngày làm việc kế tiếp.
+- **CLD-03 Timezone của Hồ sơ.** Là cài đặt của hồ sơ, đi theo Windows và tự cập nhật khi Windows đổi. Mọi giờ hiện theo timezone mới ngay lúc đổi. Hôm nay là ngày lớn hơn giữa ngày app đang giữ và ngày lịch theo timezone mới, nên không bao giờ đi lùi; ngày mới bắt đầu lúc 00:00 theo timezone mới, hoặc ở thời điểm đầu tiên có thật của ngày nếu 00:00 không tồn tại vì đổi giờ mùa hè (ADR-0031, #74; thay "có hiệu lực từ ngày làm việc kế tiếp").
 - **CLD-04 Xoá.** Xoá là gắn `deleted_at`, kể cả bản ghi không hiện ở thùng rác: subtask bị xoá, lần lặp bị bỏ khi series đổi quy tắc hoặc dừng lặp, việc bị hoàn tác lúc vừa tạo (#12). Xoá hẳn (purge) chỉ do bước dọn dẹp chạy 30 ngày sau `deleted_at`, chung một thời hạn cho mọi bản ghi (#7, #12). Chỉ việc hiện ở thùng rác.
 - **CLD-05 Hồ sơ.** Mỗi máy có đúng một Hồ sơ mang UUID. Hồ sơ được tạo khi người dùng xong onboarding (bấm Xong hoặc Bỏ qua ở màn Agent), không phải lúc app chạy lần đầu; dữ liệu đã có hồ sơ (cài đè, cài lại sau khi gỡ, UPD-04) thì không chạy onboarding ([ADR-0029](../adr/0029-onboarding-nam-man-ho-so-tao-khi-xong.md), #22). Bản ghi nghiệp vụ không có `owner_id`: cả file dữ liệu thuộc về Hồ sơ. Khi có tài khoản, lần đăng nhập đầu gắn Hồ sơ với tài khoản và tải toàn bộ dữ liệu lên.
 - **CLD-06 Ranh giới lưu trữ.** Chỉ một tầng repository trong `src-tauri/src/services/` được đụng tới SQLite. Frontend chỉ gọi command. Logic nghiệp vụ (ngày làm việc, trôi vào Drift, sinh instance…) viết bằng Rust thuần, không phụ thuộc chuyện dữ liệu ở local hay trên cloud. Bộ đồng bộ sau này chỉ cắm vào tầng lưu trữ.
@@ -257,9 +259,9 @@ Nguồn: kết quả issue #4 (Tauri 2.13, plugin chính thức 2.x). Flow chi t
 
 - **UPD-01** Đóng gói bằng installer NSIS, cài theo user, không cần quyền admin. Toast chỉ chạy với app đã cài (WIN-06), nên bản dùng riêng vẫn phải có installer.
 - **UPD-02** Bản 1.0 chưa ký số; chấp nhận cảnh báo SmartScreen khi cài.
-- **UPD-03** Cập nhật bằng tay: tải bản mới về rồi cài đè lên bản cũ. Dữ liệu giữ nguyên, migration tự chạy (CLD-12).
+- **UPD-03** Cập nhật trong app từ GitHub Releases (ADR-0030, #74): mỗi ngày app tự kiểm một lần lúc mở app lần đầu trong ngày, và khi bấm "Kiểm tra" ở Cài đặt › Cập nhật; chỉ lấy bản ổn định. Bấm "Cập nhật" thì app tải bản mới trong lúc vẫn chạy, tải xong thì thoát hẳn, installer chạy không cần bấm, cài xong app tự mở lại. Tải hay cài hỏng thì app chạy tiếp ở bản cũ. Dữ liệu giữ nguyên, migration tự chạy (CLD-12). Cài đè bằng tay vẫn được. Thay "cập nhật bằng tay".
 - **UPD-04** Gỡ app không xoá dữ liệu.
-- Tự cập nhật (Tauri updater) và chữ ký số là việc sau 1.0.
+- Chữ ký số là việc sau 1.0. Bản cập nhật ký bằng khoá riêng của updater, khác chữ ký số Windows (ADR-0030).
 
 ### 5.4 An toàn dữ liệu local
 
@@ -281,7 +283,7 @@ App cũng tự sao lưu hằng ngày vào thư mục người dùng chọn và g
 ### 5.5 Quyền riêng tư
 
 - **PRIV-01** App không gửi dữ liệu sử dụng ra khỏi máy, không có telemetry. Muốn thêm thì phải mở lại ADR-0001.
-- **PRIV-02** Dữ liệu chỉ rời máy qua hai đường người dùng chủ động bật: Google Calendar (sau khi kết nối) và agent (khi người dùng chat với agent, kể cả khi bấm Nhắc cuối ngày hay Nhắc cuối tuần để app gửi lời nhắn tổng kết (ADR-0028), hoặc khi một lịch chạy đang bật tới giờ; Claude Code của người dùng gửi nội dung lên Anthropic theo điều khoản của họ, ADR-0026). Thay "mỗi lần người dùng bấm chạy" (#18).
+- **PRIV-02** Dữ liệu chỉ rời máy qua hai đường người dùng chủ động bật: Google Calendar (sau khi kết nối) và agent (khi người dùng chat với agent, kể cả khi bấm Nhắc cuối ngày hay Nhắc cuối tuần để app gửi lời nhắn tổng kết (ADR-0028), hoặc khi một lịch chạy đang bật tới giờ; Claude Code của người dùng gửi nội dung lên Anthropic theo điều khoản của họ, ADR-0026). Thay "mỗi lần người dùng bấm chạy" (#18). Kiểm tra cập nhật (ADR-0030) gửi một request tới GitHub Releases, không kèm dữ liệu nào của người dùng; không có công tắc tắt (#74).
 
 ### 5.6 Khả năng kiểm thử
 
@@ -389,3 +391,4 @@ Nguồn: kết quả issue #11 và #19, [ADR-0003](../adr/0003-ket-noi-google-ca
 | Mã test case, khả năng kiểm thử | #10 |
 | Cách đo hiệu năng, log thời gian (TEST-04) | #29 |
 | Loại nhắc, giờ nhắc, giới hạn toast | #21, ADR-0028 |
+| Cài đặt, lịch làm việc 1.0, đổi timezone, cập nhật trong app | #74, ADR-0030, ADR-0031 |

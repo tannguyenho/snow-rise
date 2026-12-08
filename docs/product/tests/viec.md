@@ -209,7 +209,7 @@ Priority, Kế hoạch, hạn chót và ngày dự định.
 | Cách chạy | Unit |
 | Tiền điều kiện | MAU-TRONG. Đồng hồ: T5 10/12/2026 10:00 Hà Nội |
 | Dữ liệu | Việc A hạn chót T6 11/12 không có giờ. Việc B hạn chót T6 11/12 17:00 Hà Nội. Cả hai chưa xong |
-| Ghi chú | Hạn chót chỉ có ngày quá hạn lúc 00:00 ngày lịch hôm sau theo timezone hiện tại (#16, ADR-0017; bỏ phần đổi mốc đầu ngày). Không kiểm đổi timezone ngược về sau khi đã quá hạn: timezone mới chỉ có hiệu lực từ ngày làm việc kế tiếp (SRS mục 2.4), và lúc ngày kết thúc khi đổi timezone chờ #22 |
+| Ghi chú | Hạn chót chỉ có ngày quá hạn lúc 00:00 ngày lịch hôm sau theo timezone hiện tại (#16, ADR-0017; bỏ phần đổi mốc đầu ngày). Không kiểm đổi timezone ngược về sau khi đã quá hạn: timezone mới chỉ có hiệu lực từ ngày làm việc kế tiếp (SRS mục 2.4), và lúc ngày kết thúc khi đổi timezone chờ #79 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|

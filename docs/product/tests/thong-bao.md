@@ -682,7 +682,7 @@ Ghi chú: máy ngủ cho cùng kết quả, kiểm bằng giả lập ở TC-TB-
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | Hồ sơ chưa có, chưa onboarding. Đồng hồ: T3 08/12/2026 07:00 |
-| Ghi chú | Nội dung onboarding chờ #22 |
+| Ghi chú | Nội dung onboarding chờ #76 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|

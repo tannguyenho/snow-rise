@@ -195,7 +195,7 @@ Nguồn: [ADR-0001](../adr/0001-ban-1-0-local-kien-truc-san-sang-cloud.md), kế
 - **CLD-04 Xoá.** Xoá là gắn `deleted_at`, kể cả bản ghi không hiện ở thùng rác: subtask bị xoá, lần lặp bị bỏ khi series đổi quy tắc hoặc dừng lặp, việc bị hoàn tác lúc vừa tạo (#12). Xoá hẳn (purge) chỉ do bước dọn dẹp chạy 30 ngày sau `deleted_at`, chung một thời hạn cho mọi bản ghi (#7, #12). Chỉ việc hiện ở thùng rác.
 - **CLD-05 Hồ sơ.** Mỗi máy có đúng một Hồ sơ mang UUID. Hồ sơ được tạo khi người dùng xong onboarding (bấm Xong hoặc Tiếp tục ở màn Kết nối agent), hoặc lấy theo file khi khôi phục từ bản sao lưu ở màn Giới thiệu của onboarding (#23), không phải lúc app chạy lần đầu; dữ liệu đã có hồ sơ (cài đè, cài lại sau khi gỡ, UPD-04) thì không chạy onboarding ([ADR-0029](../adr/0029-onboarding-nam-man-ho-so-tao-khi-xong.md), #22). Bản ghi nghiệp vụ không có `owner_id`: cả file dữ liệu thuộc về Hồ sơ. Khi có tài khoản, lần đăng nhập đầu gắn Hồ sơ với tài khoản và tải toàn bộ dữ liệu lên.
 - **CLD-06 Ranh giới lưu trữ.** Chỉ một tầng repository trong crate `core` (`apps/crates/core/`, không phụ thuộc Tauri, [ADR app 0001](../../apps/docs/adr/0001-cargo-workspace-crate-core-tach-tauri.md)) được đụng tới SQLite. Frontend chỉ gọi command. Logic nghiệp vụ (ngày làm việc, trôi vào Drift, sinh instance…) viết bằng Rust thuần, không phụ thuộc chuyện dữ liệu ở local hay trên cloud. Bộ đồng bộ sau này chỉ cắm vào tầng lưu trữ.
-- **CLD-07 Một tiến trình ghi.** Chỉ tiến trình chính được ghi DB. Widget, khay, cửa sổ Thêm việc nhanh và MCP local đều đi qua tiến trình này (`single-instance`). Tầng repository tự đặt `created_at` / `updated_at` / `deleted_at` theo đồng hồ máy; `updated_at` tính theo cả bản ghi.
+- **CLD-07 Một tiến trình ghi.** Chỉ tiến trình chính được ghi DB. Widget, khay và cửa sổ Thêm việc nhanh đều đi qua tiến trình này (`single-instance`); MCP local nối tới nó qua named pipe (SAFE-05). Tầng repository tự đặt `created_at` / `updated_at` / `deleted_at` theo đồng hồ máy; `updated_at` tính theo cả bản ghi.
 - **CLD-08 Hai loại cài đặt.** Cài đặt của hồ sơ lưu trong DB như dữ liệu nghiệp vụ, sau này được đồng bộ. Cài đặt của máy lưu riêng, không bao giờ đồng bộ (mục 2.4).
 - **CLD-09 Dữ liệu tự sinh idempotent.** Có khoá tự nhiên được ràng buộc duy nhất:
   - Instance: duy nhất theo (series, ngày gốc).
@@ -280,7 +280,7 @@ App cũng tự sao lưu mỗi ngày lịch một bản vào thư mục sao lưu 
 - **SAFE-02** Mỗi lần mở app đều kiểm tra DB. DB hỏng thì app không ghi đè: file DB hỏng được đổi tên và giữ lại, app hiện màn Khôi phục dữ liệu, đề nghị khôi phục từ bản sao lưu mới nhất (#23).
 - **SAFE-03** File DB không mã hoá. Dữ liệu được bảo vệ nhờ tài khoản Windows, và BitLocker nếu máy bật.
 - **SAFE-04** Log lưu trên máy, xoay vòng, không chứa nội dung việc (tiêu đề, ghi chú).
-- **SAFE-05** MCP local không mở cổng mạng ra ngoài máy, và mọi thao tác ghi đều đi qua tiến trình chính (CLD-07). Cách truyền cụ thể do #24 chốt.
+- **SAFE-05** MCP local không mở cổng mạng nào, kể cả cổng loopback, và mọi thao tác ghi đều đi qua tiến trình chính (CLD-07). Tiến trình MCP nối tới tiến trình chính qua named pipe mà chỉ user Windows hiện tại mở được. Mỗi lượt có một token riêng; lệnh mang token sai hay token của lượt đã kết thúc thì bị từ chối. Tiến trình chính chỉ nhận lệnh có trong hợp đồng tool ([`mcp-local.md`](mcp-local.md)) và kiểm luật ở đó, nên client giả cũng không vượt được giới hạn cứng ([ADR-0034](../adr/0034-gioi-han-cung-cua-agent-la-khong-co-tool.md), ADR app 0012, #24).
 - **SAFE-06 Nội dung từ bên ngoài.** Chữ của agent (FR-AG-16), tiêu đề sự kiện Google và mọi chữ agent ghi vào việc, mục tiêu đều có thể chứa mã hay lệnh chèn lấy từ trang web, lịch hay dữ liệu đã có. Giao diện hiện chúng như chữ:
   - Markdown được render, HTML thô thì không: thẻ HTML hiện thành chữ.
   - Link chỉ mở khi người dùng bấm, bằng trình duyệt mặc định; webview không điều hướng đi đâu. Chỉ nhận `http`, `https`, `mailto`.
@@ -354,7 +354,7 @@ Nguồn: kết quả issue #11 và #19, [ADR-0003](../adr/0003-ket-noi-google-ca
   - Sự kiện người dùng đã từ chối thì không hiện.
   - Sự kiện cả ngày không chặn giờ.
   - Sự kiện có giờ là **bận**, trừ hai loại: sự kiện đánh dấu "Rảnh" (`transparency: transparent`) và sự kiện "nơi làm việc" (`workingLocation`). Sự kiện "Vắng mặt" (`outOfOffice`) là bận.
-  - Agent không xếp timebox chồng lên giờ bận (#24). Người dùng tự xếp chồng vẫn được; trên lịch, các khối chồng giờ chia cột cạnh nhau (#16). Lập lịch cứng vẫn tạo timebox đúng giờ cố định.
+  - Agent không xếp timebox chồng lên giờ bận: tool từ chối và trả các khoảng bận bị chồng. Chỉ khi người dùng yêu cầu rõ thì agent mới xếp chồng (#24). Người dùng tự xếp chồng vẫn được; trên lịch, các khối chồng giờ chia cột cạnh nhau (#16). Lập lịch cứng vẫn tạo timebox đúng giờ cố định.
   - Timebox tạm không phải giờ bận và né giờ bận khi xếp hàng (ADR-0018).
 - **GC-10 Lịch Snow Rise.** Lần kết nối đầu, app tạo một lịch phụ tên "Snow Rise" và chỉ ghi vào lịch đó. App không bao giờ tạo, sửa hay xoá sự kiện trên lịch nào khác. App tự quản vòng đời của lịch này (GC-14 đến GC-17, ADR-0027). Lần kết nối đầu, danh sách lịch hiện ngay, nút "Đồng bộ ngay" xoay cho tới khi app tạo xong lịch, ghi xong timebox và kéo xong sự kiện (#19).
 - **GC-11 Ghi timebox.**

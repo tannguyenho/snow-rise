@@ -78,7 +78,7 @@ Sunsama đã chiếm hình ảnh "calm productivity" và đã có planning, shut
 | 11 | Cài đặt và onboarding | [`features/onboarding.md`](features/onboarding.md), [`features/cai-dat.md`](features/cai-dat.md) | Bắt buộc | #22 (onboarding), #74 (Cài đặt) |
 | 12 | Dữ liệu | [`features/du-lieu.md`](features/du-lieu.md) | Bắt buộc | #23 |
 
-Ngoài 12 nhóm còn [`mcp-local.md`](mcp-local.md): hợp đồng tool đầy đủ cho agent (tên, tham số, kết quả, lỗi, ví dụ), tên và mô tả tool viết bằng tiếng Anh (chưa viết, #24).
+Ngoài 12 nhóm còn [`mcp-local.md`](mcp-local.md): hợp đồng tool đầy đủ cho agent (tên, tham số, kết quả, lỗi, ví dụ), tên và mô tả tool viết bằng tiếng Anh ([ADR-0033](../adr/0033-hop-dong-mcp-local-tool-theo-viec-ghi-hang-loat.md); chưa viết, #24).
 
 ### Chi tiết từng nhóm
 
@@ -178,7 +178,7 @@ Flow chốt ở #17; flow chi tiết, FR và test case: [`features/tap-trung.md`
 **7. Agent** ([`features/agent.md`](features/agent.md))
 
 - **Kết nối:** dò Claude Code khi mở app, khi mở mục Agent trong Cài đặt, khi mở tab Agent lúc chưa đạt và khi bấm "Kiểm tra lại": đã cài, đã đăng nhập, đủ phiên bản tối thiểu. Tab Agent luôn hiện: chưa đạt thì tab hiện khối hướng dẫn kết nối (lý do, "Cách cài", "Kiểm tra lại") thay cho khung trò chuyện (#74); đang dùng mà mất đăng nhập thì báo lỗi trong cuộc kèm hướng dẫn đăng nhập lại.
-- **Cách chạy** ([ADR-0024](../adr/0024-moi-truong-agent-chi-mcp-snow-rise.md)): mỗi lượt chạy `claude -p` trong thư mục riêng của app, chỉ nạp MCP của Snow Rise, tắt Bash và tool ghi file, giữ tool web và skills của người dùng; không ghi vào cấu hình Claude Code của người dùng. Chỉ hỗ trợ Claude Code; harness nằm trong app, không phát hành plugin.
+- **Cách chạy** ([ADR-0024](../adr/0024-moi-truong-agent-chi-mcp-snow-rise.md)): mỗi lượt chạy `claude -p` trong thư mục riêng của app, chỉ nạp MCP của Snow Rise, tắt Bash và tool ghi file, giữ WebSearch và skills của người dùng, tắt WebFetch ([ADR-0036](../adr/0036-agent-khong-co-webfetch.md)); không ghi vào cấu hình Claude Code của người dùng. Chỉ hỗ trợ Claude Code; harness nằm trong app, không phát hành plugin.
 - **Tab Agent** là khung trò chuyện, không có nhịp hay bước cố định ([ADR-0023](../adr/0023-bo-ba-nhip-o-1-0-agent-la-khung-tro-chuyen.md)):
   - Header: tiêu đề cuộc, nút + (cuộc mới), nút ☰ mở Cuộc trò chuyện (lịch sử), Lịch chạy, Ghi nhớ; mỗi mục hiện trong tab, có ‹ để quay lại.
   - Cuộc trống hiện vài câu gợi ý bấm được ("Lập kế hoạch hôm nay", "Dọn Drift").
@@ -186,11 +186,11 @@ Flow chốt ở #17; flow chi tiết, FR và test case: [`features/tap-trung.md`
   - *Nên có:* gõ `/` trong ô chat hiện danh sách skills đang nạp.
 - **Một lượt:** chữ của agent hiện dạng markdown; tool đọc hiện một dòng đang chạy, xong gộp thành "Đã xem n nguồn"; nút Dừng huỷ lượt, giữ những gì đã ghi. Lỗi (mất mạng, Claude Code thoát, hết quota) báo trong cuộc kèm Thử lại.
 - **Gửi và hàng chờ:** Enter gửi; agent đang chạy thì tin vào hàng chờ của cuộc (sửa, bỏ được; Dừng hoặc lỗi thì hàng chờ tạm ngưng). Ctrl+Enter dừng lượt đang chạy và chạy ngay tin này. Cả app mỗi lúc một lượt.
-- **Quyền** ([ADR-0025](../adr/0025-agent-ghi-thang-hoan-tac-bang-khoi-da-thay-doi.md)): agent ghi thẳng mọi thứ người dùng làm được, kể cả xong và mở lại việc, hoàn thành và mở lại mục tiêu; không có thẻ duyệt. Không xoá vĩnh viễn, không xoá channel, không đổi Cài đặt hay kết nối, trừ lịch chạy và ghi nhớ của nó. Ghi sau thì thắng, không khoá việc nào.
+- **Quyền** ([ADR-0025](../adr/0025-agent-ghi-thang-hoan-tac-bang-khoi-da-thay-doi.md)): agent ghi thẳng mọi thứ người dùng làm được, kể cả xong và mở lại việc, hoàn thành và mở lại mục tiêu; không có thẻ duyệt. Không xoá vĩnh viễn, không xoá channel, không đổi Cài đặt hay kết nối, trừ lịch chạy và ghi nhớ của nó: MCP local không có tool cho những việc này ([ADR-0034](../adr/0034-gioi-han-cung-cua-agent-la-khong-co-tool.md)). Ghi sau thì thắng, không khoá việc nào.
 - **Đã thay đổi:** khối cuối mỗi lượt có ghi dữ liệu, mỗi việc một dòng kèm Hoàn tác, cả khối có Hoàn tác cả lượt; lưu cùng cuộc, thoát app vẫn hoàn tác được tới khi việc bị đổi tiếp. Nhật ký hoạt động ghi tác nhân agent.
 - **Hỏi lại:** agent hỏi bằng câu hỏi kèm 2–4 nút lựa chọn; lượt dừng ở đó.
 - **Cuộc trò chuyện:** lịch sử nhiều cuộc, mới nhất ở trên, tiêu đề tự đặt, đổi tên và xoá được (không hỏi, có Hoàn tác); mở cuộc cũ thì nói tiếp được.
-- **Ghi nhớ và lịch chạy** ([ADR-0026](../adr/0026-lich-chay-va-ghi-nho-cua-agent.md)): agent ghi nhớ thói quen rút từ dữ liệu app đã có và tự đặt lịch chạy khi người dùng đồng ý. Lượt theo lịch chạy khi app đang chạy, lỡ giờ thì bỏ qua, mỗi lượt một cuộc mới.
+- **Ghi nhớ và lịch chạy** ([ADR-0026](../adr/0026-lich-chay-va-ghi-nho-cua-agent.md)): agent ghi nhớ thói quen rút từ dữ liệu app đã có và đề xuất lịch chạy; lịch chỉ được tạo hay sửa khi người dùng bấm [Tạo lịch] trên khối đề xuất ([ADR-0035](../adr/0035-lich-chay-chi-tao-khi-nguoi-dung-bam.md)). Lượt theo lịch chạy khi app đang chạy, lỡ giờ thì bỏ qua, mỗi lượt một cuộc mới.
 - **Thông báo:** lượt xong hoặc cần người dùng trả lời mà cửa sổ app không có focus thì bật thông báo Windows; đang trong app mà không xem cuộc đó thì toast. Bấm vào mở đúng cuộc.
 - Agent dọn Drift theo quy tắc Keep / Let go và xếp Nháp vào ngăn của [`features/drift.md`](features/drift.md); agent tạo việc vào Drift thì đặt thẳng ngăn nó chọn.
 

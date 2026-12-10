@@ -259,11 +259,11 @@ _Avoid_: Weekly Settle, nhắc nhịp
 ## AI
 
 **Trợ lý AI**:
-Agent chạy trên máy người dùng mà app kết nối tới (bản 1.0 chỉ hỗ trợ Claude Code). Agent đọc và ghi dữ liệu qua MCP local, ghi thẳng không cần duyệt; người dùng xem lại và hoàn tác ở khối Đã thay đổi. Agent không xoá vĩnh viễn, không xoá channel, không đổi Cài đặt hay kết nối, trừ lịch chạy và ghi nhớ của chính nó (chốt 05/12/2026, #18, thay "agent chỉ đề xuất, người dùng duyệt rồi app mới áp dụng").
+Agent chạy trên máy người dùng mà app kết nối tới (bản 1.0 chỉ hỗ trợ Claude Code). Agent đọc và ghi dữ liệu qua MCP local, ghi thẳng không cần duyệt; người dùng xem lại và hoàn tác ở khối Đã thay đổi. Agent không xoá vĩnh viễn, không xoá channel, không đổi Cài đặt hay kết nối, trừ lịch chạy và ghi nhớ của chính nó; MCP local không có tool cho những việc này (chốt 05/12/2026, #18, thay "agent chỉ đề xuất, người dùng duyệt rồi app mới áp dụng"; không có tool: chốt 10/12/2026, #24).
 _Avoid_: Sunny (tên hiển thị, không dùng trong quy tắc), LLM của app, Planning Agent
 
 **MCP local**:
-Bộ công cụ app mở trên chính máy người dùng để agent đọc dữ liệu và thao tác trong app.
+Bộ công cụ app mở trên chính máy người dùng để agent đọc dữ liệu và thao tác trong app. Chỉ lượt do app chạy được dùng; Claude Code hay Claude Desktop mà người dùng mở bên ngoài app không gọi được (chốt 08/12/2026, #24).
 _Avoid_: API AI, plugin
 
 **Harness**:
@@ -287,7 +287,7 @@ Ghi chú văn bản ngắn về thói quen của người dùng, do agent tự v
 _Avoid_: memory, hồ sơ thói quen
 
 **Lịch chạy**:
-Một lịch lặp (giờ trong ngày, các thứ trong tuần) kèm lời nhắn gửi agent, do agent tạo khi người dùng đồng ý. Tới giờ mà app đang chạy thì agent chạy một lượt trong một cuộc trò chuyện mới; lỡ giờ thì bỏ qua, không chạy bù (chốt 05/12/2026, #18).
+Một lịch lặp (giờ trong ngày, các thứ trong tuần) kèm lời nhắn gửi agent. Agent đề xuất, lịch chỉ được tạo hay sửa khi người dùng bấm nút trên khối đề xuất (chốt 10/12/2026, #24, thay "do agent tạo khi người dùng đồng ý"). Tới giờ mà app đang chạy thì agent chạy một lượt trong một cuộc trò chuyện mới; lỡ giờ thì bỏ qua, không chạy bù (chốt 05/12/2026, #18).
 _Avoid_: cron, cronjob, nhắc nhịp
 
 ## Đã bỏ

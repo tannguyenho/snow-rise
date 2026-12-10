@@ -1,6 +1,6 @@
 # Nhóm Agent
 
-Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#62); thêm FR-AG-54 theo #20, điểm 50–52 đã duyệt (#68); sửa FR-AG-06, 07, 52, 53 theo #21 (#72); sửa FR-AG-01, 10 theo #22 (#76); sửa FR-AG-01, 02, 48, 49 theo #74 (#79); sửa FR-AG-17, 50 theo #23 (#83)
+Cập nhật: 10/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#62); thêm FR-AG-54 theo #20, điểm 50–52 đã duyệt (#68); sửa FR-AG-06, 07, 52, 53 theo #21 (#72); sửa FR-AG-01, 10 theo #22 (#76); sửa FR-AG-01, 02, 48, 49 theo #74 (#79); sửa FR-AG-17, 50 theo #23 (#83); sửa FR-AG-04, 16, 27, 45 theo #24
 
 Flow, checklist nghiệm thu và FR của tab Agent: dò Claude Code, cách chạy một lượt, cuộc trò chuyện, hàng chờ, quyền của agent, khối Đã thay đổi, hỏi lại, ghi nhớ, lịch chạy và thông báo kết quả lượt. Nguồn là comment kết quả grilling ở #18, [ADR-0023](../../adr/0023-bo-ba-nhip-o-1-0-agent-la-khung-tro-chuyen.md) (bỏ ba nhịp, agent là khung trò chuyện), [ADR-0024](../../adr/0024-moi-truong-agent-chi-mcp-snow-rise.md) (môi trường chỉ có MCP của Snow Rise), [ADR-0025](../../adr/0025-agent-ghi-thang-hoan-tac-bang-khoi-da-thay-doi.md) (ghi thẳng, hoàn tác bằng khối Đã thay đổi), [ADR-0026](../../adr/0026-lich-chay-va-ghi-nho-cua-agent.md) (lịch chạy và ghi nhớ), cùng phần còn đúng của [ADR-0002](../../adr/0002-nhip-chay-bang-agent-claude-code-cua-nguoi-dung.md) (Claude Code của người dùng, cách gọi `claude -p`, app vẫn dùng đủ khi không có agent). Mô hình dữ liệu và ràng buộc chung nằm ở [`SRS.md`](../SRS.md) (mục 2.2, 2.4, PRIV-02, TEST-03); mâu thuẫn thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md): Trợ lý AI, MCP local, Harness, Cuộc trò chuyện, Lượt, Đã thay đổi, Ghi nhớ, Lịch chạy, Hoàn tác. Test case: [`tests/agent.md`](../tests/agent.md).
 
@@ -90,7 +90,7 @@ Mỗi lượt là một lần app chạy `claude -p` với `--output-format stre
 
 - **Thư mục làm việc** là thư mục riêng của app, không phải thư mục của người dùng.
 - **MCP:** chỉ MCP local của Snow Rise, truyền bằng `--mcp-config` kèm `--strict-mcp-config`, nên MCP khác người dùng đã cài trong Claude Code không được nạp.
-- **Tool:** tắt Bash và mọi tool đọc, ghi, sửa file của Claude Code; giữ WebSearch, WebFetch. Danh sách tool bị tắt cập nhật khi Claude Code thêm tool hệ thống mới (ADR-0024).
+- **Tool:** tắt Bash và mọi tool đọc, ghi, sửa file của Claude Code; giữ WebSearch, tắt WebFetch ([ADR-0036](../../adr/0036-agent-khong-co-webfetch.md)). Danh sách tool bị tắt cập nhật khi Claude Code thêm tool hệ thống mới (ADR-0024).
 - **Skills** của người dùng vẫn được nạp.
 - **Model và effort** của cuộc (mục 3.6). Chọn "Mặc định" thì app không truyền tham số đó.
 - **Nói tiếp:** cuộc đã có lượt trước thì app truyền ID phiên Claude Code của cuộc (`--resume`), nên agent nhớ những gì đã nói (#18).
@@ -107,7 +107,7 @@ Harness là hướng dẫn app đưa cho agent ở mỗi lượt, nằm trong ap
 - cách giúp người dùng lập kế hoạch ngày, dời việc chưa xong, dọn Drift (theo quy tắc chọn việc hỏi Keep / Let go và xếp Nháp vào ngăn của [`drift.md`](drift.md) mục 3.11) và tổng kết tuần, khi người dùng nhờ, khi tới một lịch chạy, hoặc khi người dùng bấm Nhắc cuối ngày hay Nhắc cuối tuần ([`thong-bao.md`](thong-bao.md) FR-TB-14, 15);
 - **tổng kết ngày** ([ADR-0028](../../adr/0028-nhac-dau-ngay-cuoi-ngay-cuoi-tuan-tong-ket-bang-agent.md), #21): việc đã xong, bản ghi thời gian so với Kế hoạch, việc bị dời, rồi gợi ý mai nên làm khác đi thế nào; agent được viết ghi nhớ từ đó (mục 3.15);
 - khi nào nên hỏi lại bằng tool hỏi (mục 3.12); hoàn thành, mở lại việc và mục tiêu chỉ khi người dùng yêu cầu hoặc đã dặn qua lời nhắn của lịch chạy hay ghi nhớ (ADR-0025);
-- cách đề xuất lịch chạy trong chat và chỉ tạo khi người dùng đồng ý (ADR-0026);
+- cách đề xuất lịch chạy bằng khối có nút [Tạo lịch]: lịch chỉ được tạo hay sửa khi người dùng bấm (ADR-0026, [ADR-0035](../../adr/0035-lich-chay-chi-tao-khi-nguoi-dung-bam.md));
 - cách viết ghi nhớ từ dữ liệu app đã có (mục 3.15);
 - **toàn bộ ghi nhớ** hiện có;
 - thời điểm hiện tại, timezone, giờ làm;
@@ -152,7 +152,7 @@ Harness là hướng dẫn, không phải rào chắn: những gì agent không 
 
 1. Người dùng gửi tin (hay một lịch chạy tới giờ, mục 3.17; hay bấm Nhắc cuối ngày, cuối tuần và app tự gửi lời nhắn tổng kết vào một cuộc mới, FR-TB-14, 15). Tin hiện trong cuộc ngay.
 2. Chữ của agent hiện dần, dạng markdown.
-3. **Tool đọc** (đọc dữ liệu app, WebSearch, WebFetch) hiện một dòng đang chạy, ví dụ "Đang xem việc hôm nay…". Xong thì các dòng đọc liền nhau gộp thành "Đã xem n nguồn", bấm để mở danh sách (điểm 18).
+3. **Tool đọc** (đọc dữ liệu app, WebSearch) hiện một dòng đang chạy, ví dụ "Đang xem việc hôm nay…". Xong thì các dòng đọc liền nhau gộp thành "Đã xem n nguồn", bấm để mở danh sách (điểm 18).
 4. **Tool ghi** hiện dòng đang chạy như tool đọc; xong thì dòng biến mất, thay đổi đã nằm trong dữ liệu và giao diện cập nhật ngay (mục 3.13).
 5. Lượt kết thúc theo một trong bốn cách: **xong**, **cần trả lời** (agent gọi tool hỏi, mục 3.12), **đã dừng** (mục 3.8), **lỗi** (mục 3.8). Lượt có ghi dữ liệu thì cuối lượt có khối Đã thay đổi (mục 3.11), kể cả khi lượt dừng hay lỗi.
 
@@ -257,7 +257,7 @@ Ghi nhớ là ghi chú văn bản ngắn về thói quen của người dùng (A
 
 Lịch chạy là lịch lặp kèm lời nhắn gửi agent (ADR-0026).
 
-- **Agent tạo, sửa, bật, tắt, xoá** lịch chạy qua tool. Mới kết nối thì chưa có lịch nào; agent đề xuất trong chat và chỉ tạo khi người dùng đồng ý (hướng dẫn của harness). Thay đổi lịch chạy của agent vào khối Đã thay đổi.
+- **Agent đề xuất tạo hay sửa lịch chạy; người dùng bấm thì app mới ghi** (ADR-0035). Tool đề xuất hiện trong cuộc một khối có đủ tên, giờ, các thứ, lời nhắn, model, effort, kèm nút [Tạo lịch] [Không]. Agent tắt, bật, xoá lịch chạy thẳng qua tool; những thay đổi này vào khối Đã thay đổi. Mới kết nối thì chưa có lịch nào.
 - **Mỗi lịch:** tên (1–60 ký tự), giờ trong ngày (HH:mm, theo timezone hiện tại), các thứ trong tuần (ít nhất một), lời nhắn gửi agent (1–2.000 ký tự), model, effort, bật/tắt (điểm 36). Chỉ có lịch lặp; không có lịch chạy một lần. Tối đa 10 lịch; tool tạo lịch thứ 11 trả lỗi.
 - Lịch mới bật sẵn; model và effort mặc định là lựa chọn gần nhất (SRS mục 2.4), agent đặt khác được.
 - **Danh sách** (☰ › Lịch chạy): mỗi lịch hiện tên, lịch lặp ("T2–T6 · 07:30"), lần chạy kế tiếp, lần chạy gần nhất kèm kết quả (Xong, Cần trả lời, Đã dừng, Lỗi), công tắc. Bấm lần chạy gần nhất thì mở cuộc của lần đó. Trống thì hiện một câu gợi ý nhờ agent đặt lịch.
@@ -343,13 +343,13 @@ Truy về: NT-AG-01, NT-AG-05
 
 ### Cách chạy
 
-**FR-AG-04** Mỗi lượt, app chạy `claude -p` với `--output-format stream-json` trong thư mục riêng của app; chỉ nạp MCP local của Snow Rise bằng `--mcp-config` kèm `--strict-mcp-config`; tắt Bash và mọi tool đọc, ghi, sửa file; giữ WebSearch, WebFetch và skills của người dùng. App không tạo, sửa hay xoá file nào trong thư mục cấu hình Claude Code của người dùng (ADR-0024).
+**FR-AG-04** Mỗi lượt, app chạy `claude -p` với `--output-format stream-json` trong thư mục riêng của app; chỉ nạp MCP local của Snow Rise bằng `--mcp-config` kèm `--strict-mcp-config`; tắt Bash và mọi tool đọc, ghi, sửa file; giữ WebSearch và skills của người dùng, tắt WebFetch (ADR-0036). App không tạo, sửa hay xoá file nào trong thư mục cấu hình Claude Code của người dùng (ADR-0024).
 Truy về: NT-AG-02
 
 **FR-AG-05** Lượt truyền model và effort của cuộc (lượt theo lịch: của lịch); giá trị "Mặc định" thì không truyền tham số đó. Cuộc đã có lượt trước thì lượt truyền ID phiên Claude Code của cuộc để nói tiếp. ID phiên của mỗi cuộc lưu cùng cuộc.
 Truy về: NT-AG-03, NT-AG-11
 
-**FR-AG-06** Mỗi lượt, app đưa harness vào lượt, gồm: hướng dẫn dùng tool và ba giới hạn cứng; cách giúp lập kế hoạch ngày, dời việc chưa xong, dọn Drift theo FR-DRIFT-30 đến 33, tổng kết tuần; tổng kết ngày (việc đã xong, bản ghi thời gian so với Kế hoạch, việc bị dời, rồi gợi ý; agent được viết ghi nhớ từ đó, ADR-0028); khi nào hỏi lại; chỉ hoàn thành, mở lại việc và mục tiêu khi người dùng yêu cầu hay đã dặn; đề xuất lịch chạy và chỉ tạo khi người dùng đồng ý; cách viết ghi nhớ; toàn bộ ghi nhớ hiện có; thời điểm hiện tại, timezone, giờ làm; với lượt theo lịch là tên và lời nhắn của lịch (ADR-0023, ADR-0026).
+**FR-AG-06** Mỗi lượt, app đưa harness vào lượt, gồm: hướng dẫn dùng tool và ba giới hạn cứng; cách giúp lập kế hoạch ngày, dời việc chưa xong, dọn Drift theo FR-DRIFT-30 đến 33, tổng kết tuần; tổng kết ngày (việc đã xong, bản ghi thời gian so với Kế hoạch, việc bị dời, rồi gợi ý; agent được viết ghi nhớ từ đó, ADR-0028); khi nào hỏi lại; chỉ hoàn thành, mở lại việc và mục tiêu khi người dùng yêu cầu hay đã dặn; đề xuất lịch chạy bằng khối có nút [Tạo lịch], lịch chỉ được tạo hay sửa khi người dùng bấm (ADR-0035); cách viết ghi nhớ; toàn bộ ghi nhớ hiện có; thời điểm hiện tại, timezone, giờ làm; với lượt theo lịch là tên và lời nhắn của lịch (ADR-0023, ADR-0026).
 Truy về: NT-AG-07, NT-AG-12
 
 **FR-AG-07** App chạy một lượt `claude -p` chỉ khi người dùng gửi một tin (gõ, câu gợi ý, nút lựa chọn, Thử lại, tin trong hàng chờ, hay lời nhắn tổng kết app tự gửi khi người dùng bấm Nhắc cuối ngày, cuối tuần theo FR-TB-15) hoặc khi một lịch chạy đang bật tới giờ (PRIV-02, ADR-0026, ADR-0028). Lần dò (FR-AG-01) chỉ chạy lệnh kiểm phiên bản và đăng nhập.
@@ -383,7 +383,7 @@ Truy về: NT-AG-03
 
 ### Một lượt
 
-**FR-AG-16** Tin của người dùng hiện trong cuộc ngay khi gửi. Chữ của agent hiện dần, dạng markdown. Mỗi lần gọi tool đọc (đọc dữ liệu app, WebSearch, WebFetch) hiện một dòng đang chạy; các dòng đọc liền nhau đã xong gộp thành "Đã xem n nguồn", bấm để mở danh sách. Tool ghi hiện dòng đang chạy, xong thì dòng biến mất. Không giới hạn thời gian một lượt.
+**FR-AG-16** Tin của người dùng hiện trong cuộc ngay khi gửi. Chữ của agent hiện dần, dạng markdown. Mỗi lần gọi tool đọc (đọc dữ liệu app, WebSearch) hiện một dòng đang chạy; các dòng đọc liền nhau đã xong gộp thành "Đã xem n nguồn", bấm để mở danh sách. Tool ghi hiện dòng đang chạy, xong thì dòng biến mất. Không giới hạn thời gian một lượt.
 Truy về: NT-AG-05
 
 **FR-AG-17** Khi một lượt của cuộc đang mở đang chạy, nút gửi thành nút Dừng. Bấm Dừng thì huỷ lượt: chữ đã hiện giữ, kèm dấu "Đã dừng"; dữ liệu agent đã ghi giữ nguyên và có khối Đã thay đổi; hàng chờ của cuộc tạm ngưng. Nhập dữ liệu cũng dừng lượt đang chạy theo cách này, rồi bỏ hàng chờ của mọi cuộc ([`du-lieu.md`](du-lieu.md) FR-DL-17).
@@ -423,7 +423,7 @@ Truy về: NT-AG-06
 **FR-AG-26** Agent ghi thẳng, không có thẻ duyệt, mọi thao tác người dùng làm được trên giao diện, gồm cả xong, mở lại việc; chuyển vào thùng rác và khôi phục; hoàn thành, mở lại mục tiêu; tạo, đổi tên, đổi màu channel. Agent đọc được mọi dữ liệu của app, kể cả việc trong thùng rác. Thay đổi của agent trên việc ghi nhật ký hoạt động (theo danh sách của FR-VIEC-57) với tác nhân agent.
 Truy về: NT-AG-07
 
-**FR-AG-27** Tool từ chối, dữ liệu không đổi và agent nhận lỗi, khi agent: xoá vĩnh viễn một việc hay đối tượng nào; xoá channel; đổi Cài đặt (kể cả công tắc tắt mọi lịch chạy) hay kết nối Google. Lịch chạy và ghi nhớ không thuộc giới hạn này. Giới hạn áp cả khi người dùng yêu cầu trong chat (ADR-0025).
+**FR-AG-27** MCP local không có tool để agent xoá vĩnh viễn một việc hay đối tượng nào, xoá channel, đổi Cài đặt (kể cả công tắc tắt mọi lịch chạy) hay kết nối Google. Tiến trình chính từ chối mọi lệnh không có trong hợp đồng tool, dữ liệu không đổi. Lịch chạy và ghi nhớ không thuộc giới hạn này. Giới hạn áp cả khi người dùng yêu cầu trong chat (ADR-0025, [ADR-0034](../../adr/0034-gioi-han-cung-cua-agent-la-khong-co-tool.md)).
 Truy về: NT-AG-07
 
 **FR-AG-28** Thao tác của agent chịu cùng luật nghiệp vụ như thao tác của người dùng: instance không vào Drift; thả vào ngày đã qua thì việc thành Hoàn thành (ADR-0019); mặc định của việc mới theo FR-VIEC-06, 08, 70; giới hạn của ghi nhớ (FR-AG-43) và lịch chạy (FR-AG-46). Thêm một luật riêng của agent: không xếp timebox chồng lên giờ bận (GC-09), dù người dùng tự xếp chồng vẫn được. Vi phạm thì tool trả lỗi, dữ liệu không đổi.
@@ -487,7 +487,7 @@ Truy về: NT-AG-12
 
 ### Lịch chạy
 
-**FR-AG-45** Agent tạo, sửa, bật, tắt, xoá lịch chạy qua tool; mỗi thay đổi vào khối Đã thay đổi. Mỗi lịch có tên (1–60 ký tự), giờ trong ngày (HH:mm theo timezone hiện tại), các thứ trong tuần (ít nhất một), lời nhắn (1–2.000 ký tự), model, effort, bật/tắt. Lịch mới bật sẵn, model và effort mặc định là lựa chọn gần nhất của máy. Không có lịch chạy một lần.
+**FR-AG-45** Agent tạo hay sửa lịch chạy bằng tool đề xuất: cuộc hiện khối đề xuất có đủ các trường của lịch, kèm nút [Tạo lịch] [Không]; chỉ khi người dùng bấm [Tạo lịch] thì app mới ghi (ADR-0035). Agent tắt, bật, xoá lịch chạy thẳng qua tool; mỗi thay đổi đó vào khối Đã thay đổi. Mỗi lịch có tên (1–60 ký tự), giờ trong ngày (HH:mm theo timezone hiện tại), các thứ trong tuần (ít nhất một), lời nhắn (1–2.000 ký tự), model, effort, bật/tắt. Lịch mới bật sẵn, model và effort mặc định là lựa chọn gần nhất của máy. Không có lịch chạy một lần.
 Truy về: NT-AG-13
 
 **FR-AG-46** Tối đa 10 lịch chạy; tool tạo lịch thứ 11 trả lỗi, dữ liệu không đổi. Lịch chạy là dữ liệu của hồ sơ.
@@ -566,7 +566,7 @@ Mười điểm suy ra ở cuối comment kết quả #18, viết vào FR như �
 15. **Danh sách skills lấy từ lượt gần nhất**, chèn `/<tên skill> ` mà chưa gửi (FR-AG-12).
 16. **Quota lấy từ lượt gần nhất trên cả app**, không theo cuộc, vì quota là của tài khoản (FR-AG-14).
 17. **Đổi model mà effort không còn hợp lệ** thì effort về "Mặc định" (FR-AG-15).
-18. **WebSearch, WebFetch tính là tool đọc**, gộp vào "Đã xem n nguồn"; tool ghi không để lại dòng vì thay đổi đã ở khối Đã thay đổi (FR-AG-16).
+18. **WebSearch tính là tool đọc**, gộp vào "Đã xem n nguồn"; tool ghi không để lại dòng vì thay đổi đã ở khối Đã thay đổi (FR-AG-16).
 19. **Không nói tiếp được phiên cũ** (Claude Code không còn phiên đó) là một loại lỗi, gợi ý mở cuộc mới (FR-AG-18).
 20. **Thử lại là một tin mới**: xếp hàng nếu có lượt khác chạy, không làm hàng chờ tạm ngưng chạy tiếp (FR-AG-20).
 21. **Thứ tự chạy giữa các cuộc:** lượt xong thì ưu tiên cuộc khác cuộc vừa chạy (cuộc chờ lâu nhất trước), để khớp câu của #18 "chạy sau lượt đang chạy của A (không chờ hết hàng chờ của A)" cả khi A có tin vào hàng trước tin của B. Cách khác là xếp chung theo thời điểm vào hàng, nhưng khi đó tin của A vào trước sẽ chạy trước tin của B, trái câu nguồn. đã chọn theo đề xuất 05/12/2026 ở #62 (FR-AG-21).

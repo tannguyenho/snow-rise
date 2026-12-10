@@ -19,3 +19,5 @@ Ba giới hạn cứng, tool từ chối dù người dùng có yêu cầu: khô
 - Giới hạn cứng nằm ở tool, không ở harness, để lệnh chèn trong nội dung việc hay trang web không vượt qua được.
 
 Chốt 05/12/2026 (nguồn: issue #18, Q5, Q12, Q13, Q22, Q36, Q37, Q42, Q43). Thay phần "agent chỉ đề xuất, người dùng duyệt" của [ADR-0002](0002-nhip-chay-bang-agent-claude-code-cua-nguoi-dung.md) và một dòng hệ quả của [ADR-0004](0004-muc-tieu-hoan-thanh-bang-tay-theo-tuan.md).
+
+Ghi chú 10/12/2026: ba giới hạn cứng nay là không có tool, không phải tool có mà từ chối; tiến trình chính chỉ nhận lệnh có trong hợp đồng ([ADR-0034](0034-gioi-han-cung-cua-agent-la-khong-co-tool.md), #24). Lịch chạy không còn do agent ghi thẳng: agent đề xuất, người dùng bấm thì app mới tạo hay sửa; tắt, bật, xoá vẫn ghi thẳng ([ADR-0035](0035-lich-chay-chi-tao-khi-nguoi-dung-bam.md)).

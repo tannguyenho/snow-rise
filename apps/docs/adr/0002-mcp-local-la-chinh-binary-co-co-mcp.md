@@ -16,3 +16,5 @@ Lý do: bản cài chỉ có một file chạy, không cần cấu hình sidecar
 - Tiến trình MCP không bao giờ ghi DB, đúng CLD-07.
 
 Chốt 08/12/2026 (nguồn: issue #84, vòng 2 Q18).
+
+Ghi chú 10/12/2026: kênh nối và xác thực chốt ở [ADR app 0012](0012-mcp-noi-tien-trinh-chinh-qua-named-pipe-token-theo-luot.md) (named pipe, token theo lượt); hợp đồng tool ở [ADR-0033](../../../docs/adr/0033-hop-dong-mcp-local-tool-theo-viec-ghi-hang-loat.md) và `docs/product/mcp-local.md` (#24).

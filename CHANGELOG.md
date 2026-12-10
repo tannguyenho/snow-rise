@@ -2,6 +2,12 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-10 · Chốt hợp đồng MCP local (#24)
+
+- Tool chia theo việc người dùng giao cho agent, khoảng 20 tool; một tool đọc trả đủ một khoảng ngày cho việc lập kế hoạch; tool ghi nhận nhiều đối tượng, một lời gọi được hết hoặc không gì; giờ địa phương, UUID đầy đủ; MCP thuần, `mcp-local.md` là nguồn duy nhất. Agent không chạy timer, không nhân bản, không xoá mục tiêu ([ADR-0033](docs/adr/0033-hop-dong-mcp-local-tool-theo-viec-ghi-hang-loat.md)).
+- Ba giới hạn cứng là không có tool; tiến trình chính chỉ nhận lệnh có trong hợp đồng ([ADR-0034](docs/adr/0034-gioi-han-cung-cua-agent-la-khong-co-tool.md)). Lịch chạy chỉ được tạo hay sửa khi người dùng bấm [Tạo lịch] ([ADR-0035](docs/adr/0035-lich-chay-chi-tao-khi-nguoi-dung-bam.md)). Agent không có WebFetch ([ADR-0036](docs/adr/0036-agent-khong-co-webfetch.md)).
+- Named pipe chỉ user hiện tại mở được, không cổng mạng nào; token theo lượt, cấu hình MCP truyền bằng chuỗi, không ghi file (ADR app 0012). SRS CLD-07, SAFE-05, GC-09 (agent chỉ xếp chồng giờ bận khi người dùng yêu cầu); PRD mục Agent; glossary **Trợ lý AI**, **MCP local**, **Lịch chạy**; ghi chú ADR-0006, 0024, 0025, 0026, ADR app 0002. Sửa theo: FR-AG-04, 27, 45, TC-AG-05, 27, 45, TC-SRS-22. Viết `mcp-local.md` và quét phần còn lại ở ticket kế tiếp.
+
 ## 2026-12-08 · Nền kỹ thuật trước milestone code (#84)
 
 - 11 ADR app đầu tiên trong `apps/docs/adr/`: Cargo workspace với crate `core` không phụ thuộc Tauri; MCP local là chính binary của app chạy với `--mcp`; `rusqlite` bundled, một kết nối, `synchronous=FULL`, bảng `STRICT`; kiểu lưu (UUID chuỗi, thời điểm mili giây UTC, file xuất dùng chung giá trị); migration tự viết, file xuất cũ nâng cấp bằng chính các migration; `quick_check` khi mở, `integrity_check` trước sao lưu; identifier `io.github.tannguyenho.snowrise`, dữ liệu trong `%LOCALAPPDATA%`; Rust là nguồn đúng duy nhất, event `data-changed`, TanStack Query, không optimistic update; Hoàn tác ở Rust; thứ tự bằng khoá phân số; "đã xoá" không phải trạng thái.

@@ -19,3 +19,5 @@ Drift vẫn là danh sách chờ duy nhất, nhưng chia thành sáu ngăn, xế
 - Agent tạo việc vào Drift thì đề xuất luôn một ngăn. Người dùng không duyệt thì việc ở lại Nháp.
 
 Chốt 03/12/2026 (nguồn: issue #13; FR ở #35).
+
+Ghi chú 10/12/2026: câu "người dùng không duyệt thì việc ở lại Nháp" đã thay từ #18: agent ghi thẳng việc vào ngăn nó chọn, không có duyệt ([ADR-0025](0025-agent-ghi-thang-hoan-tac-bang-khoi-da-thay-doi.md), FR-DRIFT-33).

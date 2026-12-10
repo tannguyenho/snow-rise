@@ -17,3 +17,6 @@ Cách viết cũ của một hành vi đã đổi hay đã bỏ. `scripts/check-
 - `vào thẳng hôm nay` → vào màn mở app, mặc định Hôm nay (#74)
 - `giữ vài bản` → giữ 7 bản sao lưu mới nhất, không tính theo ngày lịch (#23)
 - `khôi phục chỉ dùng cho thùng rác` → khôi phục là lấy lại cái đã mất: việc từ thùng rác, dữ liệu từ bản sao lưu (#23)
+- `websearch,? (và )?webfetch|webfetch,? (và )?websearch` → agent chỉ giữ WebSearch, WebFetch bị tắt (#24, [ADR-0036](../adr/0036-agent-khong-co-webfetch.md))
+- `tool (từ chối|trả lỗi)[^.]{0,80}(xoá vĩnh viễn|xoá channel)` → MCP local không có tool xoá vĩnh viễn, xoá channel, đổi Cài đặt hay kết nối Google; client giả gửi lệnh ngoài hợp đồng thì tiến trình chính từ chối (#24, [ADR-0034](../adr/0034-gioi-han-cung-cua-agent-la-khong-co-tool.md))
+- `(chỉ )?tạo( lịch chạy)? khi người dùng đồng ý|tự đặt lịch chạy` → agent đề xuất lịch chạy; lịch chỉ được tạo hay sửa khi người dùng bấm [Tạo lịch] (#24, [ADR-0035](../adr/0035-lich-chay-chi-tao-khi-nguoi-dung-bam.md))

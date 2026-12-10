@@ -374,11 +374,11 @@ Ghi chú: test chi tiết của hành vi cửa sổ widget ở TC-WIN-27 đến 
 | 2 | Tìm ba chuỗi dữ liệu trong thư mục log | Không tìm thấy |
 | 3 | Ghi log tới khi vượt giới hạn dung lượng (giới hạn ghi ở `apps/docs/` khi lập milestone code) | File log cũ nhất bị xoá. Tổng dung lượng thư mục log không vượt giới hạn |
 
-#### TC-SRS-22 · MCP local không mở cổng mạng ra ngoài máy
+#### TC-SRS-22 · MCP local không mở cổng mạng, chỉ nhận lượt đang chạy
 
 | | |
 |---|---|
-| Truy về | SAFE-05, CLD-07. FR: chờ #24 |
+| Truy về | SAFE-05, CLD-07. FR: chờ #95 |
 | Dạng | Chính |
 | Ưu tiên | P2 |
 | Cách chạy | Thủ công |
@@ -386,9 +386,10 @@ Ghi chú: test chi tiết của hành vi cửa sổ widget ở TC-WIN-27 đến 
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Nhắn agent "Lập kế hoạch hôm nay". Trong lúc agent chạy, liệt kê các cổng đang lắng nghe của tiến trình app và tiến trình MCP local | Không có cổng nào lắng nghe trên địa chỉ khác `127.0.0.1` hay `::1`. Có cổng loopback hay không: chờ #24 |
+| 1 | Nhắn agent "Lập kế hoạch hôm nay". Trong lúc agent chạy, liệt kê các cổng đang lắng nghe của tiến trình app và tiến trình MCP local | Không có cổng nào lắng nghe, kể cả trên `127.0.0.1` hay `::1`. Tiến trình MCP nối tới tiến trình chính qua một named pipe; ACL của pipe chỉ cho user Windows hiện tại |
 | 2 | Agent tạo một việc | Việc được ghi qua tiến trình chính, hiện trong app ngay mà không cần tải lại |
-| 3 | Thoát hẳn app, chạy lại `claude` với cấu hình MCP của lần trước | Agent không gọi được tool nào của app, không có dữ liệu nào bị ghi |
+| 3 | Trong lúc lượt chạy, chép tham số `--mcp-config` (có token) từ dòng lệnh của `claude`. Chờ lượt xong, chạy `claude` với cấu hình đó và bảo nó tạo một việc | Tiến trình chính từ chối vì token thuộc lượt đã kết thúc; không có dữ liệu nào bị ghi |
+| 4 | Thoát hẳn app, làm lại bước 3 | Agent không gọi được tool nào của app, không có dữ liệu nào bị ghi |
 
 Ghi chú: cổng loopback ngẫu nhiên lúc đăng nhập Google (GC-02) chỉ mở trong lúc đăng nhập, không thuộc MCP local.
 

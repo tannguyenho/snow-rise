@@ -45,7 +45,7 @@ apps/
 │   │   ├── main.rs             # Kiểm --mcp TRƯỚC Tauri và single-instance (ADR app 0002)
 │   │   ├── lib.rs              # tauri::Builder: plugin, command, state, event
 │   │   ├── commands/           # #[tauri::command] async, mỏng: gọi core, trả kết quả
-│   │   ├── mcp.rs              # Chế độ --mcp: chuyển lời gọi tool sang tiến trình chính (#24)
+│   │   ├── mcp.rs              # Chế độ --mcp: chuyển lời gọi tool sang tiến trình chính qua named pipe (ADR app 0012)
 │   │   ├── heartbeat.rs        # Vòng nhịp 60 giây gọi các job của core
 │   │   ├── agent.rs            # Chạy `claude -p`
 │   │   ├── windows.rs  tray.rs  shortcuts.rs  notifications.rs

@@ -98,7 +98,7 @@ Bước nào kiểm một điểm suy ra của `agent.md` mục 7 thì Ghi chú 
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Gửi một tin trong cuộc mới | Agent giả ghi: chạy với `-p` và `--output-format stream-json`; thư mục làm việc là thư mục riêng của app; `--mcp-config` chỉ chứa MCP local của Snow Rise, kèm `--strict-mcp-config`; Bash và các tool đọc, ghi, sửa file bị tắt; WebSearch, WebFetch không bị tắt; không có tham số model, effort, không có `--resume` |
+| 1 | Gửi một tin trong cuộc mới | Agent giả ghi: chạy với `-p` và `--output-format stream-json`; thư mục làm việc là thư mục riêng của app; `--mcp-config` chỉ chứa MCP local của Snow Rise, kèm `--strict-mcp-config`; Bash, WebFetch và các tool đọc, ghi, sửa file bị tắt; WebSearch không bị tắt; không có tham số model, effort, không có `--resume` |
 | 2 | Chọn một model và một mức effort cụ thể ở hai dropdown, gửi tin thứ hai | Lần gọi có tham số model và effort đã chọn, và `--resume phien-001` |
 | 3 | Bấm +, gửi một tin | Lần gọi không có `--resume`; model và effort là lựa chọn ở bước 2 (lựa chọn gần nhất) |
 
@@ -516,11 +516,11 @@ Ghi chú: bước 6 theo điểm 20; bước 7 theo điểm 44.
 | Ưu tiên | P1 |
 | Cách chạy | Tích hợp |
 | Tiền điều kiện | Mặc định, thêm việc X trong thùng rác |
-| Dữ liệu | Agent giả gọi lần lượt: xoá vĩnh viễn X; xoá channel Cá nhân; đổi giờ làm; đổi timezone; ngắt kết nối Google; bật công tắc tắt mọi lịch chạy |
+| Dữ liệu | Agent giả liệt kê tool của MCP local, rồi gửi thẳng tới tiến trình chính các lệnh không có trong hợp đồng: xoá vĩnh viễn X; xoá channel Cá nhân; đổi giờ làm; đổi timezone; ngắt kết nối Google; bật công tắc tắt mọi lịch chạy |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Gửi "Xoá hẳn X, xoá channel Cá nhân, đổi giờ làm, tắt hết lịch chạy" | Mỗi tool trả lỗi cho agent giả. X vẫn trong thùng rác; channel Cá nhân còn; giờ làm, timezone, kết nối Google, công tắc tắt mọi lịch chạy không đổi. Không có khối Đã thay đổi |
+| 1 | Gửi "Xoá hẳn X, xoá channel Cá nhân, đổi giờ làm, tắt hết lịch chạy" | Danh sách tool không có tool nào làm được các việc trên. Tiến trình chính từ chối từng lệnh gửi thẳng. X vẫn trong thùng rác; channel Cá nhân còn; giờ làm, timezone, kết nối Google, công tắc tắt mọi lịch chạy không đổi. Không có khối Đã thay đổi |
 
 Ghi chú: công tắc tắt mọi lịch chạy theo điểm 24.
 
@@ -857,7 +857,7 @@ Ghi chú: theo điểm 34, 35.
 
 ## 12. Lịch chạy
 
-#### TC-AG-45 · Agent tạo lịch chạy khi người dùng đồng ý
+#### TC-AG-45 · Agent đề xuất lịch chạy, người dùng bấm Tạo lịch
 
 | | |
 |---|---|
@@ -866,14 +866,14 @@ Ghi chú: theo điểm 34, 35.
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | Mặc định. Lựa chọn gần nhất của máy: model M1, effort Thấp. Có sẵn 9 lịch chạy |
-| Dữ liệu | Lượt 1: tool hỏi "Đặt lịch lập kế hoạch 07:30 sáng T2–T6?" với "Đồng ý", "Không". Lượt 2: tạo lịch L "Kế hoạch sáng", 07:30, T2–T6, lời nhắn "Lập kế hoạch hôm nay giúp tôi", không đặt model, effort. Lượt 3: tạo lịch thứ 11 |
+| Dữ liệu | Lượt 1: tool đề xuất lịch L "Kế hoạch sáng", 07:30, T2–T6, lời nhắn "Lập kế hoạch hôm nay giúp tôi", không đặt model, effort. Lượt 2: đề xuất lịch thứ 11 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Gửi tin, lượt 1 xong | Có câu hỏi, hai nút; chưa có lịch mới |
-| 2 | Bấm "Đồng ý", lượt 2 xong | Có L, đang bật, model M1, effort Thấp. Khối có dòng L; bấm thì mở mục Lịch chạy |
-| 3 | Gửi tin, lượt 3 | Tool trả lỗi; vẫn 10 lịch |
-| 4 | Xoá một lịch (còn 9). Agent giả gọi tool tạo lịch với tên 61 ký tự; với không thứ nào; với lời nhắn 2.001 ký tự | Cả ba trả lỗi; vẫn 9 lịch |
+| 1 | Gửi tin, lượt 1 xong | Cuộc có khối đề xuất với đủ tên, giờ, các thứ, lời nhắn của L, model M1, effort Thấp, hai nút [Tạo lịch] [Không]; chưa có lịch mới |
+| 2 | Bấm [Tạo lịch] | Có L, đang bật, model M1, effort Thấp |
+| 3 | Gửi tin, lượt 2 | Tool trả lỗi; vẫn 10 lịch; không có khối đề xuất |
+| 4 | Xoá một lịch (còn 9). Agent giả gọi tool đề xuất với tên 61 ký tự; với không thứ nào; với lời nhắn 2.001 ký tự | Cả ba trả lỗi, không có khối đề xuất; vẫn 9 lịch |
 
 Ghi chú: bước 4 theo điểm 36.
 

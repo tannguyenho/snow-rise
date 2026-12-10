@@ -14,3 +14,5 @@ Mỗi lượt, app chạy `claude -p` trong thư mục riêng của app, chỉ n
 - App dò Claude Code khi mở app, khi mở mục Agent trong Cài đặt và khi bấm "Kiểm tra lại": đã cài, đã đăng nhập, đủ phiên bản tối thiểu (bản cũ hơn coi như chưa cài, Cài đặt báo cần cập nhật).
 
 Chốt 05/12/2026 (nguồn: issue #18, Q2, Q3, Q39).
+
+Ghi chú 10/12/2026: WebFetch cũng bị tắt, agent chỉ giữ WebSearch, để lệnh chèn không mang được dữ liệu ra khỏi máy ([ADR-0036](0036-agent-khong-co-webfetch.md), #24).

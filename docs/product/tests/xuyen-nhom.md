@@ -135,7 +135,7 @@ Một tuần ISO đi qua việc dở, trôi vào Drift, mục tiêu và một l�
 
 | | |
 |---|---|
-| Truy về | CLD-09, CLD-10, FR-DRIFT-03, FR-DRIFT-26, FR-DRIFT-27, FR-DRIFT-28, FR-DRIFT-30, FR-DRIFT-31, FR-DRIFT-32, FR-MT-06, FR-MT-11, FR-MT-13, FR-MT-15, FR-HN-12, FR-HN-13, FR-HN-14, FR-AG-49, FR-AG-51, FR-AG-52, FR-TB-12, FR-TB-13. FR: chờ #24 |
+| Truy về | CLD-09, CLD-10, FR-DRIFT-03, FR-DRIFT-26, FR-DRIFT-27, FR-DRIFT-28, FR-DRIFT-30, FR-DRIFT-31, FR-DRIFT-32, FR-MT-06, FR-MT-11, FR-MT-13, FR-MT-15, FR-HN-12, FR-HN-13, FR-HN-14, FR-AG-49, FR-AG-51, FR-AG-52, FR-TB-12, FR-TB-13. FR: chờ #95 |
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |

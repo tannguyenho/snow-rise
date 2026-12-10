@@ -20,3 +20,5 @@ Agent không chỉ chạy khi người dùng bấm. Agent tự đặt **lịch c
 Chốt 05/12/2026 (nguồn: issue #18, Q15–Q18, Q28, Q29, Q35, Q40, Q41).
 
 Ghi chú 05/12/2026: #21 không chỉ có thông báo kết quả của lượt. Nhóm Thông báo có sáu loại: Nhắc đầu ngày, Nhắc cuối ngày, Nhắc cuối tuần, Việc tới giờ, Sự kiện Google, Agent ([ADR-0028](0028-nhac-dau-ngay-cuoi-ngay-cuoi-tuan-tong-ket-bang-agent.md)). Lịch chạy vẫn đúng như trên; bật cùng giờ với một lời nhắc thì có hai thông báo.
+
+Ghi chú 10/12/2026: agent không tự tạo hay sửa lịch chạy khi người dùng "đồng ý trong chat". Tool chỉ hiện khối đề xuất kèm nút [Tạo lịch]; người dùng bấm thì app mới ghi. Tắt, bật, xoá vẫn do agent làm thẳng ([ADR-0035](0035-lich-chay-chi-tao-khi-nguoi-dung-bam.md), #24).

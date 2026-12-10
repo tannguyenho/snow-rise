@@ -27,7 +27,7 @@ Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ c
 | Bộ lọc channel dạng `#personal +2 ×` (quy tắc chung cho mọi bộ lọc) | Bộ lọc của Lưu trữ, tab Hôm nay và tab Lịch ở màn Lưu trữ: [`drift.md`](drift.md) |
 | Màn Lịch: kiểu xem, header, trục giờ, thanh bên có tab Hôm nay | Kết nối Google, chọn lịch, lỗi kết nối, đồng bộ, nút ↻ của timebox chưa đồng bộ: [`lich-google.md`](lich-google.md) FR-GC-01 đến 09, 14 đến 16, 21 đến 26; SRS mục 6 |
 | Timebox đã đặt, timebox tạm, block, khối chồng, timebox khi chạy timer và khi xong việc | Màn Tập trung, timer, bản ghi thời gian, tự dừng: [`tap-trung.md`](tap-trung.md). Nhắc trước giờ bắt đầu của timebox đã đặt (Việc tới giờ): [`thong-bao.md`](thong-bao.md) FR-TB-18 đến 22 |
-| Cách vẽ sự kiện Google trên lịch, popover sự kiện | Agent xếp lịch trong giờ làm, tránh giờ bận: [`agent.md`](agent.md) FR-AG-06, 28; tool MCP: #24 |
+| Cách vẽ sự kiện Google trên lịch, popover sự kiện | Agent xếp lịch trong giờ làm, tránh giờ bận: [`agent.md`](agent.md) FR-AG-06, 28; tool `get_days`, `update_tasks`: [`mcp-local.md`](../mcp-local.md) |
 | Kiểu xem Tháng; lần dự kiến trên lịch và danh sách | Design các màn này: ticket design gắn label `subframe` (tạo sau) |
 
 ## 2. Bố cục
@@ -93,7 +93,7 @@ Theo [ADR-0017](../../adr/0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md).
 - **Onboarding** có một màn riêng để chọn giờ làm: màn Chọn giờ làm việc, sau màn Giới thiệu; thanh trượt chọn sẵn 08:00–18:00 ([`onboarding.md`](onboarding.md) FR-OB-11 đến 13).
 - **Cài đặt › Lịch:** chỉnh giờ làm bằng cùng thanh trượt đó, thả tay là lưu, áp ngay cho hôm nay ([`cai-dat.md`](cai-dat.md) FR-CD-10 đến 12).
 - Giờ làm nằm trong một ngày: kết thúc sau bắt đầu ít nhất 15 phút, không quá 24:00. Thanh trượt không cho hai đầu vượt nhau, nên không có giá trị sai để báo lỗi.
-- Giờ làm dùng cho: tô nhạt phần ngoài giờ làm trên lịch (mục 3.9), xếp hàng timebox tạm (mục 3.13), và agent lập kế hoạch ([`agent.md`](agent.md) FR-AG-06, #24). Giờ làm không chặn thao tác nào của người dùng: kéo việc ra ngoài giờ làm vẫn được.
+- Giờ làm dùng cho: tô nhạt phần ngoài giờ làm trên lịch (mục 3.9), xếp hàng timebox tạm (mục 3.13), và agent lập kế hoạch ([`agent.md`](agent.md) FR-AG-06; giờ làm nằm trong kết quả của `get_days`, [`mcp-local.md`](../mcp-local.md)). Giờ làm không chặn thao tác nào của người dùng: kéo việc ra ngoài giờ làm vẫn được.
 
 ### 3.2 Bảng: cuộn và header
 

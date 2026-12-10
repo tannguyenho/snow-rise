@@ -1,6 +1,6 @@
 # Nhóm Google Calendar
 
-Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#65), sửa theo #22 (#76), sửa FR-GC-01 theo #74 (#79), sửa FR-GC-28 theo #23 (#83)
+Cập nhật: 10/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#65), sửa theo #22 (#76), sửa FR-GC-01 theo #74 (#79), sửa FR-GC-28 theo #23 (#83); sửa theo #24 (#95)
 
 Flow, checklist nghiệm thu và FR của kết nối Google Calendar: phần kết nối của mục Lịch trong Cài đặt, kết nối và kết nối lại, chọn lịch, kéo sự kiện về, ghi timebox lên lịch Snow Rise, timebox chưa đồng bộ, sửa bên Google, lỗi kết nối, ngắt kết nối, vòng đời lịch Snow Rise. Nguồn là comment kết quả grilling ở #19 và #11, [ADR-0003](../../adr/0003-ket-noi-google-calendar-tren-may-lich-rieng.md) (kết nối chạy trên máy, ghi vào lịch riêng; kể cả ghi chú 05/12/2026 ở cuối) và [ADR-0027](../../adr/0027-vong-doi-lich-snow-rise.md) (vòng đời lịch Snow Rise). Yêu cầu GC-01 đến GC-17 nằm ở [SRS mục 6](../SRS.md#6-tích-hợp-google-calendar); mô hình dữ liệu ở SRS mục 2.2, 2.4, CLD-11, CLD-13. Mâu thuẫn với SRS thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md): Sự kiện ngoài, Lịch Snow Rise, Lỗi kết nối, Chưa đồng bộ, Timebox, Timebox đã đặt, Timebox tạm. Test case: [`tests/lich-google.md`](../tests/lich-google.md).
 
@@ -19,7 +19,7 @@ Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ c
 | Kết nối, kết nối lại, thiếu scope, nhận ra tài khoản | Trạng thái phát hành của OAuth app, giới hạn 100 người dùng: GC-04 (không có hành vi trong app) |
 | Chọn lịch, lịch mới, lịch biến mất bên Google | Cách vẽ sự kiện Google trên lịch, popover, khối chồng: [`bang-va-lich.md`](bang-va-lich.md) FR-BL-19, 33, 34, 36 |
 | Lượt kéo, đẩy ngay, timebox chưa đồng bộ và nút ↻ | Cách vẽ, kéo, co block timebox: [`bang-va-lich.md`](bang-va-lich.md) FR-BL-26, 27 (block nhường chỗ cho ↻ theo FR-GC-15) |
-| Bản sao sự kiện ngoài, giờ bận | Agent tránh giờ bận: [`agent.md`](agent.md) FR-AG-28; tool đọc giờ bận: #24. Hàng timebox tạm né giờ bận: [`bang-va-lich.md`](bang-va-lich.md) FR-BL-28 |
+| Bản sao sự kiện ngoài, giờ bận | Agent tránh giờ bận: [`agent.md`](agent.md) FR-AG-28; tool đọc giờ bận `get_days`, lỗi `overlaps_busy`: [`mcp-local.md`](../mcp-local.md). Hàng timebox tạm né giờ bận: [`bang-va-lich.md`](bang-va-lich.md) FR-BL-28 |
 | Ghi timebox lên lịch Snow Rise, sửa bên Google, lỗi kết nối, ngắt kết nối | Việc nào có timebox, khi nào timebox bị gỡ: [`bang-va-lich.md`](bang-va-lich.md) FR-BL-23, 32, [`viec.md`](viec.md) FR-VIEC-20, 49, 51 |
 | Lịch Snow Rise bị xoá bên Google, kết nối lại, đối chiếu sau khi nhập dữ liệu | Flow nhập dữ liệu và khôi phục từ bản sao lưu (chọn file, thay thế toàn bộ): [`du-lieu.md`](du-lieu.md) FR-DL-14 đến 18, gọi FR-GC-28 sau khi nhập; khôi phục ở màn Giới thiệu của onboarding: FR-DL-27 |
 | | Nhắc trước sự kiện Google: [`thong-bao.md`](thong-bao.md) FR-TB-23, 24 |
@@ -152,7 +152,7 @@ Theo GC-09.
 - Sự kiện cả ngày không chặn giờ.
 - Sự kiện có giờ là **bận**, trừ sự kiện "Rảnh" (`transparency: transparent`) và sự kiện "nơi làm việc" (`workingLocation`). Sự kiện "Vắng mặt" (`outOfOffice`) là bận.
 - Lịch đang ẩn trong menu `Hiện lịch` vẫn là giờ bận; lịch không được chọn thì không, vì app không có bản sao của nó.
-- Giờ bận dùng cho: agent không đặt timebox chồng lên (FR-AG-28), hàng timebox tạm né (FR-BL-28). Người dùng tự kéo chồng vẫn được; lập lịch cứng vẫn tạo timebox đúng giờ (FR-VIEC-35). Timebox tạm không phải giờ bận.
+- Giờ bận dùng cho: agent không đặt timebox chồng lên, trừ khi người dùng yêu cầu rõ (FR-AG-28), hàng timebox tạm né (FR-BL-28). Người dùng tự kéo chồng vẫn được; lập lịch cứng vẫn tạo timebox đúng giờ (FR-VIEC-35). Timebox tạm không phải giờ bận.
 - Cách vẽ trên lịch: [`bang-va-lich.md`](bang-va-lich.md) mục 3.15, 3.16.
 
 ### 3.6 Ghi timebox lên lịch Snow Rise
@@ -282,7 +282,7 @@ Theo GC-17, ADR-0027. Flow nhập (chọn file, thay thế toàn bộ) ở [`du-
 
 - [ ] **NT-GC-01** Kết nối một tài khoản Google từ Cài đặt hay từ menu `Hiện lịch`, chọn đúng tài khoản trong trình duyệt, huỷ được khi đang chờ.
 - [ ] **NT-GC-02** Chọn lịch Google nào được đồng bộ; lịch mới thêm hay lịch biến mất bên Google không làm phiền.
-- [ ] **NT-GC-03** Thấy sự kiện Google tự cập nhật mà không phải làm gì, kể cả khi offline; agent và giờ gợi ý không xếp chồng lên giờ bận.
+- [ ] **NT-GC-03** Thấy sự kiện Google tự cập nhật mà không phải làm gì, kể cả khi offline; agent (trừ khi mình yêu cầu) và giờ gợi ý không xếp chồng lên giờ bận.
 - [ ] **NT-GC-04** Timebox hiện trên lịch Snow Rise của Google ngay sau khi đặt, và biến mất khi gỡ.
 - [ ] **NT-GC-05** Đổi giờ hay xoá sự kiện timebox trên Google thì app đổi theo, mà không làm hỏng những ngày đã qua.
 - [ ] **NT-GC-06** Biết timebox nào chưa lên được Google và đồng bộ lại bằng một lần bấm.
@@ -332,7 +332,7 @@ Truy về: NT-GC-03
 **FR-GC-10** App giữ bản sao sự kiện của các lịch được chọn từ ngày đầu tháng trước tới hết 3 tháng tới, làm mới ở mỗi lượt, sự kiện lặp bung thành từng lần; ngày ngoài phạm vi thì tải khi xem (FR-BL-19). Mỗi bản sao có UUID riêng, nguồn và ID của Google ở trường riêng không làm khoá; bản sao không có trong file xuất và bị xoá khi ngắt kết nối. Offline thì bản sao vẫn hiện (GC-08, CLD-11, CLD-13).
 Truy về: NT-GC-03
 
-**FR-GC-11** Sự kiện đã từ chối không hiện và không phải giờ bận. Sự kiện cả ngày không phải giờ bận. Sự kiện có giờ là giờ bận, trừ sự kiện "Rảnh" (`transparent`) và "nơi làm việc" (`workingLocation`); "Vắng mặt" (`outOfOffice`) là bận. Lịch ẩn trong menu `Hiện lịch` vẫn là giờ bận. Agent không đặt timebox chồng lên giờ bận (FR-AG-28); hàng timebox tạm né giờ bận (FR-BL-28); người dùng tự kéo chồng và lập lịch cứng vẫn tạo timebox đúng giờ (FR-BL-24, FR-VIEC-35) (GC-09).
+**FR-GC-11** Sự kiện đã từ chối không hiện và không phải giờ bận. Sự kiện cả ngày không phải giờ bận. Sự kiện có giờ là giờ bận, trừ sự kiện "Rảnh" (`transparent`) và "nơi làm việc" (`workingLocation`); "Vắng mặt" (`outOfOffice`) là bận. Lịch ẩn trong menu `Hiện lịch` vẫn là giờ bận. Agent không đặt timebox chồng lên giờ bận, trừ khi người dùng yêu cầu rõ (FR-AG-28); hàng timebox tạm né giờ bận (FR-BL-28); người dùng tự kéo chồng và lập lịch cứng vẫn tạo timebox đúng giờ (FR-BL-24, FR-VIEC-35) (GC-09).
 Truy về: NT-GC-03
 
 ### Ghi timebox

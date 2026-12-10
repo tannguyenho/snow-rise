@@ -1,6 +1,6 @@
 # Test case nhóm Hôm nay
 
-Cập nhật: 04/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#46), sửa theo #16 (#51)
+Cập nhật: 10/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#46), sửa theo #16 (#51); sửa theo #24 (#95)
 
 Test case cho [`features/hom-nay.md`](../features/hom-nay.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Test case không ghi đồng hồ thì dùng "Đồng hồ: T3 08/12/2026 09:00".
 
@@ -583,7 +583,7 @@ Ngày mới bắt đầu lúc 00:00 (FR-BL-01, ADR-0017; thay mốc đầu ngày
 | Ưu tiên | P2 |
 | Cách chạy | Thủ công |
 | Tiền điều kiện | MAU-TRONG. Google Calendar đã kết nối, chọn đồng bộ hai lịch "Cá nhân" và "Công ty", mỗi lịch có một sự kiện hôm nay. Đồng hồ thật |
-| Ghi chú | Thủ công vì cần tài khoản Google thật. Agent vẫn tránh giờ bận (GC-09, FR-AG-28) kể cả của lịch bị ẩn: TC-AG-28 kiểm với timebox đã đặt; với sự kiện Google: TC-GC-13 |
+| Ghi chú | Thủ công vì cần tài khoản Google thật. Agent vẫn tránh giờ bận (GC-09, FR-AG-28) kể cả của lịch bị ẩn: TC-AG-28, TC-AG-57 và TC-GC-13 kiểm với sự kiện Google |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|

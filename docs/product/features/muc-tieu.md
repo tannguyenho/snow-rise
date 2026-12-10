@@ -1,6 +1,6 @@
 # Nhóm Mục tiêu
 
-Cập nhật: 05/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#39), sửa theo #15, sửa theo #16 (#51), sửa theo #17 (#58), sửa theo #18 (#62)
+Cập nhật: 10/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#39), sửa theo #15, sửa theo #16 (#51), sửa theo #17 (#58), sửa theo #18 (#62); sửa theo #24 (#95)
 
 Flow, checklist nghiệm thu và FR của nhóm Mục tiêu. Nguồn là kết quả grilling ở #14, [ADR-0004](../../adr/0004-muc-tieu-hoan-thanh-bang-tay-theo-tuan.md) và [ADR-0005](../../adr/0005-popup-viec-va-muc-tieu-thay-cho-nhau.md). Ranh giới ngày và quy tắc thả vào ngày đã qua sửa theo #16 ([ADR-0017](../../adr/0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md), [ADR-0019](../../adr/0019-ngay-da-qua-nhan-tha-de-log-viec-thanh-hoan-thanh.md), [`bang-va-lich.md`](bang-va-lich.md)). Mô hình dữ liệu và ràng buộc chung nằm ở [`SRS.md`](../SRS.md); mâu thuẫn thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md): Mục tiêu, Tuần bắt đầu, Thời gian thực tế, Tuần. Test case: [`tests/muc-tieu.md`](../tests/muc-tieu.md).
 
@@ -19,7 +19,7 @@ Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ c
 | Tab Mục tiêu theo tuần, card mục tiêu | Quy tắc thả việc vào vùng chính của Bảng, Lịch (FR-BL-09, FR-BL-24, FR-BL-37) và vào ngày đã qua (FR-BL-12): [`bang-va-lich.md`](bang-va-lich.md) |
 | Popup Thêm mục tiêu, popup Chi tiết mục tiêu, điều hướng việc ↔ mục tiêu | Ngăn và vào Drift: [`drift.md`](drift.md) |
 | Tổng thời gian và Thực tế theo ngày của mục tiêu | Bản ghi thời gian, timer: [`tap-trung.md`](tap-trung.md) |
-| Việc nhắc lên kế hoạch, xoá mục tiêu, kéo thả | Quyền của agent, khối Đã thay đổi: [`agent.md`](agent.md) FR-AG-26, 29 đến 34. Tool MCP: #24 |
+| Việc nhắc lên kế hoạch, xoá mục tiêu, kéo thả | Quyền của agent, khối Đã thay đổi: [`agent.md`](agent.md) FR-AG-26, 29 đến 34. Tool MCP: [`mcp-local.md`](../mcp-local.md) |
 
 ## 2. Thuộc tính của mục tiêu
 
@@ -265,7 +265,7 @@ Mục tiêu đã xoá bị purge sau 30 ngày như việc (CLD-04).
 
 ### 3.13 Agent
 
-Quyền chung của agent và khối Đã thay đổi theo [`agent.md`](agent.md) mục 3.10, 3.11; tool MCP do #24. Nhóm này chốt ranh giới với mục tiêu.
+Quyền chung của agent và khối Đã thay đổi theo [`agent.md`](agent.md) mục 3.10, 3.11; tool `list_goals`, `save_goals` và `update_tasks` (`goal_id`) ở [`mcp-local.md`](../mcp-local.md). Agent không xoá được mục tiêu: không có tool ([ADR-0033](../../adr/0033-hop-dong-mcp-local-tool-theo-viec-ghi-hang-loat.md)). Nhóm này chốt ranh giới với mục tiêu.
 
 - Agent **đọc** được mục tiêu: tiêu đề, channel, tuần bắt đầu, trạng thái, việc của nó, tổng thời gian.
 - Agent **tạo, sửa mục tiêu** và **gắn việc** vào mục tiêu, ghi thẳng, không có thẻ duyệt ([ADR-0025](../../adr/0025-agent-ghi-thang-hoan-tac-bang-khoi-da-thay-doi.md), #18). Nhật ký của việc ghi tác nhân agent; mỗi mục tiêu, mỗi việc bị đổi là một dòng trong khối Đã thay đổi, hoàn tác được ở đó.
@@ -422,7 +422,7 @@ Truy về: NT-MT-01
 
 ### Agent
 
-**FR-MT-37** Agent đọc được mục tiêu: tiêu đề, channel, tuần bắt đầu, trạng thái, việc và tổng thời gian. Agent tạo, sửa mục tiêu và gắn việc vào mục tiêu, ghi thẳng không cần duyệt; nhật ký của việc ghi tác nhân agent; mục tiêu và việc bị đổi có dòng trong khối Đã thay đổi, hoàn tác được theo FR-AG-31 đến 33. Agent hoàn thành và mở lại mục tiêu qua tool khi người dùng yêu cầu hay đã dặn (lời nhắn của lịch chạy, ghi nhớ); app không chặn thêm. Hoàn thành, mở lại của agent theo đúng FR-MT-06, 07 (thời điểm hoàn thành, Đang thực hiện hay Mới tạo) nhưng không vào lịch sử Ctrl+Z (ADR-0025, #18). Tool: #24.
+**FR-MT-37** Agent đọc được mục tiêu: tiêu đề, channel, tuần bắt đầu, trạng thái, việc và tổng thời gian. Agent tạo, sửa mục tiêu và gắn việc vào mục tiêu, ghi thẳng không cần duyệt; nhật ký của việc ghi tác nhân agent; mục tiêu và việc bị đổi có dòng trong khối Đã thay đổi, hoàn tác được theo FR-AG-31 đến 33. Agent hoàn thành và mở lại mục tiêu qua tool khi người dùng yêu cầu hay đã dặn (lời nhắn của lịch chạy, ghi nhớ); app không chặn thêm. Hoàn thành, mở lại của agent theo đúng FR-MT-06, 07 (thời điểm hoàn thành, Đang thực hiện hay Mới tạo) nhưng không vào lịch sử Ctrl+Z (ADR-0025, #18). Tool: `list_goals`, `save_goals`, `update_tasks` ([`mcp-local.md`](../mcp-local.md)); không có tool xoá mục tiêu (ADR-0033).
 Truy về: NT-MT-11
 
 **FR-MT-38** Nhóm Mục tiêu không có phím tắt riêng. Đường bàn phím để gắn việc vào mục tiêu là ⋯ › Đặt mục tiêu ở Chi tiết việc. Tab Tìm kiếm không tìm mục tiêu và không lọc việc theo mục tiêu.

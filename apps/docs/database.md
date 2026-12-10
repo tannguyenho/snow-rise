@@ -52,7 +52,7 @@ erDiagram
 | `active_timer` | Timer đang chạy | Tối đa một dòng: việc, subtask?, bắt đầu, mốc "còn chạy"; dòng chạy gần nhất (việc, subtask) cho phím bật/dừng timer | ✓ |
 | `task_activity` | Nhật ký hoạt động | việc, thời điểm, loại, trước và sau (JSON), tác nhân. Chỉ thêm | ✓ |
 | `conversation` | Cuộc trò chuyện | tiêu đề, ID phiên Claude Code, model, effort, lịch chạy?, hàng chờ (JSON), tạm ngưng, context window (JSON) | ✓ |
-| `message` | Tin nhắn | cuộc, vai, nội dung, tool đã gọi, câu hỏi kèm lựa chọn, lỗi (JSON). Chỉ thêm | ✓ |
+| `message` | Tin nhắn | cuộc, vai, nội dung, tool đã gọi, câu hỏi kèm lựa chọn, khối đề xuất lịch chạy, lỗi (JSON). Chỉ thêm: bấm [Tạo lịch] hay [Không] trên khối đề xuất lưu thành một tin vai hệ thống trỏ tới tin của khối (#95) | ✓ |
 | `agent_change` | Thay đổi của agent | cuộc, số thứ tự lượt, thứ tự trong lượt, `target_kind` + một trong năm FK, trước và sau (JSON), thời điểm hoàn tác | ✓ |
 | `agent_schedule` | Lịch chạy | tên, giờ, các thứ (bitmask), lời nhắn, model, effort, bật, lần chạy gần nhất (thời điểm, kết quả) | ✓ |
 | `agent_memory` | Ghi nhớ | nội dung, tác giả | ✓ |

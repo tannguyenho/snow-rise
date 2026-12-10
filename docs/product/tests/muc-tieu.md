@@ -1,6 +1,6 @@
 # Test case nhóm Mục tiêu
 
-Cập nhật: 05/12/2026 · Trạng thái: bản nháp, chờ duyệt (#39), sửa theo #15, sửa theo #16 (#51), sửa theo #17 (#58), sửa theo #18 (#62)
+Cập nhật: 10/12/2026 · Trạng thái: bản nháp, chờ duyệt (#39), sửa theo #15, sửa theo #16 (#51), sửa theo #17 (#58), sửa theo #18 (#62); sửa theo #24 (#95)
 
 Test case cho [`features/muc-tieu.md`](../features/muc-tieu.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Test case không ghi đồng hồ thì dùng "Đồng hồ: T3 08/12/2026 09:00". Lịch làm việc mặc định T2–T6. Ngày làm việc là ngày lịch, sang ngày mới lúc 00:00 ([ADR-0017](../../adr/0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md)).
 
@@ -788,7 +788,7 @@ Agent làm việc với mục tiêu trong ranh giới.
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | MAU-TRONG. Agent giả, đã kết nối |
-| Dữ liệu | Việc A xếp 08/12. Lượt 1 của agent giả: đọc mục tiêu, tạo mục tiêu N "Học tiếng Nhật", gắn A vào N. Lượt 2 (người dùng nhắn "đánh dấu N xong"): gọi tool hoàn thành N |
+| Dữ liệu | Việc A xếp 08/12. Lượt 1 của agent giả: `list_goals`, `save_goals` tạo mục tiêu N "Học tiếng Nhật", `update_tasks` gắn A vào N. Lượt 2 (người dùng nhắn "đánh dấu N xong"): `save_goals` với N `status: done` |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
@@ -798,7 +798,7 @@ Agent làm việc với mục tiêu trong ranh giới.
 | 4 | Ctrl+Z (con trỏ ngoài ô nhập) | N vẫn Hoàn thành |
 | 5 | Hoàn tác dòng N ở khối lượt 2 | N về Đang thực hiện, không còn thời điểm hoàn thành |
 
-Ghi chú: agent chỉ hoàn thành mục tiêu khi người dùng yêu cầu hay đã dặn là hướng dẫn của harness (#18, [ADR-0025](../../adr/0025-agent-ghi-thang-hoan-tac-bang-khoi-da-thay-doi.md)), không kiểm được bằng agent giả (khuôn mục 10); app không chặn tool hoàn thành.
+Ghi chú: agent chỉ hoàn thành mục tiêu khi người dùng yêu cầu hay đã dặn là hướng dẫn của harness (#18, [ADR-0025](../../adr/0025-agent-ghi-thang-hoan-tac-bang-khoi-da-thay-doi.md)), không kiểm được bằng agent giả (khuôn mục 10); app không chặn `save_goals` hoàn thành. MCP local không có tool xoá mục tiêu ([`mcp-local.md`](../mcp-local.md) mục 3.2).
 
 ## 14. Quy tắc ngày giờ
 

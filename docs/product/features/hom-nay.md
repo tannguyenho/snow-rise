@@ -1,6 +1,6 @@
 # Nhóm Hôm nay
 
-Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#46), sửa theo #16 (#51), sửa theo #17 (#58), sửa theo #19 (#65), sửa FR-HN-10, 11, 19 theo #74 (#79)
+Cập nhật: 10/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#46), sửa theo #16 (#51), sửa theo #17 (#58), sửa theo #19 (#65), sửa FR-HN-10, 11, 19 theo #74 (#79); sửa theo #24 (#95)
 
 Flow, checklist nghiệm thu và FR của màn Hôm nay. Nguồn là kết quả grilling ở #15 cùng comment bổ sung sau review PR #48, [ADR-0014](../../adr/0014-mot-popup-them-viec-toi-gian-cho-moi-diem-vao.md) (popup Thêm việc), [ADR-0015](../../adr/0015-viec-do-va-viec-toi-han-hien-ke-trong-danh-sach-hom-nay.md) (danh sách hôm nay, hiện ké) và [ADR-0016](../../adr/0016-moi-channel-mot-mau-rieng-bo-loai-channel.md) (màu channel). Các quy tắc do #16 thay (sang ngày lúc 00:00, ngày đã qua, bộ lọc dạng nút, cột hôm nay của Bảng) theo [`bang-va-lich.md`](bang-va-lich.md), [ADR-0017](../../adr/0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md), [ADR-0019](../../adr/0019-ngay-da-qua-nhan-tha-de-log-viec-thanh-hoan-thanh.md) và [ADR-0020](../../adr/0020-bang-cuon-ngang-lien-tuc-hom-nay-o-cot-dau.md); danh sách ở mục 7. Mô hình dữ liệu và ràng buộc chung nằm ở [`SRS.md`](../SRS.md); mâu thuẫn thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md): Danh sách hôm nay, Hiện ké, Việc dở, Hạn chót, Thời lượng dự kiến, Channel. Test case: [`tests/hom-nay.md`](../tests/hom-nay.md).
 
@@ -106,7 +106,7 @@ Theo [ADR-0015](../../adr/0015-viec-do-va-viec-toi-han-hien-ke-trong-danh-sach-h
 - việc dở (Đã xếp, chưa xong, ngày dự định trước hôm nay);
 - việc chưa xong có hạn chót hôm nay hoặc đã qua mà chưa xếp vào hôm nay (**việc tới hạn**), kể cả việc ở Drift. Việc tới hạn có ngày dự định sau hôm nay thì không hiện ké, chỉ nằm ở ngày đó (điểm 54 của [`bang-va-lich.md`](bang-va-lich.md), #51; thay "kể cả việc ở một ngày sau" của #15).
 
-Hai loại sau chỉ **hiện ké**: ngày dự định hay ngăn Drift giữ nguyên. Vì dữ liệu không đổi, mọi quy tắc của #7 vẫn đúng: số ngày bị hoãn, trôi vào Drift sau ngày thứ 4, lần bỏ lỡ, việc ứng viên của Morning Rise.
+Hai loại sau chỉ **hiện ké**: ngày dự định hay ngăn Drift giữ nguyên. Vì dữ liệu không đổi, mọi quy tắc của #7 vẫn đúng: số ngày bị hoãn, trôi vào Drift sau ngày thứ 4, lần bỏ lỡ. Agent cũng đọc chúng như việc hiện ké, ở trường `carried` của `get_days` ([`mcp-local.md`](../mcp-local.md) mục 5.1).
 
 - **Mỗi việc chỉ hiện một dòng.** Việc có ngày dự định hôm nay chỉ nằm trong danh sách như việc của hôm nay, kể cả khi quá hạn.
 - **Lần bỏ lỡ** không bao giờ hiện ké, kể cả khi có hạn chót đã qua. Instance chưa xong của ngày trước vẫn là việc dở và hiện ké cho tới khi lần kế tiếp của series tới ngày gốc (glossary **Instance**).

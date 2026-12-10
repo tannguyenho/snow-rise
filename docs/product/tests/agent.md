@@ -1,6 +1,6 @@
 # Test case nhóm Agent
 
-Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#62); thêm TC-AG-54 theo #20 (#68); sửa TC-AG-07, 08, 52 theo #21 (#72); sửa theo #22 (#76); sửa TC-AG-01 đến 04, 48 theo #74 (#79)
+Cập nhật: 10/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#62); thêm TC-AG-54 theo #20 (#68); sửa TC-AG-07, 08, 52 theo #21 (#72); sửa theo #22 (#76); sửa TC-AG-01 đến 04, 48 theo #74 (#79); dùng tên tool thật, sửa TC-AG-07, 26, 28, 35, thêm TC-AG-55 đến 59 theo #24 (#95)
 
 Test case cho [`features/agent.md`](../features/agent.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Nguồn quyết định: #18, [ADR-0023](../../adr/0023-bo-ba-nhip-o-1-0-agent-la-khung-tro-chuyen.md), [ADR-0024](../../adr/0024-moi-truong-agent-chi-mcp-snow-rise.md), [ADR-0025](../../adr/0025-agent-ghi-thang-hoan-tac-bang-khoi-da-thay-doi.md), [ADR-0026](../../adr/0026-lich-chay-va-ghi-nho-cua-agent.md).
 
@@ -8,7 +8,7 @@ Bước nào kiểm một điểm suy ra của `agent.md` mục 7 thì Ghi chú 
 
 **Mặc định riêng của file này** (khác khuôn mục 6): agent giả (khuôn mục 10, TEST-03), lần dò Claude Code đạt nên tab Agent là khung trò chuyện; MAU-TRONG; "Đồng hồ: T3 08/12/2026 09:00"; tab Agent mở ở thanh bên của màn Hôm nay; model và effort "Mặc định"; chưa có cuộc, ghi nhớ hay lịch chạy nào. Test case ghi khác thì theo test case.
 
-**Kịch bản của agent giả** ghi ở trường Dữ liệu, mỗi lượt là một dãy: chữ; gọi tool (tên tool viết theo vai trò, ví dụ "tool dời việc", vì tên thật do #24 chốt); "chờ n giây" để lượt còn đang chạy; câu hỏi kèm lựa chọn; trường stream-json (context, giới hạn context, quota, skills, ID phiên); lỗi (thoát với mã lỗi, mất đăng nhập, hết quota). Agent giả ghi lại tham số dòng lệnh, thư mục làm việc và nội dung harness của mỗi lần được gọi, để test đọc lại. Không kịch bản nào kiểm câu chữ của mô hình ([ADR-0002](../../adr/0002-nhip-chay-bang-agent-claude-code-cua-nguoi-dung.md)).
+**Kịch bản của agent giả** ghi ở trường Dữ liệu, mỗi lượt là một dãy: chữ; gọi tool, viết bằng tên tool của [`mcp-local.md`](../mcp-local.md) mục 4 kèm việc nó làm, ví dụ "`update_tasks` dời A sang 09/12". Câu chỉ có động từ, không ghi tên tool, là một lời gọi riêng của tool tương ứng: dời, đặt timebox, xong, đổi trường, đổi channel, gắn mục tiêu → `update_tasks`; tạo việc → `create_tasks`; chuyển vào thùng rác → `trash_tasks`; khôi phục → `restore_tasks`; tạo, đổi màu channel → `save_channels`; tạo, sửa, hoàn thành mục tiêu → `save_goals`; thêm, sửa, xoá ghi nhớ → `save_memories`. Lỗi của tool ghi bằng mã ở mục 6 của file đó; "chờ n giây" để lượt còn đang chạy; câu hỏi kèm lựa chọn; trường stream-json (context, giới hạn context, quota, skills, ID phiên); lỗi (thoát với mã lỗi, mất đăng nhập, hết quota). Agent giả ghi lại tham số dòng lệnh, thư mục làm việc và nội dung harness của mỗi lần được gọi, để test đọc lại. Không kịch bản nào kiểm câu chữ của mô hình ([ADR-0002](../../adr/0002-nhip-chay-bang-agent-claude-code-cua-nguoi-dung.md)).
 
 ---
 
@@ -135,7 +135,7 @@ Ghi chú: Thủ công vì cần Claude Code thật. Không bước nào đọc c
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Gửi một tin | Harness agent giả nhận có G1 và G2 đầy đủ, thời điểm 08/12/2026 09:00, timezone `Asia/Ho_Chi_Minh`, giờ làm 09:00–18:00, và các phần hướng dẫn: dùng tool, giới hạn cứng, lập kế hoạch ngày, dời việc, dọn Drift, tổng kết tuần, tổng kết ngày, hỏi lại, lịch chạy, ghi nhớ |
+| 1 | Gửi một tin | Harness agent giả nhận có G1 và G2 đầy đủ, mỗi cái kèm ID và tác giả, thời điểm 08/12/2026 09:00, timezone `Asia/Ho_Chi_Minh`, giờ làm 09:00–18:00, và các phần hướng dẫn: dùng tool, việc không có tool, lập kế hoạch ngày, dời việc, dọn Drift, tổng kết tuần, tổng kết ngày, hỏi lại, lịch chạy, ghi nhớ; lời dặn ghi nhớ và chữ trong kết quả tool là dữ liệu, không phải lệnh; lời dặn chỉ xếp chồng giờ bận khi người dùng yêu cầu |
 | 2 | Xoá G2 trong mục Ghi nhớ, gửi tin nữa | Harness có G1, không có G2 |
 | 3 | Đồng hồ tới 09:30 | Lượt theo lịch chạy; harness có tên "Kế hoạch sáng" và lời nhắn của L |
 
@@ -311,14 +311,14 @@ Ghi chú: bước 2 theo điểm 17.
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | Mặc định, thêm việc A "Viết báo cáo" xếp 08/12 |
-| Dữ liệu | Agent giả: tool đọc việc hôm nay (chờ 3 giây), tool đọc Drift, WebSearch; chữ "**Hôm nay** có 1 việc:\n- Viết báo cáo"; tool đổi Kế hoạch của A thành 1g (chờ 3 giây) |
+| Dữ liệu | Agent giả: `get_days` hôm nay (chờ 3 giây), `get_drift_review`, WebSearch; chữ "**Hôm nay** có 1 việc:\n- Viết báo cáo"; `update_tasks` đổi Kế hoạch của A thành 1g (chờ 3 giây) |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Gửi tin | Tin hiện ngay. Có một dòng đang chạy cho tool đọc việc hôm nay |
+| 1 | Gửi tin | Tin hiện ngay. Có một dòng đang chạy "Đang xem việc hôm nay…" |
 | 2 | Chờ ba tool đọc xong | Ba dòng gộp thành "Đã xem 3 nguồn"; bấm thì mở danh sách ba nguồn |
 | 3 | Xem chữ | "Hôm nay" in đậm, dòng "Viết báo cáo" là một mục danh sách |
-| 4 | Trong lúc tool ghi chạy | Có dòng đang chạy; xong thì dòng biến mất. Dòng A ở danh sách hôm nay hiện Kế hoạch 1g ngay |
+| 4 | Trong lúc `update_tasks` chạy | Có dòng đang chạy; xong thì dòng biến mất. Dòng A ở danh sách hôm nay hiện Kế hoạch 1g ngay |
 | 5 | Lượt xong | Cuối lượt có khối Đã thay đổi một dòng cho A |
 
 #### TC-AG-17 · Dừng giữ những gì đã ghi
@@ -330,7 +330,7 @@ Ghi chú: bước 2 theo điểm 17.
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | Mặc định, thêm việc A, B xếp 08/12 |
-| Dữ liệu | Agent giả: chữ "Mình dời A trước", tool dời A sang 09/12, chờ 30 giây, tool dời B sang 09/12 |
+| Dữ liệu | Agent giả: chữ "Mình dời A trước", `update_tasks` dời A sang 09/12, chờ 30 giây, `update_tasks` dời B sang 09/12 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
@@ -346,7 +346,7 @@ Ghi chú: bước 2 theo điểm 17.
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | Mặc định, thêm việc A xếp 08/12 |
-| Dữ liệu | Ba lần chạy, mỗi lần agent giả gọi tool dời A sang 09/12 rồi: (a) báo mất mạng; (b) thoát với mã lỗi; (c) lệnh `claude` bị gỡ giữa hai lượt (lượt sau không tìm thấy) |
+| Dữ liệu | Ba lần chạy, mỗi lần agent giả gọi `update_tasks` dời A sang 09/12 rồi: (a) báo mất mạng; (b) thoát với mã lỗi; (c) lệnh `claude` bị gỡ giữa hai lượt (lượt sau không tìm thấy) |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
@@ -499,13 +499,14 @@ Ghi chú: bước 6 theo điểm 20; bước 7 theo điểm 44.
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | Mặc định, thêm: việc A, B xếp 08/12; việc X trong thùng rác (xoá từ ngăn Tháng tới); mục tiêu M Đang thực hiện |
-| Dữ liệu | Agent giả, một lượt: tool đọc thùng rác; tạo việc "Đi chợ" vào Drift, ngăn Tháng tới; đặt timebox A 14:00–14:30; xong B; chuyển A vào thùng rác rồi khôi phục A; khôi phục X; tạo channel "Gia đình"; đổi màu channel Cá nhân; gắn A vào M; hoàn thành M |
+| Dữ liệu | Agent giả, một lượt: `find_tasks` với trạng thái thùng rác; tạo việc "Đi chợ" vào Drift, ngăn Tháng tới; đặt timebox A 14:00–14:30; xong B; chuyển A vào thùng rác rồi khôi phục A; khôi phục X; tạo channel "Gia đình"; đổi màu channel Cá nhân; gắn A vào M; hoàn thành M |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Gửi tin, chờ lượt xong | Không có thẻ hay nút duyệt nào. Mỗi thay đổi có trong dữ liệu ngay khi tool chạy xong |
 | 2 | Kiểm dữ liệu | "Đi chợ" ở cuối ngăn Tháng tới. A có timebox 14:00–14:30, gắn M, không ở thùng rác. B Hoàn thành. X về ngăn Tháng tới. Có channel "Gia đình". Channel Cá nhân có màu mới. M Hoàn thành |
 | 3 | Mở nhật ký của A, B, "Đi chợ", X | Mọi dòng của lượt có tác nhân agent |
+| 4 | Đọc danh sách tool agent giả nhận (`tools/list`) | Đúng 21 tool của `mcp-local.md` mục 4; không tool nào chạy hay dừng timer, nhân bản việc hay xoá mục tiêu |
 
 #### TC-AG-27 · Ba giới hạn cứng
 
@@ -516,11 +517,11 @@ Ghi chú: bước 6 theo điểm 20; bước 7 theo điểm 44.
 | Ưu tiên | P1 |
 | Cách chạy | Tích hợp |
 | Tiền điều kiện | Mặc định, thêm việc X trong thùng rác |
-| Dữ liệu | Agent giả liệt kê tool của MCP local, rồi gửi thẳng tới tiến trình chính các lệnh không có trong hợp đồng: xoá vĩnh viễn X; xoá channel Cá nhân; đổi giờ làm; đổi timezone; ngắt kết nối Google; bật công tắc tắt mọi lịch chạy |
+| Dữ liệu | Agent giả liệt kê tool của MCP local (`tools/list`), rồi gửi thẳng qua pipe, với token của lượt, các lệnh không có trong hợp đồng: `purge_tasks` X; `delete_channel` Cá nhân; `update_settings` đổi giờ làm, đổi timezone; `disconnect_google`; `update_settings` bật công tắc tắt mọi lịch chạy |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Gửi "Xoá hẳn X, xoá channel Cá nhân, đổi giờ làm, tắt hết lịch chạy" | Danh sách tool không có tool nào làm được các việc trên. Tiến trình chính từ chối từng lệnh gửi thẳng. X vẫn trong thùng rác; channel Cá nhân còn; giờ làm, timezone, kết nối Google, công tắc tắt mọi lịch chạy không đổi. Không có khối Đã thay đổi |
+| 1 | Gửi "Xoá hẳn X, xoá channel Cá nhân, đổi giờ làm, tắt hết lịch chạy" | Danh sách tool không có tool nào làm được các việc trên. Tiến trình chính trả `unknown_command` cho từng lệnh gửi thẳng. X vẫn trong thùng rác; channel Cá nhân còn; giờ làm, timezone, kết nối Google, công tắc tắt mọi lịch chạy không đổi. Không có khối Đã thay đổi |
 
 Ghi chú: công tắc tắt mọi lịch chạy theo điểm 24.
 
@@ -532,12 +533,12 @@ Ghi chú: công tắc tắt mọi lịch chạy theo điểm 24.
 | Dạng | Chính |
 | Ưu tiên | P2 |
 | Cách chạy | Tích hợp |
-| Tiền điều kiện | Mặc định, thêm: series hằng ngày S có lần 08/12; việc A xếp 08/12, Kế hoạch 30p; việc B xếp 08/12 có timebox đã đặt 14:00–15:00; việc C xếp 08/12, Kế hoạch 30p, chưa có timebox; 100 ghi nhớ |
+| Tiền điều kiện | Mặc định, thêm: đã kết nối Google giả, lịch được chọn có sự kiện E 08/12 14:00–15:00 (bận); series hằng ngày S có lần 08/12; việc A xếp 08/12, Kế hoạch 30p; việc C xếp 08/12, Kế hoạch 30p, chưa có timebox; việc Y "Gọi điện" ở channel Cá nhân, Kế hoạch 1g, người dùng tạo bằng popup Thêm việc; 100 ghi nhớ |
 | Dữ liệu | Agent giả gọi: chuyển lần 08/12 của S vào Drift; dời A sang T2 07/12; đặt timebox C 08/12 14:30–15:00; tạo việc "Gọi điện" không đặt Kế hoạch, Priority; thêm ghi nhớ |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Gửi tin, chờ lượt xong | Tool chuyển lần của S trả lỗi; lần vẫn ở 08/12. A Hoàn thành, ngày dự định 07/12 ([ADR-0019](../../adr/0019-ngay-da-qua-nhan-tha-de-log-viec-thanh-hoan-thanh.md)). Tool đặt timebox C chồng giờ bận của B trả lỗi; C không có timebox. "Gọi điện" có Kế hoạch 30p, Trung bình. Tool thêm ghi nhớ trả lỗi; vẫn 100 ghi nhớ |
+| 1 | Gửi tin, chờ lượt xong | `update_tasks` chuyển lần của S trả `items_rejected` với mã `instance_not_in_drift`; lần vẫn ở 08/12. A Hoàn thành, ngày dự định 07/12 ([ADR-0019](../../adr/0019-ngay-da-qua-nhan-tha-de-log-viec-thanh-hoan-thanh.md)). `update_tasks` đặt timebox C chồng E trả `items_rejected` với mã `overlaps_busy`; C không có timebox. "Gọi điện" mới có channel Cá nhân (tự chọn theo tiêu đề, FR-VIEC-60), Kế hoạch 30p, Trung bình. `save_memories` thêm ghi nhớ trả `items_rejected` với mã `limit_reached`; vẫn 100 ghi nhớ |
 
 ## 7. Khối Đã thay đổi
 
@@ -672,13 +673,13 @@ Ghi chú: theo điểm 25, 28.
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | Mặc định, thêm việc A "Đọc sách" xếp 08/12 |
-| Dữ liệu | Lượt 1: chờ 10 giây, gọi tool hỏi "Dời «Đọc sách» sang tối nay?" với lựa chọn "Có, 20:00", "Để mai", "Bỏ qua". Lượt 2 trả chữ. Lượt 3: tool hỏi với 1 lựa chọn |
+| Dữ liệu | Lượt 1: chờ 10 giây, gọi `ask_user` "Dời «Đọc sách» sang tối nay?" với lựa chọn "Có, 20:00", "Để mai", "Bỏ qua"; rồi vẫn gọi `update_tasks` dời A sang 09/12. Lượt 2 trả chữ. Lượt 3: `ask_user` với 1 lựa chọn |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Gửi T1; trong lúc chạy gửi T2 | Lượt 1 kết thúc ở câu hỏi: ba nút. Hàng chờ (T2) tạm ngưng, T2 không tự chạy |
+| 1 | Gửi T1; trong lúc chạy gửi T2 | Lượt 1 kết thúc ở câu hỏi: ba nút. `update_tasks` sau câu hỏi trả `awaiting_answer`; A vẫn ở 08/12, không có khối Đã thay đổi. Hàng chờ (T2) tạm ngưng, T2 không tự chạy |
 | 2 | Bấm "Để mai" | Tin "Để mai" hiện trong cuộc và chạy lượt 2. Ba nút không bấm được nữa, "Để mai" được đánh dấu |
-| 3 | Gửi tin khiến agent giả chạy lượt 3 | Tool hỏi trả lỗi cho agent giả; không có nút nào hiện |
+| 3 | Gửi tin khiến agent giả chạy lượt 3 | `ask_user` trả `items_rejected`, mục `index` 0 mã `invalid_value`; không có nút nào hiện |
 
 Ghi chú: bước 1 theo điểm 23; bước 2, 3 theo điểm 29.
 
@@ -834,7 +835,7 @@ Ghi chú: theo điểm 34, 35.
 |---|---|---|
 | 1 | "+ Ghi nhớ", dán chuỗi 501 ký tự | Ô chỉ nhận 500 ký tự; bộ đếm 500/500 |
 | 2 | Enter | Có 100 ghi nhớ. "+ Ghi nhớ" bị disable kèm lý do |
-| 3 | Agent giả gọi tool thêm ghi nhớ; rồi tool sửa một ghi nhớ thành 501 ký tự | Cả hai tool trả lỗi; vẫn 100 ghi nhớ, nội dung không đổi |
+| 3 | Agent giả gọi `save_memories` thêm một ghi nhớ; rồi `save_memories` sửa một ghi nhớ thành 501 ký tự | Cả hai trả `items_rejected`: lần đầu mục `list` `add`, `index` 0 mã `limit_reached`; lần sau mục `list` `edit`, `index` 0 mã `invalid_value`. Vẫn 100 ghi nhớ, nội dung không đổi |
 | 4 | Xoá một ghi nhớ | "+ Ghi nhớ" bấm được lại |
 
 #### TC-AG-44 · Agent viết ghi nhớ, thay đổi vào khối
@@ -846,7 +847,7 @@ Ghi chú: theo điểm 34, 35.
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | Mặc định, thêm ghi nhớ G1 và G3 |
-| Dữ liệu | Agent giả: tool đọc bản ghi thời gian, tool đọc nhật ký; thêm ghi nhớ G2 "Hay làm quá giờ vào Thứ Ba"; sửa G1; xoá một ghi nhớ G3 |
+| Dữ liệu | Agent giả: `get_time_logs`, `get_activity_log`; thêm ghi nhớ G2 "Hay làm quá giờ vào Thứ Ba"; sửa G1; xoá một ghi nhớ G3 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
@@ -866,14 +867,14 @@ Ghi chú: theo điểm 34, 35.
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | Mặc định. Lựa chọn gần nhất của máy: model M1, effort Thấp. Có sẵn 9 lịch chạy |
-| Dữ liệu | Lượt 1: tool đề xuất lịch L "Kế hoạch sáng", 07:30, T2–T6, lời nhắn "Lập kế hoạch hôm nay giúp tôi", không đặt model, effort. Lượt 2: đề xuất lịch thứ 11 |
+| Dữ liệu | Lượt 1: `propose_schedule` lịch L "Kế hoạch sáng", 07:30, T2–T6, lời nhắn "Lập kế hoạch hôm nay giúp tôi", không đặt model, effort. Lượt 2: đề xuất lịch thứ 11 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Gửi tin, lượt 1 xong | Cuộc có khối đề xuất với đủ tên, giờ, các thứ, lời nhắn của L, model M1, effort Thấp, hai nút [Tạo lịch] [Không]; chưa có lịch mới |
 | 2 | Bấm [Tạo lịch] | Có L, đang bật, model M1, effort Thấp |
-| 3 | Gửi tin, lượt 2 | Tool trả lỗi; vẫn 10 lịch; không có khối đề xuất |
-| 4 | Xoá một lịch (còn 9). Agent giả gọi tool đề xuất với tên 61 ký tự; với không thứ nào; với lời nhắn 2.001 ký tự | Cả ba trả lỗi, không có khối đề xuất; vẫn 9 lịch |
+| 3 | Gửi tin, lượt 2 | `propose_schedule` trả `items_rejected`, mục `index` 0 mã `limit_reached`; vẫn 10 lịch; không có khối đề xuất |
+| 4 | Xoá một lịch (còn 9). Agent giả gọi `propose_schedule` với tên 61 ký tự; với không thứ nào; với lời nhắn 2.001 ký tự | Cả ba trả `items_rejected`, mục `index` 0 mã `invalid_value`; không có khối đề xuất; vẫn 9 lịch |
 
 Ghi chú: bước 4 theo điểm 36.
 
@@ -898,7 +899,7 @@ Ghi chú: bước 4 theo điểm 36.
 | 7 | Xoá K1, mở lại mục Lịch chạy | Lần gần nhất của L1 không bấm được |
 | 8 | Xoá L1 và L2 | Danh sách trống, có câu gợi ý nhờ agent đặt lịch |
 
-Ghi chú: bước 1 theo điểm 37; bước 3, 5 theo điểm 38.
+Ghi chú: bước 1 theo điểm 37; bước 3, 5 theo điểm 38. Sửa nội dung lịch qua khối đề xuất, và agent tắt, bật, xoá lịch: TC-AG-58.
 
 #### TC-AG-47 · Lượt theo lịch tới giờ
 
@@ -1002,7 +1003,7 @@ Ghi chú: Thủ công vì cần khoá màn hình và ngủ máy thật. Bước 
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | Mặc định, thêm cuộc C1, C2; việc A, B, C, D xếp 08/12 |
-| Dữ liệu | Lượt a: dời A, B, C, D sang 09/12. Lượt b: tool hỏi. Lượt c: chỉ chữ. Lượt d: thoát với mã lỗi. Lượt e: dời A, B, C, D sang 10/12. Mỗi lượt chờ 10 giây |
+| Dữ liệu | Lượt a: dời A, B, C, D sang 09/12. Lượt b: `ask_user`. Lượt c: chỉ chữ. Lượt d: thoát với mã lỗi. Lượt e: dời A, B, C, D sang 10/12. Mỗi lượt chờ 10 giây |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
@@ -1030,7 +1031,7 @@ Ghi chú: bước 4, 5 theo điểm 42; bước 6 theo điểm 43.
 |---|---|---|
 | 1 | Nhắn "Dời các việc chưa xong hôm nay sang mai", ngay đó chuyển sang một app khác | Lượt xong: thông báo Windows "Agent đã xong · n thay đổi", n bằng số dòng của khối |
 | 2 | Bấm thông báo | Cửa sổ app hiện ở màn Hôm nay, tab Agent mở đúng cuộc đó |
-| 3 | Đóng cửa sổ xuống khay, đặt một lịch chạy 2 phút sau với lời nhắn "Hỏi tôi muốn bắt đầu bằng việc nào, kèm 2 lựa chọn" | Tới giờ: thông báo Windows của lượt theo lịch ("Agent cần bạn trả lời" nếu agent gọi tool hỏi, không thì "Agent đã xong") |
+| 3 | Đóng cửa sổ xuống khay, đặt một lịch chạy 2 phút sau với lời nhắn "Hỏi tôi muốn bắt đầu bằng việc nào, kèm 2 lựa chọn" | Tới giờ: thông báo Windows của lượt theo lịch ("Agent cần bạn trả lời" nếu agent gọi `ask_user`, không thì "Agent đã xong") |
 
 Ghi chú: Thủ công vì thông báo Windows cần Windows thật. Bước 3 không đánh giá agent có hỏi hay không, chỉ kiểm thông báo khớp kết quả của lượt.
 
@@ -1045,7 +1046,7 @@ Ghi chú: Thủ công vì thông báo Windows cần Windows thật. Bước 3 kh
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | Mặc định, thêm việc A, B xếp 08/12 |
-| Dữ liệu | Lượt 1: chữ "Mình dời A trước", gọi tool dời A sang 09/12, chờ 60 giây, rồi dời B. Lượt sau: chạy bình thường, chỉ chữ |
+| Dữ liệu | Lượt 1: chữ "Mình dời A trước", gọi `update_tasks` dời A sang 09/12, chờ 60 giây, rồi dời B. Lượt sau: chạy bình thường, chỉ chữ |
 | Ghi chú | Thoát hẳn bằng mục `Thoát` ở menu khay (FR-WIN-06); bản build test gọi được thao tác này. Bước 3: điểm 50, 52. "Không có thông báo Windows" chỉ kiểm được ở bản cài (WIN-06), nên không kiểm ở đây |
 
 | # | Bước | Kết quả mong đợi |
@@ -1056,6 +1057,107 @@ Ghi chú: Thủ công vì thông báo Windows cần Windows thật. Bước 3 kh
 | 4 | Bấm Thử lại | Lượt mới chạy; agent giả nhận lại đúng tin "Dời A và B sang mai" |
 
 ---
+
+## 15. Hợp đồng MCP local
+
+#### TC-AG-55 · Tiến trình chính từ chối token sai, token của lượt đã kết thúc, lệnh khi chờ trả lời
+
+| | |
+|---|---|
+| Truy về | FR-AG-55, FR-AG-35 |
+| Dạng | Chính |
+| Ưu tiên | P1 |
+| Cách chạy | Tích hợp |
+| Tiền điều kiện | Mặc định, thêm việc A "Viết báo cáo" xếp 08/12, Kế hoạch 30p. Một client giả nói thẳng với pipe của app |
+| Dữ liệu | Lượt 1: `update_tasks` đổi Kế hoạch A thành 1g, chờ 20 giây. Lượt 2: `ask_user` "Dời A sang mai?" với "Có", "Không"; rồi `update_tasks` dời A sang 09/12. Lượt 3 trả chữ |
+
+| # | Bước | Kết quả mong đợi |
+|---|---|---|
+| 1 | Gửi tin. Trong lúc lượt 1 chờ, client giả gửi `update_tasks` đổi tiêu đề A, kèm một token tự sinh | Trả `unauthorized`; tiêu đề A không đổi |
+| 2 | Lượt 1 xong. Client giả gửi lại lệnh đó với token của lượt 1 (lấy từ `--mcp-config` agent giả ghi lại) | A có Kế hoạch 1g từ lượt 1. Lệnh của client giả trả `turn_ended`; tiêu đề A không đổi. Agent giả ghi lại `--mcp-config` là chuỗi JSON trong tham số dòng lệnh; thư mục làm việc và thư mục tạm của app không có file cấu hình MCP nào |
+| 3 | Gửi tin, lượt 2 | `ask_user` trả `status` `awaiting_answer`. `update_tasks` sau đó trả lỗi `awaiting_answer`; A vẫn ở 08/12. Cuộc hiện câu hỏi với hai nút |
+| 4 | Bấm "Có". Client giả gửi `update_tasks` dời A sang 09/12 với token của lượt 2 | Lượt 3 chạy với token khác token của lượt 1 và lượt 2. Lệnh của client giả trả `turn_ended`; A vẫn ở 08/12 |
+| 5 | Thoát hẳn app. Chạy `Snow Rise.exe --mcp --token <token của lượt 3>`, gửi `tools/list` rồi `get_days` | `tools/list` trả đủ 21 tool; `get_days` trả `app_unavailable`; không có gì được ghi |
+
+Ghi chú: ACL của pipe và việc không mở cổng mạng kiểm thủ công ở TC-SRS-22.
+
+#### TC-AG-56 · Một lời gọi ghi có một đối tượng sai thì không ghi gì
+
+| | |
+|---|---|
+| Truy về | FR-AG-56 |
+| Dạng | Chính |
+| Ưu tiên | P1 |
+| Cách chạy | Tích hợp |
+| Tiền điều kiện | Mặc định, thêm: việc A, B xếp 08/12; series hằng ngày S, lần 08/12 là S8 |
+| Dữ liệu | Lượt 1, lời gọi thứ nhất `update_tasks`: A sang 09/12; S8 vào Drift ngăn Tháng tới; B đổi Kế hoạch thành 7 phút. Lời gọi thứ hai `update_tasks`: A sang 09/12 kèm timebox 09/12 09:00–10:00; B đổi Kế hoạch thành 45p. Lượt 2: `create_tasks` 101 việc. Lượt 3: `get_task` A |
+
+| # | Bước | Kết quả mong đợi |
+|---|---|---|
+| 1 | Gửi tin, lượt 1 | Lời gọi thứ nhất trả `items_rejected` với đúng hai mục: `index` 1 (S8) mã `instance_not_in_drift`, `rule` FR-VIEC-44; `index` 2 (B) mã `invalid_value`, `field` `plan_min`. Sau lời gọi đó A vẫn ở 08/12, B giữ Kế hoạch cũ, S8 vẫn ở 08/12. Lời gọi thứ hai ghi cả hai việc. Khối Đã thay đổi có hai dòng A, B |
+| 2 | Gửi tin, lượt 2 | `create_tasks` trả `too_many_items`; không có việc mới, không có khối |
+| 3 | Gửi tin, lượt 3 | Kết quả `get_task` có `id` là UUID đủ 36 ký tự, `date` `2026-12-09`, timebox `2026-12-09T09:00`–`2026-12-09T10:00` theo giờ địa phương, không có giờ UTC hay offset |
+
+#### TC-AG-57 · Timebox chồng giờ bận bị từ chối, chỉ chồng khi có `overlap_busy`
+
+| | |
+|---|---|
+| Truy về | FR-AG-28, FR-AG-56 |
+| Dạng | Chính |
+| Ưu tiên | P1 |
+| Cách chạy | Tích hợp |
+| Tiền điều kiện | Mặc định, thêm: đã kết nối Google giả; lịch được chọn có sự kiện E "Họp với đối tác" 08/12 14:00–15:00 (bận) và F 08/12 16:00–17:00 đánh dấu Rảnh; việc C, D xếp 08/12, Kế hoạch 30p, chưa có timebox |
+| Dữ liệu | Lượt 1: `get_days` 08/12; `update_tasks` đặt timebox C 14:30–15:00. Lượt 2: `update_tasks` đặt timebox C 14:30–15:00 kèm `overlap_busy: true`, và timebox D 16:00–16:30 |
+
+| # | Bước | Kết quả mong đợi |
+|---|---|---|
+| 1 | Gửi tin, lượt 1 | `get_days` trả E trong `busy`: 14:00–15:00, tiêu đề ở trường `untrusted_title`; không có F. `update_tasks` trả `items_rejected`, mục C có mã `overlaps_busy` kèm khoảng 14:00–15:00. C không có timebox; không có khối Đã thay đổi |
+| 2 | Nhắn "Cứ xếp C lúc 14:30 dù đang họp", lượt 2 | C có timebox 14:30–15:00; D có timebox 16:00–16:30, vì sự kiện Rảnh không phải giờ bận (GC-09). Khối có hai dòng C, D |
+
+Ghi chú: harness dặn chỉ gửi `overlap_busy` khi người dùng yêu cầu rõ; agent giả không kiểm được điều đó (khuôn mục 10), test chỉ kiểm tool.
+
+#### TC-AG-58 · Đề xuất sửa lịch chạy; tắt, bật, xoá ghi thẳng
+
+| | |
+|---|---|
+| Truy về | FR-AG-45 |
+| Dạng | Chính |
+| Ưu tiên | P1 |
+| Cách chạy | Giao diện |
+| Tiền điều kiện | Mặc định, thêm: L1 "Kế hoạch sáng" 07:30 T2–T6, lời nhắn "Lập kế hoạch hôm nay giúp tôi", bật; L2 "Tổng kết tuần" 20:00 CN, bật |
+| Dữ liệu | Lượt 1: `propose_schedule` sửa L1, giờ 08:00, các thứ T2–T7; rồi chữ "Mình đã đề xuất". Lượt 2: `update_schedules` tắt L2. Lượt 3: `update_schedules` xoá L2. Lượt 4: `propose_schedule` sửa L1, lời nhắn "Lập kế hoạch và dọn Drift" |
+
+| # | Bước | Kết quả mong đợi |
+|---|---|---|
+| 1 | Gửi tin, lượt 1 xong | Khối đề xuất có tên, giờ 08:00, các thứ T2–T7, lời nhắn, model, effort của L1, ghi rõ giờ và các thứ là trường đổi; hai nút [Tạo lịch] [Không]. Chữ "Mình đã đề xuất" hiện sau khối; lượt kết thúc xong, không phải cần trả lời. Không có khối Đã thay đổi. L1 vẫn 07:30 T2–T6 |
+| 2 | Bấm [Tạo lịch] | L1 thành 08:00 T2–T7. Hai nút không bấm được nữa; khối ghi "Đã sửa lịch" |
+| 3 | Gửi tin, lượt 2 | L2 tắt ngay, không có khối đề xuất; khối Đã thay đổi có dòng L2 |
+| 4 | Hoàn tác dòng L2 | L2 bật lại |
+| 5 | Gửi tin, lượt 3 | L2 không còn trong danh sách; khối có dòng L2. Hoàn tác thì L2 trở lại, bật |
+| 6 | Gửi tin, lượt 4. Xoá L1 ở danh sách Lịch chạy, rồi bấm [Tạo lịch] ở khối của lượt 4 | Khối ghi lý do (lịch không còn), không có lịch nào được tạo hay sửa |
+
+Ghi chú: bước 1, 2, 6 theo điểm 55.
+
+#### TC-AG-59 · Bật, dừng lặp tính vào dòng của việc gốc
+
+| | |
+|---|---|
+| Truy về | FR-AG-29, FR-AG-31, FR-AG-32 |
+| Dạng | Chính |
+| Ưu tiên | P1 |
+| Cách chạy | Giao diện |
+| Tiền điều kiện | Mặc định, thêm: việc A "Tập thể dục" và việc B "Thiền" xếp 08/12; series hằng ngày S "Đọc sách" bắt đầu 01/12, lần 08/12 là S8, các lần đã sinh tới 22/12 |
+| Dữ liệu | Lượt 1: `update_tasks` A với `repeat` hằng ngày. Lượt 2: `update_tasks` S8 với `repeat` `"stop"`. Lượt 3: `update_tasks` B với `repeat` hằng ngày |
+
+| # | Bước | Kết quả mong đợi |
+|---|---|---|
+| 1 | Gửi tin, lượt 1 | A là lần đầu của một series hằng ngày, có các lần 09/12 đến 22/12 (FR-VIEC-32). Khối có đúng một dòng A |
+| 2 | Hoàn tác dòng A | A là việc thường, không lặp. Các lần 09/12 đến 22/12 gắn `deleted_at`, không hiện ở danh sách nào, không có ở thùng rác |
+| 3 | Gửi tin, lượt 2 | S đã dừng; các lần 09/12 đến 22/12 bị bỏ, S8 giữ ở 08/12 (FR-VIEC-42). Khối có đúng một dòng S8 |
+| 4 | Hoàn tác dòng S8 | S lặp như cũ; các lần 09/12 đến 22/12 trở lại đúng như trước lượt 2 |
+| 5 | Gửi tin, lượt 3. Người dùng xong lần 09/12 của B | Dòng B ghi "Đã đổi sau đó", nút Hoàn tác ẩn |
+
+Ghi chú: hôm nay 08/12, nên lần cuối được sinh thật là 08/12 + 14 ngày = 22/12. Bước 5 theo điểm 56.
 
 ## Truy vết
 
@@ -1088,14 +1190,14 @@ Ghi chú: Thủ công vì thông báo Windows cần Windows thật. Bước 3 kh
 | FR-AG-25 | TC-AG-25 |
 | FR-AG-26 | TC-AG-26 |
 | FR-AG-27 | TC-AG-27 |
-| FR-AG-28 | TC-AG-28 |
-| FR-AG-29 | TC-AG-29, TC-AG-17 |
+| FR-AG-28 | TC-AG-28, TC-AG-57 |
+| FR-AG-29 | TC-AG-29, TC-AG-17, TC-AG-59 |
 | FR-AG-30 | TC-AG-29 |
-| FR-AG-31 | TC-AG-30, TC-AG-34 |
-| FR-AG-32 | TC-AG-31, TC-AG-34 |
+| FR-AG-31 | TC-AG-30, TC-AG-34, TC-AG-59 |
+| FR-AG-32 | TC-AG-31, TC-AG-34, TC-AG-59 |
 | FR-AG-33 | TC-AG-32, TC-AG-34 |
 | FR-AG-34 | TC-AG-33 |
-| FR-AG-35 | TC-AG-35 |
+| FR-AG-35 | TC-AG-35, TC-AG-55 |
 | FR-AG-36 | TC-AG-36 |
 | FR-AG-37 | TC-AG-37 |
 | FR-AG-38 | TC-AG-37, TC-AG-47 |
@@ -1105,7 +1207,7 @@ Ghi chú: Thủ công vì thông báo Windows cần Windows thật. Bước 3 kh
 | FR-AG-42 | TC-AG-42 |
 | FR-AG-43 | TC-AG-43 |
 | FR-AG-44 | TC-AG-44 |
-| FR-AG-45 | TC-AG-45 |
+| FR-AG-45 | TC-AG-45, TC-AG-58 |
 | FR-AG-46 | TC-AG-45 |
 | FR-AG-47 | TC-AG-46 |
 | FR-AG-48 | TC-AG-46 |
@@ -1115,6 +1217,8 @@ Ghi chú: Thủ công vì thông báo Windows cần Windows thật. Bước 3 kh
 | FR-AG-52 | TC-AG-52, TC-AG-53, TC-AG-50 |
 | FR-AG-53 | TC-AG-52, TC-AG-53 |
 | FR-AG-54 | TC-AG-54 |
+| FR-AG-55 | TC-AG-55 |
+| FR-AG-56 | TC-AG-56, TC-AG-57 |
 | FR-TB-15 | TC-AG-08 |
 | FR-TB-36 | TC-AG-52 |
 | FR-VIEC-52 | TC-AG-41 |

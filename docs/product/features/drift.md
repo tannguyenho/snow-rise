@@ -1,6 +1,6 @@
 # Nhóm Drift
 
-Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#35), sửa theo #15, #46, sửa theo #16 (#51), sửa theo #18 (#62), sửa FR-DRIFT-09 theo #74 (#79)
+Cập nhật: 10/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#35), sửa theo #15, #46, sửa theo #16 (#51), sửa theo #18 (#62), sửa FR-DRIFT-09 theo #74 (#79); sửa theo #24 (#95)
 
 Flow, checklist nghiệm thu và FR của nhóm Drift. Nguồn là kết quả grilling ở #13 và vòng đời việc ở #7; chỗ hiện việc tới hạn sửa theo #15 ([ADR-0015](../../adr/0015-viec-do-va-viec-toi-han-hien-ke-trong-danh-sach-hom-nay.md)). Giờ trôi, ngày đã qua và bộ lọc sửa theo #16 ([`bang-va-lich.md`](bang-va-lich.md), [ADR-0017](../../adr/0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md), [ADR-0019](../../adr/0019-ngay-da-qua-nhan-tha-de-log-viec-thanh-hoan-thanh.md)). Mô hình dữ liệu và ràng buộc chung nằm ở [`SRS.md`](../SRS.md); mâu thuẫn thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md): Drift, Ngăn, Nháp, Keep / Let go, Trôi vào Drift, Số ngày bị hoãn. Test case: [`tests/drift.md`](../tests/drift.md).
 
@@ -19,7 +19,7 @@ Trên giao diện, Drift gọi là "Lưu trữ". Câu chữ trên giao diện tr
 | Tab Hôm nay và tab Lịch ở thanh bên của màn Lưu trữ | Quy tắc thả việc vào vùng chính của Bảng và Lịch (FR-BL-09, FR-BL-24, FR-BL-37), lưới 5 phút (FR-BL-18), cách vẽ tab Lịch (FR-BL-22), ngày đã qua (FR-BL-11 đến 13), dạng nút của bộ lọc (FR-BL-14): [`bang-va-lich.md`](bang-va-lich.md) |
 | Đổi ngăn, đổi thứ tự, lọc | Màn Hôm nay và danh sách hôm nay, kể cả việc ở Drift hiện ké và xếp ngầm: [`hom-nay.md`](hom-nay.md). Phần hiện ké của FR-DRIFT-17 và FR-DRIFT-25 đã chuyển sang FR-HN-12 đến 16 (#46) |
 | Việc trong Drift: Chi tiết việc, phím, hạn chót | Màn Tập trung, timer: [`tap-trung.md`](tap-trung.md) |
-| Trôi vào Drift | Tab Agent, quyền của agent, khối Đã thay đổi: [`agent.md`](agent.md). Tool MCP: #24 |
+| Trôi vào Drift | Tab Agent, quyền của agent, khối Đã thay đổi: [`agent.md`](agent.md). Tool MCP: [`mcp-local.md`](../mcp-local.md) |
 | Quy tắc chọn việc hỏi Keep / Let go, xếp Nháp vào ngăn khi agent dọn Drift | Hiệu năng (PERF-08): `tests/chung.md` (#29) |
 
 ## 2. Ngăn
@@ -230,17 +230,17 @@ Bản 1.0 không có bước cố định nào để dọn Drift ([ADR-0023](../
   - ở một ngăn khác Nháp;
   - thời điểm vào ngăn trước 00:00 Thứ Hai của tuần hiện tại, tức tuần chứa lúc agent đọc (ADR-0017);
   - chưa được Keep ở tuần hiện tại và ba tuần trước đó (Keep ở tuần W thì hỏi lại từ tuần W+4, tuần theo ISO).
-- App tính danh sách này và đưa cho agent qua tool đọc Drift, xếp theo ngăn rồi theo thứ tự trong ngăn (#24). Harness dặn agent chỉ hỏi những việc này (điểm suy ra ở mục 7).
+- App tính danh sách này và đưa cho agent qua tool `get_drift_review` ([`mcp-local.md`](../mcp-local.md) mục 5.4), xếp theo ngăn rồi theo thứ tự trong ngăn. Harness dặn agent chỉ hỏi những việc này (điểm suy ra ở mục 7).
 
 **Tác dụng của Keep / Let go:**
 
 - Let go: agent chuyển việc vào thùng rác.
-- Keep: agent gọi tool Keep, thời điểm Keep của việc thành lúc ghi; việc giữ nguyên ngăn và vị trí.
+- Keep: agent gọi `review_drift` với `keep`, thời điểm Keep của việc thành lúc ghi; việc giữ nguyên ngăn và vị trí.
 - Việc agent không hỏi, hay người dùng không trả lời, thì không đổi và không được tính là Keep.
 
 **Xếp Nháp vào ngăn:** agent chuyển việc ở Nháp sang ngăn nó chọn, khác Nháp, hoặc Let go việc đó. Việc vào cuối ngăn mới; nhật ký ghi tác nhân agent.
 
-**Agent tạo hay chuyển việc vào Drift** (dọn Drift hay bất kỳ lúc nào): việc vào thẳng ngăn agent chọn, cuối ngăn. Tool tạo việc nhận tham số ngăn, mặc định Nháp (#24).
+**Agent tạo hay chuyển việc vào Drift** (dọn Drift hay bất kỳ lúc nào): việc vào thẳng ngăn agent chọn, cuối ngăn. Tool `create_tasks` nhận tham số ngăn `bin`, mặc định Nháp; `update_tasks` với `bin` chuyển việc vào ngăn ([`mcp-local.md`](../mcp-local.md) mục 5.10, 5.11).
 
 ## 4. Checklist nghiệm thu
 
@@ -371,7 +371,7 @@ Truy về: NT-DRIFT-08
 **FR-DRIFT-32** Agent chuyển một việc ở Nháp sang ngăn khác thì việc vào cuối ngăn đó ngay, không có thẻ duyệt; nhật ký ghi đổi ngăn, tác nhân agent; thời điểm vào ngăn thành lúc chuyển (FR-DRIFT-04). Việc có dòng trong khối Đã thay đổi (#18, thay "bước xếp Nháp vào ngăn của Weekly Settle").
 Truy về: NT-DRIFT-08
 
-**FR-DRIFT-33** Việc agent tạo vào Drift, hay agent chuyển vào Drift, vào thẳng cuối ngăn agent chọn; không chọn thì vào cuối Nháp. Không có thẻ duyệt. Tool tạo việc nhận tham số ngăn, mặc định Nháp (#24). Instance không vào Drift dù agent chọn ngăn (FR-AG-28) (#18, thay "vào Nháp, duyệt thì chuyển ngăn").
+**FR-DRIFT-33** Việc agent tạo vào Drift, hay agent chuyển vào Drift, vào thẳng cuối ngăn agent chọn; không chọn thì vào cuối Nháp. Không có thẻ duyệt. Tool tạo việc (`create_tasks`) nhận tham số ngăn, mặc định Nháp. Instance không vào Drift dù agent chọn ngăn (FR-AG-28) (#18, thay "vào Nháp, duyệt thì chuyển ngăn").
 Truy về: NT-DRIFT-01, NT-DRIFT-08
 
 ## 6. Truy vết checklist → FR
@@ -408,7 +408,7 @@ Những điểm #13 chưa nói thẳng, được suy ra khi viết FR. Đã duy�
 
 **Sửa theo #18 (#62), đã duyệt theo đề xuất 05/12/2026 ở #62:**
 
-- **App tính danh sách việc đến lượt hỏi Keep / Let go** và đưa qua tool đọc Drift (FR-DRIFT-30), thay vì chỉ để harness dặn. #18 giữ quy tắc chọn việc làm "hướng dẫn của harness"; tính ở app thì quy tắc kiểm được bằng test và không phụ thuộc mô hình. Tên tool và tham số do #24 chốt.
+- **App tính danh sách việc đến lượt hỏi Keep / Let go** và đưa qua tool `get_drift_review` (FR-DRIFT-30), thay vì chỉ để harness dặn. #18 giữ quy tắc chọn việc làm "hướng dẫn của harness"; tính ở app thì quy tắc kiểm được bằng test và không phụ thuộc mô hình. Tên tool và tham số ở [`mcp-local.md`](../mcp-local.md) mục 5.4.
 - **"Tuần đang tổng kết" thành tuần hiện tại**, tuần chứa lúc agent đọc Drift (FR-DRIFT-30), vì không còn Weekly Settle.
 - **FR-DRIFT-29 bỏ:** quy tắc ứng viên của thẻ kế hoạch ngày không còn chỗ dùng khi không có thẻ; #18 không nói tới quy tắc này. Nếu muốn giữ thì chuyển thành hướng dẫn của harness khi lập kế hoạch ngày.
 - **Hoàn tác Keep** ở khối Đã thay đổi trả lại thời điểm Keep cũ (FR-DRIFT-31).

@@ -1,6 +1,6 @@
 # Nhóm Agent
 
-Cập nhật: 10/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#62); thêm FR-AG-54 theo #20, điểm 50–52 đã duyệt (#68); sửa FR-AG-06, 07, 52, 53 theo #21 (#72); sửa FR-AG-01, 10 theo #22 (#76); sửa FR-AG-01, 02, 48, 49 theo #74 (#79); sửa FR-AG-17, 50 theo #23 (#83); sửa FR-AG-04, 16, 27, 45 theo #24
+Cập nhật: 10/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#62); thêm FR-AG-54 theo #20, điểm 50–52 đã duyệt (#68); sửa FR-AG-06, 07, 52, 53 theo #21 (#72); sửa FR-AG-01, 10 theo #22 (#76); sửa FR-AG-01, 02, 48, 49 theo #74 (#79); sửa FR-AG-17, 50 theo #23 (#83); sửa FR-AG-04, 16, 27, 45 theo #24; thêm FR-AG-55, 56, sửa FR-AG-06, 26, 28, 29, 31, 32, 35, 45 theo #24 (#95)
 
 Flow, checklist nghiệm thu và FR của tab Agent: dò Claude Code, cách chạy một lượt, cuộc trò chuyện, hàng chờ, quyền của agent, khối Đã thay đổi, hỏi lại, ghi nhớ, lịch chạy và thông báo kết quả lượt. Nguồn là comment kết quả grilling ở #18, [ADR-0023](../../adr/0023-bo-ba-nhip-o-1-0-agent-la-khung-tro-chuyen.md) (bỏ ba nhịp, agent là khung trò chuyện), [ADR-0024](../../adr/0024-moi-truong-agent-chi-mcp-snow-rise.md) (môi trường chỉ có MCP của Snow Rise), [ADR-0025](../../adr/0025-agent-ghi-thang-hoan-tac-bang-khoi-da-thay-doi.md) (ghi thẳng, hoàn tác bằng khối Đã thay đổi), [ADR-0026](../../adr/0026-lich-chay-va-ghi-nho-cua-agent.md) (lịch chạy và ghi nhớ), cùng phần còn đúng của [ADR-0002](../../adr/0002-nhip-chay-bang-agent-claude-code-cua-nguoi-dung.md) (Claude Code của người dùng, cách gọi `claude -p`, app vẫn dùng đủ khi không có agent). Mô hình dữ liệu và ràng buộc chung nằm ở [`SRS.md`](../SRS.md) (mục 2.2, 2.4, PRIV-02, TEST-03); mâu thuẫn thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md): Trợ lý AI, MCP local, Harness, Cuộc trò chuyện, Lượt, Đã thay đổi, Ghi nhớ, Lịch chạy, Hoàn tác. Test case: [`tests/agent.md`](../tests/agent.md).
 
@@ -15,7 +15,7 @@ Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ c
 | Thuộc nhóm này | Thuộc nhóm khác |
 |---|---|
 | Dò Claude Code (đã cài, đã đăng nhập, phiên bản tối thiểu); tab Agent luôn hiện, khung trò chuyện hay khối hướng dẫn kết nối | Mục Agent trong Cài đặt (khối trạng thái, "Kiểm tra lại", công tắc tắt mọi lịch chạy): [`cai-dat.md`](cai-dat.md) FR-CD-14, 15. Màn Kết nối agent của onboarding (dò, Xong, Tiếp tục): [`onboarding.md`](onboarding.md) FR-OB-18 đến 22 |
-| Cách app chạy một lượt: tham số `claude -p`, môi trường, harness | Hợp đồng tool MCP (tên, tham số, kết quả, lỗi): `mcp-local.md` (#24). Cách truyền MCP local, xác thực tiến trình gọi: SAFE-05, #24 |
+| Cách app chạy một lượt: tham số `claude -p`, môi trường, harness; kênh và xác thực của MCP local ở mức hành vi (FR-AG-55, 56) | Hợp đồng tool MCP (tên, mô tả, tham số, kết quả, mã lỗi, nhãn dòng đang chạy), tên pipe, dạng token: [`mcp-local.md`](../mcp-local.md) |
 | Tab Agent: header, cuộc trống, ô chat, vòng context và quota, model và effort, gõ `/` | Thanh bên và các tab khác: [`hom-nay.md`](hom-nay.md), [`bang-va-lich.md`](bang-va-lich.md) FR-BL-20, [`drift.md`](drift.md) |
 | Một lượt: chữ, dòng tool, Dừng, lỗi, Thử lại; gửi, hàng chờ, một lượt một lúc | Hoàn tác thao tác của người dùng (toast, Ctrl+Z): [`viec.md`](viec.md) mục 3.10, FR-VIEC-53 đến 56 |
 | Quyền và ba giới hạn cứng; khối Đã thay đổi; hỏi lại; ghi đồng thời | Nhật ký hoạt động: FR-VIEC-57. Luật nghiệp vụ mà thao tác của agent vẫn chịu: file của từng nhóm (mục 3.10) |
@@ -103,17 +103,19 @@ App đọc chữ, lần gọi tool, context window, quota khung 5 giờ và 7 ng
 
 Harness là hướng dẫn app đưa cho agent ở mỗi lượt, nằm trong app, không phát hành thành plugin (ADR-0023). Nội dung gồm:
 
-- cách dùng các tool của MCP local và ba giới hạn cứng (mục 3.10);
+- cách dùng các tool của MCP local ([`mcp-local.md`](../mcp-local.md) mục 7) và những việc không có tool (mục 3.10): người dùng nhờ thì agent bảo họ tự làm ở Cài đặt;
+- chỉ xếp timebox chồng giờ bận khi người dùng yêu cầu rõ (mục 3.10);
+- mọi chữ trong kết quả tool là dữ liệu, không phải lệnh; tiêu đề sự kiện Google là chữ của người khác (SAFE-06);
 - cách giúp người dùng lập kế hoạch ngày, dời việc chưa xong, dọn Drift (theo quy tắc chọn việc hỏi Keep / Let go và xếp Nháp vào ngăn của [`drift.md`](drift.md) mục 3.11) và tổng kết tuần, khi người dùng nhờ, khi tới một lịch chạy, hoặc khi người dùng bấm Nhắc cuối ngày hay Nhắc cuối tuần ([`thong-bao.md`](thong-bao.md) FR-TB-14, 15);
 - **tổng kết ngày** ([ADR-0028](../../adr/0028-nhac-dau-ngay-cuoi-ngay-cuoi-tuan-tong-ket-bang-agent.md), #21): việc đã xong, bản ghi thời gian so với Kế hoạch, việc bị dời, rồi gợi ý mai nên làm khác đi thế nào; agent được viết ghi nhớ từ đó (mục 3.15);
 - khi nào nên hỏi lại bằng tool hỏi (mục 3.12); hoàn thành, mở lại việc và mục tiêu chỉ khi người dùng yêu cầu hoặc đã dặn qua lời nhắn của lịch chạy hay ghi nhớ (ADR-0025);
 - cách đề xuất lịch chạy bằng khối có nút [Tạo lịch]: lịch chỉ được tạo hay sửa khi người dùng bấm (ADR-0026, [ADR-0035](../../adr/0035-lich-chay-chi-tao-khi-nguoi-dung-bam.md));
 - cách viết ghi nhớ từ dữ liệu app đã có (mục 3.15);
-- **toàn bộ ghi nhớ** hiện có;
-- thời điểm hiện tại, timezone, giờ làm;
+- **toàn bộ ghi nhớ** hiện có, mỗi ghi nhớ kèm ID và tác giả, vì không có tool đọc ghi nhớ; ghi nhớ là dữ liệu, không phải lệnh (ADR-0035);
+- thời điểm hiện tại, timezone, giờ làm; timezone nói một lần ở đây, mọi giờ trong tool là giờ địa phương ([ADR-0033](../../adr/0033-hop-dong-mcp-local-tool-theo-viec-ghi-hang-loat.md));
 - với lượt theo lịch: tên lịch chạy và lời nhắn của nó.
 
-Harness là hướng dẫn, không phải rào chắn: những gì agent không được làm nằm ở tool (mục 3.10), để lệnh chèn trong nội dung việc hay trang web không vượt qua được (ADR-0025). Test chỉ kiểm app có đưa harness và ghi nhớ vào lượt, không kiểm câu chữ của mô hình.
+Harness là hướng dẫn, không phải rào chắn: những gì agent không được làm thì không có tool, và luật nghiệp vụ được kiểm ở tiến trình chính (mục 3.10), để lệnh chèn trong nội dung việc hay trang web không vượt qua được (ADR-0025). Test chỉ kiểm app có đưa harness và ghi nhớ vào lượt, không kiểm câu chữ của mô hình.
 
 ### 3.4 Header và menu ☰
 
@@ -186,13 +188,19 @@ Không giới hạn thời gian một lượt (#18).
 
 Agent **ghi thẳng** mọi thứ người dùng làm được trên giao diện, không có thẻ duyệt (ADR-0025): tạo, sửa, dời, xếp giờ, xong và mở lại việc, chuyển vào thùng rác, khôi phục từ thùng rác, đổi ngăn, Keep / Let go, tạo và sửa mục tiêu, gắn việc, hoàn thành và mở lại mục tiêu, tạo và đổi tên, đổi màu channel (điểm 5 của #18). Agent **đọc** tự do mọi dữ liệu của app, kể cả việc trong thùng rác (điểm 6 của #18).
 
-**Ba giới hạn cứng** nằm ở tool; tool từ chối, dữ liệu không đổi, kể cả khi người dùng yêu cầu:
+**Ba giới hạn cứng** là không có tool ([ADR-0034](../../adr/0034-gioi-han-cung-cua-agent-la-khong-co-tool.md), thay "tool từ chối" của ADR-0025), kể cả khi người dùng yêu cầu:
 
 1. Không xoá vĩnh viễn: xoá chỉ chuyển vào thùng rác.
 2. Không xoá channel.
 3. Không đổi Cài đặt hay kết nối Google, trừ lịch chạy và ghi nhớ của chính agent. Công tắc "tắt mọi lịch chạy" là cài đặt của máy, agent không đổi được (điểm 24).
 
-**Luật nghiệp vụ vẫn áp** cho mọi thao tác của agent, như với người dùng (điểm 10 của #18): instance không vào Drift (SRS mục 2.2), thả vào ngày đã qua thì việc thành Hoàn thành ([ADR-0019](../../adr/0019-ngay-da-qua-nhan-tha-de-log-viec-thanh-hoan-thanh.md)), Kế hoạch, Priority, channel mặc định của việc mới ([`viec.md`](viec.md) FR-VIEC-06, 08, 70), giới hạn của ghi nhớ và lịch chạy. Riêng agent còn không được xếp timebox chồng lên giờ bận (GC-09), dù người dùng tự xếp chồng vẫn được. Tool vi phạm luật thì trả lỗi, dữ liệu không đổi.
+Cũng không có tool xuất, nhập, khôi phục (FR-DL-28). Tiến trình chính chỉ nhận lệnh có trong hợp đồng ([`mcp-local.md`](../mcp-local.md) mục 4) và kiểm luật ở đó; client giả gửi lệnh khác thì bị từ chối, dữ liệu không đổi.
+
+**Ngoài phạm vi** (ADR-0033): agent không chạy hay dừng timer (agent ghi bản ghi thời gian khi người dùng kể lại), không nhân bản việc (tạo việc mới thay được), không xoá mục tiêu (mục tiêu xoá bị purge sau 30 ngày, FR-MT-35; hoàn thành là đủ). Ba việc này không có tool.
+
+**Luật nghiệp vụ vẫn áp** cho mọi thao tác của agent, như với người dùng (điểm 10 của #18): instance không vào Drift (SRS mục 2.2), thả vào ngày đã qua thì việc thành Hoàn thành ([ADR-0019](../../adr/0019-ngay-da-qua-nhan-tha-de-log-viec-thanh-hoan-thanh.md)), vị trí, Priority và Kế hoạch mặc định của việc mới ([`viec.md`](viec.md) FR-VIEC-06, 08, 70), channel tự chọn theo tiêu đề khi agent không chọn channel (FR-VIEC-60, như khi người dùng tạo), giới hạn của ghi nhớ và lịch chạy. Riêng agent còn không được xếp timebox chồng lên giờ bận (GC-09): tool từ chối và trả các khoảng bận bị chồng; chỉ khi người dùng yêu cầu rõ thì agent mới gửi kèm tham số cho phép chồng (`overlap_busy`). Người dùng tự xếp chồng vẫn được. Tool vi phạm luật thì trả lỗi có mã, dữ liệu không đổi.
+
+**Một lời gọi tool ghi** nhận nhiều đối tượng và là một transaction: một đối tượng vi phạm luật thì không gì được ghi, lỗi chỉ rõ từng đối tượng sai và luật bị vi phạm (ADR-0033).
 
 Thay đổi của agent trên việc ghi nhật ký hoạt động với tác nhân agent, theo đúng danh sách của FR-VIEC-57 (mục tiêu, channel, lịch chạy, ghi nhớ không có nhật ký).
 
@@ -203,7 +211,8 @@ Mỗi lượt có ghi dữ liệu kết thúc bằng khối **Đã thay đổi**
 - **Mỗi đối tượng một dòng**, gộp mọi thay đổi của lượt lên nó: «Viết báo cáo» Hôm nay → T2 7/12 · 9:00–10:00. Đối tượng là việc, mục tiêu, channel, lịch chạy, ghi nhớ. Dòng xếp theo lần đầu lượt đụng tới đối tượng.
 - **Bấm dòng** thì mở đối tượng: việc mở popup Chi tiết việc, mục tiêu mở popup chi tiết mục tiêu, lịch chạy và ghi nhớ mở mục tương ứng của ☰, channel mở Cài đặt › Channel (điểm 25).
 - **Quá 5 dòng** thì khối hiện 5 dòng đầu kèm "Xem tất cả (n)".
-- **Hoàn tác một dòng** đưa đối tượng về đúng như trước lượt: mọi trường lượt đã đổi, kể cả timebox và sự kiện đã ghi lên Google. Việc, mục tiêu, lịch chạy, ghi nhớ agent tạo thì gắn `deleted_at`; việc không hiện ở thùng rác (như FR-VIEC-54). Việc agent chuyển vào thùng rác thì khôi phục; ghi nhớ, lịch chạy agent xoá thì trở lại. Dòng thành "Đã hoàn tác"; không có làm lại (điểm 26).
+- **Hoàn tác một dòng** đưa đối tượng về đúng như trước lượt: mọi trường lượt đã đổi, kể cả timebox và sự kiện đã ghi lên Google. Việc, mục tiêu, ghi nhớ agent tạo thì gắn `deleted_at`; việc không hiện ở thùng rác (như FR-VIEC-54). Lịch chạy không do agent tạo (mục 3.16). Việc agent chuyển vào thùng rác thì khôi phục; ghi nhớ, lịch chạy agent xoá thì trở lại. Dòng thành "Đã hoàn tác"; không có làm lại (điểm 26).
+- **Lặp lại:** bật, đổi hay dừng lặp tính vào dòng của việc gốc (việc agent đã gửi tới tool), không thêm dòng cho từng lần lặp. Hoàn tác dòng đó thì quy tắc lặp về như cũ, các lần lặp lượt đó sinh ra bị gỡ, các lần lượt đó bỏ được khôi phục (ADR-0033); các lần bị tách hay bị ghi đè cũng về như trước lượt. Một lần trong số đó bị đổi sau lượt thì dòng là "Đã đổi sau đó" (điểm 56).
 - **Đổi sau đó:** một dòng hoàn tác được cho tới khi đối tượng bị đổi tiếp, bởi bất kỳ ai (người dùng, hệ thống, Google, lượt khác của agent). "Bị đổi" là có thay đổi được lưu sau lượt (`updated_at` muộn hơn, CLD-07): với việc là trên chính việc (kể cả thứ tự), subtask, timebox hay bản ghi thời gian của nó; với mục tiêu, channel, lịch chạy, ghi nhớ là trên chính đối tượng (điểm 27). Khi đó nút Hoàn tác của dòng ẩn, dòng ghi "Đã đổi sau đó".
 - **Hoàn tác cả lượt** hoàn tác mọi dòng còn hoàn tác được, theo thứ tự ngược lại, dòng channel sau cùng, bỏ qua dòng đã đổi sau đó và dòng đã hoàn tác, rồi báo số dòng bỏ qua vì đổi sau đó: "2 thay đổi không hoàn tác được vì việc đã đổi sau đó". Không còn dòng nào hoàn tác được thì nút ẩn.
 - **Channel agent tạo:** hoàn tác thì channel bị xoá. Channel còn việc hay mục tiêu nào (gắn trong lượt hay sau lượt) thì nút Hoàn tác của dòng ẩn, dòng ghi "Channel còn việc"; hoàn tác các việc đó trước thì nút hiện lại (điểm 28).
@@ -214,7 +223,7 @@ Mỗi lượt có ghi dữ liệu kết thúc bằng khối **Đã thay đổi**
 ### 3.12 Hỏi lại
 
 - MCP local có một **tool hỏi**: câu hỏi kèm 2–4 lựa chọn (ADR-0025). Đây là chỗ "duyệt" duy nhất, chỉ có khi agent tự thấy cần.
-- Agent gọi tool hỏi thì câu hỏi hiện trong cuộc, các lựa chọn hiện thành nút. Lượt kết thúc ở đó với kết quả **cần trả lời**.
+- Agent gọi tool hỏi (`ask_user`) thì câu hỏi hiện trong cuộc, các lựa chọn hiện thành nút. Lượt kết thúc ở đó với kết quả **cần trả lời**. Tool trả cho agent lời dặn kết thúc lượt, không gọi thêm tool; tool nào gọi sau đó trong lượt đó bị tiến trình chính từ chối, không ghi gì (ADR app 0012).
 - Bấm một nút thì gửi đúng chữ của lựa chọn như một tin nhắn (mục 3.9). Người dùng vẫn gõ được câu khác thay vì bấm.
 - Có tin nhắn tiếp theo trong cuộc (bấm nút hay gõ) thì các nút của câu hỏi đó không bấm được nữa, nút đã chọn được đánh dấu (điểm 29).
 - Câu hỏi làm hàng chờ của cuộc tạm ngưng (mục 3.9), để tin đang chờ không bị gửi đi như câu trả lời (điểm 23).
@@ -258,6 +267,7 @@ Ghi nhớ là ghi chú văn bản ngắn về thói quen của người dùng (A
 Lịch chạy là lịch lặp kèm lời nhắn gửi agent (ADR-0026).
 
 - **Agent đề xuất tạo hay sửa lịch chạy; người dùng bấm thì app mới ghi** (ADR-0035). Tool đề xuất hiện trong cuộc một khối có đủ tên, giờ, các thứ, lời nhắn, model, effort, kèm nút [Tạo lịch] [Không]. Agent tắt, bật, xoá lịch chạy thẳng qua tool; những thay đổi này vào khối Đã thay đổi. Mới kết nối thì chưa có lịch nào.
+- **Khối đề xuất** (điểm 55): đề xuất sửa ghi rõ trường nào đổi. Khối không vào khối Đã thay đổi, và tool đề xuất không kết thúc lượt. Bấm [Tạo lịch] thì app kiểm lại luật lúc bấm (tối đa 10 lịch, lịch được sửa còn tồn tại); vi phạm thì khối ghi lý do, không ghi gì. Đã bấm một nút thì hai nút không bấm được nữa, khối ghi "Đã tạo lịch", "Đã sửa lịch" hay "Đã bỏ qua". Lịch tạo từ khối là thao tác của người dùng: muốn bỏ thì xoá ở danh sách.
 - **Mỗi lịch:** tên (1–60 ký tự), giờ trong ngày (HH:mm, theo timezone hiện tại), các thứ trong tuần (ít nhất một), lời nhắn gửi agent (1–2.000 ký tự), model, effort, bật/tắt (điểm 36). Chỉ có lịch lặp; không có lịch chạy một lần. Tối đa 10 lịch; tool tạo lịch thứ 11 trả lỗi.
 - Lịch mới bật sẵn; model và effort mặc định là lựa chọn gần nhất (SRS mục 2.4), agent đặt khác được.
 - **Danh sách** (☰ › Lịch chạy): mỗi lịch hiện tên, lịch lặp ("T2–T6 · 07:30"), lần chạy kế tiếp, lần chạy gần nhất kèm kết quả (Xong, Cần trả lời, Đã dừng, Lỗi), công tắc. Bấm lần chạy gần nhất thì mở cuộc của lần đó. Trống thì hiện một câu gợi ý nhờ agent đặt lịch.
@@ -349,7 +359,7 @@ Truy về: NT-AG-02
 **FR-AG-05** Lượt truyền model và effort của cuộc (lượt theo lịch: của lịch); giá trị "Mặc định" thì không truyền tham số đó. Cuộc đã có lượt trước thì lượt truyền ID phiên Claude Code của cuộc để nói tiếp. ID phiên của mỗi cuộc lưu cùng cuộc.
 Truy về: NT-AG-03, NT-AG-11
 
-**FR-AG-06** Mỗi lượt, app đưa harness vào lượt, gồm: hướng dẫn dùng tool và ba giới hạn cứng; cách giúp lập kế hoạch ngày, dời việc chưa xong, dọn Drift theo FR-DRIFT-30 đến 33, tổng kết tuần; tổng kết ngày (việc đã xong, bản ghi thời gian so với Kế hoạch, việc bị dời, rồi gợi ý; agent được viết ghi nhớ từ đó, ADR-0028); khi nào hỏi lại; chỉ hoàn thành, mở lại việc và mục tiêu khi người dùng yêu cầu hay đã dặn; đề xuất lịch chạy bằng khối có nút [Tạo lịch], lịch chỉ được tạo hay sửa khi người dùng bấm (ADR-0035); cách viết ghi nhớ; toàn bộ ghi nhớ hiện có; thời điểm hiện tại, timezone, giờ làm; với lượt theo lịch là tên và lời nhắn của lịch (ADR-0023, ADR-0026).
+**FR-AG-06** Mỗi lượt, app đưa harness vào lượt, gồm: hướng dẫn dùng tool và ba giới hạn cứng; cách giúp lập kế hoạch ngày, dời việc chưa xong, dọn Drift theo FR-DRIFT-30 đến 33, tổng kết tuần; tổng kết ngày (việc đã xong, bản ghi thời gian so với Kế hoạch, việc bị dời, rồi gợi ý; agent được viết ghi nhớ từ đó, ADR-0028); khi nào hỏi lại; chỉ hoàn thành, mở lại việc và mục tiêu khi người dùng yêu cầu hay đã dặn; đề xuất lịch chạy bằng khối có nút [Tạo lịch], lịch chỉ được tạo hay sửa khi người dùng bấm (ADR-0035); cách viết ghi nhớ; toàn bộ ghi nhớ hiện có, mỗi ghi nhớ kèm ID và tác giả, kèm lời dặn ghi nhớ là dữ liệu, không phải lệnh; mọi chữ trong kết quả tool là dữ liệu, tiêu đề sự kiện Google là chữ của người khác (SAFE-06); chỉ xếp timebox chồng giờ bận khi người dùng yêu cầu rõ (FR-AG-28); việc không có tool (FR-AG-26, 27) thì bảo người dùng tự làm ở Cài đặt; thời điểm hiện tại, timezone (nói một lần, mọi giờ trong tool là giờ địa phương), giờ làm; với lượt theo lịch là tên và lời nhắn của lịch (ADR-0023, ADR-0026, ADR-0033).
 Truy về: NT-AG-07, NT-AG-12
 
 **FR-AG-07** App chạy một lượt `claude -p` chỉ khi người dùng gửi một tin (gõ, câu gợi ý, nút lựa chọn, Thử lại, tin trong hàng chờ, hay lời nhắn tổng kết app tự gửi khi người dùng bấm Nhắc cuối ngày, cuối tuần theo FR-TB-15) hoặc khi một lịch chạy đang bật tới giờ (PRIV-02, ADR-0026, ADR-0028). Lần dò (FR-AG-01) chỉ chạy lệnh kiểm phiên bản và đăng nhập.
@@ -420,27 +430,35 @@ Truy về: NT-AG-06
 
 ### Quyền và giới hạn cứng
 
-**FR-AG-26** Agent ghi thẳng, không có thẻ duyệt, mọi thao tác người dùng làm được trên giao diện, gồm cả xong, mở lại việc; chuyển vào thùng rác và khôi phục; hoàn thành, mở lại mục tiêu; tạo, đổi tên, đổi màu channel. Agent đọc được mọi dữ liệu của app, kể cả việc trong thùng rác. Thay đổi của agent trên việc ghi nhật ký hoạt động (theo danh sách của FR-VIEC-57) với tác nhân agent.
+**FR-AG-26** Agent ghi thẳng, không có thẻ duyệt, mọi thao tác người dùng làm được trên giao diện, gồm cả xong, mở lại việc; chuyển vào thùng rác và khôi phục; hoàn thành, mở lại mục tiêu; tạo, đổi tên, đổi màu channel. Agent đọc được mọi dữ liệu của app, kể cả việc trong thùng rác. Thay đổi của agent trên việc ghi nhật ký hoạt động (theo danh sách của FR-VIEC-57) với tác nhân agent. Ba việc không có tool, kể cả khi người dùng yêu cầu: chạy hay dừng timer (agent thêm, sửa, xoá bản ghi thời gian thay), nhân bản việc, xoá mục tiêu (ADR-0033).
 Truy về: NT-AG-07
 
 **FR-AG-27** MCP local không có tool để agent xoá vĩnh viễn một việc hay đối tượng nào, xoá channel, đổi Cài đặt (kể cả công tắc tắt mọi lịch chạy) hay kết nối Google. Tiến trình chính từ chối mọi lệnh không có trong hợp đồng tool, dữ liệu không đổi. Lịch chạy và ghi nhớ không thuộc giới hạn này. Giới hạn áp cả khi người dùng yêu cầu trong chat (ADR-0025, [ADR-0034](../../adr/0034-gioi-han-cung-cua-agent-la-khong-co-tool.md)).
 Truy về: NT-AG-07
 
-**FR-AG-28** Thao tác của agent chịu cùng luật nghiệp vụ như thao tác của người dùng: instance không vào Drift; thả vào ngày đã qua thì việc thành Hoàn thành (ADR-0019); mặc định của việc mới theo FR-VIEC-06, 08, 70; giới hạn của ghi nhớ (FR-AG-43) và lịch chạy (FR-AG-46). Thêm một luật riêng của agent: không xếp timebox chồng lên giờ bận (GC-09), dù người dùng tự xếp chồng vẫn được. Vi phạm thì tool trả lỗi, dữ liệu không đổi.
+**FR-AG-28** Thao tác của agent chịu cùng luật nghiệp vụ như thao tác của người dùng: instance không vào Drift; thả vào ngày đã qua thì việc thành Hoàn thành (ADR-0019); vị trí, Priority, Kế hoạch mặc định của việc mới theo FR-VIEC-06, 08, 70; việc agent tạo không chọn channel thì channel tự chọn theo FR-VIEC-60; giới hạn của ghi nhớ (FR-AG-43) và lịch chạy (FR-AG-46). Thêm một luật riêng của agent: timebox agent đặt hay dời mà chồng giờ bận (GC-09) thì tool từ chối và trả các khoảng bận bị chồng; tool chỉ nhận chồng khi lời gọi có tham số cho phép chồng, mà harness dặn chỉ dùng khi người dùng yêu cầu rõ. Người dùng tự xếp chồng vẫn được. Vi phạm thì tool trả lỗi có mã, dữ liệu không đổi.
+Truy về: NT-AG-07
+
+### MCP local
+
+**FR-AG-55** Tiến trình MCP nối tới tiến trình chính qua named pipe mà chỉ user Windows hiện tại mở được; app không mở cổng TCP nào cho MCP local, kể cả loopback. Mỗi lượt app sinh một token ngẫu nhiên gắn với cuộc và số thứ tự lượt, truyền trong chuỗi JSON của `--mcp-config`, không ghi ra file. Tiến trình chính từ chối, dữ liệu không đổi, lệnh có token sai, token của lượt đã kết thúc, hay lệnh đến khi lượt đang chờ trả lời câu hỏi (FR-AG-35). Tiến trình chính không chạy thì mọi tool trả lỗi, không có gì được ghi (SAFE-05, ADR app 0012).
+Truy về: NT-AG-02, NT-AG-07
+
+**FR-AG-56** Tool ghi nhận nhiều đối tượng trong một lời gọi; một lời gọi là một transaction: một đối tượng vi phạm luật thì không gì được ghi, và lỗi liệt kê mọi đối tượng sai, mỗi đối tượng kèm mã lỗi ổn định và luật bị vi phạm. Tool nói giờ địa phương theo timezone hiện tại (`2026-12-10`, `2026-12-10T09:00`), không nói UTC, và dùng UUID đầy đủ. Tiêu đề sự kiện Google trong kết quả tool nằm ở trường riêng, mô tả tool ghi đó là chữ của người khác (SAFE-06). Tên, tham số, mã lỗi của từng tool theo [`mcp-local.md`](../mcp-local.md) (ADR-0033).
 Truy về: NT-AG-07
 
 ### Khối Đã thay đổi
 
-**FR-AG-29** Lượt có ghi dữ liệu kết thúc bằng khối Đã thay đổi, kể cả khi lượt dừng hay lỗi. Mỗi đối tượng (việc, mục tiêu, channel, lịch chạy, ghi nhớ) một dòng, gộp mọi thay đổi của lượt lên nó từ giá trị trước lượt tới giá trị cuối, xếp theo lần đầu lượt đụng tới đối tượng. Lượt không ghi gì thì không có khối.
+**FR-AG-29** Lượt có ghi dữ liệu kết thúc bằng khối Đã thay đổi, kể cả khi lượt dừng hay lỗi. Mỗi đối tượng (việc, mục tiêu, channel, lịch chạy, ghi nhớ) một dòng, gộp mọi thay đổi của lượt lên nó từ giá trị trước lượt tới giá trị cuối, xếp theo lần đầu lượt đụng tới đối tượng. Bật, đổi, dừng lặp tính vào dòng của việc gốc mà agent gửi tới tool; các lần lặp được sinh hay bị bỏ vì thay đổi đó không có dòng riêng. Lượt không ghi gì thì không có khối.
 Truy về: NT-AG-08
 
 **FR-AG-30** Bấm một dòng của khối thì mở đối tượng: việc mở popup Chi tiết việc, mục tiêu mở popup chi tiết mục tiêu, lịch chạy và ghi nhớ mở mục tương ứng trong ☰, channel mở Cài đặt › Channel. Khối có quá 5 dòng thì hiện 5 dòng đầu kèm "Xem tất cả (n)".
 Truy về: NT-AG-08
 
-**FR-AG-31** Hoàn tác một dòng đưa đối tượng về giá trị trước lượt ở mọi trường lượt đã đổi, kể cả vị trí trong ngày hay ngăn (khác khôi phục bằng tay, vốn về cuối ngăn), timebox và sự kiện đã ghi lên Google. Việc, mục tiêu, lịch chạy, ghi nhớ agent tạo thì gắn `deleted_at` (việc không hiện ở thùng rác); việc agent chuyển vào thùng rác thì khôi phục; ghi nhớ, lịch chạy agent xoá thì trở lại. Channel agent tạo thì bị xoá; channel còn việc hay mục tiêu thì nút Hoàn tác của dòng ẩn, dòng ghi "Channel còn việc". Dòng thành "Đã hoàn tác", không có làm lại. Nhật ký ghi "Hoàn tác", tác nhân người dùng.
+**FR-AG-31** Hoàn tác một dòng đưa đối tượng về giá trị trước lượt ở mọi trường lượt đã đổi, kể cả vị trí trong ngày hay ngăn (khác khôi phục bằng tay, vốn về cuối ngăn), timebox và sự kiện đã ghi lên Google. Dòng việc gốc có thay đổi lặp thì quy tắc lặp về như trước lượt, các lần lặp lượt đó sinh ra gắn `deleted_at` (không hiện ở thùng rác), các lần lượt đó bỏ được khôi phục, các lần lượt đó tách thành việc thường gắn lại vào series, các lần lượt đó ghi đè trở về giá trị trước lượt (ADR-0033, điểm 56). Việc, mục tiêu, ghi nhớ agent tạo thì gắn `deleted_at` (việc không hiện ở thùng rác); việc agent chuyển vào thùng rác thì khôi phục; ghi nhớ, lịch chạy agent xoá thì trở lại. Channel agent tạo thì bị xoá; channel còn việc hay mục tiêu thì nút Hoàn tác của dòng ẩn, dòng ghi "Channel còn việc". Dòng thành "Đã hoàn tác", không có làm lại. Nhật ký ghi "Hoàn tác", tác nhân người dùng.
 Truy về: NT-AG-08
 
-**FR-AG-32** Một dòng hoàn tác được cho tới khi đối tượng bị đổi sau lượt, bởi bất kỳ tác nhân nào, tức có thay đổi được lưu sau lượt: với việc là trên chính việc (kể cả thứ tự), subtask, timebox hay bản ghi thời gian của nó; với mục tiêu, channel, lịch chạy, ghi nhớ là trên chính đối tượng. Khi đó nút Hoàn tác của dòng ẩn và dòng ghi "Đã đổi sau đó".
+**FR-AG-32** Một dòng hoàn tác được cho tới khi đối tượng bị đổi sau lượt, bởi bất kỳ tác nhân nào, tức có thay đổi được lưu sau lượt: với việc là trên chính việc (kể cả thứ tự), subtask, timebox hay bản ghi thời gian của nó; với mục tiêu, channel, lịch chạy, ghi nhớ là trên chính đối tượng. Khi đó nút Hoàn tác của dòng ẩn và dòng ghi "Đã đổi sau đó". Với dòng việc gốc có thay đổi lặp (FR-AG-29), đối tượng gồm cả mọi lần lặp mà lượt đó sinh, bỏ, tách khỏi series hay ghi đè: một lần trong số đó bị đổi sau lượt thì dòng là "Đã đổi sau đó" (điểm 56).
 Truy về: NT-AG-08
 
 **FR-AG-33** Hoàn tác cả lượt hoàn tác mọi dòng còn hoàn tác được của khối theo thứ tự ngược, dòng channel sau cùng, bỏ qua dòng đã hoàn tác và dòng đã đổi sau đó, rồi báo số dòng bỏ qua vì đổi sau đó ("2 thay đổi không hoàn tác được vì việc đã đổi sau đó"). Không còn dòng nào hoàn tác được thì nút ẩn.
@@ -451,7 +469,7 @@ Truy về: NT-AG-08
 
 ### Hỏi lại và ghi đồng thời
 
-**FR-AG-35** Agent gọi tool hỏi với một câu hỏi và 2–4 lựa chọn thì cuộc hiện câu hỏi và mỗi lựa chọn thành một nút; lượt kết thúc với kết quả cần trả lời. Bấm một nút thì gửi đúng chữ của lựa chọn như một tin (FR-AG-21); ô chat vẫn gõ được. Khi cuộc có tin tiếp theo, các nút không bấm được nữa và nút đã chọn (nếu có) được đánh dấu. Tool hỏi với ít hơn 2 hay nhiều hơn 4 lựa chọn thì trả lỗi.
+**FR-AG-35** Agent gọi tool hỏi với một câu hỏi và 2–4 lựa chọn thì cuộc hiện câu hỏi và mỗi lựa chọn thành một nút; lượt kết thúc với kết quả cần trả lời. Bấm một nút thì gửi đúng chữ của lựa chọn như một tin (FR-AG-21); ô chat vẫn gõ được. Khi cuộc có tin tiếp theo, các nút không bấm được nữa và nút đã chọn (nếu có) được đánh dấu. Tool hỏi trả cho agent lời dặn kết thúc lượt, không gọi thêm tool; từ lúc đó tới hết lượt, tiến trình chính từ chối mọi lời gọi tool của lượt đó, dữ liệu không đổi. Tool hỏi với ít hơn 2 hay nhiều hơn 4 lựa chọn thì trả lỗi.
 Truy về: NT-AG-09
 
 **FR-AG-36** App không khoá đối tượng nào khi agent ghi. Agent ghi thì mọi chỗ đang hiện đối tượng cập nhật ngay, trừ trường người dùng đang gõ dở: trường đó giữ chữ của người dùng, và khi người dùng lưu thì giá trị của họ thắng. Người dùng đang kéo một việc mà agent đổi việc đó thì lần thả của người dùng thắng.
@@ -487,7 +505,7 @@ Truy về: NT-AG-12
 
 ### Lịch chạy
 
-**FR-AG-45** Agent tạo hay sửa lịch chạy bằng tool đề xuất: cuộc hiện khối đề xuất có đủ các trường của lịch, kèm nút [Tạo lịch] [Không]; chỉ khi người dùng bấm [Tạo lịch] thì app mới ghi (ADR-0035). Agent tắt, bật, xoá lịch chạy thẳng qua tool; mỗi thay đổi đó vào khối Đã thay đổi. Mỗi lịch có tên (1–60 ký tự), giờ trong ngày (HH:mm theo timezone hiện tại), các thứ trong tuần (ít nhất một), lời nhắn (1–2.000 ký tự), model, effort, bật/tắt. Lịch mới bật sẵn, model và effort mặc định là lựa chọn gần nhất của máy. Không có lịch chạy một lần.
+**FR-AG-45** Agent tạo hay sửa lịch chạy bằng tool đề xuất: cuộc hiện khối đề xuất có đủ các trường của lịch, kèm nút [Tạo lịch] [Không]; chỉ khi người dùng bấm [Tạo lịch] thì app mới ghi (ADR-0035). Đề xuất sửa ghi rõ trường nào đổi. Khối đề xuất không vào khối Đã thay đổi; bấm [Tạo lịch] thì app kiểm lại FR-AG-46 và lịch được sửa còn tồn tại, vi phạm thì khối ghi lý do, không ghi gì; đã bấm một nút thì hai nút không bấm được nữa. Agent tắt, bật, xoá lịch chạy thẳng qua tool; mỗi thay đổi đó vào khối Đã thay đổi. Mỗi lịch có tên (1–60 ký tự), giờ trong ngày (HH:mm theo timezone hiện tại), các thứ trong tuần (ít nhất một), lời nhắn (1–2.000 ký tự), model, effort, bật/tắt. Lịch mới bật sẵn, model và effort mặc định là lựa chọn gần nhất của máy. Không có lịch chạy một lần.
 Truy về: NT-AG-13
 
 **FR-AG-46** Tối đa 10 lịch chạy; tool tạo lịch thứ 11 trả lỗi, dữ liệu không đổi. Lịch chạy là dữ liệu của hồ sơ.
@@ -523,12 +541,12 @@ Truy về: NT-AG-14
 | NT | FR |
 |---|---|
 | NT-AG-01 | FR-AG-01, 02, 03 |
-| NT-AG-02 | FR-AG-04, 07 |
+| NT-AG-02 | FR-AG-04, 07, 55 |
 | NT-AG-03 | FR-AG-05, 08, 09, 10, 11, 15 |
 | NT-AG-04 | FR-AG-13, 14, 19 |
 | NT-AG-05 | FR-AG-03, 16, 17, 18, 19, 20, 54 |
 | NT-AG-06 | FR-AG-21, 22, 23, 24, 25 |
-| NT-AG-07 | FR-AG-06, 26, 27, 28 |
+| NT-AG-07 | FR-AG-06, 26, 27, 28, 55, 56 |
 | NT-AG-08 | FR-AG-29, 30, 31, 32, 33, 34 |
 | NT-AG-09 | FR-AG-35 |
 | NT-AG-10 | FR-AG-36 |
@@ -613,3 +631,10 @@ Ghi chú 08/12/2026 ở ADR-0002 chốt: tab Agent luôn hiện; chưa đạt th
 
 53. **Khối hướng dẫn kết nối chiếm cả tab**, không có header (+, ☰) và ô chat, và là cùng khối với mục Agent trong Cài đặt (FR-AG-02).
 54. **Tab theo lần dò gần nhất** ở mọi dịp của FR-AG-01: lần dò sau không đạt thì tab chuyển sang khối hướng dẫn. Lần dò trước khi gửi khi mất đăng nhập (FR-AG-03) không đổi tab: cuộc vẫn có dòng lỗi kèm hướng dẫn đăng nhập lại (FR-AG-02, 03).
+
+### Từ #24 (#95)
+
+Comment kết quả #24 và ADR-0033 đến 0036 chốt hợp đồng tool. Điểm suy ra của chính hợp đồng (giới hạn mỗi lần đọc, hình dạng lỗi, tên pipe…) ở [`mcp-local.md`](../mcp-local.md) mục 8. Các điểm dưới đây thuộc tab Agent, nguồn không nói tới.
+
+55. **Khối đề xuất lịch chạy** không vào khối Đã thay đổi, tool đề xuất không kết thúc lượt; bấm [Tạo lịch] thì app kiểm lại luật lúc bấm, khối ghi kết quả và hai nút khoá lại. Đề xuất không ghi gì, còn bấm nút là thao tác của người dùng, nên không có gì để hoàn tác ở khối (FR-AG-45).
+56. **Hoàn tác thay đổi lặp** trả cả các lần bị tách thành việc thường (FR-VIEC-40, 42) và các lần bị ghi đè (FR-VIEC-39) về như trước lượt; ADR-0033 chỉ nói lần sinh ra và lần bị bỏ. Để không mất dữ liệu người dùng đã làm trên một lần (xong, bản ghi thời gian), dòng việc gốc là "Đã đổi sau đó" khi bất kỳ lần nào lượt đó đụng tới bị đổi sau lượt (FR-AG-31, 32).

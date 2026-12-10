@@ -22,7 +22,7 @@ Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ c
 | Sao lưu lỗi: thông báo, dòng đỏ, thử lại | Sáu loại thông báo có công tắc, báo bằng thông báo Windows hay toast: [`thong-bao.md`](thong-bao.md) FR-TB-01, 02, 03 |
 | DB hỏng: màn Khôi phục dữ liệu | Kiểm DB mỗi lần mở app: SAFE-02. Splash: [`onboarding.md`](onboarding.md) FR-OB-05 đến 08. Phím tắt toàn cục khi chưa xong onboarding: [`windows.md`](windows.md) FR-WIN-24 |
 | Khôi phục ở màn Giới thiệu của onboarding | Năm màn onboarding, tạo hồ sơ khi bấm Xong hay Tiếp tục: [`onboarding.md`](onboarding.md) FR-OB-01, 09, 23 |
-| Agent không xuất, nhập, khôi phục | Quyền và ba giới hạn cứng của agent: [`agent.md`](agent.md) FR-AG-26, 27. Danh sách tool của MCP local: #24 |
+| Agent không xuất, nhập, khôi phục | Quyền và ba giới hạn cứng của agent: [`agent.md`](agent.md) FR-AG-26, 27. Danh sách tool của MCP local: [`mcp-local.md`](../mcp-local.md) mục 4 |
 | | Khôi phục một việc từ thùng rác: [`viec.md`](viec.md) FR-VIEC-50, 51 |
 
 ## 2. Bố cục

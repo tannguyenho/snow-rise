@@ -1,6 +1,6 @@
 # Test xuyên nhóm
 
-Cập nhật: 08/12/2026 · Trạng thái: bản nháp, chờ duyệt (#10), sửa theo #15, #46, #16 (#51), #17 (#58), #18 (#62), #20 (#68), #21 (#72), #22 (#76), #74 (#79), #23 (#83)
+Cập nhật: 10/12/2026 · Trạng thái: bản nháp, chờ duyệt (#10), sửa theo #15, #46, #16 (#51), #17 (#58), #18 (#62), #20 (#68), #21 (#72), #22 (#76), #74 (#79), #23 (#83); sửa theo #24 (#95)
 
 Các kịch bản ở đây đi qua nhiều nhóm tính năng cùng lúc, để bắt lỗi ở chỗ các nhóm nối vào nhau mà test của từng nhóm không thấy. Viết theo [khuôn test case](khuon.md). Quy tắc nền: vòng đời việc (#7), thời gian và tuần (SRS mục 2.3), ràng buộc sẵn sàng cloud (SRS mục 3).
 
@@ -135,12 +135,12 @@ Một tuần ISO đi qua việc dở, trôi vào Drift, mục tiêu và một l�
 
 | | |
 |---|---|
-| Truy về | CLD-09, CLD-10, FR-DRIFT-03, FR-DRIFT-26, FR-DRIFT-27, FR-DRIFT-28, FR-DRIFT-30, FR-DRIFT-31, FR-DRIFT-32, FR-MT-06, FR-MT-11, FR-MT-13, FR-MT-15, FR-HN-12, FR-HN-13, FR-HN-14, FR-AG-49, FR-AG-51, FR-AG-52, FR-TB-12, FR-TB-13. FR: chờ #95 |
+| Truy về | CLD-09, CLD-10, FR-DRIFT-03, FR-DRIFT-26, FR-DRIFT-27, FR-DRIFT-28, FR-DRIFT-30, FR-DRIFT-31, FR-DRIFT-32, FR-MT-06, FR-MT-11, FR-MT-13, FR-MT-15, FR-HN-12, FR-HN-13, FR-HN-14, FR-AG-49, FR-AG-51, FR-AG-52, FR-TB-12, FR-TB-13 |
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | MAU-TRONG, thêm dữ liệu bên dưới. Agent giả, đã kết nối. Lịch chạy L "Tổng kết tuần", CN 19:00, lời nhắn "Tổng kết tuần và dọn Drift giúp tôi", đang bật. Đồng hồ: T2 07/12/2026 08:00 |
-| Dữ liệu | Việc A "Chuẩn bị slide" xếp T2 07/12. Việc B "Nộp hồ sơ thuế" xếp T2 07/12, hạn chót T3 08/12 17:00. Series hằng ngày C "Tập thể dục". Mục tiêu M "Ra mắt bản thử", bắt đầu tuần 07/12, có hai việc M1, M2 xếp T3 08/12. Việc D "Học tiếng Nhật" ở ngăn Một ngày nào đó của Drift từ T2 30/11, chưa Keep lần nào. Lượt của L: tool đọc bản ghi thời gian của tuần hiện tại; tool đọc việc đến lượt hỏi Keep / Let go; Let go D; chuyển A sang ngăn 1–2 tuần tới |
+| Dữ liệu | Việc A "Chuẩn bị slide" xếp T2 07/12. Việc B "Nộp hồ sơ thuế" xếp T2 07/12, hạn chót T3 08/12 17:00. Series hằng ngày C "Tập thể dục". Mục tiêu M "Ra mắt bản thử", bắt đầu tuần 07/12, có hai việc M1, M2 xếp T3 08/12. Việc D "Học tiếng Nhật" ở ngăn Một ngày nào đó của Drift từ T2 30/11, chưa Keep lần nào. Lượt của L: `get_time_logs` từ 07/12 tới 13/12; `get_drift_review`; `review_drift` Let go D; `update_tasks` chuyển A sang ngăn 1–2 tuần tới |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
@@ -149,11 +149,11 @@ Một tuần ISO đi qua việc dở, trôi vào Drift, mục tiêu và một l�
 | 3 | Xong M1 | M ở trạng thái Đang thực hiện |
 | 4 | Xong M2 | M vẫn ở trạng thái Đang thực hiện: mục tiêu không tự hoàn thành ([ADR-0004](../../adr/0004-muc-tieu-hoan-thanh-bang-tay-theo-tuan.md)) |
 | 5 | Mở popup chi tiết M, bấm icon trạng thái | M ở trạng thái Hoàn thành, icon check. M vẫn hiện ở cột mục tiêu của Hôm nay trong ngày làm việc 11/12 |
-| 6 | Mở màn Hôm nay, tab Lịch ở thanh bên. Đồng hồ tới CN 13/12/2026 19:00 | Có cuộc mới "Tổng kết tuần · CN 13/12" chạy lượt của L. Tool đọc bản ghi trả khoảng 07/12–13/12 (ISO 2026-W50), gồm T7 và CN. Tool đọc Drift trả đúng D, không có A vì A ở Nháp |
+| 6 | Mở màn Hôm nay, tab Lịch ở thanh bên. Đồng hồ tới CN 13/12/2026 19:00 | Có cuộc mới "Tổng kết tuần · CN 13/12" chạy lượt của L. `get_time_logs` trả bản ghi và tổng của từng ngày 07/12–13/12 (ISO 2026-W50), gồm T7 và CN. `get_drift_review` trả đúng D trong `review`; A chỉ có trong `draft` vì A ở Nháp |
 | 7 | Lượt xong | D ở thùng rác, trạng thái Đã xoá. A ở ngăn 1–2 tuần tới. Khối Đã thay đổi có hai dòng D, A. Có toast "Agent đã xong · 2 thay đổi". Lần chạy gần nhất của L là 13/12 19:00, Xong |
 | 8 | Đồng hồ tới T2 14/12/2026 08:00. Khôi phục D từ thùng rác | Lúc CN 13/12 20:00 có toast Nhắc cuối tuần "07 – 13/12", riêng với toast của lượt theo lịch L lúc 19:00. D về lại ngăn Một ngày nào đó của Drift, trạng thái trước khi xoá. M không còn ở cột mục tiêu của Hôm nay; ở tab Mục tiêu, tuần 14/12 không có M, bấm ‹ về tuần 07/12 thì thấy card M |
 
-Ghi chú: bước 2 theo định nghĩa **Trôi vào Drift** (#7): hết Thứ Năm chưa xong thì sáng Thứ Sáu đã nằm trong Drift. Bước 6 theo **Keep / Let go** và **Nháp** (#13): việc ở Nháp không bị hỏi Keep / Let go. Cách tool trả dữ liệu của tuần do #24 chốt.
+Ghi chú: bước 2 theo định nghĩa **Trôi vào Drift** (#7): hết Thứ Năm chưa xong thì sáng Thứ Sáu đã nằm trong Drift. Bước 6 theo **Keep / Let go** và **Nháp** (#13): việc ở Nháp không bị hỏi Keep / Let go. Tool và dạng kết quả theo [`mcp-local.md`](../mcp-local.md) mục 5.4, 5.5.
 
 #### TC-XN-07 · (bỏ) Weekly Settle ở tuần qua năm mới
 

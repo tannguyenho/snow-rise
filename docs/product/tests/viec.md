@@ -1,6 +1,6 @@
 # Test case nhóm Việc
 
-Cập nhật: 08/12/2026 · Trạng thái: bản nháp, chờ duyệt (#31; sửa theo #15, #46; sửa theo #16 (#51); sửa theo #17 (#58); sửa theo #20 (#68); sửa theo #22 (#76); sửa TC-VIEC-11 theo #74 (#79))
+Cập nhật: 10/12/2026 · Trạng thái: bản nháp, chờ duyệt (#31; sửa theo #15, #46; sửa theo #16 (#51); sửa theo #17 (#58); sửa theo #20 (#68); sửa theo #22 (#76); sửa TC-VIEC-11 theo #74 (#79)); sửa theo #24 (#95)
 
 Test case cho [`features/viec.md`](../features/viec.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Test case không ghi đồng hồ thì dùng "Đồng hồ: T3 08/12/2026 09:00".
 
@@ -812,14 +812,14 @@ Bỏ ở #79: bản 1.0 không đổi được lịch làm việc, ngày làm vi
 | Dạng | Lỗi |
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
-| Tiền điều kiện | MAU-TRONG. Agent giả đã kết nối, kịch bản gọi tool chuyển lần 07/12 của S vào Drift |
+| Tiền điều kiện | MAU-TRONG. Agent giả đã kết nối, kịch bản gọi `update_tasks` chuyển lần 07/12 của S vào Drift (`bin: draft`) |
 | Dữ liệu | Series S Mỗi tuần vào T2, lần đầu T2 07/12, chưa xong (là việc dở vì lần 14/12 chưa tới ngày gốc). Việc thường B xếp 07/12, chưa xong |
-| Ghi chú | Mã lỗi của tool do #24 chốt. Giao diện không có thao tác đưa hàng loạt vào Drift (#15 bỏ khu Cần xử lý) |
+| Ghi chú | Mã lỗi theo [`mcp-local.md`](../mcp-local.md) mục 6. Giao diện không có thao tác đưa hàng loạt vào Drift (#15 bỏ khu Cần xử lý) |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Ở Bảng, kéo lần 14/12 vào tab Lưu trữ | Tab không nhận, con trỏ hiện dấu cấm; thả ra không có thay đổi |
-| 2 | Chạy kịch bản agent giả | Tool trả lỗi. Lần 07/12 không đổi; nhật ký không có dòng mới |
+| 2 | Chạy kịch bản agent giả | `update_tasks` trả `items_rejected`, mục lần 07/12 có mã `instance_not_in_drift`, `rule` FR-VIEC-44. Lần 07/12 không đổi; nhật ký không có dòng mới |
 | 3 | Ở màn Hôm nay, kéo lần 07/12 (đang hiện ké) sang tab Lưu trữ | Tab không nhận; lần 07/12 vẫn xếp 07/12 và vẫn hiện ké trong danh sách hôm nay |
 | 4 | Kéo B sang tab Lưu trữ | B vào Drift, ngăn Nháp |
 

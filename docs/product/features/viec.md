@@ -1,6 +1,6 @@
 # Nhóm Việc
 
-Cập nhật: 08/12/2026 · Trạng thái: bản nháp, chờ duyệt (#31; sửa theo #15, #46; sửa theo #16 (#51); sửa theo #17 (#58); sửa theo #20 (#68); sửa theo #22 (#76); sửa FR-VIEC-50 theo #74 (#79))
+Cập nhật: 10/12/2026 · Trạng thái: bản nháp, chờ duyệt (#31; sửa theo #15, #46; sửa theo #16 (#51); sửa theo #17 (#58); sửa theo #20 (#68); sửa theo #22 (#76); sửa FR-VIEC-50 theo #74 (#79)); sửa theo #24 (#95)
 
 Flow, checklist nghiệm thu và FR của nhóm Việc. Nguồn là kết quả grilling ở #12 cùng comment đính chính sau review, vòng đời việc ở #7, flow màn Hôm nay ở #15 ([ADR-0015](../../adr/0015-viec-do-va-viec-toi-han-hien-ke-trong-danh-sach-hom-nay.md), [ADR-0016](../../adr/0016-moi-channel-mot-mau-rieng-bo-loai-channel.md)), flow Chế độ tập trung ở #17 ([`tap-trung.md`](tap-trung.md); [ADR-0021](../../adr/0021-subtask-co-ke-hoach-va-timer.md), [ADR-0022](../../adr/0022-timer-tu-dung-khi-roi-may-ban-ghi-khong-qua-0h.md)), và flow Bảng, Lịch ở #16 ([`bang-va-lich.md`](bang-va-lich.md); [ADR-0017](../../adr/0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md), [ADR-0018](../../adr/0018-timebox-tam-la-hang-suy-ra-khong-luu.md), [ADR-0019](../../adr/0019-ngay-da-qua-nhan-tha-de-log-viec-thanh-hoan-thanh.md)). Mô hình dữ liệu và ràng buộc chung nằm ở [`SRS.md`](../SRS.md); mâu thuẫn thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md). Test case: [`tests/viec.md`](../tests/viec.md).
 
@@ -19,7 +19,7 @@ Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ c
 | Subtask, lặp lại, lập lịch cứng, nhân bản | Màn Bảng, màn Lịch, kéo thả, ngày đã qua, timebox tạm, timebox khi chạy timer, lần dự kiến: [`bang-va-lich.md`](bang-va-lich.md) (#16) |
 | Xoá, thùng rác, Hoàn tác, nhật ký hoạt động | Timer, màn Tập trung, bản ghi thời gian, dropdown Thực tế, popup Thời gian thực tế, widget nổi: [`tap-trung.md`](tap-trung.md) |
 | Channel, tìm kiếm, phím tắt trong app | Cửa sổ Thêm việc nhanh như một cửa sổ Windows (vị trí, lớp, focus, bấm ra ngoài, giữ nội dung): [`windows.md`](windows.md) mục 3.5, FR-WIN-16 đến 24. Đổi phím toàn cục ở Cài đặt › Windows: FR-WIN-25 đến 31 |
-| Quy tắc dừng timer khi việc đổi trạng thái | Agent và khối Đã thay đổi: [`agent.md`](agent.md). Tool MCP: #24. Ghi timebox lên Google: SRS mục 6 |
+| Quy tắc dừng timer khi việc đổi trạng thái | Agent và khối Đã thay đổi: [`agent.md`](agent.md). Tool MCP: [`mcp-local.md`](../mcp-local.md). Ghi timebox lên Google: SRS mục 6 |
 
 ## 2. Thuộc tính của việc
 
@@ -258,7 +258,7 @@ Dưới dãy dropdown là ô "Vào lúc" (giờ, tuỳ chọn), rồi Lưu và H
 **Một lần lặp:**
 
 - **Bỏ lần này** (thay cho "Cho vào Drift" ở menu và phím D) và **Chuyển vào thùng rác** là cùng một thao tác: lần đó vào thùng rác, ngày gốc thành ngày ngoại lệ. Xoá lần đầu không dừng series.
-- **Không bao giờ vào Drift**, dù bằng đường nào: kéo vào màn hoặc tab Lưu trữ thì không nhận (con trỏ hiện dấu cấm, thả ra không có gì xảy ra); tool MCP trả lỗi (#24); chip Ngày và icon lịch trên dòng việc của một lần không có lựa chọn Lưu trữ. Giao diện không có thao tác đưa hàng loạt vào Drift (#15, bỏ khu Cần xử lý).
+- **Không bao giờ vào Drift**, dù bằng đường nào: kéo vào màn hoặc tab Lưu trữ thì không nhận (con trỏ hiện dấu cấm, thả ra không có gì xảy ra); tool MCP trả lỗi `instance_not_in_drift` ([`mcp-local.md`](../mcp-local.md) mục 6); chip Ngày và icon lịch trên dòng việc của một lần không có lựa chọn Lưu trữ. Giao diện không có thao tác đưa hàng loạt vào Drift (#15, bỏ khu Cần xử lý).
 - **Dời:** ngày gốc giữ nguyên. Dời vào ngày đã có lần khác của cùng series vẫn được, kèm cảnh báo "Ngày này đã có «tiêu đề»".
 - **Xong sớm** một lần ở ngày tương lai: ngày dự định thành hôm nay, ngày gốc giữ nguyên; series không sinh lại lần cho ngày gốc đó.
 - **Khôi phục** từ thùng rác: lần đó về đúng như trước khi xoá, giữ series và ngày gốc, dù series đã dừng hay đã đổi quy tắc. Ngày ngoại lệ vẫn giữ.
@@ -591,7 +591,7 @@ Truy về: NT-VIEC-10
 **FR-VIEC-43** Bỏ lần này và chuyển một lần vào thùng rác là cùng một thao tác: lần đó vào thùng rác, ngày gốc thành ngày ngoại lệ. Xoá lần đầu không dừng series. Với một lần lặp, mọi lựa chọn "Cho vào Drift" (menu, phím D) được thay bằng Bỏ lần này (#15 bỏ khu Cần xử lý).
 Truy về: NT-VIEC-11
 
-**FR-VIEC-44** Một lần lặp không bao giờ chuyển sang trạng thái Drift. Logic nghiệp vụ từ chối mọi đường: kéo vào màn hoặc tab Lưu trữ (không nhận, không có thay đổi), tool MCP (trả lỗi); chip Ngày và icon lịch trên dòng việc của một lần không có lựa chọn Lưu trữ. Giao diện không có thao tác đưa hàng loạt vào Drift (#15).
+**FR-VIEC-44** Một lần lặp không bao giờ chuyển sang trạng thái Drift. Logic nghiệp vụ từ chối mọi đường: kéo vào màn hoặc tab Lưu trữ (không nhận, không có thay đổi), tool MCP (trả lỗi `instance_not_in_drift`); chip Ngày và icon lịch trên dòng việc của một lần không có lựa chọn Lưu trữ. Giao diện không có thao tác đưa hàng loạt vào Drift (#15).
 Truy về: NT-VIEC-11
 
 **FR-VIEC-45** Dời một lần giữ nguyên ngày gốc. Dời vào ngày đã có lần khác của cùng series vẫn được, kèm cảnh báo.
@@ -649,7 +649,7 @@ Truy về: NT-VIEC-15
 
 ### Channel
 
-**FR-VIEC-60** Channel của việc mới được tự chọn theo ba bước ở mục 3.1. Người dùng đã tự chọn channel trong popup đang mở thì app không chọn đè.
+**FR-VIEC-60** Channel của việc mới được tự chọn theo ba bước ở mục 3.1, kể cả việc agent tạo mà không chọn channel ([ADR-0033](../../adr/0033-hop-dong-mcp-local-tool-theo-viec-ghi-hang-loat.md)). Người dùng đã tự chọn channel trong popup đang mở thì app không chọn đè.
 Truy về: NT-VIEC-16
 
 **FR-VIEC-61** Dropdown channel chỉ để chọn: liệt kê channel theo thứ tự, mỗi channel kèm chấm màu; cuối dropdown có mục "Quản lý channel" mở Cài đặt › Channel. Không tạo channel từ dropdown. Bấm "Quản lý channel" trong popup Thêm việc thì app không hỏi gì, sang Cài đặt › Channel ngay và xoá nội dung đang viết; quay lại bằng nút lùi của chuột hoặc Alt+← thì về màn trước với popup Thêm việc mở lại, trống. Bấm từ Chi tiết việc thì sang Cài đặt ngay, chuỗi popup đóng (#15, thay "Tạo channel «X»" và popup Quản lý channel). Bấm trong cửa sổ Thêm việc nhanh thì cửa sổ đóng, nội dung đang viết bị xoá, cửa sổ app mở ở Cài đặt › Channel, không có đường quay lại cửa sổ nhanh (suy ra ở #15, đã duyệt ở #46).

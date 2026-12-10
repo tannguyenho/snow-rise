@@ -4,7 +4,7 @@ Cập nhật: 08/12/2026 · Trạng thái: bản nháp, chờ duyệt (#9)
 
 Tài liệu này ghi các yêu cầu chung cho cả app: quy ước, mô hình dữ liệu khái niệm, ràng buộc sẵn sàng cloud, yêu cầu riêng cho Windows và yêu cầu phi chức năng. Vấn đề, tính năng và màn hình nằm ở [`PRD.md`](PRD.md). Flow, checklist nghiệm thu và FR của từng nhóm nằm ở `features/<nhóm>.md`. Thuật ngữ theo [`context/GLOSSARY.md`](../../context/GLOSSARY.md).
 
-SRS chỉ mô tả hành vi và dữ liệu, không viết API hay hợp đồng IPC. Ngoại lệ duy nhất là [`mcp-local.md`](mcp-local.md), hợp đồng tool cho agent (chưa viết, #24).
+SRS chỉ mô tả hành vi và dữ liệu, không viết API hay hợp đồng IPC. Ngoại lệ duy nhất là [`mcp-local.md`](mcp-local.md), hợp đồng tool cho agent (#24).
 
 Ô ghi "chờ #xx" do ticket đó điền.
 

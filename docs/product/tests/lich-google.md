@@ -1,6 +1,6 @@
 # Test case nhóm Google Calendar
 
-Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#65), sửa ghi chú TC-GC-35 theo #23 (#83)
+Cập nhật: 10/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#65), sửa ghi chú TC-GC-35 theo #23 (#83); sửa theo #24 (#95)
 
 Test case cho [`features/lich-google.md`](../features/lich-google.md) và cho GC-01 đến GC-17 của [SRS mục 6](../SRS.md#6-tích-hợp-google-calendar), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Nguồn quyết định: #11, #19, [ADR-0003](../../adr/0003-ket-noi-google-calendar-tren-may-lich-rieng.md), [ADR-0027](../../adr/0027-vong-doi-lich-snow-rise.md).
 
@@ -278,7 +278,7 @@ Ghi chú: bước 5 theo GC-11 ("không ghi bù") và FR-BL-29 (timebox tạm kh
 | 1 | Mở màn Lịch, kiểu xem Ngày, 09/12 | Không có "Họp đã từ chối". Khối tạm B 09:00–10:00, C 10:00–11:00: "Nghỉ phép", "Giờ rảnh", "Làm ở nhà" không chặn giờ |
 | 2 | Ở màn Bảng, cột 09/12: kéo B ra sau C, thêm việc D Kế hoạch 150p cuối cột. Về màn Lịch, kiểu xem Ngày, 09/12 | Khối tạm C 09:00–10:00, B 10:00–11:00, D 15:00–17:30 (11:00–13:00 chỉ 120p; 13:00–14:00 "Vắng mặt" và 14:00–15:00 "Họp khách" là bận) |
 | 3 | Tắt Công ty trong menu `Hiện lịch` | "Họp khách" ẩn; khối tạm D vẫn 15:00–17:30 |
-| 4 | Agent giả đặt timebox cho D vào 14:00–16:30 | Tool trả lỗi vì chồng giờ bận (FR-AG-28); D không có timebox đã đặt |
+| 4 | Agent giả `update_tasks` đặt timebox cho D vào 14:00–16:30 | Trả `overlaps_busy` (FR-AG-28); D không có timebox đã đặt |
 | 5 | Xem lần 09/12 của S | Timebox đã đặt 14:00–14:30, chồng "Họp khách". Trên SR1 có sự kiện "Tập thể dục" 09/12 14:00–14:30 |
 
 ## 4. Ghi timebox
@@ -547,7 +547,7 @@ Ghi chú: bước 9 theo điểm 7 và FR-BL-24. Bước 8: timebox đã qua gi�
 | 2 | Mở màn Lịch ở từng kiểu xem Ngày, 5 ngày, Tuần, Tháng; mở tab Lịch ở Hôm nay, Bảng, Lưu trữ | Mỗi chỗ có dòng báo đầu lịch "Lỗi kết nối Google Calendar" kèm "Kết nối lại", không có nút đóng |
 | 3 | Xem lịch 08/12 | "Họp khách" 14:00–15:00 vẫn hiện, màu lịch Công ty |
 | 4 | Mở menu `Hiện lịch` | Vẫn có `tk-a@example.com`, Công ty; dòng cuối `Quản lý lịch…` |
-| 5 | Agent giả đặt timebox cho D vào 14:00–15:00 | Tool trả lỗi vì chồng giờ bận (FR-AG-28); D không có timebox đã đặt |
+| 5 | Agent giả `update_tasks` đặt timebox cho D vào 14:00–15:00 | Trả `overlaps_busy` (FR-AG-28); D không có timebox đã đặt |
 | 6 | Kéo A sang 11:00 | Kéo được. Block A có ↻. Google giả không nhận request nào |
 | 7 | Đồng hồ chạy thêm 5 phút | Không có lượt nào |
 | 8 | Bấm ↻ trên A | Trang đồng ý mở như kết nối; dòng báo vẫn nằm trên lịch |

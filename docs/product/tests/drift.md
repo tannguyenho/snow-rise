@@ -1,6 +1,6 @@
 # Test case nhóm Drift
 
-Cập nhật: 05/12/2026 · Trạng thái: bản nháp, chờ duyệt (#35), sửa theo #15, #46, sửa theo #16 (#51), sửa theo #17 (#58), sửa theo #18 (#62)
+Cập nhật: 10/12/2026 · Trạng thái: bản nháp, chờ duyệt (#35), sửa theo #15, #46, sửa theo #16 (#51), sửa theo #17 (#58), sửa theo #18 (#62); sửa theo #24 (#95)
 
 Test case cho [`features/drift.md`](../features/drift.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Test case không ghi đồng hồ thì dùng "Đồng hồ: T3 08/12/2026 09:00". Lịch làm việc mặc định T2–T6. Ngày làm việc là ngày lịch, sang ngày mới lúc 00:00 ([ADR-0017](../../adr/0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md)).
 
@@ -643,12 +643,12 @@ Bỏ cùng FR-DRIFT-29 ở #18 ([ADR-0023](../../adr/0023-bo-ba-nhip-o-1-0-agent
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | MAU-TRONG. Agent giả, đã kết nối. Đồng hồ: CN 13/12/2026 20:00 |
-| Dữ liệu | N1 ở Nháp từ 01/12. P "Đi khám mắt" ở Tháng tới từ 01/12. Q "Học vẽ" ở Năm tới từ T4 09/12. R "Sửa xe đạp" ở 1–2 tuần tới từ 20/11, Keep CN 29/11 (W48). S "Đọc sách X" ở Một ngày nào đó từ 01/11, Keep CN 08/11 (W45). Agent giả: tool đọc việc đến lượt hỏi Keep / Let go; rồi Keep P, Let go S |
+| Dữ liệu | N1 ở Nháp từ 01/12. P "Đi khám mắt" ở Tháng tới từ 01/12. Q "Học vẽ" ở Năm tới từ T4 09/12. R "Sửa xe đạp" ở 1–2 tuần tới từ 20/11, Keep CN 29/11 (W48). S "Đọc sách X" ở Một ngày nào đó từ 01/11, Keep CN 08/11 (W45). Agent giả: `get_drift_review`; rồi `review_drift` Keep P, Let go S |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Nhắn agent "Dọn Drift" | Tool đọc trả P rồi S. Không có N1 (Nháp), Q (vào ngăn trong tuần này), R (Keep ở W48) |
-| 2 | Lượt xong | Không có thẻ duyệt. S ở thùng rác. P vẫn ở Tháng tới, đúng vị trí, thời điểm Keep là lúc tool Keep chạy. N1, Q, R không đổi. Khối Đã thay đổi có hai dòng P, S |
+| 1 | Nhắn agent "Dọn Drift" | `review` của `get_drift_review` có P rồi S; N1 (Nháp) chỉ có trong `draft`. Không có Q (vào ngăn trong tuần này), R (Keep ở W48) |
+| 2 | Lượt xong | Không có thẻ duyệt. S ở thùng rác. P vẫn ở Tháng tới, đúng vị trí, thời điểm Keep là lúc `review_drift` chạy. N1, Q, R không đổi. Khối Đã thay đổi có hai dòng P, S |
 
 Ghi chú: tuần hiện tại là 2026-W50 (07/12–13/12); Keep ở W45 thì hỏi lại từ W49.
 
@@ -681,7 +681,7 @@ Ghi chú: tuần hiện tại là 2026-W50 (07/12–13/12); Keep ở W45 thì h�
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Làm như TC-DRIFT-37 bước 1–2. Bấm Hoàn tác cả lượt ở khối | S về Một ngày nào đó, đúng vị trí cũ, thời điểm Keep vẫn là 08/11. Thời điểm Keep của P trống như trước |
-| 2 | Nhắn "Dọn Drift"; agent giả chỉ đọc rồi hỏi bằng tool hỏi; không trả lời | P và S không đổi; thời điểm Keep không đổi; không có khối Đã thay đổi |
+| 2 | Nhắn "Dọn Drift"; agent giả chỉ đọc rồi hỏi bằng `ask_user`; không trả lời | P và S không đổi; thời điểm Keep không đổi; không có khối Đã thay đổi |
 
 #### TC-DRIFT-40 · Agent xếp Nháp vào ngăn, ghi thẳng
 
@@ -692,7 +692,7 @@ Ghi chú: tuần hiện tại là 2026-W50 (07/12–13/12); Keep ở W45 thì h�
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | MAU-TRONG. Agent giả, đã kết nối. Đồng hồ: CN 13/12/2026 20:00 |
-| Dữ liệu | N1, N2, N3, N4 ở Nháp theo thứ tự đó. M1 ở Tháng tới. Agent giả, một lượt: chuyển N1 sang 1–2 tuần tới, N3 sang Tháng tới, N4 sang Quý tới; Let go N2 |
+| Dữ liệu | N1, N2, N3, N4 ở Nháp theo thứ tự đó. M1 ở Tháng tới. Agent giả, một lượt: `update_tasks` chuyển N1 sang 1–2 tuần tới, N3 sang Tháng tới, N4 sang Quý tới (`bin`); `review_drift` Let go N2 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|

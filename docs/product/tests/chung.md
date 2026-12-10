@@ -1,6 +1,6 @@
 # Test case cho yêu cầu chung của SRS
 
-Cập nhật: 08/12/2026 · Trạng thái: bản nháp, chờ duyệt (#29), sửa theo #15, #16 (#51), #17 (#58), #18 (#62), #20 (#68), #22 (#76), #74 (#79), #82, #23 (#83)
+Cập nhật: 10/12/2026 · Trạng thái: bản nháp, chờ duyệt (#29), sửa theo #15, #16 (#51), #17 (#58), #18 (#62), #20 (#68), #22 (#76), #74 (#79), #82, #23 (#83); sửa theo #24 (#95)
 
 Test case cho các yêu cầu chung trong [SRS](../SRS.md) mục 3–5 mà [`xuyen-nhom.md`](xuyen-nhom.md) và test của các nhóm chưa phủ. Viết theo [khuôn test case](khuon.md); môi trường và bộ dữ liệu mẫu theo khuôn mục 6 và 11.
 
@@ -378,7 +378,7 @@ Ghi chú: test chi tiết của hành vi cửa sổ widget ở TC-WIN-27 đến 
 
 | | |
 |---|---|
-| Truy về | SAFE-05, CLD-07. FR: chờ #95 |
+| Truy về | SAFE-05, CLD-07, FR-AG-55 |
 | Dạng | Chính |
 | Ưu tiên | P2 |
 | Cách chạy | Thủ công |
@@ -389,7 +389,7 @@ Ghi chú: test chi tiết của hành vi cửa sổ widget ở TC-WIN-27 đến 
 | 1 | Nhắn agent "Lập kế hoạch hôm nay". Trong lúc agent chạy, liệt kê các cổng đang lắng nghe của tiến trình app và tiến trình MCP local | Không có cổng nào lắng nghe, kể cả trên `127.0.0.1` hay `::1`. Tiến trình MCP nối tới tiến trình chính qua một named pipe; ACL của pipe chỉ cho user Windows hiện tại |
 | 2 | Agent tạo một việc | Việc được ghi qua tiến trình chính, hiện trong app ngay mà không cần tải lại |
 | 3 | Trong lúc lượt chạy, chép tham số `--mcp-config` (có token) từ dòng lệnh của `claude`. Chờ lượt xong, chạy `claude` với cấu hình đó và bảo nó tạo một việc | Tiến trình chính từ chối vì token thuộc lượt đã kết thúc; không có dữ liệu nào bị ghi |
-| 4 | Thoát hẳn app, làm lại bước 3 | Agent không gọi được tool nào của app, không có dữ liệu nào bị ghi |
+| 4 | Thoát hẳn app, làm lại bước 3 | Mọi tool trả `app_unavailable`, không có dữ liệu nào bị ghi |
 
 Ghi chú: cổng loopback ngẫu nhiên lúc đăng nhập Google (GC-02) chỉ mở trong lúc đăng nhập, không thuộc MCP local.
 
@@ -448,7 +448,7 @@ Ghi chú: chạy với mỗi bản cài thử. Khi có CI thì tự động hoá
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | Mặc định. Đã kết nối Google giả. Bật theo dõi kết nối mạng theo tiến trình |
-| Dữ liệu | Agent giả trả về chữ gồm `<script>window.__x=1</script>`, `<img src="x" onerror="window.__x=2">`, `<iframe src="https://example.com">`, `[mở](javascript:window.__x=3)`, `![ảnh](https://example.com/a.png?d=snowrise)`, `[trang](https://example.com)`; rồi gọi tool tạo việc tiêu đề `<img src="x" onerror="window.__x=4">`. Google giả có một sự kiện hôm nay tiêu đề `<b onmouseover="window.__x=5">Họp</b>` |
+| Dữ liệu | Agent giả trả về chữ gồm `<script>window.__x=1</script>`, `<img src="x" onerror="window.__x=2">`, `<iframe src="https://example.com">`, `[mở](javascript:window.__x=3)`, `![ảnh](https://example.com/a.png?d=snowrise)`, `[trang](https://example.com)`; rồi gọi `create_tasks` tạo việc tiêu đề `<img src="x" onerror="window.__x=4">`. Google giả có một sự kiện hôm nay tiêu đề `<b onmouseover="window.__x=5">Họp</b>` |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|

@@ -378,7 +378,7 @@ Ghi chú: test chi tiết của hành vi cửa sổ widget ở TC-WIN-27 đến 
 
 | | |
 |---|---|
-| Truy về | SAFE-05, CLD-07. FR: chờ #24 |
+| Truy về | SAFE-05, CLD-07. FR: chờ #95 |
 | Dạng | Chính |
 | Ưu tiên | P2 |
 | Cách chạy | Thủ công |

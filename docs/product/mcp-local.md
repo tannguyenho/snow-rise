@@ -1,6 +1,6 @@
 # MCP local: hợp đồng tool
 
-Cập nhật: 10/12/2026 · Trạng thái: bản nháp, chờ duyệt điểm suy ra (#95)
+Cập nhật: 10/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#95)
 
 Hợp đồng đầy đủ giữa agent và Snow Rise: danh sách tool, mô tả gửi mô hình, tham số, kết quả, lỗi kèm mã, ví dụ, nhãn của dòng đang chạy; kênh nối tiến trình MCP với tiến trình chính và cách xác thực. Đây là nguồn duy nhất của hợp đồng ([ADR-0033](../adr/0033-hop-dong-mcp-local-tool-theo-viec-ghi-hang-loat.md)), và là ngoại lệ duy nhất của quy tắc "SRS không viết API" ([`SRS.md`](SRS.md) đầu file).
 
@@ -787,7 +787,7 @@ Phần hướng dẫn trong harness (FR-AG-06) bổ sung cho mô tả tool, khô
 
 ## 8. Điểm suy ra khi viết
 
-Nguồn không nói tới; cần người dùng duyệt.
+Nguồn không nói tới. Mọi điểm đã duyệt theo đề xuất 10/12/2026 ở #95.
 
 ### Từ danh sách của #24
 

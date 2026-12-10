@@ -4,7 +4,7 @@ Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi c
 
 ## 2026-12-10 · Viết hợp đồng MCP local (#95)
 
-- `docs/product/mcp-local.md`: 21 tool (9 đọc, 11 ghi, `ask_user`), mỗi tool có mô tả tiếng Anh gửi mô hình, tham số, kết quả, luật, lỗi kèm mã ổn định, ví dụ, nhãn tiếng Việt của dòng đang chạy; dạng lỗi chung (`items_rejected` kèm từng đối tượng); kênh named pipe theo SID, token theo lượt và các trường hợp bị từ chối; 25 điểm suy ra chờ duyệt.
+- `docs/product/mcp-local.md`: 21 tool (9 đọc, 11 ghi, `ask_user`), mỗi tool có mô tả tiếng Anh gửi mô hình, tham số, kết quả, luật, lỗi kèm mã ổn định, ví dụ, nhãn tiếng Việt của dòng đang chạy; dạng lỗi chung (`items_rejected` kèm từng đối tượng); kênh named pipe theo SID, token theo lượt và các trường hợp bị từ chối; 25 điểm suy ra, đã duyệt hết theo đề xuất.
 - `features/agent.md`: thêm FR-AG-55 (kênh và xác thực), FR-AG-56 (hợp đồng chung); sửa FR-AG-06, 26, 28, 29, 31, 32, 35, 45 và mục 3.3, 3.10, 3.11, 3.12, 3.16 theo #24; thêm điểm 55, 56. `tests/agent.md`: dùng tên tool thật, thêm TC-AG-55 đến 59. Quét con trỏ "#24" và luật giờ bận ở các nhóm Bảng và lịch, Drift, Dữ liệu, Lịch Google, Mục tiêu, Việc, Hôm nay, PRD, SRS; FR-VIEC-60 áp cả việc agent tạo.
 
 ## 2026-12-10 · Chốt hợp đồng MCP local (#24)

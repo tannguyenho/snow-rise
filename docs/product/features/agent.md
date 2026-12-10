@@ -632,7 +632,7 @@ Ghi chú 08/12/2026 ở ADR-0002 chốt: tab Agent luôn hiện; chưa đạt th
 53. **Khối hướng dẫn kết nối chiếm cả tab**, không có header (+, ☰) và ô chat, và là cùng khối với mục Agent trong Cài đặt (FR-AG-02).
 54. **Tab theo lần dò gần nhất** ở mọi dịp của FR-AG-01: lần dò sau không đạt thì tab chuyển sang khối hướng dẫn. Lần dò trước khi gửi khi mất đăng nhập (FR-AG-03) không đổi tab: cuộc vẫn có dòng lỗi kèm hướng dẫn đăng nhập lại (FR-AG-02, 03).
 
-### Từ #24 (#95)
+### Từ #24 (đã duyệt ở #95)
 
 Comment kết quả #24 và ADR-0033 đến 0036 chốt hợp đồng tool. Điểm suy ra của chính hợp đồng (giới hạn mỗi lần đọc, hình dạng lỗi, tên pipe…) ở [`mcp-local.md`](../mcp-local.md) mục 8. Các điểm dưới đây thuộc tab Agent, nguồn không nói tới.
 

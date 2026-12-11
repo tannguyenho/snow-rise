@@ -247,7 +247,8 @@ Flow chốt ở #17; flow chi tiết, FR và test case: [`features/tap-trung.md`
   - **Thùng rác** chuyển từ thanh trái vào đây, nội dung giữ nguyên.
   - **Cập nhật** ([ADR-0030](../adr/0030-tu-cap-nhat-tu-github-releases.md)): số phiên bản và nút "Kiểm tra"; lần đầu mở app trong ngày thì app tự kiểm GitHub Releases. Có bản mới thì nút "Cập nhật": tải xong thì app thoát, cài, tự mở lại; dữ liệu giữ nguyên. Không có bản mới thì "Đã là bản mới nhất".
 - **Timezone** theo Windows, không có thông báo khi đổi và không hiện trong Cài đặt. Đổi timezone thì hôm nay không đi lùi, sang ngày lúc 00:00 theo timezone mới ([ADR-0031](../adr/0031-doi-timezone-hom-nay-khong-di-lui.md), #74).
-- Mọi chuỗi chữ trên giao diện nằm trong file ngôn ngữ có `vi` và `en` cùng bộ khoá; code chỉ gọi khoá, một script kiểm tra hai file khớp khoá. Bản 1.0 hiện tiếng Việt; file `en` chưa cần dịch chuẩn (#22).
+- Mọi chuỗi chữ trên giao diện nằm trong file ngôn ngữ có `vi` và `en` cùng bộ khoá; code chỉ gọi khoá, một script kiểm tra hai file khớp khoá. Bản 1.0 hiện tiếng Việt; file `en` chưa cần dịch chuẩn (#22). File ngôn ngữ là YAML chia theo màn, tên khái niệm nằm một chỗ để đổi tên không phải sửa từng câu (#25, `apps/docs/file-ngon-ngu.md`).
+- Câu chữ giao diện thuần Việt, theo `design/.rules/UX-WRITING.md`: tên hiển thị của khái niệm (Drift là "Lưu trữ", timebox là "khung giờ", Keep / Let go là "Giữ lại" / "Cho qua"), giọng không xưng của app, agent xưng "mình" và không có tên riêng ([ADR-0037](../adr/0037-giao-dien-thuan-viet-ten-hien-thi-tach-thuat-ngu.md), #25).
 
 **12. Dữ liệu** ([`features/du-lieu.md`](features/du-lieu.md))
 

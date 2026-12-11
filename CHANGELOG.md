@@ -2,6 +2,13 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-11 · Quét câu chữ features/ và tests/ theo UX-WRITING (#99)
+
+- Ba lời nhắc mới ở FR-TB-09, 11, 13 (dòng 1 Nhắc cuối tuần là "Nhìn lại tuần 07 – 13/12"); lời nhắn tổng kết FR-TB-15 xưng "mình"; thông báo kết quả lượt agent (FR-AG-52) là chữ cố định theo giọng agent: "Mình xong rồi · n thay đổi", "Mình cần bạn trả lời"; lượt theo lịch thất bại báo đủ hai ý: "Mình chưa chạy được «Kế hoạch sáng»" / "Hết quota tới 14:30 · Mở cuộc để thử lại".
+- Tập trung khi hết việc: "Xong hết việc hôm nay" / "Phần còn lại của ngày là của bạn"; widget nổi chỉ hiện dòng 1. "Snow Rise xin chào" bỏ chấm than; câu dẫn màn Giới thiệu bỏ "Mình sẽ" vì app không xưng.
+- Tên hiển thị: câu gợi ý "Dọn Lưu trữ", khối Đã thay đổi ghi "Lưu trữ", nhật ký ghi "Tách khỏi việc lặp". Harness (mục 3.3, FR-AG-06) đưa luật giọng agent và bảng tên đọc từ nhóm `ten` của file ngôn ngữ. FR-OB-28, 29 và `onboarding.md` mục 3.10 theo ADR app 0013; TC-OB-24 kiểm tham chiếu hỏng, vòng và build.
+- Dòng "câu chữ cuối do #25 chốt" ở đầu các file thành "đã soát theo UX-WRITING". Chữ tiếng Anh còn lại trên giao diện (subtask, widget, timer, quota, context, reset, file, skills) chờ đặt tên ở #100. Mọi điểm suy ra đã duyệt 11/12/2026 ở #99. `UX-WRITING.md` mục Thông báo ghi rõ thông báo kết quả lượt agent là chữ cố định theo giọng agent.
+
 ## 2026-12-11 · UX writing và tên hiển thị tiếng Việt (#25)
 
 - Giao diện thuần Việt; tên hiển thị tách khỏi thuật ngữ chuẩn: việc (không "task"), Lưu trữ (Drift, giữ tên), khung giờ (timebox), "lặp" thay danh từ series, Giữ lại / Cho qua (Keep / Let go); chỉ giữ tiếng Anh "channel" và "agent". Agent không có tên riêng, xưng "mình", gọi "bạn" ([ADR-0037](docs/adr/0037-giao-dien-thuan-viet-ten-hien-thi-tach-thuat-ngu.md)).

@@ -1,6 +1,6 @@
 # Test case nhóm Bảng và Lịch
 
-Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#51), sửa theo #17 (#58), sửa theo #22 (#76), sửa TC-BL-01 đến 04, 53, 54 và bước 1 của TC-BL-29 theo #74 (#79)
+Cập nhật: 11/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#51), sửa theo #17 (#58), sửa theo #22 (#76), sửa TC-BL-01 đến 04, 53, 54 và bước 1 của TC-BL-29 theo #74 (#79); sửa câu chữ theo #25 (#99)
 
 Test case cho [`features/bang-va-lich.md`](../features/bang-va-lich.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Hai mặc định của khuôn hay dùng ở đây:
 
@@ -495,7 +495,7 @@ Ngày đã qua hiện mờ, giữ layout, và nhận việc thả vào để log
 | Cách chạy | Giao diện |
 | Tiền điều kiện | MAU-TRONG. Cài đặt của máy về mặc định |
 | Dữ liệu | A "Viết báo cáo tuần" xếp 08/12, chưa xong |
-| Ghi chú | Bước 1: điểm 16. Không có phím đổi kiểu xem (điểm 4): kiểm khi rà bảng phím ở #25 |
+| Ghi chú | Bước 1: điểm 16. Không có phím đổi kiểu xem (điểm 4), theo bảng phím ở `features/viec.md` mục 3.14 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|

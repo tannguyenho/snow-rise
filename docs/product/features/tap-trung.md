@@ -1,12 +1,12 @@
 # Nhóm Chế độ tập trung
 
-Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#58); sửa theo #20 (#68); sửa FR-TT-01, 25, 26, 29, 30 theo #74 (#79); sửa FR-TT-18 theo #23 (#83)
+Cập nhật: 11/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#58); sửa theo #20 (#68); sửa FR-TT-01, 25, 26, 29, 30 theo #74 (#79); sửa FR-TT-18 theo #23 (#83); sửa câu chữ theo #25 (#99)
 
 Flow, checklist nghiệm thu và FR của màn Tập trung, timer, bản ghi thời gian, popup Thời gian thực tế và nội dung của widget nổi. Nguồn là comment kết quả grilling ở #17, [ADR-0021](../../adr/0021-subtask-co-ke-hoach-va-timer.md) (subtask có Kế hoạch và timer, thay một phần [ADR-0012](../../adr/0012-subtask-la-thuc-the-rieng-mot-cap.md)) và [ADR-0022](../../adr/0022-timer-tu-dung-khi-roi-may-ban-ghi-khong-qua-0h.md) (tự dừng, bản ghi không qua 00:00). Timebox đi theo timer theo [`bang-va-lich.md`](bang-va-lich.md) mục 3.14 và [ADR-0018](../../adr/0018-timebox-tam-la-hang-suy-ra-khong-luu.md). Mô hình dữ liệu và ràng buộc chung nằm ở [`SRS.md`](../SRS.md); mâu thuẫn thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md): Chế độ tập trung, Bản ghi thời gian, Thời gian thực tế, Tự dừng, Widget nổi, Nghỉ, Subtask. Test case: [`tests/tap-trung.md`](../tests/tap-trung.md).
 
 Cả nhóm là **Bắt buộc**. Không có phần Nên có.
 
-Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ cuối cùng do #25 chốt.
+Câu chữ trên giao diện trong file này là nhãn làm việc, đã soát theo [`UX-WRITING.md`](../../../design/.rules/UX-WRITING.md) (#25) ở #99; câu chữ cuối viết vào file ngôn ngữ lúc code.
 
 ---
 
@@ -38,7 +38,8 @@ Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ c
 └──┴────────────────────────────────────────────────────────────┴─┘
  thu gọn                                       rê chuột hay H: lịch của hôm nay
 
-Hết việc chưa xong:   🎉 Hoàn thành mọi công việc
+Hết việc chưa xong:   Xong hết việc hôm nay
+                      Phần còn lại của ngày là của bạn
 
 Widget nổi:           ┌──────────────────────────┐
                       │ Viết báo cáo tuần        │
@@ -65,7 +66,7 @@ Cài đặt › Tập trung › "Vào màn Tập trung khi bấm ▶" đang tắ
 
 - có timer chạy: màn hiện việc đang chạy;
 - không có: màn hiện việc chưa xong đầu tiên của danh sách hôm nay mà không ở Drift, kể cả việc hiện ké; timer chưa chạy, ▶ sẵn ở hàng việc (điểm 9);
-- danh sách hôm nay không còn việc như vậy, kể cả khi trống: màn chỉ có một dòng "🎉 Hoàn thành mọi công việc", không có lịch mép phải (điểm 45).
+- danh sách hôm nay không còn việc như vậy, kể cả khi trống: màn chỉ có hai dòng "Xong hết việc hôm nay" / "Phần còn lại của ngày là của bạn" (#25), không có lịch mép phải (điểm 45).
 
 **Vào bằng widget:** bấm vào widget thì cửa sổ app lên trước, ở màn Tập trung với việc đang chạy (mục 3.13).
 
@@ -113,7 +114,7 @@ Theo ADR-0021. Dưới hàng việc là danh sách subtask:
 ### 3.5 Xong và dòng kế tiếp
 
 - **Xong một subtask** (ô xong, Ctrl+Enter, Xong trên widget): subtask đang chạy thì timer dừng và lưu bản ghi. Con trỏ sang subtask chưa xong kế tiếp phía dưới; không còn thì về hàng việc, không quay lên subtask phía trên (điểm 42). Timer không tự chạy.
-- **Xong việc:** timer của việc (nếu đang chạy) dừng và lưu bản ghi; timebox theo FR-BL-32. Không có toast, Ctrl+Z hoàn tác được, như FR-VIEC-53 (điểm 36, đã quyết ở #58). Màn sang việc chưa xong kế tiếp của danh sách hôm nay, theo quy tắc chọn ở mục 3.1: việc chưa xong đầu tiên đứng sau việc vừa xong; không có thì việc chưa xong đầu tiên của danh sách; không còn việc nào thì một dòng "🎉 Hoàn thành mọi công việc" (điểm 15). Timer không tự chạy.
+- **Xong việc:** timer của việc (nếu đang chạy) dừng và lưu bản ghi; timebox theo FR-BL-32. Không có toast, Ctrl+Z hoàn tác được, như FR-VIEC-53 (điểm 36, đã quyết ở #58). Màn sang việc chưa xong kế tiếp của danh sách hôm nay, theo quy tắc chọn ở mục 3.1: việc chưa xong đầu tiên đứng sau việc vừa xong; không có thì việc chưa xong đầu tiên của danh sách; không còn việc nào thì hai dòng "Xong hết việc hôm nay" / "Phần còn lại của ngày là của bạn" (điểm 15). Timer không tự chạy.
 - Ctrl+Z lần xong việc thì việc chưa xong lại; màn vẫn ở việc đang hiện, không quay lại (điểm 16).
 - Xong việc hay subtask không tự xong cái kia (glossary **Subtask**).
 - Lần chạy kết thúc bằng xong việc hay xong subtask được lưu dù ngắn hơn 5 phút (mục 3.8).
@@ -256,7 +257,7 @@ Nội dung và nút. Hành vi cửa sổ (vị trí, kéo, luôn trên, nền, n
   - dưới là `0:00:00 / --:--`: Thực tế / Kế hoạch của dòng đó, nhảy giây; Kế hoạch chưa có thì `--:--`;
   - cuối là ⏸ khi đang chạy, ▶ khi đã dừng.
 - **Hover ⏸** (hay ▶): ✓ Xong | Nghỉ <n> phút | ⚙ | 👁.
-  - ✓ Xong: xong dòng đang hiện (việc hay subtask) theo mục 3.5; widget sang dòng kế tiếp, ở trạng thái dừng với ▶. Hết việc thì widget hiện một dòng "🎉 Hoàn thành mọi công việc" (điểm 32).
+  - ✓ Xong: xong dòng đang hiện (việc hay subtask) theo mục 3.5; widget sang dòng kế tiếp, ở trạng thái dừng với ▶. Hết việc thì widget hiện một dòng "Xong hết việc hôm nay" (điểm 32).
   - Nghỉ <n> phút: mục 3.12. Chỉ có khi timer đang chạy.
   - ⚙: mở cửa sổ app ở Cài đặt › Tập trung (FR-CD-03).
   - 👁: ẩn widget.
@@ -332,7 +333,7 @@ Mọi FR ở đây là **Bắt buộc**.
 **FR-TT-01** Bấm ▶ hay phím F trên một dòng việc, ▶ trên một subtask (màn Tập trung hay Chi tiết việc), hay Bắt đầu trong Chi tiết việc thì timer chạy cho dòng đó (FR-TT-10), popup đang mở đóng lại, và màn Tập trung mở với việc đó, con trỏ ở dòng đang chạy. Việc hiện ké hay việc của ngày khác được xếp vào hôm nay trước (FR-VIEC-72). Màn nằm trong cửa sổ app, không chuyển sang toàn màn hình. Cài đặt › Tập trung › "Vào màn Tập trung khi bấm ▶" đang tắt thì chỉ timer chạy: popup đang mở vẫn mở, người dùng ở lại màn đang xem (FR-CD-17) (#17, #74).
 Truy về: NT-TT-01
 
-**FR-TT-02** Vào màn Tập trung từ thanh điều hướng trái hay Ctrl+4 thì timer không chạy. Có timer đang chạy thì màn hiện việc đang chạy. Không có thì màn hiện việc chưa xong đầu tiên của danh sách hôm nay mà không ở Drift, kể cả việc hiện ké, với ▶ sẵn. Không còn việc như vậy (kể cả danh sách trống) thì màn chỉ có một dòng "🎉 Hoàn thành mọi công việc". Bộ lọc channel của màn khác không áp cho màn này (#17).
+**FR-TT-02** Vào màn Tập trung từ thanh điều hướng trái hay Ctrl+4 thì timer không chạy. Có timer đang chạy thì màn hiện việc đang chạy. Không có thì màn hiện việc chưa xong đầu tiên của danh sách hôm nay mà không ở Drift, kể cả việc hiện ké, với ▶ sẵn. Không còn việc như vậy (kể cả danh sách trống) thì màn chỉ có hai dòng "Xong hết việc hôm nay" / "Phần còn lại của ngày là của bạn" (#25). Bộ lọc channel của màn khác không áp cho màn này (#17).
 Truy về: NT-TT-02
 
 **FR-TT-03** Vào màn Tập trung thì thanh điều hướng trái thu gọn thành dải icon; icon bên trái header mở rộng hay thu gọn nó. Trạng thái này không ghi vào cài đặt của máy: rời màn thì thanh trái về trạng thái đã lưu (FR-HN-01). Màn không có thanh bên phải, không có nút thoát, header không có nút nào ở bên phải (#17).
@@ -357,7 +358,7 @@ Truy về: NT-TT-04
 
 ### Xong
 
-**FR-TT-09** Xong một subtask (ô xong, Ctrl+Enter, Xong trên widget) thì timer đang chạy cho subtask đó dừng và lưu bản ghi; con trỏ sang subtask chưa xong kế tiếp phía dưới, không còn thì về hàng việc. Xong việc thì timer của việc dừng và lưu bản ghi, không có toast, Ctrl+Z hoàn tác được (FR-VIEC-53, 54; điểm 36), và màn sang việc chưa xong đầu tiên đứng sau nó trong danh sách hôm nay (bỏ qua việc ở Drift); không có thì việc chưa xong đầu tiên của danh sách; không còn việc nào thì một dòng "🎉 Hoàn thành mọi công việc". Hoàn tác lần xong thì màn không quay lại. Không lần nào timer tự chạy (#17).
+**FR-TT-09** Xong một subtask (ô xong, Ctrl+Enter, Xong trên widget) thì timer đang chạy cho subtask đó dừng và lưu bản ghi; con trỏ sang subtask chưa xong kế tiếp phía dưới, không còn thì về hàng việc. Xong việc thì timer của việc dừng và lưu bản ghi, không có toast, Ctrl+Z hoàn tác được (FR-VIEC-53, 54; điểm 36), và màn sang việc chưa xong đầu tiên đứng sau nó trong danh sách hôm nay (bỏ qua việc ở Drift); không có thì việc chưa xong đầu tiên của danh sách; không còn việc nào thì hai dòng "Xong hết việc hôm nay" / "Phần còn lại của ngày là của bạn". Hoàn tác lần xong thì màn không quay lại. Không lần nào timer tự chạy (#17).
 Truy về: NT-TT-06
 
 ### Timer
@@ -429,7 +430,7 @@ Truy về: NT-TT-12
 **FR-TT-28** Widget hiện tiêu đề của dòng đang chạy (việc hoặc subtask, không cả hai), dưới là `Thực tế / Kế hoạch` của dòng đó dạng `0:00:00 / --:--` nhảy giây, và ⏸ khi đang chạy, ▶ khi đã dừng. Widget đi theo việc đang chạy, kể cả khi màn Tập trung đang hiện việc khác (#17).
 Truy về: NT-TT-12
 
-**FR-TT-29** Hover ⏸ hay ▶ của widget hiện: ✓ Xong (xong dòng đang hiện theo FR-TT-09, widget sang dòng kế tiếp ở trạng thái dừng; hết việc thì "🎉 Hoàn thành mọi công việc"), Nghỉ <n> phút (FR-TT-25), ⚙ (mở cửa sổ app ở Cài đặt › Tập trung, FR-CD-03), 👁 (ẩn widget). Bấm vào widget ngoài các nút thì cửa sổ app lên trước, ở màn Tập trung với việc của widget. Widget không có nút chuyển việc (#17).
+**FR-TT-29** Hover ⏸ hay ▶ của widget hiện: ✓ Xong (xong dòng đang hiện theo FR-TT-09, widget sang dòng kế tiếp ở trạng thái dừng; hết việc thì một dòng "Xong hết việc hôm nay"), Nghỉ <n> phút (FR-TT-25), ⚙ (mở cửa sổ app ở Cài đặt › Tập trung, FR-CD-03), 👁 (ẩn widget). Bấm vào widget ngoài các nút thì cửa sổ app lên trước, ở màn Tập trung với việc của widget. Widget không có nút chuyển việc (#17).
 Truy về: NT-TT-12
 
 **FR-TT-30** Cài đặt › Tập trung (thay mục Widget, FR-CD-16) có hai công tắc "Tự hiện widget" và "Tiếng chuông", mặc định bật, là cài đặt của máy (SRS mục 2.4, #74). "Tiếng chuông" áp cho chuông chạm Kế hoạch và chuông hết giờ nghỉ (#17).
@@ -518,7 +519,7 @@ Tám điểm suy ra ở cuối comment kết quả #17, viết vào FR như đ�
 29. **▶ trong lúc nghỉ** kết thúc nghỉ, không kêu, chạy dòng được bấm (FR-TT-26).
 30. **Widget hiện cả khi đang nghỉ** mà rời cửa sổ app, để thấy đếm ngược (FR-TT-27).
 31. **Tắt "Tự hiện widget"** thì widget không hiện; không có cách mở widget bằng tay (FR-TT-27).
-32. **Xong trên widget khi hết việc** thì widget hiện "🎉 Hoàn thành mọi công việc" (FR-TT-29).
+32. **Xong trên widget khi hết việc** thì widget hiện một dòng "Xong hết việc hôm nay", tức dòng 1 của màn hết việc; #25 chốt hai dòng cho màn, widget hẹp nên chỉ lấy dòng 1. Người dùng chốt ở #99 (FR-TT-29).
 33. **Lịch mép phải mở bằng H** thì ẩn khi bấm H lần nữa hay Esc (FR-TT-31).
 34. **Lịch mép phải chỉ để xem và chọn việc:** không kéo, co hay thả (FR-TT-31).
 35. **Subtask của việc ở Drift giữ Kế hoạch** (như việc ở Drift giữ Kế hoạch), chỉ không có ▶ và Thực tế (FR-VIEC-76).
@@ -531,4 +532,4 @@ Tám điểm suy ra ở cuối comment kết quả #17, viết vào FR như đ�
 42. **Con trỏ sau khi xong subtask** chỉ tìm xuống dưới, không quay lên (FR-TT-09).
 43. **Lịch của popup Thời gian thực tế** có trục 00:00–24:00 và không vẽ sự kiện Google; #17 chỉ nói không vẽ timebox (FR-TT-23).
 44. **Phím chung ở màn Tập trung:** Space, Esc theo bảng riêng; T, D, F, Enter, 1–4, Ctrl+D, Delete, Alt+↑ ↓ không có tác dụng (FR-TT-33).
-45. **Màn "🎉 Hoàn thành mọi công việc" không có lịch mép phải** (FR-TT-02).
+45. **Màn "Xong hết việc hôm nay" không có lịch mép phải** (FR-TT-02).

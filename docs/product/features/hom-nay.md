@@ -1,12 +1,12 @@
 # Nhóm Hôm nay
 
-Cập nhật: 10/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#46), sửa theo #16 (#51), sửa theo #17 (#58), sửa theo #19 (#65), sửa FR-HN-10, 11, 19 theo #74 (#79); sửa theo #24 (#95)
+Cập nhật: 11/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#46), sửa theo #16 (#51), sửa theo #17 (#58), sửa theo #19 (#65), sửa FR-HN-10, 11, 19 theo #74 (#79); sửa theo #24 (#95); sửa câu chữ theo #25 (#99)
 
 Flow, checklist nghiệm thu và FR của màn Hôm nay. Nguồn là kết quả grilling ở #15 cùng comment bổ sung sau review PR #48, [ADR-0014](../../adr/0014-mot-popup-them-viec-toi-gian-cho-moi-diem-vao.md) (popup Thêm việc), [ADR-0015](../../adr/0015-viec-do-va-viec-toi-han-hien-ke-trong-danh-sach-hom-nay.md) (danh sách hôm nay, hiện ké) và [ADR-0016](../../adr/0016-moi-channel-mot-mau-rieng-bo-loai-channel.md) (màu channel). Các quy tắc do #16 thay (sang ngày lúc 00:00, ngày đã qua, bộ lọc dạng nút, cột hôm nay của Bảng) theo [`bang-va-lich.md`](bang-va-lich.md), [ADR-0017](../../adr/0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md), [ADR-0019](../../adr/0019-ngay-da-qua-nhan-tha-de-log-viec-thanh-hoan-thanh.md) và [ADR-0020](../../adr/0020-bang-cuon-ngang-lien-tuc-hom-nay-o-cot-dau.md); danh sách ở mục 7. Mô hình dữ liệu và ràng buộc chung nằm ở [`SRS.md`](../SRS.md); mâu thuẫn thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md): Danh sách hôm nay, Hiện ké, Việc dở, Hạn chót, Thời lượng dự kiến, Channel. Test case: [`tests/hom-nay.md`](../tests/hom-nay.md).
 
 Cả nhóm là **Bắt buộc**, kể cả xem ngày khác, bộ lọc channel, thanh tiến độ, icon khi hover và Alt+↑ ↓ (#15). Không có phần Nên có.
 
-Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ cuối cùng do #25 chốt. Các điểm #15 chưa nói thẳng đã được duyệt ở #46; danh sách ở mục 7.
+Câu chữ trên giao diện trong file này là nhãn làm việc, đã soát theo [`UX-WRITING.md`](../../../design/.rules/UX-WRITING.md) (#25) ở #99; câu chữ cuối viết vào file ngôn ngữ lúc code. Các điểm #15 chưa nói thẳng đã được duyệt ở #46; danh sách ở mục 7.
 
 ---
 

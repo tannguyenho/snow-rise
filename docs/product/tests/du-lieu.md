@@ -1,10 +1,10 @@
 # Test case nhóm Dữ liệu
 
-Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#83)
+Cập nhật: 11/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#83); sửa câu chữ theo #25 (#99)
 
 Test case cho [`features/du-lieu.md`](../features/du-lieu.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Nguồn quyết định: #23, [ADR-0032](../../adr/0032-sao-luu-la-file-xuat-tu-dong-nhap-khong-hoi.md) (bản sao lưu là file xuất do app tự làm), ghi chú 08/12/2026 cuối [ADR-0029](../../adr/0029-onboarding-nam-man-ho-so-tao-khi-xong.md) (khôi phục ở màn Giới thiệu). Google Calendar sau khi nhập kiểm ở TC-GC-35, 36 ([`lich-google.md`](lich-google.md)); sao lưu, DB hỏng và khôi phục xuyên nhóm ở TC-XN-15 ([`xuyen-nhom.md`](xuyen-nhom.md)); cài đặt của hồ sơ và của máy qua xuất, nhập ở TC-SRS-20 ([`chung.md`](chung.md)).
 
-Bước nào kiểm một điểm suy ra của `du-lieu.md` mục 7 thì Ghi chú nêu số của điểm đó. Câu chữ trích trong kết quả mong đợi là nhãn làm việc; câu chữ cuối do #25 chốt.
+Bước nào kiểm một điểm suy ra của `du-lieu.md` mục 7 thì Ghi chú nêu số của điểm đó. Câu chữ trích trong kết quả mong đợi là nhãn làm việc, đã soát theo `design/.rules/UX-WRITING.md` (#25) ở #99; câu chữ cuối viết vào file ngôn ngữ lúc code.
 
 **Mặc định riêng của file này** (khác khuôn mục 6): MAU-TUAN; "Đồng hồ: T3 08/12/2026 09:00"; app đang mở ở Hôm nay. Bộ dữ liệu mẫu nạp vào app chưa có hồ sơ (khuôn mục 11), nên lúc nạp không có bản trước khi nhập. Thư mục sao lưu là thư mục mặc định `Documents\Snow Rise\Sao lưu`, có bảy bản `Snow Rise 2026-12-02 09-00.json` tới `Snow Rise 2026-12-08 09-00.json`, mỗi ngày một bản lúc 09:00; bản 08/12 là bản tự động của hôm nay, app vừa làm lúc mở.
 

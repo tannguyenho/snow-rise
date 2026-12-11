@@ -1,6 +1,6 @@
 # Test xuyên nhóm
 
-Cập nhật: 10/12/2026 · Trạng thái: bản nháp, chờ duyệt (#10), sửa theo #15, #46, #16 (#51), #17 (#58), #18 (#62), #20 (#68), #21 (#72), #22 (#76), #74 (#79), #23 (#83); sửa theo #24 (#95)
+Cập nhật: 11/12/2026 · Trạng thái: bản nháp, chờ duyệt (#10), sửa theo #15, #46, #16 (#51), #17 (#58), #18 (#62), #20 (#68), #21 (#72), #22 (#76), #74 (#79), #23 (#83); sửa theo #24 (#95); sửa câu chữ theo #25 (#99)
 
 Các kịch bản ở đây đi qua nhiều nhóm tính năng cùng lúc, để bắt lỗi ở chỗ các nhóm nối vào nhau mà test của từng nhóm không thấy. Viết theo [khuôn test case](khuon.md). Quy tắc nền: vòng đời việc (#7), thời gian và tuần (SRS mục 2.3), ràng buộc sẵn sàng cloud (SRS mục 3).
 
@@ -150,8 +150,8 @@ Một tuần ISO đi qua việc dở, trôi vào Drift, mục tiêu và một l�
 | 4 | Xong M2 | M vẫn ở trạng thái Đang thực hiện: mục tiêu không tự hoàn thành ([ADR-0004](../../adr/0004-muc-tieu-hoan-thanh-bang-tay-theo-tuan.md)) |
 | 5 | Mở popup chi tiết M, bấm icon trạng thái | M ở trạng thái Hoàn thành, icon check. M vẫn hiện ở cột mục tiêu của Hôm nay trong ngày làm việc 11/12 |
 | 6 | Mở màn Hôm nay, tab Lịch ở thanh bên. Đồng hồ tới CN 13/12/2026 19:00 | Có cuộc mới "Tổng kết tuần · CN 13/12" chạy lượt của L. `get_time_logs` trả bản ghi và tổng của từng ngày 07/12–13/12 (ISO 2026-W50), gồm T7 và CN. `get_drift_review` trả đúng D trong `review`; A chỉ có trong `draft` vì A ở Nháp |
-| 7 | Lượt xong | D ở thùng rác, trạng thái Đã xoá. A ở ngăn 1–2 tuần tới. Khối Đã thay đổi có hai dòng D, A. Có toast "Agent đã xong · 2 thay đổi". Lần chạy gần nhất của L là 13/12 19:00, Xong |
-| 8 | Đồng hồ tới T2 14/12/2026 08:00. Khôi phục D từ thùng rác | Lúc CN 13/12 20:00 có toast Nhắc cuối tuần "07 – 13/12", riêng với toast của lượt theo lịch L lúc 19:00. D về lại ngăn Một ngày nào đó của Drift, trạng thái trước khi xoá. M không còn ở cột mục tiêu của Hôm nay; ở tab Mục tiêu, tuần 14/12 không có M, bấm ‹ về tuần 07/12 thì thấy card M |
+| 7 | Lượt xong | D ở thùng rác, trạng thái Đã xoá. A ở ngăn 1–2 tuần tới. Khối Đã thay đổi có hai dòng D, A. Có toast "Mình xong rồi · 2 thay đổi". Lần chạy gần nhất của L là 13/12 19:00, Xong |
+| 8 | Đồng hồ tới T2 14/12/2026 08:00. Khôi phục D từ thùng rác | Lúc CN 13/12 20:00 có toast Nhắc cuối tuần "Nhìn lại tuần 07 – 13/12", riêng với toast của lượt theo lịch L lúc 19:00. D về lại ngăn Một ngày nào đó của Drift, trạng thái trước khi xoá. M không còn ở cột mục tiêu của Hôm nay; ở tab Mục tiêu, tuần 14/12 không có M, bấm ‹ về tuần 07/12 thì thấy card M |
 
 Ghi chú: bước 2 theo định nghĩa **Trôi vào Drift** (#7): hết Thứ Năm chưa xong thì sáng Thứ Sáu đã nằm trong Drift. Bước 6 theo **Keep / Let go** và **Nháp** (#13): việc ở Nháp không bị hỏi Keep / Let go. Tool và dạng kết quả theo [`mcp-local.md`](../mcp-local.md) mục 5.4, 5.5.
 

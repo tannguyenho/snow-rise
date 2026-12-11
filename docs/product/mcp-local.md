@@ -1,6 +1,6 @@
 # MCP local: hợp đồng tool
 
-Cập nhật: 10/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#95)
+Cập nhật: 11/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#95); sửa câu chữ theo #25 (#99)
 
 Hợp đồng đầy đủ giữa agent và Snow Rise: danh sách tool, mô tả gửi mô hình, tham số, kết quả, lỗi kèm mã, ví dụ, nhãn của dòng đang chạy; kênh nối tiến trình MCP với tiến trình chính và cách xác thực. Đây là nguồn duy nhất của hợp đồng ([ADR-0033](../adr/0033-hop-dong-mcp-local-tool-theo-viec-ghi-hang-loat.md)), và là ngoại lệ duy nhất của quy tắc "SRS không viết API" ([`SRS.md`](SRS.md) đầu file).
 
@@ -8,7 +8,7 @@ Nguồn: comment kết quả grilling ở #24; ADR-0033 (hình dạng tool, ph�
 
 **Người đọc:** mô hình (đọc phần mô tả tool), người viết tiến trình MCP và tiến trình chính bằng Rust, người viết kịch bản agent giả.
 
-**Quy ước viết:** file này không theo khuôn `features/khuon.md`, không có NT hay FR; mỗi tool là một mục. Khối "Mô tả" của mỗi tool là chữ đưa nguyên vào code và gửi cho mô hình, viết bằng tiếng Anh, ngắn. Mọi phần giải thích viết bằng tiếng Việt. Nhãn của dòng đang chạy là nhãn làm việc; câu chữ cuối do #25 chốt.
+**Quy ước viết:** file này không theo khuôn `features/khuon.md`, không có NT hay FR; mỗi tool là một mục. Khối "Mô tả" của mỗi tool là chữ đưa nguyên vào code và gửi cho mô hình, viết bằng tiếng Anh, ngắn. Mọi phần giải thích viết bằng tiếng Việt. Nhãn của dòng đang chạy là nhãn làm việc, đã soát theo [`UX-WRITING.md`](../../design/.rules/UX-WRITING.md) (#25) ở #99: không gọi "task", "timebox", "Drift", "series"; câu chữ cuối viết vào file ngôn ngữ lúc code.
 
 ---
 

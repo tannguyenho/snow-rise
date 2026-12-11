@@ -1,6 +1,6 @@
 # Test case nhóm Thông báo
 
-Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#72), sửa theo #22 (#76), sửa TC-TB-08, 09, 10, 12, 18, 31 theo #74 (#79), sửa TC-TB-31 theo #23 (#83)
+Cập nhật: 11/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#72), sửa theo #22 (#76), sửa TC-TB-08, 09, 10, 12, 18, 31 theo #74 (#79), sửa TC-TB-31 theo #23 (#83); sửa câu chữ theo #25 (#99)
 
 Test case cho [`features/thong-bao.md`](../features/thong-bao.md), theo khuôn [`khuon.md`](khuon.md). Môi trường và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Nguồn quyết định: #21, [ADR-0028](../../adr/0028-nhac-dau-ngay-cuoi-ngay-cuoi-tuan-tong-ket-bang-agent.md), WIN-06. Giới hạn thông báo Windows ở Trung tâm thông báo kiểm thêm ở TC-SRS-14 ([`chung.md`](chung.md)).
 
@@ -67,7 +67,7 @@ Bước nào kiểm một điểm suy ra của `thong-bao.md` mục 7 thì Ghi c
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Đồng hồ tới 17:45 | Ba toast riêng, xếp chồng, không gộp: "Tổng kết ngày thôi!" / "Xem hôm nay của bạn thế nào?"; "Tổng kết tuần vừa rồi của bạn đã sẵn sàng!" / "07 – 13/12"; "Họp tổng kết" / "18:00 – 18:30 · sau 15 phút" kèm Bắt đầu. Hai toast tổng kết không có nút |
+| 1 | Đồng hồ tới 17:45 | Ba toast riêng, xếp chồng, không gộp: "Khép lại hôm nay" / "Nhìn lại hôm nay cùng agent?"; "Nhìn lại tuần 07 – 13/12" / "Tổng kết tuần rồi cùng lên kế hoạch tuần tới?"; "Họp tổng kết" / "18:00 – 18:30 · sau 15 phút" kèm Bắt đầu. Hai toast tổng kết không có nút |
 | 2 | Đồng hồ tới 17:45:02. Mở màn Bảng, bấm thân toast của A | Màn Hôm nay, popup Chi tiết việc của A mở. Cả ba toast vẫn còn |
 | 3 | Đồng hồ tới 17:45:07 | Cả ba toast đã ẩn |
 | 4 | Đồng hồ tới 18:30 | Không có lời nhắc nào lúc A bắt đầu (18:00) hay kết thúc (18:30) |
@@ -140,7 +140,7 @@ Ghi chú: máy ngủ cho cùng kết quả, kiểm bằng giả lập ở TC-TB-
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Đồng hồ tới 07:00 | Toast "Bạn đã sẵn sàng?" / "Bắt đầu ngày mới nào!", không có nút, dù danh sách hôm nay trống |
+| 1 | Đồng hồ tới 07:00 | Toast "Mỗi sáng, một khởi đầu mới" / "Dành vài phút lên kế hoạch cho hôm nay?", không có nút, dù danh sách hôm nay trống |
 | 2 | Bấm toast | Màn Hôm nay, ngày đang xem là hôm nay; popup đã đóng. Tab Agent không mở |
 | 3 | Đồng hồ tới 23:59 | Không có Nhắc đầu ngày lần hai |
 
@@ -221,7 +221,7 @@ Ghi chú: máy ngủ cho cùng kết quả, kiểm bằng giả lập ở TC-TB-
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Đồng hồ tới 17:45 | Toast "Tổng kết ngày thôi!" / "Xem hôm nay của bạn thế nào?", không có nút |
+| 1 | Đồng hồ tới 17:45 | Toast "Khép lại hôm nay" / "Nhìn lại hôm nay cùng agent?", không có nút |
 | 2 | Bấm toast | Màn Hôm nay. Không có cuộc nào được tạo, không có lượt nào chạy |
 
 ## 4. Nhắc cuối tuần
@@ -239,10 +239,10 @@ Ghi chú: máy ngủ cho cùng kết quả, kiểm bằng giả lập ở TC-TB-
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Việc xếp T3 08/12. Đồng hồ chạy hết CN 13/12 | Báo CN 13/12 20:00, dòng 2 "07 – 13/12". Chủ Nhật ngoài lịch làm việc không chặn |
+| 1 | Việc xếp T3 08/12. Đồng hồ chạy hết CN 13/12 | Báo CN 13/12 20:00, dòng 1 "Nhìn lại tuần 07 – 13/12". Chủ Nhật ngoài lịch làm việc không chặn |
 | 2 | Chỉ có việc xếp CN 06/12 và việc xếp T2 14/12. Đồng hồ chạy hết CN 13/12 | Không báo |
 | 3 | Đặt Thứ Sáu 17:00. Chỉ có việc xếp T7 12/12. Đồng hồ chạy hết T6 11/12 | Báo T6 11/12 17:00 (tuần tổng kết 07–13/12 có dữ liệu ở ngày sau ngày nhắc) |
-| 4 | Việc xếp T3 29/12/2026. Đồng hồ chạy hết CN 03/01/2027 | Báo CN 03/01/2027 20:00, dòng 2 "28/12 – 03/01" |
+| 4 | Việc xếp T3 29/12/2026. Đồng hồ chạy hết CN 03/01/2027 | Báo CN 03/01/2027 20:00, dòng 1 "Nhìn lại tuần 28/12 – 03/01" |
 | 5 | Đặt Thứ Bảy 07:15, giờ làm 09:00–18:00. Việc xếp T3 08/12 | Báo T7 12/12 07:15, không theo giờ làm |
 
 #### TC-TB-13 · Nhắc cuối tuần khi không có agent mở màn Lịch, kiểu xem Tuần
@@ -258,7 +258,7 @@ Ghi chú: máy ngủ cho cùng kết quả, kiểm bằng giả lập ở TC-TB-
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Đồng hồ tới 20:00 | Toast "Tổng kết tuần vừa rồi của bạn đã sẵn sàng!" / "07 – 13/12", không có nút |
+| 1 | Đồng hồ tới 20:00 | Toast "Nhìn lại tuần 07 – 13/12" / "Tổng kết tuần rồi cùng lên kế hoạch tuần tới?", không có nút |
 | 2 | Bấm toast | Màn Lịch, kiểu xem Tuần, khoảng 07/12–13/12 |
 | 3 | Thoát hẳn, mở lại app, mở màn Lịch | Kiểu xem vẫn là Tuần |
 
@@ -278,7 +278,7 @@ Ghi chú: máy ngủ cho cùng kết quả, kiểm bằng giả lập ở TC-TB-
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Đồng hồ tới 17:45. Bấm toast Nhắc cuối ngày | Thanh bên của màn Bảng chuyển sang tab Agent, mở một cuộc mới. Tin đầu, vai người dùng: "Tổng kết hôm nay giúp tôi: đã làm được gì, Kế hoạch so với Thực tế, và mai nên làm khác đi thế nào." Lượt chạy ngay |
+| 1 | Đồng hồ tới 17:45. Bấm toast Nhắc cuối ngày | Thanh bên của màn Bảng chuyển sang tab Agent, mở một cuộc mới. Tin đầu, vai người dùng: "Tổng kết hôm nay giúp mình: đã làm được gì, Kế hoạch so với Thực tế, và mai nên làm khác đi thế nào." Lượt chạy ngay |
 | 2 | Xem lần gọi agent giả | Truyền model "Sonnet", effort "Cao"; harness có phần tổng kết ngày (việc đã xong, bản ghi thời gian so với Kế hoạch, việc bị dời, gợi ý) và phần tổng kết tuần. Tiêu đề cuộc là 60 ký tự đầu của lời nhắn |
 | 3 | Trong lúc toast còn hiện, bấm toast lần nữa | Tab Agent vẫn ở cuộc vừa tạo; cuộc chỉ có một tin của người dùng. Danh sách cuộc có đúng một cuộc mới; C1 không đổi |
 | 4 | Giữ cuộc đó tới khi lượt xong | Không có toast của agent (đang xem đúng cuộc, FR-AG-52) |
@@ -297,7 +297,7 @@ Ghi chú: máy ngủ cho cùng kết quả, kiểm bằng giả lập ở TC-TB-
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Bấm Ctrl+4 mở màn Tập trung (không chạy timer). Đồng hồ tới 20:00 | Toast Nhắc cuối tuần |
-| 2 | Bấm toast | Màn Hôm nay, tab Agent mở một cuộc mới. Lời nhắn "Tổng kết tuần vừa rồi giúp tôi, rồi cùng tôi lên kế hoạch tuần tới." nằm ở hàng chờ của cuộc mới, chưa chạy. Lượt của C1 vẫn chạy |
+| 2 | Bấm toast | Màn Hôm nay, tab Agent mở một cuộc mới. Lời nhắn "Tổng kết tuần vừa rồi giúp mình, rồi cùng mình lên kế hoạch tuần tới." nằm ở hàng chờ của cuộc mới, chưa chạy. Lượt của C1 vẫn chạy |
 | 3 | Đồng hồ tới 20:04, lượt của C1 xong | Lời nhắn của cuộc mới tự chạy |
 
 #### TC-TB-16 · Lỗi của lượt tổng kết báo trong cuộc
@@ -329,7 +329,7 @@ Ghi chú: máy ngủ cho cùng kết quả, kiểm bằng giả lập ở TC-TB-
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Tới giờ nhắc | Thông báo Windows "Tổng kết tuần vừa rồi của bạn đã sẵn sàng!" kèm khoảng của tuần |
+| 1 | Tới giờ nhắc | Thông báo Windows "Nhìn lại tuần" kèm khoảng của tuần / "Tổng kết tuần rồi cùng lên kế hoạch tuần tới?" |
 | 2 | Bấm thông báo | Cửa sổ app hiện ở màn Hôm nay, tab Agent ở một cuộc mới, lời nhắn tổng kết tuần đã gửi, lượt đang chạy |
 
 #### TC-TB-18 · Lần dò gần nhất chưa đạt thì đi đường lui, mất đăng nhập giữa chừng thì vẫn đi đường agent
@@ -486,7 +486,7 @@ Ghi chú: máy ngủ cho cùng kết quả, kiểm bằng giả lập ở TC-TB-
 |---|---|---|
 | 1 | Đồng hồ tới 09:00, bấm ▶ trên A | Timer chạy cho A, timebox giữ 09:00–09:30 |
 | 2 | Đồng hồ tới 09:45 (A đã lố timebox) | Không có toast của B. Có toast của E |
-| 3 | Esc về Hôm nay (timer vẫn chạy). Ở C1 gửi tin, mở C2 | Lượt xong: toast "Agent đã xong" |
+| 3 | Esc về Hôm nay (timer vẫn chạy). Ở C1 gửi tin, mở C2 | Lượt xong: toast "Mình xong rồi" |
 | 4 | Đồng hồ tới 09:50, ⏸. Đồng hồ tới 10:30 | Không có lời nhắc nào của B |
 | 5 | Đồng hồ tới 10:38, ▶ A (màn Tập trung mở). Đồng hồ tới 10:42, bấm Nghỉ | Đang nghỉ tới 10:47 |
 | 6 | Đồng hồ tới 10:50 | Không có lời nhắc nào của C lúc 10:45 |
@@ -506,7 +506,7 @@ Ghi chú: máy ngủ cho cùng kết quả, kiểm bằng giả lập ở TC-TB-
 |---|---|---|
 | 1 | Bấm ▶ trên A | Timer chạy, màn Tập trung mở |
 | 2 | Đồng hồ tới 07:00 | Không có toast Nhắc đầu ngày |
-| 3 | Đồng hồ tới 10:00, ⏸ | Toast "Bạn đã sẵn sàng?" / "Bắt đầu ngày mới nào!" hiện ngay lúc 10:00 |
+| 3 | Đồng hồ tới 10:00, ⏸ | Toast "Mỗi sáng, một khởi đầu mới" / "Dành vài phút lên kế hoạch cho hôm nay?" hiện ngay lúc 10:00 |
 | 4 | Đồng hồ tới 17:30, ▶ A. Đồng hồ tới 17:45 | Không có toast Nhắc cuối ngày |
 | 5 | Đồng hồ tới 17:50, bấm Nghỉ | Không có toast (đang nghỉ vẫn tính là có timer chạy) |
 | 6 | Đồng hồ tới 17:55, hết giờ nghỉ, không chạy tiếp | Toast Nhắc cuối ngày hiện lúc 17:55 |

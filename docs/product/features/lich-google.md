@@ -1,12 +1,12 @@
 # Nhóm Google Calendar
 
-Cập nhật: 10/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#65), sửa theo #22 (#76), sửa FR-GC-01 theo #74 (#79), sửa FR-GC-28 theo #23 (#83); sửa theo #24 (#95)
+Cập nhật: 11/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#65), sửa theo #22 (#76), sửa FR-GC-01 theo #74 (#79), sửa FR-GC-28 theo #23 (#83); sửa theo #24 (#95); sửa câu chữ theo #25 (#99)
 
 Flow, checklist nghiệm thu và FR của kết nối Google Calendar: phần kết nối của mục Lịch trong Cài đặt, kết nối và kết nối lại, chọn lịch, kéo sự kiện về, ghi timebox lên lịch Snow Rise, timebox chưa đồng bộ, sửa bên Google, lỗi kết nối, ngắt kết nối, vòng đời lịch Snow Rise. Nguồn là comment kết quả grilling ở #19 và #11, [ADR-0003](../../adr/0003-ket-noi-google-calendar-tren-may-lich-rieng.md) (kết nối chạy trên máy, ghi vào lịch riêng; kể cả ghi chú 05/12/2026 ở cuối) và [ADR-0027](../../adr/0027-vong-doi-lich-snow-rise.md) (vòng đời lịch Snow Rise). Yêu cầu GC-01 đến GC-17 nằm ở [SRS mục 6](../SRS.md#6-tích-hợp-google-calendar); mô hình dữ liệu ở SRS mục 2.2, 2.4, CLD-11, CLD-13. Mâu thuẫn với SRS thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md): Sự kiện ngoài, Lịch Snow Rise, Lỗi kết nối, Chưa đồng bộ, Timebox, Timebox đã đặt, Timebox tạm. Test case: [`tests/lich-google.md`](../tests/lich-google.md).
 
 Cả nhóm là **Bắt buộc**. Không có phần Nên có.
 
-Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ cuối cùng do #25 chốt. Các điểm nguồn chưa nói thẳng nằm ở mục 7, đã duyệt ở #65.
+Câu chữ trên giao diện trong file này là nhãn làm việc, đã soát theo [`UX-WRITING.md`](../../../design/.rules/UX-WRITING.md) (#25) ở #99; câu chữ cuối viết vào file ngôn ngữ lúc code. Các điểm nguồn chưa nói thẳng nằm ở mục 7, đã duyệt ở #65.
 
 ---
 

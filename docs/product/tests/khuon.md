@@ -1,6 +1,6 @@
 # Khuôn test case
 
-Cập nhật: 08/12/2026 · Trạng thái: bản nháp, chờ duyệt (#10), sửa theo #15, #16 (#51), #18 (#62), #20 (#68), #21 (#72), #22 (#76), #74 (#79), #23 (#83)
+Cập nhật: 11/12/2026 · Trạng thái: bản nháp, chờ duyệt (#10), sửa theo #15, #16 (#51), #18 (#62), #20 (#68), #21 (#72), #22 (#76), #74 (#79), #23 (#83); sửa câu chữ theo #25 (#99)
 
 File này quy định cách viết test case cho Snow Rise 1.0. Mọi file trong `tests/` theo khuôn này. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md), mã yêu cầu theo [SRS mục 1.2](../SRS.md#12-quy-ước-mã).
 
@@ -95,7 +95,7 @@ Test case không ghi gì thì hiểu theo bảng này.
 - Mỗi bước là một thao tác của người dùng hoặc một lần đồng hồ chạy tới. Mỗi bước có kết quả mong đợi riêng, kiểm được bằng mắt hoặc bằng dữ liệu.
 - Kết quả mong đợi nói trạng thái sau thao tác: việc nằm ở đâu, ở trạng thái nào, ngày dự định là ngày nào, nhật ký ghi gì, bản ghi nào được tạo hay không được tạo. Không viết "hoạt động đúng" hay "hiện hợp lý".
 - Ghi cả điều **không** được xảy ra khi đó là điểm mấu chốt, ví dụ "không có thông báo", "tool trả lỗi, dữ liệu không đổi", "không sinh instance thứ hai".
-- Gọi thành phần giao diện theo vai trò và tên màn trong PRD (danh sách hôm nay, tab Agent, popup việc), không trích câu chữ trên nút cho tới khi UX writing chốt (#25).
+- Gọi thành phần giao diện theo vai trò và tên màn trong PRD (danh sách hôm nay, tab Agent, popup việc), không trích câu chữ trên nút, trừ câu đã chốt ở `design/.rules/UX-WRITING.md` (#25); câu chữ còn lại viết vào file ngôn ngữ lúc code.
 - Dùng thuật ngữ của glossary: Việc, Drift (trên giao diện là "Lưu trữ"), việc dở, danh sách hôm nay, trôi vào Drift, instance, lần bỏ lỡ, ngày gốc, timebox.
 
 ## 8. Truy vết và độ phủ

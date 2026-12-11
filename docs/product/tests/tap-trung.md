@@ -1,6 +1,6 @@
 # Test case nhóm Chế độ tập trung
 
-Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#58); sửa TC-TT-13, 29, 30 theo #74 (#79)
+Cập nhật: 11/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#58); sửa TC-TT-13, 29, 30 theo #74 (#79); sửa câu chữ theo #25 (#99)
 
 Test case cho [`features/tap-trung.md`](../features/tap-trung.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Test case không ghi đồng hồ thì dùng "Đồng hồ: T3 08/12/2026 09:00". Nguồn quyết định: #17, [ADR-0021](../../adr/0021-subtask-co-ke-hoach-va-timer.md), [ADR-0022](../../adr/0022-timer-tu-dung-khi-roi-may-ban-ghi-khong-qua-0h.md).
 
@@ -72,7 +72,7 @@ Ghi chú: bước 1 theo điểm 37; bước 2 theo điểm 11.
 | 2 | Đổi Kế hoạch của C thành 45p | C được xếp vào 08/12, không có toast; nhật ký của C có "Xếp vào hôm nay" |
 | 3 | Esc. Bấm ▶ trên B. Esc. Ctrl+4 | Màn hiện B, timer của B đang chạy |
 | 4 | Esc. Ở màn Hôm nay, bấm ⏸ trên B rồi xong C, A, B bằng ô xong | G vẫn hiện ké, chưa xong |
-| 5 | Ctrl+4 | Màn chỉ có một dòng "🎉 Hoàn thành mọi công việc"; không có hàng việc, không có lịch mép phải |
+| 5 | Ctrl+4 | Màn chỉ có hai dòng "Xong hết việc hôm nay" / "Phần còn lại của ngày là của bạn"; không có hàng việc, không có lịch mép phải |
 
 Ghi chú: bước 1 và 5 theo điểm 9; bước 2 theo điểm 38; bước 5 theo điểm 45.
 
@@ -89,7 +89,7 @@ Ghi chú: bước 1 và 5 theo điểm 9; bước 2 theo điểm 38; bước 5 t
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Ctrl+4 | Một dòng "🎉 Hoàn thành mọi công việc" |
+| 1 | Ctrl+4 | Hai dòng "Xong hết việc hôm nay" / "Phần còn lại của ngày là của bạn" |
 | 2 | Thêm A, B. Ở màn Hôm nay lọc channel "Công việc" (chỉ còn B). Ctrl+4 | Màn hiện A, không phải B |
 
 #### TC-TT-05 · Esc về màn trước như lúc rời, đóng lớp trên cùng trước
@@ -199,7 +199,7 @@ Ghi chú: bước 2 theo điểm 40, 42; bước 4: điểm 36 (không toast, đ
 |---|---|---|
 | 1 | Bấm ▶ trên C. Bấm ⏸. Xong C ở màn Tập trung | Màn hiện A (không còn việc chưa xong đứng sau C) |
 | 2 | Xong A | Màn hiện B |
-| 3 | Xong B | Một dòng "🎉 Hoàn thành mọi công việc" |
+| 3 | Xong B | Hai dòng "Xong hết việc hôm nay" / "Phần còn lại của ngày là của bạn" |
 
 Ghi chú: điểm 15.
 
@@ -625,7 +625,7 @@ Ghi chú: bước 4 theo điểm 30; bước 5 theo điểm 29.
 | 4 | Hover ▶, bấm ✓ Xong | A Hoàn thành. Widget sang B, trạng thái dừng |
 | 5 | Bấm vào tiêu đề trên widget | Cửa sổ app lên trước, ở màn Tập trung với B; widget ẩn |
 | 6 | Bấm ▶ ở hàng việc của B. Thu nhỏ cửa sổ. Hover ⏸ của widget, bấm ⚙ | Cửa sổ app lên trước, ở Cài đặt › Tập trung; timer của B vẫn chạy |
-| 7 | Thu nhỏ cửa sổ. Hover ⏸ của widget, bấm ✓ Xong | B Hoàn thành. Widget hiện "🎉 Hoàn thành mọi công việc" |
+| 7 | Thu nhỏ cửa sổ. Hover ⏸ của widget, bấm ✓ Xong | B Hoàn thành. Widget hiện một dòng "Xong hết việc hôm nay" |
 
 Ghi chú: bước 7 theo điểm 32.
 

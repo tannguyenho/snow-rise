@@ -572,7 +572,7 @@ Mười điểm suy ra ở cuối comment kết quả #18, viết vào FR như �
 1. **Lịch chạy và ghi nhớ là dữ liệu của hồ sơ** (có trong file xuất); công tắc tắt mọi lịch chạy và model, effort gần nhất là cài đặt của máy (FR-AG-15, 41, 46, 48).
 2. **Xoá cuộc gắn `deleted_at`**, không hiện ở Thùng rác, xoá hẳn sau 30 ngày như FR-VIEC-52 (FR-AG-40).
 3. **Cuộc do lịch chạy tạo** có tiêu đề là tên lịch kèm ngày, ví dụ "Kế hoạch sáng · T2 7/12" (FR-AG-38).
-4. **Lượt theo lịch thất bại cũng báo**, theo luật của mục 3.18 (FR-AG-52). Chữ của dòng 2 cho từng loại lỗi ("Claude Code đã đăng xuất", "Mất mạng"…) là đề xuất ở #99; người dùng chỉ chốt thông báo lỗi phải nói đủ hai ý.
+4. **Lượt theo lịch thất bại cũng báo**, theo luật của mục 3.18 (FR-AG-52). Chữ của dòng 2 cho từng loại lỗi ("Claude Code đã đăng xuất", "Mất mạng"…) người dùng duyệt theo đề xuất ở #99, sau khi chốt thông báo lỗi phải nói đủ hai ý.
 5. **Agent tạo, đổi tên, đổi màu channel được**; chỉ không xoá (FR-AG-26).
 6. **Agent đọc và khôi phục việc trong thùng rác**; khôi phục vào khối Đã thay đổi (FR-AG-26, 31).
 7. **Xoá cuộc đang chạy** thì lượt dừng như Dừng, hàng chờ bị bỏ (FR-AG-40).

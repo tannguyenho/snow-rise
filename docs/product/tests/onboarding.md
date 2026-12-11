@@ -462,7 +462,7 @@ Bước nào kiểm một điểm suy ra của `onboarding.md` mục 7 thì Ghi 
 | Dạng | Chính |
 | Ưu tiên | P2 |
 | Cách chạy | Unit |
-| Tiền điều kiện | Bản sao của `apps/locales/vi/` và `apps/locales/en/` trong repo, cùng bộ khoá. Mỗi bước 5, 6 bắt đầu lại từ bản sao này |
+| Tiền điều kiện | Bản sao của `apps/locales/vi/` và `apps/locales/en/` trong repo, cùng bộ khoá. Mỗi bước 5, 6, 7 bắt đầu lại từ bản sao này |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
@@ -471,8 +471,8 @@ Bước nào kiểm một điểm suy ra của `onboarding.md` mục 7 thì Ghi 
 | 3 | Thêm khoá `chi_co_vi` vào `vi/chung.yaml`, chạy lại | Báo lỗi, ghi `chung.chi_co_vi` thiếu ở `en` |
 | 4 | Thêm khoá `chi_co_en` vào `en/chung.yaml` (giữ khoá ở bước 3), chạy lại | Báo lỗi, liệt kê cả hai khoá, mỗi khoá kèm thư mục thiếu nó |
 | 5 | Thêm khoá `thu: "Vào $t(ten.khong_co)"` vào `chung.yaml` của cả `vi` và `en`, chạy lại | Báo lỗi tham chiếu tới khoá không có, ghi `ten.khong_co` và khoá chứa nó ở cả hai thư mục |
-| 6 | Trong nhóm `ten` của `chung.yaml` ở cả hai thư mục, thêm `a: "$t(ten.b)"` và `b: "$t(ten.a)"`, chạy lại | Báo lỗi tham chiếu vòng, ghi `ten.a` và `ten.b` |
-| 7 | Về bản sao ban đầu, chạy script build | Có `vi.json`, `en.json` phẳng; không chuỗi nào còn `$t(`; chuỗi có `$t(ten.drift)` ở YAML chứa chữ của `ten.drift` |
+| 6 | Trong nhóm `ten` của `chung.yaml` ở cả hai thư mục, thêm `a: "$t(ten.b)"` và `b: "$t(ten.a)"`, chạy lại | Báo lỗi tham chiếu vòng, ghi hai khoá `a`, `b` của nhóm `ten` trong `chung.yaml` |
+| 7 | Thêm khoá `thu: "Vào $t(ten.drift)"` vào `chung.yaml` của cả `vi` và `en`, chạy script build | Có `vi.json`, `en.json` phẳng; không chuỗi nào còn `$t(`; giá trị của `chung.thu` trong `vi.json` là "Vào " nối với chữ của `ten.drift` ("Lưu trữ") |
 
 #### TC-OB-25 · Mọi chữ trên giao diện lấy từ file ngôn ngữ
 

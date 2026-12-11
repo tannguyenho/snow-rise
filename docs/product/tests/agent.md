@@ -556,7 +556,7 @@ Ghi chú: công tắc tắt mọi lịch chạy theo điểm 24.
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Gửi tin, chờ lượt xong | Khối Đã thay đổi có 7 dòng, hiện 5 dòng đầu (V1, V2, V3, V4, V5) kèm "Xem tất cả (7)". Dòng V1 gộp hai thay đổi: «Viết báo cáo» Hôm nay → T4 9/12 · 9:00–10:00 |
+| 1 | Gửi tin, chờ lượt xong | Khối Đã thay đổi có 7 dòng, hiện 5 dòng đầu (V1, V2, V3, V4, V5) kèm "Xem tất cả (7)". Dòng V1 gộp hai thay đổi: «Viết báo cáo» Hôm nay → T4 9/12 · 09:00–10:00 |
 | 2 | Bấm "Xem tất cả (7)" | Hiện thêm V6 và M |
 | 3 | Bấm dòng V1 | Popup Chi tiết việc của V1 mở |
 | 4 | Đóng, bấm dòng M | Popup chi tiết mục tiêu M mở |

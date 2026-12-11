@@ -257,7 +257,7 @@ Dưới dãy dropdown là ô "Vào lúc" (giờ, tuỳ chọn), rồi Lưu và H
 
 **Một lần lặp:**
 
-- **Bỏ lần này** (thay cho "Cho vào Drift" ở menu và phím D) và **Chuyển vào thùng rác** là cùng một thao tác: lần đó vào thùng rác, ngày gốc thành ngày ngoại lệ. Xoá lần đầu không dừng series.
+- **Bỏ lần này** (thay cho thao tác cho vào Drift ở menu và phím D) và **Chuyển vào thùng rác** là cùng một thao tác: lần đó vào thùng rác, ngày gốc thành ngày ngoại lệ. Xoá lần đầu không dừng series.
 - **Không bao giờ vào Drift**, dù bằng đường nào: kéo vào màn hoặc tab Lưu trữ thì không nhận (con trỏ hiện dấu cấm, thả ra không có gì xảy ra); tool MCP trả lỗi `instance_not_in_drift` ([`mcp-local.md`](../mcp-local.md) mục 6); chip Ngày và icon lịch trên dòng việc của một lần không có lựa chọn Lưu trữ. Giao diện không có thao tác đưa hàng loạt vào Drift (#15, bỏ khu Cần xử lý).
 - **Dời:** ngày gốc giữ nguyên. Dời vào ngày đã có lần khác của cùng series vẫn được, kèm cảnh báo "Ngày này đã có «tiêu đề»".
 - **Xong sớm** một lần ở ngày tương lai: ngày dự định thành hôm nay, ngày gốc giữ nguyên; series không sinh lại lần cho ngày gốc đó.
@@ -588,7 +588,7 @@ Truy về: NT-VIEC-10
 
 ### Một lần lặp
 
-**FR-VIEC-43** Bỏ lần này và chuyển một lần vào thùng rác là cùng một thao tác: lần đó vào thùng rác, ngày gốc thành ngày ngoại lệ. Xoá lần đầu không dừng series. Với một lần lặp, mọi lựa chọn "Cho vào Drift" (menu, phím D) được thay bằng Bỏ lần này (#15 bỏ khu Cần xử lý).
+**FR-VIEC-43** Bỏ lần này và chuyển một lần vào thùng rác là cùng một thao tác: lần đó vào thùng rác, ngày gốc thành ngày ngoại lệ. Xoá lần đầu không dừng series. Với một lần lặp, mọi lựa chọn cho vào Drift (menu, phím D) được thay bằng Bỏ lần này (#15 bỏ khu Cần xử lý).
 Truy về: NT-VIEC-11
 
 **FR-VIEC-44** Một lần lặp không bao giờ chuyển sang trạng thái Drift. Logic nghiệp vụ từ chối mọi đường: kéo vào màn hoặc tab Lưu trữ (không nhận, không có thay đổi), tool MCP (trả lỗi `instance_not_in_drift`); chip Ngày và icon lịch trên dòng việc của một lần không có lựa chọn Lưu trữ. Giao diện không có thao tác đưa hàng loạt vào Drift (#15).

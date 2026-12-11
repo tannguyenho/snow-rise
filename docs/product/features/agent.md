@@ -209,7 +209,7 @@ Thay đổi của agent trên việc ghi nhật ký hoạt động với tác nh
 
 Mỗi lượt có ghi dữ liệu kết thúc bằng khối **Đã thay đổi** trong cuộc (ADR-0025).
 
-- **Mỗi đối tượng một dòng**, gộp mọi thay đổi của lượt lên nó: «Viết báo cáo» Hôm nay → T2 7/12 · 9:00–10:00. Đối tượng là việc, mục tiêu, channel, lịch chạy, ghi nhớ. Dòng xếp theo lần đầu lượt đụng tới đối tượng.
+- **Mỗi đối tượng một dòng**, gộp mọi thay đổi của lượt lên nó: «Viết báo cáo» Hôm nay → T2 7/12 · 09:00–10:00. Đối tượng là việc, mục tiêu, channel, lịch chạy, ghi nhớ. Dòng xếp theo lần đầu lượt đụng tới đối tượng.
 - **Bấm dòng** thì mở đối tượng: việc mở popup Chi tiết việc, mục tiêu mở popup chi tiết mục tiêu, lịch chạy và ghi nhớ mở mục tương ứng của ☰, channel mở Cài đặt › Channel (điểm 25).
 - **Quá 5 dòng** thì khối hiện 5 dòng đầu kèm "Xem tất cả (n)".
 - **Hoàn tác một dòng** đưa đối tượng về đúng như trước lượt: mọi trường lượt đã đổi, kể cả timebox và sự kiện đã ghi lên Google. Việc, mục tiêu, ghi nhớ agent tạo thì gắn `deleted_at`; việc không hiện ở thùng rác (như FR-VIEC-54). Lịch chạy không do agent tạo (mục 3.16). Việc agent chuyển vào thùng rác thì khôi phục; ghi nhớ, lịch chạy agent xoá thì trở lại. Dòng thành "Đã hoàn tác"; không có làm lại (điểm 26).

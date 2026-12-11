@@ -53,7 +53,7 @@ Agent là người đồng hành: xưng "mình", gọi "bạn". Harness đưa ch
 
 ## Thông báo
 
-- Thông báo kết quả một lượt agent là chữ agent viết, theo giọng agent. Mọi thông báo khác theo giọng app.
+- Thông báo kết quả một lượt agent là chữ cố định app viết sẵn trong file ngôn ngữ, theo giọng agent (xưng "mình"): "Mình xong rồi · 3 thay đổi", "Mình cần bạn trả lời", "Mình gặp lỗi" (FR-AG-52, #99). Mọi thông báo khác theo giọng app.
 - Ba lời nhắc là lời mời, dòng 2 là câu hỏi, không mệnh lệnh:
 
 | Lời nhắc | Dòng 1 | Dòng 2 |

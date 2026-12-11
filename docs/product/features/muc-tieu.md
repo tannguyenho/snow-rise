@@ -1,12 +1,12 @@
 # Nhóm Mục tiêu
 
-Cập nhật: 10/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#39), sửa theo #15, sửa theo #16 (#51), sửa theo #17 (#58), sửa theo #18 (#62); sửa theo #24 (#95)
+Cập nhật: 11/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#39), sửa theo #15, sửa theo #16 (#51), sửa theo #17 (#58), sửa theo #18 (#62); sửa theo #24 (#95); sửa câu chữ theo #25 (#99)
 
 Flow, checklist nghiệm thu và FR của nhóm Mục tiêu. Nguồn là kết quả grilling ở #14, [ADR-0004](../../adr/0004-muc-tieu-hoan-thanh-bang-tay-theo-tuan.md) và [ADR-0005](../../adr/0005-popup-viec-va-muc-tieu-thay-cho-nhau.md). Ranh giới ngày và quy tắc thả vào ngày đã qua sửa theo #16 ([ADR-0017](../../adr/0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md), [ADR-0019](../../adr/0019-ngay-da-qua-nhan-tha-de-log-viec-thanh-hoan-thanh.md), [`bang-va-lich.md`](bang-va-lich.md)). Mô hình dữ liệu và ràng buộc chung nằm ở [`SRS.md`](../SRS.md); mâu thuẫn thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md): Mục tiêu, Tuần bắt đầu, Thời gian thực tế, Tuần. Test case: [`tests/muc-tieu.md`](../tests/muc-tieu.md).
 
 Cả nhóm là **Bắt buộc**, kể cả kéo thả, xem theo tuần, footer theo ngày và việc nhắc lên kế hoạch (#14).
 
-Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ cuối cùng do #25 chốt. Màu của icon trạng thái: Hoàn thành object-success, Đang thực hiện object-in-progress (`design/DESIGN-TOKEN.md`); xanh lá của Hoàn thành cùng họ màu với thanh tiến độ ngày ở Hôm nay.
+Câu chữ trên giao diện trong file này là nhãn làm việc, đã soát theo [`UX-WRITING.md`](../../../design/.rules/UX-WRITING.md) (#25) ở #99; câu chữ cuối viết vào file ngôn ngữ lúc code. Màu của icon trạng thái: Hoàn thành object-success, Đang thực hiện object-in-progress (`design/DESIGN-TOKEN.md`); xanh lá của Hoàn thành cùng họ màu với thanh tiến độ ngày ở Hôm nay.
 
 ---
 

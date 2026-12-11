@@ -1,12 +1,12 @@
 # Nhóm Việc
 
-Cập nhật: 10/12/2026 · Trạng thái: bản nháp, chờ duyệt (#31; sửa theo #15, #46; sửa theo #16 (#51); sửa theo #17 (#58); sửa theo #20 (#68); sửa theo #22 (#76); sửa FR-VIEC-50 theo #74 (#79)); sửa theo #24 (#95)
+Cập nhật: 11/12/2026 · Trạng thái: bản nháp, chờ duyệt (#31; sửa theo #15, #46; sửa theo #16 (#51); sửa theo #17 (#58); sửa theo #20 (#68); sửa theo #22 (#76); sửa FR-VIEC-50 theo #74 (#79)); sửa theo #24 (#95); sửa câu chữ theo #25 (#99)
 
 Flow, checklist nghiệm thu và FR của nhóm Việc. Nguồn là kết quả grilling ở #12 cùng comment đính chính sau review, vòng đời việc ở #7, flow màn Hôm nay ở #15 ([ADR-0015](../../adr/0015-viec-do-va-viec-toi-han-hien-ke-trong-danh-sach-hom-nay.md), [ADR-0016](../../adr/0016-moi-channel-mot-mau-rieng-bo-loai-channel.md)), flow Chế độ tập trung ở #17 ([`tap-trung.md`](tap-trung.md); [ADR-0021](../../adr/0021-subtask-co-ke-hoach-va-timer.md), [ADR-0022](../../adr/0022-timer-tu-dung-khi-roi-may-ban-ghi-khong-qua-0h.md)), và flow Bảng, Lịch ở #16 ([`bang-va-lich.md`](bang-va-lich.md); [ADR-0017](../../adr/0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md), [ADR-0018](../../adr/0018-timebox-tam-la-hang-suy-ra-khong-luu.md), [ADR-0019](../../adr/0019-ngay-da-qua-nhan-tha-de-log-viec-thanh-hoan-thanh.md)). Mô hình dữ liệu và ràng buộc chung nằm ở [`SRS.md`](../SRS.md); mâu thuẫn thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md). Test case: [`tests/viec.md`](../tests/viec.md).
 
 Cả nhóm là **Bắt buộc**. Tìm kiếm, phím tắt trong app và bảng phím tắt được nâng từ *Nên có* lên bắt buộc ở #12.
 
-Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ cuối cùng do #25 chốt.
+Câu chữ trên giao diện trong file này là nhãn làm việc, đã soát theo [`UX-WRITING.md`](../../../design/.rules/UX-WRITING.md) (#25) ở #99; câu chữ cuối viết vào file ngôn ngữ lúc code.
 
 ---
 
@@ -243,7 +243,7 @@ Dưới dãy dropdown là ô "Vào lúc" (giờ, tuỳ chọn), rồi Lưu và H
 
 - Lần chưa ai đụng tới mà ngày gốc không khớp quy tắc mới: bị bỏ (gắn `deleted_at`, không vào thùng rác).
 - Lần đã sửa riêng hoặc đã dời mà ngày gốc vẫn khớp: giữ, vẫn thuộc series.
-- Lần đã sửa riêng hoặc đã dời mà ngày gốc không khớp: **tách khỏi series** thành việc thường; ngày gốc đó thành ngày ngoại lệ; nhật ký ghi "Tách khỏi series".
+- Lần đã sửa riêng hoặc đã dời mà ngày gốc không khớp: **tách khỏi series** thành việc thường; ngày gốc đó thành ngày ngoại lệ; nhật ký ghi "Tách khỏi việc lặp" (giao diện không gọi tên series, #25).
 - Ngày gốc mới theo quy tắc mới được sinh lần.
 - Đổi hoặc bỏ "Vào lúc": timebox của các lần trong phạm vi dời sang giờ mới hoặc bị gỡ. Lần đã dời sang ngày khác không có timebox nên không đổi.
 
@@ -577,7 +577,7 @@ Truy về: NT-VIEC-10
 **FR-VIEC-39** "Cập nhật mọi lần chưa xong theo việc này" chép tiêu đề, ghi chú, channel, mục tiêu, thời lượng, priority và subtask (kèm Kế hoạch của subtask) của lần đang mở vào mẫu và vào mọi lần trong phạm vi, ghi đè cả lần đã sửa riêng.
 Truy về: NT-VIEC-10
 
-**FR-VIEC-40** Đổi quy tắc lặp, trong phạm vi: lần chưa ai đụng tới mà ngày gốc không khớp quy tắc mới bị bỏ (gắn `deleted_at`, không vào thùng rác); lần đã sửa riêng hoặc đã dời mà ngày gốc vẫn khớp được giữ trong series; lần đã sửa riêng hoặc đã dời mà ngày gốc không khớp được tách thành việc thường, ngày gốc đó thành ngày ngoại lệ, nhật ký ghi "Tách khỏi series"; rồi app sinh lần cho các ngày gốc mới.
+**FR-VIEC-40** Đổi quy tắc lặp, trong phạm vi: lần chưa ai đụng tới mà ngày gốc không khớp quy tắc mới bị bỏ (gắn `deleted_at`, không vào thùng rác); lần đã sửa riêng hoặc đã dời mà ngày gốc vẫn khớp được giữ trong series; lần đã sửa riêng hoặc đã dời mà ngày gốc không khớp được tách thành việc thường, ngày gốc đó thành ngày ngoại lệ, nhật ký ghi "Tách khỏi việc lặp"; rồi app sinh lần cho các ngày gốc mới.
 Truy về: NT-VIEC-10
 
 **FR-VIEC-41** (bỏ) Bản 1.0 không đổi được lịch làm việc: ngày làm việc cố định Thứ Hai–Thứ Sáu (#74). Trước đây: đổi lịch làm việc thì mọi series "Các ngày trong lịch làm việc" được xử lý như FR-VIEC-40 theo lịch mới, phạm vi từ ngày mai.

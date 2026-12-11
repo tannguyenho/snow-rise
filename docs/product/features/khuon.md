@@ -13,7 +13,7 @@ Cập nhật: dd/mm/yyyy · Trạng thái: bản nháp, chờ duyệt điểm su
 
 Cả nhóm là **Bắt buộc** | <phần nào Nên có>.
 
-Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ cuối cùng do #25 chốt.
+Câu chữ trên giao diện trong file này là nhãn làm việc, soát theo [`UX-WRITING.md`](../../../design/.rules/UX-WRITING.md); câu chữ cuối viết vào file ngôn ngữ lúc code.
 
 ---
 ```

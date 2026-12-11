@@ -1,12 +1,12 @@
 # Nhóm Dữ liệu
 
-Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#83)
+Cập nhật: 11/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#83); sửa câu chữ theo #25 (#99)
 
 Flow, checklist nghiệm thu và FR của bản sao lưu, xuất, nhập và khôi phục: sao lưu tự động, mục Dữ liệu trong Cài đặt, sao lưu lỗi, màn Khôi phục dữ liệu khi DB hỏng, khôi phục ở màn Giới thiệu của onboarding. Nguồn là comment kết quả grilling ở #23, [ADR-0032](../../adr/0032-sao-luu-la-file-xuat-tu-dong-nhap-khong-hoi.md) (bản sao lưu là file xuất do app tự làm; nhập không hỏi, app tự sao lưu trước) và dòng ghi chú 08/12/2026 cuối [ADR-0029](../../adr/0029-onboarding-nam-man-ho-so-tao-khi-xong.md) (link khôi phục ở màn Giới thiệu, đường tạo hồ sơ thứ hai). Định dạng và nội dung file theo SRS CLD-13; hồ sơ theo CLD-05; schema theo CLD-12; DB hỏng theo SAFE-02; thư mục sao lưu là cài đặt của máy theo [SRS mục 2.4](../SRS.md#24-cài-đặt). Mâu thuẫn với SRS thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md) mục **Bản sao lưu**, **Khôi phục**, **Hoàn tác**, **Hồ sơ**, **Cài đặt của hồ sơ**, **Cài đặt của máy**. Test case: [`tests/du-lieu.md`](../tests/du-lieu.md).
 
 Cả nhóm là **Bắt buộc**.
 
-Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ cuối cùng do #25 chốt.
+Câu chữ trên giao diện trong file này là nhãn làm việc, đã soát theo [`UX-WRITING.md`](../../../design/.rules/UX-WRITING.md) (#25) ở #99; câu chữ cuối viết vào file ngôn ngữ lúc code.
 
 ---
 

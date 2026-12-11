@@ -1,6 +1,6 @@
 # Test case nhóm Onboarding
 
-Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#76); sửa TC-OB-10, 17, 18, 19 theo #74 (#79); sửa TC-OB-07 theo #23 (#83)
+Cập nhật: 11/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#76); sửa TC-OB-10, 17, 18, 19 theo #74 (#79); sửa TC-OB-07 theo #23 (#83); sửa câu chữ theo #25 (#99)
 
 Test case cho [`features/onboarding.md`](../features/onboarding.md), theo khuôn [`khuon.md`](khuon.md). Môi trường và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Nguồn quyết định: #22, [ADR-0029](../../adr/0029-onboarding-nam-man-ho-so-tao-khi-xong.md). Khởi động lạnh (PERF-02) đo ở TC-SRS-02 ([`chung.md`](chung.md)); phím tắt toàn cục và khay khi chưa xong onboarding kiểm thêm ở TC-WIN-18 ([`windows.md`](windows.md)).
 
@@ -140,7 +140,7 @@ Bước nào kiểm một điểm suy ra của `onboarding.md` mục 7 thì Ghi 
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Mở app, chờ tới màn Giới thiệu | Tiêu đề "Snow Rise xin chào!", câu dẫn của FR-OB-09; ba card theo thứ tự "Xây dựng thói quen lập kế hoạch mỗi ngày", "Tập trung mục tiêu và đánh giá hiệu quả", "Agent đồng hành hỗ trợ triển khai", mỗi card một icon và một câu mô tả; nút "Bắt đầu nào", dưới nút là link "Khôi phục từ bản sao lưu" (link kiểm ở TC-DL-30, 31) |
+| 1 | Mở app, chờ tới màn Giới thiệu | Tiêu đề "Snow Rise xin chào", câu dẫn của FR-OB-09; ba card theo thứ tự "Xây dựng thói quen lập kế hoạch mỗi ngày", "Tập trung mục tiêu và đánh giá hiệu quả", "Agent đồng hành hỗ trợ triển khai", mỗi card một icon và một câu mô tả; nút "Bắt đầu nào", dưới nút là link "Khôi phục từ bản sao lưu" (link kiểm ở TC-DL-30, 31) |
 | 2 | Xem ba card, rồi rê chuột lên card 2 | Ban đầu cả ba card màu gray. Card 2 chuyển động và đổi sang màu; card 1 và 3 giữ gray |
 | 3 | Đưa chuột ra khỏi card 2 | Card 2 về gray |
 | 4 | Bấm card 2 | Không có gì đổi |
@@ -300,10 +300,10 @@ Bước nào kiểm một điểm suy ra của `onboarding.md` mục 7 thì Ghi 
 |---|---|---|
 | 1 | Bấm "Tiếp tục" | Màn Kết nối agent: tiêu đề "Kết nối với agent của bạn", câu dẫn của FR-OB-18; khung "Đang tìm Claude Code…"; dưới khung "‹ Quay lại", "Tiếp tục". Không có nút "Kết nối" |
 | 2 | Chờ lần dò xong | Khung ✓ "Đã tìm thấy Claude Code"; dưới khung "‹ Quay lại", "Xong"; không có "Tiếp tục" |
-| 3 | Bấm "Xong" | Vào Hôm nay; thanh bên mở ở tab Agent, cuộc trống có các câu gợi ý "Lập kế hoạch hôm nay cùng mình" và "Dọn Drift"; không có câu "Lập kế hoạch hôm nay". Ô chat trống |
+| 3 | Bấm "Xong" | Vào Hôm nay; thanh bên mở ở tab Agent, cuộc trống có các câu gợi ý "Lập kế hoạch hôm nay cùng mình" và "Dọn Lưu trữ"; không có câu "Lập kế hoạch hôm nay". Ô chat trống |
 | 4 | Đọc nhật ký agent giả; mở ☰ › Cuộc trò chuyện | Chỉ có các lệnh dò, không có lần chạy `claude -p` nào. Danh sách cuộc trống |
 | 5 | Bấm ‹ về cuộc trống, bấm câu "Lập kế hoạch hôm nay cùng mình" | Tin "Lập kế hoạch hôm nay cùng mình" hiện như người dùng gửi; lượt chạy, có chữ của agent giả. Cuộc vào danh sách |
-| 6 | Bấm + ở header tab Agent | Cuộc trống mới có các câu gợi ý của FR-AG-10 ("Lập kế hoạch hôm nay", "Dọn Drift") |
+| 6 | Bấm + ở header tab Agent | Cuộc trống mới có các câu gợi ý của FR-AG-10 ("Lập kế hoạch hôm nay", "Dọn Lưu trữ") |
 
 #### TC-OB-16 · Ba lý do không đạt, "Cách cài" và "Kiểm tra lại"
 
@@ -454,22 +454,25 @@ Bước nào kiểm một điểm suy ra của `onboarding.md` mục 7 thì Ghi 
 
 ## 9. File ngôn ngữ
 
-#### TC-OB-24 · Script báo lỗi khi hai file ngôn ngữ lệch khoá
+#### TC-OB-24 · Script báo lỗi khi hai thư mục ngôn ngữ lệch khoá hay tham chiếu hỏng
 
 | | |
 |---|---|
-| Truy về | FR-OB-29 |
+| Truy về | FR-OB-29, FR-OB-28 |
 | Dạng | Chính |
 | Ưu tiên | P2 |
 | Cách chạy | Unit |
-| Tiền điều kiện | Bản sao của file `vi` và `en` trong repo, cùng bộ khoá |
+| Tiền điều kiện | Bản sao của `apps/locales/vi/` và `apps/locales/en/` trong repo, cùng bộ khoá. Mỗi bước 5, 6 bắt đầu lại từ bản sao này |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Chạy script trên hai file | Không báo lỗi |
+| 1 | Chạy script kiểm trên hai thư mục | Không báo lỗi |
 | 2 | Đổi giá trị một khoá của `en` thành chữ tiếng Việt, chạy lại | Không báo lỗi |
-| 3 | Thêm khoá `test.chi_co_vi` vào `vi`, chạy lại | Báo lỗi, ghi `test.chi_co_vi` thiếu ở `en` |
-| 4 | Thêm khoá `test.chi_co_en` vào `en` (giữ khoá ở bước 3), chạy lại | Báo lỗi, liệt kê cả hai khoá, mỗi khoá kèm file thiếu nó |
+| 3 | Thêm khoá `chi_co_vi` vào `vi/chung.yaml`, chạy lại | Báo lỗi, ghi `chung.chi_co_vi` thiếu ở `en` |
+| 4 | Thêm khoá `chi_co_en` vào `en/chung.yaml` (giữ khoá ở bước 3), chạy lại | Báo lỗi, liệt kê cả hai khoá, mỗi khoá kèm thư mục thiếu nó |
+| 5 | Thêm khoá `thu: "Vào $t(ten.khong_co)"` vào `chung.yaml` của cả `vi` và `en`, chạy lại | Báo lỗi tham chiếu tới khoá không có, ghi `ten.khong_co` và khoá chứa nó ở cả hai thư mục |
+| 6 | Trong nhóm `ten` của `chung.yaml` ở cả hai thư mục, thêm `a: "$t(ten.b)"` và `b: "$t(ten.a)"`, chạy lại | Báo lỗi tham chiếu vòng, ghi `ten.a` và `ten.b` |
+| 7 | Về bản sao ban đầu, chạy script build | Có `vi.json`, `en.json` phẳng; không chuỗi nào còn `$t(`; chuỗi có `$t(ten.drift)` ở YAML chứa chữ của `ten.drift` |
 
 #### TC-OB-25 · Mọi chữ trên giao diện lấy từ file ngôn ngữ
 
@@ -539,7 +542,7 @@ Bước nào kiểm một điểm suy ra của `onboarding.md` mục 7 thì Ghi 
 | FR-OB-25 | TC-OB-20 |
 | FR-OB-26 | TC-OB-21 |
 | FR-OB-27 | TC-OB-22 |
-| FR-OB-28 | TC-OB-25 |
+| FR-OB-28 | TC-OB-25, TC-OB-24 |
 | FR-OB-29 | TC-OB-24 |
 | FR-OB-30 | TC-OB-26, TC-OB-25 |
 | FR-OB-31 | TC-OB-08, TC-OB-10 |

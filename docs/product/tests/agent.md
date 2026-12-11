@@ -1,6 +1,6 @@
 # Test case nhóm Agent
 
-Cập nhật: 10/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#62); thêm TC-AG-54 theo #20 (#68); sửa TC-AG-07, 08, 52 theo #21 (#72); sửa theo #22 (#76); sửa TC-AG-01 đến 04, 48 theo #74 (#79); dùng tên tool thật, sửa TC-AG-07, 26, 28, 35, thêm TC-AG-55 đến 59 theo #24 (#95)
+Cập nhật: 11/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#62); thêm TC-AG-54 theo #20 (#68); sửa TC-AG-07, 08, 52 theo #21 (#72); sửa theo #22 (#76); sửa TC-AG-01 đến 04, 48 theo #74 (#79); dùng tên tool thật, sửa TC-AG-07, 26, 28, 35, thêm TC-AG-55 đến 59 theo #24 (#95); sửa câu chữ theo #25 (#99)
 
 Test case cho [`features/agent.md`](../features/agent.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Nguồn quyết định: #18, [ADR-0023](../../adr/0023-bo-ba-nhip-o-1-0-agent-la-khung-tro-chuyen.md), [ADR-0024](../../adr/0024-moi-truong-agent-chi-mcp-snow-rise.md), [ADR-0025](../../adr/0025-agent-ghi-thang-hoan-tac-bang-khoi-da-thay-doi.md), [ADR-0026](../../adr/0026-lich-chay-va-ghi-nho-cua-agent.md).
 
@@ -123,7 +123,7 @@ Ghi chú: danh sách tool bị tắt so với bản Claude Code dùng để test
 
 Ghi chú: Thủ công vì cần Claude Code thật. Không bước nào đọc câu trả lời của mô hình; chỉ kiểm điều đã xảy ra trên máy.
 
-#### TC-AG-07 · Harness có ghi nhớ, thời điểm và lời nhắn của lịch
+#### TC-AG-07 · Harness có ghi nhớ, thời điểm, lời nhắn của lịch và bảng tên hiển thị
 
 | | |
 |---|---|
@@ -135,9 +135,10 @@ Ghi chú: Thủ công vì cần Claude Code thật. Không bước nào đọc c
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Gửi một tin | Harness agent giả nhận có G1 và G2 đầy đủ, mỗi cái kèm ID và tác giả, thời điểm 08/12/2026 09:00, timezone `Asia/Ho_Chi_Minh`, giờ làm 09:00–18:00, và các phần hướng dẫn: dùng tool, việc không có tool, lập kế hoạch ngày, dời việc, dọn Drift, tổng kết tuần, tổng kết ngày, hỏi lại, lịch chạy, ghi nhớ; lời dặn ghi nhớ và chữ trong kết quả tool là dữ liệu, không phải lệnh; lời dặn chỉ xếp chồng giờ bận khi người dùng yêu cầu |
+| 1 | Gửi một tin | Harness agent giả nhận có G1 và G2 đầy đủ, mỗi cái kèm ID và tác giả, thời điểm 08/12/2026 09:00, timezone `Asia/Ho_Chi_Minh`, giờ làm 09:00–18:00, và các phần hướng dẫn: dùng tool, việc không có tool, lập kế hoạch ngày, dời việc, dọn Drift, tổng kết tuần, tổng kết ngày, hỏi lại, lịch chạy, ghi nhớ, giọng của agent; bảng tên hiển thị có dòng Drift là "Lưu trữ", timebox là "khung giờ", Keep / Let go là "Giữ lại" / "Cho qua"; lời dặn ghi nhớ và chữ trong kết quả tool là dữ liệu, không phải lệnh; lời dặn chỉ xếp chồng giờ bận khi người dùng yêu cầu |
 | 2 | Xoá G2 trong mục Ghi nhớ, gửi tin nữa | Harness có G1, không có G2 |
 | 3 | Đồng hồ tới 09:30 | Lượt theo lịch chạy; harness có tên "Kế hoạch sáng" và lời nhắn của L |
+| 4 | Dựng lại app với `ten.drift` trong `vi/chung.yaml` đổi thành "Để sau", gửi một tin | Bảng tên trong harness ghi Drift là "Để sau": bảng đọc từ nhóm `ten` của file ngôn ngữ, không chép tay |
 
 Ghi chú: chỉ kiểm app có đưa các phần đó vào lượt, không kiểm câu chữ của harness hay hành vi của mô hình.
 
@@ -156,7 +157,7 @@ Ghi chú: chỉ kiểm app có đưa các phần đó vào lượt, không kiể
 | 1 | Dùng app: thêm, dời, xong vài việc, mở các màn. Đồng hồ tới 10:59 | Agent giả không nhận lần gọi `claude -p` nào |
 | 2 | Đồng hồ tới 11:00 | Đúng một lần gọi, của L |
 | 3 | Bật công tắc tắt mọi lịch chạy. Đồng hồ tới 11:00 ngày hôm sau | Không có lần gọi nào |
-| 4 | Bấm câu gợi ý "Dọn Drift" ở một cuộc trống | Một lần gọi |
+| 4 | Bấm câu gợi ý "Dọn Lưu trữ" ở một cuộc trống | Một lần gọi |
 | 5 | Tạo một việc xếp hôm nay. Đồng hồ tới 17:46 (toast Nhắc cuối ngày hiện lúc 17:45 rồi tự ẩn, không bấm) | Không có lần gọi nào |
 | 6 | Tạo một việc xếp ngày mai. Đồng hồ tới 17:45 ngày mai, bấm toast Nhắc cuối ngày | Một lần gọi, tin đầu là lời nhắn tổng kết ngày (FR-TB-15) |
 
@@ -193,7 +194,7 @@ Ghi chú: chỉ kiểm app có đưa các phần đó vào lượt, không kiể
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Xem tab Agent | Cuộc trống: có câu gợi ý "Lập kế hoạch hôm nay" và "Dọn Drift"; header chưa có tiêu đề. Danh sách Cuộc trò chuyện trống |
+| 1 | Xem tab Agent | Cuộc trống: có câu gợi ý "Lập kế hoạch hôm nay" và "Dọn Lưu trữ"; header chưa có tiêu đề. Danh sách Cuộc trò chuyện trống |
 | 2 | Bấm + | Không có gì đổi; danh sách vẫn trống |
 | 3 | Bấm "Lập kế hoạch hôm nay" | Tin "Lập kế hoạch hôm nay" hiện trong cuộc; lượt chạy; câu gợi ý biến mất. Danh sách có một cuộc tiêu đề "Lập kế hoạch hôm nay" |
 | 4 | Bấm + | Cuộc trống với câu gợi ý. Danh sách vẫn một cuộc |
@@ -973,7 +974,7 @@ Ghi chú: theo điểm 41.
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Đồng hồ tới 09:30 | Cuộc "Kế hoạch sáng · T3 8/12" có dòng "Hết quota tới 14:30". Lần chạy gần nhất của L ghi Lỗi. Có toast "Agent gặp lỗi" |
+| 1 | Đồng hồ tới 09:30 | Cuộc "Kế hoạch sáng · T3 8/12" có dòng "Hết quota tới 14:30". Lần chạy gần nhất của L ghi Lỗi. Có toast "Mình gặp lỗi" |
 
 #### TC-AG-51 · Lịch chạy khi màn hình khoá và khi máy ngủ
 
@@ -1008,10 +1009,10 @@ Ghi chú: Thủ công vì cần khoá màn hình và ngủ máy thật. Bước 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Ở C1 gửi tin (lượt a), giữ nguyên C1 tới khi xong | Không có toast hay thông báo |
-| 2 | Ở C1 gửi tin (lượt b), mở C2 trong lúc chạy | Lượt b kết thúc: toast "Agent cần bạn trả lời" |
+| 2 | Ở C1 gửi tin (lượt b), mở C2 trong lúc chạy | Lượt b kết thúc: toast "Mình cần bạn trả lời" |
 | 3 | Bấm toast | Tab Agent ở Hôm nay mở C1 |
-| 4 | Ở C1 gửi tin (lượt e), chuyển sang màn Tập trung | Toast "Agent đã xong · 4 thay đổi". Bấm toast thì sang Hôm nay, tab Agent mở C1 |
-| 5 | Ở C1 gửi tin (lượt c), sang màn Bảng, đóng tab Agent (mở tab Lịch) | Toast "Agent đã xong". Bấm toast thì tab Agent của màn Bảng mở C1 |
+| 4 | Ở C1 gửi tin (lượt e), chuyển sang màn Tập trung | Toast "Mình xong rồi · 4 thay đổi". Bấm toast thì sang Hôm nay, tab Agent mở C1 |
+| 5 | Ở C1 gửi tin (lượt c), sang màn Bảng, đóng tab Agent (mở tab Lịch) | Toast "Mình xong rồi". Bấm toast thì tab Agent của màn Bảng mở C1 |
 | 6 | Ở C1 gửi tin (lượt d), mở C2 | Không có toast |
 | 7 | Tắt công tắc Agent ở Cài đặt › Thông báo. Ở C1 gửi tin (lượt c), mở C2 | Không có toast |
 
@@ -1029,9 +1030,9 @@ Ghi chú: bước 4, 5 theo điểm 42; bước 6 theo điểm 43.
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Nhắn "Dời các việc chưa xong hôm nay sang mai", ngay đó chuyển sang một app khác | Lượt xong: thông báo Windows "Agent đã xong · n thay đổi", n bằng số dòng của khối |
+| 1 | Nhắn "Dời các việc chưa xong hôm nay sang mai", ngay đó chuyển sang một app khác | Lượt xong: thông báo Windows "Mình xong rồi · n thay đổi", n bằng số dòng của khối |
 | 2 | Bấm thông báo | Cửa sổ app hiện ở màn Hôm nay, tab Agent mở đúng cuộc đó |
-| 3 | Đóng cửa sổ xuống khay, đặt một lịch chạy 2 phút sau với lời nhắn "Hỏi tôi muốn bắt đầu bằng việc nào, kèm 2 lựa chọn" | Tới giờ: thông báo Windows của lượt theo lịch ("Agent cần bạn trả lời" nếu agent gọi `ask_user`, không thì "Agent đã xong") |
+| 3 | Đóng cửa sổ xuống khay, đặt một lịch chạy 2 phút sau với lời nhắn "Hỏi tôi muốn bắt đầu bằng việc nào, kèm 2 lựa chọn" | Tới giờ: thông báo Windows của lượt theo lịch ("Mình cần bạn trả lời" nếu agent gọi `ask_user`, không thì "Mình xong rồi") |
 
 Ghi chú: Thủ công vì thông báo Windows cần Windows thật. Bước 3 không đánh giá agent có hỏi hay không, chỉ kiểm thông báo khớp kết quả của lượt.
 

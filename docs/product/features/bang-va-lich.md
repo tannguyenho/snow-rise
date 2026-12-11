@@ -1,6 +1,6 @@
 # Nhóm Bảng và Lịch
 
-Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#51), sửa theo #17 (#58), sửa theo #19 (#65), sửa theo #22 (#76), sửa FR-BL-02, 28 theo #74 (#79)
+Cập nhật: 11/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#51), sửa theo #17 (#58), sửa theo #19 (#65), sửa theo #22 (#76), sửa FR-BL-02, 28 theo #74 (#79); sửa câu chữ theo #25 (#99)
 
 Flow, checklist nghiệm thu và FR của màn Bảng, màn Lịch, và các quy tắc chung về ngày đã qua, timebox, giờ làm. Nguồn là kết quả grilling ở #16 cùng bốn ADR:
 
@@ -13,7 +13,7 @@ Mô hình dữ liệu và ràng buộc chung nằm ở [`SRS.md`](../SRS.md); m�
 
 Cả nhóm là **Bắt buộc**, kể cả bốn kiểu xem của Lịch và timebox tạm. Không có phần Nên có.
 
-Câu chữ trên giao diện trong file này là nhãn làm việc; câu chữ cuối cùng do #25 chốt. Các điểm #16 chưa nói thẳng nằm ở mục 7, đã duyệt (#51).
+Câu chữ trên giao diện trong file này là nhãn làm việc, đã soát theo [`UX-WRITING.md`](../../../design/.rules/UX-WRITING.md) (#25) ở #99; câu chữ cuối viết vào file ngôn ngữ lúc code. Các điểm #16 chưa nói thẳng nằm ở mục 7, đã duyệt (#51).
 
 ---
 

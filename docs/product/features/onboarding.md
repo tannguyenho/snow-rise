@@ -1,12 +1,12 @@
 # Nhóm Onboarding
 
-Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#76); sửa FR-OB-08, 13, 20, 22, 23 theo #74 (#79); sửa FR-OB-01, 08, 09, 23 theo #23 (#83)
+Cập nhật: 11/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#76); sửa FR-OB-08, 13, 20, 22, 23 theo #74 (#79); sửa FR-OB-01, 08, 09, 23 theo #23 (#83); sửa câu chữ theo #25 (#99)
 
 Flow, checklist nghiệm thu và FR của Splash, năm màn onboarding (Splash, Giới thiệu, Chọn giờ làm việc, Kết nối lịch, Kết nối agent), lúc tạo hồ sơ, đóng hay thoát giữa chừng, và file ngôn ngữ. Nguồn là comment kết quả grilling ở #22 và [ADR-0029](../../adr/0029-onboarding-nam-man-ho-so-tao-khi-xong.md) (năm màn, hồ sơ chỉ tạo khi xong); prototype ở nhánh `prototype/onboarding`, file `apps/src/features/onboarding/prototype/onboarding.prototype.html`. Hồ sơ theo SRS CLD-05; cài đặt theo [SRS mục 2.4](../SRS.md#24-cài-đặt); kết nối Google dùng lại [`lich-google.md`](lich-google.md) FR-GC-03 đến 06; dò Claude Code dùng lại [`agent.md`](agent.md) FR-AG-01, 02. Mâu thuẫn với SRS thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md) mục **Onboarding**, **Splash**, **Hồ sơ**. Test case: [`tests/onboarding.md`](../tests/onboarding.md).
 
 Cả nhóm là **Bắt buộc**.
 
-Câu chữ, màu và chuyển động trên giao diện trong file này là bản tạm, lấy theo #22 và prototype; design là chốt cuối cho tất cả (#25). Câu chữ nằm trong file ngôn ngữ (mục 3.10), nên đổi chữ không đổi FR. Tên màn đặt theo mục đích của màn (#76).
+Câu chữ, màu và chuyển động trên giao diện trong file này là bản tạm, lấy theo #22 và prototype; design là chốt cuối cho tất cả. Câu chữ đã soát theo [`UX-WRITING.md`](../../../design/.rules/UX-WRITING.md) (#25) ở #99. Câu chữ nằm trong file ngôn ngữ (mục 3.10), nên đổi chữ không đổi FR. Tên màn đặt theo mục đích của màn (#76).
 
 ---
 
@@ -21,7 +21,7 @@ Câu chữ, màu và chuyển động trên giao diện trong file này là bả
 | Màn Kết nối agent: dò Claude Code trong onboarding, Xong, Tiếp tục | Luật dò, tab Agent luôn hiện với khung trò chuyện hay khối hướng dẫn kết nối: [`agent.md`](agent.md) FR-AG-01, 02. Cuộc trống, câu gợi ý: FR-AG-09, 10. Mục Agent trong Cài đặt: [`cai-dat.md`](cai-dat.md) FR-CD-14 |
 | Tạo hồ sơ, hai channel và cài đặt của hồ sơ khi xong onboarding | Màu channel, bảng 12 màu: [`viec.md`](viec.md) FR-VIEC-74. Mặc định của Cài đặt › Thông báo: [`thong-bao.md`](thong-bao.md) FR-TB-32 đến 36 |
 | Đóng, thoát hẳn giữa chừng; cài đè, cài lại | Chạy nền, khay, thoát hẳn: [`windows.md`](windows.md) FR-WIN-04, 06, 07, 09. Phím tắt toàn cục khi chưa xong onboarding: FR-WIN-24. Tự khởi động: FR-WIN-33. Cài đè, gỡ app: UPD-03, UPD-04 |
-| File ngôn ngữ `vi`, `en`; script kiểm khoá | Câu chữ cuối cùng, tên hiển thị tiếng Việt: #25 |
+| File ngôn ngữ `vi`, `en`; script kiểm khoá | Luật câu chữ và tên hiển thị tiếng Việt: `design/.rules/UX-WRITING.md` (#25) |
 | | Khung Cài đặt, mục Lịch, mục Agent, Giao diện và Màn mở app ở mục Chung, đổi timezone: [`cai-dat.md`](cai-dat.md) |
 | Chỗ của link "Khôi phục từ bản sao lưu" trên màn Giới thiệu | Link làm gì (hộp chọn file, kiểm file, hồ sơ lấy theo file, đường tạo hồ sơ thứ hai): [`du-lieu.md`](du-lieu.md) FR-DL-26, 27. Màn Khôi phục dữ liệu khi DB hỏng: FR-DL-22 đến 25 |
 
@@ -49,8 +49,8 @@ Mọi màn nằm trong cửa sổ app như mọi màn khác (FR-WIN-11 đến 14
 
 ```
 ┌──────────────────────────────────────────────────── – □ × ┐
-│                   Snow Rise xin chào!                     │
-│   Mình sẽ đồng hành cùng bạn lên kế hoạch và theo dõi     │
+│                   Snow Rise xin chào                      │
+│       Đồng hành cùng bạn lên kế hoạch và theo dõi         │
 │                công việc mỗi ngày.                        │
 │                                                           │
 │  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐        │
@@ -182,7 +182,7 @@ Nguồn: #22, ADR-0029, PERF-02.
 
 Nguồn: #22, ADR-0029; câu dẫn và mô tả card theo prototype (điểm 10).
 
-- Tiêu đề "Snow Rise xin chào!". Câu dẫn "Mình sẽ đồng hành cùng bạn lên kế hoạch và theo dõi công việc mỗi ngày."
+- Tiêu đề "Snow Rise xin chào" (không chấm than, #25). Câu dẫn "Đồng hành cùng bạn lên kế hoạch và theo dõi công việc mỗi ngày." (app không xưng; người dùng chốt ở #99)
 - Ba card, mỗi card một icon, một tiêu đề, một câu mô tả:
 
 | Icon | Tiêu đề | Mô tả (bản tạm) |
@@ -315,7 +315,7 @@ Nguồn: #22, ADR-0029, #20.
 
 ### 3.10 File ngôn ngữ
 
-Nguồn: #22. Mục đích: sau này sửa chữ hay thêm ngôn ngữ chỉ đụng file ngôn ngữ.
+Nguồn: #22; tổ chức file theo #25, [ADR app 0013](../../../apps/docs/adr/0013-file-ngon-ngu-yaml-theo-man-ten-khai-niem-mot-cho.md), quy ước chi tiết ở [`apps/docs/file-ngon-ngu.md`](../../../apps/docs/file-ngon-ngu.md). Mục đích: sau này sửa chữ hay thêm ngôn ngữ chỉ đụng file ngôn ngữ; người sửa câu chữ không cần đọc code.
 
 - Code chỉ gọi khoá, không viết cứng chữ hiện lên giao diện. Mọi chuỗi giao diện nằm trong file `vi` và `en` cùng bộ khoá, kể cả:
   - Splash (trừ tip, nằm trong bảng tip ở DB, mục 3.3) và năm màn onboarding;
@@ -323,8 +323,12 @@ Nguồn: #22. Mục đích: sau này sửa chữ hay thêm ngôn ngữ chỉ đ�
   - menu khay, cửa sổ Thêm việc nhanh, widget nổi;
   - câu gợi ý ở tab Agent, lời nhắn tổng kết app tự gửi (FR-TB-15) (điểm 23).
 - Chữ agent viết trong cuộc trò chuyện không tính.
-- File `en` có đủ khoá; giá trị chưa cần dịch chuẩn.
-- Một script kiểm hai file: khoá có ở file này mà không có ở file kia thì báo lỗi, liệt kê từng khoá lệch.
+- File nguồn là YAML, mỗi màn một file, nằm trong `apps/locales/vi/` và `apps/locales/en/`; hai thư mục có cùng các file và cùng bộ khoá.
+- `chung.yaml` giữ tên hiển thị của các khái niệm (nhóm `ten`) và các nút dùng chung. Chuỗi gọi tên khái niệm bằng tham chiếu `$t(ten.…)`, vd. `$t(ten.drift)`, không chép chữ "Lưu trữ" vào từng chuỗi.
+- Comment ngay trên chuỗi ở file `vi` ghi ngữ cảnh: chuỗi hiện ở đâu, dài tối đa bao nhiêu.
+- Một script build đọc YAML, thay mọi tham chiếu, rồi ghi ra `vi.json`, `en.json` phẳng. App chỉ dùng JSON này, không đọc YAML lúc chạy.
+- Thư mục `en` có đủ file và khoá; giá trị chưa cần dịch chuẩn.
+- Một script kiểm báo lỗi và liệt kê từng chỗ khi: khoá có ở `vi` mà không có ở `en` hay ngược lại; một `$t(…)` trỏ tới khoá không có; các `$t(…)` tham chiếu vòng lẫn nhau.
 - Bản 1.0 không có ô chọn ngôn ngữ, luôn hiện `vi`. Ngày giờ định dạng theo `vi-VN`.
 
 ## 4. Checklist nghiệm thu
@@ -373,7 +377,7 @@ Truy về: NT-OB-01, NT-OB-02
 
 ### Màn Giới thiệu
 
-**FR-OB-09** Màn Giới thiệu có tiêu đề "Snow Rise xin chào!", câu dẫn "Mình sẽ đồng hành cùng bạn lên kế hoạch và theo dõi công việc mỗi ngày.", ba card theo thứ tự "Xây dựng thói quen lập kế hoạch mỗi ngày", "Tập trung mục tiêu và đánh giá hiệu quả", "Agent đồng hành hỗ trợ triển khai", mỗi card một icon và một câu mô tả theo mục 3.4, và nút brand "Bắt đầu nào" sang màn Chọn giờ làm việc; dưới nút là link "Khôi phục từ bản sao lưu" (FR-DL-26). Card không bấm được (ADR-0029, #22, #23).
+**FR-OB-09** Màn Giới thiệu có tiêu đề "Snow Rise xin chào", câu dẫn "Đồng hành cùng bạn lên kế hoạch và theo dõi công việc mỗi ngày.", ba card theo thứ tự "Xây dựng thói quen lập kế hoạch mỗi ngày", "Tập trung mục tiêu và đánh giá hiệu quả", "Agent đồng hành hỗ trợ triển khai", mỗi card một icon và một câu mô tả theo mục 3.4, và nút brand "Bắt đầu nào" sang màn Chọn giờ làm việc; dưới nút là link "Khôi phục từ bản sao lưu" (FR-DL-26). Card không bấm được (ADR-0029, #22, #23).
 Truy về: NT-OB-03
 
 **FR-OB-10** Ba card ban đầu cùng màu gray. Hover một card thì card đó chạy animation chuyển động và đổi từ gray sang màu; rời chuột thì về gray; hai card còn lại giữ gray. Màu và kiểu chuyển động chốt trên design. Windows bật giảm hiệu ứng động thì card đổi màu ngay, không chuyển động (A11Y-03, #22, #76).
@@ -445,10 +449,10 @@ Truy về: NT-OB-08
 
 ### File ngôn ngữ
 
-**FR-OB-28** Code chỉ gọi khoá, không viết cứng chữ hiện lên giao diện. Mọi chuỗi giao diện, kể cả Splash (trừ tip, nằm trong bảng tip, FR-OB-06), onboarding, toast, thông báo Windows, menu khay, cửa sổ Thêm việc nhanh, widget nổi, câu gợi ý và lời nhắn tổng kết app tự gửi (FR-TB-15), nằm trong file `vi` và file `en` cùng bộ khoá. Chữ agent viết trong cuộc trò chuyện không thuộc file ngôn ngữ. Câu chữ ghi trong các FR của file này là bản tạm; câu chữ cuối chốt trên design (#25) và chỉ đổi giá trị trong file ngôn ngữ, không đổi khoá (#22).
+**FR-OB-28** Code chỉ gọi khoá, không viết cứng chữ hiện lên giao diện. Mọi chuỗi giao diện, kể cả Splash (trừ tip, nằm trong bảng tip, FR-OB-06), onboarding, toast, thông báo Windows, menu khay, cửa sổ Thêm việc nhanh, widget nổi, câu gợi ý và lời nhắn tổng kết app tự gửi (FR-TB-15), nằm trong file ngôn ngữ `vi` và `en` cùng bộ khoá. Chữ agent viết trong cuộc trò chuyện không thuộc file ngôn ngữ. File nguồn là YAML, mỗi màn một file, trong `apps/locales/vi/` và `apps/locales/en/`; `chung.yaml` giữ tên hiển thị của khái niệm ở nhóm `ten`, và chuỗi gọi tên khái niệm bằng tham chiếu `$t(ten.…)`, không chép chữ; comment ngay trên chuỗi ở file `vi` ghi ngữ cảnh. Script build thay mọi tham chiếu và ghi ra `vi.json`, `en.json` phẳng; app chỉ đọc JSON đó (#25, ADR app 0013). Câu chữ ghi trong các FR của file này là bản tạm; câu chữ cuối chốt trên design (#25) và chỉ đổi giá trị trong file ngôn ngữ, không đổi khoá (#22).
 Truy về: NT-OB-09
 
-**FR-OB-29** File `en` có đủ mọi khoá của file `vi`; giá trị chưa cần dịch chuẩn. Một script kiểm hai file báo lỗi và liệt kê từng khoá có ở file này mà không có ở file kia (#22).
+**FR-OB-29** Thư mục `en` có đủ mọi file và khoá của thư mục `vi`; giá trị chưa cần dịch chuẩn. Một script kiểm báo lỗi và liệt kê từng chỗ: khoá có ở `vi` mà không có ở `en` hay ngược lại; `$t(…)` trỏ tới khoá không có; các `$t(…)` tham chiếu vòng lẫn nhau (#22, #25, ADR app 0013).
 Truy về: NT-OB-09
 
 **FR-OB-30** Bản 1.0 không có ô chọn ngôn ngữ, luôn hiện `vi`; ngày giờ định dạng theo `vi-VN` (#22).

@@ -1,10 +1,10 @@
 # Test case nhóm Cài đặt
 
-Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#79); sửa ghi chú TC-CD-11 theo #23 (#83)
+Cập nhật: 11/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#79); sửa ghi chú TC-CD-11 theo #23 (#83); sửa câu chữ theo #25 (#99)
 
 Test case cho [`features/cai-dat.md`](../features/cai-dat.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Nguồn quyết định: #74, [ADR-0030](../../adr/0030-tu-cap-nhat-tu-github-releases.md) (cập nhật trong app), [ADR-0031](../../adr/0031-doi-timezone-hom-nay-khong-di-lui.md) (đổi timezone). Nội dung mục Channel, Thông báo, Windows kiểm ở [`viec.md`](viec.md), [`thong-bao.md`](thong-bao.md), [`windows.md`](windows.md); phần kết nối Google của mục Lịch ở [`lich-google.md`](lich-google.md); tab Agent ở [`agent.md`](agent.md). Đổi timezone còn có TC-XN-11 đến 13, cập nhật và gỡ app có TC-XN-16 ([`xuyen-nhom.md`](xuyen-nhom.md)).
 
-Bước nào kiểm một điểm suy ra của `cai-dat.md` mục 7 thì Ghi chú nêu số của điểm đó. Câu chữ trích trong kết quả mong đợi là nhãn làm việc; câu chữ cuối do #25 chốt.
+Bước nào kiểm một điểm suy ra của `cai-dat.md` mục 7 thì Ghi chú nêu số của điểm đó. Câu chữ trích trong kết quả mong đợi là nhãn làm việc, đã soát theo `design/.rules/UX-WRITING.md` (#25) ở #99; câu chữ cuối viết vào file ngôn ngữ lúc code.
 
 **Mặc định riêng của file này** (khác khuôn mục 6): MAU-TRONG; "Đồng hồ: T3 08/12/2026 09:00"; app đang mở ở Hôm nay. Bản đang chạy là 1.0.2.
 

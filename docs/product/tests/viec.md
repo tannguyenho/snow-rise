@@ -1,6 +1,6 @@
 # Test case nhóm Việc
 
-Cập nhật: 10/12/2026 · Trạng thái: bản nháp, chờ duyệt (#31; sửa theo #15, #46; sửa theo #16 (#51); sửa theo #17 (#58); sửa theo #20 (#68); sửa theo #22 (#76); sửa TC-VIEC-11 theo #74 (#79)); sửa theo #24 (#95)
+Cập nhật: 11/12/2026 · Trạng thái: bản nháp, chờ duyệt (#31; sửa theo #15, #46; sửa theo #16 (#51); sửa theo #17 (#58); sửa theo #20 (#68); sửa theo #22 (#76); sửa TC-VIEC-11 theo #74 (#79)); sửa theo #24 (#95); sửa câu chữ theo #25 (#99)
 
 Test case cho [`features/viec.md`](../features/viec.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Test case không ghi đồng hồ thì dùng "Đồng hồ: T3 08/12/2026 09:00".
 
@@ -744,7 +744,7 @@ Sửa một lần không đụng series; thao tác series chỉ đổi các lầ
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Đổi quy tắc S sang Mỗi tuần vào T4 và T5 | Lần 08/12 không đổi. Lần 09/12 và 10/12 (khớp) giữ trong S. Lần 11/12 và lần ngày gốc 12/12 (không khớp) tách thành việc thường; 11/12 và 12/12 thành ngày ngoại lệ; nhật ký của chúng ghi "Tách khỏi series". Các lần chưa ai đụng không khớp (13–15/12, 18–22/12) bị bỏ, có `deleted_at`, không ở thùng rác. Có lần mới cho 16/12 và 17/12. Mỗi ngày gốc có nhiều nhất một lần chưa bị xoá |
+| 1 | Đổi quy tắc S sang Mỗi tuần vào T4 và T5 | Lần 08/12 không đổi. Lần 09/12 và 10/12 (khớp) giữ trong S. Lần 11/12 và lần ngày gốc 12/12 (không khớp) tách thành việc thường; 11/12 và 12/12 thành ngày ngoại lệ; nhật ký của chúng ghi "Tách khỏi việc lặp". Các lần chưa ai đụng không khớp (13–15/12, 18–22/12) bị bỏ, có `deleted_at`, không ở thùng rác. Có lần mới cho 16/12 và 17/12. Mỗi ngày gốc có nhiều nhất một lần chưa bị xoá |
 | 2 | Đổi quy tắc S lần nữa sang Mỗi ngày | Không có lần nào cho 11/12 và 12/12. Mỗi ngày gốc khác từ 09/12 tới 22/12 có đúng một lần chưa bị xoá |
 
 #### TC-VIEC-41 · Đổi lịch làm việc (bỏ)

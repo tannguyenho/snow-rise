@@ -45,8 +45,8 @@ _Avoid_: break, Pomodoro
 ## Việc
 
 **Việc**:
-Một điều người dùng cần làm, ở đúng một trong bốn trạng thái: **Đã xếp** (có ngày dự định), **Drift** (chưa xong, chưa có ngày dự định), **Hoàn thành**, **Đã xoá** (nằm trong thùng rác). Trong code gọi là `task` (chốt 02/12/2026, #7).
-_Avoid_: task (trong văn bản nghiệp vụ), item (item dùng cho dữ liệu nguồn tích hợp); Kế hoạch, Backlog, Lưu trữ (như tên trạng thái)
+Một điều người dùng cần làm, ở đúng một trong bốn trạng thái: **Đã xếp** (có ngày dự định), **Drift** (chưa xong, chưa có ngày dự định), **Hoàn thành**, **Đã xoá** (nằm trong thùng rác). Trong code gọi là `task` (chốt 02/12/2026, #7). Trên giao diện luôn là "việc" (chốt 11/12/2026, #25).
+_Avoid_: task (trong văn bản nghiệp vụ và trên giao diện), item (item dùng cho dữ liệu nguồn tích hợp); Kế hoạch, Backlog, Lưu trữ (như tên trạng thái)
 
 **Hoàn thành**:
 Trạng thái của việc đã xong. Xong một việc thì ngày dự định của nó thành ngày làm việc lúc bấm xong, kể cả việc của ngày đã qua hay việc trong Drift; bỏ hoàn thành thì việc về lại Đã xếp ở ngày đó (chốt 02/12/2026, #7).
@@ -70,8 +70,8 @@ Nhãn của trường này trên giao diện là "Ưu tiên" (chip, tiêu đề 
 _Avoid_: độ ưu tiên; Urgent / Priority / Normal / Low, Khẩn cấp / Bình thường (tên mức trên giao diện)
 
 **Channel**:
-Một mảng trong đời người dùng mà việc thuộc về, ví dụ "Công ty A", "Dự án cá nhân", "Gia đình". Danh sách phẳng, không có tầng trên; mỗi việc thuộc đúng một channel. App tạo sẵn "Công việc" và "Cá nhân" (chốt 02/12/2026). Xoá một channel thì mọi việc của nó chuyển sang channel người dùng chọn; luôn còn ít nhất một channel (chốt 02/12/2026, #12). Mỗi channel có một màu riêng, chọn từ bảng 12 màu cố định; màu của việc là màu channel của nó. Channel không có loại: bỏ hai loại việc làm / việc đời sống (chốt 04/12/2026, #15, [ADR-0016](../docs/adr/0016-moi-channel-mot-mau-rieng-bo-loai-channel.md), thay quyết định "màu theo loại channel").
-_Avoid_: context, folder, dự án; loại channel, việc làm / việc đời sống (đã bỏ)
+Một mảng trong đời người dùng mà việc thuộc về, ví dụ "Công ty A", "Dự án cá nhân", "Gia đình". Danh sách phẳng, không có tầng trên; mỗi việc thuộc đúng một channel. App tạo sẵn "Công việc" và "Cá nhân" (chốt 02/12/2026). Xoá một channel thì mọi việc của nó chuyển sang channel người dùng chọn; luôn còn ít nhất một channel (chốt 02/12/2026, #12). Mỗi channel có một màu riêng, chọn từ bảng 12 màu cố định; màu của việc là màu channel của nó. Channel không có loại: bỏ hai loại việc làm / việc đời sống (chốt 04/12/2026, #15, [ADR-0016](../docs/adr/0016-moi-channel-mot-mau-rieng-bo-loai-channel.md), thay quyết định "màu theo loại channel"). Trên giao diện giữ chữ "channel", một trong số ít chữ tiếng Anh được giữ (chốt 11/12/2026, #25).
+_Avoid_: context, folder, dự án, mảng, kênh (trên giao diện); loại channel, việc làm / việc đời sống (đã bỏ)
 
 **Mục tiêu**:
 Điều người dùng muốn đạt được, gom các việc phục vụ nó; có thể kéo dài nhiều tuần. Mỗi mục tiêu thuộc đúng một channel; việc của nó có thể thuộc channel khác. Một việc gắn với không hoặc một mục tiêu, và người dùng luôn xem được danh sách việc của một mục tiêu. Thời gian kế hoạch và thực tế của mục tiêu là tổng của các việc gắn với nó, không nhập riêng. Có ba trạng thái: Mới tạo, Đang thực hiện, Hoàn thành; không có trạng thái "Chưa đạt" (chốt 02/12/2026). Mục tiêu không tự hoàn thành: người dùng tự bấm, hoặc agent làm khi người dùng yêu cầu hay đã dặn, kể cả khi mọi việc đã xong hay còn việc chưa xong; bấm lại thì mục tiêu mở lại (chốt 03/12/2026, #14, thay quyết định "tự hoàn thành khi mọi việc đã xong"; agent chốt 05/12/2026, #18).
@@ -94,7 +94,7 @@ Ngày làm việc mà việc đang được xếp vào. Không tự đổi khi n
 _Avoid_: ngày bắt đầu, due date
 
 **Drift**:
-Danh sách chờ duy nhất cho những việc chưa xếp vào ngày nào: việc người dùng không "bắt" hôm nay, việc ghi nhanh, và việc chưa xong bị hoãn liên tục 4 ngày tự trôi vào (cách đếm do #7 chốt). Drift chia thành sáu ngăn. Không có số đếm việc, không có nhãn đếm ngày bị hoãn. Drift không bao giờ tự xoá việc. Trên giao diện gọi là "Lưu trữ"; "Lưu trữ" chỉ là tên hiển thị, không phải một trạng thái riêng (chốt 02/12/2026, #7; chia ngăn chốt 03/12/2026, #13).
+Danh sách chờ duy nhất cho những việc chưa xếp vào ngày nào: việc người dùng không "bắt" hôm nay, việc ghi nhanh, và việc chưa xong bị hoãn liên tục 4 ngày tự trôi vào (cách đếm do #7 chốt). Drift chia thành sáu ngăn. Không có số đếm việc, không có nhãn đếm ngày bị hoãn. Drift không bao giờ tự xoá việc. Trên giao diện gọi là "Lưu trữ"; "Lưu trữ" chỉ là tên hiển thị, không phải một trạng thái riêng (chốt 02/12/2026, #7; chia ngăn chốt 03/12/2026, #13; giữ tên "Lưu trữ" 11/12/2026, #25).
 _Avoid_: backlog, inbox, someday, Archive
 
 **Ngăn**:
@@ -106,8 +106,8 @@ Ngăn mặc định của Drift. Việc vào Drift (ghi nhanh, cho vào Drift, t
 _Avoid_: draft, inbox, chưa phân loại
 
 **Keep / Let go**:
-Hai lựa chọn cho từng việc trong Drift khi agent dọn Drift cùng người dùng (chốt 05/12/2026, #18, thay "ở Weekly Settle"). Keep giữ nguyên việc trong Drift; Let go chuyển việc vào thùng rác (chốt 02/12/2026, #7). Chỉ hỏi việc ở các ngăn ngoài Nháp, đã ở ngăn đó từ trước Thứ Hai của tuần và chưa được Keep trong 4 tuần gần đây; Keep làm việc không bị hỏi lại trong 4 tuần (chốt 03/12/2026, #13).
-_Avoid_: lưu trữ, bỏ qua
+Hai lựa chọn cho từng việc trong Drift khi agent dọn Drift cùng người dùng (chốt 05/12/2026, #18, thay "ở Weekly Settle"). Keep giữ nguyên việc trong Drift; Let go chuyển việc vào thùng rác (chốt 02/12/2026, #7). Chỉ hỏi việc ở các ngăn ngoài Nháp, đã ở ngăn đó từ trước Thứ Hai của tuần và chưa được Keep trong 4 tuần gần đây; Keep làm việc không bị hỏi lại trong 4 tuần (chốt 03/12/2026, #13). Trên giao diện là "Giữ lại" / "Cho qua" (chốt 11/12/2026, #25).
+_Avoid_: lưu trữ, bỏ qua; Keep / Let go, Bỏ đi, Buông (trên giao diện)
 
 **Việc dở**:
 Việc Đã xếp, chưa xong, có ngày dự định trước hôm nay. Không phải trạng thái riêng: hệ thống không tự đổi ngày dự định của nó (chốt 02/12/2026, #7, thay Rollover). Việc dở **hiện ké** trong danh sách hôm nay (chốt 04/12/2026, #15).
@@ -130,11 +130,11 @@ Hệ thống tự chuyển một việc dở vào Nháp của Drift khi hết ng
 _Avoid_: tự lưu trữ, stale, archive
 
 **Series**:
-Quy tắc lặp của một việc lặp lại, sinh ra các instance theo lịch. Bật lặp trên một việc thì việc đó thành lần đầu tiên và thuộc tính của nó thành mẫu cho các lần sau. Series không có điều kiện kết thúc; đã dừng lặp thì không bật lại được, bật lặp trên một lần của series đã dừng là tạo series mới (chốt 02/12/2026, #12).
-_Avoid_: việc gốc, mẫu lặp
+Quy tắc lặp của một việc lặp lại, sinh ra các instance theo lịch. Bật lặp trên một việc thì việc đó thành lần đầu tiên và thuộc tính của nó thành mẫu cho các lần sau. Series không có điều kiện kết thúc; đã dừng lặp thì không bật lại được, bật lặp trên một lần của series đã dừng là tạo series mới (chốt 02/12/2026, #12). Giao diện không gọi tên series mà nói bằng chữ "lặp": "Lặp lại", "Dừng lặp", "việc lặp đã dừng" (chốt 11/12/2026, #25).
+_Avoid_: việc gốc, mẫu lặp; "series" (trên giao diện)
 
 **Instance**:
-Một task cụ thể do series sinh ra cho một ngày làm việc. Ngày mà quy tắc lặp sinh ra nó gọi là **ngày gốc**; ngày gốc không đổi khi instance bị dời. Trên giao diện tiếng Việt gọi là **lần** ("lần kế tiếp", "Mở lần cuối", "Cập nhật mọi lần chưa xong theo task này"); "series" giữ nguyên trên giao diện (chốt 10/11/2026, O-17 brief G03).
+Một task cụ thể do series sinh ra cho một ngày làm việc. Ngày mà quy tắc lặp sinh ra nó gọi là **ngày gốc**; ngày gốc không đổi khi instance bị dời. Trên giao diện tiếng Việt gọi là **lần** ("lần kế tiếp", "Mở lần cuối", "Cập nhật mọi lần chưa xong theo việc này") (chốt 10/11/2026, O-17 brief G03). Giao diện không còn giữ chữ "series" như O-17 (chốt 11/12/2026, #25, xem **Series**).
 Instance được xếp thẳng vào ngày gốc. Instance chưa xong là việc dở cho tới khi lần kế tiếp của series tới ngày gốc; từ đó lần cũ là **lần bỏ lỡ**: nằm lại ở ngày của nó, không hiện trong danh sách hôm nay, không bao giờ vào Drift (chốt 02/12/2026, #7).
 Instance không bao giờ vào Drift, dù bằng đường nào; thay vào đó là **bỏ lần này**, tức xoá instance và biến ngày gốc thành ngày ngoại lệ. Instance đã sửa riêng hay đã dời mà ngày gốc không còn khớp quy tắc mới của series thì **tách khỏi series** thành việc thường, và ngày gốc đó thành ngày ngoại lệ (chốt 03/12/2026, #12).
 _Avoid_: bản sao, occurrence, "instance" (trên giao diện)
@@ -150,8 +150,8 @@ _Avoid_: bia mộ, skip date
 ## Lịch
 
 **Timebox**:
-Khoảng giờ người dùng dành cho một việc trên lịch; được lưu như một thời điểm tuyệt đối và có thể đồng bộ thành sự kiện trên lịch ngoài. Timebox chưa diễn ra luôn nằm trong ngày dự định của việc: kéo timebox sang ngày khác là dời việc. Khi việc đổi ngày dự định hoặc trôi vào Drift, timebox chưa diễn ra bị gỡ (kèm sự kiện đã đồng bộ), timebox đã qua giữ lại làm dấu vết (chốt 02/12/2026, #7; chốt thêm 04/12/2026, #16). Khi nói chung chung, "timebox" là **timebox đã đặt**.
-_Avoid_: block (trong văn bản nghiệp vụ), lịch hẹn
+Khoảng giờ người dùng dành cho một việc trên lịch; được lưu như một thời điểm tuyệt đối và có thể đồng bộ thành sự kiện trên lịch ngoài. Timebox chưa diễn ra luôn nằm trong ngày dự định của việc: kéo timebox sang ngày khác là dời việc. Khi việc đổi ngày dự định hoặc trôi vào Drift, timebox chưa diễn ra bị gỡ (kèm sự kiện đã đồng bộ), timebox đã qua giữ lại làm dấu vết (chốt 02/12/2026, #7; chốt thêm 04/12/2026, #16). Khi nói chung chung, "timebox" là **timebox đã đặt**. Trên giao diện gọi là "khung giờ"; tài liệu và code vẫn dùng "timebox" (chốt 11/12/2026, #25).
+_Avoid_: block (trong văn bản nghiệp vụ), lịch hẹn; "timebox" (trên giao diện)
 
 **Timebox đã đặt**:
 Timebox có giờ do người dùng chọn: kéo thả trên lịch, kéo một khoảng giờ, chip Ngày kèm giờ, bấm ▶, lập lịch cứng, hay agent đặt (chốt 05/12/2026, #18, thay "duyệt đề xuất của agent"). Được lưu, ghi lên lịch Snow Rise trên Google và tính là giờ bận. Trên lịch vẽ nền đặc màu channel (chốt 04/12/2026, #16).
@@ -259,8 +259,8 @@ _Avoid_: Weekly Settle, nhắc nhịp
 ## AI
 
 **Trợ lý AI**:
-Agent chạy trên máy người dùng mà app kết nối tới (bản 1.0 chỉ hỗ trợ Claude Code). Agent đọc và ghi dữ liệu qua MCP local, ghi thẳng không cần duyệt; người dùng xem lại và hoàn tác ở khối Đã thay đổi. Agent không xoá vĩnh viễn, không xoá channel, không đổi Cài đặt hay kết nối, trừ lịch chạy và ghi nhớ của chính nó; MCP local không có tool cho những việc này (chốt 05/12/2026, #18, thay "agent chỉ đề xuất, người dùng duyệt rồi app mới áp dụng"; không có tool: chốt 10/12/2026, #24).
-_Avoid_: Sunny (tên hiển thị, không dùng trong quy tắc), LLM của app, Planning Agent
+Agent chạy trên máy người dùng mà app kết nối tới (bản 1.0 chỉ hỗ trợ Claude Code). Agent đọc và ghi dữ liệu qua MCP local, ghi thẳng không cần duyệt; người dùng xem lại và hoàn tác ở khối Đã thay đổi. Agent không xoá vĩnh viễn, không xoá channel, không đổi Cài đặt hay kết nối, trừ lịch chạy và ghi nhớ của chính nó; MCP local không có tool cho những việc này (chốt 05/12/2026, #18, thay "agent chỉ đề xuất, người dùng duyệt rồi app mới áp dụng"; không có tool: chốt 10/12/2026, #24). Trên giao diện gọi là "agent" (tab Agent), không có tên riêng; agent tự xưng "mình" và gọi người dùng là "bạn", khác giọng không xưng của phần còn lại của giao diện (chốt 11/12/2026, #25).
+_Avoid_: Sunny hay mọi tên riêng (trên giao diện 1.0), tên chứa "Claude", LLM của app, Planning Agent
 
 **MCP local**:
 Bộ công cụ app mở trên chính máy người dùng để agent đọc dữ liệu và thao tác trong app. Chỉ lượt do app chạy được dùng; Claude Code hay Claude Desktop mà người dùng mở bên ngoài app không gọi được (chốt 08/12/2026, #24).

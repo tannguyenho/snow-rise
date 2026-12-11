@@ -263,15 +263,7 @@ Chuẩn theo SRS mục A11Y-01…05 (`docs/product/SRS.md`). Ngưỡng tương p
 
 ## Giọng văn
 
-- Giao diện tiếng Việt, sentence case.
-- Không xưng khi không cần; cần thì "bạn". Câu ngắn, mở đầu bằng động từ: "Kết nối lại lịch Google".
-- Không dấu chấm than, không đùa trong lỗi. Lỗi nói đủ hai ý: việc gì không làm được + làm gì tiếp.
-- Toast nói đúng việc đã xảy ra: "Đã chuyển 3 task vào Lưu trữ", "Đã xoá · Hoàn tác".
-- Help text chỉ thêm khi chức năng không phổ thông, cần giải thích, hoặc khi báo lỗi.
-- Giữ nguyên thuật ngữ đã chốt, không dịch: task, backlog, channel, timebox, rollover, series. Priority trên giao diện: Gấp, Cao, Trung bình, Thấp (token và code: urgent, high, normal, low). Instance gọi là "lần".
-- Không pha tiếng Anh ngoài các thuật ngữ trên ("Hoàn tác", không "Undo").
-- Ngày giờ kiểu Việt: "Thứ Năm 06/11", "09:40", thời lượng "1:30". Không "Nov 6", "9:40 AM".
-- Tên trợ lý không chứa "Claude".
+Tên hiển thị của các khái niệm, giọng của app và của agent, câu chữ thông báo: `UX-WRITING.md` (#25). Mục này không còn giữ luật riêng; luật cũ "giữ nguyên task, backlog, timebox, rollover, series trên giao diện" đã bỏ.
 
 ## Tham chiếu
 

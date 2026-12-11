@@ -28,7 +28,11 @@ File ở gốc repo:
 
 ## Đặt tên màn
 
-Tên màn nói mục đích của màn, tức việc người dùng làm ở đó: "Chọn giờ làm việc", "Kết nối lịch", thay cho "Giờ làm", "Lịch". Áp cho mọi màn của app, ở tài liệu, design và code. Gặp tên màn cũ chưa theo rule thì đề xuất tên mới để người dùng chốt (#76).
+Tên màn nói mục đích của màn, tức việc người dùng làm ở đó: "Chọn giờ làm việc", "Kết nối lịch", thay cho "Giờ làm", "Lịch". Áp cho màn, bước và dialog đi theo luồng (onboarding, kết nối, khôi phục), ở tài liệu, design và code. Gặp tên màn cũ chưa theo rule thì đề xuất tên mới để người dùng chốt (#76). Sáu màn chính (Hôm nay, Bảng, Lịch, Lưu trữ, Tập trung, Cài đặt) là nơi người dùng quay về nhiều lần mỗi ngày: giữ tên nơi, trùng nhãn ở thanh điều hướng (#25).
+
+## Chữ trên giao diện
+
+Mọi chữ người dùng thấy theo `design/.rules/UX-WRITING.md`: giao diện thuần Việt, tên hiển thị của khái niệm có thể khác thuật ngữ chuẩn (Drift hiện là "Lưu trữ", timebox là "khung giờ"). Tài liệu và code vẫn dùng thuật ngữ chuẩn của glossary.
 
 ## Agent skills
 

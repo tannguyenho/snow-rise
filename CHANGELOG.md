@@ -2,6 +2,13 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-11 · UX writing và tên hiển thị tiếng Việt (#25)
+
+- Giao diện thuần Việt; tên hiển thị tách khỏi thuật ngữ chuẩn: việc (không "task"), Lưu trữ (Drift, giữ tên), khung giờ (timebox), "lặp" thay danh từ series, Giữ lại / Cho qua (Keep / Let go); chỉ giữ tiếng Anh "channel" và "agent". Agent không có tên riêng, xưng "mình", gọi "bạn" ([ADR-0037](docs/adr/0037-giao-dien-thuan-viet-ten-hien-thi-tach-thuat-ngu.md)).
+- `design/.rules/UX-WRITING.md` (mới): bảng tên hiển thị, giọng của app (không xưng, không chấm than, không emoji, không đếm việc chưa xong), giọng của agent, ba lời nhắc viết lại, năm khoảnh khắc được dùng ẩn dụ. Mục Giọng văn của `DESIGN-GUIDELINE.md` trỏ sang file này.
+- File ngôn ngữ là YAML chia theo màn trong `apps/locales/`, tên khái niệm ở `chung.yaml` gọi qua `$t(ten.…)`, comment ghi ngữ cảnh, script build ra JSON cho frontend, Rust và harness (ADR app 0013, `apps/docs/file-ngon-ngu.md`).
+- Rule đặt tên màn theo mục đích chỉ áp cho màn đi theo luồng; sáu màn chính giữ tên nơi (CLAUDE.md gốc). Glossary ghi tên hiển thị ở **Việc**, **Channel**, **Drift**, **Keep / Let go**, **Series**, **Instance**, **Timebox**, **Trợ lý AI**; PRD mục 11. Quét `features/`, `tests/` ở ticket viết tài liệu.
+
 ## 2026-12-10 · Viết hợp đồng MCP local (#95)
 
 - `docs/product/mcp-local.md`: 21 tool (9 đọc, 11 ghi, `ask_user`), mỗi tool có mô tả tiếng Anh gửi mô hình, tham số, kết quả, luật, lỗi kèm mã ổn định, ví dụ, nhãn tiếng Việt của dòng đang chạy; dạng lỗi chung (`items_rejected` kèm từng đối tượng); kênh named pipe theo SID, token theo lượt và các trường hợp bị từ chối; 25 điểm suy ra, đã duyệt hết theo đề xuất.

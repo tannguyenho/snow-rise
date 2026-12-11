@@ -217,9 +217,9 @@ Flow chốt ở #17; flow chi tiết, FR và test case: [`features/tap-trung.md`
 
 - Sáu loại (#21): **Nhắc đầu ngày**, **Nhắc cuối ngày**, **Nhắc cuối tuần**, **Việc tới giờ**, **Sự kiện Google**, **Agent** (kết quả lượt). Ba lời nhắc ngày và tuần chỉ là thông báo, bản 1.0 vẫn bỏ nhịp ([ADR-0028](../adr/0028-nhac-dau-ngay-cuoi-ngay-cuoi-tuan-tong-ket-bang-agent.md)). Không nhắc hạn chót.
 - **Báo ở đâu:** cửa sổ app không có focus thì thông báo Windows; đang ở trong app thì toast 6 giây. Thông báo Windows dùng âm của Windows, toast im lặng; Không làm phiền của Windows do Windows xử lý. Bấm ở Trung tâm thông báo không có tác dụng (WIN-06).
-- **Nhắc đầu ngày:** mỗi ngày làm việc, ở giờ lập kế hoạch người dùng chọn (mặc định 07:00, #76); "Bạn đã sẵn sàng? / Bắt đầu ngày mới nào!". Bấm thì mở Hôm nay.
-- **Nhắc cuối ngày:** ngày làm việc, trước giờ kết thúc của giờ làm, chỉ khi hôm đó có bản ghi thời gian, việc xếp hôm nay hay việc xong hôm nay; "Tổng kết ngày thôi! / Xem hôm nay của bạn thế nào?".
-- **Nhắc cuối tuần:** Thứ Sáu, Thứ Bảy hoặc Chủ Nhật, chỉ khi tuần ISO đó có dữ liệu như trên; "Tổng kết tuần vừa rồi của bạn đã sẵn sàng!" kèm khoảng của tuần.
+- **Nhắc đầu ngày:** mỗi ngày làm việc, ở giờ lập kế hoạch người dùng chọn (mặc định 07:00, #76); "Mỗi sáng, một khởi đầu mới / Dành vài phút lên kế hoạch cho hôm nay?" (#25). Bấm thì mở Hôm nay.
+- **Nhắc cuối ngày:** ngày làm việc, trước giờ kết thúc của giờ làm, chỉ khi hôm đó có bản ghi thời gian, việc xếp hôm nay hay việc xong hôm nay; "Khép lại hôm nay / Nhìn lại hôm nay cùng agent?" (#25).
+- **Nhắc cuối tuần:** Thứ Sáu, Thứ Bảy hoặc Chủ Nhật, chỉ khi tuần ISO đó có dữ liệu như trên; "Nhìn lại tuần 07 – 13/12 / Tổng kết tuần rồi cùng lên kế hoạch tuần tới?", khoảng của tuần ở dòng 1 (#25).
 - **Bấm Nhắc cuối ngày hay cuối tuần:** tab Agent mở một cuộc mới và app tự gửi lời nhắn nhờ tổng kết (cuối tuần: tổng kết rồi lên kế hoạch tuần tới). Không có Claude Code thì mở Hôm nay (cuối ngày) hoặc màn Lịch, kiểu xem Tuần, ở tuần vừa rồi (cuối tuần).
 - **Việc tới giờ:** trước giờ bắt đầu của timebox đã đặt, việc chưa xong; không nhắc timebox tạm. Nút **Bắt đầu** chạy timer; bấm thân mở Hôm nay kèm popup việc.
 - **Sự kiện Google:** trước giờ bắt đầu của sự kiện có giờ, đọc từ bản sao nên chạy cả khi offline; không nhắc sự kiện cả ngày, nơi làm việc, đã từ chối, thuộc lịch đang ẩn. Bấm thì mở Hôm nay.
@@ -231,7 +231,7 @@ Flow chốt ở #17; flow chi tiết, FR và test case: [`features/tap-trung.md`
 
 - **Onboarding** ([ADR-0029](../adr/0029-onboarding-nam-man-ho-so-tao-khi-xong.md), #22) chạy ở lần mở app đầu tiên trên máy, trong cửa sổ app không có thanh điều hướng trái và thanh bên phải. Năm màn:
   - **Splash:** logo bông tuyết chạy lặp, chữ "Snow Rise", một tip ngẫu nhiên lấy từ bảng tip trong DB (thêm, sửa tip không cần sửa code, #76). Splash có ở mọi lần khởi động có mở cửa sổ, chỉ kéo dài đúng lúc app tải.
-  - **Giới thiệu:** "Snow Rise xin chào!", một câu dẫn, ba card tính năng (thói quen lập kế hoạch mỗi ngày; tập trung mục tiêu và đánh giá hiệu quả; agent đồng hành), ban đầu cùng màu gray, hover card nào thì card đó chuyển động và đổi màu; nút "Bắt đầu nào"; link "Khôi phục từ bản sao lưu" cho máy mới: chọn file xong thì hồ sơ lấy theo file, bỏ qua các màn còn lại (#23).
+  - **Giới thiệu:** "Snow Rise xin chào", một câu dẫn, ba card tính năng (thói quen lập kế hoạch mỗi ngày; tập trung mục tiêu và đánh giá hiệu quả; agent đồng hành), ban đầu cùng màu gray, hover card nào thì card đó chuyển động và đổi màu; nút "Bắt đầu nào"; link "Khôi phục từ bản sao lưu" cho máy mới: chọn file xong thì hồ sơ lấy theo file, bỏ qua các màn còn lại (#23).
   - **Chọn giờ làm việc:** "Thời gian tập trung cho công việc?", thanh trượt hai đầu 00:00–24:00, bước 15 phút, chọn sẵn 08:00–18:00, lưu thành giờ làm; dưới thanh là card "Thời gian lập kế hoạch mỗi ngày", dropdown giờ 00:00–23:00, chọn sẵn 07:00, lưu thành giờ Nhắc đầu ngày (#76). Ngày làm việc không hỏi, cố định Thứ Hai–Thứ Sáu (#74).
   - **Kết nối lịch:** "Kết nối với lịch của bạn", luồng kết nối Google như #19, không bắt buộc: luôn có "Tiếp tục".
   - **Kết nối agent:** "Kết nối với agent của bạn", app tự dò Claude Code; đạt thì Xong; đang dò hay không đạt thì "Tiếp tục", không đạt có thêm Kiểm tra lại.
@@ -247,7 +247,8 @@ Flow chốt ở #17; flow chi tiết, FR và test case: [`features/tap-trung.md`
   - **Thùng rác** chuyển từ thanh trái vào đây, nội dung giữ nguyên.
   - **Cập nhật** ([ADR-0030](../adr/0030-tu-cap-nhat-tu-github-releases.md)): số phiên bản và nút "Kiểm tra"; lần đầu mở app trong ngày thì app tự kiểm GitHub Releases. Có bản mới thì nút "Cập nhật": tải xong thì app thoát, cài, tự mở lại; dữ liệu giữ nguyên. Không có bản mới thì "Đã là bản mới nhất".
 - **Timezone** theo Windows, không có thông báo khi đổi và không hiện trong Cài đặt. Đổi timezone thì hôm nay không đi lùi, sang ngày lúc 00:00 theo timezone mới ([ADR-0031](../adr/0031-doi-timezone-hom-nay-khong-di-lui.md), #74).
-- Mọi chuỗi chữ trên giao diện nằm trong file ngôn ngữ có `vi` và `en` cùng bộ khoá; code chỉ gọi khoá, một script kiểm tra hai file khớp khoá. Bản 1.0 hiện tiếng Việt; file `en` chưa cần dịch chuẩn (#22).
+- Mọi chuỗi chữ trên giao diện nằm trong file ngôn ngữ có `vi` và `en` cùng bộ khoá; code chỉ gọi khoá, một script kiểm tra hai file khớp khoá. Bản 1.0 hiện tiếng Việt; file `en` chưa cần dịch chuẩn (#22). File ngôn ngữ là YAML chia theo màn, tên khái niệm nằm một chỗ để đổi tên không phải sửa từng câu (#25, `apps/docs/file-ngon-ngu.md`).
+- Câu chữ giao diện thuần Việt, theo `design/.rules/UX-WRITING.md`: tên hiển thị của khái niệm (Drift là "Lưu trữ", timebox là "khung giờ", Keep / Let go là "Giữ lại" / "Cho qua"), giọng không xưng của app, agent xưng "mình" và không có tên riêng ([ADR-0037](../adr/0037-giao-dien-thuan-viet-ten-hien-thi-tach-thuat-ngu.md), #25).
 
 **12. Dữ liệu** ([`features/du-lieu.md`](features/du-lieu.md))
 

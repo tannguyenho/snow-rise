@@ -27,7 +27,7 @@ apps/
 ├── package.json
 ├── vite.config.ts              # Ba trang: main.html, widget.html, quick-add.html
 ├── main.html  widget.html  quick-add.html
-├── locales/                    # vi.json, en.json: chuỗi giao diện, dùng chung cho frontend và Rust
+├── locales/                    # vi/, en/: YAML theo màn, build ra JSON dùng chung cho frontend và Rust (ADR app 0013)
 │
 ├── crates/core/                # LÕI: logic nghiệp vụ Rust thuần, không phụ thuộc Tauri
 │   ├── src/

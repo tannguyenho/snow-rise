@@ -303,7 +303,9 @@ Lượt kết thúc **xong** hay **cần trả lời** thì app báo theo chỗ 
 Chữ của các thông báo này theo giọng agent, xưng "mình"; mọi thông báo khác của app theo giọng app (#25). Chữ vẫn cố định, app viết sẵn trong file ngôn ngữ, không do agent viết (người dùng chốt ở #99).
 
 - Bấm thông báo Windows thì mở cửa sổ app ở Hôm nay, tab Agent mở đúng cuộc (PRD mục 5.4). Bấm toast thì tab Agent ở màn đang xem mở đúng cuộc; màn không có thanh bên (Tập trung, Cài đặt) thì sang Hôm nay (điểm 42).
-- **Lượt theo lịch** theo cùng luật. Lượt theo lịch thất bại (lỗi, hết quota, mất đăng nhập) cũng báo theo luật này, nội dung "Mình gặp lỗi" (điểm 4 của #18).
+- **Lượt theo lịch** theo cùng luật. Lượt theo lịch thất bại (lỗi, hết quota, mất đăng nhập) cũng báo theo luật này (điểm 4 của #18). Thông báo lỗi nói đủ hai ý (người dùng chốt ở #99):
+  - dòng 1: lịch nào chưa chạy được, vd. "Mình chưa chạy được «Kế hoạch sáng»";
+  - dòng 2: loại lỗi, cùng loại với dòng lỗi trong cuộc (mục 3.8), và làm gì tiếp, vd. "Hết quota tới 14:30 · Mở cuộc để thử lại", "Claude Code đã đăng xuất · Mở cuộc để xem cách đăng nhập lại", "Mất mạng · Mở cuộc để thử lại".
 - Lượt người dùng tự gửi mà dừng hay lỗi thì không báo.
 - Loại thông báo này tắt được bằng công tắc Agent ở Cài đặt › Thông báo (FR-TB-36); tắt thì không có cả thông báo Windows lẫn toast. Toast nằm cùng chỗ với toast của các loại thông báo khác ([`thong-bao.md`](thong-bao.md) FR-TB-02).
 - Nhắc đầu ngày, cuối ngày, cuối tuần là lời nhắc của nhóm Thông báo; bản 1.0 vẫn bỏ nhịp (ADR-0028): bấm Nhắc cuối ngày hay cuối tuần thì app mở một cuộc mới và tự gửi lời nhắn tổng kết (FR-TB-14 đến 17).
@@ -533,7 +535,7 @@ Truy về: NT-AG-13
 
 ### Thông báo
 
-**FR-AG-52** Lượt kết thúc xong hay cần trả lời, khi công tắc Agent ở Cài đặt › Thông báo đang bật (FR-TB-36): cửa sổ app không có focus thì bật thông báo Windows "Mình xong rồi · n thay đổi" (n là số dòng của khối; không có khối thì "Mình xong rồi") hay "Mình cần bạn trả lời"; cửa sổ có focus mà tab Agent không mở hay đang mở cuộc khác thì hiện toast 6 giây cùng nội dung; đang xem đúng cuộc thì không báo. Lượt theo lịch thất bại cũng báo theo luật này, nội dung "Mình gặp lỗi", trừ lượt bị ngắt vì thoát app (FR-AG-54). Lượt người dùng gửi mà dừng hay lỗi thì không báo. Chữ của các thông báo này cố định, theo giọng agent (#25; người dùng chốt cách đọc ở #99).
+**FR-AG-52** Lượt kết thúc xong hay cần trả lời, khi công tắc Agent ở Cài đặt › Thông báo đang bật (FR-TB-36): cửa sổ app không có focus thì bật thông báo Windows "Mình xong rồi · n thay đổi" (n là số dòng của khối; không có khối thì "Mình xong rồi") hay "Mình cần bạn trả lời"; cửa sổ có focus mà tab Agent không mở hay đang mở cuộc khác thì hiện toast 6 giây cùng nội dung; đang xem đúng cuộc thì không báo. Lượt theo lịch thất bại cũng báo theo luật này, trừ lượt bị ngắt vì thoát app (FR-AG-54); thông báo nói đủ hai ý: dòng 1 "Mình chưa chạy được «<tên lịch>»", dòng 2 là loại lỗi như dòng lỗi trong cuộc (FR-AG-18) kèm việc làm tiếp, vd. "Hết quota tới 14:30 · Mở cuộc để thử lại". Lượt người dùng gửi mà dừng hay lỗi thì không báo. Chữ của các thông báo này cố định, theo giọng agent (#25; người dùng chốt cách đọc ở #99).
 Truy về: NT-AG-14
 
 **FR-AG-53** Bấm thông báo Windows của agent thì cửa sổ app hiện ở Hôm nay, tab Agent mở đúng cuộc của lượt. Bấm toast thì tab Agent của màn đang xem mở đúng cuộc; màn không có thanh bên (Tập trung, Cài đặt) thì sang Hôm nay. Nhắc đầu ngày, cuối ngày, cuối tuần không thuộc loại thông báo này: chúng theo [`thong-bao.md`](thong-bao.md) FR-TB-08 đến 17.
@@ -570,7 +572,7 @@ Mười điểm suy ra ở cuối comment kết quả #18, viết vào FR như �
 1. **Lịch chạy và ghi nhớ là dữ liệu của hồ sơ** (có trong file xuất); công tắc tắt mọi lịch chạy và model, effort gần nhất là cài đặt của máy (FR-AG-15, 41, 46, 48).
 2. **Xoá cuộc gắn `deleted_at`**, không hiện ở Thùng rác, xoá hẳn sau 30 ngày như FR-VIEC-52 (FR-AG-40).
 3. **Cuộc do lịch chạy tạo** có tiêu đề là tên lịch kèm ngày, ví dụ "Kế hoạch sáng · T2 7/12" (FR-AG-38).
-4. **Lượt theo lịch thất bại cũng báo**, theo luật của mục 3.18, nội dung "Mình gặp lỗi" (FR-AG-52).
+4. **Lượt theo lịch thất bại cũng báo**, theo luật của mục 3.18 (FR-AG-52). Chữ của dòng 2 cho từng loại lỗi ("Claude Code đã đăng xuất", "Mất mạng"…) là đề xuất ở #99; người dùng chỉ chốt thông báo lỗi phải nói đủ hai ý.
 5. **Agent tạo, đổi tên, đổi màu channel được**; chỉ không xoá (FR-AG-26).
 6. **Agent đọc và khôi phục việc trong thùng rác**; khôi phục vào khối Đã thay đổi (FR-AG-26, 31).
 7. **Xoá cuộc đang chạy** thì lượt dừng như Dừng, hàng chờ bị bỏ (FR-AG-40).

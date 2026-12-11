@@ -974,7 +974,7 @@ Ghi chú: theo điểm 41.
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Đồng hồ tới 09:30 | Cuộc "Kế hoạch sáng · T3 8/12" có dòng "Hết quota tới 14:30". Lần chạy gần nhất của L ghi Lỗi. Có toast "Mình gặp lỗi" |
+| 1 | Đồng hồ tới 09:30 | Cuộc "Kế hoạch sáng · T3 8/12" có dòng "Hết quota tới 14:30". Lần chạy gần nhất của L ghi Lỗi. Có toast "Mình chưa chạy được «Kế hoạch sáng»" / "Hết quota tới 14:30 · Mở cuộc để thử lại" |
 
 #### TC-AG-51 · Lịch chạy khi màn hình khoá và khi máy ngủ
 

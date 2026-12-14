@@ -1,6 +1,6 @@
 # Test case nhóm Chế độ tập trung
 
-Cập nhật: 11/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#58); sửa TC-TT-13, 29, 30 theo #74 (#79); sửa câu chữ theo #25 (#99)
+Cập nhật: 14/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#58); sửa TC-TT-13, 29, 30 theo #74 (#79); sửa câu chữ theo #25 (#99); tên hiển thị theo #100 (#103)
 
 Test case cho [`features/tap-trung.md`](../features/tap-trung.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Test case không ghi đồng hồ thì dùng "Đồng hồ: T3 08/12/2026 09:00". Nguồn quyết định: #17, [ADR-0021](../../adr/0021-subtask-co-ke-hoach-va-timer.md), [ADR-0022](../../adr/0022-timer-tu-dung-khi-roi-may-ban-ghi-khong-qua-0h.md).
 

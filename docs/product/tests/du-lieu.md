@@ -1,6 +1,6 @@
 # Test case nhóm Dữ liệu
 
-Cập nhật: 11/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#83); sửa câu chữ theo #25 (#99)
+Cập nhật: 14/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#83); sửa câu chữ theo #25 (#99); tên hiển thị theo #100 (#103)
 
 Test case cho [`features/du-lieu.md`](../features/du-lieu.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Nguồn quyết định: #23, [ADR-0032](../../adr/0032-sao-luu-la-file-xuat-tu-dong-nhap-khong-hoi.md) (bản sao lưu là file xuất do app tự làm), ghi chú 08/12/2026 cuối [ADR-0029](../../adr/0029-onboarding-nam-man-ho-so-tao-khi-xong.md) (khôi phục ở màn Giới thiệu). Google Calendar sau khi nhập kiểm ở TC-GC-35, 36 ([`lich-google.md`](lich-google.md)); sao lưu, DB hỏng và khôi phục xuyên nhóm ở TC-XN-15 ([`xuyen-nhom.md`](xuyen-nhom.md)); cài đặt của hồ sơ và của máy qua xuất, nhập ở TC-SRS-20 ([`chung.md`](chung.md)).
 

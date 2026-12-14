@@ -1,6 +1,6 @@
 # Khuôn test case
 
-Cập nhật: 11/12/2026 · Trạng thái: bản nháp, chờ duyệt (#10), sửa theo #15, #16 (#51), #18 (#62), #20 (#68), #21 (#72), #22 (#76), #74 (#79), #23 (#83); sửa câu chữ theo #25 (#99)
+Cập nhật: 14/12/2026 · Trạng thái: bản nháp, chờ duyệt (#10), sửa theo #15, #16 (#51), #18 (#62), #20 (#68), #21 (#72), #22 (#76), #74 (#79), #23 (#83); sửa câu chữ theo #25 (#99); tên hiển thị theo #100 (#103)
 
 File này quy định cách viết test case cho Snow Rise 1.0. Mọi file trong `tests/` theo khuôn này. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md), mã yêu cầu theo [SRS mục 1.2](../SRS.md#12-quy-ước-mã).
 

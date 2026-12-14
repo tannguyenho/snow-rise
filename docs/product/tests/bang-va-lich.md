@@ -1,6 +1,6 @@
 # Test case nhóm Bảng và Lịch
 
-Cập nhật: 11/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#51), sửa theo #17 (#58), sửa theo #22 (#76), sửa TC-BL-01 đến 04, 53, 54 và bước 1 của TC-BL-29 theo #74 (#79); sửa câu chữ theo #25 (#99)
+Cập nhật: 14/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#51), sửa theo #17 (#58), sửa theo #22 (#76), sửa TC-BL-01 đến 04, 53, 54 và bước 1 của TC-BL-29 theo #74 (#79); sửa câu chữ theo #25 (#99); tên hiển thị theo #100 (#103)
 
 Test case cho [`features/bang-va-lich.md`](../features/bang-va-lich.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Hai mặc định của khuôn hay dùng ở đây:
 
@@ -417,8 +417,8 @@ Ngày đã qua hiện mờ, giữ layout, và nhận việc thả vào để log
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Mở Bảng, xem cột 08/12 | Nút ghi `Bộ lọc`. Chưa xong: A, B, C; đã xong: D. Tổng `02:30 / 00:30`, thanh 1/4 |
-| 2 | Bấm nút, chọn Sức khoẻ | Nút thành dạng `#Cá nhân ×` với tên Sức khoẻ, kèm chấm màu của Sức khoẻ. Cột chỉ còn D. Tổng `00:30 / 00:30`, thanh 1/1 |
-| 3 | Chọn thêm Cá nhân, rồi Học | Nút thành dạng `#Cá nhân +2 ×` với tên Cá nhân (đứng đầu theo thứ tự channel, dù chọn sau Sức khoẻ). Cột: B, C; D. Tổng `01:30 / 00:30`, thanh 1/3. Không có dòng "Đang lọc · Bỏ lọc" |
+| 2 | Bấm nút, chọn Sức khoẻ | Nút thành `#Sức khoẻ ×`, kèm chấm màu của Sức khoẻ. Cột chỉ còn D. Tổng `00:30 / 00:30`, thanh 1/1 |
+| 3 | Chọn thêm Cá nhân, rồi Học | Nút thành `#Cá nhân +2 ×`: Cá nhân đứng đầu theo thứ tự channel, dù chọn sau Sức khoẻ. Cột: B, C; D. Tổng `01:30 / 00:30`, thanh 1/3. Không có dòng "Đang lọc · Bỏ lọc" |
 | 4 | Bấm phần tên trên nút | Danh sách chọn mở, Cá nhân, Học, Sức khoẻ đang được chọn. Đóng danh sách |
 | 5 | Bấm × | Nút về `Bộ lọc`. Cột: A, B, C; D, đúng thứ tự như bước 1 |
 | 6 | Mở màn Lưu trữ, xem hai nút lọc trước khi chọn gì | Hai nút ghi `Channel` và `Ưu tiên`; không nút nào ghi `Bộ lọc` |

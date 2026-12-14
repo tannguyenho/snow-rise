@@ -1,6 +1,6 @@
 # Nhóm Dữ liệu
 
-Cập nhật: 14/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#83); sửa câu chữ theo #25 (#99); tên hiển thị theo #100, điểm 31 chờ duyệt (#103)
+Cập nhật: 14/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#83); sửa câu chữ theo #25 (#99); tên hiển thị theo #100, điểm 31 đã duyệt (#103)
 
 Flow, checklist nghiệm thu và FR của bản sao lưu, xuất, nhập và khôi phục: sao lưu tự động, mục Dữ liệu trong Cài đặt, sao lưu lỗi, màn Khôi phục dữ liệu khi DB hỏng, khôi phục ở màn Giới thiệu của onboarding. Nguồn là comment kết quả grilling ở #23, [ADR-0032](../../adr/0032-sao-luu-la-file-xuat-tu-dong-nhap-khong-hoi.md) (bản sao lưu là file xuất do app tự làm; nhập không hỏi, app tự sao lưu trước) và dòng ghi chú 08/12/2026 cuối [ADR-0029](../../adr/0029-onboarding-nam-man-ho-so-tao-khi-xong.md) (link khôi phục ở màn Giới thiệu, đường tạo hồ sơ thứ hai). Định dạng và nội dung file theo SRS CLD-13; hồ sơ theo CLD-05; schema theo CLD-12; DB hỏng theo SAFE-02; thư mục sao lưu là cài đặt của máy theo [SRS mục 2.4](../SRS.md#24-cài-đặt). Mâu thuẫn với SRS thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md) mục **Bản sao lưu**, **Khôi phục**, **Hoàn tác**, **Hồ sơ**, **Cài đặt của hồ sơ**, **Cài đặt của máy**. Test case: [`tests/du-lieu.md`](../tests/du-lieu.md).
 
@@ -420,6 +420,6 @@ C. **Thông báo "Không sao lưu được dữ liệu" theo luật của FR-TB-
 29. **Thời điểm chạy gần nhất của bước trôi không vào file**: SRS mục 2.2 lưu nó ở Hồ sơ, còn [`drift.md`](drift.md) mục 3.10 coi như chưa có lần chạy trước sau khi nhập (FR-DL-02, 18).
 30. **Ngày giờ trong tên file theo đồng hồ của máy lúc làm; "hôm nay chưa có bản" xét theo ngày app đang giữ (FR-CD-31).** Sau khi đổi sang timezone lùi giờ, bản của hôm nay có thể mang ngày trong tên sớm hơn bản trước; danh sách và luật 7 bản vẫn xét theo tên. Ca này hiếm và chỉ đổi thứ tự một bản (FR-DL-04, 06, 07).
 
-### Tên hiển thị theo #100 (chờ duyệt ở #103)
+### Tên hiển thị theo #100 (đã duyệt 14/12/2026 ở #103)
 
-31. **Mọi file dữ liệu người dùng chọn để nhập, kể cả file xuất, đều gọi là "bản sao lưu" trên giao diện**: "Chọn bản sao lưu…", "Không mở được bản sao lưu này", "Cần bản Snow Rise mới hơn để mở bản sao lưu này". File xuất cùng định dạng với bản sao lưu (glossary **Bản sao lưu**), và #100 chốt không dùng chữ "file" hay "tệp" trên giao diện (FR-DL-15, 25, 27).
+31. **Mọi file dữ liệu người dùng chọn để nhập, kể cả file xuất, đều gọi là "bản sao lưu" trên giao diện**: "Chọn bản sao lưu…", "Không mở được bản sao lưu này", "Cần bản Snow Rise mới hơn để mở bản sao lưu này". File xuất cùng định dạng với bản sao lưu (glossary **Bản sao lưu**), và #100 chốt không dùng chữ "file" hay "tệp" trên giao diện (FR-DL-15, 24, 25, 27).

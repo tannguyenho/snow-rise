@@ -1,6 +1,6 @@
 # Test case nhóm Windows
 
-Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#68), sửa theo #22 (#76)
+Cập nhật: 14/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#68), sửa theo #22 (#76); tên hiển thị theo #100 (#103)
 
 Test case cho [`features/windows.md`](../features/windows.md) và cho WIN-01 đến WIN-12 của [SRS mục 4](../SRS.md#4-yêu-cầu-riêng-cho-windows), theo khuôn [`khuon.md`](khuon.md). Môi trường và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Nguồn quyết định: #20, [ADR-0014](../../adr/0014-mot-popup-them-viec-toi-gian-cho-moi-diem-vao.md), [ADR-0022](../../adr/0022-timer-tu-dung-khi-roi-may-ban-ghi-khong-qua-0h.md).
 

@@ -1,6 +1,6 @@
 # Nhóm Agent
 
-Cập nhật: 14/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#62); thêm FR-AG-54 theo #20, điểm 50–52 đã duyệt (#68); sửa FR-AG-06, 07, 52, 53 theo #21 (#72); sửa FR-AG-01, 10 theo #22 (#76); sửa FR-AG-01, 02, 48, 49 theo #74 (#79); sửa FR-AG-17, 50 theo #23 (#83); sửa FR-AG-04, 16, 27, 45 theo #24; thêm FR-AG-55, 56, sửa FR-AG-06, 26, 28, 29, 31, 32, 35, 45 theo #24 (#95); sửa câu chữ theo #25 (#99); tên hiển thị theo #100 (#103)
+Cập nhật: 14/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#62); thêm FR-AG-54 theo #20, điểm 50–52 đã duyệt (#68); sửa FR-AG-06, 07, 52, 53 theo #21 (#72); sửa FR-AG-01, 10 theo #22 (#76); sửa FR-AG-01, 02, 48, 49 theo #74 (#79); sửa FR-AG-17, 50 theo #23 (#83); sửa FR-AG-04, 16, 27, 45 theo #24; thêm FR-AG-55, 56, sửa FR-AG-06, 26, 28, 29, 31, 32, 35, 45 theo #24 (#95); sửa câu chữ theo #25 (#99); tên hiển thị theo #100, điểm 57 chờ duyệt (#103)
 
 Flow, checklist nghiệm thu và FR của tab Agent: dò Claude Code, cách chạy một lượt, cuộc trò chuyện, hàng chờ, quyền của agent, khối Đã thay đổi, hỏi lại, ghi nhớ, lịch chạy và thông báo kết quả lượt. Nguồn là comment kết quả grilling ở #18, [ADR-0023](../../adr/0023-bo-ba-nhip-o-1-0-agent-la-khung-tro-chuyen.md) (bỏ ba nhịp, agent là khung trò chuyện), [ADR-0024](../../adr/0024-moi-truong-agent-chi-mcp-snow-rise.md) (môi trường chỉ có MCP của Snow Rise), [ADR-0025](../../adr/0025-agent-ghi-thang-hoan-tac-bang-khoi-da-thay-doi.md) (ghi thẳng, hoàn tác bằng khối Đã thay đổi), [ADR-0026](../../adr/0026-lich-chay-va-ghi-nho-cua-agent.md) (lịch chạy và ghi nhớ), cùng phần còn đúng của [ADR-0002](../../adr/0002-nhip-chay-bang-agent-claude-code-cua-nguoi-dung.md) (Claude Code của người dùng, cách gọi `claude -p`, app vẫn dùng đủ khi không có agent). Mô hình dữ liệu và ràng buộc chung nằm ở [`SRS.md`](../SRS.md) (mục 2.2, 2.4, PRIV-02, TEST-03); mâu thuẫn thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md): Trợ lý AI, MCP local, Harness, Cuộc trò chuyện, Lượt, Đã thay đổi, Ghi nhớ, Lịch chạy, Hoàn tác. Test case: [`tests/agent.md`](../tests/agent.md).
 
@@ -50,7 +50,7 @@ Tab Agent nằm ở thanh bên phải của Hôm nay, Bảng, Lịch và Lưu tr
 │ ┌──────────────────────────────┐ │
 │ │ Nhắn cho agent…              │ │  ô chat; / hiện skills (Nên có)
 │ └──────────────────────────────┘ │
-│ (◔) Mặc định ▾  Trung bình ▾ [■]  │  vòng context, model, effort, gửi/Dừng
+│ (◔) Mặc định ▾ ◇ Trung bình ▾ [■]│  vòng context, model, effort, gửi/Dừng
 └──────────────────────────────────┘
 
 Cuộc trống:        [Lập kế hoạch hôm nay]  [Dọn Lưu trữ]
@@ -146,7 +146,7 @@ Harness là hướng dẫn, không phải rào chắn: những gì agent không 
 
 **Model và effort:** hai dropdown cạnh vòng context.
 
-- Model: "Mặc định của Claude Code", rồi các model Claude Code có, giữ nguyên tên. Effort: "Mặc định", rồi các mức model đang chọn hỗ trợ, hiện bằng chữ Việt từ thấp tới cao: Thấp, Trung bình, Cao, Rất cao, Tối đa.
+- Model: "Mặc định của Claude Code", rồi các model Claude Code có, giữ nguyên tên. Effort: "Mặc định", rồi các mức model đang chọn hỗ trợ, hiện bằng chữ Việt từ thấp tới cao: Thấp, Trung bình, Cao, Rất cao, Tối đa (điểm 57).
 - Hai dropdown không có nhãn chữ "Model", "Effort"; dropdown effort có một icon phía trước để phân biệt với dropdown model (#100).
 - Lựa chọn gắn với từng cuộc. Đổi giữa lúc lượt đang chạy thì áp từ lượt sau.
 - Đổi model mà mức effort đang chọn không được model mới hỗ trợ thì effort về "Mặc định" (điểm 17).
@@ -391,7 +391,7 @@ Truy về: NT-AG-15
 **FR-AG-13** Vòng context ở đáy tab tô theo context window của lượt gần nhất trong cuộc chia cho giới hạn context của model chạy lượt đó. Từ 80% vòng đổi màu cảnh báo. Cuộc chưa có lượt thì vòng rỗng, hover hiện "Cuộc này đầy --". Luồng stream-json thiếu trường nào thì chỗ hiện trường đó ghi `--`, lượt vẫn chạy.
 Truy về: NT-AG-04
 
-**FR-AG-14** Hover vòng context hiện "Cuộc này đầy <phần trăm>%" của cuộc, đúng phần tô của vòng, không hiện số token; và hai thanh quota khung 5 giờ, khung 7 ngày, mỗi thanh có phần trăm đã dùng và giờ làm mới, vd. "80% · làm mới 14:30". Quota lấy từ lượt gần nhất trên cả app; chưa có lượt nào thì hai thanh ghi `--`.
+**FR-AG-14** Hover vòng context hiện "Cuộc này đầy <phần trăm>%", bằng phần tô của vòng, không kèm số token, cùng hai thanh quota khung 5 giờ, khung 7 ngày, mỗi thanh có phần trăm đã dùng và giờ làm mới, vd. "80% · làm mới 14:30". Quota lấy từ lượt gần nhất trên cả app; chưa có lượt nào thì hai thanh ghi `--`.
 Truy về: NT-AG-04
 
 **FR-AG-15** Hai dropdown model ("Mặc định của Claude Code" rồi các model Claude Code có, giữ nguyên tên) và effort ("Mặc định" rồi các mức model đang chọn hỗ trợ, hiện là Thấp, Trung bình, Cao, Rất cao, Tối đa) gắn với cuộc đang mở. Hai dropdown không có nhãn chữ; dropdown effort có một icon phía trước. Đổi khi lượt đang chạy thì áp từ lượt sau. Đổi model mà effort đang chọn không được hỗ trợ thì effort về "Mặc định". Lựa chọn gần nhất lưu thành cài đặt của máy; cuộc mới và lịch chạy mới lấy lựa chọn đó.
@@ -644,3 +644,4 @@ Comment kết quả #24 và ADR-0033 đến 0036 chốt hợp đồng tool. Đi�
 
 55. **Khối đề xuất lịch chạy** không vào khối Đã thay đổi, tool đề xuất không kết thúc lượt; bấm [Tạo lịch] thì app kiểm lại luật lúc bấm, khối ghi kết quả và hai nút khoá lại. Đề xuất không ghi gì, còn bấm nút là thao tác của người dùng, nên không có gì để hoàn tác ở khối (FR-AG-45).
 56. **Hoàn tác thay đổi lặp** trả cả các lần bị tách thành việc thường (FR-VIEC-40, 42) và các lần bị ghi đè (FR-VIEC-39) về như trước lượt; ADR-0033 chỉ nói lần sinh ra và lần bị bỏ. Để không mất dữ liệu người dùng đã làm trên một lần (xong, bản ghi thời gian), dòng việc gốc là "Đã đổi sau đó" khi bất kỳ lần nào lượt đó đụng tới bị đổi sau lượt (FR-AG-31, 32).
+57. **Mức effort của Claude Code ánh xạ sang chữ Việt theo thứ tự từ thấp tới cao**: Thấp, Trung bình, Cao, Rất cao, Tối đa (#100 chỉ chốt tên các mức). Claude Code trả mức app chưa biết thì dropdown hiện nguyên tên Claude Code trả về, lượt vẫn chạy như luật thiếu trường ở điểm 12. Chờ duyệt ở #103 (FR-AG-15).

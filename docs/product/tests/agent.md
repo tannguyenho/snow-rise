@@ -1,6 +1,6 @@
 # Test case nhóm Agent
 
-Cập nhật: 11/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#62); thêm TC-AG-54 theo #20 (#68); sửa TC-AG-07, 08, 52 theo #21 (#72); sửa theo #22 (#76); sửa TC-AG-01 đến 04, 48 theo #74 (#79); dùng tên tool thật, sửa TC-AG-07, 26, 28, 35, thêm TC-AG-55 đến 59 theo #24 (#95); sửa câu chữ theo #25 (#99)
+Cập nhật: 14/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#62); thêm TC-AG-54 theo #20 (#68); sửa TC-AG-07, 08, 52 theo #21 (#72); sửa theo #22 (#76); sửa TC-AG-01 đến 04, 48 theo #74 (#79); dùng tên tool thật, sửa TC-AG-07, 26, 28, 35, thêm TC-AG-55 đến 59 theo #24 (#95); sửa câu chữ theo #25 (#99); tên hiển thị theo #100 (#103)
 
 Test case cho [`features/agent.md`](../features/agent.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Nguồn quyết định: #18, [ADR-0023](../../adr/0023-bo-ba-nhip-o-1-0-agent-la-khung-tro-chuyen.md), [ADR-0024](../../adr/0024-moi-truong-agent-chi-mcp-snow-rise.md), [ADR-0025](../../adr/0025-agent-ghi-thang-hoan-tac-bang-khoi-da-thay-doi.md), [ADR-0026](../../adr/0026-lich-chay-va-ghi-nho-cua-agent.md).
 
@@ -272,7 +272,7 @@ Ghi chú: bước 1 theo điểm 15.
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Ở cuộc trống, hover vòng context | Vòng rỗng; "Cuộc này đầy --"; hai thanh quota ghi `--` (chưa có lượt nào trên app) |
-| 2 | Gửi tin, lượt 1 xong. Hover | Vòng tô 42%, màu thường; "Cuộc này đầy 42%", không có số token; thanh 5 giờ "42% · làm mới 14:30"; thanh 7 ngày "31% · làm mới T5 10/12 09:00" |
+| 2 | Gửi tin, lượt 1 xong. Hover | Vòng tô 42%, màu thường; "Cuộc này đầy 42%", không có số token; thanh 5 giờ "42% · làm mới 14:30"; thanh 7 ngày "31% · làm mới T5 10/12" |
 | 3 | Gửi tin, lượt 2 xong | Vòng tô 85%, màu cảnh báo |
 | 4 | Bấm +, hover vòng | Vòng rỗng, "Cuộc này đầy --"; hai thanh quota vẫn hiện số của lượt 2 |
 | 5 | Gửi tin, lượt 3 xong. Hover | "Cuộc này đầy --"; thanh 5 giờ 45%. Lượt không lỗi |
@@ -293,7 +293,7 @@ Ghi chú: 84.000 / 200.000 = 42%; 170.000 / 200.000 = 85% ≥ 80%. Bước 4 the
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Xem hai dropdown, mở dropdown model, rồi effort | Không có nhãn chữ "Model", "Effort"; dropdown effort có icon phía trước. Model: "Mặc định của Claude Code", M1, M2. Effort: "Mặc định" và các mức theo model đang chọn, bằng chữ Việt |
+| 1 | Xem hai dropdown, mở dropdown model, rồi effort | Không có nhãn chữ "Model", "Effort"; dropdown effort có icon phía trước. Model: "Mặc định của Claude Code", M1, M2. Effort (M1 đang chọn sẵn): "Mặc định", "Thấp", "Trung bình", "Cao" |
 | 2 | Ở C1 chọn M1, Cao. Gửi tin; trong lúc lượt chạy, đổi sang M2 | Lượt đang chạy là M1, Cao. Effort về "Mặc định" vì M2 không có Cao |
 | 3 | Lượt xong, gửi tin nữa | Lần gọi dùng M2, không có tham số effort |
 | 4 | Bấm +, xem hai dropdown | M2, "Mặc định" (lựa chọn gần nhất) |

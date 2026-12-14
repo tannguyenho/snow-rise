@@ -1,6 +1,6 @@
 # Test xuyên nhóm
 
-Cập nhật: 11/12/2026 · Trạng thái: bản nháp, chờ duyệt (#10), sửa theo #15, #46, #16 (#51), #17 (#58), #18 (#62), #20 (#68), #21 (#72), #22 (#76), #74 (#79), #23 (#83); sửa theo #24 (#95); sửa câu chữ theo #25 (#99)
+Cập nhật: 14/12/2026 · Trạng thái: bản nháp, chờ duyệt (#10), sửa theo #15, #46, #16 (#51), #17 (#58), #18 (#62), #20 (#68), #21 (#72), #22 (#76), #74 (#79), #23 (#83); sửa theo #24 (#95); sửa câu chữ theo #25 (#99); tên hiển thị theo #100 (#103)
 
 Các kịch bản ở đây đi qua nhiều nhóm tính năng cùng lúc, để bắt lỗi ở chỗ các nhóm nối vào nhau mà test của từng nhóm không thấy. Viết theo [khuôn test case](khuon.md). Quy tắc nền: vòng đời việc (#7), thời gian và tuần (SRS mục 2.3), ràng buộc sẵn sàng cloud (SRS mục 3).
 
@@ -122,7 +122,7 @@ Ghi chú: kiểm rằng app dùng đủ khi không có agent (ADR-0002). Nhắc 
 | 1 | Nhắn agent "Lập kế hoạch hôm nay" | Lượt chạy; agent ghi thẳng, không có thẻ duyệt |
 | 2 | Trong lúc agent đang chạy, thêm và kéo vài việc ở màn Hôm nay | Giao diện vẫn thao tác được, không đứng. Việc agent đổi cập nhật ngay trên danh sách |
 | 3 | Lượt xong, xem khối Đã thay đổi | Mỗi việc agent đổi có đúng một dòng, khớp dữ liệu; nhật ký ghi tác nhân agent |
-| 4 | Hover vòng context ở tab Agent | Hiện context của cuộc và quota khung 5 giờ, 7 ngày kèm giờ reset |
+| 4 | Hover vòng context ở tab Agent | Hiện "Cuộc này đầy <phần trăm>%" và hai thanh quota khung 5 giờ, 7 ngày kèm giờ làm mới |
 | 5 | Cuối ngày nhắn "Dời việc chưa xong hôm nay sang mai", rồi bấm Hoàn tác cả lượt | Việc về như trước lượt đó |
 
 Ghi chú: không đánh giá câu chữ của agent.

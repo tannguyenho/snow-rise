@@ -1,6 +1,6 @@
 # Test case nhóm Chế độ tập trung
 
-Cập nhật: 11/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#58); sửa TC-TT-13, 29, 30 theo #74 (#79); sửa câu chữ theo #25 (#99)
+Cập nhật: 14/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#58); sửa TC-TT-13, 29, 30 theo #74 (#79); sửa câu chữ theo #25 (#99); tên hiển thị theo #100 (#103)
 
 Test case cho [`features/tap-trung.md`](../features/tap-trung.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Test case không ghi đồng hồ thì dùng "Đồng hồ: T3 08/12/2026 09:00". Nguồn quyết định: #17, [ADR-0021](../../adr/0021-subtask-co-ke-hoach-va-timer.md), [ADR-0022](../../adr/0022-timer-tu-dung-khi-roi-may-ban-ghi-khong-qua-0h.md).
 
@@ -27,7 +27,7 @@ Bước nào kiểm một điểm suy ra của `tap-trung.md` mục 7 thì Ghi c
 |---|---|---|
 | 1 | Ở màn Hôm nay, bấm ▶ trên dòng A | Timer của A chạy từ 09:00. Màn Tập trung mở **trong cửa sổ app**: cửa sổ giữ kích thước, taskbar vẫn thấy. Thanh trái thu gọn, không có thanh bên phải, không có nút thoát, header không có nút bên phải |
 | 2 | Xem hàng việc | Theo thứ tự: ô xong, "Viết báo cáo tuần", Thực tế `0:00:00` đang nhảy giây, Kế hoạch 1g, ⏸, Nghỉ. Không có channel, ưu tiên, mục tiêu, hạn chót. Ô thời gian nền xanh lá |
-| 3 | Xem phần dưới | Hai dòng subtask: S1 (Thực tế `--:--`, Kế hoạch 30p), S2 (Thực tế `--:--`, Kế hoạch `--:--`); rồi "+ Thêm subtask"; rồi ghi chú "Gửi trước 17:00" |
+| 3 | Xem phần dưới | Hai dòng subtask: S1 (Thực tế `--:--`, Kế hoạch 30p), S2 (Thực tế `--:--`, Kế hoạch `--:--`); rồi "+ Thêm bước"; rồi ghi chú "Gửi trước 17:00" |
 | 4 | Đồng hồ tới 09:42:10 | Thực tế ở hàng việc là `0:42:10` |
 | 5 | Bấm icon bên trái header | Thanh trái mở rộng |
 | 6 | Esc | Về màn Hôm nay; thanh trái **thu gọn** như cài đặt đã lưu. Dòng A có ⏸ kèm Thực tế, nền xanh lá |
@@ -152,7 +152,7 @@ Ghi chú: bước 3 theo điểm 13.
 | 1 | Ctrl+4 | Màn hiện A. S1, S2 có Kế hoạch `--:--`, Thực tế `--:--`; không có ▶ khi chưa hover |
 | 2 | Bấm Kế hoạch của S1 | Dropdown 5p–8g, kèm "Bỏ" |
 | 3 | Chọn 20p | S1 có Kế hoạch 20p; Kế hoạch của A vẫn 1g |
-| 4 | Bấm "+ Thêm subtask", gõ "S3", Enter, gõ "S4", Enter, Esc | Có S3, S4 ở cuối; sau mỗi Enter có dòng nhập mới |
+| 4 | Bấm "+ Thêm bước", gõ "S3", Enter, gõ "S4", Enter, Esc | Có S3, S4 ở cuối; sau mỗi Enter có dòng nhập mới |
 | 5 | Kéo S4 lên trên S1 | Thứ tự S4, S1, S2, S3 |
 | 6 | Hover S2, bấm ▶ | Timer chạy cho A gắn S2; S2 có ⏸ và ô thời gian nền xanh lá; hàng việc có ▶ |
 | 7 | Xong S1 bằng ô xong | S1 mờ, giữ chỗ giữa S4 và S2 |
@@ -629,7 +629,7 @@ Ghi chú: bước 4 theo điểm 30; bước 5 theo điểm 29.
 
 Ghi chú: bước 7 theo điểm 32.
 
-#### TC-TT-30 · Cài đặt › Tập trung: tự hiện widget, tiếng chuông
+#### TC-TT-30 · Cài đặt › Tập trung: hiện việc đang bấm giờ khi rời Snow Rise, tiếng chuông
 
 | | |
 |---|---|
@@ -642,8 +642,8 @@ Ghi chú: bước 7 theo điểm 32.
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Mở Cài đặt › Tập trung | "Tự hiện widget" và "Tiếng chuông" đều bật |
-| 2 | Tắt "Tự hiện widget". Bấm ▶ trên A, thu nhỏ cửa sổ | Widget không hiện; timer vẫn chạy |
+| 1 | Mở Cài đặt › Tập trung | "Hiện việc đang bấm giờ khi rời Snow Rise" và "Tiếng chuông" đều bật |
+| 2 | Tắt "Hiện việc đang bấm giờ khi rời Snow Rise". Bấm ▶ trên A, thu nhỏ cửa sổ | Widget không hiện; timer vẫn chạy |
 | 3 | Xuất dữ liệu ra file JSON | File không có hai cài đặt này (cài đặt của máy) |
 
 Ghi chú: bước 2 theo điểm 31. "Tiếng chuông": TC-TT-13.

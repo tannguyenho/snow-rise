@@ -1,6 +1,6 @@
 # Khuôn test case
 
-Cập nhật: 11/12/2026 · Trạng thái: bản nháp, chờ duyệt (#10), sửa theo #15, #16 (#51), #18 (#62), #20 (#68), #21 (#72), #22 (#76), #74 (#79), #23 (#83); sửa câu chữ theo #25 (#99)
+Cập nhật: 14/12/2026 · Trạng thái: bản nháp, chờ duyệt (#10), sửa theo #15, #16 (#51), #18 (#62), #20 (#68), #21 (#72), #22 (#76), #74 (#79), #23 (#83); sửa câu chữ theo #25 (#99); tên hiển thị theo #100 (#103)
 
 File này quy định cách viết test case cho Snow Rise 1.0. Mọi file trong `tests/` theo khuôn này. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md), mã yêu cầu theo [SRS mục 1.2](../SRS.md#12-quy-ước-mã).
 
@@ -81,7 +81,7 @@ Test case không ghi gì thì hiểu theo bảng này.
 | Lịch làm việc | Thứ Hai–Thứ Sáu |
 | Tuần tham chiếu | T2 07/12/2026 – CN 13/12/2026 (ISO 2026-W50) |
 | Giao diện | Sáng, thu phóng 100% |
-| Cài đặt › Chung (trừ Giao diện), Tập trung | Theo mặc định của [`cai-dat.md`](../features/cai-dat.md) FR-CD-06, 16: màn mở app là Hôm nay; không ẩn việc đã xong; bấm ▶ thì vào màn Tập trung; thời lượng nghỉ 5 phút; tự hiện widget và tiếng chuông bật |
+| Cài đặt › Chung (trừ Giao diện), Tập trung | Theo mặc định của [`cai-dat.md`](../features/cai-dat.md) FR-CD-06, 16: màn mở app là Hôm nay; không ẩn việc đã xong; bấm ▶ thì vào màn Tập trung; thời lượng nghỉ 5 phút; hiện việc đang bấm giờ khi rời Snow Rise và tiếng chuông bật |
 | Claude Code | Chưa kết nối: lần dò chưa đạt, tab Agent hiện khối hướng dẫn kết nối |
 | Google Calendar | Chưa kết nối |
 | Nhắc | Theo mặc định của Cài đặt › Thông báo ([`thong-bao.md`](../features/thong-bao.md) FR-TB-32 đến 36): mọi loại bật; Nhắc đầu ngày 07:00 và, với giờ làm 09:00–18:00, Nhắc cuối ngày 17:45 ở Thứ Hai–Thứ Sáu; Nhắc cuối tuần Chủ Nhật 20:00; Việc tới giờ và Sự kiện Google trước 15 phút. Cửa sổ app có focus thì lời nhắc là toast trong app |

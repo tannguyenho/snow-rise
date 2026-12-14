@@ -1,6 +1,6 @@
 # Test case nhóm Thông báo
 
-Cập nhật: 11/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#72), sửa theo #22 (#76), sửa TC-TB-08, 09, 10, 12, 18, 31 theo #74 (#79), sửa TC-TB-31 theo #23 (#83); sửa câu chữ theo #25 (#99)
+Cập nhật: 14/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#72), sửa theo #22 (#76), sửa TC-TB-08, 09, 10, 12, 18, 31 theo #74 (#79), sửa TC-TB-31 theo #23 (#83); sửa câu chữ theo #25 (#99); tên hiển thị theo #100 (#103)
 
 Test case cho [`features/thong-bao.md`](../features/thong-bao.md), theo khuôn [`khuon.md`](khuon.md). Môi trường và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Nguồn quyết định: #21, [ADR-0028](../../adr/0028-nhac-dau-ngay-cuoi-ngay-cuoi-tuan-tong-ket-bang-agent.md), WIN-06. Giới hạn thông báo Windows ở Trung tâm thông báo kiểm thêm ở TC-SRS-14 ([`chung.md`](chung.md)).
 
@@ -309,11 +309,11 @@ Ghi chú: máy ngủ cho cùng kết quả, kiểm bằng giả lập ở TC-TB-
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | MAU-TUAN. Agent giả, đã kết nối, lần dò đạt, tab Agent là khung trò chuyện. Đồng hồ: T3 08/12/2026 17:40 |
-| Dữ liệu | Lượt tổng kết của agent giả: lỗi hết quota, reset 19:00 |
+| Dữ liệu | Lượt tổng kết của agent giả: lỗi hết giới hạn dùng, làm mới lúc 19:00 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Đồng hồ tới 17:45. Bấm toast Nhắc cuối ngày | Cuộc mới có lời nhắn tổng kết, rồi dòng lỗi "Hết quota tới 19:00" kèm Thử lại. Tab Agent vẫn là khung trò chuyện, không đổi sang khối hướng dẫn kết nối |
+| 1 | Đồng hồ tới 17:45. Bấm toast Nhắc cuối ngày | Cuộc mới có lời nhắn tổng kết, rồi dòng lỗi "Hết giới hạn dùng tới 19:00" kèm Thử lại. Tab Agent vẫn là khung trò chuyện, không đổi sang khối hướng dẫn kết nối |
 | 2 | Đổi kịch bản agent giả thành chỉ chữ, bấm Thử lại | Lời nhắn tổng kết được gửi lại, lượt chạy |
 
 #### TC-TB-17 · Bấm thông báo Windows Nhắc cuối tuần với Claude Code thật

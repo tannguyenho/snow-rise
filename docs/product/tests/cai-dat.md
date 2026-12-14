@@ -1,6 +1,6 @@
 # Test case nhóm Cài đặt
 
-Cập nhật: 11/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#79); sửa ghi chú TC-CD-11 theo #23 (#83); sửa câu chữ theo #25 (#99)
+Cập nhật: 14/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#79); sửa ghi chú TC-CD-11 theo #23 (#83); sửa câu chữ theo #25 (#99); tên hiển thị theo #100 (#103)
 
 Test case cho [`features/cai-dat.md`](../features/cai-dat.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Nguồn quyết định: #74, [ADR-0030](../../adr/0030-tu-cap-nhat-tu-github-releases.md) (cập nhật trong app), [ADR-0031](../../adr/0031-doi-timezone-hom-nay-khong-di-lui.md) (đổi timezone). Nội dung mục Channel, Thông báo, Windows kiểm ở [`viec.md`](viec.md), [`thong-bao.md`](thong-bao.md), [`windows.md`](windows.md); phần kết nối Google của mục Lịch ở [`lich-google.md`](lich-google.md); tab Agent ở [`agent.md`](agent.md). Đổi timezone còn có TC-XN-11 đến 13, cập nhật và gỡ app có TC-XN-16 ([`xuyen-nhom.md`](xuyen-nhom.md)).
 
@@ -82,9 +82,9 @@ Bước nào kiểm một điểm suy ra của `cai-dat.md` mục 7 thì Ghi ch�
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Mở Cài đặt › Chung, chọn Màn mở app là Lịch | Lưu ngay, không có nút Lưu hay Huỷ |
+| 1 | Mở Cài đặt › Chung, chọn Mở vào màn là Lịch | Lưu ngay, không có nút Lưu hay Huỷ |
 | 2 | Lần lượt mở mười mục | Không mục nào có nút Lưu hay Huỷ |
-| 3 | Thoát hẳn app, mở lại, mở Cài đặt › Chung | Màn mở app là Lịch |
+| 3 | Thoát hẳn app, mở lại, mở Cài đặt › Chung | Mở vào màn là Lịch |
 
 ## 2. Mục Chung
 
@@ -101,7 +101,7 @@ Bước nào kiểm một điểm suy ra của `cai-dat.md` mục 7 thì Ghi ch�
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Mở Cài đặt › Chung | Ba dòng theo thứ tự: Giao diện (Theo hệ thống), Màn mở app (Hôm nay), Ẩn việc đã xong ở Hôm nay (tắt) |
+| 1 | Mở Cài đặt › Chung | Ba dòng theo thứ tự: Giao diện (Theo hệ thống), Mở vào màn (Hôm nay), Ẩn việc đã xong ở Hôm nay (tắt) |
 | 2 | Đổi chế độ ứng dụng của Windows sang Dark | App đổi sang tối ngay, không cần mở lại |
 | 3 | Chọn Giao diện Sáng | App sáng ngay, dù Windows đang Dark |
 | 4 | Chọn Tối. Đổi Windows về Light | App vẫn tối |
@@ -120,7 +120,7 @@ Bước nào kiểm một điểm suy ra của `cai-dat.md` mục 7 thì Ghi ch�
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Mở Cài đặt › Chung, chọn Màn mở app là Bảng. Đóng cửa sổ bằng × | Cửa sổ ẩn xuống khay |
+| 1 | Mở Cài đặt › Chung, chọn Mở vào màn là Bảng. Đóng cửa sổ bằng × | Cửa sổ ẩn xuống khay |
 | 2 | Bấm icon khay | Cửa sổ hiện ở màn Bảng |
 | 3 | Mở màn Lịch. Bấm icon khay | Cửa sổ chỉ lên trước, vẫn ở màn Lịch |
 | 4 | Ở màn Lịch, mở Snow Rise từ menu Start (mở lần hai) | Cửa sổ ở màn Bảng |
@@ -282,7 +282,7 @@ Bước nào kiểm một điểm suy ra của `cai-dat.md` mục 7 thì Ghi ch�
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Mở Cài đặt, xem cột mục | Có mục Tập trung, không có mục Widget |
-| 2 | Mở Cài đặt › Tập trung | Bốn dòng theo thứ tự: Vào màn Tập trung khi bấm ▶ (bật), Thời lượng nghỉ (5 phút), Tự hiện widget (bật), Tiếng chuông (bật) |
+| 2 | Mở Cài đặt › Tập trung | Bốn dòng theo thứ tự: Vào màn Tập trung khi bấm ▶ (bật), Thời lượng nghỉ (5 phút), Hiện việc đang bấm giờ khi rời Snow Rise (bật), Tiếng chuông (bật) |
 | 3 | Mở dropdown Thời lượng nghỉ | Năm giá trị: 5, 10, 15, 20, 30 phút |
 
 #### TC-CD-15 · Tắt "Vào màn Tập trung khi bấm ▶" thì chỉ chạy timer
@@ -411,7 +411,7 @@ Bước nào kiểm một điểm suy ra của `cai-dat.md` mục 7 thì Ghi ch�
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Thủ công |
-| Tiền điều kiện | Bản 1.0.2 đã cài bằng cập nhật trong app từ 1.0.1, có dữ liệu MAU-TUAN. Thư mục của app có installer của 1.0.2, 1.0.1 và 1.0.0. Repo release thử có 1.0.3 (ổn định, ký đúng khoá updater, có một migration). Màn mở app: Bảng. Agent thật đã kết nối |
+| Tiền điều kiện | Bản 1.0.2 đã cài bằng cập nhật trong app từ 1.0.1, có dữ liệu MAU-TUAN. Thư mục của app có installer của 1.0.2, 1.0.1 và 1.0.0. Repo release thử có 1.0.3 (ổn định, ký đúng khoá updater, có một migration). Mở vào màn: Bảng. Agent thật đã kết nối |
 | Ghi chú | Thủ công, chạy trước mỗi lần phát hành với một release 1.0.3 thật trên repo release thử, vì cần installer, SmartScreen và app tự mở lại trên Windows thật (ADR-0030, mục Prototype kỹ thuật của `cai-dat.md`). Bước 2: điểm 17. Bước 4: điểm 27. Bước 6: điểm 29 |
 
 | # | Bước | Kết quả mong đợi |
@@ -420,7 +420,7 @@ Bước nào kiểm một điểm suy ra của `cai-dat.md` mục 7 thì Ghi ch�
 | 2 | Mở Cài đặt › Cập nhật, bấm "Cập nhật". Trong lúc tải, mở Hôm nay, rồi đóng cửa sổ xuống khay | Lượt tải vẫn chạy (mở lại thấy tiến độ tăng); app dùng bình thường |
 | 3 | Chờ tải xong | App thoát hẳn, không hỏi: icon khay mất, widget mất. Installer chạy mà không phải bấm gì |
 | 4 | Chờ cài xong | App tự mở lại: Splash, rồi màn Bảng. Không chạy onboarding. Cài đặt › Cập nhật ghi "Snow Rise 1.0.3" |
-| 5 | Xem việc vừa chạy timer, và cuộc ở tab Agent | Bản ghi kết thúc lúc app thoát (FR-TT-18). Cuộc có dòng lỗi "Lượt bị ngắt vì app đã thoát" kèm Thử lại (FR-AG-54) |
+| 5 | Xem việc vừa chạy timer, và cuộc ở tab Agent | Bản ghi kết thúc lúc app thoát (FR-TT-18). Cuộc có dòng lỗi "Lượt bị ngắt vì Snow Rise đã thoát" kèm Thử lại (FR-AG-54) |
 | 6 | Xem thư mục dữ liệu và thư mục của app | Dữ liệu còn nguyên, migration đã chạy, có bản sao file DB trước migration. Có installer của 1.0.3 và 1.0.2; installer 1.0.1 và 1.0.0 đã bị xoá. Không có nút quay lại bản trước ở mục Cập nhật |
 
 #### TC-CD-22 · Tải hỏng, chữ ký sai, cài hỏng

@@ -1,6 +1,6 @@
 # Nhóm Cài đặt
 
-Cập nhật: 11/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#79); sửa FR-CD-03, 08, 13 theo #23 (#83); sửa câu chữ theo #25 (#99)
+Cập nhật: 14/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#79); sửa FR-CD-03, 08, 13 theo #23 (#83); sửa câu chữ theo #25 (#99); tên hiển thị theo #100 (#103)
 
 Flow, checklist nghiệm thu và FR của màn Cài đặt: lối vào và khung, mười mục (Chung, Lịch, Channel, Thông báo, Agent, Windows, Tập trung, Dữ liệu, Thùng rác, Cập nhật), cập nhật app trong Cài đặt và đổi timezone. Nguồn là comment kết quả grilling ở #74, [ADR-0030](../../adr/0030-tu-cap-nhat-tu-github-releases.md) (tự cập nhật từ GitHub Releases), [ADR-0031](../../adr/0031-doi-timezone-hom-nay-khong-di-lui.md) (đổi timezone: hôm nay không đi lùi), cùng các dòng ghi chú 08/12/2026 ở cuối [ADR-0002](../../adr/0002-nhip-chay-bang-agent-claude-code-cua-nguoi-dung.md) (tab Agent luôn hiện), [ADR-0017](../../adr/0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md) và [ADR-0029](../../adr/0029-onboarding-nam-man-ho-so-tao-khi-xong.md) (một giờ làm cho mọi ngày, ngày làm việc cố định). Cài đặt và loại của nó (của hồ sơ, của máy) theo [SRS mục 2.4](../SRS.md#24-cài-đặt); timezone theo CLD-03; cập nhật theo UPD-03, PRIV-02, TEST-06. Mâu thuẫn với SRS thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md) mục **Ngày làm việc**, **Lịch làm việc**, **Nghỉ**, **Thùng rác**, **Cài đặt của hồ sơ**, **Cài đặt của máy**. Test case: [`tests/cai-dat.md`](../tests/cai-dat.md).
 
@@ -15,7 +15,7 @@ Câu chữ trên giao diện trong file này là nhãn làm việc, đã soát t
 | Thuộc nhóm này | Thuộc nhóm khác |
 |---|---|
 | Lối vào ⚙, đường vào thẳng, khung màn Cài đặt, thứ tự mười mục, tự lưu, cách ra | Thanh điều hướng trái, thanh bên của các màn khác: [`hom-nay.md`](hom-nay.md) FR-HN-01, PRD mục 5.1 |
-| Mục Chung: Giao diện, Màn mở app, Ẩn việc đã xong ở Hôm nay | Cách mở app (Start, mở lần hai, khay, installer): [`windows.md`](windows.md) FR-WIN-02, 03, 09. Nhóm đã xong, thanh tiến độ của màn Hôm nay: [`hom-nay.md`](hom-nay.md) FR-HN-10, 11, 19 |
+| Mục Chung: Giao diện, Mở vào màn (màn mở app), Ẩn việc đã xong ở Hôm nay | Cách mở app (Start, mở lần hai, khay, installer): [`windows.md`](windows.md) FR-WIN-02, 03, 09. Nhóm đã xong, thanh tiến độ của màn Hôm nay: [`hom-nay.md`](hom-nay.md) FR-HN-10, 11, 19 |
 | Mục Lịch: phần giờ làm (thanh trượt), bố cục của mục | Phần kết nối Google của mục Lịch: [`lich-google.md`](lich-google.md) mục 3.1, FR-GC-01 đến 07, 25, 26. Giờ làm dùng ra sao (tô nhạt, timebox tạm): [`bang-va-lich.md`](bang-va-lich.md) FR-BL-02, 28. Thanh trượt ở onboarding: [`onboarding.md`](onboarding.md) FR-OB-11, 12 |
 | Chỗ của mục Channel, Thông báo, Windows trong khung | Nội dung các mục đó: Channel [`viec.md`](viec.md) FR-VIEC-62, 63, 74; Thông báo [`thong-bao.md`](thong-bao.md) FR-TB-32 đến 37; Windows [`windows.md`](windows.md) FR-WIN-25 đến 30, 34 |
 | Mục Agent: khối trạng thái dò, công tắc tắt mọi lịch chạy | Luật dò, tab Agent luôn hiện, khối hướng dẫn kết nối ở tab: [`agent.md`](agent.md) FR-AG-01, 02. Lịch chạy: FR-AG-48, 49. Màn Kết nối agent của onboarding: [`onboarding.md`](onboarding.md) FR-OB-18 đến 22 |
@@ -33,7 +33,7 @@ Màn Cài đặt nằm trong vùng chính. Thanh điều hướng trái vẫn hi
 ```
 ┌───────────┬──────────────┬──────────────────────────────────────────┐
 │ Hôm nay   │ Chung      ◀ │ Giao diện          [ Theo hệ thống ▾ ]   │
-│ Bảng      │ Lịch         │ Màn mở app         [ Hôm nay ▾ ]         │
+│ Bảng      │ Lịch         │ Mở vào màn         [ Hôm nay ▾ ]         │
 │ Lịch      │ Channel      │ Ẩn việc đã xong ở Hôm nay       [ ○ ]    │
 │ Tập trung │ Thông báo    │                                          │
 │ Lưu trữ   │ Agent        │                                          │
@@ -79,7 +79,7 @@ Màn Cài đặt nằm trong vùng chính. Thanh điều hướng trái vẫn hi
 ```
 │ Vào màn Tập trung khi bấm ▶                       [ ● ]  │
 │ Thời lượng nghỉ                            [ 5 phút ▾ ]  │
-│ Tự hiện widget                                    [ ● ]  │
+│ Hiện việc đang bấm giờ khi rời Snow Rise          [ ● ]  │
 │ Tiếng chuông                                      [ ● ]  │
 ```
 
@@ -143,12 +143,12 @@ Nguồn: #74, SRS mục 2.4. Ba dòng theo thứ tự, cả ba là cài đặt c
 | Dòng | Giá trị | Mặc định |
 |---|---|---|
 | Giao diện | Theo hệ thống, Sáng, Tối | Theo hệ thống |
-| Màn mở app | Hôm nay, Bảng, Lịch | Hôm nay |
+| Mở vào màn | Hôm nay, Bảng, Lịch | Hôm nay |
 | Ẩn việc đã xong ở Hôm nay | Công tắc | Tắt |
 
 **Giao diện:** Sáng và Tối áp ngay cho cửa sổ app, widget nổi và cửa sổ Thêm việc nhanh. Theo hệ thống đi theo chế độ màu ứng dụng của Windows, và đổi ngay khi Windows đổi (điểm 11). Onboarding, lúc chưa có cài đặt nào, luôn theo Windows (FR-OB-02).
 
-**Màn mở app** áp khi mở app bằng tay (PRD mục 5.4):
+**Màn mở app** (dòng "Mở vào màn" ở mục Chung; #100) áp khi mở app bằng tay (PRD mục 5.4):
 
 | Cách mở | Màn mở ra |
 |---|---|
@@ -190,7 +190,7 @@ Nguồn: #74. Bốn mục này chỉ được ráp vào khung; nội dung nằm 
 |---|---|
 | Channel | Thêm, đổi tên, đổi màu (bảng 12 màu), kéo sắp thứ tự, xoá kèm chọn channel nhận; channel cuối không xoá được: [`viec.md`](viec.md) FR-VIEC-62, 63, 74 |
 | Thông báo | Sáu dòng, mỗi dòng một công tắc; ba dòng nhắc có ô chọn giờ, Việc tới giờ và Sự kiện Google có ô chọn lúc báo, dòng Agent chỉ có công tắc: [`thong-bao.md`](thong-bao.md) FR-TB-32 đến 37 |
-| Windows | Tự khởi động, phím Thêm việc nhanh, phím bật/dừng timer: [`windows.md`](windows.md) FR-WIN-25 đến 30, 34 |
+| Windows | Tự khởi động, phím Thêm việc nhanh, phím bấm giờ: [`windows.md`](windows.md) FR-WIN-25 đến 30, 34 |
 | Dữ liệu | Thư mục sao lưu, danh sách bản sao lưu, "Xuất…", "Nhập…": [`du-lieu.md`](du-lieu.md) FR-DL-09 đến 14, 20 |
 
 ### 3.6 Mục Agent và tab Agent
@@ -214,7 +214,7 @@ Nguồn: #74. Thay mục Widget. Bốn dòng theo thứ tự, cả bốn là cà
 |---|---|---|---|
 | Vào màn Tập trung khi bấm ▶ | Công tắc | Bật | Tắt thì ▶, F hay Bắt đầu chỉ chạy timer |
 | Thời lượng nghỉ | 5, 10, 15, 20, 30 phút | 5 phút | Nghỉ ở màn Tập trung và widget đếm ngược theo thời lượng này |
-| Tự hiện widget | Công tắc | Bật | Như FR-TT-27, 30 |
+| Hiện việc đang bấm giờ khi rời Snow Rise | Công tắc | Bật | Như FR-TT-27, 30 |
 | Tiếng chuông | Công tắc | Bật | Như FR-TT-13, 26, 30 |
 
 - **Vào màn Tập trung khi bấm ▶ đang tắt:** ▶ hay phím F trên dòng việc, ▶ trên subtask (ở Chi tiết việc), Bắt đầu trong Chi tiết việc chỉ chạy timer cho dòng đó (FR-TT-10). Popup đang mở vẫn mở, người dùng ở lại màn đang xem. Vào màn Tập trung từ thanh trái, Ctrl+4 hay bấm widget vẫn như cũ (FR-TT-02, 29). Sửa FR-TT-01.
@@ -339,7 +339,7 @@ Truy về: NT-CD-01
 
 ### Mục Chung
 
-**FR-CD-06** Mục Chung có ba dòng theo thứ tự: Giao diện (Theo hệ thống, Sáng, Tối; mặc định Theo hệ thống), Màn mở app (Hôm nay, Bảng, Lịch; mặc định Hôm nay), Ẩn việc đã xong ở Hôm nay (công tắc, mặc định tắt). Cả ba là cài đặt của máy (SRS mục 2.4, #74).
+**FR-CD-06** Mục Chung có ba dòng theo thứ tự: Giao diện (Theo hệ thống, Sáng, Tối; mặc định Theo hệ thống), Mở vào màn (màn mở app: Hôm nay, Bảng, Lịch; mặc định Hôm nay), Ẩn việc đã xong ở Hôm nay (công tắc, mặc định tắt). Cả ba là cài đặt của máy (SRS mục 2.4, #74).
 Truy về: NT-CD-02
 
 **FR-CD-07** Giao diện Sáng hay Tối áp ngay cho cửa sổ app, widget nổi và cửa sổ Thêm việc nhanh. Theo hệ thống đi theo chế độ màu ứng dụng của Windows và đổi ngay khi Windows đổi. Onboarding luôn theo Windows (FR-OB-02) (A11Y-02, #74).
@@ -377,7 +377,7 @@ Truy về: NT-CD-05
 
 ### Mục Tập trung
 
-**FR-CD-16** Mục Tập trung có bốn dòng theo thứ tự: Vào màn Tập trung khi bấm ▶ (công tắc, mặc định bật), Thời lượng nghỉ (5, 10, 15, 20, 30 phút; mặc định 5), Tự hiện widget và Tiếng chuông (công tắc, mặc định bật, như FR-TT-30). Cả bốn là cài đặt của máy. Không còn mục Widget (SRS mục 2.4, #74).
+**FR-CD-16** Mục Tập trung có bốn dòng theo thứ tự: Vào màn Tập trung khi bấm ▶ (công tắc, mặc định bật), Thời lượng nghỉ (5, 10, 15, 20, 30 phút; mặc định 5), Hiện việc đang bấm giờ khi rời Snow Rise và Tiếng chuông (công tắc, mặc định bật, như FR-TT-30). Cả bốn là cài đặt của máy. Không còn mục Widget (SRS mục 2.4, #74).
 Truy về: NT-CD-06
 
 **FR-CD-17** Vào màn Tập trung khi bấm ▶ đang tắt thì ▶ hay phím F trên dòng việc, ▶ trên subtask và Bắt đầu trong Chi tiết việc chỉ chạy timer cho dòng đó (FR-TT-10): popup đang mở vẫn mở, người dùng ở lại màn đang xem. Vào màn Tập trung từ thanh trái, Ctrl+4 hay bấm widget không đổi (FR-TT-01, 02) (#74).

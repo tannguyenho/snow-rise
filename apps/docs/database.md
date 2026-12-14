@@ -49,7 +49,7 @@ erDiagram
 | `series_skip_date` | Ngày ngoại lệ | series, ngày gốc; `UNIQUE (series_id, date)` | ✓ |
 | `timebox` | Timebox | việc, bắt đầu, kết thúc, ID sự kiện trên lịch Snow Rise?, cần đẩy lên Google | ✓ |
 | `time_entry` | Bản ghi thời gian | việc, subtask?, bắt đầu, kết thúc, nguồn, ngày làm việc | ✓ |
-| `active_timer` | Timer đang chạy | Tối đa một dòng: việc, subtask?, bắt đầu, mốc "còn chạy"; dòng chạy gần nhất (việc, subtask) cho phím bật/dừng timer | ✓ |
+| `active_timer` | Timer đang chạy | Tối đa một dòng: việc, subtask?, bắt đầu, mốc "còn chạy"; dòng chạy gần nhất (việc, subtask) cho phím bấm giờ | ✓ |
 | `task_activity` | Nhật ký hoạt động | việc, thời điểm, loại, trước và sau (JSON), tác nhân. Chỉ thêm | ✓ |
 | `conversation` | Cuộc trò chuyện | tiêu đề, ID phiên Claude Code, model, effort, lịch chạy?, hàng chờ (JSON), tạm ngưng, context window (JSON) | ✓ |
 | `message` | Tin nhắn | cuộc, vai, nội dung, tool đã gọi, câu hỏi kèm lựa chọn, khối đề xuất lịch chạy, lỗi (JSON). Chỉ thêm: bấm [Tạo lịch] hay [Không] trên khối đề xuất lưu thành một tin vai hệ thống trỏ tới tin của khối (#95) | ✓ |

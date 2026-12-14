@@ -1,6 +1,6 @@
 # Test case nhóm Windows
 
-Cập nhật: 08/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#68), sửa theo #22 (#76)
+Cập nhật: 14/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#68), sửa theo #22 (#76); tên hiển thị theo #100 (#103)
 
 Test case cho [`features/windows.md`](../features/windows.md) và cho WIN-01 đến WIN-12 của [SRS mục 4](../SRS.md#4-yêu-cầu-riêng-cho-windows), theo khuôn [`khuon.md`](khuon.md). Môi trường và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Nguồn quyết định: #20, [ADR-0014](../../adr/0014-mot-popup-them-viec-toi-gian-cho-moi-diem-vao.md), [ADR-0022](../../adr/0022-timer-tu-dung-khi-roi-may-ban-ghi-khong-qua-0h.md).
 
@@ -8,9 +8,9 @@ Bước nào kiểm một điểm suy ra của `windows.md` mục 7 thì Ghi ch�
 
 Phần lớn test ở đây là **Thủ công**: khay, focus giữa các app, phím tắt toàn cục, Task Manager, khởi động lại Windows, nhiều màn hình và lớp cửa sổ trên app toàn màn hình cần Windows thật. Ghi chú của từng test nêu phần cần Windows thật. Test chỉ chạm giao diện trong app (ô phím ở Cài đặt › Windows) hay chỉ cần đo vị trí chuột chính xác là **Giao diện**.
 
-**Mặc định riêng của file này** (khác khuôn mục 6): MAU-TUAN; onboarding đã xong; một màn hình 1920×1080, tỉ lệ 100%, taskbar ở mép dưới cao 48 px, nên vùng làm việc là 1920×1032; app đang chạy, cửa sổ app đang hiện ở màn Hôm nay và có focus; phím Thêm việc nhanh Ctrl+Alt+N, phím bật/dừng timer Ctrl+Alt+Space; tự khởi động bật; không có timer chạy. Test Thủ công dùng đồng hồ thật. Test case ghi khác thì theo test case.
+**Mặc định riêng của file này** (khác khuôn mục 6): MAU-TUAN; onboarding đã xong; một màn hình 1920×1080, tỉ lệ 100%, taskbar ở mép dưới cao 48 px, nên vùng làm việc là 1920×1032; app đang chạy, cửa sổ app đang hiện ở màn Hôm nay và có focus; phím Thêm việc nhanh Ctrl+Alt+N, phím bấm giờ Ctrl+Alt+Space; tự khởi động bật; không có timer chạy. Test Thủ công dùng đồng hồ thật. Test case ghi khác thì theo test case.
 
-**App thử chiếm phím:** một chương trình nhỏ đăng ký một tổ hợp phím toàn cục với Windows và giữ nó tới khi tắt, để giả "phím đang được app khác dùng". Test ghi "App thử chiếm Ctrl+Alt+K" là chạy nó với tổ hợp đó.
+**App thử chiếm phím:** một chương trình nhỏ đăng ký một tổ hợp phím toàn cục với Windows và giữ nó tới khi tắt, để giả "phím đang được phần mềm khác dùng". Test ghi "App thử chiếm Ctrl+Alt+K" là chạy nó với tổ hợp đó.
 
 ---
 
@@ -366,7 +366,7 @@ Phần lớn test ở đây là **Thủ công**: khay, focus giữa các app, ph
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Mở Cài đặt, mục Windows | Ba dòng theo thứ tự: Tự khởi động (công tắc bật), Phím Thêm việc nhanh (ô "Ctrl+Alt+N"), Phím bật/dừng timer (ô "Ctrl+Alt+Space"). Không có nút tắt, xoá hay về mặc định cạnh ô phím nào. Không có dòng đỏ |
+| 1 | Mở Cài đặt, mục Windows | Ba dòng theo thứ tự: Tự khởi động (công tắc bật), Phím Thêm việc nhanh (ô "Ctrl+Alt+N"), Phím bấm giờ (ô "Ctrl+Alt+Space"). Không có nút tắt, xoá hay về mặc định cạnh ô phím nào. Không có dòng đỏ |
 
 #### TC-WIN-20 · Ô phím nhận tổ hợp hợp lệ, bỏ qua tổ hợp không hợp lệ
 
@@ -403,7 +403,7 @@ Phần lớn test ở đây là **Thủ công**: khay, focus giữa các app, ph
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Bấm vào ô Phím Thêm việc nhanh, nhấn Ctrl+Alt+K | Ô về "Ctrl+Alt+N". Dưới ô có dòng đỏ "Ctrl+Alt+K đang được app khác dùng". Không có dialog hay toast |
+| 1 | Bấm vào ô Phím Thêm việc nhanh, nhấn Ctrl+Alt+K | Ô về "Ctrl+Alt+N". Dưới ô có dòng đỏ "Ctrl+Alt+K đang được phần mềm khác dùng". Không có dialog hay toast |
 | 2 | Đóng cửa sổ app bằng ×, bấm Ctrl+Alt+N | Cửa sổ Thêm việc nhanh mở: phím cũ vẫn chạy |
 | 3 | Esc. Mở lại Cài đặt › Windows, bấm vào ô, nhấn Ctrl+Alt+J | Ô thành "Ctrl+Alt+J". Không còn dòng đỏ |
 | 4 | Bấm vào ô, nhấn Ctrl+Alt+K (dòng đỏ hiện). Mở màn Hôm nay, rồi mở lại Cài đặt › Windows | Không còn dòng đỏ; ô "Ctrl+Alt+J" |
@@ -420,8 +420,8 @@ Phần lớn test ở đây là **Thủ công**: khay, focus giữa các app, ph
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Bấm vào ô Phím Thêm việc nhanh, nhấn Ctrl+Alt+Space | Ô về "Ctrl+Alt+N". Dòng đỏ dưới ô "Đang dùng cho bật/dừng timer" |
-| 2 | Bấm vào ô Phím bật/dừng timer, nhấn Ctrl+Alt+N | Ô về "Ctrl+Alt+Space". Dòng đỏ dưới ô "Đang dùng cho Thêm việc nhanh" |
+| 1 | Bấm vào ô Phím Thêm việc nhanh, nhấn Ctrl+Alt+Space | Ô về "Ctrl+Alt+N". Dòng đỏ dưới ô "Đang dùng cho bấm giờ" |
+| 2 | Bấm vào ô Phím bấm giờ, nhấn Ctrl+Alt+N | Ô về "Ctrl+Alt+Space". Dòng đỏ dưới ô "Đang dùng cho Thêm việc nhanh" |
 
 #### TC-WIN-23 · Phím bị chiếm lúc khởi động
 
@@ -439,12 +439,12 @@ Phần lớn test ở đây là **Thủ công**: khay, focus giữa các app, ph
 | 1 | Mở Snow Rise từ menu Start | App mở ở Hôm nay. Không có toast, dialog hay thông báo Windows |
 | 2 | Bấm Ctrl+Alt+N | Không có cửa sổ Thêm việc nhanh |
 | 3 | Chọn `Thêm việc nhanh` ở menu khay | Cửa sổ Thêm việc nhanh mở bình thường |
-| 4 | Esc. Mở Cài đặt › Windows | Dưới ô Phím Thêm việc nhanh có dòng đỏ "Ctrl+Alt+N đang được app khác dùng"; ô vẫn "Ctrl+Alt+N" |
+| 4 | Esc. Mở Cài đặt › Windows | Dưới ô Phím Thêm việc nhanh có dòng đỏ "Ctrl+Alt+N đang được phần mềm khác dùng"; ô vẫn "Ctrl+Alt+N" |
 | 5 | Mở màn Hôm nay. Tắt app thử. Mở lại Cài đặt › Windows | Không còn dòng đỏ |
 | 6 | Bấm Ctrl+Alt+N | Cửa sổ Thêm việc nhanh mở |
 | 7 | Esc. Thoát hẳn. Chạy lại app thử chiếm Ctrl+Alt+N. Mở Snow Rise, mở Cài đặt › Windows (dòng đỏ hiện). Tắt app thử. Thoát hẳn, mở lại Snow Rise, bấm Ctrl+Alt+N | Cửa sổ Thêm việc nhanh mở: lần khởi động sau đã đăng ký lại được |
 
-#### TC-WIN-24 · Phím bật/dừng timer
+#### TC-WIN-24 · Phím bấm giờ
 
 | | |
 |---|---|

@@ -2,6 +2,12 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-14 · Tên hiển thị cho chữ tiếng Anh còn sót (#100)
+
+- Subtask trên giao diện là "bước" ("+ Thêm bước"); timer là "bấm giờ", chỉ dùng như động từ ("Phím bấm giờ"). Luật ba chữ tiếng Anh của ADR-0037 giữ nguyên.
+- Chữ kỹ thuật không có tên mới, gọi tên vật hoặc viết lại câu: công tắc "Hiện việc đang bấm giờ khi rời Snow Rise" (widget), "Chọn bản sao lưu…" (file), "Hết giới hạn dùng tới 14:30" và "làm mới 14:30" (quota, reset), "Cuộc này đầy 42%" (context, bỏ số token), danh sách `/` không tiêu đề (skills), "Mở vào màn", "phần mềm khác", "vì Snow Rise đã thoát" (app). Effort: Thấp, Trung bình, Cao, Rất cao, Tối đa, có icon thay nhãn; tên model giữ nguyên. Channel mẫu "#Cá nhân" thay "#personal".
+- `design/.rules/UX-WRITING.md` thêm hai dòng tên hiển thị và bảng chữ kỹ thuật; glossary **Chế độ tập trung**, **Widget nổi**, **Subtask**; ghi chú ADR-0037. Thêm 11 cụm cũ vào `docs/agents/cum-da-bo.md` và quét `features/`, `tests/`, PRD, SRS ở ticket kế tiếp.
+
 ## 2026-12-11 · Quét câu chữ features/ và tests/ theo UX-WRITING (#99)
 
 - Ba lời nhắc mới ở FR-TB-09, 11, 13 (dòng 1 Nhắc cuối tuần là "Nhìn lại tuần 07 – 13/12"); lời nhắn tổng kết FR-TB-15 xưng "mình"; thông báo kết quả lượt agent (FR-AG-52) là chữ cố định theo giọng agent: "Mình xong rồi · n thay đổi", "Mình cần bạn trả lời"; lượt theo lịch thất bại báo đủ hai ý: "Mình chưa chạy được «Kế hoạch sáng»" / "Hết quota tới 14:30 · Mở cuộc để thử lại".

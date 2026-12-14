@@ -29,3 +29,5 @@ Agent không có tên riêng ở 1.0. Giao diện gọi là "agent". Agent xưng
 - Mục Giọng văn của `DESIGN-GUIDELINE.md` chuyển sang `UX-WRITING.md`. Các câu chữ trong `features/` đang trái luật (chấm than, emoji, "task", "timebox", "series", "Keep / Let go") được sửa ở ticket viết tài liệu của #25.
 
 Chốt 11/12/2026 (nguồn: issue #25, vòng 1 Q2, Q4, Q5; vòng 2 Q7 đến Q13). Thay quyết định O-17 "series giữ nguyên trên giao diện".
+
+Ghi chú 14/12/2026: đặt tên cho các chữ tiếng Anh còn sót trên giao diện (#100). Danh sách chữ tiếng Anh được giữ không đổi. Subtask là "bước", timer là "bấm giờ" (chỉ dùng như động từ). Chữ kỹ thuật (widget, file, quota, context, skills, app) không có tên mới: giao diện gọi tên vật người dùng nghĩ tới hoặc viết lại câu, vd. "Chọn bản sao lưu…", "Hết giới hạn dùng tới 14:30", "Cuộc này đầy 42%", "Lượt bị ngắt vì Snow Rise đã thoát". Tên riêng của sản phẩm khác (tên model, tên skill) giữ nguyên. Chi tiết: [`UX-WRITING.md`](../../design/.rules/UX-WRITING.md).

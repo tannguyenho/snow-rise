@@ -21,13 +21,31 @@ Tài liệu và code dùng thuật ngữ chuẩn của `context/GLOSSARY.md`. Gi
 | Series | không gọi tên, nói bằng chữ "lặp": "Lặp lại", "Dừng lặp", "việc lặp đã dừng" |
 | Instance | lần: "lần kế tiếp", "Bỏ lần này", "mọi lần chưa xong" |
 | Priority | Ưu tiên, bốn mức Gấp, Cao, Trung bình, Thấp |
+| Subtask | bước: "+ Thêm bước", nút "+ Bước" |
+| Timer | bấm giờ, chỉ dùng như động từ: "Phím bấm giờ", "Đang dùng cho bấm giờ". Không danh từ hoá ("cái bấm giờ"); chỗ khác timer chỉ hiện bằng ▶, ⏸ |
 | Thời lượng dự kiến / Thời gian thực tế | Kế hoạch / Thực tế |
 | Tuần bắt đầu | Bắt đầu |
 | Trợ lý AI | agent (tab Agent). Không có tên riêng, không chứa "Claude" |
 | Hoàn tác, Khôi phục, Thùng rác, Đã thay đổi, Ghi nhớ, Lịch chạy | giữ đúng tên glossary |
 | Nhịp, Morning Rise, Snow Path, Weekly Settle, Let it snow, Snow Day | không có ở 1.0. Đặt tên tiếng Việt khi các nhịp quay lại sau 1.0 |
 
-Tiếng Anh trên giao diện chỉ còn tên "Snow Rise", "channel" và "agent". Mọi chữ khác bằng tiếng Việt: "Hoàn tác", không "Undo".
+Tiếng Anh trên giao diện chỉ còn tên "Snow Rise", "channel" và "agent". Mọi chữ khác bằng tiếng Việt: "Hoàn tác", không "Undo". Tên riêng của sản phẩm khác giữ nguyên: Google Calendar, Claude Code, tên model, tên skill người dùng tự đặt.
+
+Chữ kỹ thuật (widget, file, quota, context, skills, app…) không được đặt tên mới, cũng không dùng chữ Việt cứng như "tệp", "ứng dụng". Gọi tên vật người dùng nghĩ tới, hoặc viết lại câu để khỏi phải gọi tên. Chỉ khái niệm gặp hằng ngày mới có dòng trong bảng trên (#100):
+
+| Chữ kỹ thuật | Trên giao diện |
+|---|---|
+| Widget nổi | không gọi tên. Công tắc ở Cài đặt › Tập trung: "Hiện việc đang bấm giờ khi rời Snow Rise" |
+| File dữ liệu (bản sao lưu, file xuất) | bản sao lưu: "Chọn bản sao lưu…", "Không mở được bản sao lưu này", "Cần bản Snow Rise mới hơn để mở bản sao lưu này" |
+| Quota của Claude Code | giới hạn dùng: "Hết giới hạn dùng tới 14:30". Không "lượt dùng", vì Lượt là thuật ngữ khác |
+| Reset của quota | làm mới: "80% · làm mới 14:30" |
+| Context của cuộc | không gọi tên, nói cuộc đầy bao nhiêu: "Cuộc này đầy 42%". Không hiện số token, không gọi "bộ nhớ" (dễ lẫn với Ghi nhớ) |
+| Skills | không gọi tên. Danh sách khi gõ `/` không có tiêu đề, chỉ có tên skill |
+| Effort | không có nhãn, một icon trước dropdown. Các mức: Mặc định, Thấp, Trung bình, Cao, Rất cao, Tối đa. Khối đề xuất lịch chạy ghi giá trị liền nhau: "Opus · Trung bình" |
+| App (chính Snow Rise) | gọi "Snow Rise" hay viết lại câu: "Mở vào màn" [Hôm nay ▾], "Lượt bị ngắt vì Snow Rise đã thoát" |
+| App (phần mềm khác) | phần mềm: "Ctrl+Alt+K đang được phần mềm khác dùng" |
+
+Dữ liệu mẫu trong tài liệu và design cũng bằng tiếng Việt: channel mẫu là "#Cá nhân", "#Công việc", không "#personal".
 
 Tên màn chính (Hôm nay, Bảng, Lịch, Lưu trữ, Tập trung, Cài đặt) là tên nơi, trùng với nhãn ở thanh điều hướng. Màn, bước và dialog đi theo luồng thì đặt tên theo mục đích (CLAUDE.md gốc, mục Đặt tên màn).
 

@@ -27,7 +27,7 @@ Tổng các bản ghi thời gian của một việc, kể cả bản ghi gắn 
 _Avoid_: actual time (trong văn bản nghiệp vụ), thời gian hoàn thành
 
 **Chế độ tập trung**:
-Màn làm một việc duy nhất, nằm ngay trong cửa sổ app (không chuyển sang toàn màn hình): thanh điều hướng trái thu lại, thanh bên ẩn. Bấm ▶ trên một việc là chạy timer và mở màn này; vào từ thanh điều hướng thì chỉ hiện việc, chưa chạy timer. Dừng timer thì tạo một bản ghi thời gian, chạy lại là một bản ghi mới, không có trạng thái tạm dừng. Mỗi lúc chỉ một timer chạy; rời màn Tập trung thì timer vẫn chạy (chốt 04/12/2026, #17, thay "mở toàn màn hình, che cả taskbar").
+Màn làm một việc duy nhất, nằm ngay trong cửa sổ app (không chuyển sang toàn màn hình): thanh điều hướng trái thu lại, thanh bên ẩn. Bấm ▶ trên một việc là chạy timer và mở màn này; vào từ thanh điều hướng thì chỉ hiện việc, chưa chạy timer. Dừng timer thì tạo một bản ghi thời gian, chạy lại là một bản ghi mới, không có trạng thái tạm dừng. Mỗi lúc chỉ một timer chạy; rời màn Tập trung thì timer vẫn chạy (chốt 04/12/2026, #17, thay "mở toàn màn hình, che cả taskbar"). Trên giao diện, chạy timer gọi là "bấm giờ", chỉ dùng như động từ; không có chữ "timer" (chốt 14/12/2026, #100).
 _Avoid_: focus mode (trong văn bản nghiệp vụ), Pomodoro, toàn màn hình
 
 **Tự dừng**:
@@ -35,7 +35,7 @@ Timer dừng mà người dùng không bấm: khi khoá màn hình, máy ngủ h
 _Avoid_: auto-pause, idle
 
 **Widget nổi**:
-Cửa sổ nhỏ luôn nằm trên các cửa sổ khác, tự hiện khi có timer đang chạy mà người dùng rời cửa sổ app, và ẩn khi người dùng quay lại app. Hiện đúng một dòng đang làm (việc hoặc subtask, không cả hai), Thực tế / Kế hoạch của dòng đó, và các nút dừng hay chạy, xong, nghỉ (chốt 05/12/2026, #17).
+Cửa sổ nhỏ luôn nằm trên các cửa sổ khác, tự hiện khi có timer đang chạy mà người dùng rời cửa sổ app, và ẩn khi người dùng quay lại app. Hiện đúng một dòng đang làm (việc hoặc subtask, không cả hai), Thực tế / Kế hoạch của dòng đó, và các nút dừng hay chạy, xong, nghỉ (chốt 05/12/2026, #17). Trên giao diện không gọi tên; công tắc ở Cài đặt › Tập trung là "Hiện việc đang bấm giờ khi rời Snow Rise" (chốt 14/12/2026, #100).
 _Avoid_: FocusBar, thanh tập trung, mini player
 
 **Nghỉ**:
@@ -57,7 +57,7 @@ Nơi giữ việc ở trạng thái Đã xoá trong 30 ngày, sau đó việc b�
 _Avoid_: trash, recycle bin, Lưu trữ
 
 **Subtask**:
-Một bước nhỏ bên trong một việc, có tiêu đề, trạng thái đã xong, Kế hoạch tuỳ chọn và thời gian thực tế; một cấp, không có ngày, channel hay timebox riêng. Kế hoạch của subtask không cộng vào Kế hoạch của việc. Chạy timer cho một subtask là chạy timer của việc, bản ghi gắn thêm subtask đó (chốt 04/12/2026, #17, [ADR-0021](../docs/adr/0021-subtask-co-ke-hoach-va-timer.md), thay "không có thời lượng"). Xong hết subtask không tự xong việc, xong việc không tự xong subtask (chốt 02/12/2026, #12).
+Một bước nhỏ bên trong một việc, có tiêu đề, trạng thái đã xong, Kế hoạch tuỳ chọn và thời gian thực tế; một cấp, không có ngày, channel hay timebox riêng. Kế hoạch của subtask không cộng vào Kế hoạch của việc. Chạy timer cho một subtask là chạy timer của việc, bản ghi gắn thêm subtask đó (chốt 04/12/2026, #17, [ADR-0021](../docs/adr/0021-subtask-co-ke-hoach-va-timer.md), thay "không có thời lượng"). Xong hết subtask không tự xong việc, xong việc không tự xong subtask (chốt 02/12/2026, #12). Trên giao diện gọi là "bước" (chốt 14/12/2026, #100).
 _Avoid_: việc con, checklist
 
 **Hoàn tác**:

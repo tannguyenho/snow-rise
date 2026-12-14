@@ -6,7 +6,7 @@ Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi c
 
 - 11 cụm cũ vào `docs/agents/cum-da-bo.md`; sửa 140 chỗ ở `features/`, `tests/`, PRD, SRS: "+ Thêm bước", "Phím bấm giờ", "Hiện việc đang bấm giờ khi rời Snow Rise", "Chọn bản sao lưu…", "Hết giới hạn dùng tới 14:30", "Cuộc này đầy 42%" và "làm mới 14:30", "Mở vào màn", "phần mềm khác", "vì Snow Rise đã thoát", channel mẫu "#Cá nhân".
 - FR-AG-12 (danh sách `/` không tiêu đề, trống thì "Chưa có dữ liệu"), FR-AG-14 (bỏ số token), FR-AG-15 (effort chữ Việt, icon thay nhãn), FR-AG-45 (khối đề xuất "Opus · Trung bình"); TC-AG-13, 15, 45 theo. Sửa thêm `UX-WRITING.md` mục Thông báo, glossary **Đang lọc · Bỏ lọc**, `apps/docs/database.md`.
-- Điểm suy ra: `du-lieu.md` điểm 31 (file xuất cũng gọi là "bản sao lưu") đã duyệt; `agent.md` điểm 57 (ánh xạ mức effort, mức lạ hiện nguyên tên) chờ duyệt ở #103.
+- Điểm suy ra: `du-lieu.md` điểm 31 (file xuất cũng gọi là "bản sao lưu") đã duyệt; `agent.md` điểm 57 (ánh xạ mức effort, mức lạ hiện nguyên tên) đã duyệt ở #103.
 
 ## 2026-12-14 · Tên hiển thị cho chữ tiếng Anh còn sót (#100)
 

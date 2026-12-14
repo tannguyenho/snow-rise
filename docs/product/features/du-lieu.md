@@ -1,6 +1,6 @@
 # Nhóm Dữ liệu
 
-Cập nhật: 11/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#83); sửa câu chữ theo #25 (#99)
+Cập nhật: 14/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#83); sửa câu chữ theo #25 (#99); tên hiển thị theo #100, điểm 31 chờ duyệt (#103)
 
 Flow, checklist nghiệm thu và FR của bản sao lưu, xuất, nhập và khôi phục: sao lưu tự động, mục Dữ liệu trong Cài đặt, sao lưu lỗi, màn Khôi phục dữ liệu khi DB hỏng, khôi phục ở màn Giới thiệu của onboarding. Nguồn là comment kết quả grilling ở #23, [ADR-0032](../../adr/0032-sao-luu-la-file-xuat-tu-dong-nhap-khong-hoi.md) (bản sao lưu là file xuất do app tự làm; nhập không hỏi, app tự sao lưu trước) và dòng ghi chú 08/12/2026 cuối [ADR-0029](../../adr/0029-onboarding-nam-man-ho-so-tao-khi-xong.md) (link khôi phục ở màn Giới thiệu, đường tạo hồ sơ thứ hai). Định dạng và nội dung file theo SRS CLD-13; hồ sơ theo CLD-05; schema theo CLD-12; DB hỏng theo SAFE-02; thư mục sao lưu là cài đặt của máy theo [SRS mục 2.4](../SRS.md#24-cài-đặt). Mâu thuẫn với SRS thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md) mục **Bản sao lưu**, **Khôi phục**, **Hoàn tác**, **Hồ sơ**, **Cài đặt của hồ sơ**, **Cài đặt của máy**. Test case: [`tests/du-lieu.md`](../tests/du-lieu.md).
 
@@ -54,12 +54,12 @@ Câu chữ trên giao diện trong file này là nhãn làm việc, đã soát t
 │                     [ Khôi phục ]                         │  nút brand
 │                     Chọn bản khác…                        │  link
 │                                                           │
-│           Không mở được file này                          │  dòng đỏ, khi lỗi
+│           Không mở được bản sao lưu này                   │  dòng đỏ, khi lỗi
 │                     Bắt đầu mới                           │  link, chỉ sau lần lỗi
 └───────────────────────────────────────────────────────────┘
 
 Không có bản nào:                  Không mở được dữ liệu
-                                      [ Chọn file… ]
+                                      [ Chọn bản sao lưu… ]
                                        Bắt đầu mới
 ```
 
@@ -68,7 +68,7 @@ Không có bản nào:                  Không mở được dữ liệu
 ```
 │                    [ Bắt đầu nào ]                        │
 │              Khôi phục từ bản sao lưu                     │  link
-│           Không mở được file này                          │  dòng đỏ, khi lỗi
+│           Không mở được bản sao lưu này                   │  dòng đỏ, khi lỗi
 │                       ● ○ ○ ○                             │
 ```
 
@@ -165,8 +165,8 @@ Nguồn: #23, ADR-0032, CLD-12, CLD-13.
 **Kiểm file trước khi đụng tới dữ liệu:**
 
 1. App đọc trọn file và kiểm: đúng là file Snow Rise, đọc được trọn vẹn, phiên bản schema.
-2. Không phải file Snow Rise, hay file hỏng: báo "Không mở được file này".
-3. Schema mới hơn app: báo "Cần bản Snow Rise mới hơn để mở file này" (CLD-12).
+2. Không phải file Snow Rise, hay file hỏng: báo "Không mở được bản sao lưu này".
+3. Schema mới hơn app: báo "Cần bản Snow Rise mới hơn để mở bản sao lưu này" (CLD-12).
 4. Schema cũ hơn: app tự nâng lên schema hiện tại rồi nhập; người dùng không thấy gì khác.
 5. Lỗi ở bước 2, 3 thì dữ liệu giữ nguyên, không tạo bản sao lưu, timer và lượt agent không dừng.
 6. Lỗi hiện ở đâu:
@@ -213,9 +213,9 @@ Nguồn: #23, SAFE-02, ADR-0032.
 1. Mỗi lần app khởi động đều kiểm DB (SAFE-02). DB hỏng thì app không ghi đè: file DB hỏng được đổi tên (kèm ngày giờ) và giữ lại cạnh chỗ cũ, không xoá, trong mọi trường hợp, kể cả khi người dùng khôi phục hay bấm "Bắt đầu mới".
 2. Sau Splash là màn **Khôi phục dữ liệu** thay cho màn mở app. Cửa sổ không có thanh điều hướng trái, không có thanh bên phải, như onboarding.
 3. **Có bản sao lưu** trong thư mục sao lưu (cài đặt của máy, không nằm trong DB): một dòng tiêu đề "Không mở được dữ liệu", không có đoạn giải thích; ngày giờ của bản mới nhất (theo tên, mục 3.4); nút "Khôi phục"; link "Chọn bản khác…" mở hộp chọn file ở thư mục sao lưu.
-4. **Không có bản nào** (thư mục trống hay không còn): chỉ dòng tiêu đề, nút "Chọn file…" (hộp chọn file mở ở thư mục sao lưu, không còn thì ở Documents) và link "Bắt đầu mới".
+4. **Không có bản nào** (thư mục trống hay không còn): chỉ dòng tiêu đề, nút "Chọn bản sao lưu…" (hộp chọn file mở ở thư mục sao lưu, không còn thì ở Documents) và link "Bắt đầu mới".
 5. Bấm "Khôi phục", hay chọn một file: app kiểm file như mục 3.6. Trong lúc khôi phục, nút đổi thành "Đang khôi phục…" và disable, link ẩn. Không có bản sao lưu trước khi nhập, vì không có dữ liệu đọc được; file DB hỏng đã giữ lại ở bước 1 (điểm 24).
-6. **Lỗi:** dòng đỏ trên màn, dưới nút ("Không mở được file này" hay "Cần bản Snow Rise mới hơn để mở file này"), không có nút. Từ lần lỗi đầu, link "Bắt đầu mới" hiện thêm dưới dòng đỏ, để người dùng không bị kẹt khi mọi bản đều hỏng. Người dùng chốt ở #83.
+6. **Lỗi:** dòng đỏ trên màn, dưới nút ("Không mở được bản sao lưu này" hay "Cần bản Snow Rise mới hơn để mở bản sao lưu này"), không có nút. Từ lần lỗi đầu, link "Bắt đầu mới" hiện thêm dưới dòng đỏ, để người dùng không bị kẹt khi mọi bản đều hỏng. Người dùng chốt ở #83.
 7. **Khôi phục xong:** vào màn mở app (FR-CD-08). Dữ liệu và hồ sơ theo file; sau khi nhập như mục 3.6.
 8. **"Bắt đầu mới":** chạy onboarding như máy mới, từ màn Giới thiệu (không có Splash lần nữa); hồ sơ mới được tạo khi xong (FR-OB-23). Cài đặt của máy giữ, kể cả kết nối Google và thư mục sao lưu (điểm 5).
 9. **Lúc màn đang hiện:** không có hồ sơ, nên không nhắc, không chạy lịch chạy, không sao lưu. Đóng cửa sổ thì ẩn xuống khay như FR-WIN-04; mở lại thì vẫn ở màn này. Windows tự chạy app thì chỉ có icon khay; mở cửa sổ thì vào màn này, không có Splash. Phím tắt toàn cục và mục khay `Thêm việc nhanh` mở cửa sổ app ở màn này, như FR-WIN-24 khi chưa xong onboarding (điểm 25).
@@ -306,7 +306,7 @@ Truy về: NT-DL-03
 **FR-DL-14** Ở Cài đặt › Dữ liệu, "Khôi phục" trên một dòng nhập bản sao lưu của dòng đó; "Nhập…" mở hộp mở file của Windows ở Documents, chỉ hiện file `.json`, và nhập file được chọn như Khôi phục. Không có dialog xác nhận: chọn xong là nhập. Huỷ hộp thì không có gì (ADR-0032, #23).
 Truy về: NT-DL-04
 
-**FR-DL-15** Trước khi đụng tới dữ liệu, app đọc trọn file và kiểm: là file Snow Rise, đọc được trọn vẹn, phiên bản schema. Không phải file Snow Rise hay file hỏng thì báo "Không mở được file này". Schema mới hơn app thì báo "Cần bản Snow Rise mới hơn để mở file này" (CLD-12). Schema cũ hơn thì app tự nâng rồi nhập. Lỗi thì dữ liệu giữ nguyên, không tạo bản sao lưu, timer và lượt agent đang chạy không dừng (CLD-12, ADR-0032, #23).
+**FR-DL-15** Trước khi đụng tới dữ liệu, app đọc trọn file và kiểm: là file Snow Rise, đọc được trọn vẹn, phiên bản schema. Không phải file Snow Rise hay file hỏng thì báo "Không mở được bản sao lưu này". Schema mới hơn app thì báo "Cần bản Snow Rise mới hơn để mở bản sao lưu này" (CLD-12). Schema cũ hơn thì app tự nâng rồi nhập. Lỗi thì dữ liệu giữ nguyên, không tạo bản sao lưu, timer và lượt agent đang chạy không dừng (CLD-12, ADR-0032, #23).
 Truy về: NT-DL-05
 
 **FR-DL-16** Lỗi của FR-DL-15 ở Cài đặt hiện bằng toast lỗi, không có dialog; toast của lỗi schema mới hơn có nút "Cập nhật" mở Cài đặt › Cập nhật (FR-CD-20). Ở màn Khôi phục dữ liệu và màn Giới thiệu, lỗi là dòng đỏ trên màn, không có nút, kể cả lỗi schema mới hơn (#23; không có nút: người dùng chốt ở #83).
@@ -337,7 +337,7 @@ Truy về: NT-DL-07
 **FR-DL-23** Thư mục sao lưu có bản thì màn có một dòng tiêu đề "Không mở được dữ liệu", không có đoạn giải thích; ngày giờ của bản mới nhất (theo FR-DL-12); nút "Khôi phục"; link "Chọn bản khác…" mở hộp chọn file của Windows ở thư mục sao lưu (#23).
 Truy về: NT-DL-07
 
-**FR-DL-24** Thư mục sao lưu không có bản nào hay không còn thì màn chỉ có dòng tiêu đề, nút "Chọn file…" (hộp chọn file mở ở thư mục sao lưu, không còn thì ở Documents) và link "Bắt đầu mới" (#23).
+**FR-DL-24** Thư mục sao lưu không có bản nào hay không còn thì màn chỉ có dòng tiêu đề, nút "Chọn bản sao lưu…" (hộp chọn file mở ở thư mục sao lưu, không còn thì ở Documents) và link "Bắt đầu mới" (#23).
 Truy về: NT-DL-07
 
 **FR-DL-25** Bấm "Khôi phục" hay chọn một file thì app kiểm file theo FR-DL-15; trong lúc khôi phục nút thành "Đang khôi phục…" và disable, link ẩn. Lỗi thì dòng đỏ dưới nút theo FR-DL-16, và từ lần lỗi đầu có thêm link "Bắt đầu mới" dưới dòng đỏ (người dùng chốt ở #83). File hợp lệ thì app thay dữ liệu theo FR-DL-17 bước 4 và 5, không có bản sao lưu trước khi nhập, rồi áp FR-DL-18; vào màn mở app. "Bắt đầu mới" chạy onboarding từ màn Giới thiệu như máy mới, hồ sơ mới tạo khi xong (FR-OB-23); cài đặt của máy giữ nguyên, kể cả kết nối Google và thư mục sao lưu (#23).
@@ -419,3 +419,7 @@ C. **Thông báo "Không sao lưu được dữ liệu" theo luật của FR-TB-
 28. **Lần dọn ngay sau bản trước khi nhập không xoá file đang được nhập**: khôi phục bản cũ nhất thì luật 7 bản sẽ xoá chính bản vừa khôi phục, và người dùng không quay lại được nó nữa. Thư mục có 8 bản tới lần sao lưu sau (FR-DL-07).
 29. **Thời điểm chạy gần nhất của bước trôi không vào file**: SRS mục 2.2 lưu nó ở Hồ sơ, còn [`drift.md`](drift.md) mục 3.10 coi như chưa có lần chạy trước sau khi nhập (FR-DL-02, 18).
 30. **Ngày giờ trong tên file theo đồng hồ của máy lúc làm; "hôm nay chưa có bản" xét theo ngày app đang giữ (FR-CD-31).** Sau khi đổi sang timezone lùi giờ, bản của hôm nay có thể mang ngày trong tên sớm hơn bản trước; danh sách và luật 7 bản vẫn xét theo tên. Ca này hiếm và chỉ đổi thứ tự một bản (FR-DL-04, 06, 07).
+
+### Tên hiển thị theo #100 (chờ duyệt ở #103)
+
+31. **Mọi file dữ liệu người dùng chọn để nhập, kể cả file xuất, đều gọi là "bản sao lưu" trên giao diện**: "Chọn bản sao lưu…", "Không mở được bản sao lưu này", "Cần bản Snow Rise mới hơn để mở bản sao lưu này". File xuất cùng định dạng với bản sao lưu (glossary **Bản sao lưu**), và #100 chốt không dùng chữ "file" hay "tệp" trên giao diện (FR-DL-15, 25, 27).

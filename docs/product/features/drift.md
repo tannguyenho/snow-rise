@@ -1,6 +1,6 @@
 # Nhóm Drift
 
-Cập nhật: 11/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#35), sửa theo #15, #46, sửa theo #16 (#51), sửa theo #18 (#62), sửa FR-DRIFT-09 theo #74 (#79); sửa theo #24 (#95); sửa câu chữ theo #25 (#99)
+Cập nhật: 14/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#35), sửa theo #15, #46, sửa theo #16 (#51), sửa theo #18 (#62), sửa FR-DRIFT-09 theo #74 (#79); sửa theo #24 (#95); sửa câu chữ theo #25 (#99); tên hiển thị theo #100 (#103)
 
 Flow, checklist nghiệm thu và FR của nhóm Drift. Nguồn là kết quả grilling ở #13 và vòng đời việc ở #7; chỗ hiện việc tới hạn sửa theo #15 ([ADR-0015](../../adr/0015-viec-do-va-viec-toi-han-hien-ke-trong-danh-sach-hom-nay.md)). Giờ trôi, ngày đã qua và bộ lọc sửa theo #16 ([`bang-va-lich.md`](bang-va-lich.md), [ADR-0017](../../adr/0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md), [ADR-0019](../../adr/0019-ngay-da-qua-nhan-tha-de-log-viec-thanh-hoan-thanh.md)). Mô hình dữ liệu và ràng buộc chung nằm ở [`SRS.md`](../SRS.md); mâu thuẫn thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md): Drift, Ngăn, Nháp, Keep / Let go, Trôi vào Drift, Số ngày bị hoãn. Test case: [`tests/drift.md`](../tests/drift.md).
 
@@ -46,7 +46,7 @@ Drift là danh sách chờ duy nhất, chia thành sáu ngăn, xếp từ trên 
 
 ```
 Lưu trữ              [Channel] [Ưu tiên]               [+ Thêm việc]
-                     (nút Channel, nút Ưu tiên; khi lọc: [#personal +2 ×] [Gấp +1 ×])
+                     (nút Channel, nút Ưu tiên; khi lọc: [#Cá nhân +2 ×] [Gấp +1 ×])
 ▾ Nháp                                                         [+]
     ○ Gọi thợ sửa máy lạnh                     Cá nhân
     ○ Đọc tài liệu Tauri                       Công việc · 1g
@@ -148,8 +148,8 @@ Rời Drift thì việc mất ngăn, thời điểm vào ngăn và thời điể
 
   ```
   Chưa lọc:         [Channel]         [Ưu tiên]
-  Một giá trị:      [#personal ×]     [Gấp ×]
-  Nhiều giá trị:    [#personal +2 ×]  [Gấp +1 ×]
+  Một giá trị:      [#Cá nhân ×]      [Gấp ×]
+  Nhiều giá trị:    [#Cá nhân +2 ×]   [Gấp +1 ×]
   ```
 
   - Chưa lọc thì hai nút ghi tên bộ lọc, `Channel` và `Ưu tiên`, để phân biệt được hai nút. Chọn một giá trị thì nút ghi giá trị đó kèm ×; channel có chấm màu như dropdown channel (FR-VIEC-74). Chọn nhiều thì ghi giá trị đứng đầu kèm `+n ×`: channel theo thứ tự channel, mức theo thứ tự Gấp, Cao, Trung bình, Thấp.
@@ -323,7 +323,7 @@ Truy về: NT-DRIFT-05
 **FR-DRIFT-18** Bộ lọc Channel và Ưu tiên chọn được nhiều giá trị. Việc hiện khi khớp cả hai bộ; bộ chưa chọn gì thì không lọc. Bộ lọc áp cho cả sáu ngăn và dùng chung giữa màn và tab Lưu trữ.
 Truy về: NT-DRIFT-04
 
-**FR-DRIFT-19** Mỗi bộ lọc (Channel, Ưu tiên) là một nút theo FR-BL-14: chưa lọc thì nút ghi tên bộ lọc (`Channel`, `Ưu tiên`); chọn một giá trị thì ghi `#personal ×` (channel kèm chấm màu) hay `Gấp ×`; chọn nhiều thì `#personal +2 ×` hay `Gấp +1 ×`, tên là giá trị đứng đầu theo thứ tự channel hay thứ tự mức. Bấm phần tên thì mở lại danh sách chọn; bấm × thì bỏ lọc của bộ đó, bộ kia giữ nguyên. Không có dòng "Đang lọc · Bỏ lọc". Không việc nào khớp thì hiện câu trạng thái kèm một nút bỏ cả hai bộ lọc. Ngăn không có việc khớp vẫn hiện tiêu đề (#16; thay dòng "Đang lọc · Bỏ lọc" của #13).
+**FR-DRIFT-19** Mỗi bộ lọc (Channel, Ưu tiên) là một nút theo FR-BL-14: chưa lọc thì nút ghi tên bộ lọc (`Channel`, `Ưu tiên`); chọn một giá trị thì ghi `#Cá nhân ×` (channel kèm chấm màu) hay `Gấp ×`; chọn nhiều thì `#Cá nhân +2 ×` hay `Gấp +1 ×`, tên là giá trị đứng đầu theo thứ tự channel hay thứ tự mức. Bấm phần tên thì mở lại danh sách chọn; bấm × thì bỏ lọc của bộ đó, bộ kia giữ nguyên. Không có dòng "Đang lọc · Bỏ lọc". Không việc nào khớp thì hiện câu trạng thái kèm một nút bỏ cả hai bộ lọc. Ngăn không có việc khớp vẫn hiện tiêu đề (#16; thay dòng "Đang lọc · Bỏ lọc" của #13).
 Truy về: NT-DRIFT-04
 
 **FR-DRIFT-20** Bộ lọc giữ khi ẩn cửa sổ xuống khay, mất khi thoát hẳn app. Việc mới thêm khi đang lọc mà không khớp bộ lọc vẫn hiện cho tới khi đổi bộ lọc hoặc rời màn.

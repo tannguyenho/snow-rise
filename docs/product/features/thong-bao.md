@@ -1,6 +1,6 @@
 # Nhóm Thông báo
 
-Cập nhật: 11/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#72), sửa theo #22 (#76), sửa FR-TB-08, 14, 17 theo #74 (#79), sửa FR-TB-01 theo #23 (#83); sửa câu chữ theo #25 (#99)
+Cập nhật: 14/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#72), sửa theo #22 (#76), sửa FR-TB-08, 14, 17 theo #74 (#79), sửa FR-TB-01 theo #23 (#83); sửa câu chữ theo #25 (#99); tên hiển thị theo #100 (#103)
 
 Flow, checklist nghiệm thu và FR của sáu loại thông báo: Nhắc đầu ngày, Nhắc cuối ngày, Nhắc cuối tuần, Việc tới giờ, Sự kiện Google, Agent; chỗ báo (thông báo Windows hay toast), giờ nhắc, khi nào không nhắc, bấm vào thì mở đâu, tổng kết bằng agent và Cài đặt › Thông báo. Nguồn là comment kết quả grilling ở #21 và [ADR-0028](../../adr/0028-nhac-dau-ngay-cuoi-ngay-cuoi-tuan-tong-ket-bang-agent.md) (ba lời nhắc ngày, tuần quay lại, tổng kết bằng agent), cùng dòng ghi chú 05/12/2026 ở cuối [ADR-0023](../../adr/0023-bo-ba-nhip-o-1-0-agent-la-khung-tro-chuyen.md) và [ADR-0026](../../adr/0026-lich-chay-va-ghi-nho-cua-agent.md). Cài đặt ở [SRS mục 2.4](../SRS.md#24-cài-đặt); giới hạn thông báo của Windows ở WIN-06; dữ liệu rời máy khi tổng kết ở PRIV-02. Mâu thuẫn với SRS thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md) mục **Thông báo**: Thông báo Windows, Toast, Việc tới giờ, Nhắc đầu ngày, Nhắc cuối ngày, Nhắc cuối tuần. Test case: [`tests/thong-bao.md`](../tests/thong-bao.md).
 
@@ -154,7 +154,7 @@ Nguồn: #21, ADR-0028. Bấm Nhắc cuối ngày hay Nhắc cuối tuần khi *
 3. Model và effort của cuộc là lựa chọn gần nhất, như mọi cuộc mới (FR-AG-15, điểm 14).
 4. Cuộc được tạo và vào danh sách ngay lúc bấm. Lượt chạy theo FR-AG-21: không có lượt nào chạy thì chạy ngay; đang có lượt khác chạy thì lời nhắn vào hàng chờ của cuộc mới. Ở hàng chờ, lời nhắn tổng kết bỏ được bằng × nhưng không sửa được; bỏ rồi thì cuộc không còn tin nào và bị bỏ khỏi danh sách như cuộc trống (FR-AG-09) (điểm 15, 29).
 5. Lượt chạy như mọi lượt người dùng gửi: agent ghi thẳng, có khối Đã thay đổi, báo kết quả theo FR-AG-52. Tốn quota, dữ liệu rời máy như khi chat (PRIV-02). Harness có phần tổng kết ngày và tổng kết tuần (FR-AG-06).
-6. Lỗi mất đăng nhập, hết quota, lỗi khác: báo trong cuộc theo FR-AG-18; mất đăng nhập kèm hướng dẫn theo FR-AG-03.
+6. Lỗi mất đăng nhập, hết giới hạn dùng, lỗi khác: báo trong cuộc theo FR-AG-18; mất đăng nhập kèm hướng dẫn theo FR-AG-03.
 
 **Bấm lại** chính lời nhắc đó (toast còn trên màn hình): mở lại cuộc đã tạo, không tạo cuộc mới, không gửi lần hai. Cuộc đó đã bị xoá, hay bị bỏ vì lời nhắn bị bỏ khỏi hàng chờ, thì chỉ mở tab Agent ở cuộc đang mở (điểm 16, 29).
 

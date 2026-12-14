@@ -1,6 +1,6 @@
 # Nhóm Chế độ tập trung
 
-Cập nhật: 11/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#58); sửa theo #20 (#68); sửa FR-TT-01, 25, 26, 29, 30 theo #74 (#79); sửa FR-TT-18 theo #23 (#83); sửa câu chữ theo #25 (#99)
+Cập nhật: 14/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#58); sửa theo #20 (#68); sửa FR-TT-01, 25, 26, 29, 30 theo #74 (#79); sửa FR-TT-18 theo #23 (#83); sửa câu chữ theo #25 (#99); tên hiển thị theo #100 (#103)
 
 Flow, checklist nghiệm thu và FR của màn Tập trung, timer, bản ghi thời gian, popup Thời gian thực tế và nội dung của widget nổi. Nguồn là comment kết quả grilling ở #17, [ADR-0021](../../adr/0021-subtask-co-ke-hoach-va-timer.md) (subtask có Kế hoạch và timer, thay một phần [ADR-0012](../../adr/0012-subtask-la-thuc-the-rieng-mot-cap.md)) và [ADR-0022](../../adr/0022-timer-tu-dung-khi-roi-may-ban-ghi-khong-qua-0h.md) (tự dừng, bản ghi không qua 00:00). Timebox đi theo timer theo [`bang-va-lich.md`](bang-va-lich.md) mục 3.14 và [ADR-0018](../../adr/0018-timebox-tam-la-hang-suy-ra-khong-luu.md). Mô hình dữ liệu và ràng buộc chung nằm ở [`SRS.md`](../SRS.md); mâu thuẫn thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md): Chế độ tập trung, Bản ghi thời gian, Thời gian thực tế, Tự dừng, Widget nổi, Nghỉ, Subtask. Test case: [`tests/tap-trung.md`](../tests/tap-trung.md).
 
@@ -19,7 +19,7 @@ Câu chữ trên giao diện trong file này là nhãn làm việc, đã soát t
 | Bản ghi thời gian: ngưỡng 5 phút, qua 00:00, gộp, tự dừng | Timebox khi ▶, ⏸, xong việc, chạy quá giờ: [`bang-va-lich.md`](bang-va-lich.md) mục 3.14, FR-BL-31, 32 |
 | Dropdown Thực tế và popup Thời gian thực tế | Subtask trong Chi tiết việc (Kế hoạch, Thực tế, ▶): [`viec.md`](viec.md) mục 3.5, FR-VIEC-22, 76 |
 | Nghỉ (thời lượng chọn ở Cài đặt › Tập trung) | Tổng Thực tế của ngày: [`hom-nay.md`](hom-nay.md) FR-HN-11. Thực tế của mục tiêu theo ngày: [`muc-tieu.md`](muc-tieu.md) mục 3.8 |
-| Nội dung và nút của widget nổi | Cài đặt › Tập trung (vào màn khi bấm ▶, thời lượng nghỉ, tự hiện widget, tiếng chuông; thay mục Widget): [`cai-dat.md`](cai-dat.md) FR-CD-16 đến 18. Hành vi cửa sổ của widget (vị trí, kéo, luôn trên, nền, nhiều màn hình): [`windows.md`](windows.md) mục 3.8, FR-WIN-35 đến 41, WIN-08. Phím tắt toàn cục bật/dừng timer: FR-WIN-32 |
+| Nội dung và nút của widget nổi | Cài đặt › Tập trung (vào màn khi bấm ▶, thời lượng nghỉ, hiện việc đang bấm giờ khi rời Snow Rise, tiếng chuông; thay mục Widget): [`cai-dat.md`](cai-dat.md) FR-CD-16 đến 18. Hành vi cửa sổ của widget (vị trí, kéo, luôn trên, nền, nhiều màn hình): [`windows.md`](windows.md) mục 3.8, FR-WIN-35 đến 41, WIN-08. Phím tắt toàn cục bấm giờ: FR-WIN-32 |
 
 ## 2. Bố cục
 
@@ -31,7 +31,7 @@ Câu chữ trên giao diện trong file này là nhãn làm việc, đã soát t
 │an│  ──────────────────────────────────────────────────────    │é│
 │h │  ☐ Gom số liệu            0:20 ▾    30p ▾   ▶ (hover)      │p│
 │  │  ☐ Viết phần kết luận     --:-- ▾  --:-- ▾                 │ │
-│tr│  + Thêm subtask                                            │p│
+│tr│  + Thêm bước                                               │p│
 │ái│                                                            │h│
 │  │  Ghi chú (sửa tại chỗ)                                     │ả│
 │  │                                                            │i│
@@ -107,7 +107,7 @@ Theo ADR-0021. Dưới hàng việc là danh sách subtask:
 - **Kế hoạch** tuỳ chọn, mặc định `--:--`; dropdown 5p–8g kèm "Bỏ". Kế hoạch của subtask **không cộng** vào Kế hoạch của việc.
 - **Thực tế** là tổng bản ghi gắn subtask đó; `--:--` khi chưa có; subtask đang chạy thì nhảy giây như hàng việc (điểm 41). Bấm thì mở dropdown Thực tế của subtask (mục 3.10).
 - **▶** hiện khi hover, luôn hiện ở subtask con trỏ đang chọn (điểm 40), và ở subtask đang chạy thì thành ⏸, ô thời gian nền xanh lá. ▶ subtask là chạy timer của việc, bản ghi gắn subtask (mục 3.6).
-- **Kéo** để đổi chỗ. **"+ Thêm subtask"** nhập tại chỗ; Enter tạo subtask và mở dòng nhập kế tiếp. Sửa tiêu đề tại chỗ, xoá bằng nút xoá khi hover, như Chi tiết việc (FR-VIEC-22; điểm 13).
+- **Kéo** để đổi chỗ. **"+ Thêm bước"** nhập tại chỗ; Enter tạo subtask và mở dòng nhập kế tiếp. Sửa tiêu đề tại chỗ, xoá bằng nút xoá khi hover, như Chi tiết việc (FR-VIEC-22; điểm 13).
 - Subtask đã xong mờ, giữ chỗ trong danh sách.
 - **Ghi chú** của việc nằm dưới subtask, sửa tại chỗ, lưu sau khi ngừng gõ 1 giây (FR-VIEC-14, 15).
 
@@ -251,7 +251,7 @@ Nội dung và nút. Hành vi cửa sổ (vị trí, kéo, luôn trên, nền, n
   - cửa sổ app có focus lại;
   - timer tự dừng;
   - bấm 👁: ẩn tới lần timer chạy kế tiếp.
-- Tắt "Tự hiện widget" thì widget không hiện (điểm 31).
+- Tắt "Hiện việc đang bấm giờ khi rời Snow Rise" thì widget không hiện (điểm 31).
 - **Nội dung:**
   - tiêu đề là việc **hoặc** subtask đang chạy (không cả hai);
   - dưới là `0:00:00 / --:--`: Thực tế / Kế hoạch của dòng đó, nhảy giây; Kế hoạch chưa có thì `--:--`;
@@ -273,7 +273,7 @@ Thay mục Widget (#74). Bốn dòng theo thứ tự, cả bốn là cài đặt
 |---|---|---|
 | Vào màn Tập trung khi bấm ▶ | Bật | Tắt thì ▶, F hay Bắt đầu chỉ chạy timer (mục 3.1) |
 | Thời lượng nghỉ | 5 phút | 5, 10, 15, 20 hay 30 phút (mục 3.12) |
-| Tự hiện widget | Bật | Tắt thì widget không tự hiện khi rời cửa sổ app |
+| Hiện việc đang bấm giờ khi rời Snow Rise | Bật | Tắt thì widget không tự hiện khi rời cửa sổ app |
 | Tiếng chuông | Bật | Tắt thì không có chuông khi chạm Kế hoạch và khi hết giờ nghỉ |
 
 ### 3.15 Lịch của hôm nay ở mép phải
@@ -298,7 +298,7 @@ Phím chung ở [`viec.md`](viec.md) mục 3.14. Ở màn Tập trung:
 | ↑ ↓ | Chọn dòng: hàng việc và các subtask |
 | Space | ▶ / ⏸ dòng đang chọn |
 | Ctrl+Enter | Xong / bỏ xong dòng đang chọn |
-| S | Thêm subtask: mở dòng nhập ở cuối danh sách subtask |
+| S | Thêm bước: mở dòng nhập ở cuối danh sách subtask |
 | H | Bật / tắt lịch của hôm nay ở mép phải |
 | N | Mở popup Thêm việc, ngày là hôm nay |
 | Esc | Về màn trước (mục 3.2) |
@@ -350,7 +350,7 @@ Truy về: NT-TT-04, NT-TT-07
 **FR-TT-06** Đổi Kế hoạch ở màn Tập trung có cùng hệ quả như ở chỗ khác: hàng timebox tạm xếp lại (ADR-0018), timebox đã đặt của chính việc theo FR-VIEC-71, timebox đã đặt của việc khác không bị đẩy. Việc đang hiện ké thì đổi Kế hoạch hay Thực tế ở đây xếp ngầm nó vào hôm nay (FR-HN-15) (#17).
 Truy về: NT-TT-04
 
-**FR-TT-07** Dưới hàng việc là danh sách subtask, mỗi dòng: ô xong, tiêu đề, Thực tế (dropdown), Kế hoạch (dropdown 5p–8g kèm "Bỏ", mặc định `--:--`), ▶ khi hover và ở subtask con trỏ đang chọn. Subtask đang chạy luôn hiện ⏸, ô thời gian nền xanh lá, Thực tế nhảy giây. Kéo để đổi chỗ; "+ Thêm subtask" nhập tại chỗ, Enter tạo subtask và mở dòng nhập kế tiếp; sửa tiêu đề tại chỗ và xoá như Chi tiết việc (FR-VIEC-22). Subtask đã xong mờ, giữ chỗ (#17, ADR-0021).
+**FR-TT-07** Dưới hàng việc là danh sách subtask, mỗi dòng: ô xong, tiêu đề, Thực tế (dropdown), Kế hoạch (dropdown 5p–8g kèm "Bỏ", mặc định `--:--`), ▶ khi hover và ở subtask con trỏ đang chọn. Subtask đang chạy luôn hiện ⏸, ô thời gian nền xanh lá, Thực tế nhảy giây. Kéo để đổi chỗ; "+ Thêm bước" nhập tại chỗ, Enter tạo subtask và mở dòng nhập kế tiếp; sửa tiêu đề tại chỗ và xoá như Chi tiết việc (FR-VIEC-22). Subtask đã xong mờ, giữ chỗ (#17, ADR-0021).
 Truy về: NT-TT-04, NT-TT-09
 
 **FR-TT-08** Ghi chú của việc nằm dưới subtask, sửa tại chỗ, lưu sau khi ngừng gõ 1 giây, cùng quy tắc với FR-VIEC-14, 15 (#17).
@@ -424,7 +424,7 @@ Truy về: NT-TT-13
 
 ### Widget nổi
 
-**FR-TT-27** Widget tự hiện khi timer đang chạy (hay đang nghỉ) và cửa sổ app mất focus (sang app khác, thu nhỏ, đóng xuống khay), từ bất kỳ màn nào. Đã hiện thì ở lại sau ⏸ hay Xong, ở trạng thái dừng. Widget ẩn khi cửa sổ app có focus lại, khi timer tự dừng, hay khi bấm 👁 (ẩn tới lần timer chạy kế tiếp). Tắt "Tự hiện widget" thì widget không hiện (#17).
+**FR-TT-27** Widget tự hiện khi timer đang chạy (hay đang nghỉ) và cửa sổ app mất focus (sang app khác, thu nhỏ, đóng xuống khay), từ bất kỳ màn nào. Đã hiện thì ở lại sau ⏸ hay Xong, ở trạng thái dừng. Widget ẩn khi cửa sổ app có focus lại, khi timer tự dừng, hay khi bấm 👁 (ẩn tới lần timer chạy kế tiếp). Tắt "Hiện việc đang bấm giờ khi rời Snow Rise" thì widget không hiện (#17).
 Truy về: NT-TT-12
 
 **FR-TT-28** Widget hiện tiêu đề của dòng đang chạy (việc hoặc subtask, không cả hai), dưới là `Thực tế / Kế hoạch` của dòng đó dạng `0:00:00 / --:--` nhảy giây, và ⏸ khi đang chạy, ▶ khi đã dừng. Widget đi theo việc đang chạy, kể cả khi màn Tập trung đang hiện việc khác (#17).
@@ -433,7 +433,7 @@ Truy về: NT-TT-12
 **FR-TT-29** Hover ⏸ hay ▶ của widget hiện: ✓ Xong (xong dòng đang hiện theo FR-TT-09, widget sang dòng kế tiếp ở trạng thái dừng; hết việc thì một dòng "Xong hết việc hôm nay"), Nghỉ <n> phút (FR-TT-25), ⚙ (mở cửa sổ app ở Cài đặt › Tập trung, FR-CD-03), 👁 (ẩn widget). Bấm vào widget ngoài các nút thì cửa sổ app lên trước, ở màn Tập trung với việc của widget. Widget không có nút chuyển việc (#17).
 Truy về: NT-TT-12
 
-**FR-TT-30** Cài đặt › Tập trung (thay mục Widget, FR-CD-16) có hai công tắc "Tự hiện widget" và "Tiếng chuông", mặc định bật, là cài đặt của máy (SRS mục 2.4, #74). "Tiếng chuông" áp cho chuông chạm Kế hoạch và chuông hết giờ nghỉ (#17).
+**FR-TT-30** Cài đặt › Tập trung (thay mục Widget, FR-CD-16) có hai công tắc "Hiện việc đang bấm giờ khi rời Snow Rise" và "Tiếng chuông", mặc định bật, là cài đặt của máy (SRS mục 2.4, #74). "Tiếng chuông" áp cho chuông chạm Kế hoạch và chuông hết giờ nghỉ (#17).
 Truy về: NT-TT-08, NT-TT-12, NT-TT-13
 
 ### Lịch của hôm nay ở mép phải
@@ -518,7 +518,7 @@ Tám điểm suy ra ở cuối comment kết quả #17, viết vào FR như đ�
 28. **Màn Tập trung khi nghỉ:** nút Nghỉ thành số đếm ngược kèm "Tiếp tục công việc", hàng việc vẫn hiện (FR-TT-25).
 29. **▶ trong lúc nghỉ** kết thúc nghỉ, không kêu, chạy dòng được bấm (FR-TT-26).
 30. **Widget hiện cả khi đang nghỉ** mà rời cửa sổ app, để thấy đếm ngược (FR-TT-27).
-31. **Tắt "Tự hiện widget"** thì widget không hiện; không có cách mở widget bằng tay (FR-TT-27).
+31. **Tắt "Hiện việc đang bấm giờ khi rời Snow Rise"** thì widget không hiện; không có cách mở widget bằng tay (FR-TT-27).
 32. **Xong trên widget khi hết việc** thì widget hiện một dòng "Xong hết việc hôm nay", tức dòng 1 của màn hết việc; #25 chốt hai dòng cho màn, widget hẹp nên chỉ lấy dòng 1. Người dùng chốt ở #99 (FR-TT-29).
 33. **Lịch mép phải mở bằng H** thì ẩn khi bấm H lần nữa hay Esc (FR-TT-31).
 34. **Lịch mép phải chỉ để xem và chọn việc:** không kéo, co hay thả (FR-TT-31).

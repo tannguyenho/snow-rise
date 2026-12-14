@@ -122,7 +122,7 @@ Ghi chú: kiểm rằng app dùng đủ khi không có agent (ADR-0002). Nhắc 
 | 1 | Nhắn agent "Lập kế hoạch hôm nay" | Lượt chạy; agent ghi thẳng, không có thẻ duyệt |
 | 2 | Trong lúc agent đang chạy, thêm và kéo vài việc ở màn Hôm nay | Giao diện vẫn thao tác được, không đứng. Việc agent đổi cập nhật ngay trên danh sách |
 | 3 | Lượt xong, xem khối Đã thay đổi | Mỗi việc agent đổi có đúng một dòng, khớp dữ liệu; nhật ký ghi tác nhân agent |
-| 4 | Hover vòng context ở tab Agent | Hiện context của cuộc và quota khung 5 giờ, 7 ngày kèm giờ reset |
+| 4 | Hover vòng context ở tab Agent | Hiện "Cuộc này đầy <phần trăm>%" và hai thanh quota khung 5 giờ, 7 ngày kèm giờ làm mới |
 | 5 | Cuối ngày nhắn "Dời việc chưa xong hôm nay sang mai", rồi bấm Hoàn tác cả lượt | Việc về như trước lượt đó |
 
 Ghi chú: không đánh giá câu chữ của agent.

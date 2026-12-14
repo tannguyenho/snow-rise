@@ -1,6 +1,6 @@
 # Nhóm Hôm nay
 
-Cập nhật: 11/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#46), sửa theo #16 (#51), sửa theo #17 (#58), sửa theo #19 (#65), sửa FR-HN-10, 11, 19 theo #74 (#79); sửa theo #24 (#95); sửa câu chữ theo #25 (#99)
+Cập nhật: 14/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#46), sửa theo #16 (#51), sửa theo #17 (#58), sửa theo #19 (#65), sửa FR-HN-10, 11, 19 theo #74 (#79); sửa theo #24 (#95); sửa câu chữ theo #25 (#99); tên hiển thị theo #100 (#103)
 
 Flow, checklist nghiệm thu và FR của màn Hôm nay. Nguồn là kết quả grilling ở #15 cùng comment bổ sung sau review PR #48, [ADR-0014](../../adr/0014-mot-popup-them-viec-toi-gian-cho-moi-diem-vao.md) (popup Thêm việc), [ADR-0015](../../adr/0015-viec-do-va-viec-toi-han-hien-ke-trong-danh-sach-hom-nay.md) (danh sách hôm nay, hiện ké) và [ADR-0016](../../adr/0016-moi-channel-mot-mau-rieng-bo-loai-channel.md) (màu channel). Các quy tắc do #16 thay (sang ngày lúc 00:00, ngày đã qua, bộ lọc dạng nút, cột hôm nay của Bảng) theo [`bang-va-lich.md`](bang-va-lich.md), [ADR-0017](../../adr/0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md), [ADR-0019](../../adr/0019-ngay-da-qua-nhan-tha-de-log-viec-thanh-hoan-thanh.md) và [ADR-0020](../../adr/0020-bang-cuon-ngang-lien-tuc-hom-nay-o-cot-dau.md); danh sách ở mục 7. Mô hình dữ liệu và ràng buộc chung nằm ở [`SRS.md`](../SRS.md); mâu thuẫn thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md): Danh sách hôm nay, Hiện ké, Việc dở, Hạn chót, Thời lượng dự kiến, Channel. Test case: [`tests/hom-nay.md`](../tests/hom-nay.md).
 
@@ -68,7 +68,7 @@ Câu chữ trên giao diện trong file này là nhãn làm việc, đã soát t
 - Nằm cạnh header. Chọn được nhiều channel; mỗi channel trong danh sách chọn kèm chấm màu như dropdown channel (#15 mục 9, FR-VIEC-74).
 - **Là một nút** theo quy tắc chung của bộ lọc ([`bang-va-lich.md`](bang-va-lich.md) mục 3.7, FR-BL-14):
   - chưa lọc thì ghi `Bộ lọc`;
-  - chọn một channel thì thành `#personal ×`, kèm chấm màu của channel; chọn nhiều thì `#personal +2 ×`, tên là channel đứng đầu theo thứ tự channel;
+  - chọn một channel thì thành `#Cá nhân ×`, kèm chấm màu của channel; chọn nhiều thì `#Cá nhân +2 ×`, tên là channel đứng đầu theo thứ tự channel;
   - bấm phần tên thì mở lại danh sách chọn; bấm × thì bỏ mọi channel đã chọn;
   - không có dòng "Đang lọc · Bỏ lọc" (#16; thay cách hiện của #15).
 - **Chỉ áp cho danh sách việc**, cả hai nhóm và cả việc hiện ké. Không áp cho cột mục tiêu.
@@ -278,7 +278,7 @@ Truy về: NT-HN-08
 
 ### Bộ lọc channel
 
-**FR-HN-08** Bộ lọc channel cạnh header chọn được nhiều channel; mỗi channel trong danh sách chọn kèm chấm màu như dropdown channel (FR-VIEC-74). Bộ lọc là một nút theo FR-BL-14: chưa lọc thì ghi `Bộ lọc`; chọn một channel thì thành `#personal ×` kèm chấm màu; chọn nhiều thì `#personal +2 ×`, tên là channel đứng đầu theo thứ tự channel. Bấm phần tên thì mở lại danh sách chọn; bấm × thì bỏ mọi channel đã chọn. Đang lọc thì danh sách chỉ hiện việc thuộc các channel đã chọn, ở cả hai nhóm và cả việc hiện ké; cột mục tiêu không bị lọc. Thanh tiến độ và tổng Kế hoạch / Thực tế tính theo việc đang hiện (#15; #16 thay "Đang lọc · Bỏ lọc" bằng nút).
+**FR-HN-08** Bộ lọc channel cạnh header chọn được nhiều channel; mỗi channel trong danh sách chọn kèm chấm màu như dropdown channel (FR-VIEC-74). Bộ lọc là một nút theo FR-BL-14: chưa lọc thì ghi `Bộ lọc`; chọn một channel thì thành `#Cá nhân ×` kèm chấm màu; chọn nhiều thì `#Cá nhân +2 ×`, tên là channel đứng đầu theo thứ tự channel. Bấm phần tên thì mở lại danh sách chọn; bấm × thì bỏ mọi channel đã chọn. Đang lọc thì danh sách chỉ hiện việc thuộc các channel đã chọn, ở cả hai nhóm và cả việc hiện ké; cột mục tiêu không bị lọc. Thanh tiến độ và tổng Kế hoạch / Thực tế tính theo việc đang hiện (#15; #16 thay "Đang lọc · Bỏ lọc" bằng nút).
 Truy về: NT-HN-07
 
 **FR-HN-09** Bộ lọc không lưu: rời màn (FR-HN-04) hay thoát hẳn app thì mất. Đổi ngày đang xem và ẩn cửa sổ xuống khay thì bộ lọc giữ nguyên. Việc mới thêm khi đang lọc mà không khớp bộ lọc vẫn hiện cho tới khi đổi bộ lọc hoặc rời màn. Kéo hay Alt+↑ ↓ khi đang lọc: việc nằm ngay sau việc đang hiện phía trên chỗ thả, hoặc đầu nhóm nếu không có việc nào phía trên; việc bị ẩn giữ nguyên vị trí. (Ba câu sau theo FR-DRIFT-20, 21.)
@@ -407,7 +407,7 @@ Sửa 04/12/2026 theo [`bang-va-lich.md`](bang-va-lich.md); không đánh lại 
 - Bỏ mốc đầu ngày, sang ngày mới lúc 00:00 (ADR-0017): mục 3.4, 3.7, 3.10; FR-HN-07, 10; NT-HN-08.
 - Ngày đã qua mờ một bậc, `+ Thêm việc` disable thay vì ẩn, nhận việc thả vào và việc thành Hoàn thành (ADR-0019, FR-BL-11, 12): mục 3.4, 3.9, 3.11, 3.12; FR-HN-05, 18, 22, 24.
 - Việc đã xong kéo hay thả sang ngày khác theo FR-BL-13: mục 3.11; FR-HN-22, 23.
-- Bộ lọc dạng nút `Bộ lọc` / `#personal +2 ×` (FR-BL-14): mục 2, 3.3; FR-HN-08; NT-HN-07.
+- Bộ lọc dạng nút `Bộ lọc` / `#Cá nhân +2 ×` (FR-BL-14): mục 2, 3.3; FR-HN-08; NT-HN-07.
 - Cột hôm nay của Bảng và tab Hôm nay ở màn Lịch hiện danh sách hôm nay và xếp ngầm như nó (FR-BL-07, 20; điểm 12 của `bang-va-lich.md` mục 7): mục 3.5, 3.6; FR-HN-12, 15.
 - Tab Lịch vẽ như kiểu xem Ngày của màn Lịch (FR-BL-22): mục 3.12; FR-HN-24.
 - Việc tới hạn có ngày dự định sau hôm nay không hiện ké (điểm 54 của `bang-va-lich.md`, đổi khi duyệt ở #51; ghi chú ở ADR-0015): mục 3.5; FR-HN-12, 13.

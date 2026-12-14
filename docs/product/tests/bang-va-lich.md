@@ -417,8 +417,8 @@ Ngày đã qua hiện mờ, giữ layout, và nhận việc thả vào để log
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Mở Bảng, xem cột 08/12 | Nút ghi `Bộ lọc`. Chưa xong: A, B, C; đã xong: D. Tổng `02:30 / 00:30`, thanh 1/4 |
-| 2 | Bấm nút, chọn Sức khoẻ | Nút thành dạng `#personal ×` với tên Sức khoẻ, kèm chấm màu của Sức khoẻ. Cột chỉ còn D. Tổng `00:30 / 00:30`, thanh 1/1 |
-| 3 | Chọn thêm Cá nhân, rồi Học | Nút thành dạng `#personal +2 ×` với tên Cá nhân (đứng đầu theo thứ tự channel, dù chọn sau Sức khoẻ). Cột: B, C; D. Tổng `01:30 / 00:30`, thanh 1/3. Không có dòng "Đang lọc · Bỏ lọc" |
+| 2 | Bấm nút, chọn Sức khoẻ | Nút thành dạng `#Cá nhân ×` với tên Sức khoẻ, kèm chấm màu của Sức khoẻ. Cột chỉ còn D. Tổng `00:30 / 00:30`, thanh 1/1 |
+| 3 | Chọn thêm Cá nhân, rồi Học | Nút thành dạng `#Cá nhân +2 ×` với tên Cá nhân (đứng đầu theo thứ tự channel, dù chọn sau Sức khoẻ). Cột: B, C; D. Tổng `01:30 / 00:30`, thanh 1/3. Không có dòng "Đang lọc · Bỏ lọc" |
 | 4 | Bấm phần tên trên nút | Danh sách chọn mở, Cá nhân, Học, Sức khoẻ đang được chọn. Đóng danh sách |
 | 5 | Bấm × | Nút về `Bộ lọc`. Cột: A, B, C; D, đúng thứ tự như bước 1 |
 | 6 | Mở màn Lưu trữ, xem hai nút lọc trước khi chọn gì | Hai nút ghi `Channel` và `Ưu tiên`; không nút nào ghi `Bộ lọc` |
@@ -437,7 +437,7 @@ Ngày đã qua hiện mờ, giữ layout, và nhận việc thả vào để log
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Ở Bảng, lọc Cá nhân | Nút dạng `#personal ×`, tên Cá nhân |
+| 1 | Ở Bảng, lọc Cá nhân | Nút dạng `#Cá nhân ×`, tên Cá nhân |
 | 2 | Sang màn Lịch | Nút ghi `Bộ lọc`; Lịch không lọc |
 | 3 | Lọc Công việc ở Lịch. Sang màn Hôm nay | Màn Hôm nay không lọc |
 | 4 | Quay lại Bảng | Nút ghi `Bộ lọc`: bộ lọc mất khi rời màn |

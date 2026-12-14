@@ -301,7 +301,7 @@ Bỏ ngày 04/12/2026 ([ADR-0017](../docs/adr/0017-bo-moc-dau-ngay-ngay-lam-viec
 Bỏ ngày 08/12/2026 (#74). Bản 1.0 chỉ có một giờ làm áp cho mọi ngày, nên không còn "mặc định" đối lập với giờ riêng; gọi là **giờ làm** (glossary **Lịch làm việc**). Giờ làm riêng từng ngày là việc sau 1.0.
 
 **Đang lọc · Bỏ lọc**:
-Dòng báo đang lọc dưới header, bỏ ngày 04/12/2026 (#16). Mỗi bộ lọc là một nút `#personal +2 ×`, bấm × để bỏ lọc (FR-BL-14).
+Dòng báo đang lọc dưới header, bỏ ngày 04/12/2026 (#16). Mỗi bộ lọc là một nút `#Cá nhân +2 ×`, bấm × để bỏ lọc (FR-BL-14).
 
 **Tập trung toàn màn hình**:
 Bỏ ngày 04/12/2026 (#17). Màn Tập trung nằm trong cửa sổ app, thanh trái thu gọn, không có nút thoát; Esc về màn trước (FR-TT-03, 04).

@@ -1,6 +1,6 @@
 # Nhóm Việc
 
-Cập nhật: 11/12/2026 · Trạng thái: bản nháp, chờ duyệt (#31; sửa theo #15, #46; sửa theo #16 (#51); sửa theo #17 (#58); sửa theo #20 (#68); sửa theo #22 (#76); sửa FR-VIEC-50 theo #74 (#79)); sửa theo #24 (#95); sửa câu chữ theo #25 (#99)
+Cập nhật: 14/12/2026 · Trạng thái: bản nháp, chờ duyệt (#31; sửa theo #15, #46; sửa theo #16 (#51); sửa theo #17 (#58); sửa theo #20 (#68); sửa theo #22 (#76); sửa FR-VIEC-50 theo #74 (#79)); sửa theo #24 (#95); sửa câu chữ theo #25 (#99); tên hiển thị theo #100 (#103)
 
 Flow, checklist nghiệm thu và FR của nhóm Việc. Nguồn là kết quả grilling ở #12 cùng comment đính chính sau review, vòng đời việc ở #7, flow màn Hôm nay ở #15 ([ADR-0015](../../adr/0015-viec-do-va-viec-toi-han-hien-ke-trong-danh-sach-hom-nay.md), [ADR-0016](../../adr/0016-moi-channel-mot-mau-rieng-bo-loai-channel.md)), flow Chế độ tập trung ở #17 ([`tap-trung.md`](tap-trung.md); [ADR-0021](../../adr/0021-subtask-co-ke-hoach-va-timer.md), [ADR-0022](../../adr/0022-timer-tu-dung-khi-roi-may-ban-ghi-khong-qua-0h.md)), và flow Bảng, Lịch ở #16 ([`bang-va-lich.md`](bang-va-lich.md); [ADR-0017](../../adr/0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md), [ADR-0018](../../adr/0018-timebox-tam-la-hang-suy-ra-khong-luu.md), [ADR-0019](../../adr/0019-ngay-da-qua-nhan-tha-de-log-viec-thanh-hoan-thanh.md)). Mô hình dữ liệu và ràng buộc chung nằm ở [`SRS.md`](../SRS.md); mâu thuẫn thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md). Test case: [`tests/viec.md`](../tests/viec.md).
 
@@ -114,7 +114,7 @@ Người dùng đã tự chọn channel trong popup đang mở thì app không c
 - **Bấm ra ngoài** (cửa sổ mất focus): cửa sổ đóng, việc không được lưu, nội dung đang viết được giữ cho lần mở sau, kể cả khi đang hỏi "Bỏ việc đang viết?" (FR-WIN-20, #20).
 - Bấm phím khi cửa sổ đang mở thì cửa sổ lên trước, con trỏ về ô tiêu đề, nội dung giữ (FR-WIN-19).
 - Chưa xong onboarding thì phím và mục khay mở cửa sổ app ở onboarding, không mở cửa sổ Thêm việc nhanh (FR-WIN-24).
-- Phím đổi được ở Cài đặt › Windows (FR-WIN-26, 27). Phím bị app khác chiếm hay trùng phím bật/dừng timer thì giữ phím cũ, dòng đỏ dưới ô (WIN-05, FR-WIN-28, 30).
+- Phím đổi được ở Cài đặt › Windows (FR-WIN-26, 27). Phím bị app khác chiếm hay trùng phím bấm giờ thì giữ phím cũ, dòng đỏ dưới ô (WIN-05, FR-WIN-28, 30).
 - Chuột có phần mềm gán phím (ví dụ Logi Options+) gán một nút cho phím này là dùng được; app không tích hợp gì thêm.
 - App đã thoát hẳn thì phím không có tác dụng, và nội dung đang giữ trong cửa sổ Thêm việc nhanh mất (FR-WIN-07, 31).
 - Bấm "Quản lý channel" ở dropdown channel trong cửa sổ Thêm việc nhanh: cửa sổ đóng, nội dung đang viết bị xoá, cửa sổ app mở ở Cài đặt › Channel; không có đường quay lại cửa sổ nhanh (suy ra ở #15, đã duyệt ở #46).
@@ -122,10 +122,10 @@ Người dùng đã tự chọn channel trong popup đang mở thì app không c
 ### 3.3 Chi tiết việc
 
 ```
-[Channel ▾] [Ưu tiên]   [Ngày dự định · giờ timebox đã đặt] [Hạn chót]   … [+ Subtask] [⋯] [×]
+[Channel ▾] [Ưu tiên]   [Ngày dự định · giờ timebox đã đặt] [Hạn chót]   … [+ Bước] [⋯] [×]
 ◎ Mục tiêu (ẩn nếu chưa có)              ↻ Quy tắc lặp (ẩn nếu không lặp)
 ○ Tiêu đề lớn            [▶ Bắt đầu]     Kế hoạch 1g30 · Thực tế --:--   (việc ở Drift: chỉ có Kế hoạch)
-☐ subtask … Thực tế · Kế hoạch · ▶ (hover)   + Thêm subtask (cả khối ẩn nếu chưa có subtask)
+☐ subtask … Thực tế · Kế hoạch · ▶ (hover)   + Thêm bước (cả khối ẩn nếu chưa có subtask)
 Ghi chú (textarea, tự cao theo nội dung)
 ──────────────
 Tạo việc · 14:14   (lịch sử chỉnh sửa, không có tiêu đề mục)
@@ -164,7 +164,7 @@ Theo vòng đời ở #7:
 
 ### 3.5 Subtask
 
-- Thêm bằng nút + Subtask ở header, hoặc "+ Thêm subtask" cuối danh sách. Enter trong một subtask thì thêm subtask mới ngay dưới.
+- Thêm bằng nút + Bước ở header, hoặc "+ Thêm bước" cuối danh sách. Enter trong một subtask thì thêm subtask mới ngay dưới.
 - Sửa tiêu đề tại chỗ, kéo để đổi thứ tự, xoá bằng nút xoá của từng subtask.
 - Tối đa 100 subtask mỗi việc, tiêu đề 1–200 ký tự.
 - Dòng việc hiện số đếm "2/5".
@@ -488,7 +488,7 @@ Truy về: NT-VIEC-05
 
 ### Chi tiết việc
 
-**FR-VIEC-13** Popup Chi tiết việc có bố cục như mục 3.3: header gồm channel, ưu tiên, cụm ngày dự định (kèm giờ timebox đã đặt; giờ tạm chỉ hiện trên lịch, FR-BL-29) và hạn chót, nút + Subtask, menu ⋯, nút đóng; body gồm dòng mục tiêu và dòng lặp (ẩn khi không có), ô xong và tiêu đề, nút Bắt đầu, Kế hoạch và Thực tế (việc ở Drift không có Bắt đầu và Thực tế, #13), subtask (ẩn khi không có; mỗi dòng có Thực tế, Kế hoạch và ▶ khi hover, FR-VIEC-76), ghi chú, lịch sử. Không có mục Bản ghi riêng (#17). Cùng một popup ở mọi điểm vào.
+**FR-VIEC-13** Popup Chi tiết việc có bố cục như mục 3.3: header gồm channel, ưu tiên, cụm ngày dự định (kèm giờ timebox đã đặt; giờ tạm chỉ hiện trên lịch, FR-BL-29) và hạn chót, nút + Bước, menu ⋯, nút đóng; body gồm dòng mục tiêu và dòng lặp (ẩn khi không có), ô xong và tiêu đề, nút Bắt đầu, Kế hoạch và Thực tế (việc ở Drift không có Bắt đầu và Thực tế, #13), subtask (ẩn khi không có; mỗi dòng có Thực tế, Kế hoạch và ▶ khi hover, FR-VIEC-76), ghi chú, lịch sử. Không có mục Bản ghi riêng (#17). Cùng một popup ở mọi điểm vào.
 Truy về: NT-VIEC-03
 
 **FR-VIEC-14** Chi tiết việc không có nút Lưu. Mỗi trường lưu khi rời khỏi trường; ghi chú lưu sau khi ngừng gõ 1 giây. Đóng popup không làm mất thay đổi nào đã gõ.
@@ -519,7 +519,7 @@ Truy về: NT-VIEC-20
 
 ### Subtask
 
-**FR-VIEC-22** Mỗi việc có tối đa 100 subtask một cấp, tiêu đề 1–200 ký tự. Thêm bằng nút + Subtask hoặc "+ Thêm subtask"; Enter trong một subtask thêm subtask mới ngay dưới; sửa tại chỗ; kéo để đổi thứ tự. Khối subtask ẩn khi việc chưa có subtask. Dòng việc hiện số đếm đã xong / tổng.
+**FR-VIEC-22** Mỗi việc có tối đa 100 subtask một cấp, tiêu đề 1–200 ký tự. Thêm bằng nút + Bước hoặc "+ Thêm bước"; Enter trong một subtask thêm subtask mới ngay dưới; sửa tại chỗ; kéo để đổi thứ tự. Khối subtask ẩn khi việc chưa có subtask. Dòng việc hiện số đếm đã xong / tổng.
 Truy về: NT-VIEC-06
 
 **FR-VIEC-23** Xong hết subtask không tự xong việc; xong hay bỏ xong việc không đổi trạng thái subtask.

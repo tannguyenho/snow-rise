@@ -334,7 +334,7 @@ Bước nào kiểm một điểm suy ra của `du-lieu.md` mục 7 thì Ghi ch�
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Bấm "Nhập…", chọn `khac.json` | Toast lỗi "Không mở được file này", không có dialog. Vẫn ở Cài đặt › Dữ liệu. Dữ liệu không đổi; timer của A vẫn chạy; không có bản sao lưu mới |
+| 1 | Bấm "Nhập…", chọn `khac.json` | Toast lỗi "Không mở được bản sao lưu này", không có dialog. Vẫn ở Cài đặt › Dữ liệu. Dữ liệu không đổi; timer của A vẫn chạy; không có bản sao lưu mới |
 | 2 | Bấm "Nhập…", chọn `hong.json` | Như bước 1 |
 | 3 | Ghi rác vào giữa `Snow Rise 2026-12-07 09-00.json`. Bấm "Khôi phục" ở dòng `07/12/2026 09:00` | Như bước 1. Dòng 07/12 vẫn ở danh sách |
 
@@ -350,7 +350,7 @@ Bước nào kiểm một điểm suy ra của `du-lieu.md` mục 7 thì Ghi ch�
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Bấm "Nhập…", chọn `moi-hon.json` | Toast lỗi "Cần bản Snow Rise mới hơn để mở file này" kèm nút "Cập nhật". Dữ liệu không đổi, không có bản sao lưu mới |
+| 1 | Bấm "Nhập…", chọn `moi-hon.json` | Toast lỗi "Cần bản Snow Rise mới hơn để mở bản sao lưu này" kèm nút "Cập nhật". Dữ liệu không đổi, không có bản sao lưu mới |
 | 2 | Bấm "Cập nhật" trên toast | Cài đặt › Cập nhật |
 | 3 | Về mục Dữ liệu, bấm "Nhập…", chọn `cu-hon.json` | Nhập được: app về Hôm nay, có "Việc từ bản cũ". Có bản trước khi nhập |
 | 4 | Xuất ra một file, đọc phiên bản schema | Là phiên bản schema của app, không phải của `cu-hon.json` |
@@ -498,12 +498,12 @@ Bước nào kiểm một điểm suy ra của `du-lieu.md` mục 7 thì Ghi ch�
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Mở app | Màn Khôi phục dữ liệu với `08/12/2026 09:00`, không có "Bắt đầu mới" |
-| 2 | Bấm "Khôi phục" | Dòng đỏ "Không mở được file này" dưới nút, không có nút kèm. Link "Bắt đầu mới" hiện dưới dòng đỏ |
+| 2 | Bấm "Khôi phục" | Dòng đỏ "Không mở được bản sao lưu này" dưới nút, không có nút kèm. Link "Bắt đầu mới" hiện dưới dòng đỏ |
 | 3 | Bấm "Chọn bản khác…" | Hộp chọn file mở ở `Documents\Snow Rise\Sao lưu` |
-| 4 | Chọn `Documents\moi-hon.json` | Dòng đỏ "Cần bản Snow Rise mới hơn để mở file này", không có nút "Cập nhật". "Bắt đầu mới" vẫn hiện |
+| 4 | Chọn `Documents\moi-hon.json` | Dòng đỏ "Cần bản Snow Rise mới hơn để mở bản sao lưu này", không có nút "Cập nhật". "Bắt đầu mới" vẫn hiện |
 | 5 | Bấm "Chọn bản khác…", chọn `Snow Rise 2026-12-07 09-00.json` | Vào Hôm nay, dữ liệu như bản 07/12 |
 
-#### TC-DL-28 · Không có bản sao lưu: "Chọn file…" và "Bắt đầu mới"
+#### TC-DL-28 · Không có bản sao lưu: "Chọn bản sao lưu…" và "Bắt đầu mới"
 
 | | |
 |---|---|
@@ -516,8 +516,8 @@ Bước nào kiểm một điểm suy ra của `du-lieu.md` mục 7 thì Ghi ch�
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Mở app | Màn Khôi phục dữ liệu chỉ có dòng tiêu đề, nút "Chọn file…" và link "Bắt đầu mới" |
-| 2 | Bấm "Chọn file…" rồi huỷ hộp | Hộp mở ở `Documents\Snow Rise\Sao lưu`. Huỷ thì ở lại màn |
+| 1 | Mở app | Màn Khôi phục dữ liệu chỉ có dòng tiêu đề, nút "Chọn bản sao lưu…" và link "Bắt đầu mới" |
+| 2 | Bấm "Chọn bản sao lưu…" rồi huỷ hộp | Hộp mở ở `Documents\Snow Rise\Sao lưu`. Huỷ thì ở lại màn |
 | 3 | Bấm "Bắt đầu mới" | Màn Giới thiệu, không có Splash |
 | 4 | Đi tới màn Kết nối lịch | Hiện đã kết nối `tk-a@example.com` |
 | 5 | Đi tiếp, bấm Tiếp tục ở màn Kết nối agent | Vào Hôm nay, trống; có hai channel "Công việc", "Cá nhân". Thư mục sao lưu vẫn `Documents\Snow Rise\Sao lưu`, có một bản mới mang giờ lúc bấm Tiếp tục. File DB hỏng đã đổi tên vẫn còn |
@@ -575,8 +575,8 @@ Bước nào kiểm một điểm suy ra của `du-lieu.md` mục 7 thì Ghi ch�
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Mở app; ở màn Giới thiệu bấm "Khôi phục từ bản sao lưu" | Hộp chọn file mở ở `Documents` |
-| 2 | Chọn `khac.json` | Dòng đỏ "Không mở được file này" dưới link. Ở lại màn Giới thiệu; DB không có hồ sơ |
-| 3 | Bấm link, chọn `moi-hon.json` | Dòng đỏ "Cần bản Snow Rise mới hơn để mở file này", không có nút |
+| 2 | Chọn `khac.json` | Dòng đỏ "Không mở được bản sao lưu này" dưới link. Ở lại màn Giới thiệu; DB không có hồ sơ |
+| 3 | Bấm link, chọn `moi-hon.json` | Dòng đỏ "Cần bản Snow Rise mới hơn để mở bản sao lưu này", không có nút |
 | 4 | Bấm "Bắt đầu nào" | Màn Chọn giờ làm việc như thường |
 
 ## 8. Agent

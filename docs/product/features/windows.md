@@ -1,10 +1,10 @@
 # Nhóm Windows
 
-Cập nhật: 11/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#68), sửa theo #22 (#76), sửa FR-WIN-02, 03, 09 theo #74 (#79), sửa FR-WIN-02, 09, 24 theo #23 (#83); sửa câu chữ theo #25 (#99)
+Cập nhật: 14/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#68), sửa theo #22 (#76), sửa FR-WIN-02, 03, 09 theo #74 (#79), sửa FR-WIN-02, 09, 24 theo #23 (#83); sửa câu chữ theo #25 (#99); tên hiển thị theo #100 (#103)
 
 Flow, checklist nghiệm thu và FR của phần app chạm vào Windows: mở app, đóng xuống khay, thoát hẳn, icon khay, khung cửa sổ app, cửa sổ Thêm việc nhanh, phím tắt toàn cục, Cài đặt › Windows, tự khởi động và hành vi cửa sổ của widget nổi. Nguồn là comment kết quả grilling ở #20 (không có ADR mới), cùng [ADR-0014](../../adr/0014-mot-popup-them-viec-toi-gian-cho-moi-diem-vao.md) (một popup Thêm việc cho mọi điểm vào, kể cả cửa sổ Thêm việc nhanh) và [ADR-0022](../../adr/0022-timer-tu-dung-khi-roi-may-ban-ghi-khong-qua-0h.md) (timer tự dừng khi thoát app). Yêu cầu WIN-01 đến WIN-12 nằm ở [SRS mục 4](../SRS.md#4-yêu-cầu-riêng-cho-windows); cài đặt ở SRS mục 2.4; chỉ tiêu PERF-01, PERF-04, PERF-05, A11Y-04 ở SRS mục 5. Mâu thuẫn với SRS thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md): Thêm việc nhanh, Chạy nền, Thoát hẳn, Widget nổi. Test case: [`tests/windows.md`](../tests/windows.md).
 
-Cả nhóm là **Bắt buộc**, riêng phím tắt toàn cục bật/dừng timer là **Nên có**.
+Cả nhóm là **Bắt buộc**, riêng phím tắt toàn cục bấm giờ là **Nên có**.
 
 Câu chữ trên giao diện trong file này là nhãn làm việc, đã soát theo [`UX-WRITING.md`](../../../design/.rules/UX-WRITING.md) (#25) ở #99; câu chữ cuối viết vào file ngôn ngữ lúc code.
 
@@ -56,8 +56,8 @@ Câu chữ trên giao diện trong file này là nhãn làm việc, đã soát t
 ┌──────────────────────────────────────────────────────┐
 │ Tự khởi động                                  [ ●━ ] │
 │ Phím Thêm việc nhanh                [ Ctrl+Alt+N   ] │
-│ Phím bật/dừng timer               [ Ctrl+Alt+Space ] │
-│   Ctrl+Alt+Space đang được app khác dùng   ← dòng đỏ │
+│ Phím bấm giờ                      [ Ctrl+Alt+Space ] │
+│ Ctrl+Alt+Space đang được phần mềm khác dùng ←dòng đỏ │
 └──────────────────────────────────────────────────────┘
   bấm vào ô phím: [ Nhấn tổ hợp phím… ]
 ```
@@ -110,7 +110,7 @@ Theo WIN-02, glossary **Chạy nền**, **Thoát hẳn**.
   - mọi cửa sổ (app, widget, Thêm việc nhanh) đóng, icon khay mất, tiến trình tắt;
   - timer tự dừng theo FR-TT-18 (ADR-0022): lần chạy kết thúc lúc thoát, timebox đang diễn ra bị cắt;
   - nội dung đang viết ở cửa sổ Thêm việc nhanh mất; lần mở sau trống;
-  - lượt agent đang chạy bị ngắt, thay đổi đã ghi giữ; mở lại app thì cuộc có dòng lỗi "Lượt bị ngắt vì app đã thoát" kèm Thử lại (FR-AG-54); lượt theo lịch đang chờ bị bỏ (FR-AG-50);
+  - lượt agent đang chạy bị ngắt, thay đổi đã ghi giữ; mở lại app thì cuộc có dòng lỗi "Lượt bị ngắt vì Snow Rise đã thoát" kèm Thử lại (FR-AG-54); lượt theo lịch đang chờ bị bỏ (FR-AG-50);
   - phím tắt toàn cục, toast, lịch chạy không còn tác dụng (WIN-05, WIN-06).
 
 ### 3.3 Khay
@@ -180,7 +180,7 @@ Theo WIN-09, PERF-04, ADR-0014. Popup bên trong theo [`viec.md`](viec.md) mục
 
 - Đóng chỉ ẩn cửa sổ, giữ renderer cho lần sau (WIN-09). Cửa sổ chỉ được tạo lần đầu cần tới.
 
-**Chưa xong onboarding:** phím Thêm việc nhanh, phím bật/dừng timer và mục khay `Thêm việc nhanh` đều mở cửa sổ app ở onboarding; không mở cửa sổ Thêm việc nhanh, không bật timer.
+**Chưa xong onboarding:** phím Thêm việc nhanh, phím bấm giờ và mục khay `Thêm việc nhanh` đều mở cửa sổ app ở onboarding; không mở cửa sổ Thêm việc nhanh, không bật timer.
 
 ### 3.6 Phím tắt toàn cục và Cài đặt › Windows
 
@@ -192,7 +192,7 @@ Theo WIN-05, SRS mục 2.4.
 |---|---|
 | Tự khởi động (công tắc, mục 3.7) | Bật |
 | Phím Thêm việc nhanh (ô phím) | Ctrl+Alt+N |
-| Phím bật/dừng timer (ô phím; *Nên có*) | Ctrl+Alt+Space |
+| Phím bấm giờ (ô phím; *Nên có*) | Ctrl+Alt+Space |
 
 Hai phím không trùng phím trong app ở [`viec.md`](viec.md) mục 3.14, vì phím trong app không có Ctrl+Alt.
 
@@ -204,8 +204,8 @@ Hai phím không trùng phím trong app ở [`viec.md`](viec.md) mục 3.14, vì
 
 - **Hợp lệ:** có Ctrl hoặc Alt (kèm Shift, Win được), cộng đúng một phím chính là chữ A–Z, số 0–9, F1–F12 hay Space. Alt+F4, Alt+Space và các tổ hợp đã có trong bảng phím trong app (Ctrl+D, Ctrl+Z, Ctrl+F, Ctrl+1 đến Ctrl+5) cũng không hợp lệ (điểm 2). Không hợp lệ thì ô không nhận, vẫn chờ, không báo.
 - Trong lúc ô đang chờ, hai phím toàn cục của app tạm không có tác dụng, để ô nhận được tổ hợp. Nhấn đúng phím đang có của ô thì ô giữ nguyên, không báo (điểm 14).
-- **Bị app khác chiếm** (Windows từ chối đăng ký): giữ phím cũ, dòng đỏ dưới ô "<phím> đang được app khác dùng", ví dụ "Ctrl+Alt+K đang được app khác dùng".
-- **Trùng phím kia:** giữ phím cũ, dòng đỏ "Đang dùng cho Thêm việc nhanh" hay "Đang dùng cho bật/dừng timer".
+- **Bị app khác chiếm** (Windows từ chối đăng ký): giữ phím cũ, dòng đỏ dưới ô "<phím> đang được phần mềm khác dùng", ví dụ "Ctrl+Alt+K đang được phần mềm khác dùng".
+- **Trùng phím kia:** giữ phím cũ, dòng đỏ "Đang dùng cho Thêm việc nhanh" hay "Đang dùng cho bấm giờ".
 - Dòng đỏ của một lần đổi mất khi đổi được phím hay khi rời Cài đặt › Windows (điểm 15).
 - Không có nút tắt hay xoá phím; không có nút về mặc định (điểm 16). Mỗi phím luôn có một tổ hợp.
 
@@ -213,9 +213,9 @@ Hai phím không trùng phím trong app ở [`viec.md`](viec.md) mục 3.14, vì
 
 - Phím chạy khi app còn chạy: cửa sổ app ẩn ở khay, thu nhỏ, đang hiện hay có focus. Thoát hẳn thì phím không còn tác dụng (WIN-05).
 - App đăng ký hai phím mỗi lần khởi động và mỗi lần mở Cài đặt › Windows.
-- **Phím bị chiếm lúc khởi động:** không toast, không dialog, không thông báo Windows. Phím đó không có tác dụng; mục khay `Thêm việc nhanh` vẫn dùng được. Cài đặt › Windows có dòng đỏ "<phím> đang được app khác dùng" dưới ô đó. Dòng này ở lại tới khi một lần thử lại (khởi động, mở Cài đặt › Windows) đăng ký được, hay người dùng đổi sang phím khác (điểm 15).
+- **Phím bị chiếm lúc khởi động:** không toast, không dialog, không thông báo Windows. Phím đó không có tác dụng; mục khay `Thêm việc nhanh` vẫn dùng được. Cài đặt › Windows có dòng đỏ "<phím> đang được phần mềm khác dùng" dưới ô đó. Dòng này ở lại tới khi một lần thử lại (khởi động, mở Cài đặt › Windows) đăng ký được, hay người dùng đổi sang phím khác (điểm 15).
 
-**Phím bật/dừng timer** (*Nên có*), mặc định Ctrl+Alt+Space:
+**Phím bấm giờ** (*Nên có*), mặc định Ctrl+Alt+Space:
 
 | Lúc bấm | Kết quả |
 |---|---|
@@ -363,12 +363,12 @@ Truy về: NT-WIN-05
 **FR-WIN-23** Cửa sổ Thêm việc nhanh và cửa sổ widget chỉ được tạo lần đầu cần tới. Đã tạo thì đóng hay ẩn chỉ ẩn cửa sổ, giữ renderer cho lần sau (WIN-09, TC-SRS-17, #20).
 Truy về: NT-WIN-05, NT-WIN-08
 
-**FR-WIN-24** Chưa xong onboarding thì phím Thêm việc nhanh, phím bật/dừng timer và mục khay `Thêm việc nhanh` mở cửa sổ app ở đúng màn onboarding đang làm (FR-OB-26); không mở cửa sổ Thêm việc nhanh, không bật timer. Màn Khôi phục dữ liệu (DB hỏng) đang hiện thì cũng vậy: cửa sổ app mở ở màn đó ([`du-lieu.md`](du-lieu.md) FR-DL-22) (PRD mục 6.4, #20, #23).
+**FR-WIN-24** Chưa xong onboarding thì phím Thêm việc nhanh, phím bấm giờ và mục khay `Thêm việc nhanh` mở cửa sổ app ở đúng màn onboarding đang làm (FR-OB-26); không mở cửa sổ Thêm việc nhanh, không bật timer. Màn Khôi phục dữ liệu (DB hỏng) đang hiện thì cũng vậy: cửa sổ app mở ở màn đó ([`du-lieu.md`](du-lieu.md) FR-DL-22) (PRD mục 6.4, #20, #23).
 Truy về: NT-WIN-05
 
 ### Phím tắt toàn cục và Cài đặt › Windows
 
-**FR-WIN-25** Cài đặt › Windows có ba dòng theo thứ tự: Tự khởi động (công tắc, mặc định bật), Phím Thêm việc nhanh (ô phím, mặc định Ctrl+Alt+N), Phím bật/dừng timer (ô phím, mặc định Ctrl+Alt+Space). Cả ba là cài đặt của máy. Phím bật/dừng timer bị cắt khi lập milestone code thì không có dòng thứ ba (SRS mục 2.4, #20).
+**FR-WIN-25** Cài đặt › Windows có ba dòng theo thứ tự: Tự khởi động (công tắc, mặc định bật), Phím Thêm việc nhanh (ô phím, mặc định Ctrl+Alt+N), Phím bấm giờ (ô phím, mặc định Ctrl+Alt+Space). Cả ba là cài đặt của máy. Phím bấm giờ bị cắt khi lập milestone code thì không có dòng thứ ba (SRS mục 2.4, #20).
 Truy về: NT-WIN-06, NT-WIN-07
 
 **FR-WIN-26** Ô phím hiện tổ hợp đang dùng. Bấm vào ô thì ô ghi "Nhấn tổ hợp phím…" và chờ; nhấn một tổ hợp hợp lệ thì lưu và đăng ký ngay, không có nút Lưu; Esc hay bấm ra ngoài ô thì huỷ, ô về phím cũ. Trong lúc ô chờ, hai phím toàn cục của app, phím trong app, Alt+F4 và Alt+Space không có tác dụng: tổ hợp nhấn vào chỉ để ô xét (điểm 24); nhấn đúng phím đang có của ô thì ô giữ nguyên, không báo (#20).
@@ -377,19 +377,19 @@ Truy về: NT-WIN-06
 **FR-WIN-27** Tổ hợp hợp lệ có Ctrl hoặc Alt (kèm Shift, Win được) cộng đúng một phím chính là chữ A–Z, số 0–9, F1–F12 hay Space. Alt+F4, Alt+Space và các tổ hợp đã có trong bảng phím trong app ở [`viec.md`](viec.md) mục 3.14 (Ctrl+D, Ctrl+Z, Ctrl+F, Ctrl+1 đến Ctrl+5) không hợp lệ. Tổ hợp không hợp lệ (chỉ có phím bổ trợ, không có Ctrl hay Alt, phím chính khác, hay thuộc danh sách vừa nêu) thì ô không nhận, vẫn chờ, không báo (#20).
 Truy về: NT-WIN-06
 
-**FR-WIN-28** Nhấn một tổ hợp hợp lệ mà Windows từ chối đăng ký vì app khác đang dùng thì ô giữ phím cũ, dưới ô có dòng đỏ "<phím> đang được app khác dùng"; phím cũ giữ nguyên trạng thái đăng ký. Nhấn tổ hợp đang dùng cho ô kia thì ô giữ phím cũ, dòng đỏ "Đang dùng cho Thêm việc nhanh" hay "Đang dùng cho bật/dừng timer". Dòng đỏ của lần đổi mất khi đổi được phím hay khi rời Cài đặt › Windows (WIN-05, #20).
+**FR-WIN-28** Nhấn một tổ hợp hợp lệ mà Windows từ chối đăng ký vì app khác đang dùng thì ô giữ phím cũ, dưới ô có dòng đỏ "<phím> đang được phần mềm khác dùng"; phím cũ giữ nguyên trạng thái đăng ký. Nhấn tổ hợp đang dùng cho ô kia thì ô giữ phím cũ, dòng đỏ "Đang dùng cho Thêm việc nhanh" hay "Đang dùng cho bấm giờ". Dòng đỏ của lần đổi mất khi đổi được phím hay khi rời Cài đặt › Windows (WIN-05, #20).
 Truy về: NT-WIN-06
 
 **FR-WIN-29** Cài đặt › Windows không có nút tắt, xoá phím hay về mặc định; mỗi phím luôn có một tổ hợp (#20).
 Truy về: NT-WIN-06
 
-**FR-WIN-30** App đăng ký hai phím mỗi lần khởi động và mỗi lần mở Cài đặt › Windows. Phím bị app khác chiếm lúc khởi động thì không có toast, dialog hay thông báo Windows; phím đó không có tác dụng; mục khay `Thêm việc nhanh` vẫn dùng được; Cài đặt › Windows có dòng đỏ "<phím> đang được app khác dùng" dưới ô đó, ở lại tới khi một lần đăng ký lại thành công hay người dùng đổi phím (WIN-05, #20).
+**FR-WIN-30** App đăng ký hai phím mỗi lần khởi động và mỗi lần mở Cài đặt › Windows. Phím bị app khác chiếm lúc khởi động thì không có toast, dialog hay thông báo Windows; phím đó không có tác dụng; mục khay `Thêm việc nhanh` vẫn dùng được; Cài đặt › Windows có dòng đỏ "<phím> đang được phần mềm khác dùng" dưới ô đó, ở lại tới khi một lần đăng ký lại thành công hay người dùng đổi phím (WIN-05, #20).
 Truy về: NT-WIN-06
 
 **FR-WIN-31** Phím tắt toàn cục chạy khi app còn chạy, kể cả khi cửa sổ app ẩn ở khay, thu nhỏ hay có focus. Thoát hẳn thì phím không còn tác dụng (WIN-05).
 Truy về: NT-WIN-05, NT-WIN-06
 
-**FR-WIN-32** (*Nên có*) Phím bật/dừng timer (mặc định Ctrl+Alt+Space): timer đang chạy thì ⏸ như ⏸ trên dòng (FR-TT-11); đang nghỉ thì Tiếp tục công việc (FR-TT-26); chưa chạy thì timer chạy cho dòng chạy gần nhất (việc hay subtask, tính cả lần chạy dưới 5 phút không thành bản ghi) theo FR-TT-10 và FR-BL-31. Chưa có dòng chạy gần nhất, hay dòng đó đã xong, việc của nó đã xong, đang ở Drift hay trong thùng rác, thì không làm gì, không báo; app không tìm sang dòng khác. Phím không mở cửa sổ app hay màn Tập trung; cửa sổ app đang có focus thì màn đang xem không đổi. Widget hiện theo FR-TT-27 (#20).
+**FR-WIN-32** (*Nên có*) Phím bấm giờ (mặc định Ctrl+Alt+Space): timer đang chạy thì ⏸ như ⏸ trên dòng (FR-TT-11); đang nghỉ thì Tiếp tục công việc (FR-TT-26); chưa chạy thì timer chạy cho dòng chạy gần nhất (việc hay subtask, tính cả lần chạy dưới 5 phút không thành bản ghi) theo FR-TT-10 và FR-BL-31. Chưa có dòng chạy gần nhất, hay dòng đó đã xong, việc của nó đã xong, đang ở Drift hay trong thùng rác, thì không làm gì, không báo; app không tìm sang dòng khác. Phím không mở cửa sổ app hay màn Tập trung; cửa sổ app đang có focus thì màn đang xem không đổi. Widget hiện theo FR-TT-27 (#20).
 Truy về: NT-WIN-09
 
 ### Tự khởi động
@@ -471,9 +471,9 @@ Hai điểm dưới đây khác câu nguồn của #20; người dùng duyệt t
 ### Phím tắt toàn cục
 
 14. **Bấm ra ngoài ô phím khi ô đang chờ là huỷ, như Esc.** Trong lúc ô chờ, hai phím toàn cục của app tạm không có tác dụng, không thì nhấn Ctrl+Alt+N vào ô Thêm việc nhanh sẽ mở cửa sổ Thêm việc nhanh. Nhấn đúng phím đang có của ô thì ô giữ nguyên, không báo trùng (FR-WIN-26).
-15. **Dòng đỏ của một lần đổi** mất khi đổi được phím hay khi rời Cài đặt › Windows; dòng đỏ do phím bị chiếm lúc khởi động ở lại tới khi đăng ký lại được hay người dùng đổi phím. Phím Windows giữ riêng (Windows từ chối đăng ký) cũng báo "đang được app khác dùng" (FR-WIN-28, 30).
+15. **Dòng đỏ của một lần đổi** mất khi đổi được phím hay khi rời Cài đặt › Windows; dòng đỏ do phím bị chiếm lúc khởi động ở lại tới khi đăng ký lại được hay người dùng đổi phím. Phím Windows giữ riêng (Windows từ chối đăng ký) cũng báo "đang được phần mềm khác dùng" (FR-WIN-28, 30).
 16. **Không có nút về mặc định**, cùng tinh thần "không có nút tắt hay xoá phím" của #20 (FR-WIN-29).
-17. **"Dòng chạy gần nhất" của phím bật/dừng timer** là việc hay subtask có lần chạy kết thúc muộn nhất, kể cả lần kết thúc do tự dừng và lần dưới 5 phút không thành bản ghi (FR-TT-14). App nhớ dòng này riêng (SRS mục 2.2, dòng Timer đang chạy), không suy ra từ bản ghi. Dòng đó không chạy được thì không làm gì, không tìm sang dòng khác. Phím không mở màn Tập trung, khác ▶ trên dòng việc (FR-VIEC-72): #20 chỉ nói "không mở cửa sổ app", nên khi cửa sổ app đang hiện, màn đang xem cũng giữ nguyên. "Chưa xong" xét cả dòng đó và việc của nó: subtask chưa xong của một việc đã xong thì không chạy. Việc ở Drift hay thùng rác thì không làm gì (▶ không có ở Drift, FR-VIEC-72). Việc ở một ngày khác hôm nay thì ▶ xếp nó vào hôm nay, như ▶ trên dòng (FR-VIEC-72). Không làm gì thì không có âm thanh hay báo nào (FR-WIN-32).
+17. **"Dòng chạy gần nhất" của phím bấm giờ** là việc hay subtask có lần chạy kết thúc muộn nhất, kể cả lần kết thúc do tự dừng và lần dưới 5 phút không thành bản ghi (FR-TT-14). App nhớ dòng này riêng (SRS mục 2.2, dòng Timer đang chạy), không suy ra từ bản ghi. Dòng đó không chạy được thì không làm gì, không tìm sang dòng khác. Phím không mở màn Tập trung, khác ▶ trên dòng việc (FR-VIEC-72): #20 chỉ nói "không mở cửa sổ app", nên khi cửa sổ app đang hiện, màn đang xem cũng giữ nguyên. "Chưa xong" xét cả dòng đó và việc của nó: subtask chưa xong của một việc đã xong thì không chạy. Việc ở Drift hay thùng rác thì không làm gì (▶ không có ở Drift, FR-VIEC-72). Việc ở một ngày khác hôm nay thì ▶ xếp nó vào hôm nay, như ▶ trên dòng (FR-VIEC-72). Không làm gì thì không có âm thanh hay báo nào (FR-WIN-32).
 
 ### Tự khởi động
 

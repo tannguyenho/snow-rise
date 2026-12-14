@@ -8,7 +8,7 @@ Bước nào kiểm một điểm suy ra của `agent.md` mục 7 thì Ghi chú 
 
 **Mặc định riêng của file này** (khác khuôn mục 6): agent giả (khuôn mục 10, TEST-03), lần dò Claude Code đạt nên tab Agent là khung trò chuyện; MAU-TRONG; "Đồng hồ: T3 08/12/2026 09:00"; tab Agent mở ở thanh bên của màn Hôm nay; model và effort "Mặc định"; chưa có cuộc, ghi nhớ hay lịch chạy nào. Test case ghi khác thì theo test case.
 
-**Kịch bản của agent giả** ghi ở trường Dữ liệu, mỗi lượt là một dãy: chữ; gọi tool, viết bằng tên tool của [`mcp-local.md`](../mcp-local.md) mục 4 kèm việc nó làm, ví dụ "`update_tasks` dời A sang 09/12". Câu chỉ có động từ, không ghi tên tool, là một lời gọi riêng của tool tương ứng: dời, đặt timebox, xong, đổi trường, đổi channel, gắn mục tiêu → `update_tasks`; tạo việc → `create_tasks`; chuyển vào thùng rác → `trash_tasks`; khôi phục → `restore_tasks`; tạo, đổi màu channel → `save_channels`; tạo, sửa, hoàn thành mục tiêu → `save_goals`; thêm, sửa, xoá ghi nhớ → `save_memories`. Lỗi của tool ghi bằng mã ở mục 6 của file đó; "chờ n giây" để lượt còn đang chạy; câu hỏi kèm lựa chọn; trường stream-json (context, giới hạn context, quota, skills, ID phiên); lỗi (thoát với mã lỗi, mất đăng nhập, hết quota). Agent giả ghi lại tham số dòng lệnh, thư mục làm việc và nội dung harness của mỗi lần được gọi, để test đọc lại. Không kịch bản nào kiểm câu chữ của mô hình ([ADR-0002](../../adr/0002-nhip-chay-bang-agent-claude-code-cua-nguoi-dung.md)).
+**Kịch bản của agent giả** ghi ở trường Dữ liệu, mỗi lượt là một dãy: chữ; gọi tool, viết bằng tên tool của [`mcp-local.md`](../mcp-local.md) mục 4 kèm việc nó làm, ví dụ "`update_tasks` dời A sang 09/12". Câu chỉ có động từ, không ghi tên tool, là một lời gọi riêng của tool tương ứng: dời, đặt timebox, xong, đổi trường, đổi channel, gắn mục tiêu → `update_tasks`; tạo việc → `create_tasks`; chuyển vào thùng rác → `trash_tasks`; khôi phục → `restore_tasks`; tạo, đổi màu channel → `save_channels`; tạo, sửa, hoàn thành mục tiêu → `save_goals`; thêm, sửa, xoá ghi nhớ → `save_memories`. Lỗi của tool ghi bằng mã ở mục 6 của file đó; "chờ n giây" để lượt còn đang chạy; câu hỏi kèm lựa chọn; trường stream-json (context, giới hạn context, quota, skills, ID phiên); lỗi (thoát với mã lỗi, mất đăng nhập, hết giới hạn dùng). Agent giả ghi lại tham số dòng lệnh, thư mục làm việc và nội dung harness của mỗi lần được gọi, để test đọc lại. Không kịch bản nào kiểm câu chữ của mô hình ([ADR-0002](../../adr/0002-nhip-chay-bang-agent-claude-code-cua-nguoi-dung.md)).
 
 ---
 
@@ -250,8 +250,8 @@ Ghi chú: theo điểm 14.
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Ở cuộc trống, chưa có lượt nào trên app, gõ `/` | Danh sách ghi chưa có dữ liệu |
-| 2 | Esc, gửi một tin. Lượt xong. Gõ `/` | Danh sách có ba skills |
+| 1 | Ở cuộc trống, chưa có lượt nào trên app, gõ `/` | Danh sách không có tiêu đề, ghi "Chưa có dữ liệu" |
+| 2 | Esc, gửi một tin. Lượt xong. Gõ `/` | Danh sách có ba tên skill, không có tiêu đề |
 | 3 | Gõ "tong" | Chỉ còn "tong-ket-tuan" |
 | 4 | Enter | Ô chat là "/tong-ket-tuan " ; chưa có tin nào được gửi |
 | 5 | Gõ "ab /" | Không hiện danh sách (`/` không ở đầu ô) |
@@ -271,11 +271,11 @@ Ghi chú: bước 1 theo điểm 15.
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Ở cuộc trống, hover vòng context | Vòng rỗng; "Context --"; hai thanh quota ghi `--` (chưa có lượt nào trên app) |
-| 2 | Gửi tin, lượt 1 xong. Hover | Vòng tô 42%, màu thường; "Context 84k / 200k"; thanh 5 giờ 42%, reset 14:30; thanh 7 ngày 31%, reset T5 10/12 09:00 |
+| 1 | Ở cuộc trống, hover vòng context | Vòng rỗng; "Cuộc này đầy --"; hai thanh quota ghi `--` (chưa có lượt nào trên app) |
+| 2 | Gửi tin, lượt 1 xong. Hover | Vòng tô 42%, màu thường; "Cuộc này đầy 42%", không có số token; thanh 5 giờ "42% · làm mới 14:30"; thanh 7 ngày "31% · làm mới T5 10/12 09:00" |
 | 3 | Gửi tin, lượt 2 xong | Vòng tô 85%, màu cảnh báo |
-| 4 | Bấm +, hover vòng | Vòng rỗng, "Context --"; hai thanh quota vẫn hiện số của lượt 2 |
-| 5 | Gửi tin, lượt 3 xong. Hover | "Context --"; thanh 5 giờ 45%. Lượt không lỗi |
+| 4 | Bấm +, hover vòng | Vòng rỗng, "Cuộc này đầy --"; hai thanh quota vẫn hiện số của lượt 2 |
+| 5 | Gửi tin, lượt 3 xong. Hover | "Cuộc này đầy --"; thanh 5 giờ 45%. Lượt không lỗi |
 | 6 | Mở lại cuộc của bước 3 | Vòng tô 85%, màu cảnh báo |
 
 Ghi chú: 84.000 / 200.000 = 42%; 170.000 / 200.000 = 85% ≥ 80%. Bước 4 theo điểm 16; bước 5 theo điểm 12.
@@ -293,7 +293,7 @@ Ghi chú: 84.000 / 200.000 = 42%; 170.000 / 200.000 = 85% ≥ 80%. Bước 4 the
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Mở dropdown model, rồi effort | Model: "Mặc định của Claude Code", M1, M2. Effort: "Mặc định" và các mức theo model đang chọn |
+| 1 | Xem hai dropdown, mở dropdown model, rồi effort | Không có nhãn chữ "Model", "Effort"; dropdown effort có icon phía trước. Model: "Mặc định của Claude Code", M1, M2. Effort: "Mặc định" và các mức theo model đang chọn, bằng chữ Việt |
 | 2 | Ở C1 chọn M1, Cao. Gửi tin; trong lúc lượt chạy, đổi sang M2 | Lượt đang chạy là M1, Cao. Effort về "Mặc định" vì M2 không có Cao |
 | 3 | Lượt xong, gửi tin nữa | Lần gọi dùng M2, không có tham số effort |
 | 4 | Bấm +, xem hai dropdown | M2, "Mặc định" (lựa chọn gần nhất) |
@@ -354,7 +354,7 @@ Ghi chú: bước 2 theo điểm 17.
 | 1 | Gửi "Dời A sang mai" | Với (a), (b): A ở 09/12; khối Đã thay đổi có dòng A; dưới đó là dòng lỗi nói rõ loại lỗi và nút Thử lại. Với (c), lượt thứ hai lỗi "không tìm thấy Claude Code", tab Agent vẫn hiện |
 | 2 | Đổi agent giả sang chạy bình thường, bấm Thử lại | Lượt mới chạy; agent giả nhận lại đúng tin "Dời A sang mai". A vẫn ở 09/12 từ lượt lỗi |
 
-#### TC-AG-19 · Hết quota vẫn gửi được, lượt thất bại
+#### TC-AG-19 · Hết giới hạn dùng vẫn gửi được, lượt thất bại
 
 | | |
 |---|---|
@@ -363,12 +363,12 @@ Ghi chú: bước 2 theo điểm 17.
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | Mặc định. Lượt trước đó báo quota 5 giờ 100%, reset 14:30 |
-| Dữ liệu | Agent giả trả lỗi hết quota, reset 14:30 |
+| Dữ liệu | Agent giả trả lỗi hết giới hạn dùng, làm mới lúc 14:30 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Hover vòng context | Thanh 5 giờ 100% |
-| 2 | Gõ một tin, Enter | Ô chat không chặn; tin gửi đi; lượt thất bại với dòng "Hết quota tới 14:30" và nút Thử lại |
+| 2 | Gõ một tin, Enter | Ô chat không chặn; tin gửi đi; lượt thất bại với dòng "Hết giới hạn dùng tới 14:30" và nút Thử lại |
 
 #### TC-AG-20 · Không nói tiếp được phiên cũ
 
@@ -872,7 +872,7 @@ Ghi chú: theo điểm 34, 35.
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Gửi tin, lượt 1 xong | Cuộc có khối đề xuất với đủ tên, giờ, các thứ, lời nhắn của L, model M1, effort Thấp, hai nút [Tạo lịch] [Không]; chưa có lịch mới |
+| 1 | Gửi tin, lượt 1 xong | Cuộc có khối đề xuất với đủ tên, giờ, các thứ, lời nhắn của L, model và effort ghi liền nhau "M1 · Thấp" không có nhãn trường, hai nút [Tạo lịch] [Không]; chưa có lịch mới |
 | 2 | Bấm [Tạo lịch] | Có L, đang bật, model M1, effort Thấp |
 | 3 | Gửi tin, lượt 2 | `propose_schedule` trả `items_rejected`, mục `index` 0 mã `limit_reached`; vẫn 10 lịch; không có khối đề xuất |
 | 4 | Xoá một lịch (còn 9). Agent giả gọi `propose_schedule` với tên 61 ký tự; với không thứ nào; với lời nhắn 2.001 ký tự | Cả ba trả `items_rejected`, mục `index` 0 mã `invalid_value`; không có khối đề xuất; vẫn 9 lịch |
@@ -970,11 +970,11 @@ Ghi chú: theo điểm 41.
 | Ưu tiên | P2 |
 | Cách chạy | Giao diện |
 | Tiền điều kiện | Mặc định, thêm lịch L "Kế hoạch sáng" 09:30 mọi thứ. Người dùng đang ở màn Bảng, tab Lưu trữ mở |
-| Dữ liệu | Lượt của L: hết quota, reset 14:30 |
+| Dữ liệu | Lượt của L: hết giới hạn dùng, làm mới lúc 14:30 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Đồng hồ tới 09:30 | Cuộc "Kế hoạch sáng · T3 8/12" có dòng "Hết quota tới 14:30". Lần chạy gần nhất của L ghi Lỗi. Có toast "Mình chưa chạy được «Kế hoạch sáng»" / "Hết quota tới 14:30 · Mở cuộc để thử lại" |
+| 1 | Đồng hồ tới 09:30 | Cuộc "Kế hoạch sáng · T3 8/12" có dòng "Hết giới hạn dùng tới 14:30". Lần chạy gần nhất của L ghi Lỗi. Có toast "Mình chưa chạy được «Kế hoạch sáng»" / "Hết giới hạn dùng tới 14:30 · Mở cuộc để thử lại" |
 
 #### TC-AG-51 · Lịch chạy khi màn hình khoá và khi máy ngủ
 
@@ -1054,7 +1054,7 @@ Ghi chú: Thủ công vì thông báo Windows cần Windows thật. Bước 3 kh
 |---|---|---|
 | 1 | Gửi "Dời A và B sang mai", chờ tới khi A đã dời | Lượt đang chạy; A ở 09/12 |
 | 2 | Thoát hẳn app từ khay | App không hỏi gì, tiến trình tắt. Agent giả bị dừng giữa lượt |
-| 3 | Mở lại app, mở cuộc đó | Chữ "Mình dời A trước" còn. Khối Đã thay đổi có đúng một dòng A, có Hoàn tác. Dưới đó là dòng lỗi "Lượt bị ngắt vì app đã thoát" kèm Thử lại. A ở 09/12, B vẫn ở 08/12. Không có toast |
+| 3 | Mở lại app, mở cuộc đó | Chữ "Mình dời A trước" còn. Khối Đã thay đổi có đúng một dòng A, có Hoàn tác. Dưới đó là dòng lỗi "Lượt bị ngắt vì Snow Rise đã thoát" kèm Thử lại. A ở 09/12, B vẫn ở 08/12. Không có toast |
 | 4 | Bấm Thử lại | Lượt mới chạy; agent giả nhận lại đúng tin "Dời A và B sang mai" |
 
 ---

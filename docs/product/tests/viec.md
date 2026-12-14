@@ -133,7 +133,7 @@ Thêm việc khi app đang ẩn, bằng phím tắt toàn cục hoặc menu khay
 | Ưu tiên | P2 |
 | Cách chạy | Thủ công |
 | Tiền điều kiện | MAU-TRONG. App đang mở |
-| Ghi chú | Ô phím, phím bị app khác chiếm, trùng phím bật/dừng timer: TC-WIN-20 đến TC-WIN-23 ở [`windows.md`](windows.md). Cửa sổ Thêm việc nhanh như một cửa sổ Windows (vị trí, focus, bấm ra ngoài): TC-WIN-14 đến TC-WIN-18 |
+| Ghi chú | Ô phím, phím bị app khác chiếm, trùng phím bấm giờ: TC-WIN-20 đến TC-WIN-23 ở [`windows.md`](windows.md). Cửa sổ Thêm việc nhanh như một cửa sổ Windows (vị trí, focus, bấm ra ngoài): TC-WIN-14 đến TC-WIN-18 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
@@ -250,7 +250,7 @@ Xem và sửa một việc trong popup Chi tiết việc.
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Bấm A ở màn Hôm nay | Popup Chi tiết việc. Header: channel, ưu tiên, ngày dự định 08/12 không kèm giờ (A chưa có timebox đã đặt; giờ tạm chỉ hiện trên lịch, FR-BL-29), hạn chót, nút + Subtask, menu ⋯, nút đóng. Body: dòng mục tiêu M, ô xong, tiêu đề, nút Bắt đầu, Kế hoạch, Thực tế `--:--`, ghi chú, dòng lịch sử "Tạo việc". Không có khối subtask, không có dòng lặp, không có nút Lưu |
+| 1 | Bấm A ở màn Hôm nay | Popup Chi tiết việc. Header: channel, ưu tiên, ngày dự định 08/12 không kèm giờ (A chưa có timebox đã đặt; giờ tạm chỉ hiện trên lịch, FR-BL-29), hạn chót, nút + Bước, menu ⋯, nút đóng. Body: dòng mục tiêu M, ô xong, tiêu đề, nút Bắt đầu, Kế hoạch, Thực tế `--:--`, ghi chú, dòng lịch sử "Tạo việc". Không có khối subtask, không có dòng lặp, không có nút Lưu |
 | 2 | Sửa tiêu đề thành "Viết đề xuất v2", bấm sang ô ghi chú | Dòng việc A ở màn Hôm nay đổi tiêu đề |
 | 3 | Gõ ghi chú "Gửi trước thứ Sáu", chờ 1 giây, đóng popup, mở lại | Ghi chú còn nguyên |
 | 4 | Đổi Ưu tiên sang Gấp, đóng popup ngay, mở lại | Ưu tiên là Gấp |
@@ -415,7 +415,7 @@ Hoàn thành, đổi ngày, cho vào Drift và timer theo #7.
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Mở chi tiết A | Không có khối subtask |
-| 2 | Bấm + Subtask, gõ "Gom số liệu", Enter, gõ "Vẽ biểu đồ", Enter, gõ "Viết kết luận" | Ba subtask theo đúng thứ tự đó; mỗi Enter thêm một dòng mới ngay dưới |
+| 2 | Bấm + Bước, gõ "Gom số liệu", Enter, gõ "Vẽ biểu đồ", Enter, gõ "Viết kết luận" | Ba subtask theo đúng thứ tự đó; mỗi Enter thêm một dòng mới ngay dưới |
 | 3 | Kéo "Viết kết luận" lên đầu, đóng và mở lại popup | Thứ tự mới được giữ |
 | 4 | Đánh dấu xong "Gom số liệu" | Dòng việc A hiện "1/3" |
 | 5 | Sửa "Vẽ biểu đồ" thành "Vẽ hai biểu đồ", bấm ra ngoài | Tiêu đề mới được lưu |

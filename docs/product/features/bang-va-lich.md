@@ -1,6 +1,6 @@
 # Nhóm Bảng và Lịch
 
-Cập nhật: 11/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#51), sửa theo #17 (#58), sửa theo #19 (#65), sửa theo #22 (#76), sửa FR-BL-02, 28 theo #74 (#79); sửa câu chữ theo #25 (#99)
+Cập nhật: 14/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#51), sửa theo #17 (#58), sửa theo #19 (#65), sửa theo #22 (#76), sửa FR-BL-02, 28 theo #74 (#79); sửa câu chữ theo #25 (#99); tên hiển thị theo #100 (#103)
 
 Flow, checklist nghiệm thu và FR của màn Bảng, màn Lịch, và các quy tắc chung về ngày đã qua, timebox, giờ làm. Nguồn là kết quả grilling ở #16 cùng bốn ADR:
 
@@ -24,7 +24,7 @@ Câu chữ trên giao diện trong file này là nhãn làm việc, đã soát t
 | Ngày làm việc là ngày lịch; giờ làm dùng ra sao | Màn Chọn giờ làm việc và các màn khác của onboarding: [`onboarding.md`](onboarding.md) FR-OB-11 đến 13. Chỉnh giờ làm ở Cài đặt › Lịch: [`cai-dat.md`](cai-dat.md) FR-CD-10 đến 12. Đổi timezone: FR-CD-28 đến 31 |
 | Màn Bảng: cuộn, header, cột, kéo thả, phím | Dòng việc, ▶ / ⏸, popup Thêm việc, Chi tiết việc: [`viec.md`](viec.md) mục 3.1, 3.3, 3.15 |
 | Ngày đã qua ở mọi chỗ hiện một ngày: hiển thị, nhận việc thả vào để log | Danh sách hôm nay, việc hiện ké, xếp ngầm: [`hom-nay.md`](hom-nay.md) mục 3.5–3.7 |
-| Bộ lọc channel dạng `#personal +2 ×` (quy tắc chung cho mọi bộ lọc) | Bộ lọc của Lưu trữ, tab Hôm nay và tab Lịch ở màn Lưu trữ: [`drift.md`](drift.md) |
+| Bộ lọc channel dạng `#Cá nhân +2 ×` (quy tắc chung cho mọi bộ lọc) | Bộ lọc của Lưu trữ, tab Hôm nay và tab Lịch ở màn Lưu trữ: [`drift.md`](drift.md) |
 | Màn Lịch: kiểu xem, header, trục giờ, thanh bên có tab Hôm nay | Kết nối Google, chọn lịch, lỗi kết nối, đồng bộ, nút ↻ của timebox chưa đồng bộ: [`lich-google.md`](lich-google.md) FR-GC-01 đến 09, 14 đến 16, 21 đến 26; SRS mục 6 |
 | Timebox đã đặt, timebox tạm, block, khối chồng, timebox khi chạy timer và khi xong việc | Màn Tập trung, timer, bản ghi thời gian, tự dừng: [`tap-trung.md`](tap-trung.md). Nhắc trước giờ bắt đầu của timebox đã đặt (Việc tới giờ): [`thong-bao.md`](thong-bao.md) FR-TB-18 đến 22 |
 | Cách vẽ sự kiện Google trên lịch, popover sự kiện | Agent xếp lịch trong giờ làm, tránh giờ bận: [`agent.md`](agent.md) FR-AG-06, 28; tool `get_days`, `update_tasks`: [`mcp-local.md`](../mcp-local.md) |
@@ -195,11 +195,11 @@ Quy tắc chung cho bộ lọc channel ở Hôm nay, Bảng, Lịch, và cho hai
 
 ```
 Chưa lọc:          [Bộ lọc]
-Một channel:       [#personal ×]
-Nhiều channel:     [#personal +2 ×]
+Một channel:       [#Cá nhân ×]
+Nhiều channel:     [#Cá nhân +2 ×]
 ```
 
-- Nút ghi `Bộ lọc` khi chưa lọc. Chọn một channel thì nút thành `#personal ×`, kèm chấm màu như dropdown channel (FR-VIEC-74); chọn nhiều thì `#personal +2 ×`, tên là channel đứng đầu theo thứ tự channel. Bấm phần tên thì mở lại danh sách chọn; bấm × thì bỏ lọc.
+- Nút ghi `Bộ lọc` khi chưa lọc. Chọn một channel thì nút thành `#Cá nhân ×`, kèm chấm màu như dropdown channel (FR-VIEC-74); chọn nhiều thì `#Cá nhân +2 ×`, tên là channel đứng đầu theo thứ tự channel. Bấm phần tên thì mở lại danh sách chọn; bấm × thì bỏ lọc.
 - Không còn dòng "Đang lọc · Bỏ lọc".
 - Bộ lọc chỉ ẩn, không đổi vị trí của việc nào. Thanh tiến độ và tổng tính theo việc đang hiện (FR-HN-08).
 - **Không lưu:** rời màn hay thoát hẳn app thì mất; ẩn cửa sổ xuống khay thì giữ. Mỗi màn có bộ lọc riêng. Riêng bộ lọc của Lưu trữ dùng chung giữa màn và tab Lưu trữ, nên đổi màn không làm mất, chỉ thoát hẳn app mới mất (FR-DRIFT-20).
@@ -446,7 +446,7 @@ Truy về: NT-BL-05
 
 ### Bộ lọc channel
 
-**FR-BL-14** Bộ lọc channel ở Hôm nay, Bảng và Lịch, cùng hai bộ lọc của Lưu trữ, là một nút: chưa lọc thì ghi `Bộ lọc` (ở Lưu trữ ghi tên bộ lọc, `Channel` hay `Ưu tiên`); chọn một giá trị thì thành `#personal ×` (kèm chấm màu với channel); chọn nhiều thì `#personal +2 ×`, tên là giá trị đứng đầu theo thứ tự. Bấm phần tên thì mở lại danh sách chọn; bấm × thì bỏ lọc. Không có dòng "Đang lọc · Bỏ lọc". Bộ lọc chỉ ẩn, không đổi vị trí, và không áp cho các tab ở thanh bên; không lưu khi rời màn hay thoát app; giữ khi ẩn xuống khay. Mỗi màn có bộ lọc riêng; bộ lọc của Lưu trữ dùng chung giữa màn và tab, nên chỉ mất khi thoát hẳn app (FR-DRIFT-20) (#16; thay "Đang lọc · Bỏ lọc" ở FR-HN-08, FR-DRIFT-19).
+**FR-BL-14** Bộ lọc channel ở Hôm nay, Bảng và Lịch, cùng hai bộ lọc của Lưu trữ, là một nút: chưa lọc thì ghi `Bộ lọc` (ở Lưu trữ ghi tên bộ lọc, `Channel` hay `Ưu tiên`); chọn một giá trị thì thành `#Cá nhân ×` (kèm chấm màu với channel); chọn nhiều thì `#Cá nhân +2 ×`, tên là giá trị đứng đầu theo thứ tự. Bấm phần tên thì mở lại danh sách chọn; bấm × thì bỏ lọc. Không có dòng "Đang lọc · Bỏ lọc". Bộ lọc chỉ ẩn, không đổi vị trí, và không áp cho các tab ở thanh bên; không lưu khi rời màn hay thoát app; giữ khi ẩn xuống khay. Mỗi màn có bộ lọc riêng; bộ lọc của Lưu trữ dùng chung giữa màn và tab, nên chỉ mất khi thoát hẳn app (FR-DRIFT-20) (#16; thay "Đang lọc · Bỏ lọc" ở FR-HN-08, FR-DRIFT-19).
 Truy về: NT-BL-06
 
 **FR-BL-15** Trên Lịch, bộ lọc ẩn block timebox (đã đặt và tạm) và dòng việc ở Tháng của việc không khớp; sự kiện Google không bị lọc. Hàng tạm vẫn tính trên mọi việc của ngày, nên khối của việc đang hiện không đổi chỗ khi lọc (ADR-0018).

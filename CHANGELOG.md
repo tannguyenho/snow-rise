@@ -2,6 +2,12 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-15 · Vẽ Splash và onboarding trên Subframe (#122)
+
+- Canvas Onboarding có 18 page theo FR-OB: Splash; Giới thiệu và ba trạng thái rê lên card; Chọn giờ làm việc (thường, đang kéo); Kết nối lịch (chưa kết nối, đang chờ trình duyệt, đã kết nối, thiếu quyền); Kết nối agent (đang dò, đã tìm thấy, chưa cài, chưa đăng nhập, cần cập nhật). Kiểm ở 1440, 1280, 960 và 960 × 600.
+- Component mới: `_EL_IntroCard`, `_EL_StepDots`, `_EL_WorkHoursSlider`, `_MC_ConnectStatus` (khối dò dùng chung), `_SF_Splash` và bốn `_SF_Onboarding…`. `_TP_Onboarding` thành khung cửa sổ có vùng kéo và nút cửa sổ, bỏ Header. `_EL_RangeSlider` thêm trạng thái đang kéo.
+- Page onboarding cũ chuyển sang canvas Draft; `_SF_OnboardingStep`, `_SF_WelcomeHero`, `_SF_WorkHoursRange` chuyển vào folder Draft. `apps/docs/ARCHITECH-COMPONENT.md` cập nhật theo.
+
 ## 2026-12-15 · Bộ dữ liệu mẫu dùng chung cho design (#109)
 
 - `design/DU-LIEU-MAU.md`: một tuần dùng thật trong tuần tham chiếu 07–13/12/2026, hôm nay T4 09/12 10:40, cụ thể hoá MAU-TUAN. Bốn channel (Công việc, Cá nhân, Dự án Hoa Sen, Sức khoẻ), năm mục tiêu đủ ba trạng thái, ba series, việc ở bốn trạng thái kèm việc dở, quá hạn, hiện ké, lần bỏ lỡ; bước, bản ghi thời gian, khung giờ, sự kiện Google, sáu ngăn Lưu trữ, thùng rác, bốn cuộc trò chuyện với agent, lịch chạy, ghi nhớ.

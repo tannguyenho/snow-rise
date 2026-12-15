@@ -22,6 +22,21 @@ Cập nhật: 15/12/2026.
 | 0.6 | Phần còn lại của Cài đặt · xuất và nhập | Phần chỉnh sửa ít dùng |
 | 1.0 | Test chung (PERF, A11Y, SAFE) · updater · bí mật phát hành · dùng liên tục 2 tuần | Tiêu chí xong của PRD mục 3 |
 
+## Phần thuộc lát sau
+
+Mỗi lát build trọn màn của mình; phần thuộc lát sau ẩn hẳn, không disable, không có chữ "sắp có", lát tới thì bật ([ADR-0040](../docs/adr/0040-phan-thuoc-lat-sau-an-han-moi-lat-bat-phan-cua-minh.md), #112). Ở 0.1:
+
+| Phần ẩn | Bật ở |
+|---|---|
+| Cột mục tiêu, chip Mục tiêu, ⋯ › Đặt mục tiêu | 0.2 |
+| Lặp lại (chip, menu, dòng lặp trong Chi tiết việc) | 0.2 |
+| Lựa chọn "Lưu trữ" ở chip Ngày; bước trôi vào Drift (số ngày bị hoãn đếm từ ngày 0.2 chạy lần đầu) | 0.2 |
+| ▶ / ⏸, Thực tế, nút Bắt đầu | 0.4 |
+| Thanh bên phải và nút thu / mở của nó | lát đầu tiên có tab ở thanh bên |
+| Tab Agent; Xong ở màn Kết nối agent mở tab Agent | 0.5 |
+
+Màn Kết nối agent ở onboarding vẫn dò Claude Code thật và lưu kết quả từ 0.1.
+
 ## Prototype và spike
 
 Chỉ để trả lời một câu hỏi, dùng xong bỏ.

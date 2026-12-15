@@ -2,6 +2,10 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-15 · Phạm vi màn ở bản 0.1: phần thuộc lát sau ẩn hẳn (#112)
+
+- [ADR-0040](docs/adr/0040-phan-thuoc-lat-sau-an-han-moi-lat-bat-phan-cua-minh.md): mỗi lát build trọn màn của mình, phần thuộc lát sau ẩn hẳn, không disable; bước trôi vào Drift tắt ở 0.1, bật ở 0.2 với số ngày bị hoãn đếm từ ngày 0.2 chạy lần đầu. Bảng phần ẩn ở `planning/phien-ban.md`.
+
 ## 2026-12-15 · Bộ dữ liệu mẫu dùng chung cho design (#109)
 
 - `design/DU-LIEU-MAU.md`: một tuần dùng thật trong tuần tham chiếu 07–13/12/2026, hôm nay T4 09/12 10:40, cụ thể hoá MAU-TUAN. Bốn channel (Công việc, Cá nhân, Dự án Hoa Sen, Sức khoẻ), năm mục tiêu đủ ba trạng thái, ba series, việc ở bốn trạng thái kèm việc dở, quá hạn, hiện ké, lần bỏ lỡ; bước, bản ghi thời gian, khung giờ, sự kiện Google, sáu ngăn Lưu trữ, thùng rác, bốn cuộc trò chuyện với agent, lịch chạy, ghi nhớ.

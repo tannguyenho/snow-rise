@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "quick-add",
+  "description": "Thêm việc nhanh: chưa gọi gì. Sau này chỉ tạo việc và đọc channel, mục tiêu.",
+  "windows": ["quick-add"],
+  "permissions": []
+}

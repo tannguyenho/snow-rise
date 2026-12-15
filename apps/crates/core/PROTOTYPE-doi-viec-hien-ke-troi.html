@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>PROTOTYPE (#115) · Dời việc, hiện ké và trôi vào Lưu trữ</title>
+<style>
+  :root { --ink:#1d2330; --mute:#5b6475; --line:#e3e6ec; --bg:#f7f8fa; --acc:#2c5fd6; --red:#c0362c; --chg:#fff6d6; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.45 "Segoe UI", system-ui, sans-serif; color:var(--ink); background:var(--bg); }
+  header { padding:18px 24px 10px; background:#fff; border-bottom:1px solid var(--line); }
+  h1 { font-size:19px; margin:0 0 6px; }
+  h2 { font-size:15px; margin:0 0 10px; }
+  .q { color:var(--mute); max-width:1100px; margin:0; }
+  .proto { display:inline-block; background:#fde8e6; color:var(--red); font-weight:600; font-size:12px; padding:1px 7px; border-radius:4px; margin-right:6px; }
+  main { display:grid; grid-template-columns: 1.15fr 1fr; gap:16px; padding:16px 24px 40px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:14px 16px; }
+  .full { grid-column: 1 / -1; }
+  button { font:inherit; font-size:13px; border:1px solid #c9cfdb; background:#fff; border-radius:5px; padding:3px 9px; cursor:pointer; color:var(--ink); }
+  button:hover { border-color:var(--acc); color:var(--acc); }
+  button.pri { background:var(--acc); border-color:var(--acc); color:#fff; }
+  button.pri:hover { color:#fff; opacity:.9; }
+  button.sm { font-size:12px; padding:1px 6px; }
+  .row { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+  .clock { font-size:22px; font-weight:600; margin-right:12px; }
+  .pill { display:inline-block; font-size:12px; padding:0 7px; border-radius:10px; border:1px solid var(--line); color:var(--mute); white-space:nowrap; }
+  .tag-over { border-color:#f1b6b0; background:#fdecea; color:var(--red); font-weight:600; }
+  .tag-due { color:var(--ink); }
+  .tag-drift { color:var(--mute); background:#f1f2f5; }
+  .hint { color:#8a92a3; font-size:12px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { text-align:left; padding:5px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--mute); font-weight:600; font-size:12px; }
+  tr.chg td, li.chg { background:var(--chg); }
+  ul.list { list-style:none; margin:0; padding:0; }
+  ul.list li { display:flex; gap:8px; align-items:flex-start; justify-content:space-between; padding:7px 6px; border-bottom:1px solid var(--line); }
+  ul.list li .t { font-weight:600; }
+  .grp { font-size:12px; color:var(--mute); text-transform:uppercase; letter-spacing:.04em; margin:10px 0 2px; }
+  .toast { margin-top:8px; padding:7px 10px; background:#1d2330; color:#fff; border-radius:6px; display:inline-block; }
+  .note { margin-top:8px; padding:7px 10px; background:#eef3fe; border-left:3px solid var(--acc); border-radius:4px; }
+  .tabs { display:flex; flex-wrap:wrap; gap:4px; margin-bottom:10px; }
+  .tabs button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .steps { display:flex; flex-direction:column; gap:6px; margin-top:8px; }
+  .steps button { text-align:left; }
+  .steps button.done { color:#8a92a3; text-decoration:line-through; }
+  .steps button.next { border-color:var(--acc); box-shadow:0 0 0 2px #d7e2fb; }
+  .watch { margin-top:8px; color:var(--mute); }
+  label { user-select:none; }
+  .opts label { display:block; margin:4px 0; }
+  .muted { color:var(--mute); }
+  input[type=text], input[type=date], input[type=time], select { font:inherit; font-size:13px; padding:2px 5px; border:1px solid #c9cfdb; border-radius:4px; }
+  .log { max-height:260px; overflow:auto; }
+  code { background:#f1f2f5; padding:0 4px; border-radius:3px; font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="proto">PROTOTYPE · dùng xong bỏ</span>Dời việc, hiện ké và trôi vào Lưu trữ (#115)</h1>
+  <p class="q"><b>Câu hỏi:</b> quy tắc dời việc có ra đúng kết quả qua nhiều ngày không? Việc dở giữ ngày dự định và hiện ké ở đầu nhóm chưa xong của hôm nay; hết ngày thứ 4 bị hoãn (đếm theo lịch làm việc) thì trôi vào Nháp lúc 00:00; việc tới hạn (kể cả ở Lưu trữ) hiện ké kèm tag; làm việc với một việc hiện ké thì nó được xếp ngầm vào hôm nay. Tua đồng hồ, tắt / mở app, đổi lịch làm việc rồi xem danh sách hôm nay, bảng mọi việc và nhật ký. Ô nào vừa đổi được tô vàng.</p>
+</header>
+<main>
+  <section class="card full" id="clockCard"></section>
+  <section class="card" id="todayCard"></section>
+  <section class="card" id="scenarioCard"></section>
+  <section class="card full" id="tableCard"></section>
+  <section class="card" id="logCard"></section>
+  <section class="card" id="addCard"></section>
+  <section class="card full" id="rulesCard"></section>
+</main>
+
+<script>
+/* =====================================================================
+   MODULE LOGIC (thuần: không DOM). Đây là phần đáng giữ khi build #131.
+   Thời gian: phút tính từ 01/12/2026 00:00 (ngày 0 = T3 01/12/2026).
+   ===================================================================== */
+const SR = (() => {
+  const WD = ['T2','T3','T4','T5','T6','T7','CN'];
+  const pad = n => String(n).padStart(2,'0');
+  const wd = d => (((d + 1) % 7) + 7) % 7;               // 0 = T2
+  const dayFrom = (dd, mm, yy = 2026) => Math.round((Date.UTC(yy, mm-1, dd) - Date.UTC(2026,11,1)) / 864e5);
+  const at = (dd, mm, hh = 0, mi = 0) => dayFrom(dd, mm) * 1440 + hh*60 + mi;
+  const fmtDay = d => { const x = new Date(Date.UTC(2026,11,1+d)); return WD[wd(d)] + ' ' + pad(x.getUTCDate()) + '/' + pad(x.getUTCMonth()+1); };
+  const fmtT = t => fmtDay(Math.floor(t/1440)) + ' ' + pad(Math.floor((t%1440)/60)) + ':' + pad(t%60);
+  const today = s => Math.floor(s.now / 1440);
+  const clone = x => JSON.parse(JSON.stringify(x));
+  const find = (s, id) => s.tasks.find(t => t.id === id);
+
+  function initial({ now, schedule = [1,1,1,1,1,0,0], opts = {} } = {}) {
+    return {
+      now, appRunning: true, schedule, lastDriftRun: null,
+      tasks: [], series: [], log: [], todayOrder: {}, undo: [], seq: 1,
+      toast: null, note: null,
+      opts: Object.assign({ dueTodayDrifts: true, missedMode: 'existing', newCarried: 'byAge' }, opts),
+    };
+  }
+
+  /* ---------- Hạn chót ---------- */
+  const deadlineAt = dl => dl.min == null ? (dl.day + 1) * 1440 : dl.day * 1440 + dl.min;   // hạn chỉ có ngày: quá hạn lúc 00:00 hôm sau
+  const overdue = (s, t) => !!t.deadline && s.now >= deadlineAt(t.deadline);
+  const dueByToday = (s, t) => !!t.deadline && t.deadline.day <= today(s);
+
+  /* ---------- Lần lặp ---------- */
+  const matchRule = (se, d) => d >= se.startDay && (se.rule === 'daily' || wd(d) === se.weekday);
+  function isMissed(s, t) {                                  // lần bỏ lỡ: glossary Instance, FR-HN-12
+    if (!t.seriesId || t.status !== 'scheduled' || t.plannedDay == null) return false;
+    const td = today(s);
+    if (t.originDay >= td) return false;
+    if (s.opts.missedMode === 'rule') {
+      const se = s.series.find(x => x.id === t.seriesId);
+      for (let d = t.originDay + 1; d <= td; d++) if (matchRule(se, d)) return true;
+      return false;
+    }
+    return s.tasks.some(o => o.seriesId === t.seriesId && o.status !== 'trash' && o.originDay > t.originDay && o.originDay <= td);
+  }
+  function generateInstances(s) {                            // FR-VIEC-32: từ hôm nay tới hết 14 ngày sau, không sinh cho ngày đã qua
+    const td = today(s);
+    for (const se of s.series) for (let d = Math.max(td, se.startDay); d <= td + 14; d++) {
+      if (!matchRule(se, d) || se.exceptions.includes(d)) continue;
+      if (s.tasks.some(t => t.seriesId === se.id && t.originDay === d)) continue;
+      addTaskRaw(s, { title: se.title, plannedDay: d, seriesId: se.id, originDay: d, plan: se.plan });
+    }
+  }
+
+  /* ---------- Việc dở, hiện ké ---------- */
+  const isDo = (s, t) => t.status === 'scheduled' && t.plannedDay != null && t.plannedDay < today(s) && !isMissed(s, t);
+  function carriedReason(s, t) {                             // FR-HN-12, 13
+    if (t.status !== 'scheduled' || isMissed(s, t)) return null;
+    const td = today(s);
+    if (t.plannedDay != null) {
+      if (t.plannedDay < td) return 'dở';
+      return null;                                           // ngày dự định hôm nay: việc của hôm nay; sau hôm nay: không hiện ké (#51)
+    }
+    return dueByToday(s, t) ? 'tới hạn ở Lưu trữ' : null;
+  }
+  const isCarried = (s, t) => !!carriedReason(s, t);
+  const ageKey = t => (t.plannedDay != null ? t.plannedDay : t.deadline.day) * 1e6 + t.createdSeq;   // FR-HN-14
+
+  /* ---------- Số ngày bị hoãn, trôi ---------- */
+  function postponedDays(s, t) {                             // FR-DRIFT-26: ngày trong lịch, từ ngày dự định tới hôm qua
+    if (!isDo(s, t)) return null;
+    let n = 0; for (let d = t.plannedDay; d < today(s); d++) if (s.schedule[wd(d)]) n++;
+    return n;
+  }
+  function firstMark(s, t) {                                 // 00:00 ngay sau ngày thứ 4 được đếm
+    if (t.plannedDay == null || !s.schedule.some(Boolean)) return null;
+    let n = 0;
+    for (let d = t.plannedDay; d < t.plannedDay + 400; d++) if (s.schedule[wd(d)] && ++n === 4) return (d + 1) * 1440;
+    return null;
+  }
+  function canDrift(s, t) {                                  // FR-DRIFT-26: bốn điều kiện
+    if (!isDo(s, t) || t.seriesId) return false;
+    if (overdue(s, t)) return false;
+    if (!s.opts.dueTodayDrifts && dueByToday(s, t)) return false;
+    return true;
+  }
+  function runDriftStep(s) {                                 // FR-DRIFT-27, 28
+    const prev = s.lastDriftRun;
+    const m2 = prev == null ? -Infinity : (Math.floor(prev / 1440) + 1) * 1440;
+    const due = s.tasks.filter(t => canDrift(s, t))
+      .map(t => ({ t, m1: firstMark(s, t) }))
+      .filter(x => x.m1 != null)
+      .map(x => ({ t: x.t, m: Math.max(x.m1, m2) }))
+      .filter(x => x.m <= s.now)
+      .sort((a, b) => a.t.plannedDay - b.t.plannedDay || a.t.order - b.t.order);
+    for (const { t, m } of due) {
+      t.plannedDay = null; t.bucket = 'Nháp'; t.order = nextOrder(s, null);
+      log(s, t, 'Trôi vào Lưu trữ', 'hệ thống', m);
+    }
+    s.lastDriftRun = s.now;
+    return due.length;
+  }
+  const systemSteps = s => { runDriftStep(s); generateInstances(s); };
+
+  /* ---------- Thứ tự danh sách hôm nay ---------- */
+  function nextOrder(s, day) {
+    const xs = s.tasks.filter(t => (day == null ? t.bucket === 'Nháp' : t.plannedDay === day)).map(t => t.order);
+    return xs.length ? Math.max(...xs) + 1 : 1;
+  }
+  function reconcile(s) {                                    // FR-HN-14, 20
+    const td = today(s);
+    const unfinished = s.tasks.filter(t => t.status === 'scheduled' && (t.plannedDay === td || isCarried(s, t)));
+    const ids = new Set(unfinished.map(t => t.id));
+    let list = (s.todayOrder[td] || []).filter(id => ids.has(id));
+    const fresh = unfinished.filter(t => !list.includes(t.id));
+    const newCarried = fresh.filter(t => isCarried(s, t)).sort((a, b) => ageKey(a) - ageKey(b));
+    const newToday = fresh.filter(t => !isCarried(s, t)).sort((a, b) => a.order - b.order);
+    if (s.opts.newCarried === 'top') list = newCarried.map(t => t.id).concat(list);
+    else for (const nc of newCarried) {
+      const carriedIdx = list.map((id, i) => [id, i]).filter(([id]) => isCarried(s, find(s, id)));
+      const newer = carriedIdx.find(([id]) => ageKey(find(s, id)) > ageKey(nc));
+      const pos = newer ? newer[1] : (carriedIdx.length ? carriedIdx[carriedIdx.length - 1][1] + 1 : 0);
+      list.splice(pos, 0, nc.id);
+    }
+    list = list.concat(newToday.map(t => t.id));
+    s.todayOrder[td] = list;
+    return s;
+  }
+  function todayView(s) {
+    reconcile(s);
+    const td = today(s);
+    const open = s.todayOrder[td].map(id => find(s, id));
+    const done = s.tasks.filter(t => t.status === 'done' && t.plannedDay === td).sort((a, b) => b.doneAt - a.doneAt);
+    return { open, done };
+  }
+  function tags(s, t) {
+    const out = [];
+    if (t.status === 'scheduled' && t.deadline) {
+      if (overdue(s, t)) out.push(['Quá hạn', 'over']);
+      else if (t.deadline.day === today(s)) out.push([t.deadline.min == null ? 'Hạn hôm nay' : 'Hạn ' + fmtT(t.deadline.day*1440 + t.deadline.min).slice(-5), 'due']);
+    }
+    if (t.plannedDay == null && t.bucket) out.push(['Lưu trữ · ' + t.bucket, 'drift']);
+    return out;
+  }
+
+  /* ---------- Nhật ký, Hoàn tác ---------- */
+  function log(s, t, text, actor = 'người dùng', when = s.now) { s.log.push({ t: when, seq: s.seq++, title: t.title, text, actor }); }
+  function pushUndo(s, t, label) { s.undo.push({ label, id: t.id, before: clone(t), order: clone(s.todayOrder[today(s)] || []), after: null }); }
+  function sealUndo(s) { const u = s.undo[s.undo.length - 1]; if (u && u.after == null) u.after = JSON.stringify(find(s, u.id)); }
+
+  function addTaskRaw(s, o) {
+    const t = Object.assign({ id: 'v' + s.seq, createdSeq: s.seq++, status: 'scheduled', plannedDay: null, bucket: null, deadline: null,
+      seriesId: null, originDay: null, plan: 30, doneAt: null }, o);
+    if (t.plannedDay == null && !t.bucket) t.bucket = 'Nháp';
+    t.order = nextOrder(s, t.plannedDay);
+    s.tasks.push(t);
+    return t;
+  }
+
+  /* Xếp ngầm / xếp vào hôm nay: FR-HN-15 */
+  function scheduleToday(s, t, label) {
+    t.plannedDay = today(s); t.bucket = null;
+    log(s, t, 'Xếp vào hôm nay' + (label ? ' (' + label + ')' : ''));
+  }
+  function implicit(s, t, label) {
+    if (!isCarried(s, t)) return false;
+    scheduleToday(s, t, label);
+    return true;
+  }
+
+  /* ---------- Reducer ---------- */
+  function reduce(s0, a) {
+    const s = clone(s0); s.toast = null; s.note = null;
+    const t = a.id ? find(s, a.id) : null;
+    const td = today(s);
+    switch (a.type) {
+      case 'advance': {                                      // tua đồng hồ, chạy bước hệ thống ở mỗi 00:00 khi app đang chạy
+        let crossed = 0;
+        for (let m = (Math.floor(s.now / 1440) + 1) * 1440; m <= a.to; m += 1440) {
+          s.now = m; crossed++;
+          if (s.appRunning) systemSteps(s);
+        }
+        s.now = a.to;
+        if (crossed && !s.appRunning) s.note = 'App đang tắt: không có bước trôi nào chạy lúc 00:00.';
+        break;
+      }
+      case 'closeApp': s.appRunning = false; s.note = 'Đã thoát hẳn app (không còn ở khay).'; break;
+      case 'openApp': {
+        s.appRunning = true;
+        const n = (systemSteps(s), s.tasks.filter(x => x.bucket === 'Nháp').length);
+        s.note = 'Mở app: bước trôi và bước sinh lần vừa chạy.';
+        break;
+      }
+      case 'schedule': s.schedule[a.idx] = a.on ? 1 : 0; s.note = 'Đổi lịch làm việc: số ngày bị hoãn tính lại theo lịch mới, kể cả ngày đã qua. Việc chỉ trôi ở lần 00:00 kế tiếp.'; break;
+      case 'opt': s.opts[a.key] = a.val; break;
+      case 'add': { const n = addTaskRaw(s, a.task); log(s, n, 'Tạo việc'); break; }
+      case 'addSeries': {
+        const se = Object.assign({ id: 's' + s.seq++, exceptions: [], plan: 30 }, a.series);
+        s.series.push(se); generateInstances(s); break;
+      }
+      case 'done': {
+        pushUndo(s, t, 'Xong');
+        t.status = 'done'; t.plannedDay = td; t.bucket = null; t.doneAt = s.now;           // FR-VIEC-18
+        log(s, t, 'Hoàn thành'); break;
+      }
+      case 'undone': { pushUndo(s, t, 'Bỏ xong'); t.status = 'scheduled'; t.doneAt = null; log(s, t, 'Bỏ hoàn thành'); break; }
+      case 'keyT': {                                         // FR-HN-16
+        if (t.plannedDay === td) { s.note = 'T trên việc đã ở hôm nay: không có tác dụng.'; break; }
+        pushUndo(s, t, 'T');
+        scheduleToday(s, t, 'phím T');
+        s.toast = 'Đã xếp vào hôm nay · Hoàn tác'; break;
+      }
+      case 'keyD': {                                         // FR-HN-21, FR-DRIFT-02
+        if (t.plannedDay == null) { s.note = 'D trên việc đã ở Lưu trữ: không có tác dụng.'; break; }
+        pushUndo(s, t, 'D');
+        if (t.seriesId) {
+          const se = s.series.find(x => x.id === t.seriesId); se.exceptions.push(t.originDay);
+          t.status = 'trash'; log(s, t, 'Bỏ lần này'); s.toast = 'Đã bỏ lần này · Hoàn tác';
+        } else {
+          t.plannedDay = null; t.bucket = 'Nháp'; t.order = nextOrder(s, null);
+          log(s, t, 'Cho vào Lưu trữ · Nháp'); s.toast = 'Đã cho vào Lưu trữ · Hoàn tác';
+        }
+        break;
+      }
+      case 'play': {                                         // FR-VIEC-72, FR-HN-15
+        if (t.plannedDay == null) { s.note = 'Việc ở Lưu trữ không có ▶ (FR-HN-14).'; break; }
+        pushUndo(s, t, '▶');
+        if (!implicit(s, t, '▶') && t.plannedDay !== td) scheduleToday(s, t, '▶ trên việc của ngày khác');
+        log(s, t, 'Bắt đầu bấm giờ'); s.note = 'Timer chạy (prototype này không mô phỏng timer; xem #117).';
+        break;
+      }
+      case 'move': {                                         // kéo / Alt+↑↓: FR-HN-15, 20
+        const list = s.todayOrder[td]; const i = list.indexOf(t.id); const j = i + a.dir;
+        if (i < 0 || j < 0 || j >= list.length) { s.note = 'Ở đầu hay cuối nhóm: không có tác dụng.'; break; }
+        pushUndo(s, t, a.dir < 0 ? 'Alt+↑' : 'Alt+↓');
+        implicit(s, t, a.dir < 0 ? 'Alt+↑' : 'Alt+↓');
+        [list[i], list[j]] = [list[j], list[i]];
+        break;
+      }
+      case 'editPlan': {                                     // FR-HN-15: chỉ xếp ngầm khi sửa từ danh sách hôm nay
+        pushUndo(s, t, 'Sửa Kế hoạch');
+        if (a.from === 'list') implicit(s, t, 'sửa Kế hoạch');
+        t.plan += 15; log(s, t, 'Kế hoạch ' + t.plan + ' phút (' + (a.from === 'list' ? 'trên danh sách hôm nay' : 'từ Tìm kiếm') + ')');
+        if (a.from === 'search') s.note = 'Sửa từ Tìm kiếm: ngày dự định không đổi.';
+        break;
+      }
+      case 'reschedule': {
+        pushUndo(s, t, 'Dời');
+        t.plannedDay = a.day; t.bucket = null; t.order = nextOrder(s, a.day);
+        log(s, t, 'Dời sang ' + fmtDay(a.day)); s.toast = 'Đã dời sang ' + fmtDay(a.day) + ' · Hoàn tác';
+        break;
+      }
+      case 'deadline': {
+        pushUndo(s, t, 'Hạn chót');
+        t.deadline = a.deadline; log(s, t, a.deadline ? 'Đổi hạn chót' : 'Bỏ hạn chót'); break;
+      }
+      case 'undo': {                                         // FR-VIEC-56
+        const u = s.undo.pop();
+        if (!u) { s.note = 'Không còn gì để hoàn tác.'; break; }
+        const cur = find(s, u.id);
+        if (JSON.stringify(cur) !== u.after) { s.note = 'Việc đã thay đổi sau thao tác này (FR-VIEC-56). Bỏ mục «' + u.label + '» khỏi lịch sử.'; break; }
+        Object.assign(cur, u.before); s.todayOrder[td] = u.order;
+        if (u.before.seriesId && u.before.status !== 'trash') { const se = s.series.find(x => x.id === u.before.seriesId); se.exceptions = se.exceptions.filter(d => d !== u.before.originDay); }
+        log(s, cur, 'Hoàn tác: ' + u.label);
+        s.note = 'Ctrl+Z: «' + cur.title + '» về đúng như trước thao tác ' + u.label + '.';
+        break;
+      }
+    }
+    reconcile(s); sealUndo(s);
+    return s;
+  }
+
+  return { WD, wd, at, dayFrom, fmtDay, fmtT, today, initial, reduce, addTaskRaw, todayView, tags, isCarried, carriedReason,
+           isDo, isMissed, postponedDays, firstMark, canDrift, overdue, reconcile, find, generateInstances };
+})();
+
+/* =====================================================================
+   VỎ TRANG (dùng xong bỏ)
+   ===================================================================== */
+let S, prevSnap = {}, activeScenario = 0, stepIdx = 0;
+const $ = id => document.getElementById(id);
+const esc = x => String(x).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' })[c]);
+const byTitle = (s, title) => s.tasks.filter(t => t.title === title && t.status !== 'trash').sort((a, b) => (a.originDay ?? 0) - (b.originDay ?? 0))[0];
+const D = SR.dayFrom, AT = SR.at;
+
+function snap(s) { const o = {}; for (const t of s.tasks) o[t.id] = JSON.stringify([t, SR.isCarried(s, t), SR.isMissed(s, t)]); return o; }
+function dispatch(a) { prevSnap = snap(S); S = SR.reduce(S, a); render(); }
+const act = (type, id, extra = {}) => dispatch(Object.assign({ type, id }, extra));
+
+/* ---------- Kịch bản ---------- */
+function mk(now, tasks = [], series = [], extra = {}) {
+  let s = SR.initial(Object.assign({ now }, extra, { opts: Object.assign({}, S ? S.opts : {}, extra.opts || {}) }));
+  for (const t of tasks) SR.addTaskRaw(s, t);
+  for (const se of series) s = SR.reduce(s, { type: 'addSeries', series: se });
+  s.lastDriftRun = extra.lastDriftRun ?? null;
+  s.log = []; s.undo = []; SR.reconcile(s);
+  return s;
+}
+const go = to => s => SR.reduce(s, { type: 'advance', to });
+const doAct = (type, title, extra = {}) => s => SR.reduce(s, Object.assign({ type, id: byTitle(s, title).id }, extra));
+
+const SCENARIOS = [
+  { name: '1 · Một tuần bình thường',
+    desc: 'Theo TC-XN-06 bước 1–2. A "Chuẩn bị slide" và B "Nộp hồ sơ thuế" (hạn T3 08/12 17:00) xếp T2 07/12, không ai đụng tới. C "Tập thể dục" lặp hằng ngày. Để ý: A, B hiện ké mỗi sáng, B có tag Quá hạn từ 17:00 T3; lúc T6 11/12 00:00 A trôi vào Nháp lặng lẽ, B thì không (quá hạn); lần C của hôm trước thành lần bỏ lỡ, không hiện ké.',
+    setup: () => mk(AT(7,12,8), [
+      { title: 'Chuẩn bị slide', plannedDay: D(7,12) },
+      { title: 'Nộp hồ sơ thuế', plannedDay: D(7,12), deadline: { day: D(8,12), min: 17*60 } },
+    ], [{ title: 'Tập thể dục', rule: 'daily', startDay: D(7,12) }], { lastDriftRun: AT(7,12,7) }),
+    steps: [
+      ['Tới T3 08/12 08:00', go(AT(8,12,8))],
+      ['Tới T3 08/12 17:30', go(AT(8,12,17,30))],
+      ['Tới T4 09/12 08:00', go(AT(9,12,8))],
+      ['Tới T5 10/12 08:00', go(AT(10,12,8))],
+      ['Tới T6 11/12 00:00', go(AT(11,12,0))],
+    ] },
+  { name: '2 · Đếm ngày bị hoãn (T2–T6)',
+    desc: 'Bảng ở drift.md mục 3.10, lịch làm việc T2–T6 (cố định ở 1.0). P xếp T5 10/12 → đếm T5, T6, T2, T3 → trôi T4 16/12 00:00. Q xếp T7 12/12 (ngoài lịch) → đếm T2–T5 → trôi T6 18/12 00:00. Xem cột "Số ngày bị hoãn" và "Trôi lúc" của bảng mọi việc.',
+    setup: () => mk(AT(10,12,8), [
+      { title: 'P · Viết đề xuất', plannedDay: D(10,12) },
+      { title: 'Q · Dọn hộp thư', plannedDay: D(12,12) },
+    ], [], { lastDriftRun: AT(10,12,7) }),
+    steps: [
+      ['Tới T2 14/12 08:00 (P mới hoãn 2 ngày: T5, T6; T7, CN không đếm)', go(AT(14,12,8))],
+      ['Tới T3 15/12 23:59', go(AT(15,12,23,59))],
+      ['Tới T4 16/12 00:00 → P trôi', go(AT(16,12,0))],
+      ['Tới T6 18/12 00:00 → Q trôi', go(AT(18,12,0))],
+    ] },
+  { name: '3 · Làm cả tuần (7 ngày)',
+    desc: 'Cùng P xếp T5 10/12 nhưng lịch làm việc cả tuần (dòng cuối của bảng 3.10): đếm T5, T6, T7, CN → trôi T2 14/12 00:00. Bản 1.0 khoá lịch ở T2–T6 (#74); người dùng làm 7 ngày thì việc xếp T7, CN không bao giờ được đếm cho tới T2. Bấm thử ô T7, CN ở thanh đồng hồ để so.',
+    setup: () => mk(AT(10,12,8), [{ title: 'P · Viết đề xuất', plannedDay: D(10,12) }], [], { schedule: [1,1,1,1,1,1,1], lastDriftRun: AT(10,12,7) }),
+    steps: [
+      ['Tới CN 13/12 23:00', go(AT(13,12,23))],
+      ['Tới T2 14/12 00:00 → P trôi', go(AT(14,12,0))],
+    ] },
+  { name: '4 · App tắt nhiều ngày',
+    desc: 'TC-XN-08: A xếp T2 07/12. Thoát app, mở lại T5 17/12. Bước trôi chạy lúc mở app; nhật ký ghi lúc lẽ ra A trôi (T6 11/12 00:00), không phải 17/12.',
+    setup: () => mk(AT(7,12,8), [{ title: 'Chuẩn bị slide', plannedDay: D(7,12) }], [], { lastDriftRun: AT(7,12,7) }),
+    steps: [
+      ['Thoát app', s => SR.reduce(s, { type: 'closeApp' })],
+      ['Tới T5 17/12 09:00 (app vẫn tắt)', go(AT(17,12,9))],
+      ['Mở app', s => SR.reduce(s, { type: 'openApp' })],
+    ] },
+  { name: '5 · Bỏ hạn chót đã qua giữa ngày',
+    desc: 'Ví dụ ở drift.md mục 3.10. B xếp T2 07/12, hạn T3 08/12 17:00 nên không trôi. T2 14/12 10:00 bỏ hạn chót: B đủ điều kiện trôi từ lâu, nhưng chỉ trôi lúc T3 15/12 00:00 (mốc "00:00 sau lần chạy trước"); thoát rồi mở lại app lúc 15:00 cũng không làm B trôi sớm.',
+    setup: () => mk(AT(14,12,10), [{ title: 'Nộp hồ sơ thuế', plannedDay: D(7,12), deadline: { day: D(8,12), min: 17*60 } }], [], { lastDriftRun: AT(14,12,0) }),
+    steps: [
+      ['Bỏ hạn chót của B', doAct('deadline', 'Nộp hồ sơ thuế', { deadline: null })],
+      ['Thoát app', s => SR.reduce(s, { type: 'closeApp' })],
+      ['Tới T2 14/12 15:00, mở app', s => SR.reduce(go(AT(14,12,15))(s), { type: 'openApp' })],
+      ['Tới T3 15/12 00:00 → B trôi', go(AT(15,12,0))],
+    ] },
+  { name: '6 · Xếp ngầm và Hoàn tác',
+    desc: 'FR-HN-15, 16. Hôm nay T3 08/12. A là việc dở (07/12); E là việc của hôm nay; F ở Lưu trữ · Nháp, hạn 08/12 17:00 (hiện ké). Để ý: sửa từ Tìm kiếm không xếp; sửa trên danh sách thì xếp ngầm, không toast; Ctrl+Z trả về đúng như trước; phím T có toast; F không có ▶ nhưng sửa Kế hoạch thì rời Lưu trữ.',
+    setup: () => mk(AT(8,12,9), [
+      { title: 'Chuẩn bị slide', plannedDay: D(7,12) },
+      { title: 'E · Gọi khách hàng', plannedDay: D(8,12) },
+      { title: 'F · Gia hạn hộ chiếu', bucket: 'Nháp', deadline: { day: D(8,12), min: 17*60 } },
+    ], [], { lastDriftRun: AT(8,12,0) }),
+    steps: [
+      ['Alt+↑ trên E (việc của hôm nay lên trên việc hiện ké)', doAct('move', 'E · Gọi khách hàng', { dir: -1 })],
+      ['Sửa Kế hoạch của A từ Tìm kiếm', doAct('editPlan', 'Chuẩn bị slide', { from: 'search' })],
+      ['Sửa Kế hoạch của A trên danh sách hôm nay', doAct('editPlan', 'Chuẩn bị slide', { from: 'list' })],
+      ['Ctrl+Z', s => SR.reduce(s, { type: 'undo' })],
+      ['Phím T trên A', doAct('keyT', 'Chuẩn bị slide')],
+      ['▶ trên F', doAct('play', 'F · Gia hạn hộ chiếu')],
+      ['Sửa Kế hoạch của F trên danh sách', doAct('editPlan', 'F · Gia hạn hộ chiếu', { from: 'list' })],
+    ] },
+  { name: '7 · Qua 00:00 khi đang xem hôm nay',
+    desc: 'TC-XN-10 (bỏ phần timer). X, Y xếp T3 08/12, đồng hồ 23:50. Qua 00:00 thì màn tự sang 09/12, X và Y hiện ké ở đầu nhóm chưa xong. Xong Y thì ngày dự định của Y thành 09/12.',
+    setup: () => mk(AT(8,12,23,50), [
+      { title: 'X · Sửa lỗi đăng nhập', plannedDay: D(8,12) },
+      { title: 'Y · Trả lời email', plannedDay: D(8,12) },
+    ], [], { lastDriftRun: AT(8,12,0) }),
+    steps: [
+      ['Tới T4 09/12 00:00', go(AT(9,12,0))],
+      ['Tới 00:10, tạo "Đặt vé tàu" cho hôm nay', s => SR.reduce(go(AT(9,12,0,10))(s), { type: 'add', task: { title: 'Đặt vé tàu', plannedDay: D(9,12) } })],
+      ['Xong Y', doAct('done', 'Y · Trả lời email')],
+    ] },
+  { name: '8 · Việc tới hạn ở Lưu trữ',
+    desc: 'FR-HN-12, 13, FR-DRIFT-25. F ở Nháp, hạn chỉ có ngày T4 09/12. Từ 00:00 09/12 F hiện ké với "Hạn hôm nay" và "Lưu trữ · Nháp"; từ 00:00 10/12 thành Quá hạn. A là việc dở có hạn đã qua: cho vào Lưu trữ vẫn hiện ké. Dời F sang một ngày sau hôm nay thì F rời danh sách (#51).',
+    setup: () => mk(AT(8,12,8), [
+      { title: 'F · Gia hạn hộ chiếu', bucket: 'Nháp', deadline: { day: D(9,12), min: null } },
+      { title: 'A · Gửi báo giá', plannedDay: D(7,12), deadline: { day: D(8,12), min: 9*60 } },
+    ], [], { lastDriftRun: AT(8,12,0) }),
+    steps: [
+      ['Tới T4 09/12 00:00', go(AT(9,12,0))],
+      ['Tới T5 10/12 00:00', go(AT(10,12,0))],
+      ['Phím D trên A (cho vào Lưu trữ)', doAct('keyD', 'A · Gửi báo giá')],
+      ['Dời F sang T6 11/12', doAct('reschedule', 'F · Gia hạn hộ chiếu', { day: D(11,12) })],
+    ] },
+  { name: '9 · Biên: hạn hôm nay lúc 00:00',
+    desc: 'Cần chốt (công tắc "Việc dở có hạn hôm nay chưa qua"). G xếp T2 07/12, hạn T6 11/12 17:00. Lúc T6 11/12 00:00 G đủ 4 ngày bị hoãn và hạn chót chưa qua. Theo đúng chữ FR-DRIFT-26 thì G trôi, rồi vẫn hiện ké (tới hạn ở Lưu trữ) với nhãn "Lưu trữ · Nháp" và "Hạn 17:00". Đổi công tắc rồi chạy lại kịch bản để so.',
+    setup: () => mk(AT(10,12,20), [{ title: 'G · Chốt hợp đồng', plannedDay: D(7,12), deadline: { day: D(11,12), min: 17*60 } }], [], { lastDriftRun: AT(10,12,0)}),
+    steps: [
+      ['Tới T6 11/12 00:00', go(AT(11,12,0))],
+      ['Tới T6 11/12 17:00', go(AT(11,12,17))],
+    ] },
+  { name: '10 · Lặp lại: lần bỏ lỡ',
+    desc: 'Glossary Instance: lần chưa xong là việc dở cho tới khi lần kế tiếp tới ngày gốc. W "Họp nhóm" lặp T2 hằng tuần, C "Tập thể dục" hằng ngày. Lần W 07/12 hiện ké cả tuần, tới T2 14/12 thành lần bỏ lỡ. Nhưng nếu lần 14/12 đã bị "Bỏ lần này" thì sao? Công tắc "Lần bỏ lỡ khi lần kế tiếp…" quyết định.',
+    setup: () => mk(AT(7,12,8), [], [
+      { title: 'W · Họp nhóm', rule: 'weekly', weekday: 0, startDay: D(7,12) },
+      { title: 'C · Tập thể dục', rule: 'daily', startDay: D(7,12) },
+    ], { lastDriftRun: AT(7,12,0)}),
+    steps: [
+      ['Tới T3 08/12 08:00', go(AT(8,12,8))],
+      ['T7 12/12: "Bỏ lần này" ở lần W 14/12', s => { s = go(AT(12,12,9))(s); const w = s.tasks.find(t => t.title === 'W · Họp nhóm' && t.originDay === D(14,12)); return SR.reduce(s, { type: 'keyD', id: w.id }); }],
+      ['Tới T2 14/12 08:00', go(AT(14,12,8))],
+      ['Tới T2 21/12 08:00', go(AT(21,12,8))],
+    ] },
+  { name: '11 · Việc vừa hiện ké giữa ngày',
+    desc: 'Công tắc ③. Hôm nay T3 08/12. A là việc dở (07/12), E là việc của hôm nay, H ở Lưu trữ có hạn 12/12. Kéo E lên trên A, rồi đổi hạn của H về hôm nay 17:00: H bắt đầu hiện ké giữa ngày. Theo "chen theo tuổi" H đứng dưới A (A cũ hơn); theo "lên đầu nhóm" H đứng trên cả E. Đổi công tắc rồi chạy lại để so.',
+    setup: () => mk(AT(8,12,9), [
+      { title: 'Chuẩn bị slide', plannedDay: D(7,12) },
+      { title: 'E · Gọi khách hàng', plannedDay: D(8,12) },
+      { title: 'H · Đóng tiền điện', bucket: 'Nháp', deadline: { day: D(12,12), min: null } },
+    ], [], { lastDriftRun: AT(8,12,0) }),
+    steps: [
+      ['Alt+↑ trên E', doAct('move', 'E · Gọi khách hàng', { dir: -1 })],
+      ['Đổi hạn của H về hôm nay 17:00', doAct('deadline', 'H · Đóng tiền điện', { deadline: { day: D(8,12), min: 17*60 } })],
+    ] },
+];
+
+function startScenario(i) { activeScenario = i; stepIdx = 0; prevSnap = {}; S = SCENARIOS[i].setup(); render(); }
+function runStep(i) {
+  const sc = SCENARIOS[activeScenario];
+  if (i !== stepIdx) { S = sc.setup(); for (let k = 0; k < i; k++) S = sc.steps[k][1](S); }
+  prevSnap = snap(S); S = sc.steps[i][1](S); stepIdx = i + 1; render();
+}
+
+/* ---------- Vẽ ---------- */
+function render() {
+  const s = S, td = SR.today(s);
+  const changed = id => prevSnap[id] !== undefined && prevSnap[id] !== snap(s)[id] || (Object.keys(prevSnap).length && prevSnap[id] === undefined);
+
+  $('clockCard').innerHTML = `
+    <div class="row">
+      <span class="clock">${SR.fmtT(s.now)}</span>
+      <span class="pill">${s.appRunning ? 'App đang chạy' : 'App đã thoát'}</span>
+      <span class="pill">Lần chạy gần nhất của bước trôi: ${s.lastDriftRun == null ? 'chưa có' : SR.fmtT(s.lastDriftRun)}</span>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button onclick="dispatch({type:'advance',to:S.now+60})">+1 giờ</button>
+      <button onclick="dispatch({type:'advance',to:S.now+360})">+6 giờ</button>
+      <button onclick="dispatch({type:'advance',to:(Math.floor(S.now/1440)+1)*1440})">Tới 00:00 kế tiếp</button>
+      <button onclick="dispatch({type:'advance',to:(Math.floor(S.now/1440)+1)*1440+480})">Tới 08:00 ngày mai</button>
+      <button onclick="dispatch({type:'advance',to:S.now+7*1440})">+7 ngày</button>
+      <button onclick="dispatch({type:'${s.appRunning ? 'closeApp' : 'openApp'}'})">${s.appRunning ? 'Thoát app' : 'Mở app'}</button>
+      <button onclick="dispatch({type:'undo'})">Ctrl+Z</button>
+      <span class="muted" style="margin-left:12px">Lịch làm việc:</span>
+      ${SR.WD.map((w, i) => `<label><input type="checkbox" ${s.schedule[i] ? 'checked' : ''} onchange="dispatch({type:'schedule',idx:${i},on:this.checked})"> ${w}</label>`).join(' ')}
+    </div>
+    <div class="opts" style="margin-top:8px">
+      <b>Công tắc cho chỗ FR chưa nói rõ</b> (đổi rồi chạy lại kịch bản để so):
+      <label>① Việc dở có hạn chót <i>hôm nay, chưa qua</i>, lúc tới 00:00 sau ngày thứ 4:
+        <select onchange="dispatch({type:'opt',key:'dueTodayDrifts',val:this.value==='1'})">
+          <option value="1" ${s.opts.dueTodayDrifts ? 'selected' : ''}>vẫn trôi (đúng chữ FR-DRIFT-26: chỉ chặn hạn chót đã qua)</option>
+          <option value="0" ${!s.opts.dueTodayDrifts ? 'selected' : ''}>không trôi (coi hạn hôm nay như việc tới hạn)</option>
+        </select></label>
+      <label>② Lần cũ thành lần bỏ lỡ khi lần kế tiếp tới ngày gốc, với "lần kế tiếp" là:
+        <select onchange="dispatch({type:'opt',key:'missedMode',val:this.value})">
+          <option value="existing" ${s.opts.missedMode === 'existing' ? 'selected' : ''}>lần còn tồn tại (bỏ qua lần đã "Bỏ lần này")</option>
+          <option value="rule" ${s.opts.missedMode === 'rule' ? 'selected' : ''}>ngày theo quy tắc, kể cả ngày ngoại lệ</option>
+        </select></label>
+      <label>③ Việc vừa bắt đầu hiện ké, khi danh sách đã có việc hiện ké khác:
+        <select onchange="dispatch({type:'opt',key:'newCarried',val:this.value})">
+          <option value="byAge" ${s.opts.newCarried === 'byAge' ? 'selected' : ''}>chen vào khối hiện ké theo tuổi (cũ nhất ở trên)</option>
+          <option value="top" ${s.opts.newCarried === 'top' ? 'selected' : ''}>lên đầu nhóm, chỉ xếp theo tuổi trong số việc vừa vào</option>
+        </select></label>
+    </div>
+    ${s.toast ? `<div class="toast">${esc(s.toast)}</div>` : ''}
+    ${s.note ? `<div class="note">${esc(s.note)}</div>` : ''}`;
+
+  const v = SR.todayView(s);
+  const row = t => {
+    const reason = SR.carriedReason(s, t);
+    const drift = t.plannedDay == null;
+    const tg = SR.tags(s, t).map(([x, c]) => `<span class="pill tag-${c}">${esc(x)}</span>`).join(' ');
+    const hint = reason ? `<div class="hint">hiện ké · ${reason === 'dở' ? 'ngày dự định ' + SR.fmtDay(t.plannedDay) : 'đang ở Lưu trữ'} (chữ xám này chỉ có trong prototype)</div>` : '';
+    return `<li class="${changed(t.id) ? 'chg' : ''}"><div><span class="t">${esc(t.title)}</span> ${tg} <span class="muted">· ${t.plan}′</span>${hint}</div>
+      <div class="row" style="flex-wrap:nowrap">
+        <button class="sm" title="Xong" onclick="act('done','${t.id}')">✓</button>
+        ${drift ? '' : `<button class="sm" title="▶ / F" onclick="act('play','${t.id}')">▶</button>`}
+        <button class="sm" title="Alt+↑ / kéo lên" onclick="act('move','${t.id}',{dir:-1})">↑</button>
+        <button class="sm" title="Alt+↓ / kéo xuống" onclick="act('move','${t.id}',{dir:1})">↓</button>
+        <button class="sm" title="Phím T" onclick="act('keyT','${t.id}')">T</button>
+        <button class="sm" title="Phím D" onclick="act('keyD','${t.id}')">D</button>
+        <button class="sm" title="Sửa Kế hoạch +15 phút trên dòng việc" onclick="act('editPlan','${t.id}',{from:'list'})">KH+15</button>
+      </div></li>`;
+  };
+  $('todayCard').innerHTML = `<h2>Danh sách hôm nay · ${SR.fmtDay(td)}</h2>
+    <div class="grp">Chưa xong (${v.open.length})</div>
+    <ul class="list">${v.open.map(row).join('') || '<li class="muted">Không có việc</li>'}</ul>
+    <div class="grp">Đã xong (${v.done.length})</div>
+    <ul class="list">${v.done.map(t => `<li class="${changed(t.id) ? 'chg' : ''}"><div><s>${esc(t.title)}</s></div><button class="sm" onclick="act('undone','${t.id}')">Bỏ xong</button></li>`).join('') || '<li class="muted">—</li>'}</ul>`;
+
+  const sc = SCENARIOS[activeScenario];
+  $('scenarioCard').innerHTML = `<h2>Kịch bản</h2>
+    <div class="tabs">${SCENARIOS.map((x, i) => `<button class="${i === activeScenario ? 'on' : ''}" onclick="startScenario(${i})">${esc(x.name)}</button>`).join('')}</div>
+    <div>${esc(sc.desc)}</div>
+    <div class="steps">
+      <button onclick="startScenario(${activeScenario})">↺ Bắt đầu lại kịch bản</button>
+      ${sc.steps.map((st, i) => `<button class="${i < stepIdx ? 'done' : i === stepIdx ? 'next' : ''}" onclick="runStep(${i})">${i + 1}. ${esc(st[0])}</button>`).join('')}
+    </div>
+    <div class="watch">Bấm từng bước theo thứ tự; bấm lại một bước cũ thì kịch bản chạy lại tới đó. Nút tự do ở các khung khác vẫn dùng được bất cứ lúc nào.</div>`;
+
+  const visible = s.tasks.filter(t => !(t.seriesId && t.originDay > td + 1 && t.status === 'scheduled'));
+  const hidden = s.tasks.length - visible.length;
+  $('tableCard').innerHTML = `<h2>Mọi việc</h2>
+    <table><thead><tr><th>Việc</th><th>Ở đâu</th><th>Trạng thái</th><th>Hạn chót</th><th>Số ngày bị hoãn</th><th>Trôi lúc (dự kiến)</th><th>Hôm nay</th><th>Thao tác tự do</th></tr></thead><tbody>
+    ${visible.map(t => {
+      const pd = SR.postponedDays(s, t), m1 = SR.firstMark(s, t);
+      const where = t.status === 'trash' ? 'Thùng rác' : t.plannedDay == null ? 'Lưu trữ · ' + t.bucket : SR.fmtDay(t.plannedDay) + (t.seriesId ? ' <span class="muted">(lần, ngày gốc ' + SR.fmtDay(t.originDay) + ')</span>' : '');
+      const st = t.status === 'done' ? 'Hoàn thành' : t.status === 'trash' ? 'Đã xoá' : SR.isMissed(s, t) ? 'Lần bỏ lỡ' : SR.isDo(s, t) ? 'Việc dở' : t.plannedDay == null ? 'Ở Lưu trữ' : 'Đã xếp';
+      const dl = t.deadline ? SR.fmtDay(t.deadline.day) + (t.deadline.min == null ? '' : ' ' + SR.fmtT(t.deadline.day*1440 + t.deadline.min).slice(-5)) + (SR.overdue(s, t) && t.status === 'scheduled' ? ' <span class="pill tag-over">Quá hạn</span>' : '') : '—';
+      const drift = SR.isDo(s, t) && !t.seriesId ? (SR.canDrift(s, t) ? (m1 != null ? SR.fmtT(m1) : '—') : 'không trôi (' + (SR.overdue(s, t) ? 'hạn đã qua' : 'hạn hôm nay') + ')') : (t.seriesId && SR.isDo(s, t) ? 'không trôi (lần lặp)' : '—');
+      const today = t.status === 'done' && t.plannedDay === td ? 'đã xong hôm nay' : SR.isCarried(s, t) ? 'hiện ké' : t.plannedDay === td && t.status === 'scheduled' ? 'việc của hôm nay' : '—';
+      return `<tr class="${changed(t.id) ? 'chg' : ''}"><td>${esc(t.title)}</td><td>${where}</td><td>${st}</td><td>${dl}</td><td>${pd == null ? '—' : pd}</td><td>${drift}</td><td>${today}</td>
+        <td>${t.status === 'scheduled' ? `<button class="sm" onclick="act('reschedule','${t.id}',{day:${td + 1}})">Dời sang ngày mai</button>
+          <button class="sm" onclick="act('editPlan','${t.id}',{from:'search'})">KH+15 từ Tìm kiếm</button>
+          ${t.deadline ? `<button class="sm" onclick="act('deadline','${t.id}',{deadline:null})">Bỏ hạn chót</button>` : `<button class="sm" onclick="act('deadline','${t.id}',{deadline:{day:${td},min:${17*60}}})">Hạn hôm nay 17:00</button>`}
+          ${t.plannedDay == null ? '' : `<button class="sm" onclick="act('keyD','${t.id}')">${t.seriesId ? 'Bỏ lần này' : 'Cho vào Lưu trữ'}</button>`}` : ''}</td></tr>`;
+    }).join('')}
+    </tbody></table>
+    ${hidden ? `<div class="hint" style="margin-top:6px">Đang ẩn ${hidden} lần lặp ở ngày sau ngày mai (đã sinh trước 14 ngày theo FR-VIEC-32).</div>` : ''}`;
+
+  const logs = s.log.slice().sort((a, b) => b.t - a.t || b.seq - a.seq);
+  $('logCard').innerHTML = `<h2>Nhật ký</h2><div class="log"><table><thead><tr><th>Thời điểm ghi</th><th>Việc</th><th>Nội dung</th><th>Tác nhân</th></tr></thead><tbody>
+    ${logs.map(l => `<tr><td>${SR.fmtT(l.t)}</td><td>${esc(l.title)}</td><td>${esc(l.text)}</td><td>${l.actor}</td></tr>`).join('') || '<tr><td colspan="4" class="muted">Chưa có dòng nào</td></tr>'}
+    </tbody></table></div>`;
+
+  $('addCard').innerHTML = `<h2>Thêm việc tự do</h2>
+    <div class="row"><input id="nTitle" type="text" placeholder="Tiêu đề" value="Việc mới">
+      <select id="nWhere"><option value="today">hôm nay</option><option value="yday">hôm qua (thành việc dở)</option><option value="d5">5 ngày trước</option><option value="tmr">ngày mai</option><option value="drift">Lưu trữ · Nháp</option></select>
+      <select id="nDl"><option value="">không hạn</option><option value="t17">hạn hôm nay 17:00</option><option value="tday">hạn hôm nay (chỉ ngày)</option><option value="y">hạn hôm qua</option><option value="tmr">hạn ngày mai</option></select>
+      <button class="pri" onclick="addFree()">Thêm</button></div>
+    <div class="row" style="margin-top:8px"><span class="muted">Việc lặp:</span>
+      <input id="sTitle" type="text" value="Việc lặp">
+      <select id="sRule"><option value="daily">hằng ngày</option>${SR.WD.map((w, i) => `<option value="w${i}">mỗi ${w}</option>`).join('')}</select>
+      <button onclick="addSeries()">Bật lặp từ hôm nay</button></div>`;
+
+  $('rulesCard').innerHTML = `<h2>Quy tắc đang mô phỏng ↔ FR</h2><table><tbody>
+    <tr><td>Danh sách hôm nay = việc có ngày dự định hôm nay + việc dở + việc chưa xong có hạn hôm nay hoặc đã qua (kể cả ở Lưu trữ); việc tới hạn xếp ngày sau thì không hiện ké; lần bỏ lỡ không bao giờ hiện ké</td><td>FR-HN-12, ADR-0015</td></tr>
+    <tr><td>Hiện ké không đổi dữ liệu; rời danh sách khi xếp vào hôm nay, xong, xoá, hết điều kiện; việc tới hạn cho vào Lưu trữ vẫn hiện ké</td><td>FR-HN-13, FR-DRIFT-25</td></tr>
+    <tr><td>Việc hiện ké đứng đầu nhóm chưa xong, cũ nhất ở trên (việc dở theo ngày dự định, việc tới hạn theo ngày của hạn, bằng nhau thì tạo trước); tag Quá hạn / Hạn 17:00 / Hạn hôm nay; nhãn "Lưu trữ · ngăn", không ▶</td><td>FR-HN-14</td></tr>
+    <tr><td>Xếp ngầm khi kéo, Alt+↑↓, ▶ / F, sửa Kế hoạch trên danh sách hôm nay; không toast; Ctrl+Z về đúng như trước; sửa từ Tìm kiếm không xếp</td><td>FR-HN-15</td></tr>
+    <tr><td>Phím T xếp vào hôm nay, có toast; xong việc hiện ké thì Hoàn thành ở hôm nay</td><td>FR-HN-16, FR-VIEC-18</td></tr>
+    <tr><td>Phím D: việc vào cuối Nháp; lần lặp thì Bỏ lần này (ngày gốc thành ngày ngoại lệ)</td><td>FR-HN-21, FR-DRIFT-02, glossary Instance</td></tr>
+    <tr><td>Việc của hôm nay kéo lên trên việc hiện ké được và giữ chỗ; việc vừa hiện ké vào đầu nhóm</td><td>FR-HN-20</td></tr>
+    <tr><td>Số ngày bị hoãn: ngày trong lịch làm việc hiện tại, từ ngày dự định tới hôm qua; dời thì đếm lại</td><td>FR-DRIFT-26, glossary</td></tr>
+    <tr><td>Trôi khi: việc dở, hết ngày thứ 4, không có hạn chót đã qua, không phải lần lặp; vào cuối Nháp, xếp theo ngày dự định cũ; không toast, không hoàn tác</td><td>FR-DRIFT-26, 27, ADR-0007</td></tr>
+    <tr><td>Bước trôi chạy khi mở app và lúc 00:00 khi app đang chạy; nhật ký ghi mốc muộn hơn của "00:00 sau ngày thứ 4" và "00:00 sau lần chạy trước"</td><td>FR-DRIFT-27, 28, TC-XN-08</td></tr>
+    <tr><td>Lần lặp sinh từ hôm nay tới 14 ngày sau, không sinh cho ngày đã qua; lần chưa xong là việc dở tới khi lần kế tiếp tới ngày gốc</td><td>FR-VIEC-32, glossary Instance</td></tr>
+    <tr><td>Sang ngày lúc 00:00 khi đang xem hôm nay: tính lại danh sách, không thông báo</td><td>FR-HN-07, ADR-0017</td></tr>
+    <tr><td>Ctrl+Z sau khi hệ thống đã đổi việc: báo "Việc đã thay đổi sau thao tác này"</td><td>FR-VIEC-56</td></tr>
+    </tbody></table>
+    <p class="hint">Không mô phỏng: timer và bản ghi thời gian (#117), kéo giữa ngày và Lưu trữ (#116), timebox, agent, Bảng.</p>`;
+}
+
+function addFree() {
+  const td = SR.today(S), w = $('nWhere').value, d = $('nDl').value;
+  const plannedDay = { today: td, yday: td - 1, d5: td - 5, tmr: td + 1, drift: null }[w];
+  const deadline = { '': null, t17: { day: td, min: 1020 }, tday: { day: td, min: null }, y: { day: td - 1, min: null }, tmr: { day: td + 1, min: null } }[d];
+  dispatch({ type: 'add', task: { title: $('nTitle').value || 'Việc mới', plannedDay, bucket: plannedDay == null ? 'Nháp' : null, deadline } });
+}
+function addSeries() {
+  const r = $('sRule').value;
+  dispatch({ type: 'addSeries', series: { title: $('sTitle').value || 'Việc lặp', rule: r === 'daily' ? 'daily' : 'weekly', weekday: r === 'daily' ? null : +r.slice(1), startDay: SR.today(S) } });
+}
+
+startScenario(0);
+</script>
+</body>
+</html>

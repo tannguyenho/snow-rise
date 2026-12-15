@@ -5,8 +5,8 @@ import "../components/app.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <header className="header">
-      <strong>Snow Rise</strong>
+    <header className="header" data-tauri-drag-region>
+      <strong data-tauri-drag-region>Snow Rise</strong>
       <div className="header-drag" data-tauri-drag-region />
       <WindowControls />
     </header>

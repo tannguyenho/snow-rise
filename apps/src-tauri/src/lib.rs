@@ -50,6 +50,13 @@ mod capability_tests {
     #[test]
     fn main_window_may_query_maximized() {
         let res = invoke("main", "plugin:window|is_maximized");
+        assert!(res.is_ok(), "{res:?}");
+    }
+
+    // Bấm đúp vùng kéo ở header thì phóng to hay khôi phục (FR-WIN-15).
+    #[test]
+    fn main_window_may_toggle_maximize_from_drag_region() {
+        let res = invoke("main", "plugin:window|internal_toggle_maximize");
         assert!(!denied(&res), "{res:?}");
     }
 

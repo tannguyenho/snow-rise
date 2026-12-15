@@ -55,11 +55,16 @@ pub fn show_quick_add(app: &AppHandle) -> Result<WebviewWindow> {
 }
 
 /// Cửa sổ phụ đóng thì chỉ ẩn, giữ renderer để mở lại nhanh (WIN-09).
+/// Chưa có khay (#130) nên đóng cửa sổ chính là thoát hẳn, kể cả khi cửa sổ phụ đang ẩn.
 pub fn on_window_event(window: &Window, event: &WindowEvent) {
-    if let WindowEvent::CloseRequested { api, .. } = event
-        && (window.label() == WIDGET || window.label() == QUICK_ADD)
-    {
-        api.prevent_close();
-        let _ = window.hide();
+    if let WindowEvent::CloseRequested { api, .. } = event {
+        match window.label() {
+            WIDGET | QUICK_ADD => {
+                api.prevent_close();
+                let _ = window.hide();
+            }
+            MAIN => window.app_handle().exit(0),
+            _ => {}
+        }
     }
 }

@@ -6,6 +6,10 @@ Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi c
 
 - `DESIGN-GUIDELINE.md` mục Chuyển động: thang 120 / 200 ms (240 ms cho việc đi xa sang nhóm đã xong), ba đường easing, bảng từng chuyển động kèm hành vi khi Windows tắt hiệu ứng; chờ 500 ms trước khi việc xuống nhóm đã xong, chỗ thả là vạch, ⏸ đứng yên. Thêm ngoại lệ chip channel (tên object-primary, #47), icon Mới tạo của mục tiêu là vòng nét đứt (#47), Heading 2 cho số giờ ở onboarding (#122). `TEMPLATE-RULE.md`: `_TP_` được lấy `_SF_` làm nội dung mặc định của slot (#113). Trên Subframe: `_EL_GoalStatus` đổi vòng Mới tạo sang nét đứt, doc DESIGN-GUIDELINE và TEMPLATE-RULE đồng bộ theo repo.
 
+## 2026-12-15 · Phạm vi màn ở bản 0.1: phần thuộc lát sau ẩn hẳn (#112)
+
+- [ADR-0040](docs/adr/0040-phan-thuoc-lat-sau-an-han-moi-lat-bat-phan-cua-minh.md): mỗi lát build trọn màn của mình, phần thuộc lát sau ẩn hẳn, không disable; bước trôi vào Drift tắt ở 0.1, bật ở 0.2 với số ngày bị hoãn đếm từ ngày 0.2 chạy lần đầu. Bảng phần ẩn ở `planning/phien-ban.md`.
+
 ## 2026-12-15 · Vẽ Splash và onboarding trên Subframe (#122)
 
 - Canvas Onboarding có 16 page theo FR-OB: Splash; Giới thiệu và ba trạng thái rê lên card; Chọn giờ làm việc (thường, đang kéo); Kết nối lịch (chưa kết nối, đang chờ trình duyệt, đã kết nối, thiếu quyền); Kết nối agent (đang dò, đã tìm thấy, chưa cài, chưa đăng nhập, cần cập nhật). Kiểm ở 1440, 1280, 960 và 960 × 600.

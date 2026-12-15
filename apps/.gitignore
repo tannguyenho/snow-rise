@@ -1,0 +1,6 @@
+# File sinh khi build, không commit
+target/
+dist/
+node_modules/
+*.tsbuildinfo
+src-tauri/gen/

@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "widget",
+  "description": "Widget nổi: chưa gọi gì. Sau này chỉ timer và Tập trung.",
+  "windows": ["widget"],
+  "permissions": []
+}

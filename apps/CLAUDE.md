@@ -1,6 +1,8 @@
 # apps/
 
-Source code của Snow Rise: frontend React chạy trong webview (`src/`), logic nghiệp vụ Rust (`crates/core/`), vỏ Tauri (`src-tauri/`). Chưa có code; nền kỹ thuật đã chốt ở #84.
+Source code của Snow Rise: frontend React chạy trong webview (`src/`), logic nghiệp vụ Rust (`crates/core/`), vỏ Tauri (`src-tauri/`). Nền kỹ thuật chốt ở #84; khung app (ba cửa sổ, capability, CSP, bản cài NSIS) dựng ở #87.
+
+Chạy từ `apps/`: `pnpm install`, `pnpm tauri dev` (chạy thử), `cargo test --workspace`, `cargo clippy --workspace --all-targets -- -D warnings`, `pnpm tauri build` (bản cài ở `target/release/bundle/nsis/`).
 
 | File | Chứa gì | Đọc khi |
 |---|---|---|

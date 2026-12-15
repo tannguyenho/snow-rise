@@ -211,7 +211,7 @@ Component trên Subframe được Subframe CLI đồng bộ về repo, vào `app
 
 Tên thư mục trong code là tên export của component: `_EL_` → `_El_`, `_MC_` → `_Mc_`, `_SF_` → `_Sf_`, `_TP_` → `_Tp_` (ví dụ `_TP_Home` → `_Tp_Home/`). Cách đổi hoa thường này suy từ lần đồng bộ ở repo cũ; kiểm lại ở lần đồng bộ đầu tiên của repo này rồi sửa cột Thư mục sau khi đồng bộ nếu lệch.
 
-**Tình trạng ngày 01/12/2026:** repo mới, `apps/` chỉ có khung thư mục. Chưa có component nào trong code. Chưa cài Subframe CLI, chưa có script đồng bộ và file cấu hình sync; thêm tên script và đường dẫn file cấu hình vào mục này khi tạo. Chưa có bản đồ page ↔ file code.
+**Tình trạng ngày 15/12/2026:** `apps/` đã có khung app Tauri (#87), chưa có component Subframe nào trong code. Chưa cài Subframe CLI, chưa có script đồng bộ và file cấu hình sync; thêm tên script và đường dẫn file cấu hình vào mục này khi tạo. Chưa có bản đồ page ↔ file code.
 
 Trạng thái: **Đã đồng bộ** = có thư mục trong code, cùng phiên bản với Subframe · **Cần đồng bộ lại** = đã có thư mục, nhưng component đã được sửa trên Subframe sau lần đồng bộ cuối · **Chưa có** = chưa có trong code.
 

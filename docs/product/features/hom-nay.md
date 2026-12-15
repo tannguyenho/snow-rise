@@ -229,7 +229,7 @@ Phím chung ở [`viec.md`](viec.md) mục 3.14. Ở màn Hôm nay:
 | ↑ ↓ | Chọn việc, đi xuyên hai nhóm: từ việc cuối nhóm chưa xong, ↓ sang việc đầu nhóm đã xong |
 | Alt+↑ / Alt+↓ | Đổi chỗ trong cùng nhóm (mục 3.7). Trên một việc hiện ké thì xếp ngầm vào hôm nay |
 | Space | Xong / bỏ xong. Ở ngày đã qua không có tác dụng; dùng ô xong |
-| T | Dời vào hôm nay. Trên một việc hiện ké: xếp vào hôm nay, có toast, giữ vị trí (mục 3.6). Trên việc đã có ngày dự định hôm nay: không có tác dụng |
+| T | Dời vào hôm nay. Trên một việc hiện ké: xếp vào hôm nay, có toast; việc rời khối hiện ké, nằm ngay dưới khối (mục 3.6, 3.7). Trên việc đã có ngày dự định hôm nay: không có tác dụng |
 | D | Cho vào Drift, vào cuối Nháp; trên việc dở hiện ké cũng vậy, việc rời danh sách nếu không tới hạn. Trên một lần lặp là Bỏ lần này. Không có tác dụng với việc đã ở Drift |
 | F | Như ▶: chạy timer và mở Tập trung; trên việc hiện ké hay việc của ngày khác thì xếp việc vào hôm nay. Không có tác dụng với việc ở Drift |
 

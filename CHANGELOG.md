@@ -8,6 +8,17 @@ Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi c
 - Canvas "Cài đặt" có 13 page Quản lý channel và Xoá channel: danh sách, rê chuột, thêm, tên trùng, đổi tên, đổi màu (12 màu), sắp thứ tự, còn một channel, xoá kèm chọn channel nhận, channel chưa có việc, 1280 và 960 tự thu thanh trái. Kiểm ở 1440, 1280, 960. Hai page Context & channel cũ chuyển sang canvas Draft.
 - Component mới: `_MC_SettingsSection`, `_MC_ChannelRow`, `_SF_SettingsChannel`, `_SF_ChannelColorPicker`, `_SF_DeleteChannelDialog`; `apps/docs/ARCHITECH-COMPONENT.md` cập nhật theo.
 
+## 2026-12-15 · Vẽ popup Thêm việc trên Subframe (#125)
+
+- Canvas "Thêm việc" có 9 page mở từ màn Hôm nay: trống, đang gõ, Kế hoạch lấy theo việc trùng tên, chọn ngày, chọn Kế hoạch, chọn channel, chọn mục tiêu, chọn ưu tiên, hỏi bỏ việc đang viết. Kiểm ở 1440, 1280, 960. Hai page cũ "Overlay · Thêm task" chuyển vào Draft.
+- `_MC_AddTaskPopup` đủ năm chip theo FR-VIEC-01 (Ngày, Kế hoạch, Channel, Mục tiêu, Ưu tiên), vẽ được menu mở của từng chip và dòng "Bỏ việc đang viết?". Thêm `_MC_GoalDropdown`. `_MC_DurationDropdown` theo 16 mức FR-VIEC-09, mặc định 30p, bỏ "Bỏ chọn"; `_MC_DateDropdown` có sáu ngăn Lưu trữ, không chọn ngày đã qua; `_EL_StaticMenu` thêm màu mức ưu tiên. `_SF_AddTaskPopup` có chín state.
+- `design/DU-LIEU-MAU.md` thêm mục 9.6 Popup Thêm việc; `apps/docs/ARCHITECH-COMPONENT.md` cập nhật theo.
+
+## 2026-12-15 · Vẽ Hôm nay: danh sách, dòng việc và hiện ké (#123)
+
+- Canvas Hôm nay theo FR-HN: ⏸ đang chạy thành chữ trung tính (sửa ở `_EL_TimerButton`, áp mọi page); chỗ thả là vạch (`_SF_DropPlaceholder`), dòng gốc mờ tại chỗ, khối hiện ké là một mốc; phím T đưa việc ra ngay dưới khối. Page mới: Rê lên dòng việc, Chưa có mục tiêu, Đổi Kế hoạch. Sửa Kéo đổi chỗ, Phím T, Kéo vào Lưu trữ, Đã dời vào hôm nay. Kiểm ở 1440, 1280, 960.
+- `_MC_TaskCard` thêm prop hovered, `_SF_TaskCard` thêm state hovered, `_SF_DurationMenu` thêm state planned-row (nhãn Kế hoạch). `hom-nay.md` sửa dòng phím T còn ghi "giữ vị trí"; `VISUAL-DIRECTION.md` bỏ chip lớn cạnh tiêu đề ngày.
+
 ## 2026-12-15 · Vẽ khung cửa sổ trên Subframe (#114)
 
 - Canvas "Khung cửa sổ" có 8 page: hai thanh mở, người dùng thu hai thanh, 1280 tự thu thanh trái, 960 tự thu hai thanh, 960 thanh trái dạng phủ, 960 thanh bên dạng phủ, Tập trung, hai toast chồng nhau. Kiểm ở 1440, 1280, 960.

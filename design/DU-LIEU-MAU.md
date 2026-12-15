@@ -309,7 +309,9 @@ Mục 6.2. Tab Lưu trữ ở thanh bên dùng cùng dữ liệu. Lọc Ưu tiê
 
 ## 12. Thùng rác
 
-Mục 6.3. Bấm V30 thì mở popup Chi tiết việc chỉ đọc.
+Mục 6.3. Bấm V30 thì mở popup Chi tiết việc chỉ đọc: `#Công việc`, ngày 08/12, Kế hoạch 0:30, Thực tế `--:--`, không bước, ghi chú "In 12 bộ, đóng gáy lò xo cho buổi họp quý."; lịch sử "Bạn tạo việc · 07/12 09:10", "Bạn đặt ngày 08/12 · 07/12 09:10", "Bạn chuyển vào thùng rác · 08/12 11:00".
+
+Bấm Khôi phục ở V30 thì V30 rời danh sách (về việc dở vì 08/12 đã qua, FR-VIEC-51), còn V29, V31, V32; toast "Đã khôi phục «In tài liệu họp quý»".
 
 ## 13. Agent
 

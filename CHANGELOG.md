@@ -2,6 +2,11 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-15 · Vẽ Thùng rác trên Subframe (#127)
+
+- Canvas Cài đặt có 5 page Thùng rác: có việc, trống, Chi tiết việc chỉ đọc, đã khôi phục (toast), 960 thu thanh trái. Dữ liệu theo `design/DU-LIEU-MAU.md` mục 6.3 và 12. Kiểm ở 1440, 1280, 960.
+- Component mới `_SF_SettingsTrash` (root `_MC_SettingsSection`, đặt trong `_TP_Home` cạnh `_SF_SettingsNav` theo khung Cài đặt của #128). `_SF_TaskDetail` thêm state `trashed`. Hai page Thùng rác cũ của canvas Lưu trữ chuyển sang Draft.
+
 ## 2026-12-15 · Vẽ khung cửa sổ trên Subframe (#114)
 
 - Canvas "Khung cửa sổ" có 8 page: hai thanh mở, người dùng thu hai thanh, 1280 tự thu thanh trái, 960 tự thu hai thanh, 960 thanh trái dạng phủ, 960 thanh bên dạng phủ, Tập trung, hai toast chồng nhau. Kiểm ở 1440, 1280, 960.

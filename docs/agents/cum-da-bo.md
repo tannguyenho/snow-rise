@@ -31,3 +31,8 @@ Cách viết cũ của một hành vi đã đổi hay đã bỏ. `scripts/check-
 - `vì app đã thoát` → "Lượt bị ngắt vì Snow Rise đã thoát" (#100)
 - `chọn file…|mở được file này|để mở file này` → "Chọn bản sao lưu…", "Không mở được bản sao lưu này", "Cần bản Snow Rise mới hơn để mở bản sao lưu này" (#100)
 - `#personal` → channel mẫu "#Cá nhân" (#100)
+- `cửa sổ hẹp do design chốt` → ngưỡng tự thu thanh 1304 / 1168, phần ngày Hôm nay tối thiểu 600 ([`windows.md`](../product/features/windows.md) FR-WIN-42, #110)
+- `bề rộng cửa sổ \(design chốt\)` → cột Bảng tối thiểu 280, số cột vừa vùng chính (FR-BL-03, #110)
+- `nền xanh lá` → việc đang chạy timer: ⏸ và thời gian chữ trung tính, không đổ nền màu (#123)
+- `không có hạn chót đã qua` → không trôi khi hạn chót là hôm nay hoặc đã qua (FR-DRIFT-26, #115)
+- `thả lên tiêu đề (ngăn )?(đang )?thu gọn` → thả lên tiêu đề một ngăn, đang mở hay thu gọn, thì vào cuối ngăn (FR-DRIFT-14, #116)

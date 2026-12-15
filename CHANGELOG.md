@@ -2,6 +2,12 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-15 · Vẽ Cài đặt: khung chung và mục Channel trên Subframe (#128)
+
+- Khung Cài đặt mới theo FR-CD-02: `_TP_Home` với thanh trái `_SF_AppSidebar` (thêm `settings-collapsed` cho cửa sổ dưới 1304), cột mười mục `_SF_SettingsNav` (Thùng rác là một mục) và `_MC_SettingsSection` làm khung nội dung của mỗi mục. `_TP_SettingsLayout` (dạng lớp phủ) lỗi thời.
+- Canvas "Cài đặt" có 13 page Quản lý channel và Xoá channel: danh sách, rê chuột, thêm, tên trùng, đổi tên, đổi màu (12 màu), sắp thứ tự, còn một channel, xoá kèm chọn channel nhận, channel chưa có việc, 1280 và 960 tự thu thanh trái. Kiểm ở 1440, 1280, 960. Hai page Context & channel cũ chuyển sang canvas Draft.
+- Component mới: `_MC_SettingsSection`, `_MC_ChannelRow`, `_SF_SettingsChannel`, `_SF_ChannelColorPicker`, `_SF_DeleteChannelDialog`; `apps/docs/ARCHITECH-COMPONENT.md` cập nhật theo.
+
 ## 2026-12-15 · Vẽ khung cửa sổ trên Subframe (#114)
 
 - Canvas "Khung cửa sổ" có 8 page: hai thanh mở, người dùng thu hai thanh, 1280 tự thu thanh trái, 960 tự thu hai thanh, 960 thanh trái dạng phủ, 960 thanh bên dạng phủ, Tập trung, hai toast chồng nhau. Kiểm ở 1440, 1280, 960.

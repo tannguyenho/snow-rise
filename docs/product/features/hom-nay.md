@@ -1,6 +1,6 @@
 # Nhóm Hôm nay
 
-Cập nhật: 15/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#46), sửa theo #16 (#51), sửa theo #17 (#58), sửa theo #19 (#65), sửa FR-HN-10, 11, 19 theo #74 (#79); sửa theo #24 (#95); sửa câu chữ theo #25 (#99); tên hiển thị theo #100 (#103); sửa FR-HN-01, 02 theo #110 (#148)
+Cập nhật: 15/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#46), sửa theo #16 (#51), sửa theo #17 (#58), sửa theo #19 (#65), sửa FR-HN-10, 11, 19 theo #74 (#79); sửa theo #24 (#95); sửa câu chữ theo #25 (#99); tên hiển thị theo #100 (#103); sửa FR-HN-01, 02 theo #110 (#148); sửa theo kết quả prototype #115, #116 và #123
 
 Flow, checklist nghiệm thu và FR của màn Hôm nay. Nguồn là kết quả grilling ở #15 cùng comment bổ sung sau review PR #48, [ADR-0014](../../adr/0014-mot-popup-them-viec-toi-gian-cho-moi-diem-vao.md) (popup Thêm việc), [ADR-0015](../../adr/0015-viec-do-va-viec-toi-han-hien-ke-trong-danh-sach-hom-nay.md) (danh sách hôm nay, hiện ké) và [ADR-0016](../../adr/0016-moi-channel-mot-mau-rieng-bo-loai-channel.md) (màu channel). Các quy tắc do #16 thay (sang ngày lúc 00:00, ngày đã qua, bộ lọc dạng nút, cột hôm nay của Bảng) theo [`bang-va-lich.md`](bang-va-lich.md), [ADR-0017](../../adr/0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md), [ADR-0019](../../adr/0019-ngay-da-qua-nhan-tha-de-log-viec-thanh-hoan-thanh.md) và [ADR-0020](../../adr/0020-bang-cuon-ngang-lien-tuc-hom-nay-o-cot-dau.md); danh sách ở mục 7. Mô hình dữ liệu và ràng buộc chung nằm ở [`SRS.md`](../SRS.md); mâu thuẫn thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md): Danh sách hôm nay, Hiện ké, Việc dở, Hạn chót, Thời lượng dự kiến, Channel. Test case: [`tests/hom-nay.md`](../tests/hom-nay.md).
 
@@ -82,7 +82,7 @@ Câu chữ trên giao diện trong file này là nhãn làm việc, đã soát t
 
 Từ trên xuống:
 
-1. **Thứ** ("Thứ Ba"), rồi **ngày** ("08/12") của ngày đang xem.
+1. **Thứ** ("Thứ Ba"), rồi **ngày** ("08/12") của ngày đang xem. Cạnh thứ và ngày không có chip việc đang chạy timer; việc đang chạy chỉ hiện ở dòng việc của nó (⏸, mục 3.8, #123).
 2. **Thanh tiến độ:**
    - không có chữ số; phần đã đầy là số việc đã xong trên số việc đang hiện, kể cả việc hiện ké và việc đã xong; việc đã xong bị ẩn bởi "Ẩn việc đã xong ở Hôm nay" ([`cai-dat.md`](cai-dat.md) FR-CD-09) vẫn tính như đang hiện;
    - rỗng là màu xám; mỗi lần xong một việc thì phần xanh lá đầy lên có hiệu ứng, bỏ xong thì rút lại;
@@ -109,7 +109,7 @@ Theo [ADR-0015](../../adr/0015-viec-do-va-viec-toi-han-hien-ke-trong-danh-sach-h
 Hai loại sau chỉ **hiện ké**: ngày dự định hay ngăn Drift giữ nguyên. Vì dữ liệu không đổi, mọi quy tắc của #7 vẫn đúng: số ngày bị hoãn, trôi vào Drift sau ngày thứ 4, lần bỏ lỡ. Agent cũng đọc chúng như việc hiện ké, ở trường `carried` của `get_days` ([`mcp-local.md`](../mcp-local.md) mục 5.1).
 
 - **Mỗi việc chỉ hiện một dòng.** Việc có ngày dự định hôm nay chỉ nằm trong danh sách như việc của hôm nay, kể cả khi quá hạn.
-- **Lần bỏ lỡ** không bao giờ hiện ké, kể cả khi có hạn chót đã qua. Instance chưa xong của ngày trước vẫn là việc dở và hiện ké cho tới khi lần kế tiếp của series tới ngày gốc (glossary **Instance**).
+- **Lần bỏ lỡ** không bao giờ hiện ké, kể cả khi có hạn chót đã qua. Instance chưa xong của ngày trước vẫn là việc dở và hiện ké cho tới khi lần kế tiếp của series tới ngày gốc (glossary **Instance**). Lần kế tiếp tính theo ngày của quy tắc lặp, kể cả ngày đã "Bỏ lần này": series hằng tuần bỏ lần 14/12 thì lần 07/12 chưa xong vẫn thành lần bỏ lỡ từ 14/12 (#115).
 - **Vị trí:** đầu nhóm chưa xong, việc cũ nhất ở trên. "Cũ" tính theo ngày dự định với việc dở, theo ngày của hạn chót với việc tới hạn không phải việc dở; bằng nhau thì việc tạo trước ở trên.
 - **Dấu hiệu:**
   - việc dở không có dấu gì riêng, không có nhãn "Dời n ngày";
@@ -137,11 +137,11 @@ Sửa Kế hoạch hay Thực tế chỉ xếp ngầm khi sửa từ danh sách 
 
 - Xếp ngầm **không có toast**; Ctrl+Z hoàn tác được. Một lần Ctrl+Z đưa việc về đúng như trước thao tác: ngày dự định hay ngăn và vị trí cũ, cùng giá trị Kế hoạch, Thực tế vừa sửa.
 - Nhật ký ghi "Xếp vào hôm nay".
-- **Vị trí:** việc giữ nguyên chỗ đang đứng, trừ khi kéo thì nằm theo chỗ thả.
+- **Vị trí:** việc rời khối hiện ké và nằm ngay dưới khối, đầu các việc của hôm nay (khối là một mốc; người dùng chốt ở #116), trừ khi kéo thì nằm theo chỗ thả (mục 3.7).
 - Việc ở Drift hiện ké không có ▶ và ô Thực tế, nên chỉ xếp ngầm được bằng kéo, Alt+↑ ↓ và sửa Kế hoạch.
 - Đổi trường khác (Ưu tiên, channel, mục tiêu, tiêu đề, ghi chú, subtask, hạn chót) không xếp ngầm.
 
-**Phím T** trên một việc hiện ké cũng xếp việc vào hôm nay, nhưng **có toast** Hoàn tác; việc giữ nguyên vị trí.
+**Phím T** trên một việc hiện ké cũng xếp việc vào hôm nay, nhưng **có toast** Hoàn tác; việc rời khối hiện ké và nằm ngay dưới khối, đầu các việc của hôm nay (khối là một mốc; người dùng chốt ở #116) (mục 3.7).
 
 **Xong** một việc hiện ké thì việc Hoàn thành ở hôm nay (FR-VIEC-18), không có toast.
 
@@ -151,18 +151,20 @@ Sửa Kế hoạch hay Thực tế chỉ xếp ngầm khi sửa từ danh sách 
 
 - **Nhóm chưa xong** ở trên; **nhóm đã xong** ở dưới, mờ, mới xong ở trên, luôn hiện, không thu gọn. Ngoại lệ: Cài đặt › Chung › "Ẩn việc đã xong ở Hôm nay" đang bật thì nhóm đã xong không hiện khi xem hôm nay; xong một việc thì việc rời danh sách, không có toast, Ctrl+Z hoàn tác được ([`cai-dat.md`](cai-dat.md) FR-CD-09, #74).
 - Xong một việc thì việc lên đầu nhóm đã xong. Bỏ xong thì việc về cuối nhóm chưa xong.
-- Thứ tự do người dùng kéo. Chỉ kéo được trong nhóm của việc đó: thả sang nhóm kia thì không có gì đổi.
+- Thứ tự của **nhóm chưa xong** do người dùng kéo. Nhóm đã xong xếp theo thời điểm hoàn thành, không kéo đổi chỗ, Alt+↑ ↓ không có tác dụng (#116). Thả sang nhóm kia thì không có gì đổi.
 - Việc có timebox không tự nhảy theo giờ; không có nút sắp xếp.
-- **Alt+↑ / Alt+↓** đổi chỗ việc đang chọn với việc ngay trên hay ngay dưới trong cùng nhóm; ở đầu hay cuối nhóm thì không có tác dụng (FR-VIEC-67).
-- **Việc vừa bắt đầu hiện ké** (lúc sang ngày mới, hay khi hạn chót được đổi về hôm nay hoặc trước đó) vào đầu nhóm chưa xong theo quy tắc "cũ nhất ở trên" (mục 3.5). Sau đó việc của hôm nay kéo lên trên việc hiện ké được, và giữ chỗ đó.
-- Ngày đã qua và ngày tương lai cũng kéo đổi chỗ và Alt+↑ ↓ được, trong nhóm.
+- **Alt+↑ / Alt+↓** đổi chỗ việc đang chọn với việc ngay trên hay ngay dưới trong nhóm chưa xong; ở đầu hay cuối nhóm thì không có tác dụng (FR-VIEC-67).
+- **Việc vừa bắt đầu hiện ké** (lúc sang ngày mới, hay khi hạn chót được đổi về hôm nay hoặc trước đó) chen vào **khối hiện ké** theo tuổi, để cả khối giữ "cũ nhất ở trên" (mục 3.5), kể cả khi bắt đầu hiện ké giữa ngày (#115).
+- **Khối hiện ké là một mốc** (#116): việc của hôm nay kéo lên trên khối được và giữ chỗ đó trong ngày; không chen được vào giữa khối, kéo một việc của hôm nay vào giữa khối thì việc nằm ngay dưới khối. Kéo một việc hiện ké ra khỏi khối thì việc được xếp ngầm (mục 3.6) và nằm theo chỗ thả; thả vào giữa khối thì sau khi xếp ngầm việc nằm ngay dưới khối. Xếp ngầm không qua kéo (sửa Kế hoạch, ▶, Bắt đầu, Alt+↑ ↓) và phím T thì app tự xếp: việc rời khối, nằm ngay dưới khối, đầu các việc của hôm nay (mục 3.6; người dùng chốt ở #116). Mỗi ngày mới, khối xếp lại theo tuổi ở đầu nhóm chưa xong.
+- Ngày đã qua và ngày tương lai cũng kéo đổi chỗ và Alt+↑ ↓ được, trong nhóm chưa xong.
+- Kéo đổi chỗ và Alt+↑ ↓ hoàn tác được bằng Ctrl+Z (FR-VIEC-54, #116).
 
 ### 3.8 Dòng việc và ▶ ở danh sách hôm nay
 
 Dòng việc là dòng chung của mọi danh sách ([`viec.md`](viec.md) mục 3.15). Trong danh sách hôm nay:
 
 - ▶ luôn hiện, không cần hover, ở việc chưa xong đầu tiên và ở việc đã có Thực tế; các việc khác hiện ▶ khi hover (FR-VIEC-72). Quy tắc "luôn hiện" này chỉ có ở màn Hôm nay; cột hôm nay của Bảng và tab Hôm nay chỉ hiện ▶ khi hover (FR-BL-06).
-- Việc đang chạy timer thì chỗ ▶ thành ⏸ kèm tổng Thực tế của việc, ô thời gian đổ nền xanh lá (#17); khi đó ▶ của việc chưa xong đầu tiên chỉ hiện lúc hover.
+- Việc đang chạy timer thì chỗ ▶ thành ⏸ kèm tổng Thực tế của việc; ⏸ và thời gian là chữ trung tính, không đổ nền màu (#123; thay nền xanh lá của #17); khi đó ▶ của việc chưa xong đầu tiên chỉ hiện lúc hover.
 - Không có ▶ ở việc đã xong và việc ở Drift, kể cả khi hiện ké.
 
 ### 3.9 Xem ngày khác
@@ -300,13 +302,13 @@ Truy về: NT-HN-01
 **FR-HN-13** Việc hiện ké giữ nguyên ngày dự định hay ngăn Drift và vị trí trong ngăn; không có thay đổi dữ liệu nào tự xảy ra vì nó hiện ké. Việc rời danh sách khi được xếp vào hôm nay, xong, bị xoá, hoặc hết điều kiện ở FR-HN-12: việc tới hạn đổi hạn chót sang sau hôm nay, bỏ hạn chót hay bị dời sang một ngày sau hôm nay; việc dở không tới hạn bị dời sang ngày khác, cho vào Drift hay trôi vào Drift (không có thông báo). Việc có hạn chót hôm nay hoặc đã qua bị cho vào Drift thì vẫn hiện ké (ADR-0015; thay phần hiện ké của FR-DRIFT-25). #51 thay "bị dời sang ngày sau thì vẫn hiện ké" của #15.
 Truy về: NT-HN-02
 
-**FR-HN-14** Việc hiện ké đứng đầu nhóm chưa xong, việc cũ nhất ở trên: cũ tính theo ngày dự định với việc dở, theo ngày của hạn chót với việc tới hạn không phải việc dở; bằng nhau thì việc tạo trước ở trên. Việc dở không có dấu gì riêng và không có nhãn đếm ngày bị hoãn. Hạn chót đã qua thì có tag "Quá hạn"; hạn chót hôm nay chưa qua thì hiện `Hạn <giờ>`, hoặc `Hạn hôm nay` nếu hạn chỉ có ngày, không có màu nhấn. Việc ở Drift hiện ké có nhãn "Lưu trữ · <ngăn>", không có ▶ và ô Thực tế, kể cả khi hover (#15; thay phần hiện ké của FR-DRIFT-25).
+**FR-HN-14** Việc hiện ké là một khối ở đầu nhóm chưa xong (việc của hôm nay kéo lên trên khối được, FR-HN-20), việc cũ nhất ở trên: cũ tính theo ngày dự định với việc dở, theo ngày của hạn chót với việc tới hạn không phải việc dở; bằng nhau thì việc tạo trước ở trên. Việc dở không có dấu gì riêng và không có nhãn đếm ngày bị hoãn. Hạn chót đã qua thì có tag "Quá hạn"; hạn chót hôm nay chưa qua thì hiện `Hạn <giờ>`, hoặc `Hạn hôm nay` nếu hạn chỉ có ngày, không có màu nhấn. Việc ở Drift hiện ké có nhãn "Lưu trữ · <ngăn>", không có ▶ và ô Thực tế, kể cả khi hover (#15; thay phần hiện ké của FR-DRIFT-25).
 Truy về: NT-HN-01
 
-**FR-HN-15** Một việc đang hiện ké được xếp ngầm vào hôm nay (ngày dự định thành hôm nay, số ngày bị hoãn đếm lại, việc ở Drift thì rời Drift) khi người dùng kéo đổi chỗ nó trong nhóm chưa xong, bấm Alt+↑ ↓ trên nó, bấm ▶ hoặc F, bấm Bắt đầu trong Chi tiết việc, hay sửa Kế hoạch hoặc Thực tế của nó. Sửa Kế hoạch hay Thực tế chỉ xếp ngầm khi sửa từ danh sách hôm nay (dòng việc, hoặc Chi tiết việc mở từ danh sách), ở màn Hôm nay, cột hôm nay của Bảng (FR-BL-07), ô hôm nay của kiểu xem Tháng, tab Hôm nay ở màn Lưu trữ, tab Hôm nay ở màn Lịch hay màn Tập trung (FR-TT-06); sửa từ Tìm kiếm hay popup chi tiết mục tiêu thì không. Xếp ngầm không có toast, hoàn tác được bằng Ctrl+Z, và nhật ký ghi "Xếp vào hôm nay". Một lần Ctrl+Z đưa việc về đúng như trước thao tác, cả ngày dự định hay ngăn và vị trí cũ lẫn giá trị vừa sửa. Việc giữ nguyên vị trí đang đứng, trừ khi kéo thì nằm theo chỗ thả. Việc ở Drift hiện ké không có ▶ và ô Thực tế; sửa Kế hoạch của nó cũng xếp nó vào hôm nay. Đổi các trường khác không xếp ngầm (#15, ADR-0015; chuyển từ FR-VIEC-75 và phần hiện ké của FR-DRIFT-17; #16 thêm cột hôm nay của Bảng và tab Hôm nay ở màn Lịch).
+**FR-HN-15** Một việc đang hiện ké được xếp ngầm vào hôm nay (ngày dự định thành hôm nay, số ngày bị hoãn đếm lại, việc ở Drift thì rời Drift) khi người dùng kéo đổi chỗ nó trong nhóm chưa xong, bấm Alt+↑ ↓ trên nó, bấm ▶ hoặc F, bấm Bắt đầu trong Chi tiết việc, hay sửa Kế hoạch hoặc Thực tế của nó. Sửa Kế hoạch hay Thực tế chỉ xếp ngầm khi sửa từ danh sách hôm nay (dòng việc, hoặc Chi tiết việc mở từ danh sách), ở màn Hôm nay, cột hôm nay của Bảng (FR-BL-07), ô hôm nay của kiểu xem Tháng, tab Hôm nay ở màn Lưu trữ, tab Hôm nay ở màn Lịch hay màn Tập trung (FR-TT-06); sửa từ Tìm kiếm hay popup chi tiết mục tiêu thì không. Xếp ngầm không có toast, hoàn tác được bằng Ctrl+Z, và nhật ký ghi "Xếp vào hôm nay". Một lần Ctrl+Z đưa việc về đúng như trước thao tác, cả ngày dự định hay ngăn và vị trí cũ lẫn giá trị vừa sửa. Việc rời khối hiện ké và nằm ngay dưới khối, đầu các việc của hôm nay, trừ khi kéo thì nằm theo chỗ thả; thả vào giữa khối hiện ké thì việc nằm ngay dưới khối (FR-HN-20, #116). Việc ở Drift hiện ké không có ▶ và ô Thực tế; sửa Kế hoạch của nó cũng xếp nó vào hôm nay. Đổi các trường khác không xếp ngầm (#15, ADR-0015; chuyển từ FR-VIEC-75 và phần hiện ké của FR-DRIFT-17; #16 thêm cột hôm nay của Bảng và tab Hôm nay ở màn Lịch).
 Truy về: NT-HN-02
 
-**FR-HN-16** Phím T trên một việc hiện ké xếp việc vào hôm nay, có toast Hoàn tác, việc giữ nguyên vị trí trong danh sách. Xong một việc hiện ké thì việc Hoàn thành ở hôm nay (FR-VIEC-18), không có toast (#15).
+**FR-HN-16** Phím T trên một việc hiện ké xếp việc vào hôm nay, có toast Hoàn tác, việc rời khối hiện ké và nằm ngay dưới khối, đầu các việc của hôm nay (khối là một mốc, FR-HN-20; người dùng chốt ở #116). Xong một việc hiện ké thì việc Hoàn thành ở hôm nay (FR-VIEC-18), không có toast (#15).
 Truy về: NT-HN-02
 
 **FR-HN-17** Giao diện không có thao tác hàng loạt trên các việc hiện ké (không có "Đưa tất cả vào hôm nay" hay "Đưa tất cả vào Drift"); chỉ agent làm hàng loạt (#15).
@@ -320,7 +322,7 @@ Truy về: NT-HN-01
 **FR-HN-19** Danh sách có hai nhóm: chưa xong ở trên; đã xong ở dưới, mờ, mới xong ở trên, luôn hiện, không thu gọn. Xong một việc thì việc lên đầu nhóm đã xong; bỏ xong thì việc về cuối nhóm chưa xong. Ngoại lệ: "Ẩn việc đã xong ở Hôm nay" đang bật thì nhóm đã xong không hiện khi xem hôm nay, theo FR-CD-09 (#15, #74).
 Truy về: NT-HN-03
 
-**FR-HN-20** Thứ tự trong mỗi nhóm do người dùng kéo; chỉ kéo được trong nhóm của việc đó, thả sang nhóm kia thì không có gì đổi. Alt+↑ / Alt+↓ đổi chỗ việc đang chọn với việc ngay trên hay ngay dưới trong cùng nhóm; ở đầu hay cuối nhóm thì không có tác dụng. Việc có timebox không tự sắp theo giờ; không có nút sắp xếp. Việc vừa bắt đầu hiện ké vào đầu nhóm chưa xong theo FR-HN-14; sau đó việc của hôm nay kéo lên trên việc hiện ké được và giữ chỗ đó. Ngày đã qua và ngày tương lai cũng kéo và Alt+↑ ↓ được.
+**FR-HN-20** Thứ tự trong nhóm chưa xong do người dùng kéo; nhóm đã xong xếp theo FR-HN-19, không kéo đổi chỗ, Alt+↑ ↓ không có tác dụng (#116). Thả sang nhóm kia thì không có gì đổi. Alt+↑ / Alt+↓ đổi chỗ việc đang chọn với việc ngay trên hay ngay dưới trong nhóm chưa xong; ở đầu hay cuối nhóm thì không có tác dụng. Việc có timebox không tự sắp theo giờ; không có nút sắp xếp. Việc vừa bắt đầu hiện ké, lúc sang ngày mới hay giữa ngày, chen vào khối hiện ké theo thứ tự của FR-HN-14 (#115). Khối hiện ké là một mốc: việc của hôm nay kéo lên trên khối được và giữ chỗ đó trong ngày; không chen được vào giữa khối, thả vào giữa khối thì việc nằm ngay dưới khối; mỗi ngày mới khối xếp lại theo tuổi ở đầu nhóm (#116). Ngày đã qua và ngày tương lai cũng kéo và Alt+↑ ↓ được, trong nhóm chưa xong. Kéo đổi chỗ và Alt+↑ ↓ hoàn tác được bằng Ctrl+Z (FR-VIEC-54, #116).
 Truy về: NT-HN-03
 
 **FR-HN-21** Phím ở màn Hôm nay hoạt động như bảng mục 3.13, ngoài các phím chung của FR-VIEC-67: ↑ ↓ đi xuyên hai nhóm; Space không có tác dụng ở ngày đã qua; D trên việc dở hiện ké cho việc vào cuối Nháp, trên một lần lặp là Bỏ lần này, không có tác dụng với việc đã ở Drift; F trên việc hiện ké hay việc của ngày khác xếp việc vào hôm nay.
@@ -364,7 +366,7 @@ Truy về: NT-HN-11
 
 Ba điểm suy ra của #15 đã được xác nhận ở comment bổ sung sau review PR #48, nên viết thẳng vào FR:
 
-- Việc được xếp ngầm giữ nguyên vị trí, trừ khi kéo thì nằm theo chỗ thả (FR-HN-15).
+- Việc được xếp ngầm rời khối hiện ké, nằm ngay dưới khối, trừ khi kéo thì nằm theo chỗ thả (FR-HN-15).
 - Bấm ▶, phím F hay nút Bắt đầu trên một việc của ngày khác hôm nay thì việc được xếp vào hôm nay (FR-VIEC-72, FR-HN-21).
 - Màu mặc định của channel mới (FR-VIEC-74).
 
@@ -388,7 +390,7 @@ Duyệt 04/12/2026: giữ mọi điểm như đề xuất, trừ điểm 3 (đ�
 Điểm phát sinh khi viết file này:
 
 5. **Thứ tự giữa các việc hiện ké:** "cũ" theo ngày dự định với việc dở, theo ngày của hạn chót với việc tới hạn không phải việc dở; bằng nhau thì việc tạo trước ở trên (FR-HN-14).
-6. **Việc của hôm nay kéo lên trên việc hiện ké được** và giữ chỗ đó; việc vừa bắt đầu hiện ké thì vào đầu nhóm (FR-HN-20).
+6. **Việc của hôm nay kéo lên trên việc hiện ké được** và giữ chỗ đó; việc vừa bắt đầu hiện ké thì chen vào khối hiện ké theo tuổi (FR-HN-20; sửa theo prototype #115, #116).
 7. **Sửa Kế hoạch hay Thực tế chỉ xếp ngầm khi sửa từ danh sách hôm nay.** Sửa cùng việc dở từ Bảng (ở cột ngày cũ của nó), Tìm kiếm hay popup chi tiết mục tiêu thì ngày dự định không đổi (FR-HN-15). Không có giới hạn này thì sửa Kế hoạch một việc dở ở cột Thứ Hai trên Bảng sẽ kéo nó sang hôm nay. Sửa theo #16: việc dở nay chỉ hiện ở cột hôm nay của Bảng (ADR-0020), nên cột đó xếp ngầm như danh sách hôm nay.
 8. **Một lần Ctrl+Z** hoàn tác cả xếp ngầm lẫn giá trị vừa sửa (FR-HN-15).
 9. **Phím N ở ngày đã qua** không có tác dụng, như nút `+ Thêm việc` bị ẩn (FR-HN-05). Sửa theo #16: nút nay hiện nhưng bị disable (FR-BL-11); phím N vẫn không có tác dụng.
@@ -417,5 +419,5 @@ Sửa 04/12/2026 theo [`bang-va-lich.md`](bang-va-lich.md); không đánh lại 
 Sửa 05/12/2026 theo [`tap-trung.md`](tap-trung.md); không đánh lại số FR:
 
 - Màn Tập trung không có nút thoát, chỉ Esc (FR-TT-04): mục 3.2; FR-HN-04.
-- ⏸ trên dòng việc kèm tổng Thực tế, nền xanh lá: mục 3.8.
+- ⏸ trên dòng việc kèm tổng Thực tế, chữ trung tính, không đổ nền màu: mục 3.8 (#123).
 - Bản ghi qua 00:00 tách làm hai (ADR-0022), tổng của ngày cộng phần đang chạy: mục 3.4; FR-HN-11.

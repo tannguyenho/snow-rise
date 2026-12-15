@@ -2,6 +2,10 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-15 · Kết quả prototype dời việc, kéo việc và chip bấm giờ (#115, #116, #123)
+
+- Việc tới hạn hôm nay không trôi vào Drift (FR-DRIFT-26); lần bỏ lỡ tính theo ngày của quy tắc lặp; khối hiện ké là một mốc, việc mới hiện ké chen theo tuổi (FR-HN-14, 15, 16, 20); nhóm đã xong không kéo đổi chỗ; kéo đổi chỗ có Ctrl+Z (FR-VIEC-54); kéo việc dở về cột cũ thì Hoàn thành (FR-BL-12); thả lên tiêu đề ngăn đang mở vào cuối ngăn (FR-DRIFT-14); bỏ chip bấm giờ cạnh tiêu đề ngày, ⏸ chữ trung tính thay nền xanh lá. Test TC-HN-40, 41, TC-DRIFT-44, 45, TC-BL-63.
+
 ## 2026-12-15 · Cách app co lại khi cửa sổ hẹp (#110, ADR-0039)
 
 - Cửa sổ hẹp là lúc làm việc cạnh app khác: vùng chính luôn đọc được trọn, phần ngày của Hôm nay rộng tối thiểu 600. Dưới 1304 app tự thu thanh trái, dưới 1168 thu cả thanh bên, chung cho mọi màn có thanh bên; tự thu không đổi cài đặt của máy. Bấm icon trên thanh đang bị tự thu thì thanh mở dạng phủ.

@@ -1,6 +1,6 @@
 # Test case nhóm Hôm nay
 
-Cập nhật: 15/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#46), sửa theo #16 (#51); sửa theo #24 (#95); thêm TC-HN-39 theo #110 (#148)
+Cập nhật: 15/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#46), sửa theo #16 (#51); sửa theo #24 (#95); thêm TC-HN-39 theo #110 (#148); sửa theo kết quả prototype #115, #116 và #123
 
 Test case cho [`features/hom-nay.md`](../features/hom-nay.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Test case không ghi đồng hồ thì dùng "Đồng hồ: T3 08/12/2026 09:00".
 
@@ -148,10 +148,10 @@ Danh sách gồm việc của hôm nay và các việc hiện ké; dữ liệu c
 | 2 | Mở chi tiết P, xem nhật ký | Có dòng "Xếp vào hôm nay" |
 | 3 | Esc. Ctrl+Z | P về 07/12, lại hiện ké |
 | 4 | Chọn Q, bấm Alt+↓ | Q xếp 08/12. Không có toast |
-| 5 | Ghi nhớ vị trí của R. Bấm Kế hoạch trên dòng R, chọn 1g | R có Kế hoạch 1g, xếp 08/12, vẫn ở đúng vị trí cũ. Không có toast |
+| 5 | Ghi nhớ vị trí của R. Bấm Kế hoạch trên dòng R, chọn 1g | R có Kế hoạch 1g, xếp 08/12, rời khối hiện ké và nằm ngay dưới khối. Không có toast |
 | 6 | Mở chi tiết U, bấm Thực tế, chọn 15p | U có Thực tế 15p, xếp 08/12. Không có toast |
-| 7 | Esc. Mở chi tiết S, bấm Bắt đầu | Màn Tập trung mở với S; S xếp 08/12. Esc: S vẫn ở đúng vị trí trước khi bấm |
-| 8 | Esc. Chọn P, bấm T | P xếp 08/12; có toast Hoàn tác; P giữ nguyên vị trí trong danh sách |
+| 7 | Esc. Mở chi tiết S, bấm Bắt đầu | Màn Tập trung mở với S; S xếp 08/12. Esc: S nằm ngay dưới khối hiện ké |
+| 8 | Esc. Chọn P, bấm T | P xếp 08/12; có toast Hoàn tác; P rời khối hiện ké và nằm ngay dưới khối |
 | 9 | Xem dòng V, rồi hover | Nhãn "Lưu trữ · Nháp", tag "Quá hạn". Không có ▶, không có ô Thực tế, kể cả khi hover |
 | 10 | Bấm Kế hoạch trên dòng V, chọn 45p | V có Kế hoạch 45p, ra khỏi Drift, xếp 08/12. Không có toast |
 
@@ -220,8 +220,8 @@ Danh sách gồm việc của hôm nay và các việc hiện ké; dữ liệu c
 | 3 | Kéo B thả vào nhóm đã xong | Không có gì đổi |
 | 4 | Chọn X, bấm Alt+↑ | Chưa xong: B, C, X, A |
 | 5 | Chọn B, bấm Alt+↑ | Không có gì đổi (B ở đầu nhóm) |
-| 6 | Chọn Đ1, bấm Alt+↓, rồi Alt+↑ | Alt+↓ không có tác dụng (Đ1 ở cuối nhóm). Alt+↑: đã xong là Đ1, Đ2 |
-| 7 | Kéo Đ2 lên trên Đ1 | Đã xong: Đ2, Đ1 |
+| 6 | Chọn Đ1, bấm Alt+↓, rồi Alt+↑ | Cả hai không có tác dụng: nhóm đã xong xếp theo thời điểm hoàn thành, vẫn Đ2, Đ1 (#116) |
+| 7 | Kéo Đ1 lên trên Đ2 | Không có gì đổi: đã xong vẫn Đ2, Đ1 (#116) |
 | 8 | Chọn 10/12 ở header, kéo K2 lên trên K1 | Danh sách 10/12: K2, K1 |
 
 #### TC-HN-11 · Việc mới hiện ké vào đầu nhóm; việc của hôm nay kéo lên trên nó
@@ -830,6 +830,52 @@ Ngày đã qua nhận việc thả vào, việc thả vào thành Hoàn thành �
 | 2 | Xem một việc có tiêu đề dài, có Ưu tiên, Mục tiêu, Channel, Kế hoạch, Thực tế | Hàng việc đủ mọi cột; tiêu đề rộng ít nhất 136 |
 | 3 | Kéo cửa sổ rộng 1300 | Thanh trái là dải, thanh bên mở; phần ngày rộng ít nhất 600 |
 
+## 16. Khối hiện ké và lần bỏ lỡ
+
+Kết quả prototype dời việc (#115) và kéo việc (#116).
+
+#### TC-HN-40 · Khối hiện ké là một mốc; kéo đổi chỗ hoàn tác được
+
+| | |
+|---|---|
+| Truy về | FR-HN-14, FR-HN-15, FR-HN-16, FR-HN-20, FR-VIEC-54 |
+| Dạng | Biên |
+| Ưu tiên | P2 |
+| Cách chạy | Tích hợp |
+| Tiền điều kiện | MAU-TRONG. Đồng hồ: T4 09/12/2026 09:00 |
+| Dữ liệu | C1 xếp T6 04/12, C2 xếp T3 08/12, chưa xong (việc dở). A, B xếp 09/12, chưa xong, theo thứ tự đó. H ở Drift, ngăn Nháp, không có hạn chót |
+| Ghi chú | Kết quả prototype #115, #116 |
+
+| # | Bước | Kết quả mong đợi |
+|---|---|---|
+| 1 | Tính danh sách 09/12 | Nhóm chưa xong: C1, C2, A, B |
+| 2 | Kéo B lên trên C1 | B, C1, C2, A. C1, C2 vẫn hiện ké, ngày dự định không đổi |
+| 3 | Ctrl+Z | C1, C2, A, B |
+| 4 | Kéo A thả vào giữa C1 và C2 | A nằm ngay dưới khối: C1, C2, A, B |
+| 5 | Kéo C2 thả xuống dưới B | C2 xếp ngầm vào 09/12, nằm theo chỗ thả: C1, A, B, C2 |
+| 6 | Ctrl+Z, rồi chọn C2, bấm T | C2 về 08/12, hiện ké lại: C1, C2, A, B. Bấm T: C2 xếp 09/12, có toast Hoàn tác, rời khối và nằm ngay dưới khối: C1, C2, A, B |
+| 7 | Đồng hồ tới 14:00. Đặt hạn chót của H là CN 06/12 | H bắt đầu hiện ké giữa ngày, chen vào khối theo tuổi (ngày của hạn chót 06/12, giữa C1 04/12 và C2 08/12): C1, H, C2, A, B. H có tag "Quá hạn" và nhãn "Lưu trữ · Nháp" |
+| 8 | Chọn A, bấm Alt+↓, rồi Ctrl+Z | Sau Alt+↓: C1, H, C2, B, A. Sau Ctrl+Z: C1, H, C2, A, B |
+
+#### TC-HN-41 · Lần bỏ lỡ tính theo ngày của quy tắc lặp
+
+| | |
+|---|---|
+| Truy về | FR-HN-12 |
+| Dạng | Biên |
+| Ưu tiên | P2 |
+| Cách chạy | Unit |
+| Tiền điều kiện | MAU-TRONG. Đồng hồ: T2 07/12/2026 09:00 |
+| Dữ liệu | Series hằng tuần L, mỗi Thứ Hai, từ 07/12. Lần 07/12 chưa xong |
+| Ghi chú | Kết quả prototype #115 |
+
+| # | Bước | Kết quả mong đợi |
+|---|---|---|
+| 1 | Bỏ lần 14/12 ("Bỏ lần này") | Lần 07/12 vẫn chưa xong |
+| 2 | Đồng hồ tới T3 08/12 00:00 | Lần 07/12 là việc dở, hiện ké ở 08/12 |
+| 3 | Đồng hồ tới T2 14/12 00:00 | Lần 07/12 là lần bỏ lỡ từ 14/12 (ngày của quy tắc, dù lần 14/12 đã bỏ): không hiện ké, nằm lại ở 07/12, không vào Drift |
+| 4 | Đồng hồ tới T2 21/12 00:00 | Lần 21/12 hiện ở 21/12. Lần 07/12 vẫn là lần bỏ lỡ |
+
 ## Truy vết
 
 | FR / yêu cầu | Test case |
@@ -845,15 +891,15 @@ Ngày đã qua nhận việc thả vào, việc thả vào thành Hoàn thành �
 | FR-HN-09 | TC-HN-23 |
 | FR-HN-10 | TC-HN-12, TC-HN-13, TC-HN-34, TC-HN-35 |
 | FR-HN-11 | TC-HN-14, TC-HN-15, TC-HN-35, TC-HN-38 |
-| FR-HN-12 | TC-HN-02, TC-HN-05, TC-HN-30, TC-HN-34, TC-HN-36 |
+| FR-HN-12 | TC-HN-02, TC-HN-05, TC-HN-30, TC-HN-34, TC-HN-36, TC-HN-41 |
 | FR-HN-13 | TC-HN-03, TC-HN-04, TC-HN-31, TC-DRIFT-27 |
-| FR-HN-14 | TC-HN-02, TC-HN-11, TC-HN-32, TC-HN-34, TC-DRIFT-27 |
-| FR-HN-15 | TC-HN-07, TC-HN-08, TC-HN-33, TC-HN-37, TC-VIEC-21, TC-DRIFT-27 |
-| FR-HN-16 | TC-HN-07, TC-HN-09, TC-HN-33, TC-DRIFT-27 |
+| FR-HN-14 | TC-HN-02, TC-HN-11, TC-HN-32, TC-HN-34, TC-DRIFT-27, TC-HN-40 |
+| FR-HN-15 | TC-HN-07, TC-HN-08, TC-HN-33, TC-HN-37, TC-VIEC-21, TC-DRIFT-27, TC-HN-40 |
+| FR-HN-16 | TC-HN-07, TC-HN-09, TC-HN-33, TC-DRIFT-27, TC-HN-40 |
 | FR-HN-17 | TC-HN-02 |
 | FR-HN-18 | TC-HN-06 |
 | FR-HN-19 | TC-HN-09, TC-HN-37 |
-| FR-HN-20 | TC-HN-10, TC-HN-11, TC-HN-23, TC-HN-32, TC-HN-37 |
+| FR-HN-20 | TC-HN-10, TC-HN-11, TC-HN-23, TC-HN-32, TC-HN-37, TC-HN-40 |
 | FR-HN-21 | TC-HN-29, TC-HN-17 |
 | FR-HN-22 | TC-HN-24, TC-HN-18, TC-HN-37, TC-HN-38 |
 | FR-HN-23 | TC-HN-25 |
@@ -869,5 +915,6 @@ Ngày đã qua nhận việc thả vào, việc thả vào thành Hoàn thành �
 | FR-BL-22 | TC-HN-26 |
 | FR-BL-24 | TC-HN-25 |
 | A11Y-03 | TC-HN-13 |
+| FR-VIEC-54 | TC-HN-40 |
 
-Các dòng FR-BL chỉ ghi test case của file này; test case chính của chúng ở [`tests/bang-va-lich.md`](bang-va-lich.md).
+Các dòng FR-BL, FR-VIEC chỉ ghi test case của file này; test case chính của chúng ở [`tests/bang-va-lich.md`](bang-va-lich.md), [`tests/viec.md`](viec.md).

@@ -2,6 +2,12 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-15 · Bộ design token sáng và tối theo Snow Luxe tiết chế (#108)
+
+- Mọi cặp chữ / nền đạt WCAG 2.2 AA ở cả sáng lẫn tối. Ở chế độ sáng làm đậm bậc 11 của Red, Orange, Amber, Green, Blue, brand và bậc 9–11 của brand, Red, Green (chỉ đổi độ sáng, giữ sắc); chỉnh nhẹ Gray 10, Gray 11. Nút đặc giữ chữ trắng, cam brand sáng thành #d14000, tối giữ #ea580c. Bảng mã gốc và mã đã chỉnh, bảng số đo ở `design/DESIGN-TOKEN.md`.
+- Không đặt chữ lên bg-warning (chế độ tối chỉ 1,4:1); chữ cảnh báo dùng object-warning trên bg-warning_subtle.
+- `DESIGN-TOKEN.md` thêm cụm Chữ, Bo góc, Bóng, Viền; `DESIGN-TOKEN-RULE.md` thêm mục Chỉnh một bậc của tầng 1 hoặc 2. Trên Subframe: theme cập nhật, xoá 6 token channel đỏ (chỗ đang dùng chuyển sang pink), ba doc DESIGN-TOKEN, DESIGN-TOKEN-RULE, DESIGN-GUIDELINE đồng bộ theo repo.
+
 ## 2026-12-15 · Chốt định hướng hình ảnh: Snow Luxe tiết chế (#107)
 
 - Dựng thử màn Hôm nay theo hướng F · Snow Luxe trên canvas Subframe "Định hướng hình ảnh", hai bản: đầy đủ (khối nổi bo 28, nút viên thuốc) và tiết chế. Chọn bản tiết chế: giữ thang bo góc 4/8/12/16, bố cục phẳng chia bằng kẻ 1 px, serif Fraunces Soft cho một tiêu đề lớn mỗi màn, một điểm cam mỗi màn.

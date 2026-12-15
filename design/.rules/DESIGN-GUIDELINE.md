@@ -32,7 +32,7 @@ Page và component dùng thẳng token ngữ nghĩa; không dùng bảng gốc h
 | Nhấn | Cam (brand-primary) | bg-brand-primary (_hover, _press, _subtle, _subtle_hover), object-brand-primary, border-brand-primary | Nút brand, cột / ngày hôm nay, chấm báo cần chú ý, ProgressBar (chỉ hiển thị, không kéo được) trừ thanh tiến độ ngày | Đang chọn, focus, trang trí; thanh kéo, khoảng giá trị người dùng chọn; vạch, thang đo; mọi thứ mang nghĩa cảnh báo |
 | Thành công | Xanh lá (Green) | bg-success, bg-success_subtle, object-success | ✓ hoàn thành; thanh tiến độ ngày (phần đầy); icon Hoàn thành của mục tiêu | Màu channel |
 | Đang thực hiện | Tím (Violet) | object-in-progress | Icon trạng thái Đang thực hiện của mục tiêu | Việc đang chạy timer, nền, viền |
-| Cảnh báo | Hổ phách (Amber) | bg-warning, bg-warning_subtle, object-warning | Khối lượng sắp chạm ngưỡng, xung đột timebox | Nhãn `Hạn 17:00`, `Hạn hôm nay`, `Hạn 16/12` trên dòng việc (không có màu nhấn, #15) |
+| Cảnh báo | Hổ phách (Amber) | bg-warning, bg-warning_subtle, object-warning | Khối lượng sắp chạm ngưỡng, xung đột timebox. Chữ cảnh báo: object-warning trên bg-warning_subtle hoặc nền trung tính; không đặt chữ lên bg-warning | Nhãn `Hạn 17:00`, `Hạn hôm nay`, `Hạn 16/12` trên dòng việc (không có màu nhấn, #15) |
 | Nguy hiểm | Đỏ (Red) | bg-error (_hover, _press, _subtle, _subtle_hover), object-error, border-error | Quá tải, tag Quá hạn, lỗi, nút xoá | Màu channel |
 | Priority | Gấp Red · Cao Orange · Thấp Blue. Trung bình dùng màu trung tính (object-priority-normal trỏ Gray 12) | object-priority-urgent, -high, -normal, -low | Icon cờ Priority; nhãn mức đang chọn trong menu Priority; nhãn trên chip Priority | Nền, viền, nút; nhãn mức chưa chọn trong menu; nền, viền của chip |
 | Channel | 12 màu của bảng channel (`DESIGN-TOKEN.md`, mục channel) | bg-channel-{màu} (_subtle, _subtle_hover, _subtle_press), object-channel-{màu}, border-channel-{màu} | Dấu `#` trước tên channel; chấm màu ở dropdown, bộ lọc, ô chọn màu; block và badge giờ timebox trên lịch; vạch màu ở card và popup mục tiêu | Tên channel; dòng việc (không còn vạch màu); chữ trong block |
@@ -87,14 +87,14 @@ Mỗi màu: dấu `#`, chấm, vạch, viền trái ở bậc 11 (object-channel
 ### Sáng, tối và tương phản
 
 - Vẽ sáng trước. Tối tự đổi qua token, không vẽ tay từng màn. Mặc định theo Windows. Kiểm cả hai chế độ trước khi chốt màn.
-- object-onbrand và object-inverse cùng trỏ Gray 1: chữ trắng khi sáng, gần đen (#111) khi tối. Nền đặc bậc 9 giữ màu ở cả hai chế độ, nên ở chế độ tối nút đặc có chữ tối.
+- object-onbrand và object-inverse cùng trỏ Gray 1: chữ trắng khi sáng, gần đen (#111) khi tối. Nền đặc bậc 9 giữ sắc ở cả hai chế độ, nên ở chế độ tối nút đặc có chữ tối. Cam brand, đỏ, xanh lá đặc đậm hơn ở chế độ sáng (cam #d14000, tối #ea580c) để chữ trắng đạt 4,5:1 (#108).
 - bg-inverse và bg-selected_strong đảo theo chế độ (gần đen khi sáng, gần trắng khi tối), nên control đang chọn luôn tương phản với nền.
 
-Chỗ tương phản cần để ý:
+Mọi cặp chữ / nền đã đo đều đạt WCAG 2.2 AA ở cả hai chế độ; số đo ở `../DESIGN-TOKEN.md`, mục Tương phản. Chỗ chưa đạt hoặc chưa đo, tránh bằng cách dùng:
 
-- **Chữ trên nút đặc:** object-onbrand trên bg-brand-primary, bg-error, bg-success ở chế độ sáng chỉ 3,1–3,8:1 (tối 4,8–6:1). Dùng tối thiểu Body - B (600); token cần chỉnh [cần chốt].
-- **Nền cảnh báo:** trên bg-warning, chế độ sáng dùng object-primary (10:1), không chữ trắng. Chế độ tối object-primary chỉ còn 1,4:1 [cần chốt token chữ cho nền cảnh báo].
-- **Viền control trên bg-layer-3:** border-default_strong đạt 3,2:1 trên bg-layer-1, 3,15:1 trên bg-layer-2 (tối 3,5–3,7:1), nhưng chỉ 2,9:1 trên bg-layer-3. Không đặt ô nhập, Checkbox, Radio, Toggle trên bg-layer-3.
+- **Không đặt chữ lên bg-warning.** Chế độ tối object-primary trên nền này chỉ 1,4:1. Chữ cảnh báo dùng object-warning trên bg-warning_subtle hoặc nền trung tính.
+- **Không đặt ô nhập, Checkbox, Radio, Toggle trên bg-layer-3.** border-default_strong đạt 3,2:1 trên bg-layer-1, 3,15:1 trên bg-layer-2 (tối 3,5–3,7:1), nhưng chỉ 2,9:1 trên bg-layer-3.
+- **Chữ màu trên nền màu nhạt khác sắc** (ví dụ cờ Priority trên nền channel): chưa đo, không dùng.
 
 ## Trạng thái tương tác
 
@@ -140,7 +140,7 @@ Dòng việc dùng chung cho Hôm nay, Bảng, Lưu trữ, Tìm kiếm (spec: `d
 |---|---|
 | Nền | Không viền, không vạch màu. Hover: cả dòng bg-hover. Việc đang chọn bằng phím: bg-selected |
 | Cạnh tiêu đề | Giờ timebox (Caption, object-secondary, tnum, không màu channel), icon lặp, "2/5" (Caption, object-secondary); tag hạn chót |
-| Tag Quá hạn | Badge nền bg-error_subtle, chữ object-error ("Quá hạn"): 4,5:1 sáng, 7,8:1 tối |
+| Tag Quá hạn | Badge nền bg-error_subtle, chữ object-error ("Quá hạn"): 5,3:1 sáng, 7,8:1 tối |
 | Nhãn hạn chót chưa qua | `Hạn 17:00`, `Hạn hôm nay`, `Hạn 16/12`: Caption, object-secondary, không có màu nhấn |
 | Ưu tiên | Cờ Bold + tên mức ("Gấp", "Cao", "Thấp"), màu object-priority-{mức}; ẩn khi Trung bình |
 | Mục tiêu | Tên mục tiêu, Caption, object-secondary; ẩn khi chưa gắn |
@@ -154,7 +154,7 @@ Dòng việc dùng chung cho Hôm nay, Bảng, Lưu trữ, Tìm kiếm (spec: `d
 ### Thanh tiến độ ngày
 
 - Rãnh bg-layer-4, phần đầy bg-success. Không có chữ số; danh sách trống thì ẩn thanh.
-- Phần đầy so với nền trang ở chế độ sáng: 3,1:1 trên bg-layer-1, 2,998:1 trên bg-layer-2 (tối 5,6:1); so với rãnh chỉ 2,6:1. Thanh là phần bổ trợ: tiến độ đọc được từ nhóm đã xong; trong code thanh có role progressbar và giá trị cho trình đọc màn hình.
+- Phần đầy so với nền trang: 4,5:1 trở lên ở cả hai chế độ; so với rãnh 3,9:1 sáng, 4,6:1 tối (#108). Thanh là phần bổ trợ: tiến độ đọc được từ nhóm đã xong; trong code thanh có role progressbar và giá trị cho trình đọc màn hình.
 - Chuyển động: mục Chuyển động.
 
 ### Icon trạng thái mục tiêu
@@ -165,7 +165,7 @@ Mới tạo và Đang thực hiện cùng hình, chỉ khác màu (muc-tieu.md),
 
 ## Chữ
 
-Hai họ font, tối đa hai:
+Hai họ font, tối đa hai, một thang cỡ. Giá trị mọi token chữ: `../DESIGN-TOKEN.md`, mục Chữ.
 
 - **Inter** cho mọi chữ, hai độ đậm: 400 và 600 (token có hậu tố "- B"). Không có 500.
 - **Fraunces Soft** (serif bo tròn, custom font của project) chỉ ở token Display: một tiêu đề lớn mỗi màn (`../VISUAL-DIRECTION.md`, mục Pattern). Không dùng cho nhãn, nút, thân bài.
@@ -235,7 +235,7 @@ Một khái niệm một icon, ở mọi màn. Bảng là đề xuất ban đầ
 | rounded-full | — | Avatar, chấm channel, toggle |
 | rounded-xxl | 24 | Không dùng trong 1.0 |
 
-- **Bóng:** chỉ có shadow-hover-state, cho card và block timebox khi nhấc lên lúc kéo. Hover dùng nền, không dùng bóng. Popover, dialog, toast phân tầng bằng viền border-default + nền khác lớp dưới; chưa có token bóng nổi [cần thêm nếu cần].
+- **Bóng:** chỉ có shadow-hover-state, cho card và block timebox khi nhấc lên lúc kéo. Hover dùng nền, không dùng bóng. Popover, dialog, toast phân tầng bằng viền border-default + nền khác lớp dưới, không dùng bóng nổi: bố cục phẳng của Snow Luxe tiết chế (`../VISUAL-DIRECTION.md`, mục Shape).
 - **Viền:** Dash 1x / 2x / 4x (nét đứt) và Border 1x / 2x / 4x (nét liền), cùng màu border-default_strong.
 
 ## Bố cục

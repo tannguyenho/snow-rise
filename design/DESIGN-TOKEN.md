@@ -2,24 +2,40 @@
 
 Toàn bộ design token của Snow Rise. Kiến trúc ba tầng, cách đặt tên và quy trình thêm token: `.rules/DESIGN-TOKEN-RULE.md`. Dùng token nào ở đâu: `.rules/DESIGN-GUIDELINE.md`.
 
-Alias trỏ một chiều: semantic → brand hoặc primitive; brand → primitive hoặc mã hex; primitive → mã hex. Chế độ tối đổi ở tầng primitive; tầng semantic giữ nguyên alias.
+Alias trỏ một chiều: semantic → brand hoặc primitive; brand → primitive hoặc mã hex; primitive → mã hex. Chế độ tối đổi ở tầng primitive và brand; tầng semantic giữ nguyên alias.
 
-Giá trị lấy từ theme Default trên Subframe ngày 02/12/2026. Ô ghi `?` là thông tin theme không có: hỏi PO, không đoán.
+Giá trị khớp theme Default trên Subframe ngày 15/12/2026 (#108). Ô ghi `?` là thông tin theme không có: hỏi PO, không đoán.
+
+Bộ token theo hướng Snow Luxe tiết chế (`VISUAL-DIRECTION.md`): ít màu, trung tính là chính, một họ chữ cho giao diện cộng một serif cho tiêu đề lớn, bo 4/8/12/16, phẳng. Mọi chữ đọc được đạt WCAG 2.2 AA ở cả sáng lẫn tối: số đo ở mục Tương phản.
 
 ## Màu
 
 ### Tầng 1 · Primitive
 
-Thang Radix, mỗi họ 12 bậc (`Gray 1` … `Gray 12`). Mã hex xếp theo bậc 1 → 12. Bậc 9 không có giá trị tối riêng nên dùng chung mã sáng.
+Thang Radix, mỗi họ 12 bậc (`Gray 1` … `Gray 12`). Mã hex xếp theo bậc 1 → 12. Bậc 9 của phần lớn họ màu không có giá trị tối riêng nên dùng chung mã sáng; riêng Red 9, Green 9 và brand-primary-9 có mã tối riêng (bảng dưới).
+
+**Bậc đã chỉnh khỏi Radix (#108).** Ở chế độ sáng, Radix gốc không đủ 4,5:1 cho chữ: bậc 11 trên nền hover, nền đang chọn chỉ 3,7–4,4:1; chữ trắng trên nền đặc bậc 9 chỉ 3,1–3,8:1. Các bậc dưới đây được làm đậm hơn, giữ nguyên sắc (chỉnh độ sáng trong OKLCH), chỉ ở chế độ sáng trừ khi ghi khác:
+
+| Bậc | Radix gốc | Đã chỉnh |
+|---|---|---|
+| Gray 10 | #838383 (tối #7b7b7b) | #737373 (tối #7e7e7e) |
+| Gray 11 | #646464 | #626262 |
+| Red 9 · 10 · 11 | #e5484d · #dc3e42 · #ce2c31 | #d43740 · #c82936 · #c11b26 (tối của Red 9 giữ #e5484d) |
+| Green 9 · 10 · 11 | #30a46c · #2b9a66 · #218358 | #00844f · #007945 · #007147 (tối của Green 9 giữ #30a46c) |
+| Orange 11 | #cc4e00 | #b33600 |
+| Amber 11 | #ab6400 | #955000 |
+| Blue 11 | #0d74ce | #0062ba |
+
+Thêm họ màu mới hoặc đổi bậc: đo lại các cặp ở mục Tương phản trước khi lưu.
 
 | Họ màu | Dùng làm | Sáng (1 → 12) | Tối (1 → 12) |
 |---|---|---|---|
-| Gray | Trung tính: nền, chữ, viền, đang chọn; channel gray | #fcfcfc #f9f9f9 #f0f0f0 #e8e8e8 #e0e0e0 #d9d9d9 #cecece #bbbbbb #8d8d8d #838383 #646464 #202020 | #111111 #191919 #222222 #2a2a2a #313131 #3a3a3a #484848 #606060 #6e6e6e #7b7b7b #b4b4b4 #eeeeee |
-| Red | Nguy hiểm, quá hạn; Priority Gấp. Không làm màu channel | #fffcfc #fff7f7 #feebec #ffdbdc #ffcdce #fdbdbe #f4a9aa #eb8e90 #e5484d #dc3e42 #ce2c31 #641723 | #191111 #201314 #3b1219 #500f1c #611623 #72232d #8c333a #b54548 #e5484d #ec5d5e #ff9592 #ffd1d9 |
-| Orange | Priority Cao; channel orange | #fefcfb #fff7ed #ffefd6 #ffdfb5 #ffd19a #ffc182 #f5ae73 #ec9455 #f76b15 #ef5f00 #cc4e00 #582d1d | #17120e #1e160f #331e0b #462100 #562800 #66350c #7e451d #a35829 #f76b15 #ff801f #ffa057 #ffe0c2 |
-| Amber | Cảnh báo; channel amber | #fefdfb #fefbe9 #fff7c2 #ffee9c #fbe577 #f3d673 #e9c162 #e2a336 #ffc53d #ffba18 #ab6400 #4f3422 | #16120c #1d180f #302008 #3f2700 #4d3000 #5c3d05 #714f19 #8f6424 #ffc53d #ffd60a #ffca16 #ffe7b3 |
-| Green | Thành công: ✓ hoàn thành, thanh tiến độ ngày, mục tiêu Hoàn thành. Không làm màu channel | #fbfefc #f4fbf6 #e6f6eb #d6f1df #c4e8d1 #adddc0 #8eceaa #5bb98b #30a46c #2b9a66 #218358 #193b2d | #0e1512 #121b17 #132d21 #113b29 #174933 #20573e #28684a #2f7c57 #30a46c #33b074 #3dd68c #b1f1cb |
-| Blue | Priority Thấp; channel blue | #fbfdff #f4faff #e6f4fe #d5efff #c2e5ff #acd8fc #8ec8f6 #5eb1ef #0090ff #0588f0 #0d74ce #113264 | #0d1520 #111927 #0d2847 #003362 #004074 #104d87 #205d9e #2870bd #0090ff #3b9eff #70b8ff #c2e6ff |
+| Gray | Trung tính: nền, chữ, viền, đang chọn; channel gray | #fcfcfc #f9f9f9 #f0f0f0 #e8e8e8 #e0e0e0 #d9d9d9 #cecece #bbbbbb #8d8d8d #737373 #626262 #202020 | #111111 #191919 #222222 #2a2a2a #313131 #3a3a3a #484848 #606060 #6e6e6e #7e7e7e #b4b4b4 #eeeeee |
+| Red | Nguy hiểm, quá hạn; Priority Gấp. Không làm màu channel | #fffcfc #fff7f7 #feebec #ffdbdc #ffcdce #fdbdbe #f4a9aa #eb8e90 #d43740 #c82936 #c11b26 #641723 | #191111 #201314 #3b1219 #500f1c #611623 #72232d #8c333a #b54548 #e5484d #ec5d5e #ff9592 #ffd1d9 |
+| Orange | Priority Cao; channel orange | #fefcfb #fff7ed #ffefd6 #ffdfb5 #ffd19a #ffc182 #f5ae73 #ec9455 #f76b15 #ef5f00 #b33600 #582d1d | #17120e #1e160f #331e0b #462100 #562800 #66350c #7e451d #a35829 #f76b15 #ff801f #ffa057 #ffe0c2 |
+| Amber | Cảnh báo; channel amber | #fefdfb #fefbe9 #fff7c2 #ffee9c #fbe577 #f3d673 #e9c162 #e2a336 #ffc53d #ffba18 #955000 #4f3422 | #16120c #1d180f #302008 #3f2700 #4d3000 #5c3d05 #714f19 #8f6424 #ffc53d #ffd60a #ffca16 #ffe7b3 |
+| Green | Thành công: ✓ hoàn thành, thanh tiến độ ngày, mục tiêu Hoàn thành. Không làm màu channel | #fbfefc #f4fbf6 #e6f6eb #d6f1df #c4e8d1 #adddc0 #8eceaa #5bb98b #00844f #007945 #007147 #193b2d | #0e1512 #121b17 #132d21 #113b29 #174933 #20573e #28684a #2f7c57 #30a46c #33b074 #3dd68c #b1f1cb |
+| Blue | Priority Thấp; channel blue | #fbfdff #f4faff #e6f4fe #d5efff #c2e5ff #acd8fc #8ec8f6 #5eb1ef #0090ff #0588f0 #0062ba #113264 | #0d1520 #111927 #0d2847 #003362 #004074 #104d87 #205d9e #2870bd #0090ff #3b9eff #70b8ff #c2e6ff |
 | Lime | Channel lime | #fcfdfa #f8faf3 #eef6d6 #e2f0bd #d3e7a6 #c2da91 #abc978 #8db654 #bdee63 #b0e64c #5c7c2f #37401c | #11130c #151a10 #1f2917 #29371d #334423 #3d522a #496231 #577538 #bdee63 #d4ff70 #bde56c #e3f7ba |
 | Grass | Channel grass | #fbfefb #f5fbf5 #e9f6e9 #daf1db #c9e8ca #b2ddb5 #94ce9a #65ba74 #46a758 #3e9b4f #2a7e3b #203c25 | #0e1511 #141a15 #1b2a1e #1d3a24 #25482d #2d5736 #366740 #3e7949 #46a758 #53b365 #71d083 #c2f0c2 |
 | Jade | Channel jade | #fbfefd #f4fbf7 #e6f7ed #d6f1e3 #c3e9d7 #acdec8 #8bceb6 #56ba9f #29a383 #26997b #208368 #1d3b31 | #0d1512 #121c18 #0f2e22 #0b3b2c #114837 #1b5745 #246854 #2a7e68 #29a383 #27b08b #1fd8a4 #adf0d4 |
@@ -34,7 +50,7 @@ Thang Radix, mỗi họ 12 bậc (`Gray 1` … `Gray 12`). Mã hex xếp theo b�
 
 | Token | Alias | Ghi chú |
 |---|---|---|
-| brand-primary-1 … brand-primary-12 | Mã hex riêng, không trỏ tầng 1. Sáng: #fefcfb #fff7f4 #ffece6 #ffdccf #ffcdbb #ffbda5 #faa88a #ef8f6b #ea580c #d6510f #cc4a00 #592c1b. Tối: #15100d #1e1511 #371a0f #4b1a06 #5b2108 #6b2e15 #833e24 #a9512f #ea580c #d84e00 #ff9a74 #fdd7c9 | Cam, màu brand của Snow Rise. Bậc 9 dùng chung mã ở cả hai chế độ |
+| brand-primary-1 … brand-primary-12 | Mã hex riêng, không trỏ tầng 1. Sáng: #fefcfb #fff7f4 #ffece6 #ffdccf #ffcdbb #ffbda5 #faa88a #ef8f6b #d14000 #c43300 #b53400 #592c1b. Tối: #15100d #1e1511 #371a0f #4b1a06 #5b2108 #6b2e15 #833e24 #a9512f #ea580c #dc5000 #ff9a74 #fdd7c9 | Cam, màu brand của Snow Rise. Bậc 9–11 sáng làm đậm (#108, trước là #ea580c #d6510f #cc4a00) để chữ trắng trên nút brand đạt 4,5:1; bậc 10 tối #dc5000 (trước #d84e00) để chữ tối trên nút hover đạt 4,5:1 |
 
 Chưa có: brand-secondary.
 
@@ -80,7 +96,7 @@ Chưa có: brand-secondary.
 | bg-error_subtle_hover | Red 4 | Nhấn của danger-ghost |
 | bg-success | Green 9 | ✓ hoàn thành; phần đầy của thanh tiến độ ngày |
 | bg-success_subtle | Green 3 | Nền thành công nhạt |
-| bg-warning | Amber 9 | Cảnh báo |
+| bg-warning | Amber 9 | Cảnh báo: thanh, chấm. Không đặt chữ lên (mục Tương phản) |
 | bg-warning_subtle | Amber 3 | Nền cảnh báo nhạt |
 
 #### object
@@ -164,16 +180,88 @@ Ví dụ: `object-channel-blue` → Blue 11, `bg-channel-gray_subtle` → Gray 3
 
 Tên channel và chữ trong block, badge timebox **không** dùng màu channel: tên channel là object-secondary, chữ trong block và badge là object-primary.
 
-Tương phản, đo ngày 04/12/2026 trên cả 12 màu (số là mức thấp nhất):
+Tương phản, đo ngày 15/12/2026 trên cả 12 màu (số là mức thấp nhất):
 
 | Cặp | Sáng | Tối | Mức cần |
 |---|---|---|---|
-| object-channel / bg-channel trên bg-layer-1, bg-layer-2, bg-hover | 3,96:1 (orange trên bg-hover) | 7,53:1 | 3,5:1 |
+| object-channel / bg-channel trên bg-layer-1, bg-layer-2, bg-hover | 4,09:1 (jade trên bg-hover) | 7,53:1 | 3,5:1 |
 | object-primary trên _subtle, _subtle_hover, _subtle_press | 11,51:1 | 8,86:1 | 4,5:1 |
-| border-channel trên _subtle | 3,99:1 (orange) | 7,08:1 | 3:1 |
+| border-channel trên _subtle | 4,19:1 (jade) | 7,08:1 | 3:1 |
 
-Dấu `#` và chấm màu là ký hiệu nhận diện: tên channel đứng cạnh (hoặc nhãn của chấm) mang nghĩa. Mức cần là 3,5:1, không phải 4,5:1 của chữ (PO chốt 04/12/2026, review PR #49). Không dùng bậc 11 làm chữ trên nền bậc 3: ở chế độ sáng chỉ đạt 4,0–4,5:1 với orange, amber, lime, jade, cyan, blue. Không dùng bậc 9 làm viền trái: amber, lime chỉ đạt 1,2–1,5:1 trên nền bậc 3.
+Dấu `#` và chấm màu là ký hiệu nhận diện: tên channel đứng cạnh (hoặc nhãn của chấm) mang nghĩa. Mức cần là 3,5:1, không phải 4,5:1 của chữ (PO chốt 04/12/2026, review PR #49). Không dùng bậc 11 làm chữ trên nền bậc 3: ở chế độ sáng cyan, jade, lime chỉ đạt 4,2–4,3:1. Không dùng bậc 9 làm viền trái: amber, lime chỉ đạt 1,2–1,5:1 trên nền bậc 3.
 
-## Cụm khác
+Channel đỏ đã bỏ khỏi theme Subframe ngày 15/12/2026 (#108), chỗ duy nhất đang dùng chuyển sang pink.
 
-Chữ, bo góc, bóng, viền: tên token, giá trị và chỗ dùng hiện ghi ở `.rules/DESIGN-GUIDELINE.md` (mục Chữ; mục Bo góc, bóng, viền).
+### Tương phản
+
+Đo ngày 15/12/2026 (#108) theo công thức WCAG 2.2, trên giá trị ở bảng Tầng 1. Số là mức thấp nhất của cả nhóm. G1–G5 là các nền trung tính chữ có thể nằm trên: bg-layer-1 … bg-layer-4, bg-hover, bg-selected, bg-selected_hover.
+
+| Cặp | Sáng | Tối | Mức cần |
+|---|---|---|---|
+| object-primary trên G1–G5 | 12,34:1 | 11,21:1 | 4,5:1 |
+| object-secondary, object-placeholder trên G1–G5 | 4,62:1 | 6,27:1 | 4,5:1 |
+| object-inverse trên bg-inverse (nghỉ, hover, nhấn) | 4,62:1 | 4,65:1 | 4,5:1 |
+| object-onbrand trên bg-brand-primary, bg-error, bg-success (nghỉ, hover, nhấn) | 4,61:1 | 4,67:1 | 4,5:1 |
+| object-brand-primary, -error, -success, -warning, -priority-* trên G1–G5 | 4,60:1 | 6,17:1 | 4,5:1 |
+| object-brand-primary, -error, -success, -warning trên nền _subtle cùng màu (bậc 3, 4) | 4,74:1 | 6,66:1 | 4,5:1 |
+| object-in-progress trên G1–G5 | 4,68:1 | 6,23:1 | 3:1 (icon) |
+| border-default_strong trên bg-layer-1, bg-layer-2 | 3,15:1 | 3,45:1 | 3:1 |
+| border-error, bg-brand-primary, bg-success trên bg-layer-1, bg-layer-2 | 4,49:1 | 4,49:1 | 3:1 |
+| Tag Quá hạn: object-error trên bg-error_subtle | 5,30:1 | 7,75:1 | 4,5:1 |
+
+Cặp không đạt, tránh bằng rule:
+
+- **Chữ trên bg-warning:** object-primary đạt 10,32:1 khi sáng nhưng chỉ 1,36:1 khi tối. Không đặt chữ lên bg-warning; chữ cảnh báo dùng object-warning trên bg-warning_subtle hoặc nền trung tính.
+- **Viền control trên bg-layer-3:** border-default_strong chỉ 2,91:1. Không đặt ô nhập, Checkbox, Radio, Toggle trên bg-layer-3.
+- object-disabled không tính: chữ của control bị tắt được miễn theo WCAG.
+
+## Chữ
+
+Hai họ chữ: Inter cho mọi chữ giao diện; Fraunces Soft (serif bo tròn, custom font của project) chỉ ở token Display. Một thang cỡ, mỗi cỡ hai độ đậm: 400 và 600 (hậu tố `- B`). Letter spacing 0. Chữ không đổi theo chế độ tối. Dùng token nào ở đâu: `.rules/DESIGN-GUIDELINE.md`, mục Chữ.
+
+| Token | Họ chữ | Cỡ / dòng (px) | Độ đậm |
+|---|---|---|---|
+| Caption sm, Caption sm - B | Inter | 10 / 16 | 400, 600 |
+| Caption, Caption - B | Inter | 12 / 18 | 400, 600 |
+| Body, Body - B | Inter | 14 / 20 | 400, 600 |
+| Body lg, Body lg - B | Inter | 16 / 24 | 400, 600 |
+| Heading 6, Heading 6 - B | Inter | 20 / 28 | 400, 600 |
+| Heading 5, Heading 5 - B | Inter | 24 / 32 | 400, 600 |
+| Heading 4, Heading 4 - B | Inter | 32 / 40 | 400, 600 |
+| Heading 3, Heading 3 - B | Inter | 40 / 48 | 400, 600 |
+| Display | Fraunces Soft | 40 / 48 | 400 |
+| Heading 2, Heading 2 - B | Inter | 48 / 56 | 400, 600 |
+| Heading 1, Heading 1 - B | Inter | 56 / 64 | 400, 600 |
+
+Font mặc định của theme: Inter; màu chữ mặc định: object-primary.
+
+## Bo góc
+
+| Token | Giá trị (px) |
+|---|---|
+| rounded-none | 0 |
+| rounded-sm | 4 |
+| rounded-md | 8 |
+| rounded-lg | 12 |
+| rounded-xl | 16 |
+| rounded-xxl | 24 (không dùng trong 1.0) |
+| rounded-full | 9999 |
+
+Thang dùng là 4/8/12/16 (`VISUAL-DIRECTION.md`, mục Shape). Chỗ dùng: `.rules/DESIGN-GUIDELINE.md`, mục Bo góc, bóng, viền.
+
+## Bóng
+
+| Token | Sáng | Tối |
+|---|---|---|
+| Hover State (`shadow-hover-state`) | 0 8 10 0 #1212120d | 0 8 10 0 #f0f0f00d |
+
+Token bóng duy nhất. Bố cục phẳng của Snow Luxe tiết chế không có panel nổi: popover, dialog, toast phân tầng bằng viền border-default và nền khác lớp dưới.
+
+## Viền
+
+| Token | Độ dày | Nét | Màu |
+|---|---|---|---|
+| Border 1x · 2x · 4x | 1 · 2 · 4 px | Liền | border-default_strong |
+| Dash 1x · 2x · 4x | 1 · 2 · 4 px | Đứt | border-default_strong |
+
+Màu viền theo chế độ sáng / tối qua token border-default_strong.

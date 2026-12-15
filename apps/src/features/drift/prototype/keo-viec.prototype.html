@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>PROTOTYPE · Kéo việc giữa ngày và Lưu trữ (#116)</title>
+<!--
+  PROTOTYPE DÙNG XONG BỎ (#116, map #105). Không phải code production.
+  Câu hỏi: kéo một việc giữa các ngày, giữa ngày và các ngăn Lưu trữ có ra đúng trạng thái không?
+  Phần đáng giữ là khối script id="logic" (thuần, không đụng DOM). Phần còn lại là vỏ để bấm thử.
+-->
+<style>
+  :root { --ink:#1d2330; --muted:#5b6475; --line:#dde2ea; --bg:#f6f7f9; --card:#fff; --accent:#2f5bd3; --done:#2e7d4f; --bad:#b3261e; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 14px/1.45 system-ui, "Segoe UI", sans-serif; color:var(--ink); background:var(--bg); }
+  header { padding:16px 24px 8px; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  .q { color:var(--muted); max-width:1100px; }
+  .bar { display:flex; gap:8px; align-items:center; flex-wrap:wrap; padding:8px 24px; }
+  button { font:inherit; border:1px solid var(--line); background:#fff; border-radius:6px; padding:5px 10px; cursor:pointer; }
+  button:hover { border-color:var(--accent); }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .clock { font-weight:600; padding:5px 10px; background:#fff; border:1px solid var(--line); border-radius:6px; }
+  main { display:grid; grid-template-columns: 1fr 300px; gap:16px; padding:8px 24px; align-items:start; }
+  .board { display:grid; grid-template-columns: repeat(7, minmax(150px,1fr)); gap:8px; overflow-x:auto; }
+  .col, .drift { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:8px; min-height:200px; }
+  .col.past { opacity:.72; }
+  .col.today { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent) inset; }
+  .colh { font-weight:600; margin-bottom:6px; display:flex; justify-content:space-between; }
+  .colh small { font-weight:400; color:var(--muted); }
+  .grp { min-height:28px; padding:2px 0 8px; border-radius:6px; }
+  .grp.done { border-top:1px dashed var(--line); padding-top:6px; }
+  .grp-label { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+  .row { background:#fff; border:1px solid var(--line); border-radius:6px; padding:5px 7px; margin:4px 0; cursor:grab; position:relative; }
+  .row.isdone { color:var(--muted); text-decoration:line-through; background:#fafbfc; }
+  .row.carried { border-left:3px solid #c9a227; }
+  .row.sel { outline:2px solid var(--accent); }
+  .row.changed { animation: none; background:#fff8dc; }
+  .tags { display:flex; gap:4px; flex-wrap:wrap; margin-top:2px; }
+  .tag { font-size:11px; padding:0 5px; border-radius:4px; background:#eef1f5; color:var(--muted); text-decoration:none; display:inline-block; }
+  .tag.over { background:#fde8e6; color:var(--bad); }
+  .tag.ke { background:#fbf3d5; color:#7a5d00; }
+  .ind { height:3px; background:var(--accent); border-radius:2px; margin:-1px 0; }
+  .binh { font-weight:600; padding:4px 6px; border-radius:6px; cursor:pointer; display:flex; justify-content:space-between; margin-top:6px; }
+  .binh:hover, .binh.over { background:#eef3ff; }
+  .bin .grp { min-height:18px; padding-left:6px; }
+  .dropzone-empty { font-size:11px; color:var(--muted); border:1px dashed var(--line); border-radius:6px; padding:3px 6px; }
+  section.panel { margin:12px 24px; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 16px; }
+  section.panel h2 { font-size:15px; margin:0 0 8px; }
+  .toast { position:fixed; left:50%; bottom:20px; transform:translateX(-50%); background:#1d2330; color:#fff; border-radius:8px; padding:10px 14px; display:none; gap:12px; align-items:center; max-width:720px; }
+  .toast button { background:transparent; color:#9fc0ff; border-color:#3a4256; }
+  .msg { padding:8px 10px; border-radius:6px; background:#eef3ff; margin-bottom:8px; }
+  .msg.bad { background:#fde8e6; color:var(--bad); }
+  .msg.warn { background:#fbf3d5; color:#7a5d00; }
+  table { border-collapse:collapse; width:100%; font-size:13px; }
+  td, th { border-bottom:1px solid var(--line); padding:4px 6px; text-align:left; vertical-align:top; }
+  th { color:var(--muted); font-weight:500; }
+  tr.changed td { background:#fff8dc; }
+  .tabs { display:flex; gap:4px; flex-wrap:wrap; margin-bottom:8px; }
+  .tabs button.on { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .steps button { display:block; margin:4px 0; text-align:left; width:100%; }
+  .steps button.done { opacity:.5; }
+  .steps button.next { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent) inset; }
+  .opts label { display:block; margin:4px 0; }
+  .grid2 { display:grid; grid-template-columns: 1fr 1fr; gap:16px; }
+  code { background:#eef1f5; padding:0 4px; border-radius:3px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>PROTOTYPE · Kéo việc giữa ngày và Lưu trữ</h1>
+  <div class="q">Câu hỏi (#116): kéo một việc giữa các ngày, giữa ngày và các ngăn của Lưu trữ, có ra đúng trạng thái không? Kéo thả tự do trên bảng, hoặc bấm từng bước ở mục <b>Kịch bản</b> bên dưới. Sau mỗi lần thả, bảng <b>Trạng thái</b> tô vàng dòng vừa đổi; dòng thông báo nói quy tắc nào (mã FR) vừa chạy. Việc có viền vàng bên trái là <b>việc hiện ké</b> ở danh sách hôm nay. Đồng hồ là giả; phần dời việc qua nhiều ngày, trôi vào Lưu trữ sau ngày thứ 4 thuộc prototype #115, ở đây chỉ hiện số ngày bị hoãn.</div>
+</header>
+<div class="bar">
+  <span class="clock" id="clock"></span>
+  <button id="btnDay">Sang ngày mới (00:00)</button>
+  <button id="btnUndo">Hoàn tác (Ctrl+Z)</button>
+  <button id="btnReset">Đặt lại dữ liệu mẫu</button>
+</div>
+<main>
+  <div class="board" id="board"></div>
+  <div class="drift" id="drift"></div>
+</main>
+
+<section class="panel">
+  <div id="msg"></div>
+  <div class="grid2">
+    <div>
+      <h2>Kịch bản</h2>
+      <div class="tabs" id="tabs"></div>
+      <div id="scen"></div>
+    </div>
+    <div>
+      <h2>Chỗ chưa chốt (công tắc)</h2>
+      <div class="opts" id="opts"></div>
+    </div>
+  </div>
+</section>
+<section class="panel">
+  <h2>Trạng thái mọi việc</h2>
+  <div id="state"></div>
+</section>
+<section class="panel">
+  <h2>Nhật ký hoạt động (mới nhất ở trên)</h2>
+  <div id="log"></div>
+</section>
+<div class="toast" id="toast"><span id="toastText"></span><button id="toastUndo">Hoàn tác</button></div>
+
+<script id="logic">
+// ===== Module logic thuần: không DOM. Nhấc sang crates/core khi build. =====
+const Logic = (() => {
+  const BINS = ['Nháp', '1–2 tuần tới', 'Tháng tới', 'Quý tới', 'Năm tới', 'Một ngày nào đó'];
+  const ANCHOR = 'V'; // mốc của khối hiện ké trong thứ tự hôm nay (cách A)
+
+  // --- Khoá phân số (ADR app 0010): chuỗi base62, so sánh như chuỗi ---
+  const DIG = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+  const V = c => DIG.indexOf(c), C = i => DIG[i], BASE = 62;
+  function above(a) { // khoá > a, không chặn trên
+    let p = '';
+    for (let i = 0; ; i++) {
+      const da = i < a.length ? V(a[i]) : 0;
+      if (BASE - da > 1) return p + C(Math.floor((da + BASE) / 2));
+      p += C(da);
+    }
+  }
+  function keyBetween(a, b) { // a: '' = đầu; b: null = cuối
+    a = a || '';
+    if (b !== null && b !== undefined && !(a < b)) throw new Error('keyBetween: ' + a + ' !< ' + b);
+    if (b === null || b === undefined) return above(a);
+    let p = '';
+    for (let i = 0; ; i++) {
+      const da = i < a.length ? V(a[i]) : 0;
+      const db = i < b.length ? V(b[i]) : 0;
+      if (da === db) { p += C(da); continue; }
+      if (db - da > 1) return p + C(Math.floor((da + db) / 2));
+      p += C(da);
+      return p + above(a.slice(i + 1));
+    }
+  }
+
+  // --- Ngày ---
+  const toD = s => new Date(s + 'T00:00:00Z');
+  const addDays = (s, n) => { const d = toD(s); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+  const weekday = s => toD(s).getUTCDay(); // 0 = CN
+  const isWorkday = s => { const w = weekday(s); return w >= 1 && w <= 5; }; // 1.0 cố định T2–T6 (FR-BL-02)
+  const ddmm = s => s.slice(8, 10) + '/' + s.slice(5, 7);
+  const THU = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+
+  // Số ngày bị hoãn: ngày trong lịch làm việc từ ngày dự định tới hôm qua (FR-DRIFT-26)
+  function deferDays(t, today) {
+    if (t.status !== 'scheduled' || !(t.date < today)) return 0;
+    let n = 0;
+    for (let d = t.date; d < today; d = addDays(d, 1)) if (isWorkday(d)) n++;
+    return n;
+  }
+  const isOverdue = (t, today) => !!t.due && t.due < today && t.status !== 'done';
+  // Hiện ké (FR-HN-12)
+  function isCarried(t, today) {
+    if (t.status === 'done') return false;
+    if (t.status === 'scheduled') {
+      if (t.date >= today) return false;          // việc hôm nay, hoặc việc ngày sau (kể cả tới hạn) không hiện ké
+      return !t.series;                            // việc dở hiện ké; lần bỏ lỡ không bao giờ hiện ké
+    }
+    if (t.status === 'drift') return !!t.due && t.due <= today; // việc ở Drift tới hạn
+    return false;
+  }
+  const carriedAge = t => (t.status === 'scheduled' ? t.date : t.due); // FR-HN-14
+
+  function carriedList(s) {
+    return s.tasks.filter(t => isCarried(t, s.today))
+      .sort((a, b) => (carriedAge(a) < carriedAge(b) ? -1 : carriedAge(a) > carriedAge(b) ? 1 : a.created - b.created));
+  }
+  const byKey = (a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0);
+  const byDone = (a, b) => (a.completedAt < b.completedAt ? 1 : a.completedAt > b.completedAt ? -1 : b.doneSeq - a.doneSeq);
+
+  // Danh sách hiển thị của một ngày: { open: [...], done: [...] }
+  function dayView(s, d) {
+    const doneL = s.tasks.filter(t => t.status === 'done' && t.date === d).sort(byDone);
+    const own = s.tasks.filter(t => t.status === 'scheduled' && t.date === d && !isCarried(t, s.today)).sort(byKey);
+    if (d !== s.today) return { open: own, done: doneL };
+    const ke = carriedList(s);
+    let open;
+    if (s.opts.keMode === 'B') open = ke.concat(own);
+    else open = own.filter(t => t.key < ANCHOR).concat(ke, own.filter(t => t.key >= ANCHOR));
+    return { open, done: doneL };
+  }
+  function binView(s, bin) {
+    return s.tasks.filter(t => t.status === 'drift' && t.bin === bin).sort(byKey);
+  }
+
+  // Khoá cho chỗ thả trong một danh sách (bỏ chính việc đang kéo)
+  function keyAt(list, beforeId, today, keMode, isTodayOpen) {
+    let idx = beforeId ? list.findIndex(t => t.id === beforeId) : list.length;
+    if (idx < 0) idx = list.length;
+    if (!isTodayOpen) {
+      const pk = idx > 0 ? list[idx - 1].key : '';
+      const nk = idx < list.length ? list[idx].key : null;
+      return keyBetween(pk, nk);
+    }
+    const ke = t => isCarried(t, today);
+    const own = list.filter(t => !ke(t));
+    if (keMode === 'B') {
+      // Khối hiện ké luôn ở đầu: thả vào trong hay trên khối thì nằm ngay dưới khối
+      const nKe = list.filter(ke).length;
+      const ownIdx = Math.max(0, idx - nKe);
+      const pk = ownIdx > 0 ? own[ownIdx - 1].key : '';
+      const nk = ownIdx < own.length ? own[ownIdx].key : null;
+      return keyBetween(pk, nk);
+    }
+    // Cách A: khối hiện ké đứng ở mốc ANCHOR
+    const prev = idx > 0 ? list[idx - 1] : null, next = idx < list.length ? list[idx] : null;
+    let pk = prev ? (ke(prev) ? ANCHOR : prev.key) : '';
+    let nk = next ? (ke(next) ? ANCHOR : next.key) : null;
+    if (pk === ANCHOR && nk === ANCHOR) { // thả vào giữa khối: nằm ngay dưới khối
+      const firstAfter = own.find(t => t.key >= ANCHOR);
+      nk = firstAfter ? firstAfter.key : null;
+    }
+    return keyBetween(pk, nk);
+  }
+
+  const clone = s => JSON.parse(JSON.stringify(s));
+  const nowStamp = s => s.today + ' ' + (s.clockTime || '10:00');
+  function leaveDrift(x, s, log) {
+    if (x.status !== 'drift') return;
+    log.push('Ra khỏi Lưu trữ (ngăn ' + x.bin + ')');
+    x.bin = null; x.binAt = null; x.keepAt = null; // FR-DRIFT-04
+  }
+  function dropSideEffects(x, notes) {
+    if (x.upcomingTimebox) { x.upcomingTimebox = null; notes.push('timebox chưa diễn ra bị gỡ (FR-VIEC-20)'); }
+    if (x.timer) { x.timer = false; notes.push('timer dừng (FR-VIEC-21)'); }
+  }
+
+  /**
+   * Thả một việc. target:
+   *   { kind:'day', date, group:'open'|'done', beforeId|null }
+   *   { kind:'bin', bin, beforeId|null, header:true|false }
+   * Trả { state, changed:boolean, toast:string|null, msg, level:'ok'|'bad'|'warn', logs:[] }
+   */
+  function drop(s0, taskId, target) {
+    const s = clone(s0);
+    const T = s.today;
+    const x = s.tasks.find(t => t.id === taskId);
+    const res = (changed, msg, extra = {}) => Object.assign({ state: changed ? s : s0, changed, toast: null, msg, level: 'ok', logs: [] }, extra);
+    const logs = [], notes = [];
+    const others = list => list.filter(t => t.id !== x.id);
+
+    if (target.kind === 'bin') {
+      const bin = target.bin;
+      if (x.series) return res(false, 'Không nhận: lần lặp không vào Lưu trữ (dấu cấm). FR-DRIFT-16, FR-VIEC-44', { level: 'bad' });
+      if (x.status === 'done') return res(false, 'Không nhận: việc Hoàn thành không vào Lưu trữ (dấu cấm). FR-DRIFT-16', { level: 'bad' });
+      const list = others(binView(s, bin));
+      const toEnd = target.header && (s.opts.headerOpenBin === 'end' || s.collapsed[bin]);
+      const toTop = target.header && !s.collapsed[bin] && s.opts.headerOpenBin === 'top';
+      const key = toEnd ? keyAt(list, null) : toTop ? keyAt(list, list[0] ? list[0].id : null) : keyAt(list, target.beforeId);
+      if (x.status === 'drift' && x.bin === bin) {
+        x.key = key;
+        return res(true, 'Đổi thứ tự trong ngăn ' + bin + ': không toast, không ghi nhật ký (FR-DRIFT-14, 15).');
+      }
+      if (x.status === 'drift') {
+        logs.push('Chuyển sang ngăn ' + bin);
+        x.bin = bin; x.binAt = nowStamp(s); x.key = key; // Keep giữ nguyên vì chưa rời Drift
+        return res(true, 'Đổi ngăn sang ' + bin + ': không toast, Ctrl+Z được, nhật ký "Chuyển sang ngăn", thời điểm vào ngăn đặt lại (FR-DRIFT-04, 15).', { logs });
+      }
+      const wasKe = isCarried(x, T);
+      x.status = 'drift'; x.date = null; x.bin = bin; x.binAt = nowStamp(s); x.keepAt = null; x.key = key;
+      dropSideEffects(x, notes);
+      logs.push('Vào Lưu trữ · ' + bin);
+      const stillKe = isCarried(x, T);
+      return res(true, 'Vào Lưu trữ · ' + bin + (toEnd ? ' (cuối ngăn)' : ' (đúng chỗ thả)') + '. ' + notes.join('; ') +
+        (wasKe && stillKe ? ' Việc có hạn chót hôm nay/đã qua nên vẫn hiện ké ở hôm nay (FR-HN-13).' : '') +
+        ' FR-BL-09, FR-HN-23, FR-DRIFT-02.', { toast: 'Đã chuyển vào Lưu trữ · ' + bin, logs });
+    }
+
+    // ---- thả vào một ngày ----
+    const d = target.date;
+    const view = dayView(s, d);
+    const inThisDay = view.open.some(t => t.id === x.id) || view.done.some(t => t.id === x.id);
+    if (inThisDay) {
+      const cur = x.status === 'done' ? 'done' : 'open';
+      if (target.group !== cur) return res(false, 'Không đổi gì: chỉ kéo được trong nhóm của việc (FR-HN-20).', { level: 'warn' });
+      if (cur === 'done') return res(false, 'Không đổi gì: nhóm đã xong xếp theo thời điểm hoàn thành (FR-HN-19, FR-BL-12). Xem câu hỏi "nhóm đã xong có kéo đổi chỗ được không".', { level: 'warn' });
+      const key = keyAt(others(view.open), target.beforeId, T, s.opts.keMode, d === T);
+      if (d === T && isCarried(x, T)) {
+        leaveDrift(x, s, logs);
+        x.status = 'scheduled'; x.date = T; x.key = key;
+        logs.push('Xếp vào hôm nay');
+        return res(true, 'Kéo đổi chỗ việc hiện ké = xếp ngầm vào hôm nay: ngày dự định thành hôm nay, số ngày bị hoãn đếm lại, không toast, Ctrl+Z được, timer không dừng (FR-HN-15).', { logs });
+      }
+      x.key = key;
+      return res(true, 'Đổi chỗ trong ngày ' + ddmm(d) + ': không toast, không ghi nhật ký (FR-HN-20, FR-VIEC-57).');
+    }
+
+    if (d < T) { // ngày đã qua: thành Hoàn thành ở ngày đó (ADR-0019, FR-BL-12, 13)
+      if (s.opts.ownPastDay === 'noop' && x.status === 'scheduled' && x.date === d)
+        return res(false, 'Theo công tắc: thả việc dở về đúng ngày dự định cũ thì không đổi gì.', { level: 'warn' });
+      const wasDone = x.status === 'done';
+      leaveDrift(x, s, logs);
+      x.status = 'done'; x.date = d; x.completedAt = d + ' 23:59'; x.doneSeq = ++s.seq; x.key = '';
+      dropSideEffects(x, notes);
+      logs.push(wasDone ? 'Đổi ngày hoàn thành sang ' + ddmm(d) : 'Hoàn thành (ghi vào ' + ddmm(d) + ')');
+      return res(true, (wasDone ? 'Việc đã xong kéo sang ngày đã qua khác: vẫn Hoàn thành, ở ' + ddmm(d) + ' (FR-BL-13). '
+        : 'Thả vào ngày đã qua: thành Hoàn thành ở ' + ddmm(d) + ', lúc 23:59 (FR-BL-12, FR-HN-22). ') +
+        (x.series ? 'Lần lặp cũng nhận; ngày gốc giữ nguyên. ' : '') + notes.join('; ') + ' Không tạo bản ghi thời gian.',
+        { toast: 'Đã ghi vào ' + ddmm(d) + ' · Hoàn thành', logs });
+    }
+
+    // hôm nay hoặc ngày tương lai
+    const wasDone = x.status === 'done';
+    const fromDrift = x.status === 'drift';
+    leaveDrift(x, s, logs);
+    if (wasDone) { x.completedAt = null; x.doneSeq = 0; logs.push('Bỏ hoàn thành'); }
+    const oldDate = x.date;
+    x.status = 'scheduled'; x.date = d;
+    const listAfter = others(dayView(s, d).open);
+    x.key = keyAt(listAfter, target.group === 'done' ? null : target.beforeId, T, s.opts.keMode, d === T);
+    dropSideEffects(x, notes);
+    logs.push('Dời sang ' + ddmm(d));
+    let level = 'ok', warn = '';
+    if (x.series && s.tasks.some(t => t.id !== x.id && t.series === x.series && t.date === d)) {
+      level = 'warn'; warn = ' Cảnh báo: ngày này đã có một lần khác của cùng chuỗi (FR-VIEC-45).';
+    }
+    return res(true,
+      (wasDone ? 'Việc đã xong kéo sang ' + (d === T ? 'hôm nay' : 'ngày tương lai') + ': thành chưa xong (Đã xếp) ở ' + ddmm(d) + ' (FR-BL-13). '
+        : fromDrift ? 'Rời Lưu trữ, nhận ngày ' + ddmm(d) + ' (FR-DRIFT-17, FR-BL-09). '
+        : 'Dời có chủ đích ' + (oldDate ? ddmm(oldDate) : '') + ' → ' + ddmm(d) + ': số ngày bị hoãn đếm lại (FR-BL-08). ') +
+      (target.group === 'done' ? 'Thả vào nhóm đã xong nên nằm cuối nhóm chưa xong (FR-HN-22). ' : 'Nằm đúng chỗ thả. ') +
+      (x.series ? 'Ngày gốc giữ nguyên (FR-VIEC-45). ' : '') + notes.join('; ') + warn,
+      { toast: 'Đã dời sang ' + ddmm(d), logs, level });
+  }
+
+  function newDay(s0) { const s = clone(s0); s.today = addDays(s.today, 1); return s; }
+
+  return { BINS, ANCHOR, keyBetween, addDays, ddmm, THU, weekday, deferDays, isCarried, isOverdue, dayView, binView, drop, newDay };
+})();
+if (typeof module !== 'undefined') module.exports = Logic;
+</script>
+
+<script>
+// ===== Vỏ trang: dữ liệu mẫu, vẽ, kéo thả, kịch bản =====
+const L = Logic;
+function seed() {
+  const T = '2026-12-17'; // Thứ Năm
+  let c = 0;
+  const mk = (id, title, o) => Object.assign({ id, title, status: 'scheduled', date: null, bin: null, binAt: null, keepAt: null,
+    key: '', completedAt: null, doneSeq: 0, due: null, dueText: null, series: null, origin: null,
+    upcomingTimebox: null, timer: false, created: ++c }, o);
+  const tasks = [
+    mk('baocao', 'Viết báo cáo tuần', { date: '2026-12-14' }),
+    mk('khach', 'Gọi khách hàng A', { status: 'done', date: '2026-12-14', completedAt: '2026-12-14 10:00' }),
+    mk('thue', 'Nộp tờ khai thuế', { date: '2026-12-14', due: '2026-12-15' }),
+    mk('slide', 'Sửa slide thuyết trình', { date: '2026-12-15' }),
+    mk('the1', 'Tập thể dục', { date: '2026-12-16', series: 'tap', origin: '2026-12-16' }),
+    mk('review', 'Review PR của Minh', { date: T, timer: true }),
+    mk('hop', 'Họp nhóm sản phẩm', { date: T, upcomingTimebox: '14:00–15:00' }),
+    mk('the2', 'Tập thể dục', { date: T, series: 'tap', origin: T }),
+    mk('doc', 'Đọc tài liệu API', { status: 'done', date: T, completedAt: T + ' 09:30' }),
+    mk('demo', 'Chuẩn bị demo', { date: '2026-12-18', due: T, dueText: 'Hạn 17:00' }),
+    mk('the3', 'Tập thể dục', { date: '2026-12-18', series: 'tap', origin: '2026-12-18' }),
+    mk('sieuthi', 'Đi siêu thị', { date: '2026-12-19' }),
+    mk('nhat', 'Học tiếng Nhật', { status: 'drift', bin: 'Nháp', binAt: '2026-12-01 09:00' }),
+    mk('email', 'Dọn hộp thư', { status: 'drift', bin: 'Nháp', binAt: '2026-12-02 09:00', due: '2026-12-16' }),
+    mk('tet', 'Lên kế hoạch Tết', { status: 'drift', bin: '1–2 tuần tới', binAt: '2026-12-05 09:00', keepAt: '2026-12-07 08:00' }),
+    mk('blog', 'Viết blog về Snow Rise', { status: 'drift', bin: 'Một ngày nào đó', binAt: '2026-11-20 09:00' }),
+  ];
+  // khoá phân số ban đầu: theo từng ngày / ngăn; việc hôm nay bắt đầu sau mốc hiện ké
+  const groups = {};
+  for (const t of tasks) if (t.status !== 'done') { const g = t.status === 'drift' ? 'bin:' + t.bin : 'day:' + t.date; (groups[g] = groups[g] || []).push(t); }
+  for (const g in groups) { let k = g === 'day:' + T ? L.ANCHOR : ''; for (const t of groups[g]) { k = L.keyBetween(k, null); t.key = k; } }
+  return { today: T, tasks, seq: 0, collapsed: {}, opts: { keMode: 'A', ownPastDay: 'done', headerOpenBin: 'end' } };
+}
+
+let S = seed(), undo = [], log = [], lastChanged = new Set(), sel = null, msg = { text: 'Kéo một việc sang ngày khác hoặc vào một ngăn Lưu trữ, hoặc chọn một kịch bản.', level: 'ok' };
+let toastTimer = null;
+
+function apply(taskId, target, label) {
+  const r = L.drop(S, taskId, target);
+  msg = { text: (label ? label + ' — ' : '') + r.msg, level: r.level };
+  if (r.changed) {
+    undo.push({ state: S, log: log.slice() });
+    if (undo.length > 20) undo.shift();
+    const before = S; S = r.state;
+    lastChanged = new Set(S.tasks.filter((t, i) => JSON.stringify(t) !== JSON.stringify(before.tasks[i])).map(t => t.id));
+    const title = S.tasks.find(t => t.id === taskId).title;
+    for (const l of r.logs) log.unshift(S.today + ' · ' + title + ': ' + l);
+  } else lastChanged = new Set();
+  showToast(r.toast);
+  render();
+}
+function doUndo() {
+  const u = undo.pop();
+  if (!u) { msg = { text: 'Không còn gì để hoàn tác.', level: 'warn' }; render(); return; }
+  const before = S; S = Object.assign(u.state, { opts: S.opts, collapsed: S.collapsed }); log = u.log;
+  lastChanged = new Set(S.tasks.filter((t, i) => JSON.stringify(t) !== JSON.stringify(before.tasks[i])).map(t => t.id));
+  msg = { text: 'Hoàn tác: dữ liệu về đúng như trước thao tác (FR-VIEC-53, 54).', level: 'ok' };
+  hideToast(); render();
+}
+function showToast(t) {
+  if (!t) return;
+  document.getElementById('toastText').textContent = t;
+  document.getElementById('toast').style.display = 'flex';
+  clearTimeout(toastTimer); toastTimer = setTimeout(hideToast, 6000);
+}
+function hideToast() { document.getElementById('toast').style.display = 'none'; }
+
+// ---------- vẽ ----------
+const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+function rowHTML(t, ctx) {
+  const ke = L.isCarried(t, S.today);
+  const tags = [];
+  if (ctx === 'today' && ke) {
+    if (t.status === 'drift') tags.push(`<span class="tag ke">Lưu trữ · ${esc(t.bin)}</span>`);
+    else tags.push(`<span class="tag ke">hiện ké · ${L.ddmm(t.date)}</span>`);
+  }
+  if (L.isOverdue(t, S.today)) tags.push('<span class="tag over">Quá hạn</span>');
+  else if (t.due === S.today && t.status !== 'done') tags.push(`<span class="tag">${esc(t.dueText || 'Hạn hôm nay')}</span>`);
+  if (t.series) tags.push('<span class="tag">↻ lần lặp</span>');
+  if (t.upcomingTimebox) tags.push(`<span class="tag">⏱ ${esc(t.upcomingTimebox)}</span>`);
+  if (t.timer) tags.push('<span class="tag">⏸ đang bấm giờ</span>');
+  if (t.status === 'done') tags.push(`<span class="tag">xong ${esc(t.completedAt.slice(11))}</span>`);
+  return `<div class="row ${t.status === 'done' ? 'isdone' : ''} ${ctx === 'today' && ke ? 'carried' : ''} ${lastChanged.has(t.id) ? 'changed' : ''} ${sel === t.id ? 'sel' : ''}"
+    draggable="true" data-id="${t.id}">${esc(t.title)}<div class="tags">${tags.join('')}</div></div>`;
+}
+function render() {
+  const T = S.today;
+  document.getElementById('clock').textContent = 'Đồng hồ giả: ' + L.THU[L.weekday(T)] + ' ' + L.ddmm(T) + '/2026, 10:00';
+  // bảng: 3 ngày trước, hôm nay, 3 ngày sau
+  let h = '';
+  for (let i = -3; i <= 3; i++) {
+    const d = L.addDays(T, i), v = L.dayView(S, d);
+    const cls = i < 0 ? 'past' : i === 0 ? 'today' : '';
+    h += `<div class="col ${cls}"><div class="colh">${L.THU[L.weekday(d)]} ${L.ddmm(d)} <small>${i < 0 ? 'đã qua' : i === 0 ? 'hôm nay' : ''}</small></div>
+      <div class="grp-label">Chưa xong</div>
+      <div class="grp open" data-kind="day" data-date="${d}" data-group="open">${v.open.map(t => rowHTML(t, i === 0 ? 'today' : 'day')).join('') || '<div class="dropzone-empty">thả vào đây</div>'}</div>
+      <div class="grp-label">Đã xong</div>
+      <div class="grp done" data-kind="day" data-date="${d}" data-group="done">${v.done.map(t => rowHTML(t, 'day')).join('') || '<div class="dropzone-empty">thả vào đây</div>'}</div></div>`;
+  }
+  document.getElementById('board').innerHTML = h;
+  let dh = '<div class="colh">Lưu trữ <small>bấm tiêu đề để thu gọn</small></div>';
+  for (const b of L.BINS) {
+    const list = L.binView(S, b), col = !!S.collapsed[b];
+    dh += `<div class="bin"><div class="binh" data-bin="${esc(b)}">${col ? '▸' : '▾'} ${esc(b)}</div>` +
+      (col ? '' : `<div class="grp" data-kind="bin" data-bin="${esc(b)}">${list.map(t => rowHTML(t, 'bin')).join('') || '<div class="dropzone-empty">vùng thả</div>'}</div>`) + '</div>';
+  }
+  document.getElementById('drift').innerHTML = dh;
+  document.getElementById('msg').innerHTML = `<div class="msg ${msg.level === 'bad' ? 'bad' : msg.level === 'warn' ? 'warn' : ''}">${esc(msg.text)}</div>`;
+  // bảng trạng thái
+  const rows = S.tasks.map(t => {
+    const where = t.status === 'drift' ? 'Lưu trữ · ' + t.bin : (t.status === 'done' ? 'Hoàn thành · ' : 'Đã xếp · ') + L.ddmm(t.date);
+    return `<tr class="${lastChanged.has(t.id) ? 'changed' : ''}"><td>${esc(t.title)}${t.series ? ' <small>(lần ' + L.ddmm(t.origin) + ')</small>' : ''}</td><td>${where}</td>
+      <td>${L.isCarried(t, T) ? 'có' : ''}</td><td>${t.status === 'scheduled' && t.date < T ? (t.series ? 'lần bỏ lỡ' : L.deferDays(t, T)) : ''}</td>
+      <td>${t.due ? L.ddmm(t.due) : ''}</td><td>${t.completedAt || ''}</td><td>${t.binAt || ''}</td><td>${t.keepAt || ''}</td>
+      <td>${t.upcomingTimebox || ''}</td><td>${t.timer ? 'chạy' : ''}</td><td><code>${esc(t.key)}</code></td></tr>`;
+  }).join('');
+  document.getElementById('state').innerHTML = `<table><tr><th>Việc</th><th>Trạng thái · ngày / ngăn</th><th>Hiện ké hôm nay</th><th>Số ngày bị hoãn</th><th>Hạn chót</th><th>Thời điểm hoàn thành</th><th>Vào ngăn lúc</th><th>Keep gần nhất</th><th>Timebox sắp tới</th><th>Timer</th><th>Khoá thứ tự</th></tr>${rows}</table>`;
+  document.getElementById('log').innerHTML = log.length ? '<ul>' + log.slice(0, 30).map(l => '<li>' + esc(l) + '</li>').join('') + '</ul>' : '<i>chưa có dòng nào (đổi thứ tự không ghi nhật ký)</i>';
+  renderOpts(); renderScen();
+}
+
+// ---------- kéo thả ----------
+let dragId = null, ind = document.createElement('div'); ind.className = 'ind';
+document.addEventListener('dragstart', e => { const r = e.target.closest && e.target.closest('.row'); if (!r) return; dragId = r.dataset.id; e.dataTransfer.setData('text/plain', dragId); });
+document.addEventListener('dragend', () => { dragId = null; ind.remove(); document.querySelectorAll('.binh.over').forEach(x => x.classList.remove('over')); });
+function zoneInfo(e) {
+  const hd = e.target.closest && e.target.closest('.binh');
+  if (hd) return { el: hd, target: { kind: 'bin', bin: hd.dataset.bin, header: true } };
+  const g = e.target.closest && e.target.closest('.grp');
+  if (!g) return null;
+  const rows = [...g.querySelectorAll('.row')].filter(r => r.dataset.id !== dragId);
+  const before = rows.find(r => { const b = r.getBoundingClientRect(); return e.clientY < b.top + b.height / 2; });
+  const target = g.dataset.kind === 'bin' ? { kind: 'bin', bin: g.dataset.bin, beforeId: before ? before.dataset.id : null, header: false }
+    : { kind: 'day', date: g.dataset.date, group: g.dataset.group, beforeId: before ? before.dataset.id : null };
+  return { el: g, before, target };
+}
+document.addEventListener('dragover', e => {
+  if (!dragId) return; const z = zoneInfo(e); if (!z) return; e.preventDefault();
+  document.querySelectorAll('.binh.over').forEach(x => x.classList.remove('over'));
+  if (z.target.header) { z.el.classList.add('over'); ind.remove(); return; }
+  if (z.before) z.el.insertBefore(ind, z.before); else z.el.appendChild(ind);
+});
+document.addEventListener('drop', e => { if (!dragId) return; const z = zoneInfo(e); if (!z) return; e.preventDefault(); const id = dragId; ind.remove(); apply(id, z.target); });
+document.addEventListener('click', e => {
+  const hd = e.target.closest('.binh'); if (hd) { S.collapsed[hd.dataset.bin] = !S.collapsed[hd.dataset.bin]; render(); return; }
+  const r = e.target.closest('.row'); if (r) { sel = sel === r.dataset.id ? null : r.dataset.id; render(); }
+});
+document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); doUndo(); } });
+document.getElementById('btnUndo').onclick = doUndo;
+document.getElementById('toastUndo').onclick = doUndo;
+document.getElementById('btnDay').onclick = () => { undo.push({ state: S, log: log.slice() }); S = L.newDay(S); lastChanged = new Set(); msg = { text: 'Sang ngày mới. Hiện ké và số ngày bị hoãn tính lại từ dữ liệu, không ghi gì (FR-HN-13). Trôi vào Lưu trữ sau ngày thứ 4 không mô phỏng ở đây (#115).', level: 'ok' }; render(); };
+document.getElementById('btnReset').onclick = () => { const o = S.opts; S = seed(); S.opts = o; undo = []; log = []; lastChanged = new Set(); sel = null; msg = { text: 'Đã đặt lại dữ liệu mẫu.', level: 'ok' }; render(); };
+
+// ---------- công tắc ----------
+const OPTS = [
+  { k: 'keMode', q: 'Q1. Việc của hôm nay kéo lên trên các việc hiện ké (FR-HN-20 cho phép, FR-HN-14 nói hiện ké đứng đầu):', c: [
+    ['A', 'A. Khối hiện ké đứng ở một mốc; việc hôm nay kéo lên trên khối được và giữ chỗ. Thả vào giữa khối thì nằm ngay dưới khối.'],
+    ['B', 'B. Khối hiện ké luôn ở đầu; việc hôm nay không lên trên được (lệch câu cuối FR-HN-20).']] },
+  { k: 'ownPastDay', q: 'Q2. Kéo việc dở (đang hiện ké ở hôm nay) về đúng cột ngày dự định cũ của nó (đã qua):', c: [
+    ['done', 'Thành Hoàn thành ở ngày đó, như thả vào mọi ngày đã qua (đọc thẳng FR-BL-12).'],
+    ['noop', 'Không đổi gì (coi như thả về chỗ cũ).']] },
+  { k: 'headerOpenBin', q: 'Q3. Thả lên tiêu đề của một ngăn đang mở (FR chỉ nói ngăn thu gọn → cuối ngăn):', c: [
+    ['end', 'Cuối ngăn, giống ngăn thu gọn.'], ['top', 'Đầu ngăn.']] },
+];
+function renderOpts() {
+  document.getElementById('opts').innerHTML = OPTS.map(o => `<div><b>${esc(o.q)}</b>${o.c.map(([v, l]) =>
+    `<label><input type="radio" name="${o.k}" value="${v}" ${S.opts[o.k] === v ? 'checked' : ''}> ${esc(l)}</label>`).join('')}</div>`).join('');
+  document.querySelectorAll('#opts input').forEach(i => i.onchange = () => { S.opts[i.name] = i.value; msg = { text: 'Đổi công tắc ' + i.name + ' = ' + i.value, level: 'ok' }; render(); });
+}
+
+// ---------- kịch bản ----------
+const D = n => L.addDays('2026-12-17', n);
+const SCEN = [
+  { name: '1. Lưu trữ ↔ hôm nay', desc: 'Luồng suôn sẻ. Đưa một việc từ Nháp vào giữa danh sách hôm nay, rồi đẩy một việc có timebox vào ngăn "1–2 tuần tới". Để ý: ngăn, thời điểm vào ngăn, Keep bị xoá khi rời Lưu trữ; timebox bị gỡ; có toast; một lần Hoàn tác đưa về đúng chỗ cũ.', steps: [
+    ['Kéo "Học tiếng Nhật" (Nháp) vào hôm nay, trên "Họp nhóm sản phẩm"', () => apply('nhat', { kind: 'day', date: D(0), group: 'open', beforeId: 'hop' })],
+    ['Kéo "Họp nhóm sản phẩm" (có timebox 14:00) vào đầu ngăn "1–2 tuần tới"', () => apply('hop', { kind: 'bin', bin: '1–2 tuần tới', beforeId: 'tet' })],
+    ['Bấm Hoàn tác', doUndo],
+    ['Kéo "Lên kế hoạch Tết" sang ngăn "Tháng tới" (đổi ngăn: không toast)', () => apply('tet', { kind: 'bin', bin: 'Tháng tới', beforeId: null })],
+    ['Kéo "Viết blog về Snow Rise" sang thứ Bảy, vào nhóm đã xong (→ cuối nhóm chưa xong)', () => apply('blog', { kind: 'day', date: D(2), group: 'done', beforeId: null })],
+  ] },
+  { name: '2. Ngày đã qua để log', desc: 'Thả vào ngày đã qua là ghi việc đã làm: việc thành Hoàn thành ở ngày đó, 23:59. Việc đã xong kéo sang ngày đã qua khác vẫn xong; kéo sang hôm nay hay ngày sau thì thành chưa xong. Việc đã xong không vào được Lưu trữ.', steps: [
+    ['Kéo "Lên kế hoạch Tết" (Lưu trữ) vào thứ Ba 15/12', () => apply('tet', { kind: 'day', date: D(-2), group: 'open', beforeId: null })],
+    ['Kéo "Gọi khách hàng A" (xong 14/12) sang thứ Tư 16/12', () => apply('khach', { kind: 'day', date: D(-1), group: 'done', beforeId: null })],
+    ['Kéo "Đọc tài liệu API" (xong hôm nay) sang thứ Sáu 18/12', () => apply('doc', { kind: 'day', date: D(1), group: 'open', beforeId: null })],
+    ['Kéo "Gọi khách hàng A" vào Nháp (phải bị từ chối)', () => apply('khach', { kind: 'bin', bin: 'Nháp', beforeId: null })],
+    ['Kéo "Review PR của Minh" (đang bấm giờ) vào thứ Ba 15/12', () => apply('review', { kind: 'day', date: D(-2), group: 'open', beforeId: null })],
+  ] },
+  { name: '3. Việc hiện ké', desc: 'Việc dở và việc quá hạn hiện ké ở đầu hôm nay. Kéo đổi chỗ trong hôm nay là xếp ngầm (không toast). Kéo sang ngày khác là dời có chủ đích, số ngày bị hoãn đếm lại. Việc quá hạn cho vào Lưu trữ vẫn hiện ké.', steps: [
+    ['Kéo "Sửa slide thuyết trình" (hiện ké) xuống cuối nhóm chưa xong hôm nay', () => apply('slide', { kind: 'day', date: D(0), group: 'open', beforeId: null })],
+    ['Kéo "Viết báo cáo tuần" (hiện ké, hoãn 3 ngày) sang thứ Sáu', () => apply('baocao', { kind: 'day', date: D(1), group: 'open', beforeId: null })],
+    ['Kéo "Nộp tờ khai thuế" (quá hạn) vào Nháp', () => apply('thue', { kind: 'bin', bin: 'Nháp', beforeId: null })],
+    ['Kéo "Dọn hộp thư" (Lưu trữ, quá hạn, hiện ké) từ hôm nay sang ngăn "Quý tới"', () => apply('email', { kind: 'bin', bin: 'Quý tới', beforeId: null })],
+    ['Kéo "Chuẩn bị demo" (Hạn 17:00 hôm nay, nằm thứ Sáu) vào hôm nay', () => apply('demo', { kind: 'day', date: D(0), group: 'open', beforeId: null })],
+  ] },
+  { name: '4. Lần lặp', desc: 'Lần lặp không vào Lưu trữ; dời một lần thì ngày gốc giữ nguyên, dời vào ngày đã có lần khác thì có cảnh báo. Lần bỏ lỡ (16/12) không hiện ké nhưng thả vào ngày đã qua vẫn nhận.', steps: [
+    ['Kéo lần "Tập thể dục" hôm nay vào Nháp (phải bị từ chối)', () => apply('the2', { kind: 'bin', bin: 'Nháp', beforeId: null })],
+    ['Kéo lần "Tập thể dục" hôm nay sang thứ Sáu (đã có lần 18/12)', () => apply('the2', { kind: 'day', date: D(1), group: 'open', beforeId: null })],
+    ['Kéo lần bỏ lỡ 16/12 sang thứ Ba 15/12 (ghi là đã làm)', () => apply('the1', { kind: 'day', date: D(-2), group: 'open', beforeId: null })],
+  ] },
+  { name: '5. Chỗ cần chốt', desc: 'Chạy với công tắc đang chọn ở bên phải, rồi đổi công tắc và chạy lại để so. Q1: kéo việc hôm nay lên trên khối hiện ké, rồi kéo một việc hiện ké vào giữa khối. Q2: kéo việc dở về đúng ngày cũ của nó. Q3: thả lên tiêu đề ngăn đang mở.', steps: [
+    ['Kéo "Review PR của Minh" lên đầu hôm nay (trên khối hiện ké)', () => apply('review', { kind: 'day', date: D(0), group: 'open', beforeId: 'baocao' })],
+    ['Kéo "Sửa slide thuyết trình" (hiện ké) lên giữa khối, trên "Nộp tờ khai thuế"', () => apply('slide', { kind: 'day', date: D(0), group: 'open', beforeId: 'thue' })],
+    ['Kéo "Viết báo cáo tuần" (hiện ké, ngày 14/12) về cột thứ Hai 14/12', () => apply('baocao', { kind: 'day', date: D(-3), group: 'open', beforeId: null })],
+    ['Kéo "Đi siêu thị" lên tiêu đề ngăn "Nháp" (đang mở)', () => apply('sieuthi', { kind: 'bin', bin: 'Nháp', header: true })],
+    ['Sang ngày mới: xem hiện ké và số ngày bị hoãn tính lại', () => document.getElementById('btnDay').click()],
+  ] },
+];
+let scenIdx = 0, stepDone = 0;
+function startScen(i) { scenIdx = i; stepDone = 0; const o = S.opts; S = seed(); S.opts = o; undo = []; log = []; lastChanged = new Set(); msg = { text: 'Bắt đầu kịch bản ' + SCEN[i].name + ' từ dữ liệu mẫu.', level: 'ok' }; render(); }
+function renderScen() {
+  document.getElementById('tabs').innerHTML = SCEN.map((s, i) => `<button class="${i === scenIdx ? 'on' : ''}" data-s="${i}">${esc(s.name)}</button>`).join('');
+  document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => startScen(+b.dataset.s));
+  const sc = SCEN[scenIdx];
+  document.getElementById('scen').innerHTML = `<p>${esc(sc.desc)}</p><div class="steps">${sc.steps.map(([l], i) =>
+    `<button data-i="${i}" class="${i < stepDone ? 'done' : i === stepDone ? 'next' : ''}">${i + 1}. ${esc(l)}</button>`).join('')}</div>
+    <button class="primary" id="restart">Chạy lại từ đầu</button>`;
+  document.querySelectorAll('.steps button').forEach(b => b.onclick = () => { const i = +b.dataset.i; stepDone = i + 1; sc.steps[i][1](); });
+  document.getElementById('restart').onclick = () => startScen(scenIdx);
+}
+render();
+</script>
+</body>
+</html>

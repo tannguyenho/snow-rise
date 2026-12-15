@@ -2,6 +2,12 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-15 · Vẽ Splash và onboarding trên Subframe (#122)
+
+- Canvas Onboarding có 16 page theo FR-OB: Splash; Giới thiệu và ba trạng thái rê lên card; Chọn giờ làm việc (thường, đang kéo); Kết nối lịch (chưa kết nối, đang chờ trình duyệt, đã kết nối, thiếu quyền); Kết nối agent (đang dò, đã tìm thấy, chưa cài, chưa đăng nhập, cần cập nhật). Kiểm ở 1440, 1280, 960 và 960 × 600.
+- Component mới: `_EL_IntroCard`, `_EL_StepDots`, `_EL_WorkHoursSlider`, `_MC_ConnectStatus` (khối dò dùng chung), `_SF_Splash` và bốn `_SF_Onboarding…`. `_TP_Onboarding` thành khung cửa sổ có vùng kéo và nút cửa sổ, bỏ Header. `_EL_RangeSlider` thêm trạng thái đang kéo.
+- Page onboarding cũ chuyển sang canvas Draft; `_SF_OnboardingStep`, `_SF_WelcomeHero`, `_SF_WorkHoursRange` chuyển vào folder Draft. `apps/docs/ARCHITECH-COMPONENT.md` cập nhật theo.
+
 ## 2026-12-15 · Kết quả prototype dời việc, kéo việc và chip bấm giờ (#115, #116, #123)
 
 - Việc tới hạn hôm nay không trôi vào Drift (FR-DRIFT-26); lần bỏ lỡ tính theo ngày của quy tắc lặp; khối hiện ké là một mốc, việc mới hiện ké chen theo tuổi (FR-HN-14, 15, 16, 20); nhóm đã xong không kéo đổi chỗ; kéo đổi chỗ có Ctrl+Z (FR-VIEC-54); kéo việc dở về cột cũ thì Hoàn thành (FR-BL-12); thả lên tiêu đề ngăn đang mở vào cuối ngăn (FR-DRIFT-14); bỏ chip bấm giờ cạnh tiêu đề ngày, ⏸ chữ trung tính thay nền xanh lá. Test TC-HN-40, 41, TC-DRIFT-44, 45, TC-BL-63.

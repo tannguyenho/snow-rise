@@ -13,6 +13,17 @@ Kiến trúc và cách đặt tên token màu. Vai trò từng màu trong sản 
 - Đổi brand chỉ đổi tầng 2 (hoặc tạo một theme khác trong Subframe), không động tới tầng 3.
 - Folder trong Subframe: tầng 1 `primitive` · tầng 2 `brand` · tầng 3 `bg`, `object`, `border`, `channel`. Không tạo folder khác.
 
+## Chỉnh một bậc của tầng 1 hoặc 2
+
+Tầng 1 lấy từ thang Radix, nhưng không bắt buộc giữ đúng mã Radix: một bậc được chỉnh khi cặp chữ / nền dùng nó không đạt mức tương phản ở Bước 4.
+
+- Sửa đúng chỗ thiếu, không đổi vai trò: chỉnh mã hex của bậc ở tầng 1 hoặc 2, không trỏ token tầng 3 sang bậc khác chỉ để lấy màu đậm hơn.
+- Chỉ đổi độ sáng (L trong OKLCH), giữ sắc và độ bão hoà, để bậc vẫn thuộc họ màu.
+- Giữ thứ tự: bậc lớn hơn vẫn đậm hơn (sáng) hoặc sáng hơn (tối) bậc nhỏ hơn, để _hover, _press vẫn đi đúng chiều.
+- Chỉnh từng chế độ riêng. Chế độ không lỗi thì giữ mã cũ; bậc 9 đang dùng chung mã thì đặt mã tối riêng bằng mã cũ.
+- Ghi bậc vào bảng "Bậc đã chỉnh khỏi Radix" của `design/DESIGN-TOKEN.md` kèm mã gốc, rồi đo lại mục Tương phản.
+- Đổi màu brand (tầng 2) là quyết định của PO: hỏi trước khi chỉnh.
+
 ## Đọc tên token: loại - vai trò _ mức độ _ trạng thái
 
 `bg-brand-primary_subtle_hover` = nền · vai trò brand chính · mức nhạt · khi hover.
@@ -96,7 +107,7 @@ Ghép lại thành `loại-vai trò_mức độ_trạng thái` (bỏ phần nào
   - Phần tử bấm được có màu cho hover và press, và disabled nếu tắt được.
   - Phần tử chọn được có màu cho selected và selected + hover.
   - Ô nhập có màu cho focus (`border-focus`) và lỗi (`border-error`).
-- Tương phản đạt ở cả sáng và tối: chữ ≥ 4,5:1, icon và viền control ≥ 3:1. Ngoại lệ đã chốt: dấu `#` và chấm màu channel ≥ 3,5:1 (tên channel đứng cạnh mang nghĩa).
+- Tương phản đạt ở cả sáng và tối: chữ ≥ 4,5:1, icon và viền control ≥ 3:1. Ngoại lệ đã chốt: dấu `#` và chấm màu channel ≥ 3,5:1 (tên channel đứng cạnh mang nghĩa). Đo trên mọi nền chữ có thể nằm trên (gồm hover, đang chọn), không chỉ nền trang; ghi số thấp nhất vào mục Tương phản của `design/DESIGN-TOKEN.md`. Không đạt thì theo mục Chỉnh một bậc của tầng 1 hoặc 2.
 
 ### Không được
 

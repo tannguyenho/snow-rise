@@ -1,0 +1,25 @@
+[package]
+name = "snow-rise"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+name = "snow_rise_lib"
+
+[features]
+# Cửa test của bản build test (TEST-02, 03, 05, 06). Chưa có cửa nào; code của chúng nằm sau #[cfg(feature = "test-hooks")].
+test-hooks = []
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-single-instance = "2"
+serde = { version = "1", features = ["derive"] }
+thiserror = "2"
+
+[dev-dependencies]
+serde_json = "1"
+# Mock runtime để test capability mà không mở webview thật.
+tauri = { version = "2", features = ["test"] }

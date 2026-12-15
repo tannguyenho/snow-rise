@@ -2,6 +2,11 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-15 · Khung app Tauri chạy được (#87)
+
+- `apps/` có app Tauri 2 chạy được: workspace Cargo (`crates/core`, `src-tauri`), Vite ba trang cho ba cửa sổ (chính, widget, Thêm việc nhanh; cửa sổ phụ tạo khi cần, đóng thì ẩn), identifier `io.github.tannguyenho.snowrise` (ADR app 0007), single instance.
+- Cửa sổ chính không thanh tiêu đề, nhỏ nhất 960×600, khối nút – □ × tự vẽ và vùng kéo. Mỗi cửa sổ một capability; test Rust xác nhận command không khai bị từ chối. CSP chỉ nạp tài nguyên đóng gói. Bản cài NSIS theo user.
+
 ## 2026-12-15 · Chốt chuyển động chung và các rule design đã duyệt (#111)
 
 - `DESIGN-GUIDELINE.md` mục Chuyển động: thang 120 / 200 ms (240 ms cho việc đi xa sang nhóm đã xong), ba đường easing, bảng từng chuyển động kèm hành vi khi Windows tắt hiệu ứng; chờ 500 ms trước khi việc xuống nhóm đã xong, chỗ thả là vạch, ⏸ đứng yên. Thêm ngoại lệ chip channel (tên object-primary, #47), icon Mới tạo của mục tiêu là vòng nét đứt (#47), Heading 2 cho số giờ ở onboarding (#122). `TEMPLATE-RULE.md`: `_TP_` được lấy `_SF_` làm nội dung mặc định của slot (#113). Trên Subframe: `_EL_GoalStatus` đổi vòng Mới tạo sang nét đứt, doc DESIGN-GUIDELINE và TEMPLATE-RULE đồng bộ theo repo.

@@ -1,0 +1,7 @@
+# Tên gói có tiền tố vì `core` trùng crate chuẩn của Rust. Thư mục vẫn là crates/core (ADR app 0001).
+[package]
+name = "snow-rise-core"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]

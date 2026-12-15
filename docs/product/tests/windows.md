@@ -1,6 +1,6 @@
 # Test case nhóm Windows
 
-Cập nhật: 14/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#68), sửa theo #22 (#76); tên hiển thị theo #100 (#103)
+Cập nhật: 15/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#68), sửa theo #22 (#76); tên hiển thị theo #100 (#103); thêm cửa sổ hẹp theo #110, điểm suy ra đã duyệt (#148)
 
 Test case cho [`features/windows.md`](../features/windows.md) và cho WIN-01 đến WIN-12 của [SRS mục 4](../SRS.md#4-yêu-cầu-riêng-cho-windows), theo khuôn [`khuon.md`](khuon.md). Môi trường và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Nguồn quyết định: #20, [ADR-0014](../../adr/0014-mot-popup-them-viec-toi-gian-cho-moi-diem-vao.md), [ADR-0022](../../adr/0022-timer-tu-dung-khi-roi-may-ban-ghi-khong-qua-0h.md).
 
@@ -204,16 +204,16 @@ Phần lớn test ở đây là **Thủ công**: khay, focus giữa các app, ph
 
 | | |
 |---|---|
-| Truy về | FR-WIN-13, A11Y-04 |
+| Truy về | FR-WIN-13, FR-WIN-42, FR-WIN-45, A11Y-04 |
 | Dạng | Chính |
 | Ưu tiên | P2 |
 | Cách chạy | Thủ công |
-| Ghi chú | Thủ công vì cần đổi tỉ lệ hiển thị của Windows. Bước 4: điểm 1 |
+| Ghi chú | Thủ công vì cần đổi tỉ lệ hiển thị của Windows. Bước 4: điểm 1. Quy tắc cửa sổ hẹp kiểm kỹ ở TC-WIN-33 đến 37, TC-HN-39, TC-BL-61, TC-BL-62 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Khôi phục cửa sổ. Kéo góc phải dưới vào trong hết cỡ | Cửa sổ dừng ở 960×600, không nhỏ hơn |
-| 2 | Ở 960×600, mở lần lượt Hôm nay, Bảng, Lịch, Tập trung, Lưu trữ, Cài đặt (mọi mục, kể cả Thùng rác), popup Chi tiết việc | Không chữ nào bị cắt, không thành phần nào chồng nhau, khối – □ × và vùng trống của header vẫn có ở mọi màn |
+| 2 | Ở 960×600, mở lần lượt Hôm nay, Bảng, Lịch, Tập trung, Lưu trữ, Cài đặt (mọi mục, kể cả Thùng rác), popup Chi tiết việc | Thanh trái và thanh bên đã tự thu thành dải (FR-WIN-42). Không thành phần nào chồng nhau; không chữ nào bị cắt, trừ chỗ quy tắc cho cắt bằng "…" (tiêu đề timebox ở Lịch, FR-BL-16). Phần ngày của Hôm nay rộng 664 (FR-HN-02); Bảng có đúng 3 cột (FR-BL-03); Lịch kiểu Tuần vẫn 7 cột. Khối – □ × và vùng trống của header vẫn có ở mọi màn, không đè lên nút hay nhãn (FR-WIN-45) |
 | 3 | Đổi tỉ lệ hiển thị sang 150%. Kéo góc vào trong hết cỡ | Cửa sổ dừng ở 1440×900 pixel thật (960×600 đơn vị logic). Như bước 2 |
 | 4 | Đổi tỉ lệ hiển thị sang 200% (vùng làm việc 960×492 đơn vị logic). Khôi phục cửa sổ, kéo góc vào trong hết cỡ | Cửa sổ dừng ở 960×492 đơn vị logic (1920×984 pixel thật), không tràn ra ngoài vùng làm việc. Như bước 2 |
 
@@ -630,6 +630,108 @@ Ghi chú: thuộc tính cửa sổ cũng được kiểm ở TC-SRS-16.
 
 ---
 
+## 9. Cửa sổ hẹp
+
+#### TC-WIN-33 · Kéo cửa sổ qua 1304 và 1168: thanh tự thu rồi mở lại
+
+| | |
+|---|---|
+| Truy về | FR-WIN-42, FR-WIN-43, FR-HN-01 |
+| Dạng | Chính |
+| Ưu tiên | P1 |
+| Cách chạy | Giao diện (bước 1–7), Thủ công (bước 8–9) |
+| Tiền điều kiện | Cửa sổ app khôi phục, rộng 1440, cao 900. Cài đặt của máy: hai thanh mở |
+| Ghi chú | Bước 8–9 Thủ công vì cần thoát hẳn từ khay. Bước 3: điểm 28 |
+
+| # | Bước | Kết quả mong đợi |
+|---|---|---|
+| 1 | Ở Hôm nay, kéo mép phải cho cửa sổ rộng 1310 | Hai thanh vẫn mở |
+| 2 | Kéo cho cửa sổ rộng 1300 | Thanh trái thu thành dải icon; thanh bên vẫn mở. Không có toast, dòng báo hay thông báo nào |
+| 3 | Kéo cho cửa sổ rộng đúng 1304, rồi về 1300 | Ở 1304 thanh trái mở; ở 1300 thanh trái thu |
+| 4 | Kéo cho cửa sổ rộng 1160 | Thanh bên cũng thu thành dải icon. Không có báo nào |
+| 5 | Lần lượt sang Bảng, Lịch, Lưu trữ | Ở cả ba màn, hai thanh đều là dải; khung không nhảy khi đổi màn |
+| 6 | Sang Cài đặt ở rộng 1160, rồi kéo cho rộng 1310 | Ở 1160 thanh trái là dải, không có thanh bên; ở 1310 thanh trái mở |
+| 7 | Về Hôm nay, kéo cửa sổ rộng 1440 | Hai thanh mở lại, như cài đặt đã lưu |
+| 8 | Kéo cửa sổ rộng 1100 (hai thanh tự thu). Thoát hẳn từ menu khay. Mở lại app, kéo cửa sổ rộng 1440 | Hai thanh mở: tự thu không ghi gì vào cài đặt của máy |
+| 9 | Phóng to cửa sổ trên màn hình 1920×1080 | Hai thanh mở |
+
+#### TC-WIN-34 · Thanh mở dạng phủ ở 960: kéo việc từ Lưu trữ, thanh trái đổi màn
+
+| | |
+|---|---|
+| Truy về | FR-WIN-44 |
+| Dạng | Chính |
+| Ưu tiên | P1 |
+| Cách chạy | Giao diện |
+| Tiền điều kiện | MAU-TUAN. Cửa sổ app rộng 960, cao 700, ở Hôm nay; hai thanh đã tự thu. Cài đặt của máy: hai thanh mở |
+| Dữ liệu | Thêm: L "Đọc tài liệu thiết kế" ở Lưu trữ › Nháp |
+| Ghi chú | Bước 6: điểm 31. Bước 7: điểm 30. Bước 8–10: điểm 25 |
+
+| # | Bước | Kết quả mong đợi |
+|---|---|---|
+| 1 | Bấm icon tab Lưu trữ trên dải thanh bên | Thanh bên mở dạng phủ đè lên vùng chính, ở tab Lưu trữ; nằm dưới khối – □ ×, tách vùng chính bằng viền, không bóng. Vùng chính không co lại |
+| 2 | Kéo L từ tab Lưu trữ vào danh sách hôm nay, giữ chuột trên danh sách | Thanh phủ vẫn mở suốt lúc kéo |
+| 3 | Thả L vào danh sách | L nằm trong danh sách hôm nay theo chỗ thả. Thanh phủ vẫn mở |
+| 4 | Nhấn Esc | Thanh phủ thu lại thành dải |
+| 5 | Bấm icon tab Lưu trữ lần nữa, rồi bấm vào một chỗ trống của phần ngày | Thanh phủ mở rồi thu lại; không việc nào được chọn hay mở |
+| 6 | Bấm icon tab Lưu trữ, mở menu của một việc trên thanh phủ, nhấn Esc | Menu đóng, thanh phủ vẫn mở. Nhấn Esc lần nữa thì thanh phủ thu |
+| 7 | Bấm icon tab Lưu trữ, rồi kéo cửa sổ rộng 1440 | Lớp phủ hết; thanh bên mở bình thường, vùng chính co lại để nhường chỗ |
+| 8 | Kéo cửa sổ về rộng 960. Bấm icon Bảng trên dải thanh trái | Sang màn Bảng; thanh trái vẫn là dải, không mở dạng phủ |
+| 9 | Bấm nút mở rộng của thanh trái | Thanh trái mở dạng phủ đè lên vùng chính, dưới khối – □ ×; vùng chính không co lại |
+| 10 | Bấm mục Hôm nay trên thanh trái phủ | Sang màn Hôm nay; thanh trái thu lại thành dải. Cài đặt của máy không đổi |
+
+#### TC-WIN-35 · Thanh người dùng đã thu không bao giờ tự mở
+
+| | |
+|---|---|
+| Truy về | FR-WIN-43 |
+| Dạng | Biên |
+| Ưu tiên | P2 |
+| Cách chạy | Giao diện |
+| Tiền điều kiện | Cửa sổ app rộng 1440, ở Hôm nay. Cài đặt của máy: hai thanh mở |
+
+| # | Bước | Kết quả mong đợi |
+|---|---|---|
+| 1 | Bấm nút thu trên thanh bên | Thanh bên thu thành dải; cài đặt của máy ghi thanh bên thu |
+| 2 | Kéo cửa sổ rộng 1100, rồi kéo về 1440 | Thanh trái thu ở 1100 rồi mở lại ở 1440. Thanh bên vẫn là dải ở cả hai bề rộng |
+| 3 | Bấm nút thu trên thanh trái. Kéo cửa sổ rộng 1100, rồi về 1440 | Thanh trái vẫn là dải ở cả hai bề rộng |
+
+#### TC-WIN-36 · Header chừa chỗ khối – □ × khi thanh bên là dải
+
+| | |
+|---|---|
+| Truy về | FR-WIN-45, FR-WIN-15 |
+| Dạng | Chính |
+| Ưu tiên | P2 |
+| Cách chạy | Giao diện |
+| Tiền điều kiện | Cửa sổ app rộng 1100, khôi phục (không phóng to). Hai thanh đã tự thu |
+| Ghi chú | Bước 3: điểm 33 |
+
+| # | Bước | Kết quả mong đợi |
+|---|---|---|
+| 1 | Ở Hôm nay, Bảng, Lịch, Lưu trữ, xem góc phải trên của header vùng chính | Khối – □ × không đè lên nút hay nhãn nào của header; phần header dưới khối để trống |
+| 2 | Kéo cửa sổ bằng phần trống của header, ngay bên trái khối – □ × | Cửa sổ di chuyển theo chuột |
+| 3 | Kéo cửa sổ rộng 1440, bấm nút thu thanh bên | Header vẫn chừa trống phần khối – □ × đè lên, như bước 1 |
+
+#### TC-WIN-37 · Popup, dialog, menu ở cửa sổ thấp
+
+| | |
+|---|---|
+| Truy về | FR-WIN-46, FR-WIN-47 |
+| Dạng | Chính |
+| Ưu tiên | P2 |
+| Cách chạy | Giao diện |
+| Tiền điều kiện | MAU-TUAN. Cửa sổ app rộng 960, cao 600, ở Hôm nay |
+| Dữ liệu | Thêm vào A "Viết báo cáo tuần": 12 bước và một ghi chú dài 40 dòng |
+
+| # | Bước | Kết quả mong đợi |
+|---|---|---|
+| 1 | Mở Chi tiết việc của A | Popup rộng như ở cửa sổ 1440; cao 552 (600 − 48), cách mép trên và dưới cửa sổ 24. Nội dung cuộn bên trong popup; header của popup luôn thấy |
+| 2 | Mở dialog "Bỏ việc đang viết?" (gõ tiêu đề trong popup Thêm việc rồi nhấn Esc) | Dialog rộng như ở cửa sổ 1440, nằm trọn trong cửa sổ, hàng nút thấy đủ |
+| 3 | Đóng hết popup. Cuộn danh sách hôm nay | Header của body và phần thứ, ngày giữ nguyên chỗ; danh sách cuộn |
+| 4 | Kéo cửa sổ cao 1000. Mở lại Chi tiết việc của A | Popup cao theo nội dung, tối đa 952 |
+| 5 | Làm lại onboarding trên một hồ sơ mới ở cửa sổ 960×600, tới màn Chọn giờ làm việc | Cột giữa giữ bề rộng; nội dung cuộn bên trong cột; nút ở cuối cột luôn thấy |
+
 ## Truy vết
 
 | FR / yêu cầu | Test case |
@@ -648,7 +750,7 @@ Ghi chú: thuộc tính cửa sổ cũng được kiểm ở TC-SRS-16.
 | FR-WIN-12 | TC-WIN-10 |
 | FR-WIN-13 | TC-WIN-11 |
 | FR-WIN-14 | TC-WIN-12 |
-| FR-WIN-15 | TC-WIN-12, TC-WIN-13 |
+| FR-WIN-15 | TC-WIN-12, TC-WIN-13, TC-WIN-36 |
 | FR-WIN-16 | TC-WIN-14 |
 | FR-WIN-17 | TC-WIN-14 |
 | FR-WIN-18 | TC-WIN-14, TC-WIN-32 |
@@ -675,8 +777,15 @@ Ghi chú: thuộc tính cửa sổ cũng được kiểm ở TC-SRS-16.
 | FR-WIN-39 | TC-WIN-30 |
 | FR-WIN-40 | TC-WIN-31 |
 | FR-WIN-41 | TC-WIN-32 |
+| FR-WIN-42 | TC-WIN-33, TC-WIN-11 |
+| FR-WIN-43 | TC-WIN-33, TC-WIN-35 |
+| FR-WIN-44 | TC-WIN-34 |
+| FR-WIN-45 | TC-WIN-36, TC-WIN-11 |
+| FR-WIN-46 | TC-WIN-37 |
+| FR-WIN-47 | TC-WIN-37 |
 | FR-TT-18 | TC-WIN-06 |
 | FR-TT-27 | TC-WIN-27 |
+| FR-HN-01 | TC-WIN-33 |
 | WIN-01 | TC-WIN-02 |
 | WIN-02 | TC-WIN-04, TC-WIN-06 |
 | WIN-03 | TC-WIN-07, TC-WIN-08 |
@@ -688,4 +797,4 @@ Ghi chú: thuộc tính cửa sổ cũng được kiểm ở TC-SRS-16.
 | A11Y-04 | TC-WIN-11 |
 | UPD-01 | TC-WIN-03 |
 
-Dòng FR-WIN-23 trỏ tới TC-SRS-17 ở [`chung.md`](chung.md) (renderer của cửa sổ phụ). Dòng FR-TT-18, FR-TT-27 chỉ ghi test case của file này; test case chính của chúng ở [`tap-trung.md`](tap-trung.md). Các test case ở file khác cũng truy về FR của nhóm này: TC-VIEC-07 ([`viec.md`](viec.md)), TC-AG-54 ([`agent.md`](agent.md)), TC-XN-01, TC-XN-03, TC-XN-09, TC-XN-14 ([`xuyen-nhom.md`](xuyen-nhom.md)), TC-SRS-11, TC-SRS-16, TC-SRS-17 ([`chung.md`](chung.md)).
+Dòng FR-WIN-23 trỏ tới TC-SRS-17 ở [`chung.md`](chung.md) (renderer của cửa sổ phụ). Dòng FR-TT-18, FR-TT-27 chỉ ghi test case của file này; test case chính của chúng ở [`tap-trung.md`](tap-trung.md). Dòng FR-HN-01 cũng vậy; test case chính ở [`hom-nay.md`](hom-nay.md). Các test case ở file khác cũng truy về FR của nhóm này: TC-VIEC-07 ([`viec.md`](viec.md)), TC-AG-54 ([`agent.md`](agent.md)), TC-XN-01, TC-XN-03, TC-XN-09, TC-XN-14 ([`xuyen-nhom.md`](xuyen-nhom.md)), TC-SRS-11, TC-SRS-16, TC-SRS-17 ([`chung.md`](chung.md)).

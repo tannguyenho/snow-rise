@@ -6,6 +6,23 @@ Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi c
 
 - [ADR-0040](docs/adr/0040-phan-thuoc-lat-sau-an-han-moi-lat-bat-phan-cua-minh.md): mỗi lát build trọn màn của mình, phần thuộc lát sau ẩn hẳn, không disable; bước trôi vào Drift tắt ở 0.1, bật ở 0.2 với số ngày bị hoãn đếm từ ngày 0.2 chạy lần đầu. Bảng phần ẩn ở `planning/phien-ban.md`.
 
+## 2026-12-15 · Vẽ Splash và onboarding trên Subframe (#122)
+
+- Canvas Onboarding có 16 page theo FR-OB: Splash; Giới thiệu và ba trạng thái rê lên card; Chọn giờ làm việc (thường, đang kéo); Kết nối lịch (chưa kết nối, đang chờ trình duyệt, đã kết nối, thiếu quyền); Kết nối agent (đang dò, đã tìm thấy, chưa cài, chưa đăng nhập, cần cập nhật). Kiểm ở 1440, 1280, 960 và 960 × 600.
+- Component mới: `_EL_IntroCard`, `_EL_StepDots`, `_EL_WorkHoursSlider`, `_MC_ConnectStatus` (khối dò dùng chung), `_SF_Splash` và bốn `_SF_Onboarding…`. `_TP_Onboarding` thành khung cửa sổ có vùng kéo và nút cửa sổ, bỏ Header. `_EL_RangeSlider` thêm trạng thái đang kéo.
+- Page onboarding cũ chuyển sang canvas Draft; `_SF_OnboardingStep`, `_SF_WelcomeHero`, `_SF_WorkHoursRange` chuyển vào folder Draft. `apps/docs/ARCHITECH-COMPONENT.md` cập nhật theo.
+
+## 2026-12-15 · Kết quả prototype dời việc, kéo việc và chip bấm giờ (#115, #116, #123)
+
+- Việc tới hạn hôm nay không trôi vào Drift (FR-DRIFT-26); lần bỏ lỡ tính theo ngày của quy tắc lặp; khối hiện ké là một mốc, việc mới hiện ké chen theo tuổi (FR-HN-14, 15, 16, 20); nhóm đã xong không kéo đổi chỗ; kéo đổi chỗ có Ctrl+Z (FR-VIEC-54); kéo việc dở về cột cũ thì Hoàn thành (FR-BL-12); thả lên tiêu đề ngăn đang mở vào cuối ngăn (FR-DRIFT-14); bỏ chip bấm giờ cạnh tiêu đề ngày, ⏸ chữ trung tính thay nền xanh lá. Test TC-HN-40, 41, TC-DRIFT-44, 45, TC-BL-63.
+
+## 2026-12-15 · Cách app co lại khi cửa sổ hẹp (#110, ADR-0039)
+
+- Cửa sổ hẹp là lúc làm việc cạnh app khác: vùng chính luôn đọc được trọn, phần ngày của Hôm nay rộng tối thiểu 600. Dưới 1304 app tự thu thanh trái, dưới 1168 thu cả thanh bên, chung cho mọi màn có thanh bên; tự thu không đổi cài đặt của máy. Bấm icon trên thanh đang bị tự thu thì thanh mở dạng phủ.
+- Cột mục tiêu giữ rộng cố định. Bảng: cột tối thiểu 280, giãn đều. Lịch không tự đổi kiểu xem. Popup giới hạn chiều cao theo cửa sổ, nội dung cuộn bên trong.
+- Ba mốc chụp kiểm cho ticket vẽ: 960, 1280, 1440. `DESIGN-GUIDELINE.md` mục Bố cục ghi đủ số đo; PRD mục 5.1 tóm tắt.
+- Ghi vào features/tests ở #148: FR-WIN-42 đến 47 (`windows.md` mục 3.4, mục Cửa sổ hẹp), FR-HN-01, 02, FR-BL-03, 16; test TC-WIN-33 đến 37, TC-HN-39, TC-BL-61, 62. Điểm suy ra 25–33 của `windows.md` đã duyệt ở #148; điểm 25 (icon trên dải thanh trái đang bị tự thu vẫn đổi màn, chỉ nút mở rộng mới mở dạng phủ) theo đề xuất.
+
 ## 2026-12-15 · Bộ dữ liệu mẫu dùng chung cho design (#109)
 
 - `design/DU-LIEU-MAU.md`: một tuần dùng thật trong tuần tham chiếu 07–13/12/2026, hôm nay T4 09/12 10:40, cụ thể hoá MAU-TUAN. Bốn channel (Công việc, Cá nhân, Dự án Hoa Sen, Sức khoẻ), năm mục tiêu đủ ba trạng thái, ba series, việc ở bốn trạng thái kèm việc dở, quá hạn, hiện ké, lần bỏ lỡ; bước, bản ghi thời gian, khung giờ, sự kiện Google, sáu ngăn Lưu trữ, thùng rác, bốn cuộc trò chuyện với agent, lịch chạy, ghi nhớ.

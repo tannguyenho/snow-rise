@@ -1,0 +1,8 @@
+html, body, #root { margin: 0; height: 100%; }
+body { font-family: "Segoe UI", system-ui, sans-serif; background: #fcfcfc; color: #202020; }
+.header { display: flex; align-items: center; height: 40px; padding-left: 16px; }
+.header-drag { flex: 1; align-self: stretch; }
+.window-controls { display: flex; align-self: stretch; }
+.window-controls button { width: 46px; border: 0; background: transparent; color: inherit; font-size: 14px; }
+.window-controls button:hover { background: #e8e8e8; }
+.window-controls button:last-child:hover { background: #e5484d; color: #fff; }

@@ -252,8 +252,8 @@ Chốt ở ADR-0039 (#110). Cửa sổ hẹp là lúc làm việc cạnh app kh�
 - **Phần ngày của Hôm nay rộng tối thiểu 600** (tính cả lề): hàng việc đủ mọi cột, tiêu đề không dưới 136. Không bóp hàng việc; thiếu chỗ thì thu thanh.
 - **Ngưỡng tự thu, theo bề rộng cửa sổ, chung cho mọi màn có thanh bên:** dưới 1304 thu thanh trái; dưới 1168 thu cả thanh bên. Công thức: thanh trái + cột mục tiêu + thanh bên + 600; đổi độ rộng thì tính lại. Cài đặt chỉ áp ngưỡng thanh trái; Tập trung theo luật riêng.
 - **Tự thu là tạm:** không đổi cài đặt của máy, không báo gì; nới cửa sổ thì thanh về trạng thái đã lưu. App không bao giờ tự mở thanh người dùng đã thu.
-- **Mở thanh đang bị tự thu:** bấm icon trên dải thì thanh mở dạng phủ đè lên vùng chính (tách bằng viền border-default, không bóng; nằm dưới khối nút – □ ×), đúng tab đã bấm. Giữ mở suốt lúc kéo và sau khi thả; bấm ra ngoài hay Esc thì thu.
-- **Khối nút – □ ×** (khoảng 138): khi thanh bên là dải, header vùng chính chừa trống phần khối đè; phần trống còn lại vẫn là vùng kéo cửa sổ.
+- **Mở thanh đang bị tự thu:** thanh bên: bấm icon trên dải; thanh trái: bấm nút mở rộng (bấm icon mục thì đổi màn, FR-WIN-44). Thanh mở dạng phủ đè lên vùng chính (tách bằng viền border-default, không bóng; nằm dưới khối nút – □ ×), đúng tab đã bấm. Giữ mở suốt lúc kéo và sau khi thả; bấm ra ngoài hay Esc thì thu.
+- **Khối nút – □ ×** (khoảng 138): khi thanh bên là dải, header vùng chính chừa trống phần khối đè; phần trống còn lại vẫn là vùng kéo cửa sổ. Rê chuột hay nhấn × thì nền đỏ kiểu Windows (bg-error, bg-error_press), icon × trắng (object-onbrand); – và □ dùng bg-hover như nút thường (người dùng chốt ở #114).
 - **Bảng:** cột rộng tối thiểu 280, số cột là số cột vừa vùng chính, các cột giãn đều cho kín, cuộn dừng khớp mép trái một cột.
 - **Lịch:** không tự đổi kiểu xem; ở 960 Tuần vẫn 7 cột, tiêu đề timebox cắt bằng "…".
 - **Popup, dialog, menu:** bề rộng cố định; chiều cao tối đa bằng cửa sổ trừ 48 lề trên dưới, nội dung cuộn bên trong, hàng nút cuối luôn thấy. Onboarding: cột giữa giữ bề rộng, cuộn tương tự.

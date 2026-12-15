@@ -7,6 +7,12 @@ Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi c
 - Canvas Hôm nay theo FR-HN: ⏸ đang chạy thành chữ trung tính (sửa ở `_EL_TimerButton`, áp mọi page); chỗ thả là vạch (`_SF_DropPlaceholder`), dòng gốc mờ tại chỗ, khối hiện ké là một mốc; phím T đưa việc ra ngay dưới khối. Page mới: Rê lên dòng việc, Chưa có mục tiêu, Đổi Kế hoạch. Sửa Kéo đổi chỗ, Phím T, Kéo vào Lưu trữ, Đã dời vào hôm nay. Kiểm ở 1440, 1280, 960.
 - `_MC_TaskCard` thêm prop hovered, `_SF_TaskCard` thêm state hovered, `_SF_DurationMenu` thêm state planned-row (nhãn Kế hoạch). `hom-nay.md` sửa dòng phím T còn ghi "giữ vị trí"; `VISUAL-DIRECTION.md` bỏ chip lớn cạnh tiêu đề ngày.
 
+## 2026-12-15 · Vẽ khung cửa sổ trên Subframe (#114)
+
+- Canvas "Khung cửa sổ" có 8 page: hai thanh mở, người dùng thu hai thanh, 1280 tự thu thanh trái, 960 tự thu hai thanh, 960 thanh trái dạng phủ, 960 thanh bên dạng phủ, Tập trung, hai toast chồng nhau. Kiểm ở 1440, 1280, 960.
+- Chiều rộng component khớp công thức FR-WIN-42: `_SF_AppSidebar` 192 (dải 56), `_SF_RightSidebar` 320 (dải 48). `_SF_RightSidebar` thêm bộ tab của màn Lịch và màn Lưu trữ (giá trị `-screen`); `_MC_Tabs` hẹp lại để năm tab vừa 320.
+- `_TP_Home`: lớp overlay nằm dưới khối – □ ×. `_SF_AppToolbar`: mép phải chừa chỗ cho khối – □ ×, thêm context focus cho màn Tập trung. Doc của `_SF_Toast` ghi cách chồng toast; `apps/docs/ARCHITECH-COMPONENT.md` cập nhật theo.
+
 ## 2026-12-15 · Khung app Tauri chạy được (#87)
 
 - `apps/` có app Tauri 2 chạy được: workspace Cargo (`crates/core`, `src-tauri`), Vite ba trang cho ba cửa sổ (chính, widget, Thêm việc nhanh; cửa sổ phụ tạo khi cần, đóng thì ẩn), identifier `io.github.tannguyenho.snowrise` (ADR app 0007), single instance.

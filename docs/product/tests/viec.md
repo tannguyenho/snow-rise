@@ -915,7 +915,7 @@ Bỏ ở #79: bản 1.0 không đổi được lịch làm việc, ngày làm vi
 
 | | |
 |---|---|
-| Truy về | FR-VIEC-49, FR-VIEC-50, FR-VIEC-51 |
+| Truy về | FR-VIEC-49, FR-VIEC-50, FR-VIEC-51, FR-VIEC-53 |
 | Dạng | Chính |
 | Ưu tiên | P1 |
 | Cách chạy | Giao diện |
@@ -927,8 +927,9 @@ Bỏ ở #79: bản 1.0 không đổi được lịch làm việc, ngày làm vi
 | 1 | Chọn B, bấm Delete | Không có hỏi xác nhận; có toast Hoàn tác. Timer dừng, B có bản ghi 09:00–09:30. B không còn trên Bảng |
 | 2 | Mở chi tiết A, chọn ⋯ › Chuyển vào thùng rác | A không còn trong danh sách hôm nay |
 | 3 | Mở Cài đặt › Thùng rác | A ở trên, B ở dưới. Mỗi dòng có tiêu đề, channel, ngày xoá 08/12, còn 30 ngày, nút Khôi phục. Không có thao tác xoá vĩnh viễn hay dọn sạch |
-| 4 | Khôi phục A | A về Đã xếp 07/12, là việc dở, hiện ké trong danh sách hôm nay |
-| 5 | Khôi phục B | B về Đã xếp 09/12 |
+| 4 | Khôi phục A | A về Đã xếp 07/12, là việc dở, hiện ké trong danh sách hôm nay; có toast Hoàn tác (#127) |
+| 5 | Bấm Hoàn tác trên toast | A về lại Thùng rác, ngày xoá 08/12 |
+| 6 | Khôi phục A, rồi khôi phục B | A về Đã xếp 07/12; B về Đã xếp 09/12 |
 
 #### TC-VIEC-52 · Xoá và khôi phục việc có timebox trên Google
 
@@ -1627,7 +1628,7 @@ Subtask có Kế hoạch, Thực tế và ▶ (ADR-0021, #17).
 | FR-VIEC-50 | TC-VIEC-51, TC-VIEC-54 |
 | FR-VIEC-51 | TC-VIEC-51, TC-VIEC-52 |
 | FR-VIEC-52 | TC-VIEC-53 |
-| FR-VIEC-53 | TC-VIEC-55 |
+| FR-VIEC-53 | TC-VIEC-51, TC-VIEC-55 |
 | FR-VIEC-54 | TC-VIEC-55, TC-VIEC-56, TC-HN-40 |
 | FR-VIEC-55 | TC-VIEC-57 |
 | FR-VIEC-56 | TC-VIEC-58 |

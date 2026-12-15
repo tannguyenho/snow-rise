@@ -294,7 +294,7 @@ Chi tiết việc › ⋯ › Nhân bản, hoặc Ctrl+D trên việc đang ch�
 
 ### 3.10 Hoàn tác
 
-- **Toast** 6 giây có nút Hoàn tác sau: dời, cho vào Drift, chuyển vào thùng rác, bỏ lần này, nhân bản, kéo sang ngày khác, thao tác series. Sửa thuộc tính nhỏ và tạo việc không có toast.
+- **Toast** 6 giây có nút Hoàn tác sau: dời, cho vào Drift, chuyển vào thùng rác, bỏ lần này, nhân bản, kéo sang ngày khác, thao tác series, khôi phục từ thùng rác (người dùng chốt ở #127). Sửa thuộc tính nhỏ và tạo việc không có toast.
 - **Xong và bỏ xong không có toast** ở mọi chỗ: người dùng xong rất nhiều việc mỗi ngày, và bấm lại ô xong là đảo được ngay. Ctrl+Z vẫn hoàn tác được (#14, thay quyết định có toast ở #12).
 - **Ctrl+Z** (con trỏ không ở ô nhập): hoàn tác thao tác gần nhất còn trong lịch sử, lùi tối đa 20 thao tác. Lịch sử gồm mọi thao tác có toast, xong và bỏ xong, mọi lần sửa thuộc tính, tạo việc (kể cả từ cửa sổ Thêm việc nhanh) và thao tác trên subtask. Không có làm lại.
 - **Trong ô nhập**, Ctrl+Z chỉ hoàn tác chữ đang gõ.
@@ -624,7 +624,7 @@ Truy về: NT-VIEC-13
 
 ### Hoàn tác
 
-**FR-VIEC-53** Toast có nút Hoàn tác hiện 6 giây sau các thao tác liệt kê ở mục 3.10. Xong, bỏ xong, sửa thuộc tính nhỏ và tạo việc không có toast (#14). Bấm Hoàn tác đưa dữ liệu về như trước thao tác, kể cả timebox và sự kiện Google liên quan.
+**FR-VIEC-53** Toast có nút Hoàn tác hiện 6 giây sau các thao tác liệt kê ở mục 3.10, kể cả khôi phục từ thùng rác (#127). Xong, bỏ xong, sửa thuộc tính nhỏ và tạo việc không có toast (#14). Bấm Hoàn tác đưa dữ liệu về như trước thao tác, kể cả timebox và sự kiện Google liên quan.
 Truy về: NT-VIEC-14
 
 **FR-VIEC-54** Ctrl+Z (con trỏ không ở ô nhập) hoàn tác thao tác gần nhất trong lịch sử, lùi tối đa 20 thao tác, gồm thao tác có toast, xong và bỏ xong, sửa thuộc tính, tạo việc (kể cả từ cửa sổ Thêm việc nhanh), thao tác subtask, và kéo đổi chỗ hay Alt+↑ ↓ trong một danh sách hoặc một ngăn (#116). Không có làm lại. Trong ô nhập, Ctrl+Z chỉ hoàn tác chữ. Hoàn tác tạo việc thì việc gắn `deleted_at`, không hiện ở thùng rác. Lịch sử chỉ gồm thao tác của người dùng; thay đổi của agent hoàn tác ở khối Đã thay đổi (FR-AG-34, #18).

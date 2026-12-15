@@ -1,6 +1,6 @@
 # Nhóm Drift
 
-Cập nhật: 14/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#35), sửa theo #15, #46, sửa theo #16 (#51), sửa theo #18 (#62), sửa FR-DRIFT-09 theo #74 (#79); sửa theo #24 (#95); sửa câu chữ theo #25 (#99); tên hiển thị theo #100 (#103)
+Cập nhật: 15/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#35), sửa theo #15, #46, sửa theo #16 (#51), sửa theo #18 (#62), sửa FR-DRIFT-09 theo #74 (#79); sửa theo #24 (#95); sửa câu chữ theo #25 (#99); tên hiển thị theo #100 (#103); sửa theo kết quả prototype #115, #116 và #123
 
 Flow, checklist nghiệm thu và FR của nhóm Drift. Nguồn là kết quả grilling ở #13 và vòng đời việc ở #7; chỗ hiện việc tới hạn sửa theo #15 ([ADR-0015](../../adr/0015-viec-do-va-viec-toi-han-hien-ke-trong-danh-sach-hom-nay.md)). Giờ trôi, ngày đã qua và bộ lọc sửa theo #16 ([`bang-va-lich.md`](bang-va-lich.md), [ADR-0017](../../adr/0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md), [ADR-0019](../../adr/0019-ngay-da-qua-nhan-tha-de-log-viec-thanh-hoan-thanh.md)). Mô hình dữ liệu và ràng buộc chung nằm ở [`SRS.md`](../SRS.md); mâu thuẫn thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md): Drift, Ngăn, Nháp, Keep / Let go, Trôi vào Drift, Số ngày bị hoãn. Test case: [`tests/drift.md`](../tests/drift.md).
 
@@ -110,7 +110,7 @@ Việc vào **Nháp**, trừ khi người dùng tự chọn ngăn.
 | Chip Ngày (popup Thêm việc, Chi tiết việc) hoặc icon lịch trên dòng việc (#15) chọn một ngăn | Ngăn đó | Cuối ngăn |
 | Nút + của một ngăn | Ngăn đó | Cuối ngăn |
 | Kéo thả vào một ngăn đang mở | Ngăn đó | Đúng chỗ thả |
-| Kéo thả lên tiêu đề của một ngăn đang thu gọn | Ngăn đó | Cuối ngăn |
+| Kéo thả lên tiêu đề của một ngăn, đang mở hay đang thu gọn (#116) | Ngăn đó | Cuối ngăn |
 | Agent tạo việc hay chuyển việc vào Drift | Ngăn agent chọn; không chọn thì Nháp (mục 3.11) | Cuối ngăn |
 | Trôi vào Drift | Nháp | Cuối Nháp (mục 3.10) |
 | Khôi phục từ thùng rác | Ngăn trước khi xoá | Cuối ngăn |
@@ -122,7 +122,7 @@ Việc vào **Nháp**, trừ khi người dùng tự chọn ngăn.
 
 ### 3.6 Đổi ngăn và đổi thứ tự
 
-- **Kéo** một việc lên xuống trong ngăn để đổi thứ tự, hoặc sang ngăn khác (đúng chỗ thả, hoặc cuối ngăn nếu thả lên tiêu đề thu gọn).
+- **Kéo** một việc lên xuống trong ngăn để đổi thứ tự, hoặc sang ngăn khác (đúng chỗ thả, hoặc cuối ngăn nếu thả lên tiêu đề ngăn, đang mở hay thu gọn, #116).
 - **Chip Ngày** trong Chi tiết việc hiện "Lưu trữ · <ngăn>"; menu của chip liệt kê sáu ngăn, chọn ngăn khác thì việc vào cuối ngăn đó.
 - Đổi ngăn không có toast; Ctrl+Z hoàn tác được. Nhật ký ghi "Chuyển sang ngăn <ngăn>". Đổi thứ tự không ghi nhật ký (viec.md mục 3.11).
 - Bản 1.0 không có phím riêng để đổi ngăn (để sau 1.0).
@@ -188,7 +188,7 @@ Rời Drift thì việc mất ngăn, thời điểm vào ngăn và thời điể
 
 1. Việc là việc dở (Đã xếp, chưa xong, ngày dự định trước hôm nay).
 2. Đã hết ngày thứ 4 của số ngày bị hoãn.
-3. Việc không có hạn chót đã qua.
+3. Việc không có hạn chót hôm nay hoặc đã qua: việc tới hạn hôm nay không trôi, kể cả khi hạn chưa tới giờ (#115).
 4. Việc không phải instance.
 
 Không có ngoại lệ nào khác: việc vừa có bản ghi thời gian, vừa xong subtask hay đang chạy timer vẫn trôi.
@@ -304,7 +304,7 @@ Truy về: NT-DRIFT-01
 
 ### Đổi ngăn và thứ tự
 
-**FR-DRIFT-14** Kéo một việc trong màn hoặc tab Lưu trữ để đổi thứ tự trong ngăn, hoặc sang ngăn khác (đúng chỗ thả; cuối ngăn nếu thả lên tiêu đề ngăn đang thu gọn). Menu chip Ngày của một việc ở Drift liệt kê sáu ngăn; chọn ngăn khác thì việc vào cuối ngăn đó.
+**FR-DRIFT-14** Kéo một việc trong màn hoặc tab Lưu trữ để đổi thứ tự trong ngăn, hoặc sang ngăn khác (đúng chỗ thả; cuối ngăn nếu thả lên tiêu đề ngăn, đang mở hay thu gọn, #116). Menu chip Ngày của một việc ở Drift liệt kê sáu ngăn; chọn ngăn khác thì việc vào cuối ngăn đó.
 Truy về: NT-DRIFT-03
 
 **FR-DRIFT-15** Đổi ngăn không có toast, Ctrl+Z hoàn tác được, nhật ký ghi "Chuyển sang ngăn <ngăn>". Đổi thứ tự không ghi nhật ký.
@@ -348,7 +348,7 @@ Truy về: NT-DRIFT-06
 
 ### Trôi vào Drift
 
-**FR-DRIFT-26** Một việc đủ điều kiện trôi khi: là việc dở; đã hết ngày thứ 4 của số ngày bị hoãn (đếm theo lịch làm việc hiện tại, kể cả ngày dự định nếu nó nằm trong lịch, đếm lại khi đổi ngày dự định); không có hạn chót đã qua; không phải instance. Không có ngoại lệ cho việc có hoạt động gần đây. Đổi lịch làm việc (sau 1.0, #74) không đưa việc đã trôi ra khỏi Drift.
+**FR-DRIFT-26** Một việc đủ điều kiện trôi khi: là việc dở; đã hết ngày thứ 4 của số ngày bị hoãn (đếm theo lịch làm việc hiện tại, kể cả ngày dự định nếu nó nằm trong lịch, đếm lại khi đổi ngày dự định); không có hạn chót hôm nay hoặc đã qua (việc tới hạn hôm nay không trôi, #115); không phải instance. Không có ngoại lệ cho việc có hoạt động gần đây. Đổi lịch làm việc (sau 1.0, #74) không đưa việc đã trôi ra khỏi Drift.
 Truy về: NT-DRIFT-07
 
 **FR-DRIFT-27** Bước trôi chạy khi mở app và lúc sang ngày mới (00:00) khi app đang chạy, kể cả ở khay. Nó chuyển vào cuối Nháp mọi việc đủ điều kiện có thời điểm trôi (FR-DRIFT-28) không muộn hơn hiện tại, nên việc chỉ trôi lúc 00:00; xếp theo ngày dự định cũ rồi thứ tự cũ. Chạy lại cho cùng kết quả (CLD-09) (ADR-0017; thay "mốc đầu ngày").

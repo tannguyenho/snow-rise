@@ -1,6 +1,6 @@
 # Nhóm Bảng và Lịch
 
-Cập nhật: 14/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#51), sửa theo #17 (#58), sửa theo #19 (#65), sửa theo #22 (#76), sửa FR-BL-02, 28 theo #74 (#79); sửa câu chữ theo #25 (#99); tên hiển thị theo #100 (#103)
+Cập nhật: 15/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#51), sửa theo #17 (#58), sửa theo #19 (#65), sửa theo #22 (#76), sửa FR-BL-02, 28 theo #74 (#79); sửa câu chữ theo #25 (#99); tên hiển thị theo #100 (#103); sửa FR-BL-03, 16 theo #110 (#148); sửa theo kết quả prototype #115, #116 và #123
 
 Flow, checklist nghiệm thu và FR của màn Bảng, màn Lịch, và các quy tắc chung về ngày đã qua, timebox, giờ làm. Nguồn là kết quả grilling ở #16 cùng bốn ADR:
 
@@ -99,7 +99,7 @@ Theo [ADR-0017](../../adr/0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md).
 
 Theo [ADR-0020](../../adr/0020-bang-cuon-ngang-lien-tuc-hom-nay-o-cot-dau.md).
 
-- Bảng là một dải cột ngày **cuộn ngang liên tục**, tải dần cả về trước lẫn về sau. Số cột thấy cùng lúc tuỳ bề rộng cửa sổ (design chốt).
+- Bảng là một dải cột ngày **cuộn ngang liên tục**, tải dần cả về trước lẫn về sau. Cột ngày rộng tối thiểu **280**; số cột thấy cùng lúc là số cột vừa vùng chính, các cột giãn đều cho kín, không có nửa cột thò ra ([ADR-0039](../../adr/0039-cua-so-hep-app-tu-thu-thanh-tam-theo-nguong-chung.md), #110). Ví dụ: 960 khi hai thanh đã tự thu: 3 cột; 1440 đủ hai thanh: 3; 1920: 5. Thanh tự thu ở cửa sổ hẹp: [`windows.md`](windows.md) FR-WIN-42.
 - **Mở màn** thì hôm nay là cột đầu tiên. Rời màn rồi quay lại (từ thanh điều hướng) thì hôm nay lại là cột đầu. Thoát màn Tập trung là quay lại màn trước: Bảng hiện lại như lúc rời, như FR-HN-04.
 - Ngày ngoài lịch làm việc là cột như mọi ngày.
 - **Header** `‹ Hôm nay ›`:
@@ -211,6 +211,7 @@ Nhiều channel:     [#Cá nhân +2 ×]
 ### 3.8 Lịch: kiểu xem và header
 
 - **Kiểu xem:** Ngày, 5 ngày, Tuần, Tháng. Chọn bằng nút chọn kiểu xem ở header. Kiểu xem là cài đặt của máy (SRS mục 2.4): mở lại app vẫn giữ. Mặc định là Tuần.
+- **Cửa sổ hẹp** (ADR-0039, #110): kiểu xem không tự đổi theo bề rộng cửa sổ. Ở 960, Tuần vẫn 7 cột (khoảng 114 mỗi ngày); tiêu đề timebox dài cắt bằng "…", rê chuột lên block thì thấy đủ tiêu đề.
 - **Ngày neo:** Lịch luôn neo một ngày. Mở màn (từ thanh điều hướng) thì ngày neo là hôm nay. Đổi kiểu xem thì giữ ngày neo: kiểu xem mới hiện ngày, tuần hay tháng chứa ngày neo.
 - **Header theo kiểu xem:**
 
@@ -409,7 +410,7 @@ Truy về: NT-BL-01
 
 ### Bảng
 
-**FR-BL-03** Màn Bảng là một dải cột ngày cuộn ngang liên tục, tải dần cả về trước lẫn về sau. Mở màn từ thanh điều hướng thì hôm nay là cột đầu. Thoát màn Tập trung thì Bảng hiện lại như lúc rời. Cuộn bằng chuột hay touchpad thì dừng khớp mép trái của một cột. Ngày ngoài lịch làm việc là cột như mọi ngày (ADR-0020).
+**FR-BL-03** Màn Bảng là một dải cột ngày cuộn ngang liên tục, tải dần cả về trước lẫn về sau. Mở màn từ thanh điều hướng thì hôm nay là cột đầu. Thoát màn Tập trung thì Bảng hiện lại như lúc rời. Cuộn bằng chuột hay touchpad thì dừng khớp mép trái của một cột. Ngày ngoài lịch làm việc là cột như mọi ngày (ADR-0020). Cột rộng tối thiểu 280; số cột thấy cùng lúc là số cột rộng 280 vừa vùng chính, các cột giãn đều cho kín vùng chính, không có nửa cột thò ra; ví dụ 960 khi hai thanh đã tự thu (FR-WIN-42): 3 cột, 1440 đủ hai thanh: 3, 1920 đủ hai thanh: 5 (ADR-0039, #110).
 Truy về: NT-BL-02
 
 **FR-BL-04** Header của Bảng có ‹ › cuộn một ngày và nhãn là ngày của cột đầu: "Hôm qua", "Hôm nay", "Ngày mai", hoặc `dd/MM`. Bấm nhãn thì mở lịch chọn ngày; ngày đó thành cột đầu. Cột đầu không phải hôm nay thì có "Quay lại hôm nay". Header có bộ lọc channel (FR-BL-14) áp cho mọi cột (ADR-0020).
@@ -438,7 +439,7 @@ Truy về: NT-BL-04
 **FR-BL-11** Ở mọi chỗ hiện một ngày (cột Bảng, danh sách Hôm nay, tab Hôm nay, tab Lịch, màn Lịch kể cả ô Tháng), ngày đã qua mờ một bậc: chữ, card, thứ và ngày, thanh tiến độ, block timebox. Layout giữ nguyên: `+ Thêm việc` hiện nhưng bị disable, tổng vẫn hiện. Phím N không có tác dụng; kéo một khoảng giờ hay bấm vào giờ trống không mở popup; ô Tháng không có nút `+`. Việc trong ngày đó vẫn xong (theo FR-VIEC-18), bỏ xong (bằng ô xong), sửa, kéo đổi chỗ và kéo sang ngày khác được; timebox vẫn kéo, co, kéo sang ngày khác và gỡ được (ADR-0019; thay quy tắc ẩn `+ Thêm việc` của #15).
 Truy về: NT-BL-05
 
-**FR-BL-12** Ngày đã qua nhận việc thả vào, và việc thả vào thành Hoàn thành ở ngày đó. Thả một việc vào một giờ: timebox đã đặt nằm đúng chỗ thả, dài bằng Kế hoạch (kéo một timebox sang thì giữ độ dài); thời điểm hoàn thành là cuối timebox, nhưng không muộn hơn 23:59 của ngày đó. Thả vào danh sách: thời điểm hoàn thành là 23:59 của ngày đó. Việc đã xong ở chính ngày đó thì giữ thời điểm hoàn thành (FR-BL-24). Việc nằm trong nhóm đã xong theo thời điểm hoàn thành, cùng thời điểm thì việc thả sau ở trên. Kéo một việc đang chạy timer vào ngày đã qua thì timer dừng và timebox đang diễn ra kết thúc như khi xong việc (FR-BL-32). Không tạo bản ghi thời gian. Việc ở Drift rời Drift; lần lặp cũng nhận. Có toast Hoàn tác; một lần Hoàn tác đưa việc về đúng như trước khi thả. Sửa bên Google không theo FR này (FR-GC-19) (ADR-0019; thay "ngày đã qua không nhận việc thả vào" của #13, #15).
+**FR-BL-12** Ngày đã qua nhận việc thả vào, và việc thả vào thành Hoàn thành ở ngày đó, kể cả việc dở được kéo về đúng cột ngày dự định cũ của nó (#116). Thả một việc vào một giờ: timebox đã đặt nằm đúng chỗ thả, dài bằng Kế hoạch (kéo một timebox sang thì giữ độ dài); thời điểm hoàn thành là cuối timebox, nhưng không muộn hơn 23:59 của ngày đó. Thả vào danh sách: thời điểm hoàn thành là 23:59 của ngày đó. Việc đã xong ở chính ngày đó thì giữ thời điểm hoàn thành (FR-BL-24). Việc nằm trong nhóm đã xong theo thời điểm hoàn thành, cùng thời điểm thì việc thả sau ở trên. Kéo một việc đang chạy timer vào ngày đã qua thì timer dừng và timebox đang diễn ra kết thúc như khi xong việc (FR-BL-32). Không tạo bản ghi thời gian. Việc ở Drift rời Drift; lần lặp cũng nhận. Có toast Hoàn tác; một lần Hoàn tác đưa việc về đúng như trước khi thả. Sửa bên Google không theo FR này (FR-GC-19) (ADR-0019; thay "ngày đã qua không nhận việc thả vào" của #13, #15).
 Truy về: NT-BL-05
 
 **FR-BL-13** Kéo một việc đã xong sang một ngày đã qua khác thì việc vẫn Hoàn thành, ở ngày mới, thời điểm hoàn thành tính lại theo FR-BL-12. Kéo sang hôm nay hay một ngày tương lai thì việc thành Đã xếp, chưa xong, ở ngày đó, nằm đúng chỗ thả trong nhóm chưa xong. Có toast Hoàn tác. Chỉ kéo mới đổi được ngày của việc đã xong: chip Ngày vẫn khoá, T và D vẫn không có tác dụng (ADR-0019; thay "việc Hoàn thành không kéo sang ngày khác được" của #15).
@@ -454,7 +455,7 @@ Truy về: NT-BL-06
 
 ### Lịch: kiểu xem và trục giờ
 
-**FR-BL-16** Màn Lịch có bốn kiểu xem: Ngày, 5 ngày (Thứ Hai–Thứ Sáu của tuần ISO, không theo lịch làm việc), Tuần (Thứ Hai–Chủ Nhật), Tháng. Kiểu xem là cài đặt của máy, mặc định Tuần, giữ khi thoát app. Đổi kiểu xem thì giữ ngày neo. Mở màn từ thanh điều hướng thì ngày neo là hôm nay; thoát Tập trung thì Lịch hiện lại như lúc rời. Không có phím đổi kiểu xem (#16).
+**FR-BL-16** Màn Lịch có bốn kiểu xem: Ngày, 5 ngày (Thứ Hai–Thứ Sáu của tuần ISO, không theo lịch làm việc), Tuần (Thứ Hai–Chủ Nhật), Tháng. Kiểu xem là cài đặt của máy, mặc định Tuần, giữ khi thoát app. Đổi kiểu xem thì giữ ngày neo. Mở màn từ thanh điều hướng thì ngày neo là hôm nay; thoát Tập trung thì Lịch hiện lại như lúc rời. Không có phím đổi kiểu xem (#16). Kiểu xem không tự đổi theo bề rộng cửa sổ: ở 960, Tuần vẫn 7 cột; tiêu đề timebox không đủ chỗ thì cắt bằng "…", rê chuột lên block thì thấy đủ tiêu đề (ADR-0039, #110).
 Truy về: NT-BL-07
 
 **FR-BL-17** Header của Lịch có ‹ ›, nhãn, "Quay lại …" theo bảng mục 3.8 (khoảng qua hai tháng ghi `28/12–03/01`), bộ lọc channel, nút chọn kiểu xem và menu `Hiện lịch` (FR-HN-25). ‹ › dời ngày neo một ngày, một tuần hay một tháng (kẹp vào ngày cuối tháng); "Quay lại …" đặt ngày neo về hôm nay; bấm nhãn thì mở lịch chọn ngày neo. Phím N mở popup Thêm việc với hôm nay nếu hôm nay nằm trong khoảng đang xem, không thì với ngày đầu tiên của khoảng đang xem; ở Tháng, khoảng đang xem là các ngày của tháng đó, không tính ô của tháng bên cạnh; ngày đó đã qua thì N không có tác dụng. Sang ngày mới khi màn đang mở: ngày neo đang là hôm nay thì đi theo hôm nay mới (#16).

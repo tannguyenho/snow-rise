@@ -1,6 +1,6 @@
 # Test case nhóm Drift
 
-Cập nhật: 10/12/2026 · Trạng thái: bản nháp, chờ duyệt (#35), sửa theo #15, #46, sửa theo #16 (#51), sửa theo #17 (#58), sửa theo #18 (#62); sửa theo #24 (#95)
+Cập nhật: 15/12/2026 · Trạng thái: bản nháp, chờ duyệt (#35), sửa theo #15, #46, sửa theo #16 (#51), sửa theo #17 (#58), sửa theo #18 (#62); sửa theo #24 (#95); sửa theo kết quả prototype #115, #116 và #123
 
 Test case cho [`features/drift.md`](../features/drift.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Test case không ghi đồng hồ thì dùng "Đồng hồ: T3 08/12/2026 09:00". Lịch làm việc mặc định T2–T6. Ngày làm việc là ngày lịch, sang ngày mới lúc 00:00 ([ADR-0017](../../adr/0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md)).
 
@@ -495,7 +495,7 @@ Việc vào Nháp, trừ khi người dùng tự chọn ngăn.
 | 6 | Esc. Ctrl+Z | Z2 về Năm tới, đúng vị trí cũ, lại hiện ké ở đầu nhóm chưa xong |
 | 7 | Hover dòng Z1 | Không có ▶, không có ô Thực tế |
 | 8 | Bấm Kế hoạch trên dòng Z1, chọn 1g | Z1 có Kế hoạch 1g, xếp vào hôm nay: ngày dự định 09/12, không còn ở Tháng tới. Không có toast |
-| 9 | Chọn Z2, bấm T | Z2 xếp 09/12, không còn ở Năm tới; có toast Hoàn tác; Z2 giữ nguyên vị trí trong danh sách |
+| 9 | Chọn Z2, bấm T | Z2 xếp 09/12, không còn ở Năm tới; có toast Hoàn tác; Z2 rời khối hiện ké, nằm ngay dưới khối (đầu các việc của hôm nay) |
 
 ## 8. Trôi vào Drift
 
@@ -753,6 +753,44 @@ Ghi chú: tuần hiện tại là 2026-W50 (07/12–13/12); Keep ở W45 thì h�
 | 5 | Esc. Mở tab Lịch, kéo R2 thả vào 10:00 | Tab Lịch hiện 07/12. R2 rời Nháp, Hoàn thành ở 07/12, có timebox đã đặt 10:00–11:30; thời điểm hoàn thành T2 07/12 11:30. Kế hoạch vẫn 1g30. Có toast Hoàn tác |
 | 6 | Mở tab Hôm nay | Nhóm đã xong của 07/12, mới ở trên: R (23:59), W (17:00), R2 (11:30). Nhóm chưa xong trống. Nháp chỉ còn "Gọi thợ" |
 
+## 11. Kết quả prototype dời và kéo việc
+
+Việc tới hạn hôm nay không trôi (#115); thả lên tiêu đề ngăn (#116).
+
+#### TC-DRIFT-44 · Việc tới hạn hôm nay không trôi
+
+| | |
+|---|---|
+| Truy về | FR-DRIFT-26 |
+| Dạng | Biên |
+| Ưu tiên | P2 |
+| Cách chạy | Unit |
+| Tiền điều kiện | Đồng hồ: T2 07/12/2026 09:00 |
+| Dữ liệu | D1 xếp T2 07/12, hạn chót T6 11/12 17:00. D2 xếp T2 07/12, hạn chót T6 11/12 (chỉ có ngày). E xếp T2 07/12, không có hạn chót |
+| Ghi chú | Kết quả prototype #115 |
+
+| # | Bước | Kết quả mong đợi |
+|---|---|---|
+| 1 | Đồng hồ tới T6 11/12/2026 00:00 | E trôi vào Nháp. D1, D2 không trôi (hạn chót là hôm nay): vẫn là việc dở, hiện ké có `Hạn 17:00` và `Hạn hôm nay`, có ▶ |
+| 2 | Đồng hồ tới T7 12/12/2026 00:00 | D1, D2 quá hạn, vẫn không trôi, có tag "Quá hạn" |
+
+#### TC-DRIFT-45 · Thả lên tiêu đề ngăn đang mở thì vào cuối ngăn
+
+| | |
+|---|---|
+| Truy về | FR-DRIFT-14 |
+| Dạng | Biên |
+| Ưu tiên | P3 |
+| Cách chạy | Giao diện |
+| Tiền điều kiện | MAU-TRONG. Mọi ngăn đang mở |
+| Dữ liệu | Ngăn Tháng tới có T1, T2. Ngăn Nháp có N1 |
+| Ghi chú | Kết quả prototype #116 |
+
+| # | Bước | Kết quả mong đợi |
+|---|---|---|
+| 1 | Ở màn Lưu trữ, kéo N1 thả lên tiêu đề ngăn Tháng tới | N1 vào cuối Tháng tới: T1, T2, N1 |
+| 2 | Thu gọn Tháng tới, kéo T1 thả lên tiêu đề ngăn Nháp | T1 vào cuối Nháp, như khi thả lên tiêu đề một ngăn đang thu gọn |
+
 ## Truy vết
 
 | FR / yêu cầu | Test case |
@@ -770,7 +808,7 @@ Ghi chú: tuần hiện tại là 2026-W50 (07/12–13/12); Keep ở W45 thì h�
 | FR-DRIFT-11 | TC-DRIFT-15, TC-DRIFT-16, TC-DRIFT-43 |
 | FR-DRIFT-12 | TC-DRIFT-03, TC-DRIFT-09, TC-DRIFT-11, TC-DRIFT-19 |
 | FR-DRIFT-13 | TC-DRIFT-02, TC-DRIFT-12 |
-| FR-DRIFT-14 | TC-DRIFT-02, TC-DRIFT-13, TC-DRIFT-14 |
+| FR-DRIFT-14 | TC-DRIFT-02, TC-DRIFT-13, TC-DRIFT-14, TC-DRIFT-45 |
 | FR-DRIFT-15 | TC-DRIFT-13, TC-DRIFT-14 |
 | FR-DRIFT-16 | TC-DRIFT-07 |
 | FR-DRIFT-17 | TC-DRIFT-15, TC-DRIFT-18, TC-DRIFT-19, TC-DRIFT-27, TC-DRIFT-43 |
@@ -782,7 +820,7 @@ Ghi chú: tuần hiện tại là 2026-W50 (07/12–13/12); Keep ở W45 thì h�
 | FR-DRIFT-23 | TC-DRIFT-18, TC-DRIFT-25 |
 | FR-DRIFT-24 | TC-DRIFT-26 |
 | FR-DRIFT-25 | TC-DRIFT-27 |
-| FR-DRIFT-26 | TC-DRIFT-28, TC-DRIFT-29, TC-DRIFT-31, TC-DRIFT-32, TC-DRIFT-34 |
+| FR-DRIFT-26 | TC-DRIFT-28, TC-DRIFT-29, TC-DRIFT-31, TC-DRIFT-32, TC-DRIFT-34, TC-DRIFT-44 |
 | FR-DRIFT-27 | TC-DRIFT-28, TC-DRIFT-33, TC-DRIFT-34, TC-DRIFT-42 |
 | FR-DRIFT-28 | TC-DRIFT-28, TC-DRIFT-33, TC-DRIFT-34, TC-DRIFT-35, TC-DRIFT-42 |
 | FR-DRIFT-30 | TC-DRIFT-37, TC-DRIFT-38 |

@@ -2,6 +2,10 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-15 · Chốt chuyển động chung và các rule design đã duyệt (#111)
+
+- `DESIGN-GUIDELINE.md` mục Chuyển động: thang 120 / 200 ms (240 ms cho việc đi xa sang nhóm đã xong), ba đường easing, bảng từng chuyển động kèm hành vi khi Windows tắt hiệu ứng; chờ 500 ms trước khi việc xuống nhóm đã xong, chỗ thả là vạch, ⏸ đứng yên. Thêm ngoại lệ chip channel (tên object-primary, #47), icon Mới tạo của mục tiêu là vòng nét đứt (#47), Heading 2 cho số giờ ở onboarding (#122). `TEMPLATE-RULE.md`: `_TP_` được lấy `_SF_` làm nội dung mặc định của slot (#113). Trên Subframe: `_EL_GoalStatus` đổi vòng Mới tạo sang nét đứt, doc DESIGN-GUIDELINE và TEMPLATE-RULE đồng bộ theo repo.
+
 ## 2026-12-15 · Bộ dữ liệu mẫu dùng chung cho design (#109)
 
 - `design/DU-LIEU-MAU.md`: một tuần dùng thật trong tuần tham chiếu 07–13/12/2026, hôm nay T4 09/12 10:40, cụ thể hoá MAU-TUAN. Bốn channel (Công việc, Cá nhân, Dự án Hoa Sen, Sức khoẻ), năm mục tiêu đủ ba trạng thái, ba series, việc ở bốn trạng thái kèm việc dở, quá hạn, hiện ké, lần bỏ lỡ; bước, bản ghi thời gian, khung giờ, sự kiện Google, sáu ngăn Lưu trữ, thùng rác, bốn cuộc trò chuyện với agent, lịch chạy, ghi nhớ.

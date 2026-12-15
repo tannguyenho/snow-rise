@@ -77,6 +77,7 @@ Mỗi channel một màu riêng, chọn từ bảng 12 màu cố định; xám l
 Mỗi màu: dấu `#`, chấm, vạch, viền trái ở bậc 11 (object-channel-{màu}, bg-channel-{màu}, border-channel-{màu}); nền nhạt bậc 3 (_subtle); hover / nhấn bậc 4 / 5 (_subtle_hover, _subtle_press).
 
 - **`#Channel` (dòng việc, card, ô soạn, chi tiết việc):** dấu `#` màu object-channel-{màu}, tên channel object-secondary. Không tô nền, không chấm.
+- **Ngoại lệ, chip channel** (chip trong popup Thêm việc, Chi tiết việc): tên channel object-primary như chữ của mọi chip khác; dấu `#` vẫn object-channel-{màu} (#47).
 - **Dropdown channel, bộ lọc channel:** chấm màu bg-channel-{màu} trước tên. Cuối dropdown là "Quản lý channel", mở Cài đặt › Channel.
 - **Cài đặt › Channel:** ô chọn màu là 12 chấm theo thứ tự bảng; màu đang chọn có ✓ và viền border-selected. Mỗi chấm có nhãn tên màu cho trình đọc màn hình và tooltip.
 - **Dòng việc:** không còn vạch màu.
@@ -159,9 +160,9 @@ Dòng việc dùng chung cho Hôm nay, Bảng, Lưu trữ, Tìm kiếm (spec: `d
 
 ### Icon trạng thái mục tiêu
 
-Mới tạo: vòng object-secondary. Đang thực hiện: vòng object-in-progress (tím). Hoàn thành: check object-success.
+Mới tạo: vòng **nét đứt** object-secondary. Đang thực hiện: vòng nét liền object-in-progress (tím). Hoàn thành: check object-success.
 
-Mới tạo và Đang thực hiện cùng hình, chỉ khác màu (muc-tieu.md), và Gray 11 với Violet 11 gần như cùng độ sáng: người khó phân biệt màu không thấy khác. Điều này trái nguyên tắc "màu không bao giờ là dấu hiệu duy nhất" [cần chốt: thêm khác biệt về hình, ví dụ Mới tạo là vòng nét đứt].
+Mới tạo và Đang thực hiện khác nhau cả ở hình (nét đứt / nét liền), không chỉ ở màu: Gray 11 với Violet 11 gần như cùng độ sáng, người khó phân biệt màu vẫn thấy khác (nguyên tắc "màu không bao giờ là dấu hiệu duy nhất", #47).
 
 ## Chữ
 
@@ -180,7 +181,7 @@ Hai họ font, tối đa hai, một thang cỡ. Giá trị mọi token chữ: `.
 | Heading 6 - B | 20 / 28 | Tiêu đề panel, dialog |
 | Heading 5 - B | 24 / 32 | Tiêu đề bước wizard, Cài đặt; header cột ngày (DayColumnHeader) |
 | Heading 4 - B | 32 / 40 | Onboarding, màn chào |
-| Heading 2 | 48 / 56 | Đồng hồ Focus mode (tnum) |
+| Heading 2 | 48 / 56 | Đồng hồ Focus mode (tnum); số giờ lớn "08:00 – 18:00" ở màn Chọn giờ làm việc của onboarding (tnum, #122) |
 | Heading 3, Heading 1 | 40 / 48, 56 / 64 | Không dùng trong 1.0 |
 
 - **Số thời gian dùng tnum:** timer, "1:30 / 2:00", tổng ngày, giờ projection.
@@ -244,16 +245,34 @@ Bản 1.0 chỉ có app Windows: thiết kế ở Desktop 2k (≥ 1441) và Desk
 
 ## Chuyển động
 
-120 ms (nhanh) / 200 ms (cơ bản), ease-out. Chỉ dùng khi nó giải thích việc vừa xảy ra:
+Chốt ở #111, bản thử ở nhánh `prototype/chuyen-dong`. Chỉ dùng chuyển động khi nó giải thích việc vừa xảy ra.
 
-- Task xong ở ngày khác bay về cột hôm nay.
-- Card nhấc khi kéo, thả đúng vạch.
-- Panel / lớp trượt đi vào.
-- Dòng xoá thu lại; Hoàn tác hiện lại tại chỗ.
-- Thanh tiến độ ngày: phần xanh lá đầy lên khi xong một việc, rút lại khi bỏ xong (200 ms). Mở màn hay đổi ngày thì thanh hiện ngay ở mức hiện tại, không chạy từ 0. Windows tắt hoạt ảnh thì thanh đổi ngay, không fade (A11Y-03).
-- Chúc mừng: ✓ nở nhẹ tại chỗ; xong task cuối của hôm nay thì lớn hơn một lần, không phủ kín màn.
+**Thang chung**
 
-Khi Windows tắt hoạt ảnh: chỉ fade ≤ 120 ms.
+- **120 ms** cho thay đổi nhỏ (ô xong, chip, chữ) và **mọi lần ra** (đóng, ẩn).
+- **200 ms** cho thay đổi vừa (thanh, popup, toast, kéo thả).
+- **240 ms** chỉ cho việc đi xa sang nhóm đã xong.
+- Easing: vào và phản hồi `cubic-bezier(.22,1,.36,1)` (ease-out); đi giữa hai chỗ trên màn `cubic-bezier(.65,0,.35,1)` (ease-in-out); ra `cubic-bezier(.4,0,1,1)`.
+- Thao tác bằng phím (Alt+↑ / ↓, Esc, Alt+←) luôn đổi ngay, không chạy chuyển động.
+
+**Từng chuyển động**
+
+| Chuyển động | Thời lượng, easing | Khi Windows tắt hiệu ứng |
+|---|---|---|
+| Thanh tiến độ ngày đầy lên khi xong một việc, rút lại khi bỏ xong | 200 ms, ease-out. Mở màn hay đổi ngày thì thanh hiện ngay ở mức hiện tại, không chạy từ 0 | Đổi ngay, không fade |
+| Ô xong của dòng việc | 120 ms, ease-out: vòng đổ xanh lá, ✓ vẽ ra, nảy 0,85 → 1 | Đổi ngay |
+| Việc xuống nhóm đã xong | Chờ **500 ms** (để thấy ✓ và kịp bấm lại khi nhầm), rồi trượt 240 ms ease-in-out; các dòng còn lại khép 200 ms ease-out | Vẫn chờ 500 ms, rồi đổi chỗ ngay, fade 120 ms |
+| Mở, đóng popup | Mở 200 ms ease-out: lớp phủ fade, popup 0,98 → 1. Đóng 120 ms | Chỉ fade 120 ms |
+| Popup việc thay chỗ popup mục tiêu (ADR-0005) | Khung đứng yên; nội dung cũ mờ 120 ms, nội dung mới hiện 200 ms (trượt 4 px); chiều cao co giãn 200 ms | Chỉ fade 120 ms |
+| Toast | Vào 200 ms (trượt lên 8 px), ra 120 ms; hiện 6 giây; toast mới nằm trên, toast cũ đứng yên | Chỉ fade 120 ms |
+| Dòng xoá thu lại; Hoàn tác mở lại tại chỗ | 200 ms, ease-out | Đổi ngay |
+| Kéo thả | Nhấc 120 ms (nền sáng lên, shadow-hover-state); bóng việc bám chuột không trễ; **chỗ thả là một vạch** nhảy theo chuột, các dòng không dịch ra nhường chỗ; thả về chỗ 200 ms; Esc thì về chỗ cũ 200 ms. Vạch dùng chung cho kéo sang ngày khác, Lịch, Lưu trữ | Không nhấc, không trượt; vạch vẫn hiện; thả là đổi chỗ ngay |
+| Thanh trái, thanh bên thu và mở | Bề rộng 200 ms ease-in-out; chữ mờ 120 ms trước khi thu, hiện sau khi mở | Đổi ngay |
+| Thanh mở dạng phủ ở cửa sổ hẹp (ADR-0039) | Trượt từ mép của thanh 200 ms ease-out, ra 120 ms | Chỉ fade 120 ms |
+| ⏸ đang bấm giờ | Chip hiện 120 ms (0,96 → 1); **đứng yên**, không nhịp lặp; số giây đổi không chạy | Hiện ngay |
+| Chúc mừng | ✓ nở nhẹ tại chỗ; xong việc cuối của hôm nay thì lớn hơn một lần, không phủ kín màn | Không nở, chỉ hiện ✓ |
+
+Windows tắt hiệu ứng (A11Y-03): không trượt, không phóng; chỉ fade tối đa 120 ms hoặc đổi ngay như bảng trên.
 
 ## Khả năng truy cập (WCAG 2.2 AA)
 

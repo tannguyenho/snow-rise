@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROTOTYPE · Chuyển động chung · Snow Rise (#111)</title>
+<!--
+  PROTOTYPE, dùng xong bỏ. Nhánh prototype/chuyen-dong, không merge.
+  Câu hỏi (#111): các chuyển động dùng ở nhiều màn trông thế nào, thời lượng, easing,
+  và hành vi khi Windows tắt hiệu ứng. Mở bằng cách bấm đúp file này.
+  Token: design/DESIGN-TOKEN.md (giao diện sáng). Hình: design/VISUAL-DIRECTION.md (Snow Luxe tiết chế).
+  Xuất phát từ Subframe Motion Library: queue-reorder, undo-removal, status-board;
+  hướng dẫn principles, timing, enter-exit, feedback, accessibility.
+-->
+<style>
+:root{
+  --g1:#fcfcfc;--g2:#f9f9f9;--g3:#f0f0f0;--g4:#e8e8e8;--g5:#e0e0e0;--g6:#d9d9d9;--g7:#cecece;--g9:#8d8d8d;--g11:#626262;--g12:#202020;
+  --success:#00844f;--brand:#d14000;--overlay:#00000052;
+  --ch-jade:#208368;--ch-violet:#6550b9;--ch-orange:#b33600;--ch-blue:#0062ba;
+  --prio-high:#b33600;--prio-urgent:#c11b26;
+  --shadow-hover:0 8px 10px 0 #1212120d;
+  --eo:cubic-bezier(0.22,1,0.36,1);      /* ease-out: vào, phản hồi */
+  --eio:cubic-bezier(0.65,0,0.35,1);     /* ease-in-out: đi giữa hai chỗ trên màn */
+  --ein:cubic-bezier(0.4,0,1,1);         /* ra */
+  --fast:120ms;--base:200ms;--fade:120ms;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--g2);color:var(--g12);font:14px/20px Inter,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--g12);outline-offset:2px;border-radius:4px}
+.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:24px;padding:14px 40px;background:var(--g1);border-bottom:1px solid var(--g6)}
+.top h1{font:400 20px/28px Georgia,"Fraunces Soft",serif;margin:0}
+.top .tag{font:600 10px/16px Inter,"Segoe UI",sans-serif;letter-spacing:.04em;background:var(--g12);color:var(--g1);padding:2px 6px;border-radius:4px}
+.top label{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer;user-select:none}
+.top .sp{flex:1}
+.top .mode{font-size:12px;color:var(--g11)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;padding:0 40px 60px}
+.card{padding:28px 24px 24px 0;border-bottom:1px solid var(--g6)}
+.card:nth-child(odd){padding-right:32px;border-right:1px solid var(--g6)}
+.card:nth-child(even){padding-left:32px}
+.card h2{margin:0 0 4px;font:600 16px/24px Inter,"Segoe UI",sans-serif;display:flex;gap:10px;align-items:baseline}
+.card h2 .n{font-size:12px;color:var(--g11);font-weight:600}
+.spec{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:12px;line-height:18px;color:var(--g11);margin:6px 0 14px}
+.spec b{color:var(--g12);font-weight:600}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.btn{border:1px solid var(--g9);background:var(--g1);border-radius:8px;padding:6px 12px;font-size:14px}
+.btn:hover{background:var(--g3)}
+.btn.primary{background:var(--g12);color:var(--g1);border-color:var(--g12)}
+.btn.primary:hover{background:#626262}
+.seg{display:inline-flex;border:1px solid var(--g9);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:var(--g1);padding:6px 10px;font-size:12px}
+.seg button[aria-pressed=true]{background:var(--g12);color:var(--g1)}
+.stage{position:relative;background:var(--g2);border:1px solid var(--g6);border-radius:8px;overflow:hidden}
+.log{margin-top:8px;font-size:12px;color:var(--g11);min-height:18px;font-variant-numeric:tabular-nums}
+.log b{color:var(--g12)}
+/* dòng việc */
+.row{position:relative;display:flex;align-items:center;gap:12px;height:56px;padding:0 16px;border-bottom:1px solid var(--g6);background:var(--g2)}
+.row:hover{background:var(--g3)}
+.row .tt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .ch{font-size:12px;color:var(--g11);white-space:nowrap}
+.row .ch b{font-weight:600}
+.row .pl{font-size:12px;color:var(--g11);font-variant-numeric:tabular-nums;width:40px;text-align:right}
+.row.done .tt{color:var(--g11)}
+.ck{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--g9);background:transparent;padding:0;display:grid;place-items:center;transition:background-color var(--fast) var(--eo),border-color var(--fast) var(--eo)}
+.ck svg{width:12px;height:12px;stroke:var(--g1);stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ck path{stroke-dasharray:14;stroke-dashoffset:14;transition:stroke-dashoffset var(--fast) var(--eo)}
+.ck.on{background:var(--success);border-color:var(--success)}
+.ck.on path{stroke-dashoffset:0}
+.gh{display:flex;justify-content:space-between;padding:12px 16px 8px;font:600 12px/18px Inter,"Segoe UI",sans-serif;color:var(--g11);background:var(--g2)}
+.ib{width:28px;height:28px;border:0;background:transparent;border-radius:4px;display:grid;place-items:center;color:var(--g12)}
+.ib:hover{background:var(--g3)}
+.ib svg{width:16px;height:16px}
+/* 1. thanh tiến độ */
+.day{padding:20px 24px}
+.day .dname{font:400 40px/48px Georgia,"Fraunces Soft",serif}
+.day .ddate{font-size:12px;color:var(--g11);margin-bottom:12px}
+.track{height:2px;background:var(--g4);border-radius:0;overflow:hidden}
+.track.zoom{height:8px;margin-top:16px;border-radius:4px}
+.fill{height:100%;background:var(--success);transform-origin:left;transform:scaleX(0);transition:transform var(--base) var(--eo)}
+.zoomcap{font-size:10px;line-height:16px;color:var(--g11);margin-top:4px}
+/* 4. popup */
+.pstage{height:360px}
+.overlay{position:absolute;inset:0;background:var(--overlay)}
+.popup{position:absolute;left:50%;top:40px;width:380px;margin-left:-190px;background:var(--g1);border:1px solid var(--g6);border-radius:12px;overflow:hidden}
+.popup .pin{padding:16px 20px 20px}
+.popup .phead{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--g11);margin-bottom:12px}
+.popup .phead .sp{flex:1}
+.popup h3{margin:0 0 12px;font:600 20px/28px Inter,"Segoe UI",sans-serif}
+.popup .meta{display:grid;grid-template-columns:96px 1fr;gap:6px;font-size:14px;margin-bottom:12px}
+.popup .meta span:nth-child(odd){color:var(--g11)}
+.link{border:0;background:none;padding:2px 4px;margin:-2px -4px;border-radius:4px;text-align:left}
+.link:hover{background:var(--g3)}
+.goal-ring{display:inline-block;width:12px;height:12px;border:2px solid var(--ch-violet);border-radius:50%;vertical-align:-1px;margin-right:6px}
+.prow{display:flex;gap:10px;align-items:center;height:44px;border-top:1px solid var(--g6);font-size:14px;width:100%;border-left:0;border-right:0;border-bottom:0;background:none;text-align:left;padding:0 4px}
+.prow:hover{background:var(--g3)}
+/* 5. toast */
+.tstage{height:330px}
+.toasts{position:absolute;right:16px;bottom:16px;display:flex;flex-direction:column;gap:8px;align-items:flex-end;width:340px}
+.toast{width:100%;display:flex;align-items:center;gap:12px;background:var(--g1);border:1px solid var(--g6);border-radius:12px;padding:10px 8px 10px 16px;font-size:14px}
+.toast .msg{flex:1;min-width:0}
+.toast .tbtn{border:0;background:none;font-weight:600;padding:6px 10px;border-radius:8px}
+.toast .tbtn:hover{background:var(--g3)}
+.row .del{opacity:0}
+.row:hover .del,.row .del:focus-visible{opacity:1}
+/* 6. kéo thả */
+.dstage{height:300px}
+.dlist{position:relative;height:280px}
+.drow{position:absolute;left:0;right:0;top:0;transition:transform var(--base) var(--eo),box-shadow var(--fast) var(--eo),background-color var(--fast) var(--eo);cursor:grab;touch-action:none;user-select:none}
+.drow.lift{transition:box-shadow var(--fast) var(--eo),background-color var(--fast) var(--eo);background:var(--g1);box-shadow:var(--shadow-hover);border:1px solid var(--g6);border-radius:8px;z-index:5;cursor:grabbing}
+.drow.src{opacity:.35;pointer-events:none;transition:none}
+.dline{position:absolute;left:12px;right:12px;height:2px;background:var(--g12);border-radius:1px;z-index:4;pointer-events:none;display:none}
+.dline::before{content:"";position:absolute;left:-4px;top:-3px;width:8px;height:8px;border-radius:50%;border:2px solid var(--g12);background:var(--g2)}
+/* 7. thanh */
+.fstage{height:300px;display:flex}
+.lrail{flex:none;width:184px;background:var(--g1);border-right:1px solid var(--g6);padding:12px 8px;overflow:hidden;transition:width var(--base) var(--eio)}
+.lrail.col{width:52px}
+.nav{display:flex;align-items:center;gap:10px;height:32px;padding:0 10px;border-radius:8px;white-space:nowrap;font-size:14px}
+.nav.cur{background:var(--g4)}
+.nav i{flex:none;width:16px;height:16px;border:1.5px solid var(--g12);border-radius:4px}
+.lbl{transition:opacity var(--fast) var(--eo) var(--base)}
+.col .lbl{opacity:0;transition:opacity var(--fast) var(--ein) 0ms}
+.fmain{flex:1;min-width:0;padding:16px 20px;position:relative}
+.fmain .bar{height:10px;border-radius:4px;background:var(--g4);margin:12px 0}
+.rbar{flex:none;width:220px;background:var(--g1);border-left:1px solid var(--g6);padding:12px;overflow:hidden;transition:width var(--base) var(--eio)}
+.rbar.col{width:44px;padding:12px 8px}
+.rtabs{display:flex;gap:6px;margin-bottom:12px}
+.rtabs i{flex:none;width:26px;height:26px;border-radius:4px;background:var(--g4)}
+.col .rtabs{flex-direction:column}
+.rbar .body{transition:opacity var(--fast) var(--eo) var(--base)}
+.rbar.col .body{opacity:0;transition:opacity var(--fast) var(--ein) 0ms}
+.ovl{position:absolute;top:0;bottom:0;left:52px;width:184px;background:var(--g1);border-right:1px solid var(--g6);padding:12px 8px;z-index:6;display:none}
+/* 8. timer */
+.chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px 0 8px;border-radius:8px;background:var(--g12);color:var(--g1);font:600 12px/18px Inter,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;border:0}
+.chip svg{width:14px;height:14px;fill:currentColor}
+.chip.breathe svg{animation:breathe calc(2000ms * var(--slowk,1)) ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:1}50%{opacity:.45}}
+body.reduced .chip.breathe svg{animation:none}
+.actual{font-size:12px;color:var(--g11);font-variant-numeric:tabular-nums;width:48px;text-align:right}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.notes{padding:24px 40px 0;font-size:14px;color:var(--g11);max-width:1100px}
+.notes b{color:var(--g12)}
+</style>
+</head>
+<body>
+<div class="top">
+  <span class="tag">PROTOTYPE</span>
+  <h1>Chuyển động chung</h1>
+  <span class="mode" id="mode"></span>
+  <span class="sp"></span>
+  <label><input type="checkbox" id="reduced"> Giả lập Windows tắt hiệu ứng</label>
+  <label><input type="checkbox" id="slow"> Chậm ×4 để soi</label>
+</div>
+<p class="notes">Bấm từng nút để xem lại. Mỗi ô ghi <b>thời lượng</b>, <b>easing</b> và <b>khi tắt hiệu ứng</b>. Thang dùng chung: <b>120 ms</b> (nhỏ: ô xong, chip, chữ, ra), <b>200 ms</b> (vừa: thanh, popup, toast, kéo), <b>240 ms</b> riêng cho việc đi xa sang nhóm đã xong. Ease-out <code>cubic-bezier(.22,1,.36,1)</code> khi vào và phản hồi; ease-in-out <code>(.65,0,.35,1)</code> khi đi giữa hai chỗ trên màn; ra <code>(.4,0,1,1)</code>. Phím tắt (Alt+↑/↓, Esc) luôn đổi ngay, không chờ chuyển động.</p>
+<div class="grid">
+
+<section class="card" id="c1">
+  <h2><span class="n">1</span>Thanh tiến độ ngày</h2>
+  <div class="spec" data-spec="progress"></div>
+  <div class="controls">
+    <button class="btn primary" data-a="up">Xong 1 việc</button>
+    <button class="btn" data-a="down">Bỏ xong 1 việc</button>
+    <button class="btn" data-a="day">Đổi ngày (hiện ngay)</button>
+  </div>
+  <div class="stage day">
+    <div class="dname">Thứ Ba</div>
+    <div class="ddate">15/12 · <span id="pcount">2/6</span> việc đã xong</div>
+    <div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="6" id="ptrack"><div class="fill" id="pfill"></div></div>
+    <div class="track zoom"><div class="fill" id="pfill2"></div></div>
+    <div class="zoomcap">Thanh thật cao 2 px; thanh dưới phóng to để soi.</div>
+  </div>
+  <div class="log" id="log-c1"></div>
+</section>
+
+<section class="card" id="c2">
+  <h2><span class="n">2</span>Ô xong của dòng việc</h2>
+  <div class="spec" data-spec="check"></div>
+  <div class="controls"><button class="btn primary" data-a="toggle">Bấm ô xong</button></div>
+  <div class="stage">
+    <div class="row" id="c2row"><button class="ck" aria-label="Đánh dấu xong"><svg viewBox="0 0 12 12"><path d="M2.5 6.2 5 8.6 9.6 3.6"/></svg></button><span class="tt">Viết báo cáo tuần</span><span class="ch"><b style="color:var(--ch-jade)">#</b>Công việc</span><span class="pl">30m</span></div>
+  </div>
+  <div class="log" id="log-c2"></div>
+</section>
+
+<section class="card" id="c3">
+  <h2><span class="n">3</span>Việc chuyển xuống nhóm đã xong</h2>
+  <div class="spec" data-spec="move"></div>
+  <div class="controls"><button class="btn" data-a="reset">Đặt lại</button></div>
+  <div class="stage" id="c3list"></div>
+  <div class="log" id="log-c3"></div>
+</section>
+
+<section class="card" id="c4">
+  <h2><span class="n">4</span>Mở và thay chỗ popup</h2>
+  <div class="spec" data-spec="popup"></div>
+  <div class="controls">
+    <button class="btn primary" data-a="open">Mở Chi tiết việc</button>
+    <span style="font-size:12px;color:var(--g11);align-self:center">Trong popup bấm dòng mục tiêu, rồi bấm một việc của mục tiêu. Esc, Alt+← hay bấm nền để đóng / lùi.</span>
+  </div>
+  <div class="stage pstage" id="c4stage">
+    <div class="row"><span class="ck"></span><span class="tt">Viết báo cáo tuần</span><span class="ch"><b style="color:var(--ch-jade)">#</b>Công việc</span><span class="pl">30m</span></div>
+    <div class="row"><span class="ck"></span><span class="tt">Gọi khách hàng Minh Long</span><span class="ch"><b style="color:var(--ch-jade)">#</b>Công việc</span><span class="pl">15m</span></div>
+    <div class="row"><span class="ck"></span><span class="tt">Chạy bộ 5 km</span><span class="ch"><b style="color:var(--ch-orange)">#</b>Cá nhân</span><span class="pl">45m</span></div>
+  </div>
+  <div class="log" id="log-c4"></div>
+</section>
+
+<section class="card" id="c5">
+  <h2><span class="n">5</span>Toast hiện và ẩn (kèm dòng xoá thu lại)</h2>
+  <div class="spec" data-spec="toast"></div>
+  <div class="controls">
+    <button class="btn" data-a="reset">Đặt lại</button>
+    <button class="btn" data-a="remind">Thêm toast nhắc (xem chồng)</button>
+    <span style="font-size:12px;color:var(--g11);align-self:center">Rê lên dòng, bấm thùng rác.</span>
+  </div>
+  <div class="stage tstage" id="c5stage"><div id="c5list"></div><div class="toasts" id="toasts" aria-live="polite"></div></div>
+  <div class="log" id="log-c5"></div>
+</section>
+
+<section class="card" id="c6">
+  <h2><span class="n">6</span>Kéo thả: bóng việc và chỗ thả</h2>
+  <div class="spec" data-spec="drag"></div>
+  <div class="controls">
+    <div class="seg" id="dmode"><button data-m="line" aria-pressed="true">Vạch chỗ thả (đề xuất)</button><button data-m="shift" aria-pressed="false">Các dòng tránh chỗ</button></div>
+    <span style="font-size:12px;color:var(--g11);align-self:center">Kéo một dòng. Esc huỷ. Tab vào dòng rồi Alt+↑ / Alt+↓.</span>
+  </div>
+  <div class="stage dstage"><div class="dlist" id="dlist"><div class="dline" id="dline"></div></div></div>
+  <div class="log" id="log-c6"></div>
+</section>
+
+<section class="card" id="c7">
+  <h2><span class="n">7</span>Thanh trái và thanh bên thu gọn</h2>
+  <div class="spec" data-spec="rail"></div>
+  <div class="controls">
+    <button class="btn" data-a="left">Thu / mở thanh trái</button>
+    <button class="btn" data-a="right">Thu / mở thanh bên</button>
+    <button class="btn" data-a="ovl">Mở dạng phủ (cửa sổ hẹp)</button>
+  </div>
+  <div class="stage fstage" id="c7stage">
+    <div class="lrail" id="lrail">
+      <div class="nav cur"><i></i><span class="lbl">Hôm nay</span></div>
+      <div class="nav"><i></i><span class="lbl">Bảng</span></div>
+      <div class="nav"><i></i><span class="lbl">Lịch</span></div>
+      <div class="nav"><i></i><span class="lbl">Tập trung</span></div>
+      <div class="nav"><i></i><span class="lbl">Lưu trữ</span></div>
+    </div>
+    <div class="fmain">
+      <div style="font:400 28px/36px Georgia,serif">Thứ Ba</div>
+      <div class="bar" style="width:70%"></div><div class="bar" style="width:55%"></div><div class="bar" style="width:62%"></div><div class="bar" style="width:40%"></div>
+      <div class="ovl" id="ovl">
+        <div class="nav cur"><i></i><span>Hôm nay</span></div>
+        <div class="nav"><i></i><span>Bảng</span></div>
+        <div class="nav"><i></i><span>Lịch</span></div>
+        <div class="nav"><i></i><span>Tập trung</span></div>
+        <div class="nav"><i></i><span>Lưu trữ</span></div>
+      </div>
+    </div>
+    <div class="rbar" id="rbar">
+      <div class="rtabs"><i></i><i></i><i></i></div>
+      <div class="body"><div class="bar" style="width:90%;margin:6px 0"></div><div class="bar" style="width:70%;margin:6px 0"></div><div class="bar" style="width:80%;margin:6px 0"></div></div>
+    </div>
+  </div>
+  <div class="log" id="log-c7"></div>
+</section>
+
+<section class="card" id="c8">
+  <h2><span class="n">8</span>⏸ khi đang bấm giờ</h2>
+  <div class="spec" data-spec="timer"></div>
+  <div class="controls">
+    <div class="seg" id="tmode"><button data-m="still" aria-pressed="true">Tĩnh (đề xuất)</button><button data-m="breathe" aria-pressed="false">Icon thở 2 s</button></div>
+  </div>
+  <div class="stage">
+    <div class="row" id="c8row"><span class="ck"></span><span class="tt">Viết báo cáo tuần</span><span class="ch"><b style="color:var(--ch-jade)">#</b>Công việc</span><span id="tslot" style="width:96px;display:flex;justify-content:flex-end"></span><span class="pl">30m</span><span class="actual" id="tact"></span></div>
+  </div>
+  <div class="log" id="log-c8"></div>
+</section>
+</div>
+<div class="sr" role="status" id="sr"></div>
+
+<script>
+// ---------- bảng đề xuất: nguồn duy nhất cho chữ trên màn và cho comment #111 ----------
+const SPEC = {
+  progress:{d:'200 ms', e:'ease-out', r:'Đổi ngay, không fade (A11Y-03)', w:'Đầy dần khi xong, rút lại khi bỏ xong. Mở màn, đổi ngày: hiện ngay ở mức hiện tại, không chạy từ 0.'},
+  check:{d:'120 ms', e:'ease-out', r:'Đổi ngay', w:'Vòng đổ xanh lá, dấu ✓ vẽ ra, ô nảy nhẹ 0,85 → 1. Không pháo hoa.'},
+  move:{d:'Chờ 500 ms, rồi trượt 240 ms; dòng khác khép 200 ms', e:'ease-in-out (dòng đi), ease-out (dòng khép)', r:'Vẫn chờ 500 ms, rồi đổi chỗ ngay; dòng mới hiện fade 120 ms', w:'Chờ để người dùng thấy ✓ và kịp bấm lại khi bấm nhầm; sau đó dòng đi xuống đầu nhóm đã xong.'},
+  popup:{d:'Mở 200 ms, đóng 120 ms; thay chỗ: nội dung cũ mờ 120 ms, mới hiện 200 ms', e:'ease-out (vào), (.4,0,1,1) (ra)', r:'Chỉ fade 120 ms, không phóng, không trượt', w:'Mở: lớp phủ fade, popup phóng 0,98 → 1. Thay chỗ (ADR-0005): khung đứng yên, chỉ nội dung đổi và chiều cao co giãn, để thấy là thay chứ không chồng.'},
+  toast:{d:'Vào 200 ms, ra 120 ms; hiện 6 s', e:'ease-out (vào), (.4,0,1,1) (ra)', r:'Chỉ fade 120 ms; dòng xoá biến mất / hiện lại ngay', w:'Trượt lên 8 px từ góc phải dưới. Toast mới nằm trên, toast cũ đứng yên. Dòng xoá thu lại 200 ms; Hoàn tác mở lại tại chỗ.'},
+  drag:{d:'Nhấc 120 ms; thả về chỗ 200 ms', e:'ease-out', r:'Không nhấc, không trượt; vạch vẫn hiện; thả là đổi chỗ ngay', w:'Bóng việc bám chuột không trễ, nền sáng + shadow-hover-state. Vạch chỗ thả nhảy theo chuột, không chạy. Esc: về chỗ cũ 200 ms.'},
+  rail:{d:'Bề rộng 200 ms; chữ mờ 120 ms', e:'ease-in-out (bề rộng), ease-out (chữ)', r:'Đổi ngay', w:'Thu: chữ mờ trước, rồi thanh hẹp lại. Mở: thanh rộng ra, chữ hiện sau. Dạng phủ (cửa sổ hẹp): trượt từ mép 200 ms, ra 120 ms.'},
+  timer:{d:'Chip hiện 120 ms', e:'ease-out', r:'Hiện ngay; không nhịp', w:'⏸ + thời gian thay chỗ ▶, phóng 0,96 → 1. Số giây đổi không chạy. Không nhịp lặp: thời gian chạy đã đủ báo, nhịp lặp làm xao lãng khi đọc danh sách.'},
+};
+document.querySelectorAll('[data-spec]').forEach(el=>{
+  const s=SPEC[el.dataset.spec];
+  el.innerHTML=`<span>Thời lượng</span><b>${s.d}</b><span>Easing</span><b>${s.e}</b><span>Tắt hiệu ứng</span><b>${s.r}</b><span>Cách chạy</span><span>${s.w}</span>`;
+});
+
+// ---------- chế độ ----------
+const EO='cubic-bezier(0.22,1,0.36,1)', EIO='cubic-bezier(0.65,0,0.35,1)', EIN='cubic-bezier(0.4,0,1,1)';
+let reduced = matchMedia('(prefers-reduced-motion: reduce)').matches, slow=1;
+const $=s=>document.querySelector(s);
+function applyMode(){
+  const r=document.documentElement.style;
+  r.setProperty('--fast', reduced?'0ms':120*slow+'ms');
+  r.setProperty('--base', reduced?'0ms':200*slow+'ms');
+  r.setProperty('--fade', 120*slow+'ms');
+  r.setProperty('--slowk', slow);
+  document.body.classList.toggle('reduced',reduced);
+  $('#reduced').checked=reduced; $('#slow').checked=slow>1;
+  $('#mode').textContent=(reduced?'Đang giả lập: Windows tắt hiệu ứng':'Hiệu ứng bật')+(slow>1?' · chậm ×4':'');
+}
+$('#reduced').onchange=e=>{reduced=e.target.checked;applyMode()};
+$('#slow').onchange=e=>{slow=e.target.checked?4:1;applyMode()};
+matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',e=>{reduced=e.matches;applyMode()});
+applyMode();
+const ms=v=>v*slow;
+function A(el,kf,d,ease,extra={}){return el.animate(kf,{duration:ms(d),easing:ease,fill:'both',...extra})}
+function fadeIn(el){return A(el,[{opacity:0},{opacity:1}],120,EO)}
+function fadeOut(el){return A(el,[{opacity:1},{opacity:0}],120,EIN)}
+function log(id,html){$('#log-'+id).innerHTML=html}
+function say(t){$('#sr').textContent=t}
+const sleep=t=>new Promise(r=>setTimeout(r,t));
+const ICON={
+  trash:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5"/></svg>',
+  play:'<svg viewBox="0 0 16 16"><path d="M5 3.5v9l7-4.5z" fill="currentColor"/></svg>',
+  pause:'<svg viewBox="0 0 16 16"><rect x="4" y="3.5" width="2.6" height="9" rx=".6"/><rect x="9.4" y="3.5" width="2.6" height="9" rx=".6"/></svg>',
+  check:'<svg viewBox="0 0 12 12"><path d="M2.5 6.2 5 8.6 9.6 3.6"/></svg>',
+};
+function rowHTML(t,extra=''){return `<button class="ck${t.done?' on':''}" aria-label="${t.done?'Bỏ xong':'Đánh dấu xong'} ${t.title}">${ICON.check}</button><span class="tt">${t.title}</span><span class="ch"><b style="color:${t.c}">#</b>${t.ch}</span><span class="pl">${t.p}</span>${extra}`}
+const TASKS=[
+  {title:'Viết báo cáo tuần',ch:'Công việc',c:'var(--ch-jade)',p:'30m'},
+  {title:'Gọi khách hàng Minh Long',ch:'Công việc',c:'var(--ch-jade)',p:'15m'},
+  {title:'Duyệt thiết kế màn Hôm nay',ch:'Công việc',c:'var(--ch-jade)',p:'45m'},
+  {title:'Chạy bộ 5 km',ch:'Cá nhân',c:'var(--ch-orange)',p:'45m'},
+  {title:'Đọc 20 trang sách',ch:'Cá nhân',c:'var(--ch-orange)',p:'20m'},
+];
+
+// ---------- 1. thanh tiến độ ----------
+(()=>{let done=2;const N=6;
+ const set=(instant)=>{
+   [$('#pfill'),$('#pfill2')].forEach(f=>{ if(instant){f.style.transition='none'} f.style.transform=`scaleX(${done/N})`; if(instant){f.offsetWidth; f.style.transition=''} });
+   $('#pcount').textContent=`${done}/${N}`; $('#ptrack').setAttribute('aria-valuenow',done);
+ };
+ set(true);
+ $('#c1').addEventListener('click',e=>{const a=e.target.dataset.a; if(!a)return; const from=done;
+   if(a==='up'&&done<N)done++; if(a==='down'&&done>0)done--;
+   if(a==='day'){done=Math.floor(Math.random()*(N+1)); set(true); log('c1',`Đổi ngày: thanh hiện ngay ở <b>${done}/${N}</b>, không chạy.`); return}
+   set(false); log('c1',`<b>${from}/${N} → ${done}/${N}</b> · ${reduced?'đổi ngay':200*slow+' ms ease-out'}`);
+ });
+})();
+
+// ---------- 2. ô xong ----------
+(()=>{const ck=$('#c2row .ck');let on=false;
+ const tog=()=>{on=!on;ck.classList.toggle('on',on);$('#c2row').classList.toggle('done',on);
+   if(on&&!reduced)A(ck,[{transform:'scale(.85)'},{transform:'scale(1)'}],120,EO);
+   log('c2',`<b>${on?'Xong':'Bỏ xong'}</b> · ${reduced?'đổi ngay':120*slow+' ms ease-out'}`)};
+ ck.onclick=tog; $('#c2 [data-a=toggle]').onclick=tog;
+})();
+
+// ---------- 3. chuyển nhóm ----------
+(()=>{const box=$('#c3list');let state;
+ function render(){state=TASKS.slice(0,4).map((t,i)=>({...t,id:i,done:i===3}));
+   box.innerHTML=`<div class="gh" id="gh-un"><span>Chưa xong</span><span id="n-un"></span></div><div id="g-un"></div><div class="gh" id="gh-dn"><span>Đã xong</span><span id="n-dn"></span></div><div id="g-dn"></div>`;
+   state.forEach(t=>{const r=document.createElement('div');r.className='row'+(t.done?' done':'');r.dataset.id=t.id;r.innerHTML=rowHTML(t);(t.done?$('#g-dn'):$('#g-un')).appendChild(r)});
+   counts();}
+ function counts(){$('#n-un').textContent=$('#g-un').children.length;$('#n-dn').textContent=$('#g-dn').children.length}
+ function flip(mutate,moved){
+   const els=[...box.querySelectorAll('.row,.gh')],before=new Map(els.map(e=>[e,e.getBoundingClientRect().top]));
+   mutate();
+   if(reduced){fadeIn(moved);return}
+   moved.style.zIndex=3;
+   els.forEach(e=>{const dy=before.get(e)-e.getBoundingClientRect().top;if(Math.abs(dy)<1)return;
+     const isM=e===moved;A(e,[{transform:`translateY(${dy}px)`},{transform:'none'}],isM?240:200,isM?EIO:EO,{fill:'none'}).onfinish=()=>{if(isM)e.style.zIndex=''}});
+ }
+ const pending=new Map();
+ box.addEventListener('click',async e=>{const ck=e.target.closest('.ck');if(!ck)return;const row=ck.closest('.row');const id=+row.dataset.id;const t=state[id];
+   t.done=!t.done;ck.classList.toggle('on',t.done);row.classList.toggle('done',t.done);
+   if(t.done&&!reduced)A(ck,[{transform:'scale(.85)'},{transform:'scale(1)'}],120,EO);
+   const tok=Symbol();pending.set(id,tok);
+   log('c3',`<b>${t.done?'Xong':'Bỏ xong'}</b> “${t.title}” · chờ 500 ms…`);
+   await sleep(500);
+   if(pending.get(id)!==tok)return; // bấm lại trong lúc chờ
+   const target=t.done?$('#g-dn'):$('#g-un');
+   if(row.parentElement===target){log('c3',`Bấm lại trong 500 ms: <b>dòng không đi đâu</b>.`);return}
+   flip(()=>{t.done?target.prepend(row):target.appendChild(row);counts()},row);
+   log('c3',`“${t.title}” → <b>${t.done?'đầu nhóm Đã xong':'cuối nhóm Chưa xong'}</b> · ${reduced?'đổi chỗ ngay, fade 120 ms':'240 ms ease-in-out, dòng khác 200 ms ease-out'}`);
+   say(t.done?`${t.title} đã xong`:`${t.title} chưa xong`);
+ });
+ $('#c3 [data-a=reset]').onclick=()=>{render();log('c3','')};
+ render();
+})();
+
+// ---------- 4. popup ----------
+(()=>{const stage=$('#c4stage');let ov=null,pop=null,hist=[],busy=false;
+ const TASK=()=>`<div class="pin"><div class="phead"><span><b style="color:var(--ch-jade)">#</b>Công việc</span><span style="color:var(--prio-high);font-weight:600">⚑ Cao</span><span class="sp"></span><span>Hôm nay · Hạn 17:00</span><button class="ib" data-x aria-label="Đóng">✕</button></div>
+   <h3>Viết báo cáo tuần</h3><div class="meta"><span>Mục tiêu</span><span><button class="link" data-goto="goal"><span class="goal-ring"></span>Ra mắt bản 0.1</button></span><span>Kế hoạch</span><span>30 phút</span><span>Thực tế</span><span>—</span></div>
+   <div style="font-size:12px;color:var(--g11)">Ghi chú: Tổng hợp số liệu tuần, gửi trước 17:00.</div></div>`;
+ const TASK2=()=>`<div class="pin"><div class="phead"><span><b style="color:var(--ch-jade)">#</b>Công việc</span><span class="sp"></span><span>Thứ Năm</span><button class="ib" data-x aria-label="Đóng">✕</button></div>
+   <h3>Chuẩn bị bản cài 0.1</h3><div class="meta"><span>Mục tiêu</span><span><button class="link" data-goto="goal"><span class="goal-ring"></span>Ra mắt bản 0.1</button></span><span>Kế hoạch</span><span>1 giờ</span></div></div>`;
+ const GOAL=()=>`<div class="pin"><div class="phead"><span class="goal-ring"></span><span>Đang thực hiện</span><span class="sp"></span><button class="ib" data-x aria-label="Đóng">✕</button></div>
+   <h3>Ra mắt bản 0.1</h3><div style="font-size:12px;color:var(--g11);margin-bottom:8px">3 việc · 1 đã xong</div>
+   <button class="prow" data-goto="task"><span class="ck"></span>Viết báo cáo tuần</button><button class="prow" data-goto="task2"><span class="ck"></span>Chuẩn bị bản cài 0.1</button><button class="prow"><span class="ck on">${ICON.check}</span><span style="color:var(--g11)">Chốt danh sách tính năng</span></button></div>`;
+ const VIEWS={task:TASK,task2:TASK2,goal:GOAL};
+ function open(){if(pop)return;ov=document.createElement('div');ov.className='overlay';pop=document.createElement('div');pop.className='popup';pop.setAttribute('role','dialog');pop.innerHTML=VIEWS.task();hist=['task'];stage.append(ov,pop);
+   if(reduced){fadeIn(ov);fadeIn(pop)}else{A(ov,[{opacity:0},{opacity:1}],200,EO);A(pop,[{opacity:0,transform:'scale(.98)'},{opacity:1,transform:'none'}],200,EO)}
+   pop.querySelector('[data-x]').focus({preventScroll:true});
+   log('c4',`<b>Mở</b> · ${reduced?'fade 120 ms':'200 ms ease-out, phóng 0,98 → 1'}`)}
+ async function close(){if(!pop||busy)return;busy=true;const p=pop,o=ov;pop=ov=null;
+   const a=reduced?fadeOut(p):A(p,[{opacity:1,transform:'none'},{opacity:0,transform:'scale(.98)'}],120,EIN);(reduced?fadeOut(o):A(o,[{opacity:1},{opacity:0}],120,EIN));
+   await a.finished;p.remove();o.remove();busy=false;log('c4',`<b>Đóng</b> · ${reduced?'fade 120 ms':'120 ms (.4,0,1,1)'}`)}
+ async function swap(v,push=true){if(busy)return;busy=true;const pin=pop.firstElementChild,h0=pop.offsetHeight;
+   await (reduced?fadeOut(pin):A(pin,[{opacity:1},{opacity:0}],120,EIN)).finished;
+   pop.innerHTML=VIEWS[v]();const pin2=pop.firstElementChild;const h1=pop.offsetHeight;
+   if(push)hist.push(v);else hist.pop();
+   if(reduced){fadeIn(pin2)}else{A(pin2,[{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'none'}],200,EO);A(pop,[{height:h0+'px'},{height:h1+'px'}],200,EO,{fill:'none'})}
+   busy=false;log('c4',`<b>Thay chỗ → ${v==='goal'?'popup mục tiêu':'Chi tiết việc'}</b> · ${reduced?'fade 120 ms':'cũ mờ 120 ms, mới hiện 200 ms, chiều cao co giãn 200 ms'}`)}
+ $('#c4 [data-a=open]').onclick=open;
+ stage.addEventListener('click',e=>{if(e.target===ov)return close();if(e.target.closest('[data-x]'))return close();const g=e.target.closest('[data-goto]');if(g&&pop)return swap(g.dataset.goto);if(!pop&&e.target.closest('.row'))open()});
+ document.addEventListener('keydown',e=>{if(!pop)return;if(e.key==='Escape')close();if(e.altKey&&e.key==='ArrowLeft'&&hist.length>1){e.preventDefault();swap(hist[hist.length-2],false)}});
+ stage.addEventListener('mouseup',e=>{if(e.button===3&&pop&&hist.length>1)swap(hist[hist.length-2],false)});
+})();
+
+// ---------- 5. toast ----------
+(()=>{const list=$('#c5list'),tb=$('#toasts');
+ function render(){list.innerHTML='';TASKS.slice(0,4).forEach((t,i)=>{const r=document.createElement('div');r.className='row';r.dataset.i=i;r.innerHTML=rowHTML(t,`<button class="ib del" aria-label="Chuyển ${t.title} vào thùng rác">${ICON.trash}</button>`);list.appendChild(r)})}
+ function toast(html,onUndo){const el=document.createElement('div');el.className='toast';el.innerHTML=`<span class="msg">${html}</span>`+(onUndo?`<button class="tbtn">Hoàn tác</button>`:'');
+   tb.prepend(el); // toast mới nằm trên, toast cũ đứng yên
+   reduced?fadeIn(el):A(el,[{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],200,EO);
+   let gone=false;const kill=async()=>{if(gone)return;gone=true;
+     await (reduced?fadeOut(el):A(el,[{opacity:1,transform:'none'},{opacity:0,transform:'translateY(4px)'}],120,EIN)).finished;
+     const sib=[...tb.children].filter(x=>x!==el),b=new Map(sib.map(s=>[s,s.getBoundingClientRect().top]));el.remove();
+     if(!reduced)sib.forEach(s=>{const dy=b.get(s)-s.getBoundingClientRect().top;if(Math.abs(dy)>1)A(s,[{transform:`translateY(${dy}px)`},{transform:'none'}],200,EO,{fill:'none'})})};
+   if(onUndo)el.querySelector('.tbtn').onclick=()=>{onUndo();kill()};
+   setTimeout(kill,6000*slow); // 6 s kể từ lúc hiện, không dừng khi rê chuột (thong-bao.md mục 3.2)
+   say(el.textContent)}
+ list.addEventListener('click',async e=>{const d=e.target.closest('.del');if(!d)return;const r=d.closest('.row'),t=TASKS[+r.dataset.i];
+   if(reduced){r.hidden=true}else{await A(r,[{height:'56px',opacity:1},{height:'0px',opacity:0,borderBottomWidth:'0px'}],200,EO).finished;r.hidden=true;r.getAnimations().forEach(a=>a.cancel())}
+   toast(`Đã chuyển “${t.title}” vào Thùng rác`,()=>{r.hidden=false;if(!reduced)A(r,[{height:'0px',opacity:0},{height:'56px',opacity:1}],200,EO,{fill:'none'});log('c5',`<b>Hoàn tác</b>: dòng mở lại tại chỗ · ${reduced?'ngay':'200 ms ease-out'}`)});
+   log('c5',`<b>Xoá</b>: dòng thu lại ${reduced?'ngay':'200 ms'}, toast vào ${reduced?'fade 120 ms':'200 ms, trượt 8 px'}; tự ẩn sau 6 s`)});
+ $('#c5 [data-a=reset]').onclick=()=>{render();tb.innerHTML='';log('c5','')};
+ $('#c5 [data-a=remind]').onclick=()=>toast('<b>Mỗi sáng, một khởi đầu mới</b><br><span style="font-size:12px;color:var(--g11)">Dành vài phút lên kế hoạch cho hôm nay?</span>');
+ render();
+})();
+
+// ---------- 6. kéo thả ----------
+(()=>{const box=$('#dlist'),line=$('#dline'),STEP=56;let mode='line',order,rows,g=null;
+ function build(){box.querySelectorAll('.drow').forEach(r=>r.remove());order=TASKS.map((_,i)=>i);rows=TASKS.map((t,i)=>{const r=document.createElement('div');r.className='row drow';r.tabIndex=0;r.dataset.i=i;r.innerHTML=rowHTML(t);box.appendChild(r);return r});layout(true)}
+ function layout(instant){order.forEach((id,k)=>{const r=rows[id];if(g&&g.id===id)return;if(instant)r.style.transition='none';r.style.transform=`translateY(${k*STEP}px)`;if(instant){r.offsetWidth;r.style.transition=''}})}
+ function moveTo(arr,id,k){const a=arr.filter(x=>x!==id);a.splice(k,0,id);return a}
+ box.addEventListener('pointerdown',e=>{const r=e.target.closest('.drow');if(!r||e.button!==0||e.target.closest('.ck'))return;e.preventDefault();
+   const id=+r.dataset.i,k=order.indexOf(id);g={id,k,start:e.clientY,orig:[...order],y:k*STEP,src:null,pid:e.pointerId};box.setPointerCapture(e.pointerId);
+   if(mode==='line'){const s=r.cloneNode(true);s.classList.add('src');s.style.transform=`translateY(${k*STEP}px)`;box.appendChild(s);g.src=s}
+   r.classList.add('lift');if(!reduced)A(r,[{boxShadow:'0 0 0 0 #0000'},{boxShadow:'0 8px 10px 0 #1212120d'}],120,EO,{fill:'none'});
+   log('c6',`<b>Nhấc</b> · ${reduced?'ngay':'120 ms ease-out'}`)});
+ box.addEventListener('pointermove',e=>{if(!g||e.pointerId!==g.pid)return;const r=rows[g.id];const max=(order.length-1)*STEP;
+   g.y=Math.max(-8,Math.min(max+8,g.k*STEP+(e.clientY-g.start)));r.style.transform=`translateY(${g.y}px)`;
+   if(mode==='line'){const b=Math.max(0,Math.min(order.length,Math.round(g.y/STEP+(g.y>g.k*STEP?1:0))));g.b=b;line.style.display='block';line.style.top=(b*STEP-1)+'px'}
+   else{const t=Math.max(0,Math.min(order.length-1,Math.round(g.y/STEP)));if(t!==order.indexOf(g.id)){order=moveTo(order,g.id,t);layout(reduced)}}});
+ async function finish(cancel){if(!g)return;const r=rows[g.id];const gg=g;line.style.display='none';
+   if(cancel){order=gg.orig}else if(mode==='line'){let b=gg.b??gg.k;let k=b>gg.k?b-1:b;order=moveTo(order,gg.id,k)}
+   g=null;if(gg.src)gg.src.remove();
+   const k=order.indexOf(gg.id);
+   if(reduced){r.style.transition='none'}
+   r.classList.remove('lift');r.style.transform=`translateY(${k*STEP}px)`;layout(reduced);
+   if(!reduced)A(r,[{transform:`translateY(${gg.y}px)`},{transform:`translateY(${k*STEP}px)`}],200,EO,{fill:'none'});
+   else{r.offsetWidth;r.style.transition=''}
+   log('c6',cancel?`<b>Esc</b>: về chỗ cũ · ${reduced?'ngay':'200 ms ease-out'}`:`<b>Thả</b> “${TASKS[gg.id].title}” ở vị trí ${k+1} · ${reduced?'đổi chỗ ngay':'200 ms ease-out'}`);
+   say(`${TASKS[gg.id].title} ở vị trí ${k+1}`)}
+ box.addEventListener('pointerup',e=>{if(g&&e.pointerId===g.pid)finish(false)});
+ box.addEventListener('pointercancel',()=>finish(true));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&g)finish(true)});
+ box.addEventListener('keydown',e=>{const r=e.target.closest('.drow');if(!r||!e.altKey||!['ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();
+   const id=+r.dataset.i,k=order.indexOf(id),t=Math.max(0,Math.min(order.length-1,k+(e.key==='ArrowDown'?1:-1)));order=moveTo(order,id,t);layout(true);r.focus();
+   log('c6',`<b>Alt+${e.key==='ArrowDown'?'↓':'↑'}</b>: đổi chỗ ngay, không chuyển động (phím không chờ hiệu ứng)`);say(`${TASKS[id].title} ở vị trí ${t+1}`)});
+ $('#dmode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;$('#dmode').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));build();log('c6',`Kiểu: <b>${b.textContent}</b>`)});
+ build();
+})();
+
+// ---------- 7. thanh ----------
+(()=>{const L=$('#lrail'),R=$('#rbar'),O=$('#ovl');let ovOpen=false;
+ $('#c7').addEventListener('click',async e=>{const a=e.target.dataset.a;if(!a)return;
+   if(a==='left'){L.classList.toggle('col');log('c7',`<b>Thanh trái ${L.classList.contains('col')?'thu':'mở'}</b> · ${reduced?'ngay':'chữ 120 ms, bề rộng 200 ms ease-in-out'}`)}
+   if(a==='right'){R.classList.toggle('col');log('c7',`<b>Thanh bên ${R.classList.contains('col')?'thu':'mở'}</b> · ${reduced?'ngay':'chữ 120 ms, bề rộng 200 ms ease-in-out'}`)}
+   if(a==='ovl'){if(!L.classList.contains('col')){L.classList.add('col');await sleep(reduced?0:ms(220))}
+     if(ovOpen)return closeO();ovOpen=true;O.style.display='block';reduced?fadeIn(O):A(O,[{transform:'translateX(-100%)',opacity:.6},{transform:'none',opacity:1}],200,EO);
+     log('c7',`<b>Mở phủ</b> từ mép trái · ${reduced?'fade 120 ms':'200 ms ease-out'}; bấm ra ngoài hay Esc để thu`)}});
+ async function closeO(){if(!ovOpen)return;ovOpen=false;await (reduced?fadeOut(O):A(O,[{transform:'none'},{transform:'translateX(-100%)'}],120,EIN)).finished;O.style.display='none';O.getAnimations().forEach(a=>a.cancel());log('c7',`<b>Thu phủ</b> · ${reduced?'fade 120 ms':'120 ms'}`)}
+ $('#c7stage').addEventListener('click',e=>{if(ovOpen&&!O.contains(e.target))closeO()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeO()});
+})();
+
+// ---------- 8. timer ----------
+(()=>{const slot=$('#tslot'),act=$('#tact');let run=false,sec=0,total=0,iv=null,breathe=false;
+ const fmt=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+ function draw(anim){slot.innerHTML=run?`<button class="chip${breathe?' breathe':''}" aria-label="Dừng bấm giờ">${ICON.pause}<span id="tt">${fmt(sec)}</span></button>`:`<button class="ib" aria-label="Bắt đầu bấm giờ">${ICON.play}</button>`;
+   act.textContent=total?fmt(total):'';
+   if(anim&&run){const c=slot.firstElementChild;reduced?0:A(c,[{opacity:0,transform:'scale(.96)'},{opacity:1,transform:'none'}],120,EO)}}
+ slot.addEventListener('click',()=>{run=!run;if(run){sec=0;iv=setInterval(()=>{sec++;const t=$('#tt');if(t)t.textContent=fmt(sec)},1000)}else{clearInterval(iv);total+=sec}
+   draw(true);log('c8',run?`<b>▶ → ⏸</b> chip hiện · ${reduced?'ngay':'120 ms ease-out'}; số giây đổi không chạy`:`<b>⏸ → ▶</b>, Thực tế cộng ${fmt(sec)}`)});
+ $('#tmode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;breathe=b.dataset.m==='breathe';$('#tmode').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw(false);log('c8',`Kiểu: <b>${b.textContent}</b>${breathe&&reduced?' (đang tắt hiệu ứng nên không thở)':''}`)});
+ draw(false);
+})();
+</script>
+</body>
+</html>

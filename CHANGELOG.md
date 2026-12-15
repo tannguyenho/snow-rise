@@ -2,6 +2,12 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-15 · Cách app co lại khi cửa sổ hẹp (#110, ADR-0039)
+
+- Cửa sổ hẹp là lúc làm việc cạnh app khác: vùng chính luôn đọc được trọn, phần ngày của Hôm nay rộng tối thiểu 600. Dưới 1304 app tự thu thanh trái, dưới 1168 thu cả thanh bên, chung cho mọi màn có thanh bên; tự thu không đổi cài đặt của máy. Bấm icon trên thanh đang bị tự thu thì thanh mở dạng phủ.
+- Cột mục tiêu giữ rộng cố định. Bảng: cột tối thiểu 280, giãn đều. Lịch không tự đổi kiểu xem. Popup giới hạn chiều cao theo cửa sổ, nội dung cuộn bên trong.
+- Ba mốc chụp kiểm cho ticket vẽ: 960, 1280, 1440. `DESIGN-GUIDELINE.md` mục Bố cục ghi đủ số đo; PRD mục 5.1 tóm tắt.
+
 ## 2026-12-15 · Bộ dữ liệu mẫu dùng chung cho design (#109)
 
 - `design/DU-LIEU-MAU.md`: một tuần dùng thật trong tuần tham chiếu 07–13/12/2026, hôm nay T4 09/12 10:40, cụ thể hoá MAU-TUAN. Bốn channel (Công việc, Cá nhân, Dự án Hoa Sen, Sức khoẻ), năm mục tiêu đủ ba trạng thái, ba series, việc ở bốn trạng thái kèm việc dở, quá hạn, hiện ké, lần bỏ lỡ; bước, bản ghi thời gian, khung giờ, sự kiện Google, sáu ngăn Lưu trữ, thùng rác, bốn cuộc trò chuyện với agent, lịch chạy, ghi nhớ.

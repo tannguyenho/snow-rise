@@ -240,7 +240,23 @@ Một khái niệm một icon, ở mọi màn. Bảng là đề xuất ban đầ
 
 ## Bố cục
 
-Bản 1.0 chỉ có app Windows: thiết kế ở Desktop 2k (≥ 1441) và Desktop F (811–1440). Không vẽ Tablet, Mobile. Quy tắc cửa sổ hẹp (panel trượt, sidebar thu): chưa có [cần chốt].
+Bản 1.0 chỉ có app Windows: thiết kế ở Desktop 2k (≥ 1441) và Desktop F (811–1440). Không vẽ Tablet, Mobile. Cửa sổ app nhỏ nhất 960×600.
+
+### Cửa sổ hẹp
+
+Chốt ở ADR-0039 (#110). Cửa sổ hẹp là lúc làm việc cạnh app khác, nên vùng chính luôn đọc được trọn; thanh trái và thanh bên nhường chỗ.
+
+- **Ba mốc chụp kiểm:** 960 (nhỏ nhất, Snap nửa màn), 1280 (laptop, cỡ khôi phục mặc định), 1440 (khổ chuẩn). Page vẽ ở 1440, chụp kiểm cả ba.
+- **Độ rộng đang dùng:** thanh trái 192, dải icon khoảng 56; cột mục tiêu 192, cố định, không thu; thanh bên 320, dải icon khoảng 48.
+- **Phần ngày của Hôm nay rộng tối thiểu 600** (tính cả lề): hàng việc đủ mọi cột, tiêu đề không dưới 136. Không bóp hàng việc; thiếu chỗ thì thu thanh.
+- **Ngưỡng tự thu, theo bề rộng cửa sổ, chung cho mọi màn có thanh bên:** dưới 1304 thu thanh trái; dưới 1168 thu cả thanh bên. Công thức: thanh trái + cột mục tiêu + thanh bên + 600; đổi độ rộng thì tính lại. Cài đặt chỉ áp ngưỡng thanh trái; Tập trung theo luật riêng.
+- **Tự thu là tạm:** không đổi cài đặt của máy, không báo gì; nới cửa sổ thì thanh về trạng thái đã lưu. App không bao giờ tự mở thanh người dùng đã thu.
+- **Mở thanh đang bị tự thu:** bấm icon trên dải thì thanh mở dạng phủ đè lên vùng chính (tách bằng viền border-default, không bóng; nằm dưới khối nút – □ ×), đúng tab đã bấm. Giữ mở suốt lúc kéo và sau khi thả; bấm ra ngoài hay Esc thì thu.
+- **Khối nút – □ ×** (khoảng 138): khi thanh bên là dải, header vùng chính chừa trống phần khối đè; phần trống còn lại vẫn là vùng kéo cửa sổ.
+- **Bảng:** cột rộng tối thiểu 280, số cột là số cột vừa vùng chính, các cột giãn đều cho kín, cuộn dừng khớp mép trái một cột.
+- **Lịch:** không tự đổi kiểu xem; ở 960 Tuần vẫn 7 cột, tiêu đề timebox cắt bằng "…".
+- **Popup, dialog, menu:** bề rộng cố định; chiều cao tối đa bằng cửa sổ trừ 48 lề trên dưới, nội dung cuộn bên trong, hàng nút cuối luôn thấy. Onboarding: cột giữa giữ bề rộng, cuộn tương tự.
+- **Chiều cao 600:** màn chính không có ngưỡng; header của body giữ nguyên, danh sách cuộn.
 
 ## Chuyển động
 
@@ -298,7 +314,7 @@ Tên trong thư viện component của Snow Rise khác tên chuẩn ở componen
 | EmptyState | Empty state |
 | Header | Header (màn ngoài app shell) |
 | Toolbar | App bar của màn trong app. Không phải "Toolbar = Button group" của component.gallery |
-| RightRail | Drawer thu gọn (cần xác nhận khi vẽ panel trượt ở cửa sổ hẹp) |
+| RightRail | Drawer thu gọn; ở cửa sổ hẹp mở dạng phủ (mục Bố cục, Cửa sổ hẹp) |
 
 ### Ngữ nghĩa khi chuyển sang code
 

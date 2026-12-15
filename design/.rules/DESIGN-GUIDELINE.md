@@ -165,10 +165,14 @@ Mới tạo và Đang thực hiện cùng hình, chỉ khác màu (muc-tieu.md),
 
 ## Chữ
 
-Inter, hai độ đậm: 400 và 600 (token có hậu tố "- B"). Không có 500. Tối đa hai họ font (hiện một).
+Hai họ font, tối đa hai:
+
+- **Inter** cho mọi chữ, hai độ đậm: 400 và 600 (token có hậu tố "- B"). Không có 500.
+- **Fraunces Soft** (serif bo tròn, custom font của project) chỉ ở token Display: một tiêu đề lớn mỗi màn (`../VISUAL-DIRECTION.md`, mục Pattern). Không dùng cho nhãn, nút, thân bài.
 
 | Token | Cỡ / dòng | Dùng cho |
 |---|---|---|
+| Display | 40 / 48 | Fraunces Soft 400. Tiêu đề lớn duy nhất của màn: thứ của ngày ở Hôm nay |
 | Caption sm (- B) | 10 / 16 | Chỉ số đếm trong badge; không dùng cho câu chữ |
 | Caption (- B) | 12 / 18 | Nhãn phụ, thời gian tương đối, chip, phím tắt trong menu |
 | Body (- B) | 14 / 20 | Thân bài, menu, tooltip; tiêu đề task trên card |

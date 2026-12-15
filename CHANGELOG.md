@@ -2,6 +2,12 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-15 · Chốt định hướng hình ảnh: Snow Luxe tiết chế (#107)
+
+- Dựng thử màn Hôm nay theo hướng F · Snow Luxe trên canvas Subframe "Định hướng hình ảnh", hai bản: đầy đủ (khối nổi bo 28, nút viên thuốc) và tiết chế. Chọn bản tiết chế: giữ thang bo góc 4/8/12/16, bố cục phẳng chia bằng kẻ 1 px, serif Fraunces Soft cho một tiêu đề lớn mỗi màn, một điểm cam mỗi màn.
+- `design/VISUAL-DIRECTION.md` ghi lý do, tone & voice, inspiration, reference, shape, pattern. Chip bấm giờ cạnh tiêu đề ngày còn chờ chốt ở spec Hôm nay.
+- `DESIGN-GUIDELINE.md` mục Chữ: hai họ font, thêm token Display (Fraunces Soft 40/48). Trên Subframe: thêm custom font Fraunces Soft (400, 600) và token Display; doc DESIGN-GUIDELINE đồng bộ lại theo repo.
+
 ## 2026-12-15 · Kế hoạch design và build tới 1.0 (ADR-0038)
 
 - Bản 1.0 build thật theo lát dọc: lát đầu là Onboarding → Hôm nay với dữ liệu trên máy, mỗi lát là một bản `0.MINOR.0`, mỗi ticket build ra một bản patch. Mỗi màn vẽ trên Subframe (đủ trạng thái, người dùng duyệt) rồi mới build. Các lát ở `planning/phien-ban.md`.

@@ -1,6 +1,6 @@
 # Test case nhóm Hôm nay
 
-Cập nhật: 10/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#46), sửa theo #16 (#51); sửa theo #24 (#95)
+Cập nhật: 15/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#46), sửa theo #16 (#51); sửa theo #24 (#95); thêm TC-HN-39 theo #110 (#148)
 
 Test case cho [`features/hom-nay.md`](../features/hom-nay.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Test case không ghi đồng hồ thì dùng "Đồng hồ: T3 08/12/2026 09:00".
 
@@ -811,12 +811,31 @@ Ngày đã qua nhận việc thả vào, việc thả vào thành Hoàn thành �
 | 6 | Ở tab Tìm kiếm, tìm "Gọi thợ" (không ẩn việc đã xong), kéo X vào danh sách | X vẫn Hoàn thành, ngày dự định 07/12, thời điểm hoàn thành tính lại thành 07/12 23:59. Nhóm đã xong: X, lần của W, R, Đ. Có toast Hoàn tác |
 | 7 | Bấm "Quay lại hôm nay" | C hiện ké (việc dở). R, X và lần của W không có trong danh sách hôm nay |
 
+## 15. Cửa sổ hẹp
+
+#### TC-HN-39 · Cửa sổ 960: phần ngày rộng 664, hàng việc đủ cột
+
+| | |
+|---|---|
+| Truy về | FR-HN-02 |
+| Dạng | Biên |
+| Ưu tiên | P2 |
+| Cách chạy | Giao diện |
+| Tiền điều kiện | MAU-TUAN. Cửa sổ app khôi phục, rộng 1440. Cài đặt của máy: hai thanh mở |
+| Ghi chú | Số đo theo bố cục đang vẽ (thanh trái 192, cột mục tiêu 192, thanh bên 320, dải 56 và 48); đo lại khi vẽ component (`windows.md` điểm 26) |
+
+| # | Bước | Kết quả mong đợi |
+|---|---|---|
+| 1 | Kéo cửa sổ rộng 960 | Hai thanh tự thu thành dải. Cột mục tiêu rộng như ở 1440. Phần ngày rộng 664 |
+| 2 | Xem một việc có tiêu đề dài, có Ưu tiên, Mục tiêu, Channel, Kế hoạch, Thực tế | Hàng việc đủ mọi cột; tiêu đề rộng ít nhất 136 |
+| 3 | Kéo cửa sổ rộng 1300 | Thanh trái là dải, thanh bên mở; phần ngày rộng ít nhất 600 |
+
 ## Truy vết
 
 | FR / yêu cầu | Test case |
 |---|---|
-| FR-HN-01 | TC-HN-01 |
-| FR-HN-02 | TC-HN-01 |
+| FR-HN-01 | TC-HN-01, TC-WIN-33 |
+| FR-HN-02 | TC-HN-01, TC-HN-39 |
 | FR-HN-03 | TC-HN-16 |
 | FR-HN-04 | TC-HN-19 |
 | FR-HN-05 | TC-HN-17, TC-HN-14, TC-HN-36, TC-HN-38 |

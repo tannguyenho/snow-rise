@@ -495,7 +495,7 @@ Việc vào Nháp, trừ khi người dùng tự chọn ngăn.
 | 6 | Esc. Ctrl+Z | Z2 về Năm tới, đúng vị trí cũ, lại hiện ké ở đầu nhóm chưa xong |
 | 7 | Hover dòng Z1 | Không có ▶, không có ô Thực tế |
 | 8 | Bấm Kế hoạch trên dòng Z1, chọn 1g | Z1 có Kế hoạch 1g, xếp vào hôm nay: ngày dự định 09/12, không còn ở Tháng tới. Không có toast |
-| 9 | Chọn Z2, bấm T | Z2 xếp 09/12, không còn ở Năm tới; có toast Hoàn tác; Z2 giữ nguyên vị trí trong danh sách |
+| 9 | Chọn Z2, bấm T | Z2 xếp 09/12, không còn ở Năm tới; có toast Hoàn tác; Z2 rời khối hiện ké, nằm ngay dưới khối (đầu các việc của hôm nay) |
 
 ## 8. Trôi vào Drift
 

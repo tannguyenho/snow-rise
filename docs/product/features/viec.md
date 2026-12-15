@@ -743,7 +743,7 @@ Những điểm #12 chưa nói thẳng, được suy ra khi viết FR. Đã duy�
 
 - Màu mặc định của channel mới là màu đầu tiên chưa channel nào dùng, theo thứ tự bảng; xám đứng đầu nên "Công việc" là xám (thay ở #76: "Công việc" cam, "Cá nhân" xám, FR-OB-23); hết màu thì quay vòng; người dùng tự chọn thì được trùng (FR-VIEC-74).
 - Bấm ▶, phím F hay nút Bắt đầu trên một việc của ngày khác hôm nay thì việc được xếp vào hôm nay, như việc hiện ké (FR-VIEC-72).
-- Việc được xếp ngầm giữ nguyên vị trí đang đứng, trừ khi kéo (FR-HN-15).
+- Việc được xếp ngầm rời khối hiện ké, nằm ngay dưới khối, trừ khi kéo thì nằm theo chỗ thả (FR-HN-15).
 
 - Thêm từ Lịch sau khi kéo một khoảng giờ thì Kế hoạch giữ bằng độ dài khoảng kéo, thắng quy tắc tiêu đề trùng (mục 3.1, FR-VIEC-70).
 - Chip Kế hoạch đi theo tiêu đề như channel tự chọn: tiêu đề hết trùng thì về 30 phút, cho tới khi người dùng tự đổi chip (mục 3.1, FR-VIEC-70).

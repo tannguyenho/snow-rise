@@ -148,10 +148,10 @@ Danh sách gồm việc của hôm nay và các việc hiện ké; dữ liệu c
 | 2 | Mở chi tiết P, xem nhật ký | Có dòng "Xếp vào hôm nay" |
 | 3 | Esc. Ctrl+Z | P về 07/12, lại hiện ké |
 | 4 | Chọn Q, bấm Alt+↓ | Q xếp 08/12. Không có toast |
-| 5 | Ghi nhớ vị trí của R. Bấm Kế hoạch trên dòng R, chọn 1g | R có Kế hoạch 1g, xếp 08/12, vẫn ở đúng vị trí cũ. Không có toast |
+| 5 | Ghi nhớ vị trí của R. Bấm Kế hoạch trên dòng R, chọn 1g | R có Kế hoạch 1g, xếp 08/12, rời khối hiện ké và nằm ngay dưới khối. Không có toast |
 | 6 | Mở chi tiết U, bấm Thực tế, chọn 15p | U có Thực tế 15p, xếp 08/12. Không có toast |
-| 7 | Esc. Mở chi tiết S, bấm Bắt đầu | Màn Tập trung mở với S; S xếp 08/12. Esc: S vẫn ở đúng vị trí trước khi bấm |
-| 8 | Esc. Chọn P, bấm T | P xếp 08/12; có toast Hoàn tác; P giữ nguyên vị trí trong danh sách |
+| 7 | Esc. Mở chi tiết S, bấm Bắt đầu | Màn Tập trung mở với S; S xếp 08/12. Esc: S nằm ngay dưới khối hiện ké |
+| 8 | Esc. Chọn P, bấm T | P xếp 08/12; có toast Hoàn tác; P rời khối hiện ké và nằm ngay dưới khối |
 | 9 | Xem dòng V, rồi hover | Nhãn "Lưu trữ · Nháp", tag "Quá hạn". Không có ▶, không có ô Thực tế, kể cả khi hover |
 | 10 | Bấm Kế hoạch trên dòng V, chọn 45p | V có Kế hoạch 45p, ra khỏi Drift, xếp 08/12. Không có toast |
 
@@ -853,7 +853,7 @@ Kết quả prototype dời việc (#115) và kéo việc (#116).
 | 3 | Ctrl+Z | C1, C2, A, B |
 | 4 | Kéo A thả vào giữa C1 và C2 | A nằm ngay dưới khối: C1, C2, A, B |
 | 5 | Kéo C2 thả xuống dưới B | C2 xếp ngầm vào 09/12, nằm theo chỗ thả: C1, A, B, C2 |
-| 6 | Ctrl+Z, rồi chọn C2, bấm T | C2 về 08/12, hiện ké lại: C1, C2, A, B. Bấm T: C2 xếp 09/12, có toast Hoàn tác, giữ nguyên vị trí: C1, C2, A, B |
+| 6 | Ctrl+Z, rồi chọn C2, bấm T | C2 về 08/12, hiện ké lại: C1, C2, A, B. Bấm T: C2 xếp 09/12, có toast Hoàn tác, rời khối và nằm ngay dưới khối: C1, C2, A, B |
 | 7 | Đồng hồ tới 14:00. Đặt hạn chót của H là CN 06/12 | H bắt đầu hiện ké giữa ngày, chen vào khối theo tuổi (ngày của hạn chót 06/12, giữa C1 04/12 và C2 08/12): C1, H, C2, A, B. H có tag "Quá hạn" và nhãn "Lưu trữ · Nháp" |
 | 8 | Chọn A, bấm Alt+↓, rồi Ctrl+Z | Sau Alt+↓: C1, H, C2, B, A. Sau Ctrl+Z: C1, H, C2, A, B |
 

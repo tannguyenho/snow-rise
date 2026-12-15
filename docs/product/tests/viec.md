@@ -1391,10 +1391,10 @@ Mỗi channel một màu từ bảng 12 màu, chọn ở Cài đặt › Channel
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Mở Cài đặt › Channel | Công việc màu xám (màu đầu bảng), Cá nhân màu thứ hai của bảng. Không có lựa chọn loại channel |
+| 1 | Mở Cài đặt › Channel | Công việc màu cam, Cá nhân màu xám (FR-OB-23, dữ liệu mẫu C1, C2; sửa ở #128). Không có lựa chọn loại channel |
 | 2 | Bấm màu của Cá nhân | Hiện bảng 12 màu cố định; không có ô chọn màu tự do |
 | 3 | Chọn màu thứ năm của bảng | Đổi sang màu thứ năm ở mọi chỗ: dấu `#` của "#Cá nhân" trên dòng A (chữ "Cá nhân" vẫn xám), chấm màu ở dropdown channel và bộ lọc channel của tab Tìm kiếm, block timebox của A trên Lịch, vạch màu của card M ở tab Mục tiêu |
-| 4 | Bấm ra ngoài ô nhập, Ctrl+Z | Cá nhân về màu thứ hai ở mọi chỗ |
+| 4 | Bấm ra ngoài ô nhập, Ctrl+Z | Cá nhân về màu xám ở mọi chỗ |
 | 5 | Thêm channel "Sức khoẻ" | Sức khoẻ nhận màu thứ ba (màu đầu tiên chưa channel nào dùng) |
 | 6 | Thêm 9 channel nữa, rồi thêm channel thứ 13 | 9 channel nhận lần lượt màu thứ tư tới thứ mười hai. Channel thứ 13 nhận xám (quay vòng) |
 | 7 | Đổi màu Sức khoẻ sang xám | Được; Sức khoẻ và Công việc cùng xám |

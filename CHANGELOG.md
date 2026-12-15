@@ -2,6 +2,11 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-15 · Vẽ Hôm nay: danh sách, dòng việc và hiện ké (#123)
+
+- Canvas Hôm nay theo FR-HN: ⏸ đang chạy thành chữ trung tính (sửa ở `_EL_TimerButton`, áp mọi page); chỗ thả là vạch (`_SF_DropPlaceholder`), dòng gốc mờ tại chỗ, khối hiện ké là một mốc; phím T đưa việc ra ngay dưới khối. Page mới: Rê lên dòng việc, Chưa có mục tiêu, Đổi Kế hoạch. Sửa Kéo đổi chỗ, Phím T, Kéo vào Lưu trữ, Đã dời vào hôm nay. Kiểm ở 1440, 1280, 960.
+- `_MC_TaskCard` thêm prop hovered, `_SF_TaskCard` thêm state hovered, `_SF_DurationMenu` thêm state planned-row (nhãn Kế hoạch). `hom-nay.md` sửa dòng phím T còn ghi "giữ vị trí"; `VISUAL-DIRECTION.md` bỏ chip lớn cạnh tiêu đề ngày.
+
 ## 2026-12-15 · Khung app Tauri chạy được (#87)
 
 - `apps/` có app Tauri 2 chạy được: workspace Cargo (`crates/core`, `src-tauri`), Vite ba trang cho ba cửa sổ (chính, widget, Thêm việc nhanh; cửa sổ phụ tạo khi cần, đóng thì ẩn), identifier `io.github.tannguyenho.snowrise` (ADR app 0007), single instance.

@@ -2,6 +2,12 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-15 · Kế hoạch design và build tới 1.0 (ADR-0038)
+
+- Bản 1.0 build thật theo lát dọc: lát đầu là Onboarding → Hôm nay với dữ liệu trên máy, mỗi lát là một bản `0.MINOR.0`, mỗi ticket build ra một bản patch. Mỗi màn vẽ trên Subframe (đủ trạng thái, người dùng duyệt) rồi mới build. Các lát ở `planning/phien-ban.md`.
+- Prototype chỉ để trả lời một câu hỏi: ba prototype logic (dời việc, bấm giờ, kéo việc giữa ngày và Lưu trữ) và bốn spike Tauri (OAuth Google, khay, dò Claude Code, widget nổi).
+- ADR-0001 thêm ghi chú: giữ dấu xoá khi có đồng bộ; ID tất định cho instance của series.
+
 ## 2026-12-14 · Quét tài liệu theo tên hiển thị của #100 (#103)
 
 - 11 cụm cũ vào `docs/agents/cum-da-bo.md`; sửa 140 chỗ ở `features/`, `tests/`, PRD, SRS: "+ Thêm bước", "Phím bấm giờ", "Hiện việc đang bấm giờ khi rời Snow Rise", "Chọn bản sao lưu…", "Hết giới hạn dùng tới 14:30", "Cuộc này đầy 42%" và "làm mới 14:30", "Mở vào màn", "phần mềm khác", "vì Snow Rise đã thoát", channel mẫu "#Cá nhân".

@@ -1,6 +1,6 @@
 # Dữ liệu mẫu
 
-Cập nhật: 15/12/2026 (#109)
+Cập nhật: 15/12/2026 (#125: thêm mục 9.6 Popup Thêm việc)
 
 Bộ dữ liệu mọi page trên Subframe dùng chung. Đi từ màn này sang màn khác, cùng một việc giữ đúng tiêu đề, channel, Ưu tiên, Kế hoạch, Thực tế, ngày và giờ. Bộ này cụ thể hoá **MAU-TUAN** của [`docs/product/tests/khuon.md`](../docs/product/tests/khuon.md) mục 11, trong tuần tham chiếu T2 07/12 – CN 13/12/2026.
 
@@ -282,6 +282,25 @@ Tuần 14 – 20/12 có MT1, MT2, MT3 (chưa hoàn thành) và MT5. Tuần 30/11
 | `ban ve` (không dấu) | V03 Gửi bản vẽ màn giỏ hàng cho Hoa Sen, V10 Duyệt bản vẽ màn thanh toán |
 | `hoa sen` | V03, V22 Cập nhật hồ sơ năng lực với dự án Hoa Sen |
 | `khách sạn` | Không có kết quả |
+
+### 9.6 Popup Thêm việc
+
+Mở từ màn Hôm nay, T4 09/12. Chip mặc định theo [`viec.md`](../docs/product/features/viec.md) mục 3.1:
+
+| Chip | Mặc định | Vì sao |
+|---|---|---|
+| Ngày | Hôm nay | Mở từ Hôm nay |
+| Kế hoạch | 30p | Tiêu đề không trùng việc nào |
+| Channel | Cá nhân | Việc tạo gần nhất bằng popup Thêm việc là V20 (Thêm việc nhanh, T3 08/12 21:05), channel Cá nhân |
+| Mục tiêu | trống | |
+| Ưu tiên | Trung bình | |
+
+| Trường hợp | Tiêu đề đang gõ | Chip khác mặc định |
+|---|---|---|
+| Đang gõ, không trùng | Đặt bàn ăn tối thứ Bảy (chưa lưu, không có mã V) | không |
+| Trùng tiêu đề | Viết bài chia sẻ về hệ thống thiết kế | Kế hoạch 1g30, Channel Công việc, theo V19 |
+
+Dropdown Mục tiêu: Đang thực hiện MT1, MT2; Mới tạo MT3, MT5; Đã hoàn thành MT4; rồi "Bỏ chọn". Dropdown Ngày: lịch tháng 12/2026, ngày 01–08/12 không chọn được.
 
 ## 10. Sự kiện Google
 

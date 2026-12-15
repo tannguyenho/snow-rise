@@ -39,6 +39,6 @@ Hai page là bản dựng thử, không theo `.rules/TEMPLATE-RULE.md`; không d
 - **Chữ:** serif bo tròn Fraunces Soft (token Display) cho một tiêu đề lớn mỗi màn, ví dụ thứ của ngày ở Hôm nay. Mọi chữ khác là Inter.
 - **Kẻ thay nền:** dòng việc ngăn nhau bằng kẻ 1 px border-default, không card, không nền.
 - **Khoảng trống rộng:** dòng việc cao 56 px; lề trái phải của phần nội dung 32–40 px.
-- **Việc đang bấm giờ:** chip nền bg-inverse ở chỗ ▶ trên dòng việc, trung tính, không cam. Thêm một chip lớn cạnh tiêu đề ngày (tên việc + thời gian) [cần chốt ở `docs/product/features/hom-nay.md`: spec hiện chưa có chip này và ghi ô thời gian đổ nền xanh lá (#17)].
+- **Việc đang bấm giờ:** ⏸ kèm thời gian ở chỗ ▶ trên dòng việc, chữ trung tính, không đổ nền màu, không cam. Không có chip cạnh tiêu đề ngày (`docs/product/features/hom-nay.md` mục 3.4, 3.8; chốt ở #123).
 - **Một điểm cam mỗi màn:** vạch giờ hiện tại trên lịch hoặc nút brand.
 - **Thanh tiến độ ngày:** mảnh, cao 2 px.

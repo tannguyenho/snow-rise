@@ -1,6 +1,6 @@
 # Test case nhóm Bảng và Lịch
 
-Cập nhật: 14/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#51), sửa theo #17 (#58), sửa theo #22 (#76), sửa TC-BL-01 đến 04, 53, 54 và bước 1 của TC-BL-29 theo #74 (#79); sửa câu chữ theo #25 (#99); tên hiển thị theo #100 (#103)
+Cập nhật: 15/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#51), sửa theo #17 (#58), sửa theo #22 (#76), sửa TC-BL-01 đến 04, 53, 54 và bước 1 của TC-BL-29 theo #74 (#79); sửa câu chữ theo #25 (#99); tên hiển thị theo #100 (#103); thêm TC-BL-61, 62 theo #110 (#148)
 
 Test case cho [`features/bang-va-lich.md`](../features/bang-va-lich.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Hai mặc định của khuôn hay dùng ở đây:
 
@@ -1343,13 +1343,50 @@ Kiểm các quy tắc ngày giờ và dữ liệu suy ra của nhóm ở tầng 
 | 4 | Mở màn Lịch, kiểu xem Tuần | Cột 08/12: block A từ 23:50 và block B từ 23:40, kéo tới 24:00, chia cột. Cột 09/12: phần sau 00:00 của A (tới 00:20) và của B (tới 00:30) vẽ tiếp ở đầu cột. Cả hai phần cùng một block: bấm phần nào cũng mở Chi tiết việc của việc đó |
 | 5 | Đổi sang kiểu xem Ngày (08/12). Co mép dưới block C, kéo xuống quá cuối trục | Mép dưới dừng ở 24:00: C 21:00–24:00, Kế hoạch 3g. C không có phần nào ở 09/12 |
 
+## 18. Cửa sổ hẹp
+
+#### TC-BL-61 · Số cột của Bảng theo bề rộng, không có nửa cột
+
+| | |
+|---|---|
+| Truy về | FR-BL-03 |
+| Dạng | Chính |
+| Ưu tiên | P1 |
+| Cách chạy | Giao diện |
+| Tiền điều kiện | MAU-TUAN. Cài đặt của máy: hai thanh mở |
+
+| # | Bước | Kết quả mong đợi |
+|---|---|---|
+| 1 | Cửa sổ rộng 1440. Mở Bảng | Đúng 3 cột ngày, giãn đều kín vùng chính, mỗi cột rộng ít nhất 280; không có nửa cột thò ra ở mép phải |
+| 2 | Kéo cửa sổ rộng 960 | Hai thanh tự thu. Đúng 3 cột, giãn đều kín vùng chính, không có nửa cột |
+| 3 | Phóng to trên màn hình 1920×1080 | Đúng 5 cột, không có nửa cột |
+| 4 | Ở 960, cuộn ngang một đoạn rồi dừng | Mép trái khung khớp mép trái một cột; vẫn đúng 3 cột |
+
+#### TC-BL-62 · Lịch ở 960 giữ kiểu xem Tuần 7 cột
+
+| | |
+|---|---|
+| Truy về | FR-BL-16 |
+| Dạng | Biên |
+| Ưu tiên | P2 |
+| Cách chạy | Giao diện |
+| Tiền điều kiện | MAU-TUAN. Cửa sổ app rộng 1440. Kiểu xem Lịch: Tuần |
+| Dữ liệu | A "Viết báo cáo tuần cho nhóm thiết kế" xếp 08/12, timebox đã đặt 08/12 10:00–11:00 |
+
+| # | Bước | Kết quả mong đợi |
+|---|---|---|
+| 1 | Mở Lịch, kéo cửa sổ rộng 960 | Kiểu xem vẫn Tuần, đủ 7 cột T2 07/12–CN 13/12; nút chọn kiểu xem vẫn ghi Tuần |
+| 2 | Xem block A | Tiêu đề cắt bằng "…" trong block |
+| 3 | Rê chuột lên block A | Thấy đủ tiêu đề "Viết báo cáo tuần cho nhóm thiết kế" |
+| 4 | Kéo cửa sổ rộng 1440 | Kiểu xem vẫn Tuần |
+
 ## Truy vết
 
 | FR / yêu cầu | Test case |
 |---|---|
 | FR-BL-01 | TC-BL-01, TC-BL-50 |
 | FR-BL-02 | TC-BL-02, TC-BL-03 |
-| FR-BL-03 | TC-BL-05, TC-BL-06 |
+| FR-BL-03 | TC-BL-05, TC-BL-06, TC-BL-61 |
 | FR-BL-04 | TC-BL-05 |
 | FR-BL-05 | TC-BL-07 |
 | FR-BL-06 | TC-BL-08 |
@@ -1362,7 +1399,7 @@ Kiểm các quy tắc ngày giờ và dữ liệu suy ra của nhóm ở tầng 
 | FR-BL-13 | TC-BL-18, TC-BL-16, TC-BL-56 |
 | FR-BL-14 | TC-BL-19, TC-BL-20, TC-BL-21 |
 | FR-BL-15 | TC-BL-22, TC-BL-44 |
-| FR-BL-16 | TC-BL-23, TC-BL-52 |
+| FR-BL-16 | TC-BL-23, TC-BL-52, TC-BL-62 |
 | FR-BL-17 | TC-BL-24, TC-BL-25, TC-BL-52 |
 | FR-BL-18 | TC-BL-26, TC-BL-27, TC-BL-03, TC-BL-25, TC-BL-52 |
 | FR-BL-19 | TC-BL-26, TC-BL-28, TC-BL-44 |

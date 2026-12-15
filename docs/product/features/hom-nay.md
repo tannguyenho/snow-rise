@@ -1,6 +1,6 @@
 # Nhóm Hôm nay
 
-Cập nhật: 14/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#46), sửa theo #16 (#51), sửa theo #17 (#58), sửa theo #19 (#65), sửa FR-HN-10, 11, 19 theo #74 (#79); sửa theo #24 (#95); sửa câu chữ theo #25 (#99); tên hiển thị theo #100 (#103)
+Cập nhật: 15/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#46), sửa theo #16 (#51), sửa theo #17 (#58), sửa theo #19 (#65), sửa FR-HN-10, 11, 19 theo #74 (#79); sửa theo #24 (#95); sửa câu chữ theo #25 (#99); tên hiển thị theo #100 (#103); sửa FR-HN-01, 02 theo #110 (#148)
 
 Flow, checklist nghiệm thu và FR của màn Hôm nay. Nguồn là kết quả grilling ở #15 cùng comment bổ sung sau review PR #48, [ADR-0014](../../adr/0014-mot-popup-them-viec-toi-gian-cho-moi-diem-vao.md) (popup Thêm việc), [ADR-0015](../../adr/0015-viec-do-va-viec-toi-han-hien-ke-trong-danh-sach-hom-nay.md) (danh sách hôm nay, hiện ké) và [ADR-0016](../../adr/0016-moi-channel-mot-mau-rieng-bo-loai-channel.md) (màu channel). Các quy tắc do #16 thay (sang ngày lúc 00:00, ngày đã qua, bộ lọc dạng nút, cột hôm nay của Bảng) theo [`bang-va-lich.md`](bang-va-lich.md), [ADR-0017](../../adr/0017-bo-moc-dau-ngay-ngay-lam-viec-la-ngay-lich.md), [ADR-0019](../../adr/0019-ngay-da-qua-nhan-tha-de-log-viec-thanh-hoan-thanh.md) và [ADR-0020](../../adr/0020-bang-cuon-ngang-lien-tuc-hom-nay-o-cot-dau.md); danh sách ở mục 7. Mô hình dữ liệu và ràng buộc chung nằm ở [`SRS.md`](../SRS.md); mâu thuẫn thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md): Danh sách hôm nay, Hiện ké, Việc dở, Hạn chót, Thời lượng dự kiến, Channel. Test case: [`tests/hom-nay.md`](../tests/hom-nay.md).
 
@@ -46,7 +46,7 @@ Câu chữ trên giao diện trong file này là nhãn làm việc, đã soát t
 - Cửa sổ có ba phần: thanh điều hướng trái, vùng chính (body) và thanh bên phải (PRD mục 5.1).
 - **Cả hai thanh thu gọn được** thành một dải icon. Không có phím tắt. Trạng thái mở hay thu của mỗi thanh là cài đặt của máy (SRS mục 2.4), giữ khi thoát app; mặc định cả hai thanh mở.
 - Body của Hôm nay có hai phần: cột mục tiêu bên trái (rộng cố định, không thu gọn, [`muc-tieu.md`](muc-tieu.md) mục 3.3) và phần ngày. Header của body nằm trên cùng.
-- Quy tắc cho cửa sổ hẹp do design chốt.
+- **Cửa sổ hẹp** ([ADR-0039](../../adr/0039-cua-so-hep-app-tu-thu-thanh-tam-theo-nguong-chung.md), #110): phần ngày rộng tối thiểu 600 (tính cả lề), đủ mọi cột của hàng việc, tiêu đề không dưới 136. Thiếu chỗ thì app tự thu tạm thanh trái rồi thanh bên, không bóp hàng việc; cột mục tiêu giữ rộng. Ở 960, khi hai thanh đã thu, phần ngày rộng 664. Ngưỡng và thanh mở dạng phủ: [`windows.md`](windows.md) mục 3.4, FR-WIN-42 đến 45.
 
 ### 3.2 Header: xem ngày khác
 
@@ -251,10 +251,10 @@ Mọi FR ở đây là **Bắt buộc**.
 
 ### Khung cửa sổ
 
-**FR-HN-01** Thanh điều hướng trái và thanh bên phải đều thu gọn được thành một dải icon bằng nút trên thanh; không có phím tắt. Trạng thái mở hay thu của mỗi thanh là cài đặt của máy, dùng chung cho mọi màn, giữ khi thoát hẳn rồi mở lại app; mặc định cả hai thanh mở (#15). Ngoại lệ: màn Tập trung tự thu gọn thanh trái và không có thanh bên, mà không đổi cài đặt này (FR-TT-03, #17).
+**FR-HN-01** Thanh điều hướng trái và thanh bên phải đều thu gọn được thành một dải icon bằng nút trên thanh; không có phím tắt. Trạng thái mở hay thu của mỗi thanh là cài đặt của máy, dùng chung cho mọi màn, giữ khi thoát hẳn rồi mở lại app; mặc định cả hai thanh mở (#15). Ngoại lệ: màn Tập trung tự thu gọn thanh trái và không có thanh bên, mà không đổi cài đặt này (FR-TT-03, #17); cửa sổ hẹp thì app tự thu tạm hai thanh, cũng không đổi cài đặt này ([`windows.md`](windows.md) FR-WIN-42, 43, #110).
 Truy về: NT-HN-10
 
-**FR-HN-02** Body của màn Hôm nay gồm header ở trên, cột mục tiêu bên trái (rộng cố định, không thu gọn, FR-MT-11) và phần ngày. Phần ngày từ trên xuống: thứ và ngày, thanh tiến độ, thanh thêm việc, danh sách (#15).
+**FR-HN-02** Body của màn Hôm nay gồm header ở trên, cột mục tiêu bên trái (rộng cố định, không thu gọn, FR-MT-11) và phần ngày. Phần ngày từ trên xuống: thứ và ngày, thanh tiến độ, thanh thêm việc, danh sách (#15). Phần ngày rộng tối thiểu 600 (tính cả lề): hàng việc đủ mọi cột, tiêu đề không dưới 136; cửa sổ hẹp thì hai thanh tự thu theo FR-WIN-42, hàng việc không bị bóp. Cột mục tiêu giữ rộng cố định ở mọi bề rộng cửa sổ; ở 960, khi hai thanh đã thu, phần ngày rộng 664 (ADR-0039, #110).
 Truy về: NT-HN-01
 
 ### Header và ngày khác

@@ -2,6 +2,12 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-15 · Vẽ khung cửa sổ trên Subframe (#114)
+
+- Canvas "Khung cửa sổ" có 8 page: hai thanh mở, người dùng thu hai thanh, 1280 tự thu thanh trái, 960 tự thu hai thanh, 960 thanh trái dạng phủ, 960 thanh bên dạng phủ, Tập trung, hai toast chồng nhau. Kiểm ở 1440, 1280, 960.
+- Chiều rộng component khớp công thức FR-WIN-42: `_SF_AppSidebar` 192 (dải 56), `_SF_RightSidebar` 320 (dải 48). `_SF_RightSidebar` thêm bộ tab của màn Lịch và màn Lưu trữ (giá trị `-screen`); `_MC_Tabs` hẹp lại để năm tab vừa 320.
+- `_TP_Home`: lớp overlay nằm dưới khối – □ ×. `_SF_AppToolbar`: mép phải chừa chỗ cho khối – □ ×, thêm context focus cho màn Tập trung. Doc của `_SF_Toast` ghi cách chồng toast; `apps/docs/ARCHITECH-COMPONENT.md` cập nhật theo.
+
 ## 2026-12-15 · Chốt chuyển động chung và các rule design đã duyệt (#111)
 
 - `DESIGN-GUIDELINE.md` mục Chuyển động: thang 120 / 200 ms (240 ms cho việc đi xa sang nhóm đã xong), ba đường easing, bảng từng chuyển động kèm hành vi khi Windows tắt hiệu ứng; chờ 500 ms trước khi việc xuống nhóm đã xong, chỗ thả là vạch, ⏸ đứng yên. Thêm ngoại lệ chip channel (tên object-primary, #47), icon Mới tạo của mục tiêu là vòng nét đứt (#47), Heading 2 cho số giờ ở onboarding (#122). `TEMPLATE-RULE.md`: `_TP_` được lấy `_SF_` làm nội dung mặc định của slot (#113). Trên Subframe: `_EL_GoalStatus` đổi vòng Mới tạo sang nét đứt, doc DESIGN-GUIDELINE và TEMPLATE-RULE đồng bộ theo repo.

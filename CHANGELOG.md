@@ -2,6 +2,12 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-15 · Vẽ popup Thêm việc trên Subframe (#125)
+
+- Canvas "Thêm việc" có 9 page mở từ màn Hôm nay: trống, đang gõ, Kế hoạch lấy theo việc trùng tên, chọn ngày, chọn Kế hoạch, chọn channel, chọn mục tiêu, chọn ưu tiên, hỏi bỏ việc đang viết. Kiểm ở 1440, 1280, 960. Hai page cũ "Overlay · Thêm task" chuyển vào Draft.
+- `_MC_AddTaskPopup` đủ năm chip theo FR-VIEC-01 (Ngày, Kế hoạch, Channel, Mục tiêu, Ưu tiên), vẽ được menu mở của từng chip và dòng "Bỏ việc đang viết?". Thêm `_MC_GoalDropdown`. `_MC_DurationDropdown` theo 16 mức FR-VIEC-09, mặc định 30p, bỏ "Bỏ chọn"; `_MC_DateDropdown` có sáu ngăn Lưu trữ, không chọn ngày đã qua; `_EL_StaticMenu` thêm màu mức ưu tiên. `_SF_AddTaskPopup` có chín state.
+- `design/DU-LIEU-MAU.md` thêm mục 9.6 Popup Thêm việc; `apps/docs/ARCHITECH-COMPONENT.md` cập nhật theo.
+
 ## 2026-12-15 · Vẽ khung cửa sổ trên Subframe (#114)
 
 - Canvas "Khung cửa sổ" có 8 page: hai thanh mở, người dùng thu hai thanh, 1280 tự thu thanh trái, 960 tự thu hai thanh, 960 thanh trái dạng phủ, 960 thanh bên dạng phủ, Tập trung, hai toast chồng nhau. Kiểm ở 1440, 1280, 960.

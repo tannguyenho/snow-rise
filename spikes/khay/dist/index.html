@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <title>Snow Rise</title>
+  <style>
+    html, body { margin: 0; height: 100%; font-family: "Segoe UI", sans-serif; background: #f7f8fa; }
+    header { height: 40px; display: flex; align-items: center; background: #eef1f5; user-select: none; }
+    header .drag { flex: 1; height: 100%; display: flex; align-items: center; padding-left: 12px; font-size: 13px; color: #333; }
+    .controls { display: flex; height: 100%; }
+    .controls button { width: 46px; height: 100%; border: 0; background: transparent; font-size: 14px; cursor: default; }
+    .controls button:hover { background: #dde2e8; }
+    .controls button#close:hover { background: #c42b1c; color: #fff; }
+    main { padding: 16px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="drag" data-tauri-drag-region>Snow Rise · spike khay (#119)</div>
+    <div class="controls">
+      <button id="min" title="Thu nhỏ">&#8211;</button>
+      <button id="max" title="Phóng to">&#9633;</button>
+      <button id="close" title="Đóng">&#10005;</button>
+    </div>
+  </header>
+  <main>
+    <p>Kéo vùng header để di chuyển. Bấm đúp header để phóng to. Chuột phải header để mở menu hệ thống. Rê lên □ để mở Snap Layouts.</p>
+    <p>× ẩn cửa sổ, app chạy nền ở khay. Thoát hẳn từ menu khay.</p>
+  </main>
+  <script src="main.js"></script>
+</body>
+</html>

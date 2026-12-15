@@ -2,7 +2,7 @@
 
 ## 1 page  = 1 template + các Snowflake
 
-- Root của page là **đúng một** template `_TP_` trong folder Template (`_TP_Home`, `_TP_SettingsLayout`, `_TP_Onboarding`, `_TP_FocusLayout`, `_TP_RitualLayout`…).
+- Root của page là **đúng một** template `_TP_` trong folder Template (`_TP_Home`, `_TP_SettingsLayout`, `_TP_Onboarding`, `_TP_FocusLayout`, `_TP_Overlay`…).
 - Mọi thứ page đặt vào slot của template là instance `_SF_` của flow đó (hoặc `SF · Dùng chung`). Không đặt `_EL_`, `_MC_`, stack hay text rời trong page, kể cả trong slot của template hay của một `_SF_` khác. Thiếu thì bọc thành một `_SF_` mới, không đặt tạm.
 - Phần giống nhau giữa các màn (sidebar điều hướng, rail…) thuộc về template `_TP_` hoặc một `_SF_` dùng chung, không lặp lại trong từng page.
 - Mỗi instance `_SF_` điền nội dung riêng, không để nhiều instance cạnh nhau cùng nội dung mặc định.

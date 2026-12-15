@@ -1,6 +1,6 @@
 # Nhóm Windows
 
-Cập nhật: 15/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#68), sửa theo #22 (#76), sửa FR-WIN-02, 03, 09 theo #74 (#79), sửa FR-WIN-02, 09, 24 theo #23 (#83); sửa câu chữ theo #25 (#99); tên hiển thị theo #100 (#103); thêm cửa sổ hẹp theo #110, điểm 25–33 chờ duyệt (#148)
+Cập nhật: 15/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#68), sửa theo #22 (#76), sửa FR-WIN-02, 03, 09 theo #74 (#79), sửa FR-WIN-02, 09, 24 theo #23 (#83); sửa câu chữ theo #25 (#99); tên hiển thị theo #100 (#103); thêm cửa sổ hẹp theo #110, điểm suy ra đã duyệt (#148)
 
 Flow, checklist nghiệm thu và FR của phần app chạm vào Windows: mở app, đóng xuống khay, thoát hẳn, icon khay, khung cửa sổ app, cửa sổ Thêm việc nhanh, phím tắt toàn cục, Cài đặt › Windows, tự khởi động và hành vi cửa sổ của widget nổi. Nguồn là comment kết quả grilling ở #20 (không có ADR mới), cùng [ADR-0014](../../adr/0014-mot-popup-them-viec-toi-gian-cho-moi-diem-vao.md) (một popup Thêm việc cho mọi điểm vào, kể cả cửa sổ Thêm việc nhanh) và [ADR-0022](../../adr/0022-timer-tu-dung-khi-roi-may-ban-ghi-khong-qua-0h.md) (timer tự dừng khi thoát app). Phần cửa sổ hẹp theo comment kết quả #110 và [ADR-0039](../../adr/0039-cua-so-hep-app-tu-thu-thanh-tam-theo-nguong-chung.md). Yêu cầu WIN-01 đến WIN-12 nằm ở [SRS mục 4](../SRS.md#4-yêu-cầu-riêng-cho-windows); cài đặt ở SRS mục 2.4; chỉ tiêu PERF-01, PERF-04, PERF-05, A11Y-04 ở SRS mục 5. Mâu thuẫn với SRS thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md): Thêm việc nhanh, Chạy nền, Thoát hẳn, Widget nổi. Test case: [`tests/windows.md`](../tests/windows.md).
 
@@ -163,7 +163,7 @@ Theo WIN-12, PRD mục 5.1.
 
 1. **Ngưỡng chung**, theo bề rộng cửa sổ app (đơn vị logic): dưới **1304** app tự thu thanh trái thành dải icon; dưới **1168** thu cả thanh bên. Ngưỡng tính theo Hôm nay, màn chật nhất (phần ngày rộng tối thiểu 600, [`hom-nay.md`](hom-nay.md) FR-HN-02), và dùng chung cho bốn màn có thanh bên (Hôm nay, Bảng, Lịch, Lưu trữ), để đổi màn thì khung không nhảy. Cài đặt không có thanh bên, chỉ áp ngưỡng 1304 của thanh trái. Tập trung giữ luật riêng (FR-TT-03). Onboarding không có hai thanh.
 2. **Tự thu là tạm:** không đổi cài đặt của máy (FR-HN-01), không toast, không dòng báo. Nới cửa sổ qua ngưỡng thì thanh về trạng thái đã lưu. App chỉ tự thu, không bao giờ tự mở một thanh người dùng đã thu.
-3. **Thanh mở dạng phủ:** bấm icon trên thanh đang bị tự thu thì thanh mở dạng phủ đè lên vùng chính (thanh bên: đúng tab vừa bấm), nằm dưới khối – □ ×, tách vùng chính bằng viền, không bóng. Thanh phủ giữ mở suốt lúc kéo việc và sau khi thả; bấm ra ngoài hay Esc thì thu lại. Cài đặt không đổi. Thanh trái: chờ quyết ở điểm 25.
+3. **Thanh mở dạng phủ:** bấm icon tab trên thanh bên đang bị tự thu thì thanh bên mở dạng phủ đè lên vùng chính, đúng tab vừa bấm. Trên thanh trái đang bị tự thu, icon mục vẫn đổi màn như thường; chỉ nút mở rộng mới mở thanh trái dạng phủ, và chọn một mục trên thanh phủ thì đổi màn rồi thanh thu lại. Thanh phủ nằm dưới khối – □ ×, tách vùng chính bằng viền, không bóng. Thanh phủ giữ mở suốt lúc kéo việc và sau khi thả; bấm ra ngoài hay Esc thì thu lại. Cài đặt không đổi.
 4. **Header:** khi thanh bên là dải, khối – □ × (khoảng 138) đè sang header vùng chính; header chừa trống phần đó, phần trống còn lại vẫn là vùng kéo cửa sổ.
 5. **Popup, dialog, menu** giữ bề rộng cố định; chiều cao tối đa bằng chiều cao cửa sổ trừ 48 (lề trên và dưới); nội dung dài thì cuộn bên trong, hàng nút cuối luôn thấy. Onboarding làm như vậy với cột giữa.
 6. **Chiều cao:** màn chính không có ngưỡng theo chiều cao: header của body giữ nguyên, danh sách cuộn.
@@ -456,7 +456,7 @@ Truy về: NT-WIN-10
 **FR-WIN-43** Tự thu (FR-WIN-42) không đổi trạng thái mở hay thu đã lưu ở cài đặt của máy (FR-HN-01) và không có toast, dòng báo hay thông báo nào. Cửa sổ rộng lại qua ngưỡng thì thanh về trạng thái đã lưu. App không bao giờ tự mở một thanh mà người dùng đã thu. Thoát hẳn khi cửa sổ hẹp rồi mở lại ở cửa sổ rộng thì thanh theo trạng thái đã lưu (ADR-0039, #110).
 Truy về: NT-WIN-10
 
-**FR-WIN-44** Bấm một icon trên thanh đang bị tự thu thì thanh mở dạng phủ đè lên vùng chính; với thanh bên, đúng tab vừa bấm. Thanh phủ nằm dưới khối – □ ×, tách vùng chính bằng viền, không bóng; vùng chính không co lại. Thanh phủ giữ mở suốt lúc kéo một việc giữa thanh và vùng chính, và sau khi thả. Bấm ra ngoài thanh phủ hay nhấn Esc thì thanh thu lại thành dải. Mở hay thu thanh phủ không đổi cài đặt của máy (ADR-0039, #110).
+**FR-WIN-44** Bấm một icon tab trên thanh bên phải đang bị tự thu thì thanh bên mở dạng phủ đè lên vùng chính, đúng tab vừa bấm. Trên thanh trái đang bị tự thu, bấm icon một mục thì đổi sang màn đó như khi thanh do người dùng thu, không mở dạng phủ; chỉ nút mở rộng của thanh trái mới mở thanh trái dạng phủ, và chọn một mục trên thanh trái phủ thì đổi màn rồi thanh thu lại thành dải (điểm 25). Thanh phủ nằm dưới khối – □ ×, tách vùng chính bằng viền, không bóng; vùng chính không co lại. Thanh phủ giữ mở suốt lúc kéo một việc giữa thanh và vùng chính, và sau khi thả. Bấm ra ngoài thanh phủ hay nhấn Esc thì thanh thu lại thành dải. Mở hay thu thanh phủ không đổi cài đặt của máy (ADR-0039, #110).
 Truy về: NT-WIN-10
 
 **FR-WIN-45** Khi thanh bên phải là dải icon, khối – □ × (khoảng 138 đơn vị logic) nằm đè lên góc phải header của vùng chính: header chừa trống phần đó, không đặt nút hay nhãn bên dưới khối. Phần trống còn lại của header vẫn là vùng kéo cửa sổ theo FR-WIN-15 (ADR-0039, #110).
@@ -485,11 +485,11 @@ Truy về: NT-WIN-10
 
 ## 7. Điểm suy ra khi viết
 
-Điểm 1–24 đã duyệt theo đề xuất ở #68. Điểm 25–33 (cửa sổ hẹp, nguồn #110 và ADR-0039) chờ người dùng duyệt ở #148.
+Điểm 1–24 đã duyệt theo đề xuất ở #68. Điểm 25–33 (cửa sổ hẹp, nguồn #110 và ADR-0039): mọi điểm đã duyệt 15/12/2026 ở #148; điểm 25 khác câu nguồn, người dùng chọn theo đề xuất.
 
 ### Khác câu nguồn, cần quyết
 
-25. **Thanh trái đang bị tự thu: bấm icon mục thì đổi màn, không mở dạng phủ.** Nguồn (#110, ADR-0039) ghi "bấm icon trên một thanh đang bị tự thu thì thanh mở dạng phủ". Áp nguyên câu cho thanh trái thì bấm icon Bảng trên dải không sang Bảng mà chỉ mở thanh phủ, phải bấm thêm lần nữa; khác hẳn dải do người dùng tự thu, nơi bấm icon là đổi màn. **Đề xuất:** icon mục trên dải thanh trái luôn đổi màn; chỉ nút mở rộng của thanh trái đang bị tự thu mới mở thanh trái dạng phủ; chọn một mục trên thanh phủ thì đổi màn và thanh thu lại. Thanh bên theo đúng câu nguồn. FR-WIN-44 đang viết theo câu nguồn, chờ quyết.
+25. **Thanh trái đang bị tự thu: bấm icon mục thì đổi màn, không mở dạng phủ.** Nguồn (#110, ADR-0039) ghi "bấm icon trên một thanh đang bị tự thu thì thanh mở dạng phủ". Áp nguyên câu cho thanh trái thì bấm icon Bảng trên dải không sang Bảng mà chỉ mở thanh phủ, phải bấm thêm lần nữa; khác hẳn dải do người dùng tự thu, nơi bấm icon là đổi màn. **Đề xuất:** icon mục trên dải thanh trái luôn đổi màn; chỉ nút mở rộng của thanh trái đang bị tự thu mới mở thanh trái dạng phủ; chọn một mục trên thanh phủ thì đổi màn và thanh thu lại. Thanh bên theo đúng câu nguồn. Người dùng chốt ở #148 theo đề xuất (FR-WIN-44).
 
 ### Điểm 1–24
 
@@ -546,7 +546,7 @@ Hai điểm dưới đây khác câu nguồn của #20; người dùng duyệt t
 
 24. **Ô phím đang chờ nuốt mọi tổ hợp**, kể cả phím trong app (Ctrl+3 không đổi màn), Alt+F4 (cửa sổ app không ẩn) và Alt+Space (menu hệ thống không mở). Phát sinh khi áp điểm 2, đã duyệt ở #68 (FR-WIN-26).
 
-### Cửa sổ hẹp (#148, chờ duyệt)
+### Cửa sổ hẹp (đã duyệt ở #148)
 
 26. **Dải icon khoảng 56 (thanh trái) và 48 (thanh bên) là ước lượng** (điểm suy ra của #110). Đo lại khi vẽ component, rồi tính lại hai ngưỡng theo công thức thanh trái + cột mục tiêu + thanh bên + 600; FR-WIN-42 ghi công thức cạnh con số.
 27. **Bảng ở khoảng 1170–1300 thu thanh trái dù chưa thật cần** (điểm suy ra của #110): cái giá của ngưỡng chung (FR-WIN-42).

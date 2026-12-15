@@ -1,6 +1,6 @@
 # Test case nhóm Windows
 
-Cập nhật: 15/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#68), sửa theo #22 (#76); tên hiển thị theo #100 (#103); thêm cửa sổ hẹp theo #110, chờ duyệt (#148)
+Cập nhật: 15/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#68), sửa theo #22 (#76); tên hiển thị theo #100 (#103); thêm cửa sổ hẹp theo #110, điểm suy ra đã duyệt (#148)
 
 Test case cho [`features/windows.md`](../features/windows.md) và cho WIN-01 đến WIN-12 của [SRS mục 4](../SRS.md#4-yêu-cầu-riêng-cho-windows), theo khuôn [`khuon.md`](khuon.md). Môi trường và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Nguồn quyết định: #20, [ADR-0014](../../adr/0014-mot-popup-them-viec-toi-gian-cho-moi-diem-vao.md), [ADR-0022](../../adr/0022-timer-tu-dung-khi-roi-may-ban-ghi-khong-qua-0h.md).
 
@@ -655,7 +655,7 @@ Ghi chú: thuộc tính cửa sổ cũng được kiểm ở TC-SRS-16.
 | 8 | Kéo cửa sổ rộng 1100 (hai thanh tự thu). Thoát hẳn từ menu khay. Mở lại app, kéo cửa sổ rộng 1440 | Hai thanh mở: tự thu không ghi gì vào cài đặt của máy |
 | 9 | Phóng to cửa sổ trên màn hình 1920×1080 | Hai thanh mở |
 
-#### TC-WIN-34 · Thanh bên mở dạng phủ ở 960, kéo việc từ Lưu trữ
+#### TC-WIN-34 · Thanh mở dạng phủ ở 960: kéo việc từ Lưu trữ, thanh trái đổi màn
 
 | | |
 |---|---|
@@ -665,7 +665,7 @@ Ghi chú: thuộc tính cửa sổ cũng được kiểm ở TC-SRS-16.
 | Cách chạy | Giao diện |
 | Tiền điều kiện | MAU-TUAN. Cửa sổ app rộng 960, cao 700, ở Hôm nay; hai thanh đã tự thu. Cài đặt của máy: hai thanh mở |
 | Dữ liệu | Thêm: L "Đọc tài liệu thiết kế" ở Lưu trữ › Nháp |
-| Ghi chú | Bước 6: điểm 31. Bước 7: điểm 30 |
+| Ghi chú | Bước 6: điểm 31. Bước 7: điểm 30. Bước 8–10: điểm 25 |
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
@@ -676,6 +676,9 @@ Ghi chú: thuộc tính cửa sổ cũng được kiểm ở TC-SRS-16.
 | 5 | Bấm icon tab Lưu trữ lần nữa, rồi bấm vào một chỗ trống của phần ngày | Thanh phủ mở rồi thu lại; không việc nào được chọn hay mở |
 | 6 | Bấm icon tab Lưu trữ, mở menu của một việc trên thanh phủ, nhấn Esc | Menu đóng, thanh phủ vẫn mở. Nhấn Esc lần nữa thì thanh phủ thu |
 | 7 | Bấm icon tab Lưu trữ, rồi kéo cửa sổ rộng 1440 | Lớp phủ hết; thanh bên mở bình thường, vùng chính co lại để nhường chỗ |
+| 8 | Kéo cửa sổ về rộng 960. Bấm icon Bảng trên dải thanh trái | Sang màn Bảng; thanh trái vẫn là dải, không mở dạng phủ |
+| 9 | Bấm nút mở rộng của thanh trái | Thanh trái mở dạng phủ đè lên vùng chính, dưới khối – □ ×; vùng chính không co lại |
+| 10 | Bấm mục Hôm nay trên thanh trái phủ | Sang màn Hôm nay; thanh trái thu lại thành dải. Cài đặt của máy không đổi |
 
 #### TC-WIN-35 · Thanh người dùng đã thu không bao giờ tự mở
 

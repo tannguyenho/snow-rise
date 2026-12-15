@@ -7,7 +7,7 @@ Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi c
 - Cửa sổ hẹp là lúc làm việc cạnh app khác: vùng chính luôn đọc được trọn, phần ngày của Hôm nay rộng tối thiểu 600. Dưới 1304 app tự thu thanh trái, dưới 1168 thu cả thanh bên, chung cho mọi màn có thanh bên; tự thu không đổi cài đặt của máy. Bấm icon trên thanh đang bị tự thu thì thanh mở dạng phủ.
 - Cột mục tiêu giữ rộng cố định. Bảng: cột tối thiểu 280, giãn đều. Lịch không tự đổi kiểu xem. Popup giới hạn chiều cao theo cửa sổ, nội dung cuộn bên trong.
 - Ba mốc chụp kiểm cho ticket vẽ: 960, 1280, 1440. `DESIGN-GUIDELINE.md` mục Bố cục ghi đủ số đo; PRD mục 5.1 tóm tắt.
-- Ghi vào features/tests ở #148: FR-WIN-42 đến 47 (`windows.md` mục 3.4, mục Cửa sổ hẹp), FR-HN-01, 02, FR-BL-03, 16; test TC-WIN-33 đến 37, TC-HN-39, TC-BL-61, 62. Điểm suy ra 25–33 của `windows.md` chờ duyệt ở #148.
+- Ghi vào features/tests ở #148: FR-WIN-42 đến 47 (`windows.md` mục 3.4, mục Cửa sổ hẹp), FR-HN-01, 02, FR-BL-03, 16; test TC-WIN-33 đến 37, TC-HN-39, TC-BL-61, 62. Điểm suy ra 25–33 của `windows.md` đã duyệt ở #148; điểm 25 (icon trên dải thanh trái đang bị tự thu vẫn đổi màn, chỉ nút mở rộng mới mở dạng phủ) theo đề xuất.
 
 ## 2026-12-15 · Bộ dữ liệu mẫu dùng chung cho design (#109)
 

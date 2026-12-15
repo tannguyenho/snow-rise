@@ -2,6 +2,11 @@
 
 Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi có commit lớn; thay đổi nhỏ xem `git log`.
 
+## 2026-12-15 · Bộ dữ liệu mẫu dùng chung cho design (#109)
+
+- `design/DU-LIEU-MAU.md`: một tuần dùng thật trong tuần tham chiếu 07–13/12/2026, hôm nay T4 09/12 10:40, cụ thể hoá MAU-TUAN. Bốn channel (Công việc, Cá nhân, Dự án Hoa Sen, Sức khoẻ), năm mục tiêu đủ ba trạng thái, ba series, việc ở bốn trạng thái kèm việc dở, quá hạn, hiện ké, lần bỏ lỡ; bước, bản ghi thời gian, khung giờ, sự kiện Google, sáu ngăn Lưu trữ, thùng rác, bốn cuộc trò chuyện với agent, lịch chạy, ghi nhớ.
+- Tính sẵn cho từng màn: thứ tự danh sách hôm nay, tổng Kế hoạch / Thực tế từng ngày và từng mục tiêu, khung giờ tạm theo FR-BL-28, kết quả tìm kiếm, nên page ở màn nào cũng ra cùng con số.
+
 ## 2026-12-15 · Bộ design token sáng và tối theo Snow Luxe tiết chế (#108)
 
 - Mọi cặp chữ / nền đạt WCAG 2.2 AA ở cả sáng lẫn tối. Ở chế độ sáng làm đậm bậc 11 của Red, Orange, Amber, Green, Blue, brand và bậc 9–11 của brand, Red, Green (chỉ đổi độ sáng, giữ sắc); chỉnh nhẹ Gray 10, Gray 11. Nút đặc giữ chữ trắng, cam brand sáng thành #d14000, tối giữ #ea580c. Bảng mã gốc và mã đã chỉnh, bảng số đo ở `design/DESIGN-TOKEN.md`.

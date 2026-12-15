@@ -6,6 +6,7 @@
 |---|---|---|
 | `VISUAL-DIRECTION.md` | Bản mới nhất đã chốt về định hướng hình ảnh và lý do đằng sau: tone & voice, inspiration, reference, shape, pattern | Đề xuất bộ màu, bộ token hoặc một quyết định hình ảnh |
 | `DESIGN-TOKEN.md` | Toàn bộ design token của dự án, chia theo cụm và ba tầng primitive → brand → semantic, mỗi token ghi alias | Cần chọn một token; thêm, sửa, xoá token |
+| `DU-LIEU-MAU.md` | Bộ dữ liệu mẫu mọi page dùng chung trong tuần 07–13/12/2026: channel, mục tiêu, việc, series, bản ghi thời gian, timebox, sự kiện Google, Lưu trữ, thùng rác, agent; kèm tổng và thứ tự đã tính sẵn cho từng màn | Vẽ hoặc review một page có dữ liệu |
 | `.rules/DESIGN-TOKEN-RULE.md` | Kiến trúc ba tầng token, cách đặt tên, quy trình khi cần một màu. Chỉ giữ rule; danh sách token nằm ở `DESIGN-TOKEN.md` | Trước khi thêm hoặc đổi token; tô màu cho một phần tử |
 | `.rules/DESIGN-GUIDELINE.md` | Dùng gì ở đâu: màu, trạng thái tương tác, chữ, icon, bo góc, bố cục, chuyển động | Dựng hoặc review giao diện |
 | `.rules/UX-WRITING.md` | Tên hiển thị của các khái niệm, giọng của app và của agent, câu chữ thông báo, khoảnh khắc được dùng ẩn dụ | Viết hay review bất kỳ chữ nào người dùng thấy: nhãn, nút, toast, thông báo, trạng thái trống, lời agent |

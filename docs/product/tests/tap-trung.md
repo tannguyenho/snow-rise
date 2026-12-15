@@ -29,7 +29,7 @@ Bước nào kiểm một điểm suy ra của `tap-trung.md` mục 7 thì Ghi c
 | 2 | Xem hàng việc | Theo thứ tự: ô xong, "Viết báo cáo tuần", Thực tế `0:00:00` đang nhảy giây, Kế hoạch 1g, ⏸, Nghỉ. Không có channel, ưu tiên, mục tiêu, hạn chót. Thời gian là chữ trung tính, không đổ nền màu |
 | 3 | Xem phần dưới | Hai dòng subtask: S1 (Thực tế `--:--`, Kế hoạch 30p), S2 (Thực tế `--:--`, Kế hoạch `--:--`); rồi "+ Thêm bước"; rồi ghi chú "Gửi trước 17:00" |
 | 4 | Đồng hồ tới 09:42:10 | Thực tế ở hàng việc là `0:42:10` |
-| 5 | Bấm icon bên trái header | Thanh trái mở rộng |
+| 5 | Bấm nút mở rộng ở hàng trên cùng của dải thanh trái | Thanh trái mở rộng. Header không có nút mở rộng riêng |
 | 6 | Esc | Về màn Hôm nay; thanh trái **thu gọn** như cài đặt đã lưu. Dòng A có ⏸ kèm Thực tế, chữ trung tính, không đổ nền màu |
 | 7 | Mở rộng thanh trái ở màn Hôm nay. Ctrl+4 | Màn Tập trung hiện A; thanh trái thu gọn |
 | 8 | Esc | Màn Hôm nay, thanh trái mở |

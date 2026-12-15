@@ -74,7 +74,7 @@ Bộ lọc channel của Hôm nay, Bảng không áp cho màn này.
 
 ### 3.2 Khung màn và ra khỏi màn
 
-- **Thanh trái thu gọn** thành dải icon khi vào màn. Icon bên trái header mở rộng hay thu gọn nó. Trạng thái này chỉ cho màn Tập trung: rời màn thì thanh trái về trạng thái đã lưu trong cài đặt của máy, và việc mở rộng ở đây không đổi cài đặt đó (điểm 10).
+- **Thanh trái thu gọn** thành dải icon khi vào màn. Nút mở rộng ở hàng trên cùng của dải thanh trái mở rộng hay thu gọn nó; header không có nút thứ hai cho việc này (người dùng chốt ở #114). Trạng thái này chỉ cho màn Tập trung: rời màn thì thanh trái về trạng thái đã lưu trong cài đặt của máy, và việc mở rộng ở đây không đổi cài đặt đó (điểm 10).
 - **Không có thanh bên phải, không có nút thoát.** Header không có nút nào ở bên phải.
 - **Esc** về màn trước, hiện lại đúng như lúc rời: ngày đang xem, bộ lọc, vị trí cuộn (FR-HN-04, FR-BL-03). Popup đã đóng lúc vào màn không mở lại (điểm 11). Đang gõ trong một ô nhập thì Esc rời ô nhập trước; đang có popup hay dropdown thì Esc đóng nó trước (điểm 12).
 - **Ctrl+1 / 2 / 3 / 5** hay các mục của thanh trái sang màn khác như thường.
@@ -336,7 +336,7 @@ Truy về: NT-TT-01
 **FR-TT-02** Vào màn Tập trung từ thanh điều hướng trái hay Ctrl+4 thì timer không chạy. Có timer đang chạy thì màn hiện việc đang chạy. Không có thì màn hiện việc chưa xong đầu tiên của danh sách hôm nay mà không ở Drift, kể cả việc hiện ké, với ▶ sẵn. Không còn việc như vậy (kể cả danh sách trống) thì màn chỉ có hai dòng "Xong hết việc hôm nay" / "Phần còn lại của ngày là của bạn" (#25). Bộ lọc channel của màn khác không áp cho màn này (#17).
 Truy về: NT-TT-02
 
-**FR-TT-03** Vào màn Tập trung thì thanh điều hướng trái thu gọn thành dải icon; icon bên trái header mở rộng hay thu gọn nó. Trạng thái này không ghi vào cài đặt của máy: rời màn thì thanh trái về trạng thái đã lưu (FR-HN-01). Màn không có thanh bên phải, không có nút thoát, header không có nút nào ở bên phải (#17).
+**FR-TT-03** Vào màn Tập trung thì thanh điều hướng trái thu gọn thành dải icon; nút mở rộng ở hàng trên cùng của dải thanh trái mở rộng hay thu gọn nó, header không có nút thứ hai cho việc này (người dùng chốt ở #114). Trạng thái này không ghi vào cài đặt của máy: rời màn thì thanh trái về trạng thái đã lưu (FR-HN-01). Màn không có thanh bên phải, không có nút thoát, header không có nút nào ở bên phải (#17).
 Truy về: NT-TT-01
 
 **FR-TT-04** Esc ở màn Tập trung về màn trước đó, hiện lại đúng như lúc rời (ngày đang xem, bộ lọc, vị trí cuộn; FR-HN-04, FR-BL-03); popup đã đóng lúc vào màn không mở lại. Con trỏ đang ở ô nhập thì Esc rời ô nhập trước; có popup hay dropdown thì Esc đóng nó trước. Ctrl+1/2/3/5 và thanh trái sang màn khác như thường. Rời màn bằng cách nào timer cũng chạy tiếp (#17).

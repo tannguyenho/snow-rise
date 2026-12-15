@@ -4,7 +4,7 @@ Milestone chính của dự án, mới nhất ở trên. Thêm một mục khi c
 
 ## 2026-12-15 · Vẽ Splash và onboarding trên Subframe (#122)
 
-- Canvas Onboarding có 18 page theo FR-OB: Splash; Giới thiệu và ba trạng thái rê lên card; Chọn giờ làm việc (thường, đang kéo); Kết nối lịch (chưa kết nối, đang chờ trình duyệt, đã kết nối, thiếu quyền); Kết nối agent (đang dò, đã tìm thấy, chưa cài, chưa đăng nhập, cần cập nhật). Kiểm ở 1440, 1280, 960 và 960 × 600.
+- Canvas Onboarding có 16 page theo FR-OB: Splash; Giới thiệu và ba trạng thái rê lên card; Chọn giờ làm việc (thường, đang kéo); Kết nối lịch (chưa kết nối, đang chờ trình duyệt, đã kết nối, thiếu quyền); Kết nối agent (đang dò, đã tìm thấy, chưa cài, chưa đăng nhập, cần cập nhật). Kiểm ở 1440, 1280, 960 và 960 × 600.
 - Component mới: `_EL_IntroCard`, `_EL_StepDots`, `_EL_WorkHoursSlider`, `_MC_ConnectStatus` (khối dò dùng chung), `_SF_Splash` và bốn `_SF_Onboarding…`. `_TP_Onboarding` thành khung cửa sổ có vùng kéo và nút cửa sổ, bỏ Header. `_EL_RangeSlider` thêm trạng thái đang kéo.
 - Page onboarding cũ chuyển sang canvas Draft; `_SF_OnboardingStep`, `_SF_WelcomeHero`, `_SF_WorkHoursRange` chuyển vào folder Draft. `apps/docs/ARCHITECH-COMPONENT.md` cập nhật theo.
 

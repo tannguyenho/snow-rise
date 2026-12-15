@@ -1,6 +1,6 @@
 # Nhóm Chế độ tập trung
 
-Cập nhật: 14/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#58); sửa theo #20 (#68); sửa FR-TT-01, 25, 26, 29, 30 theo #74 (#79); sửa FR-TT-18 theo #23 (#83); sửa câu chữ theo #25 (#99); tên hiển thị theo #100 (#103)
+Cập nhật: 15/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#58); sửa theo #20 (#68); sửa FR-TT-01, 25, 26, 29, 30 theo #74 (#79); sửa FR-TT-18 theo #23 (#83); sửa câu chữ theo #25 (#99); tên hiển thị theo #100 (#103); sửa theo kết quả prototype #115, #116 và #123
 
 Flow, checklist nghiệm thu và FR của màn Tập trung, timer, bản ghi thời gian, popup Thời gian thực tế và nội dung của widget nổi. Nguồn là comment kết quả grilling ở #17, [ADR-0021](../../adr/0021-subtask-co-ke-hoach-va-timer.md) (subtask có Kế hoạch và timer, thay một phần [ADR-0012](../../adr/0012-subtask-la-thuc-the-rieng-mot-cap.md)) và [ADR-0022](../../adr/0022-timer-tu-dung-khi-roi-may-ban-ghi-khong-qua-0h.md) (tự dừng, bản ghi không qua 00:00). Timebox đi theo timer theo [`bang-va-lich.md`](bang-va-lich.md) mục 3.14 và [ADR-0018](../../adr/0018-timebox-tam-la-hang-suy-ra-khong-luu.md). Mô hình dữ liệu và ràng buộc chung nằm ở [`SRS.md`](../SRS.md); mâu thuẫn thì SRS thắng. Thuật ngữ theo [`context/GLOSSARY.md`](../../../context/GLOSSARY.md): Chế độ tập trung, Bản ghi thời gian, Thời gian thực tế, Tự dừng, Widget nổi, Nghỉ, Subtask. Test case: [`tests/tap-trung.md`](../tests/tap-trung.md).
 
@@ -92,7 +92,7 @@ Bộ lọc channel của Hôm nay, Bảng không áp cho màn này.
 - **Thực tế:** tổng Thực tế của việc (mọi bản ghi, kể cả bản ghi gắn subtask). Đang chạy thì nhảy giây, dạng `0:42:10`; không chạy thì hiện theo phút, làm tròn xuống (điểm 39); chưa có bản ghi thì `--:--`. Bấm thì mở dropdown Thực tế (mục 3.10).
 - **Kế hoạch:** dropdown 5p–8g như mọi chỗ. Đổi Kế hoạch ở đây có cùng hệ quả như ở chỗ khác: hàng timebox tạm xếp lại (ADR-0018); timebox đã đặt của chính việc theo FR-VIEC-71; timebox đã đặt của việc khác không bị đẩy.
 - **Việc đang hiện ké** (việc dở): đổi Kế hoạch hay Thực tế ở đây xếp ngầm việc vào hôm nay, như ở danh sách hôm nay (FR-HN-15; điểm 38).
-- **▶ / ⏸:** chạy hay dừng timer ở mức việc (mục 3.6). Dòng đang chạy có ô thời gian đổ nền xanh lá (token thành công).
+- **▶ / ⏸:** chạy hay dừng timer ở mức việc (mục 3.6). Dòng đang chạy có ⏸, thời gian là chữ trung tính, không đổ nền màu (#123).
 - **Nghỉ:** bắt đầu nghỉ (mục 3.12). Chỉ bấm được khi timer đang chạy (điểm 14).
 - Thời gian ở hàng việc và subtask là số nhỏ, không phải đồng hồ cỡ lớn.
 
@@ -106,7 +106,7 @@ Theo ADR-0021. Dưới hàng việc là danh sách subtask:
 
 - **Kế hoạch** tuỳ chọn, mặc định `--:--`; dropdown 5p–8g kèm "Bỏ". Kế hoạch của subtask **không cộng** vào Kế hoạch của việc.
 - **Thực tế** là tổng bản ghi gắn subtask đó; `--:--` khi chưa có; subtask đang chạy thì nhảy giây như hàng việc (điểm 41). Bấm thì mở dropdown Thực tế của subtask (mục 3.10).
-- **▶** hiện khi hover, luôn hiện ở subtask con trỏ đang chọn (điểm 40), và ở subtask đang chạy thì thành ⏸, ô thời gian nền xanh lá. ▶ subtask là chạy timer của việc, bản ghi gắn subtask (mục 3.6).
+- **▶** hiện khi hover, luôn hiện ở subtask con trỏ đang chọn (điểm 40), và ở subtask đang chạy thì thành ⏸, thời gian chữ trung tính, không đổ nền màu (#123). ▶ subtask là chạy timer của việc, bản ghi gắn subtask (mục 3.6).
 - **Kéo** để đổi chỗ. **"+ Thêm bước"** nhập tại chỗ; Enter tạo subtask và mở dòng nhập kế tiếp. Sửa tiêu đề tại chỗ, xoá bằng nút xoá khi hover, như Chi tiết việc (FR-VIEC-22; điểm 13).
 - Subtask đã xong mờ, giữ chỗ trong danh sách.
 - **Ghi chú** của việc nằm dưới subtask, sửa tại chỗ, lưu sau khi ngừng gõ 1 giây (FR-VIEC-14, 15).
@@ -127,7 +127,7 @@ Theo ADR-0021. Dưới hàng việc là danh sách subtask:
   - Đổi giữa việc và subtask của nó, hay giữa hai subtask của cùng việc: timebox không đổi, vì vẫn là cùng một việc (ADR-0021).
   - Sang một việc khác: timebox theo FR-BL-32.
 - **⏸** dừng và lưu bản ghi, **không cắt timebox** (FR-BL-32). Không có trạng thái tạm dừng: ▶ lại là lần chạy mới, bản ghi mới.
-- **Hiển thị:** mọi chỗ hiện tổng Thực tế của việc, gồm cả phần đang chạy. Ở dòng việc của mọi danh sách, việc đang chạy có ⏸ kèm tổng Thực tế, ô thời gian đổ nền xanh lá (FR-VIEC-72). Block trên Lịch không đổi cách vẽ. Tổng `Kế hoạch / Thực tế` của ngày (FR-HN-11) và của mục tiêu cũng tính phần đang chạy (điểm 17).
+- **Hiển thị:** mọi chỗ hiện tổng Thực tế của việc, gồm cả phần đang chạy. Ở dòng việc của mọi danh sách, việc đang chạy có ⏸ kèm tổng Thực tế, chữ trung tính, không đổ nền màu (FR-VIEC-72, #123). Block trên Lịch không đổi cách vẽ. Tổng `Kế hoạch / Thực tế` của ngày (FR-HN-11) và của mục tiêu cũng tính phần đang chạy (điểm 17).
 - **Xoá subtask đang chạy:** timer dừng và lưu bản ghi; bản ghi thành bản ghi ở mức việc như mọi bản ghi của subtask bị xoá (điểm 18).
 - Timer cũng dừng khi việc xong, dời sang ngày khác, vào Drift, vào thùng rác hay bị bỏ lần này (FR-VIEC-21), và khi tự dừng (mục 3.9).
 
@@ -287,7 +287,7 @@ Thay mục Widget (#74). Bốn dòng theo thứ tự, cả bốn là cài đặt
   - không có timer thì chỉ đổi việc.
 - **Bấm ▶ trên việc đang hiện:** lần chạy cũ dừng và lưu bản ghi, việc mới chạy (mục 3.6).
 - Việc không có block trên lịch hôm nay (việc dở, việc hiện ké, việc ngoài giờ làm không có timebox) không chọn được ở đây. Chủ ý: lập kế hoạch rồi mới tracking.
-- Việc đang chạy timer có ô thời gian nền xanh lá ở hàng việc khi màn quay lại nó; trên lịch, block không đổi.
+- Việc đang chạy timer có ⏸ ở hàng việc khi màn quay lại nó (chữ trung tính, #123); trên lịch, block không đổi.
 
 ### 3.16 Phím ở màn Tập trung
 
@@ -344,13 +344,13 @@ Truy về: NT-TT-03
 
 ### Hàng việc, subtask, ghi chú
 
-**FR-TT-05** Hàng việc ở màn Tập trung có theo thứ tự: ô xong, tiêu đề (sửa tại chỗ), Thực tế (dropdown), Kế hoạch (dropdown 5p–8g), ▶ / ⏸, Nghỉ. Không có channel, ưu tiên, mục tiêu, hạn chót. Thực tế là tổng mọi bản ghi của việc: đang chạy thì nhảy giây dạng `0:42:10`; không chạy thì theo phút, làm tròn xuống; chưa có bản ghi thì `--:--`. Dòng đang chạy có ô thời gian nền xanh lá. Thời gian là số nhỏ (#17).
+**FR-TT-05** Hàng việc ở màn Tập trung có theo thứ tự: ô xong, tiêu đề (sửa tại chỗ), Thực tế (dropdown), Kế hoạch (dropdown 5p–8g), ▶ / ⏸, Nghỉ. Không có channel, ưu tiên, mục tiêu, hạn chót. Thực tế là tổng mọi bản ghi của việc: đang chạy thì nhảy giây dạng `0:42:10`; không chạy thì theo phút, làm tròn xuống; chưa có bản ghi thì `--:--`. Dòng đang chạy có ⏸, thời gian chữ trung tính, không đổ nền màu (#123). Thời gian là số nhỏ (#17).
 Truy về: NT-TT-04, NT-TT-07
 
 **FR-TT-06** Đổi Kế hoạch ở màn Tập trung có cùng hệ quả như ở chỗ khác: hàng timebox tạm xếp lại (ADR-0018), timebox đã đặt của chính việc theo FR-VIEC-71, timebox đã đặt của việc khác không bị đẩy. Việc đang hiện ké thì đổi Kế hoạch hay Thực tế ở đây xếp ngầm nó vào hôm nay (FR-HN-15) (#17).
 Truy về: NT-TT-04
 
-**FR-TT-07** Dưới hàng việc là danh sách subtask, mỗi dòng: ô xong, tiêu đề, Thực tế (dropdown), Kế hoạch (dropdown 5p–8g kèm "Bỏ", mặc định `--:--`), ▶ khi hover và ở subtask con trỏ đang chọn. Subtask đang chạy luôn hiện ⏸, ô thời gian nền xanh lá, Thực tế nhảy giây. Kéo để đổi chỗ; "+ Thêm bước" nhập tại chỗ, Enter tạo subtask và mở dòng nhập kế tiếp; sửa tiêu đề tại chỗ và xoá như Chi tiết việc (FR-VIEC-22). Subtask đã xong mờ, giữ chỗ (#17, ADR-0021).
+**FR-TT-07** Dưới hàng việc là danh sách subtask, mỗi dòng: ô xong, tiêu đề, Thực tế (dropdown), Kế hoạch (dropdown 5p–8g kèm "Bỏ", mặc định `--:--`), ▶ khi hover và ở subtask con trỏ đang chọn. Subtask đang chạy luôn hiện ⏸, thời gian chữ trung tính (#123), Thực tế nhảy giây. Kéo để đổi chỗ; "+ Thêm bước" nhập tại chỗ, Enter tạo subtask và mở dòng nhập kế tiếp; sửa tiêu đề tại chỗ và xoá như Chi tiết việc (FR-VIEC-22). Subtask đã xong mờ, giữ chỗ (#17, ADR-0021).
 Truy về: NT-TT-04, NT-TT-09
 
 **FR-TT-08** Ghi chú của việc nằm dưới subtask, sửa tại chỗ, lưu sau khi ngừng gõ 1 giây, cùng quy tắc với FR-VIEC-14, 15 (#17).
@@ -369,7 +369,7 @@ Truy về: NT-TT-07, NT-TT-09
 **FR-TT-11** ⏸ dừng timer và lưu bản ghi, không cắt timebox (FR-BL-32). Không có trạng thái tạm dừng: ▶ lại là một lần chạy mới, bản ghi mới. Xoá subtask đang chạy thì timer dừng và lưu bản ghi trước (#17).
 Truy về: NT-TT-07
 
-**FR-TT-12** Thực tế của việc ở mọi chỗ là tổng mọi bản ghi của việc, gắn subtask hay không, cộng phần đang chạy; Thực tế của subtask là tổng bản ghi gắn nó, cộng phần đang chạy nếu nó đang chạy. Tổng Thực tế của ngày (FR-HN-11) và của mục tiêu cũng cộng phần đang chạy. Ở dòng việc, việc đang chạy có ⏸ kèm tổng Thực tế, ô thời gian nền xanh lá (FR-VIEC-72); block trên Lịch không đổi cách vẽ (#17, ADR-0021).
+**FR-TT-12** Thực tế của việc ở mọi chỗ là tổng mọi bản ghi của việc, gắn subtask hay không, cộng phần đang chạy; Thực tế của subtask là tổng bản ghi gắn nó, cộng phần đang chạy nếu nó đang chạy. Tổng Thực tế của ngày (FR-HN-11) và của mục tiêu cũng cộng phần đang chạy. Ở dòng việc, việc đang chạy có ⏸ kèm tổng Thực tế, chữ trung tính, không đổ nền màu (FR-VIEC-72, #123); block trên Lịch không đổi cách vẽ (#17, ADR-0021).
 Truy về: NT-TT-07, NT-TT-09
 
 **FR-TT-13** Timer đang chạy mà tổng Thực tế của việc chạm Kế hoạch của việc thì phát một tiếng chuông, một lần; không toast, đồng hồ vẫn đếm lên, timer không dừng. Bấm ▶ khi Thực tế đã vượt Kế hoạch thì không kêu. Subtask chạm Kế hoạch của nó thì không kêu. Đổi Kế hoạch lên trên Thực tế trong lúc chạy thì lần chạm mới lại kêu. Chuông theo âm lượng của Windows; tắt "Tiếng chuông" thì không phát (#17).

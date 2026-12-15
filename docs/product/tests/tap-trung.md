@@ -1,6 +1,6 @@
 # Test case nhóm Chế độ tập trung
 
-Cập nhật: 14/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#58); sửa TC-TT-13, 29, 30 theo #74 (#79); sửa câu chữ theo #25 (#99); tên hiển thị theo #100 (#103)
+Cập nhật: 15/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#58); sửa TC-TT-13, 29, 30 theo #74 (#79); sửa câu chữ theo #25 (#99); tên hiển thị theo #100 (#103); sửa theo kết quả prototype #115, #116 và #123
 
 Test case cho [`features/tap-trung.md`](../features/tap-trung.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Test case không ghi đồng hồ thì dùng "Đồng hồ: T3 08/12/2026 09:00". Nguồn quyết định: #17, [ADR-0021](../../adr/0021-subtask-co-ke-hoach-va-timer.md), [ADR-0022](../../adr/0022-timer-tu-dung-khi-roi-may-ban-ghi-khong-qua-0h.md).
 
@@ -26,11 +26,11 @@ Bước nào kiểm một điểm suy ra của `tap-trung.md` mục 7 thì Ghi c
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Ở màn Hôm nay, bấm ▶ trên dòng A | Timer của A chạy từ 09:00. Màn Tập trung mở **trong cửa sổ app**: cửa sổ giữ kích thước, taskbar vẫn thấy. Thanh trái thu gọn, không có thanh bên phải, không có nút thoát, header không có nút bên phải |
-| 2 | Xem hàng việc | Theo thứ tự: ô xong, "Viết báo cáo tuần", Thực tế `0:00:00` đang nhảy giây, Kế hoạch 1g, ⏸, Nghỉ. Không có channel, ưu tiên, mục tiêu, hạn chót. Ô thời gian nền xanh lá |
+| 2 | Xem hàng việc | Theo thứ tự: ô xong, "Viết báo cáo tuần", Thực tế `0:00:00` đang nhảy giây, Kế hoạch 1g, ⏸, Nghỉ. Không có channel, ưu tiên, mục tiêu, hạn chót. Thời gian là chữ trung tính, không đổ nền màu |
 | 3 | Xem phần dưới | Hai dòng subtask: S1 (Thực tế `--:--`, Kế hoạch 30p), S2 (Thực tế `--:--`, Kế hoạch `--:--`); rồi "+ Thêm bước"; rồi ghi chú "Gửi trước 17:00" |
 | 4 | Đồng hồ tới 09:42:10 | Thực tế ở hàng việc là `0:42:10` |
 | 5 | Bấm icon bên trái header | Thanh trái mở rộng |
-| 6 | Esc | Về màn Hôm nay; thanh trái **thu gọn** như cài đặt đã lưu. Dòng A có ⏸ kèm Thực tế, nền xanh lá |
+| 6 | Esc | Về màn Hôm nay; thanh trái **thu gọn** như cài đặt đã lưu. Dòng A có ⏸ kèm Thực tế, chữ trung tính, không đổ nền màu |
 | 7 | Mở rộng thanh trái ở màn Hôm nay. Ctrl+4 | Màn Tập trung hiện A; thanh trái thu gọn |
 | 8 | Esc | Màn Hôm nay, thanh trái mở |
 
@@ -49,7 +49,7 @@ Ghi chú: bước 5–8 theo điểm 10.
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Mở màn Bảng, bấm A để mở Chi tiết việc, hover S1, bấm ▶ | Popup đóng. Timer chạy cho A, gắn S1, từ 09:00. Màn Tập trung mở với A, con trỏ ở S1; S1 có ⏸ và ô thời gian nền xanh lá. A có timebox đã đặt 09:00–09:30 |
+| 1 | Mở màn Bảng, bấm A để mở Chi tiết việc, hover S1, bấm ▶ | Popup đóng. Timer chạy cho A, gắn S1, từ 09:00. Màn Tập trung mở với A, con trỏ ở S1; S1 có ⏸, thời gian chữ trung tính. A có timebox đã đặt 09:00–09:30 |
 | 2 | Esc | Về màn Bảng như lúc rời; popup Chi tiết việc không mở lại |
 | 3 | Đồng hồ tới 09:10. Mở Chi tiết việc B ở cột hôm nay, bấm Bắt đầu | B được xếp vào 08/12. Timer của A dừng: A có bản ghi 09:00–09:10 gắn S1; timebox của A kết thúc 09:10. Timer chạy cho B; B có timebox đã đặt 09:10–09:40; màn Tập trung mở với B |
 
@@ -154,7 +154,7 @@ Ghi chú: bước 3 theo điểm 13.
 | 3 | Chọn 20p | S1 có Kế hoạch 20p; Kế hoạch của A vẫn 1g |
 | 4 | Bấm "+ Thêm bước", gõ "S3", Enter, gõ "S4", Enter, Esc | Có S3, S4 ở cuối; sau mỗi Enter có dòng nhập mới |
 | 5 | Kéo S4 lên trên S1 | Thứ tự S4, S1, S2, S3 |
-| 6 | Hover S2, bấm ▶ | Timer chạy cho A gắn S2; S2 có ⏸ và ô thời gian nền xanh lá; hàng việc có ▶ |
+| 6 | Hover S2, bấm ▶ | Timer chạy cho A gắn S2; S2 có ⏸, thời gian chữ trung tính; hàng việc có ▶ |
 | 7 | Xong S1 bằng ô xong | S1 mờ, giữ chỗ giữa S4 và S2 |
 | 8 | Hover S3, bấm nút xoá | S3 biến mất, không hỏi |
 | 9 | Bấm Kế hoạch của S1, chọn "Bỏ" | S1 về `--:--` |
@@ -256,8 +256,8 @@ Ghi chú: bước 3 theo điểm 18.
 
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
-| 1 | Ctrl+4. Hover S1, bấm ▶. Đồng hồ tới 09:15 | Hàng việc: Thực tế `0:45:00`. S1: Thực tế `0:25:00`, nền xanh lá |
-| 2 | Esc về Hôm nay | Dòng A có ⏸ kèm "45p", nền xanh lá. Tổng Thực tế cuối thanh thêm việc là 00:45 |
+| 1 | Ctrl+4. Hover S1, bấm ▶. Đồng hồ tới 09:15 | Hàng việc: Thực tế `0:45:00`. S1: Thực tế `0:25:00`, chữ trung tính |
+| 2 | Esc về Hôm nay | Dòng A có ⏸ kèm "45p", chữ trung tính, không đổ nền màu. Cạnh thứ và ngày không có chip việc đang chạy. Tổng Thực tế cuối thanh thêm việc là 00:45 |
 | 3 | Mở tab Mục tiêu | Card M có tổng Thực tế 00:45 |
 | 4 | Mở màn Lịch | Block của A vẫn 09:00–10:00, vẽ như mọi timebox đã đặt |
 

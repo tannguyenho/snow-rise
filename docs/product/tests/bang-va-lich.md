@@ -1,6 +1,6 @@
 # Test case nhóm Bảng và Lịch
 
-Cập nhật: 15/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#51), sửa theo #17 (#58), sửa theo #22 (#76), sửa TC-BL-01 đến 04, 53, 54 và bước 1 của TC-BL-29 theo #74 (#79); sửa câu chữ theo #25 (#99); tên hiển thị theo #100 (#103); thêm TC-BL-61, 62 theo #110 (#148)
+Cập nhật: 15/12/2026 · Trạng thái: bản nháp, điểm suy ra đã duyệt (#51), sửa theo #17 (#58), sửa theo #22 (#76), sửa TC-BL-01 đến 04, 53, 54 và bước 1 của TC-BL-29 theo #74 (#79); sửa câu chữ theo #25 (#99); tên hiển thị theo #100 (#103); thêm TC-BL-61, 62 theo #110 (#148); sửa theo kết quả prototype #115, #116 và #123
 
 Test case cho [`features/bang-va-lich.md`](../features/bang-va-lich.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Hai mặc định của khuôn hay dùng ở đây:
 
@@ -1380,6 +1380,26 @@ Kiểm các quy tắc ngày giờ và dữ liệu suy ra của nhóm ở tầng 
 | 3 | Rê chuột lên block A | Thấy đủ tiêu đề "Viết báo cáo tuần cho nhóm thiết kế" |
 | 4 | Kéo cửa sổ rộng 1440 | Kiểu xem vẫn Tuần |
 
+## 19. Kéo việc dở về ngày cũ
+
+Kết quả prototype kéo việc (#116).
+
+#### TC-BL-63 · Kéo việc dở về cột ngày dự định cũ thì thành Hoàn thành
+
+| | |
+|---|---|
+| Truy về | FR-BL-12 |
+| Dạng | Biên |
+| Ưu tiên | P3 |
+| Cách chạy | Giao diện |
+| Tiền điều kiện | MAU-TRONG. Đồng hồ: T3 08/12/2026 09:00 |
+| Dữ liệu | P xếp T2 07/12, chưa xong (việc dở, hiện ở cột hôm nay của Bảng) |
+| Ghi chú | Kết quả prototype #116 |
+
+| # | Bước | Kết quả mong đợi |
+|---|---|---|
+| 1 | Ở Bảng, kéo P từ cột 08/12 thả vào danh sách của cột 07/12 | P Hoàn thành ở 07/12, thời điểm hoàn thành 07/12 23:59, nằm trong nhóm đã xong của cột 07/12. Có toast Hoàn tác |
+
 ## Truy vết
 
 | FR / yêu cầu | Test case |
@@ -1395,7 +1415,7 @@ Kiểm các quy tắc ngày giờ và dữ liệu suy ra của nhóm ở tầng 
 | FR-BL-09 | TC-BL-11, TC-BL-12 |
 | FR-BL-10 | TC-BL-13, TC-BL-14 |
 | FR-BL-11 | TC-BL-15, TC-BL-16 |
-| FR-BL-12 | TC-BL-17, TC-BL-56, TC-BL-16, TC-BL-47 |
+| FR-BL-12 | TC-BL-17, TC-BL-56, TC-BL-16, TC-BL-47, TC-BL-63 |
 | FR-BL-13 | TC-BL-18, TC-BL-16, TC-BL-56 |
 | FR-BL-14 | TC-BL-19, TC-BL-20, TC-BL-21 |
 | FR-BL-15 | TC-BL-22, TC-BL-44 |

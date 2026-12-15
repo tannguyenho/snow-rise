@@ -135,7 +135,7 @@ _Avoid_: việc gốc, mẫu lặp; "series" (trên giao diện)
 
 **Instance**:
 Một task cụ thể do series sinh ra cho một ngày làm việc. Ngày mà quy tắc lặp sinh ra nó gọi là **ngày gốc**; ngày gốc không đổi khi instance bị dời. Trên giao diện tiếng Việt gọi là **lần** ("lần kế tiếp", "Mở lần cuối", "Cập nhật mọi lần chưa xong theo việc này") (chốt 10/11/2026, O-17 brief G03). Giao diện không còn giữ chữ "series" như O-17 (chốt 11/12/2026, #25, xem **Series**).
-Instance được xếp thẳng vào ngày gốc. Instance chưa xong là việc dở cho tới khi lần kế tiếp của series tới ngày gốc; từ đó lần cũ là **lần bỏ lỡ**: nằm lại ở ngày của nó, không hiện trong danh sách hôm nay, không bao giờ vào Drift (chốt 02/12/2026, #7).
+Instance được xếp thẳng vào ngày gốc. Instance chưa xong là việc dở cho tới khi lần kế tiếp của series tới ngày gốc (lần kế tiếp tính theo ngày của quy tắc lặp, kể cả ngày đã "Bỏ lần này", #115); từ đó lần cũ là **lần bỏ lỡ**: nằm lại ở ngày của nó, không hiện trong danh sách hôm nay, không bao giờ vào Drift (chốt 02/12/2026, #7).
 Instance không bao giờ vào Drift, dù bằng đường nào; thay vào đó là **bỏ lần này**, tức xoá instance và biến ngày gốc thành ngày ngoại lệ. Instance đã sửa riêng hay đã dời mà ngày gốc không còn khớp quy tắc mới của series thì **tách khỏi series** thành việc thường, và ngày gốc đó thành ngày ngoại lệ (chốt 03/12/2026, #12).
 _Avoid_: bản sao, occurrence, "instance" (trên giao diện)
 

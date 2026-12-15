@@ -1,6 +1,6 @@
 # Test case nhóm Việc
 
-Cập nhật: 14/12/2026 · Trạng thái: bản nháp, chờ duyệt (#31; sửa theo #15, #46; sửa theo #16 (#51); sửa theo #17 (#58); sửa theo #20 (#68); sửa theo #22 (#76); sửa TC-VIEC-11 theo #74 (#79)); sửa theo #24 (#95); sửa câu chữ theo #25 (#99); tên hiển thị theo #100 (#103)
+Cập nhật: 15/12/2026 · Trạng thái: bản nháp, chờ duyệt (#31; sửa theo #15, #46; sửa theo #16 (#51); sửa theo #17 (#58); sửa theo #20 (#68); sửa theo #22 (#76); sửa TC-VIEC-11 theo #74 (#79)); sửa theo #24 (#95); sửa câu chữ theo #25 (#99); tên hiển thị theo #100 (#103); sửa theo kết quả prototype #115, #116 và #123
 
 Test case cho [`features/viec.md`](../features/viec.md), theo khuôn [`khuon.md`](khuon.md). Môi trường, đồng hồ và bộ dữ liệu mẫu theo khuôn mục 6 và 11. Test case không ghi đồng hồ thì dùng "Đồng hồ: T3 08/12/2026 09:00".
 
@@ -1419,7 +1419,7 @@ Bắt đầu và dừng timer bằng ▶ và ⏸ trên dòng việc (#15).
 | # | Bước | Kết quả mong đợi |
 |---|---|---|
 | 1 | Ở màn Hôm nay, bấm ▶ trên dòng A | Timer của A chạy từ 09:00; màn Tập trung mở trong cửa sổ app với A |
-| 2 | Đồng hồ tới 09:20. Esc | Về màn Hôm nay; timer vẫn chạy. Chỗ ▶ của A thành ⏸ kèm tổng Thực tế "20p", ô thời gian nền xanh lá. Chưa có bản ghi thời gian |
+| 2 | Đồng hồ tới 09:20. Esc | Về màn Hôm nay; timer vẫn chạy. Chỗ ▶ của A thành ⏸ kèm tổng Thực tế "20p", chữ trung tính, không đổ nền màu. Cạnh thứ và ngày không có chip việc đang chạy. Chưa có bản ghi thời gian |
 | 3 | Bấm ⏸ trên dòng A | Timer dừng; A có đúng một bản ghi 09:00–09:20; màn Tập trung không mở. Dòng A hiện Thực tế "20p" và ▶ |
 | 4 | Đồng hồ tới 09:30. Bấm ▶ trên dòng A | Timer mới của A chạy từ 09:30; bản ghi 09:00–09:20 không đổi; màn Tập trung mở |
 | 5 | Đồng hồ tới 09:40. Esc, hover dòng B, bấm ▶ | Không hỏi xác nhận, không có toast. Timer của A dừng, A có bản ghi thứ hai 09:30–09:40, Thực tế "30p". Timer của B chạy từ 09:40; màn Tập trung mở với B |
@@ -1628,7 +1628,7 @@ Subtask có Kế hoạch, Thực tế và ▶ (ADR-0021, #17).
 | FR-VIEC-51 | TC-VIEC-51, TC-VIEC-52 |
 | FR-VIEC-52 | TC-VIEC-53 |
 | FR-VIEC-53 | TC-VIEC-55 |
-| FR-VIEC-54 | TC-VIEC-55, TC-VIEC-56 |
+| FR-VIEC-54 | TC-VIEC-55, TC-VIEC-56, TC-HN-40 |
 | FR-VIEC-55 | TC-VIEC-57 |
 | FR-VIEC-56 | TC-VIEC-58 |
 | FR-VIEC-57 | TC-VIEC-59 |
